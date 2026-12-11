@@ -82,6 +82,18 @@ anfs-dev.
   own package: **`stack/chorus`** (decided 2026-12-11, to keep it simple; no package requires it),
   `chorus` in `~/.local/bin`.
 
+- **Across harnesses** (decided 2026-12-11): Claude Code, OpenCode and Pi for now, everything in
+  `stack/chorus`. The rules live once in `chorus` (`chorus check <path>`, `chorus brief [<dir>]`,
+  harness-neutral, bats-tested); per harness a thin adapter that only translates its events (Claude
+  Code: shell hooks, SessionStart and PreToolUse; OpenCode and Pi: a plugin), installed only where
+  that harness is; the skill through anfs's skill install (every installed harness); a git
+  pre-commit hook and a pointer in each harness's user instructions as the floor for any harness.
+  Claude Code's `settings.json` is shared the way stack/claude already shares it: each owner merges
+  in and takes out only the handlers whose command is its own adapter, keeping everyone else's, so
+  chorus writes its own without going through stack/claude. Open: the status line, of which Claude
+  Code has one (stack/claude's): a `chorus statusline` segment composed into it, or stack/claude's
+  line calling segments of other tools.
+
 Open beside the six questions below: where chorus ends and anfs's agent layer (dispatch, inbox,
 approvals, coordinator) begins (proposed: anfs runs agents, chorus says what work exists and its
 state; neither depends on the other); and why not GitHub issues (proposed: plans are long design
