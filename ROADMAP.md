@@ -16,7 +16,7 @@ table below it says what each unit is; the plans say how.
 
 - [ ] `chorus` (`units/chorus.md`, from `dev-process/README.md` Thread 1): chorus becomes an
       agent-first project manager in `stack/chorus`, outside the projects it manages
-  - [ ] `chorus/01-guard` — ready 2026-12-11: projects, `chorus check`/`brief`/`skip`, the Claude
+  - [x] `chorus/01-guard` — merged and installed 2026-12-11 (see `log.md`): projects, `chorus check`/`brief`/`skip`, the Claude
         Code adapter, the skill, chorus out of obsidian (git hooks: 03)
   - [ ] `02-harnesses`, `03-status`, `04-next-and-note`, `05-sources`, `06-jobs`, `07-statusline`
 

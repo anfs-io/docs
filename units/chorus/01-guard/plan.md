@@ -1,6 +1,6 @@
 ---
 plan: chorus/01-guard
-status: built
+status: merged
 ---
 
 # Plan 01 — the guard: chorus knows its projects, and an agent is told before it changes one

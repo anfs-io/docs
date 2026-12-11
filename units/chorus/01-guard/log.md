@@ -229,3 +229,35 @@ installed core libraries (`~/.local/lib/anfs`, read-only), every test in a temp 
    paths only in `--json`. Worth a fix in core's table.sh?
 6. `method.md` still describes the old layout (`chorus/units/` inside a project); plan 05 (the
    format) is where it is rewritten.
+
+## Merged and installed (2026-12-11, by Claude at the person's request, the person away)
+
+- Fast-forwarded into main: stack `e4da0f7`, docs `cfccebf`; the worktrees and branches removed.
+- `ppm install stack/chorus` refused the package at first: `package.yml`'s description had an
+  unquoted `: ` (not YAML), which no test read. Fixed on stack main, `cd12759` (quoted; every
+  other `package.yml` in stack parses). Finding: nothing in chorus's suite, or stack's, parses a
+  package's `package.yml`; a validator would (dev-process Thread 2, `ppm tool validate`).
+- Installed `stack/chorus` 0.1.0 and `stack/obsidian` 0.8.0. `chorus hooks status`: `claude-code ok`.
+  `~/.claude/settings.json` gained only chorus's PreToolUse and SessionStart handlers (diffed
+  against a copy taken before).
+- `~/.claude/CLAUDE.md`: `ppm install -f rjayroach/claude`. Seven links in `~/.claude` into the
+  gone `~/.local/share/ppm/user/...` were in the way, all dangling; moved aside to
+  `~/.local/state/ppm/backup/files/.claude/`. The `## Environment` section (only
+  `CHORUS_PATH=~/spaces`) removed: rjayroach `c2c0496`.
+- `chorus project add --source ~/spaces/anfs-dev/docs --repo .../core --repo .../stack --repo
+  .../anfs-dev --repo .../runtime anfs` (level block). `runtime` is not cloned on this Mac:
+  written, warned. Note: options come before the name, and `--repo` repeats.
+
+Checked in real Claude Code sessions (`claude -p`, Claude Code from mise):
+
+- Started in `~/Downloads`, asked to Write a file in core's live checkout: denied by the PreToolUse
+  hook, the reason and the brief in the denial; nothing written.
+- Started in `~/spaces/anfs-dev`: the brief is in the session's context (SessionStart).
+- A worktree of core on a branch: the Write went through (Claude Code's own rule needs the
+  directory added, `--add-dir`, or the session started in it).
+- `chorus skip --for 5m` on anfs: the Write to core's main went through and the agent named the
+  skip; the file removed, the skip ended, `chorus check` blocks again. The skip is in
+  `skip list`, by the person's user (run from a session started before the hooks were written).
+
+Open, for the person: whether an agent's `chorus skip` (CHORUS_AGENT set) is refused rather than
+recorded.
