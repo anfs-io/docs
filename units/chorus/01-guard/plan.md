@@ -1,11 +1,12 @@
 ---
 plan: chorus/01-guard
-status: draft
+status: ready
 ---
 
 # Plan 01 — the guard: chorus knows its projects, and an agent is told before it changes one
 
-Written 2026-12-11 against stack main and core main of that day, for review with the person.
+Written 2026-12-11 against stack main and core main of that day; reviewed with the person the same
+day: git is out of scope (the backstop comes with plan 03), and the goal is chorus shippable.
 Decisions are the unit's (`units/chorus.md`); this plan adds none without saying so.
 
 ## Context — read these files first
@@ -36,8 +37,7 @@ The job is `anfs work new chorus-guard stack docs`. Paths are stack's unless the
 2. **`chorus check <path>`**: is this path in a governed repo, and may it be changed now. The
    rule needs only git: a governed repo's default branch is not changed in place.
 3. **`chorus brief [<dir>]`**: what an agent should know on starting there.
-4. **The agents and git**: the Claude Code adapter (SessionStart, PreToolUse), the git
-   pre-commit backstop, the `chorus` skill.
+4. **The agent**: the Claude Code adapter (SessionStart, PreToolUse) and the `chorus` skill.
 
 Plus `chorus skip`, the way past the guard that leaves a record.
 
@@ -135,28 +135,18 @@ The exact hook output fields (`hookSpecificOutput.permissionDecision`, `addition
 checked against Claude Code's hooks documentation of the day before they are written, and the
 check named in the log.
 
-### The git backstop
+### Out of scope: git
 
-A pre-commit hook, `~/.local/lib/chorus/git/pre-commit`: `chorus check` on the repo root; block
-fails the commit with the reason. It is wired per governed repo, never globally (a global
-`core.hooksPath` turns off every repo's own hooks; `anfs hooks` explains why).
-
-**The conflict, to settle with the person before building this part:** git 2.52 here has one
-hooks directory per repo, and anfs's sources already point `core.hooksPath` at anfs-dev's
-`~/.config/git/ppm-hooks`. Proposals:
-
-- (a) chorus wires only repos with no `core.hooksPath` and no `.git/hooks/pre-commit`, and
-  `chorus hooks status` names every governed repo it could not wire and why; for anfs's sources,
-  anfs-dev's pre-commit runs every executable in a `pre-commit.d/` beside it, and chorus is one
-  (anfs-dev learns of a directory, not of chorus).
-- (b) leave git out of this plan: the harness hooks are the guard, git comes with plan 03 (status
-  from what the work does), which needs git hooks anyway.
+No git hook in this plan (decided with the person 2026-12-11). The guard is the harness's; a
+commit made by hand, or by a harness with no adapter, is not checked. The pre-commit backstop
+comes with plan 03, which needs git hooks for status anyway, and settles there that anfs's sources
+already point `core.hooksPath` at anfs-dev's hooks (git 2.52: one hooks directory per repo).
 
 ### `chorus hooks status|install|remove`
 
 What is wired: for each harness chorus has an adapter for (Claude Code in this plan), installed or
 not (the stack package that declares the harness's `meta.agent`), and the adapter's state
-(`ok`, `missing`, `outdated`, `refused`); for each governed repo, the git backstop's state.
+(`ok`, `missing`, `outdated`, `refused`).
 `install` and `remove` are what `install.sh`'s `post_install` and `post_remove` run.
 
 ### The skill: `skills/chorus/SKILL.md` (stack)
@@ -193,7 +183,6 @@ chorus; obsidian's version is bumped. `ls` and `show` keep their behaviour and t
 | `packages/chorus/install.sh` | `post_install`: `chorus hooks install`; `post_remove`: the package's own copy, `hooks remove` |
 | `packages/chorus/home/.local/bin/chorus` | moved; `project`, `check`, `brief`, `skip`, `hooks` added |
 | `packages/chorus/home/.local/lib/chorus/claude/{hook,settings}` | the adapter and its writer |
-| `packages/chorus/home/.local/lib/chorus/git/pre-commit` | the backstop (as settled above) |
 | `packages/chorus/home/.config/zsh/20-tools/chorus.zsh` | moved |
 | `packages/chorus/tests/*.bats`, `helper.bash` | below |
 | `packages/chorus/README.md` | the tool, its config, the adapters |
@@ -215,7 +204,6 @@ Temp `HOME`, `ANFS_LOG=off`, git repos made in the test, as `chorus.bats` does t
 - `claude.bats`: the hook with SessionStart and PreToolUse JSON on stdin (governed, not, a path
   with spaces, `notebook_path`); the writer: merge into a file with the person's and stack/claude's
   hooks, both kept; remove takes only ours; a link refused; status's four states.
-- `git.bats`: per the decision taken on the backstop.
 - `chorus.bats` (moved): unchanged and passing.
 
 ## Verification
