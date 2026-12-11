@@ -12,6 +12,14 @@ images on targets, and hardware installs from the same image definitions.
 The master list: what is next, in the order it will be done. Tick a line when it is done. The
 table below it says what each unit is; the plans say how.
 
+### Now: chorus (2026-12-11)
+
+- [ ] `chorus` (`units/chorus.md`, from `dev-process/README.md` Thread 1): chorus becomes an
+      agent-first project manager in `stack/chorus`, outside the projects it manages
+  - [ ] `chorus/01-guard` — written 2026-12-11 for review: projects, `chorus check`/`brief`/`skip`,
+        the Claude Code adapter, the git backstop (a decision first), the skill
+  - [ ] `02-harnesses`, `03-status`, `04-next-and-note`, `05-sources`, `06-jobs`, `07-statusline`
+
 ### Then: tooling
 
 - [x] `dev-source/02-work` — the `anfs <name>` seam, the tools as `anfs <resource>` commands,

@@ -53,6 +53,8 @@ What went wrong in the session that wrote this (2026-12-11), as evidence, not bl
 
 ### Direction (2026-12-11, with the person; not yet decided in detail)
 
+Now a unit: [`units/chorus.md`](../units/chorus.md), plan 01 written. What follows is how it got there.
+
 The review turned into this: **chorus becomes its own tool, an agent-first project manager**, as
 Jira or GitHub issues are for people, built from skills and hooks for agents. Not a format inside
 anfs-dev.
