@@ -105,6 +105,11 @@ full, `notes/shell-sort.md` marked adopted), is not started. None of it is pushe
 - In this window a parallel agent's commit (core `3467454`) carried another's `registry.bats`
   change: between it and `57ed968` that test expects a column the code doesn't have yet.
 
+- Test selection costs time and tokens: agents run whole suites, including packages not installed
+  here (stack's cim hung for an hour on 2026-12-11). The dev loop needs a rule and a tool: which
+  suites a change affects, a per-suite time limit, slow or machine-specific suites marked and
+  skipped by default (part of the validator or `anfs work`).
+
 ## Working agreements (for any agent on anfs)
 
 - Work from `~/spaces/anfs-dev`; read its AGENTS.md. Docs go in this repo (`anfs-dev/docs`), code
@@ -119,4 +124,8 @@ full, `notes/shell-sort.md` marked adopted), is not started. None of it is pushe
   `anfs_callback_*`; the durable log: `anfs_publish`.
 - Secrets: never print a value; check lengths or `op read ... >/dev/null`. Never read
   `.env`/`.agent_credentials` files.
-- Tests: `bats <dir> </dev/null`, serially (GNU parallel is not installed).
+- Tests: `bats <dir> </dev/null`, serially (GNU parallel is not installed). Run only the suites of
+  what you changed, and only for packages installed on this machine
+  (`~/.local/state/ppm/installed/<source>/`). Give a suite a time limit; never wait on one. stack's
+  cloud-infrastructure-manager suite is not run here: it starts ssh-agents and hung for an hour
+  (2026-12-11), costing time and tokens.
