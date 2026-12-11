@@ -77,6 +77,39 @@ A candidate unit, its plans in this order:
 4. `anfs implode -n`, the remove-symmetry test, the round trip with a user layer and the daily
    stack packages (`implode-eval.md`).
 5. The compliance review (`tool-compliance-review.md`).
+6. Test selection (below): may come first; it pays off on every change.
+
+### Test selection: which tests run, when, and why
+
+A first-class part of the dev loop, likely its own plan ahead of the tool scaffold. In this session
+agents ran whole suites by habit: packages not installed on the machine, Linux-only suites on macOS
+(stack's cim hung for an hour and never exited), the slow worktree suites for a one-line change.
+That is most of the wall time and a large share of the tokens of a change.
+
+What a test (or suite) should declare, in a form a tool can read (a header comment, bats tags, or a
+`tests/` manifest per package):
+
+- **Scope:** what it covers (files, functions, commands), so a change maps to the suites it affects.
+- **Platform:** `macos`, `linux`, `any`; skipped with a reason elsewhere, never failing or hanging.
+- **Cost:** `fast` (default), `slow` (worktrees, VMs, containers, network), `e2e` (round trips).
+- **Needs:** what must be installed or running (podman, nats, Go, a package), checked up front and
+  reported as a skip, not discovered as a failure.
+- **When:** `commit` (fast, affected), `merge`/`push` (all affected, slow included), `release` or
+  `nightly` (e2e, round trips, the whole tree). Each `anfs work` stage and git hook runs its level.
+- **Limit:** a per-suite timeout; a hang is a failure with the suite named, never a wait.
+
+What uses it:
+
+- A command (`anfs test [--changed|--level commit|...] [<pkg>...]`, or part of `anfs work`) that
+  turns the diff into the suites to run at a level, runs them serially with `</dev/null` and the
+  limits, and prints one line per suite with its time.
+- The validator checks every suite declares its platform, cost and needs.
+- Agents run that command instead of choosing suites; the docs say so in one line, so the choice
+  stops costing tokens.
+
+Known today: the three failing core anfs tests, cim (Linux-only, leaves ssh-agents), anfs-dev's
+work/hooks suites (slow: worktrees), runtime's e2e (needs nats-server and Go), the macOS and Linux
+round trips (e2e).
 
 ## ADR anfs-001: state at handoff
 
@@ -114,10 +147,6 @@ full, `notes/shell-sort.md` marked adopted), is not started. None of it is pushe
 - In this window a parallel agent's commit (core `3467454`) carried another's `registry.bats`
   change: between it and `57ed968` that test expects a column the code doesn't have yet.
 
-- Test selection costs time and tokens: agents run whole suites, including packages not installed
-  here (stack's cim hung for an hour on 2026-12-11). The dev loop needs a rule and a tool: which
-  suites a change affects, a per-suite time limit, slow or machine-specific suites marked and
-  skipped by default (part of the validator or `anfs work`).
 
 ## Working agreements (for any agent on anfs)
 
