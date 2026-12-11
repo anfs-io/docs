@@ -81,12 +81,21 @@ A candidate unit, its plans in this order:
 ## ADR anfs-001: state at handoff
 
 `adr/anfs-001-shell-bands-and-events.md` (Accepted). Steps 1-5 and 7 committed, on `main`, not
-pushed, in core, stack, runtime, docs, rjayroach, rws. Step 6 (every snippet into a band, rc loops
-bands-only, the pre-commit band check in anfs-dev/dev) was finishing when this was written: check
-`git log` in each source. Step 8, the docs (core AGENTS.md "Shell Integration" and "Callbacks" in
+pushed, in core, stack, runtime, docs, rjayroach, rws. Step 6 committed too (core `3467454`, stack
+`38c7ec7`, cnfs `4eb5db0`, rjayroach `1e3c296`, anfs-dev `d0a540b`): every snippet in a band, rc
+loops bands-only, anfs-dev's pre-commit refuses a snippet outside a band. `zconf` now takes the
+band (`zconf 20-tools/git`). Step 8, the docs (core AGENTS.md "Shell Integration" and "Callbacks" in
 full, `notes/shell-sort.md` marked adopted), is not started. None of it is pushed.
 
 ## Loose ends (move to BACKLOG.md, or the unit that takes them)
+
+- This Mac, not relinked in step 6: core/pmm (`~/.ssh/config.d/05-pmm.conf` is a real file from an
+  old pmm, `Host happy`; settle it, then `ppm install -f pmm`), and stack/rails (never linked; its
+  `alias rg="rails generate"` would hide ripgrep's `rg`). Several packages were relinked with
+  `-c` (links only) because their installs are far behind (obsidian 0.1.0, claude, pmm): their
+  hooks have not run at current versions.
+- stack cim's suite fails on macOS (`ip is required (iproute2)`, `stat -c`) and leaves ssh-agents
+  holding bats' descriptors, so bats never exits: a Linux-only suite with no platform skip.
 
 - core anfs tests failing before the anfs-001 work: `iso.bats` ("an older release is outdated"),
   `pcm-local-env.bats` ("a directory with only local.env is no definition"), `runner.bats` ("no test
