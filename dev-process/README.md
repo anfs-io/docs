@@ -1,0 +1,122 @@
+# dev-process: how anfs gets developed
+
+Started 2026-12-11. A handoff for the next agent, and the home for this work until it has a unit
+(or whatever replaces units: see 1).
+
+## Why
+
+anfs has grown faster than the way it is developed. The person works in long focused stretches and
+gets tired and sloppy at the end of them; agents do the same in long sessions. What survives that is
+what is checked mechanically: `settings.bats`, the bash 3.2 parse test, the band pre-commit check.
+What lives only in someone's head, in a 262 KB AGENTS.md or in a conversation is what slips:
+links left into old paths, install hooks with no remove hook, tools that drift from the conventions,
+docs written in whatever directory a session happened to start in.
+
+The goal: one place where work is tracked, a development loop where conventions are checked rather
+than remembered, and machines that can be brought in line after big changes without hand repair.
+
+## Files here
+
+| File | What |
+|---|---|
+| `README.md` | this: the threads, their state, and notes for the next agent |
+| `implode-eval.md` | `anfs implode` evaluated; the proposed `ppm doctor [--fix]`, `implode -n`, a remove-symmetry test, a round trip with real packages |
+| `tool-dev-efficiency.md` | why writing an anfs tool costs an agent so much; scaffold (`ppm tool new`), validator (`ppm tool validate`), an `anfs-tools` skill, splitting core AGENTS.md |
+| `tool-compliance-review.md` | auditing the existing tools against the conventions, made cheap by the validator |
+
+## Thread 1 (first): review the chorus format
+
+The person wants to start here. The format is 18 months old, from when they first worked with
+agents; review it before building more on it.
+
+What it is today (`../README.md`):
+
+- `units/<unit>.md`: frontmatter `objective`, `status`; the unit's case, decisions, completion
+  criteria. `units/<unit>/NN-name/plan.md` and `log.md` per plan.
+- `ROADMAP.md`: the master checklist, in order, ticked as plans finish. `BACKLOG.md`: ideas not yet
+  units. `notes/`: evaluations and investigations. `adr/`: decisions, `<package>-NNN-<title>.md`.
+  `reviews/`.
+- stack/obsidian's `chorus` command lists units and plans by their frontmatter; ovm manages the
+  vaults the docs live in.
+- `anfs work` (anfs-dev/dev) runs a job in worktrees of the sources it touches and merges it.
+
+What went wrong in the session that wrote this (2026-12-11), as evidence, not blame:
+
+- The session ran from an unrelated directory, so anfs-dev's instructions were never loaded and
+  three anfs docs were written outside this repo.
+- ADR anfs-001 (shell bands and events) was written and implemented in seven steps with no unit:
+  nothing in `ROADMAP.md` says it exists, what is done or what is left.
+- Every commit went straight onto `main` in the installed source checkouts, which are live on the
+  machine, not through `anfs work` jobs; two parallel agents' commits interleaved in one index.
+- Findings that matter later lived only in the conversation (listed under "Loose ends" below).
+- `ROADMAP.md` and the unit files are long prose; status is easy to let drift.
+
+Questions for the review:
+
+1. What is a unit for, and is the unit/plan/log split still the right grain? Should an ADR always
+   have a unit, or can an ADR's Migration section be the plan?
+2. Where does status live so it cannot drift: frontmatter only, the ROADMAP checklist, or derived
+   (`chorus` reading frontmatter, git log)?
+3. How does a session find the current work without reading ROADMAP.md whole? (A short index, or
+   `chorus` output an agent can read.)
+4. Where do findings go mid-session, cheaply (BACKLOG.md, a unit's log, `anfs report`)?
+5. How does `anfs work` fit: is every change a job, or only multi-repo ones? What stops a session
+   from committing to the live checkouts?
+6. What does an agent read first? (A skill, `docs/AGENTS.md`, a space's CLAUDE.md.)
+
+## Thread 2: make the conventions mechanical ("dev-loop")
+
+A candidate unit, its plans in this order:
+
+1. `ppm doctor [--fix]`: dangling links, links into legacy `~/.local/share/ppm` paths, untracked
+   links into the sources, a real directory where a package declares a directory link, tracked
+   files no package ships, settings files no tool reads. Implode reuses it as its last sweep.
+   (`implode-eval.md`)
+2. `ppm tool new` + `ppm tool validate` + the `anfs-tools` skill (`tool-dev-efficiency.md` P1-P3).
+3. Split core AGENTS.md into `docs/<topic>.md` with an index (P4).
+4. `anfs implode -n`, the remove-symmetry test, the round trip with a user layer and the daily
+   stack packages (`implode-eval.md`).
+5. The compliance review (`tool-compliance-review.md`).
+
+## ADR anfs-001: state at handoff
+
+`adr/anfs-001-shell-bands-and-events.md` (Accepted). Steps 1-5 and 7 committed, on `main`, not
+pushed, in core, stack, runtime, docs, rjayroach, rws. Step 6 (every snippet into a band, rc loops
+bands-only, the pre-commit band check in anfs-dev/dev) was finishing when this was written: check
+`git log` in each source. Step 8, the docs (core AGENTS.md "Shell Integration" and "Callbacks" in
+full, `notes/shell-sort.md` marked adopted), is not started. None of it is pushed.
+
+## Loose ends (move to BACKLOG.md, or the unit that takes them)
+
+- core anfs tests failing before the anfs-001 work: `iso.bats` ("an older release is outdated"),
+  `pcm-local-env.bats` ("a directory with only local.env is no definition"), `runner.bats` ("no test
+  line starts with a bare !": `pins.bats` and `login-shell.bats` have them).
+- runtime (`anfs-io/runtime`) `anfs_emit` -> `anfs_publish` rename is untested: no Go toolchain or
+  nats-server on the machine that made it.
+- This Mac: 190 links into pre-anfs `~/.local/share/ppm/...` paths, 40+ dangling (`~/.claude/*`,
+  `.config/tmuxinator/*`, `.local/bin/anfs-*-manager`); stack/claude blocked by 7 of them. A job
+  for `ppm doctor`.
+- This Mac: stack/obsidian installed at 0.1.0 (predates ovm), so its wsm callback is not
+  registered; a stale `wsm -> core/pvm` callback (`anfs_callback_unregister wsm core/pvm`).
+- This Mac has no anfsd, NATS or UI (`ppm install anfsd`, `pcm up ui`); modern anfs was built and
+  tested on another Mac.
+- avante's key is in the Private 1Password vault, which service accounts cannot read: it resolves
+  only on this Mac, not on remote hosts.
+- In this window a parallel agent's commit (core `3467454`) carried another's `registry.bats`
+  change: between it and `57ed968` that test expects a column the code doesn't have yet.
+
+## Working agreements (for any agent on anfs)
+
+- Work from `~/spaces/anfs-dev`; read its AGENTS.md. Docs go in this repo (`anfs-dev/docs`), code
+  in the sources.
+- Commit only what you changed (`git add <paths>`, never `-a`); never push unless asked. The user
+  tests by hand before a step counts as done.
+- Configs move forward: no history comments ("was", "no longer"), no compatibility shims.
+- Never install software by hand: declare it (`package.yml` `brew:`/`system:`) and `ppm install`.
+- Shell code: zsh and bash 5.2+ (only the bootstrap set is 3.2). Portable snippets in `sh/` use
+  what both shells share (no associative arrays).
+- Core naming: `anfs_<module>_<verb>`. In-shell events: `anfs_on`/`anfs_emit`; cross-process:
+  `anfs_callback_*`; the durable log: `anfs_publish`.
+- Secrets: never print a value; check lengths or `op read ... >/dev/null`. Never read
+  `.env`/`.agent_credentials` files.
+- Tests: `bats <dir> </dev/null`, serially (GNU parallel is not installed).

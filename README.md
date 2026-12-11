@@ -55,6 +55,7 @@ units/<unit>/       its plans (NN-name/plan.md) and logs (log.md)
 notes/              evaluations and one-off investigations
 adr/                architecture decision records, named <package>-NNN-<title>.md
 reviews/            reviews of tools and settings around the toolkit
+dev-process/        how anfs itself is developed: the tracking format, the dev loop (README.md)
 ```
 
 Docs written before the repos merged use old names: see [notes/old-names.md](notes/old-names.md).
