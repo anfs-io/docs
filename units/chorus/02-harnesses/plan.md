@@ -1,6 +1,6 @@
 ---
 plan: chorus/02-harnesses
-status: ready
+status: built
 ---
 
 # Plan 02 — OpenCode and Pi: the same guard and brief in two more harnesses
