@@ -30,6 +30,19 @@ gets a unit.
   records it (the review's projection, `AGENT-NATIVE-REVIEW.md` 4.2), replacing `anfs report
   new`'s STATE write when it runs inside a run. A plan in `units/agents` after 02d.
 
+## chorus
+
+- **An agent's `chorus skip`: refused for now, open** (2026-12-11, chorus 0.1.1). `skip new`
+  refuses with 77 when `CHORUS_AGENT` is set (the adapters set it). Open: whether that is the
+  rule for good, or an agent may ask through the person's inbox (agents/04's approvals) instead
+  of telling the person in the conversation; and that it guards a willing agent only (unsetting
+  the variable gets past it).
+- **`ppm install stack/chorus` says "manages no project" when one is declared** (2026-12-11):
+  `install.sh`'s message is unconditional; it should say so only when `chorus project list` is
+  empty.
+- **Nothing parses a package's `package.yml` before ppm does**: chorus 0.1.0 shipped one that was
+  not YAML (`cd12759`). A check in stack's tests or the validator (dev-process Thread 2).
+
 ## Now units
 
 - pmm out of the default install (pcm stays, for the dashboard): `machine-images` plan 05.
