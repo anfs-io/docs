@@ -1,6 +1,6 @@
 ---
 objective: oh-my-zsh and oh-my-bash are packages of their own, each on its shell's package, so a shell can be installed plain and the framework added or removed on its own
-status: decided 2026-12-11 with the person; plans to write; the first unit chorus manages in use
+status: decided 2026-12-11 with the person; plans 01 and 02 written for review
 ---
 
 # shell-frameworks
@@ -13,17 +13,25 @@ in the doing is the input to chorus's plans 03 and 04.
 
 ## Decisions (with the person, 2026-12-11)
 
-1. **stack/oh-my-zsh** depends on stack/zsh; oh-my-zsh leaves stack/zsh.
+1. **stack/oh-my-zsh** depends on stack/zsh; oh-my-zsh, its plugins and **powerlevel10k** leave
+   stack/zsh for it.
 2. **stack/oh-my-bash** depends on stack/bash, and installs oh-my-bash on the system.
+3. **The frameworks are enhancements, not the base.** Every zsh and bash file anfs ships (the rc
+   files, every package's snippets, the tools' completions) works with no framework installed. What
+   oh-my-zsh gives today that our files rely on (`compinit`, the completions directory, history
+   and shell options, the aliases our files call, a prompt) becomes stack/zsh's own, plainly.
+   Installing a framework adds to that; removing it leaves a working shell.
 
-## Open questions
+## Found (2026-12-11, for the plans)
 
-1. powerlevel10k: with oh-my-zsh (it is loaded as an oh-my-zsh theme here?) or stays in zsh.
-2. Where each framework is cloned (XDG DATA, not `~/.oh-my-zsh`), pinned how (a tag or commit,
-   as ovm pins plugins), and how updates are taken.
-3. What of stack/zsh's `.zshrc` and aliases depends on oh-my-zsh today, and what a plain zsh keeps.
-4. Removing a framework leaves the shell working (the remove-symmetry the dev loop asks for).
+- `PPM_FPATH` is `$XDG_DATA_HOME/omz/custom/completions` (stack/zsh `10-lib/aliases.zsh`); `zcomp`,
+  core's `anfs.zsh` and `ppm.zsh`, and stack/solana write or read it.
+- `.zshrc` sources `$ZSH/oh-my-zsh.sh` before the snippet loop, with 14 OMZ plugins and the p10k
+  theme; the p10k instant prompt is at its top; `30-ui/p10k.zsh` is p10k's config.
+- `30-ui/zsh.zsh`'s `lsar` calls `lsa`, an OMZ alias.
+- stack/bash's `.bashrc` has no framework: bash-completion and the band loop.
 
 ## Plans
 
-To write: `01-oh-my-zsh`, `02-oh-my-bash`.
+1. `01-oh-my-zsh` — plain zsh complete on its own; stack/oh-my-zsh with p10k.
+2. `02-oh-my-bash` — stack/oh-my-bash on a bash that already stands alone.
