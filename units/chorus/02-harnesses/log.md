@@ -252,3 +252,23 @@ Run in `~/work/chorus-harnesses/stack`, serially, stdin from `/dev/null`, each t
 3. **`MultiEdit`** (from 01): still in Claude Code's matcher; OpenCode has no `multiedit` either.
 4. **A harness installed after chorus** still needs `chorus hooks install` by hand (01's open
    question 2, BACKLOG).
+
+## Merged, installed, and checked for real (2026-12-11, by Claude at the person's request)
+
+- Fast-forwarded: stack `21a996b`, docs `d696e19`. `ppm install -f stack/opencode` (the dangling
+  pre-anfs `opencode.toml` moved aside), `ppm install stack/pi`, `ppm install stack/chorus` (0.2.0):
+  `chorus hooks status` says all three `ok`.
+- **mise installed the latest harnesses: OpenCode 2.5.1 and Pi 1.9.0**, not the 1.18.32 and 1.4.0
+  the adapters were written against (`stack/opencode` and `stack/pi` pin `latest`).
+- **OpenCode: the guard does not work.** `opencode run` from `~/Downloads` wrote a file into core's
+  live checkout (removed at once; core clean). Its log: `failed to load plugin ... Plugin must
+  export a default definition with an id and an effect or setup function`. OpenCode 2.x has a new
+  plugin API; a plugin that fails to load is a warning in OpenCode's log and nothing else, so
+  chorus failed open and `hooks status` still said `ok`.
+- **Pi: not checked.** No model answers on this Mac: the default provider (nvidia) is
+  `not_ready`, omlx's server refuses connections. Pi 1.9.0's `docs/extensions.md` is about eight
+  times 1.4.0's: its API has likely moved too.
+- Findings: (1) the harnesses' versions are not pinned, and the adapters target an API, so they
+  need a version they are known to work with; (2) `hooks status` checks the link, not that the
+  harness loads the adapter: a load failure must be visible to the person.
+- Follow-up: `02b`, the adapters on the installed versions (OpenCode 2.5.1, Pi 1.9.0).
