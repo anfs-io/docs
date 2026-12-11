@@ -129,7 +129,7 @@ or a non-object refused). Handlers:
   its first edit). Warn: allow, the message as additional context. Not governed: exit 0 at once.
 
 The hook reads the JSON with bash patterns, as wsm.d/claude/hook does (no jq). Bash commands are
-not inspected: a shell `git commit` on main is the git backstop's.
+not inspected: a shell `git commit` on main is not checked in this plan.
 
 The exact hook output fields (`hookSpecificOutput.permissionDecision`, `additionalContext`) are
 checked against Claude Code's hooks documentation of the day before they are written, and the
