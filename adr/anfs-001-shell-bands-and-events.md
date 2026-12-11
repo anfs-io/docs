@@ -160,7 +160,9 @@ listener's `$1` branch, and nothing in steps 1-6 needs it.
 Each step is its own commit and leaves a working shell.
 
 1. **rc loops accept bands**: stack/zsh `.zshrc` and `zsrc`, stack/bash `.bashrc` load
-   `*.sh` and `*/*.sh` (both shapes) in the order of `shell-sort.md` §5.1.
+   both shapes. Within a tier: `00-env/`, `10-lib/`, then top-level files (standing in for
+   `20-tools/` until they move), then the other bands. Top-level first would load unmigrated
+   snippets that call `zcomp` before `10-lib/` defines it.
 2. **`anfs_emit` becomes `anfs_publish`** in core and its callers (lease, report, sources, ppm's
    installer, wsm and stack/claude tests, runtime's README and e2e), so the name is free.
 3. **`10-lib`**: core/anfs `anfs-events.sh` with bats tests under bash and zsh; stack/zsh's

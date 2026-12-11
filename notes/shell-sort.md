@@ -336,7 +336,9 @@ Mechanical and incremental. Each step is a `git mv` in a package repo followed b
    The guard is about a *missing package*, not a bad order, so it should stay. Update the
    comments, which currently justify it by ordering.
 
-Nothing in steps 1–4 is breaking; a half-migrated tree loads correctly.
+Nothing in steps 1–4 is breaking, provided the transitional rc loads `00-env/` and `10-lib/`
+before the tier's top-level files: those still call `zcomp` at load time. ADR anfs-001 adopts this
+note; its Migration step 1 gives the order.
 
 ---
 
