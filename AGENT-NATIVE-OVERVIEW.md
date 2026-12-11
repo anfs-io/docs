@@ -21,7 +21,7 @@ A one-page map of the agents work, written 2026-10-24. It summarizes [AGENT-NATI
 
 | Piece | What | Status |
 |---|---|---|
-| 01 events | space ids, `anfs_emit`, the JSONL log, `wsm/anfs events ls`, `report.filed/closed` | merged |
+| 01 events | space ids, `anfs_publish`, the JSONL log, `wsm/anfs events ls`, `report.filed/closed` | merged |
 | 02a bus | `core/nats`, `anfsd` shipper, `anfs bus`, `report wait` on events | merged |
 | 02b dispatch | `agents:`, `dispatch:`, `access:` in `space.yml`; runs in `anfs work` jobs; `run.*`; report sink | merged |
 | 02c podman | `podman events` → `container.*`, `pod.*` | merged |
@@ -166,7 +166,7 @@ Integration levels: **wrapped** (unaware of the bus; its package adds hooks that
 
 ### anfs tools
 
-Bash tools emit through `lib/anfs/events.sh` (`anfs_emit`): one appended line, no client.
+Bash tools publish through `lib/anfs/events.sh` (`anfs_publish`): one appended line, no client.
 
 - `anfs report new` in cnfs files into anfs-dev: `report.filed` in anfs-dev's scope, actor cnfs's agent. `anfs report close` emits `report.closed`.
 - `anfs src update` emits `source.updated`; anfs-ui refreshes its sources list once, and dispatch reloads its rules.
