@@ -1,6 +1,6 @@
 ---
 objective: Chorus is an agent-first project manager — a bridge between wherever a project's work is written down and the agents doing it — so an agent that touches a managed project, from any directory and in any harness, knows it is managed and works its way
-status: 01 merged and installed 2026-12-11; 02 ready
+status: 01 and 02 merged and installed 2026-12-11; 03 next
 ---
 
 # chorus

@@ -528,3 +528,13 @@ Run in `~/work/chorus-02b/stack`, serially, stdin from `/dev/null`, Node v26.12.
 and `pi ok 1.9.0`, both `loaded: active` (the probe starts OpenCode's service if it isn't
 running). Then 02's verification on core's live checkout, with OpenCode only (Pi has no model
 here): blocked from `~/Downloads`, through on a worktree branch, the brief in context, skip 77.
+
+## 02b merged and installed (2026-12-11, by Claude at the person's request)
+
+- Fast-forwarded: stack `faa8341` (chorus 0.2.1), docs `cae997a`; `ppm install stack/chorus`.
+  `chorus hooks status --probe` (after `opencode service restart`): all three `ok`, OpenCode 2.5.1
+  and Pi 1.9.0 inside their tested ranges.
+- Real OpenCode 2.5.1 from `~/Downloads`, asked to write into core's live checkout: blocked, the
+  reason and the brief quoted back; nothing written, core clean.
+- Pi on this Mac with a real model: still not checked (no provider answers). Pinning stack/opencode
+  (2.5) and stack/pi (1.9) is recommended above; the person decides.

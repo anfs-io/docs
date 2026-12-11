@@ -18,7 +18,7 @@ table below it says what each unit is; the plans say how.
       agent-first project manager in `stack/chorus`, outside the projects it manages
   - [x] `chorus/01-guard` — merged and installed 2026-12-11 (see `log.md`): projects, `chorus check`/`brief`/`skip`, the Claude
         Code adapter, the skill, chorus out of obsidian (git hooks: 03)
-  - [ ] `chorus/02-harnesses` — ready 2026-12-11: the OpenCode and Pi adapters
+  - [x] `chorus/02-harnesses` — merged and installed 2026-12-11 (with 02b, see `log.md`): the OpenCode and Pi adapters
   - [ ] `03-status`, `04-next-and-note`, `05-sources`, `06-jobs`, `07-statusline`
 
 ### Then: tooling
