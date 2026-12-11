@@ -1,6 +1,6 @@
 ---
 objective: Chorus is an agent-first project manager — a bridge between wherever a project's work is written down and the agents doing it — so an agent that touches a managed project, from any directory and in any harness, knows it is managed and works its way
-status: 01 and 02 merged and installed 2026-12-11; 03 next
+status: 01 and 02 merged 2026-12-11; paused while chorus is used on shell-frameworks and docs-cleanup
 ---
 
 # chorus
@@ -60,6 +60,17 @@ Agent-first means three things the others are not:
 9. **Protection is by the path changed**, not the directory a session started in: the session of
    2026-12-11 that started in an unrelated directory would have been stopped at its first edit.
 
+10. **Two things, one tool** (2026-12-11, after 02). (a) **It manages the harnesses and agents**
+    installed on the machine, not orchestrating them: which there are, their versions, whether
+    chorus's own pieces load (`chorus hooks status --probe`). It relies on each harness's package
+    to make the harness manageable: a drop-in contract (`units/harnesses.md`) that any package
+    can drop files into, chorus being one such package and the person's own layer another. (b) **It
+    brings project management** (units, plans, the guard, the brief) into every installed harness
+    through those drop-ins.
+11. **Harness versions are pinned to a major** (2026-12-11): stack/opencode `2`, stack/pi `1`
+    (mise resolves the latest of the major). An adapter declares the range it was tested with;
+    `hooks status` says `untested` outside it.
+
 ## The review's six questions, as they stand
 
 | # | Question | Answer |
@@ -86,9 +97,11 @@ In order:
 5. `05-sources` — the source interface written down from what 01–04 needed; the default format
    specified as one source; a second (GitHub issues or an ovm vault) to prove the interface.
 6. `06-jobs` — worktrees as a project's option (decision 8); `anfs work` onto it, or not.
-7. `07-statusline` — the active plan, or "no plan", on the person's screen; Claude Code has one
-   status line (stack/claude's): a segment composed into it, or stack/claude's line calling
-   other tools' segments.
+7. `07-statusline` — the active plan, or "no plan", on the person's screen: one file dropped into
+   each harness's status line drop-in (`units/harnesses.md`), after that unit.
+
+Chorus's own adapters move onto the drop-ins when `units/harnesses.md` provides them; its
+`settings.json` merging moves to stack/claude.
 
 ## Open questions
 

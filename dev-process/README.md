@@ -96,6 +96,11 @@ anfs-dev.
   Code has one (stack/claude's): a `chorus statusline` segment composed into it, or stack/claude's
   line calling segments of other tools.
 
+- **Two things, one tool** (2026-12-11, after plan 02): chorus manages the installed harnesses
+  (not orchestrating them) through a drop-in contract each harness's package provides
+  (`units/harnesses.md`), and brings project management into each of them through it. Chorus is
+  then paused and used: `units/shell-frameworks.md`, then `units/docs-cleanup.md`.
+
 Open beside the six questions below: where chorus ends and anfs's agent layer (dispatch, inbox,
 approvals, coordinator) begins (proposed: anfs runs agents, chorus says what work exists and its
 state; neither depends on the other); and why not GitHub issues (proposed: plans are long design

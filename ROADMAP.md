@@ -20,6 +20,17 @@ table below it says what each unit is; the plans say how.
         Code adapter, the skill, chorus out of obsidian (git hooks: 03)
   - [x] `chorus/02-harnesses` — merged and installed 2026-12-11 (with 02b, see `log.md`): the OpenCode and Pi adapters
   - [ ] `03-status`, `04-next-and-note`, `05-sources`, `06-jobs`, `07-statusline`
+  - Paused 2026-12-11 after 02: chorus is used on the next two units first; what goes wrong
+    there shapes 03 and 04
+- [x] stack/opencode and stack/pi pinned to their majors (2, 1); pi's `ANTHROPIC_API_KEY` from fnox
+      (rjayroach/pi's `pi.toml`, the item avante uses) (2026-12-11). Pi's default provider is set
+      after the person's first 1Password approval
+- [ ] `shell-frameworks` (`units/shell-frameworks.md`): stack/oh-my-zsh out of stack/zsh,
+      stack/oh-my-bash on stack/bash; the first unit chorus manages in use
+- [ ] `docs-cleanup` (`units/docs-cleanup.md`): anfs-dev's docs true again, the untracked work
+      since 2026-10-24 brought in
+- [ ] `harnesses` (`units/harnesses.md`): drop-in instructions, hooks and status line per harness,
+      owned by each harness's package; chorus/07 after it
 
 ### Then: tooling
 
