@@ -1,6 +1,6 @@
 ---
 objective: Chorus is an agent-first project manager — a bridge between wherever a project's work is written down and the agents doing it — so an agent that touches a managed project, from any directory and in any harness, knows it is managed and works its way
-status: 01 merged and installed 2026-12-11; 02 next
+status: 01 merged and installed 2026-12-11; 02 ready
 ---
 
 # chorus
@@ -78,8 +78,8 @@ In order:
 1. `01-guard` — `stack/chorus`; the project config; `chorus check` and `chorus brief`; `chorus
    skip`; the Claude Code adapter; the git backstop; the skill. The guard needs no status: it
    rules on git alone (the governed repo, its branch). No git hook: that comes with 03.
-2. `02-harnesses` — the OpenCode and Pi adapters; the pointer in each harness's user
-   instructions.
+2. `02-harnesses` — the OpenCode and Pi adapters. (The pointer in each harness's user
+   instructions was dropped: the brief at session start does that job.)
 3. `03-status` — status that cannot drift (question 2), on the default source; the git
    pre-commit backstop (moved here from 01, 2026-12-11).
 4. `04-next-and-note` — `chorus next`, `chorus note`.
