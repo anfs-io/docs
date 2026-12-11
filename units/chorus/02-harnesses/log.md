@@ -272,3 +272,259 @@ Run in `~/work/chorus-harnesses/stack`, serially, stdin from `/dev/null`, each t
   need a version they are known to work with; (2) `hooks status` checks the link, not that the
   harness loads the adapter: a load failure must be visible to the person.
 - Follow-up: `02b`, the adapters on the installed versions (OpenCode 2.5.1, Pi 1.9.0).
+
+## 02b: the adapters on OpenCode 2.5.1 and Pi 1.9.0
+
+Done 2026-12-11 by Claude, on branch `chorus-02b` (stack `faa8341`, chorus 0.2.1), against the
+harnesses installed on this Mac: OpenCode 2.5.1 (`~/.local/share/mise/installs/opencode/2.5.1`)
+and Pi 1.9.0 (`.../pi/1.9.0`).
+
+### API sources checked (2026-12-11)
+
+- **OpenCode**
+  - https://opencode.ai/docs/plugins/: global plugins are auto-discovered from
+    `~/.config/opencode/plugins/`, which loads direct `.ts` and `.js` files there. Unchanged, so
+    the link stays.
+  - https://opencode.ai/docs/build/plugins: `export default Plugin.define({id, setup(ctx)})`
+    from `@opencode/plugin`.
+  - https://opencode.ai/docs/build/plugins/migrate-v1: the v1-to-v2 hook map.
+    - `tool.execute.before` becomes `ctx.tool.hook("execute.before")`, which blocks by throwing.
+    - `shell.env` becomes `ctx.shell.hook("create.before")`, with `event.env`.
+    - `experimental.chat.system.transform` becomes `ctx.session.hook("context")`, by pushing
+      `{type: "text", text}` onto `event.system`.
+    - v1's `directory` is `ctx.location.directory`: "where the plugin instance loaded, not every
+      session".
+  - **The npm package is `@opencode/plugin`, not `@opencode-ai/plugin`.** `@opencode-ai/plugin`
+    stops at 1.19.6 and has no 2.5.1. `npm pack @opencode/plugin@2.5.1`, with
+    `@opencode/schema`, `@opencode/ai` and `@opencode/client` 2.5.1, was unpacked in a fresh
+    directory under `$TMPDIR`; nothing was installed. What the types say:
+    - `Plugin {id, setup(ctx) => Cleanup | void}` and `define` (the identity);
+    - `ToolHooks["execute.before"]`: `{tool, sessionID, id, input, codemode, ...}`;
+    - `execute.after`: `status`, then `result {output?, content?, metadata?}`;
+    - `ShellCreateBefore.env`;
+    - `SessionContext.system: SystemPart[]`, where `SystemPart` is `{type: "text", text,
+      cache?, metadata?}`;
+    - a session's `Session.Info.location.directory`.
+  - **Strings from the 2.5.1 binary.**
+    - The loader's schema is `default: {id, effect} | {id, setup}`.
+    - The built-in tools are `opencode.tool.edit` (`path`, `oldString`, `newString`),
+      `opencode.tool.write` (`path`, `content`) and `opencode.tool.patch` (`patchText`). There
+      is no `multiedit`.
+    - The aliases are `apply_patch`→`patch`, `bash`→`shell` and `task`→`subagent`.
+    - There is a `cd` tool.
+    - `execute.after` hands `result` back to the runner when the hook replaces it.
+- **Pi**
+  - `docs/extensions.md` of 1.9.0 (3394 lines; 1.4.0's had 400) and `docs/codemode.md`.
+  - `CHANGELOG.md` 1.5.0–1.9.0: its "Breaking Changes" sections. None touches the factory,
+    `before_agent_start`, `tool_call`, `tool_result` or the bash environment.
+  - `examples/extensions/protected-paths.ts`.
+  - The types and JS of `npm pack @earendil-works/pi-coding-agent@1.9.0`. The install is a
+    compiled binary with no `.d.ts`.
+  - In those types, `ToolCallEvent` for `write`/`edit` has `input.path`, and
+    `ToolCallEventBase.parentToolCallId` is set for a codemode script's calls.
+  - `utils/shell.js`'s `getShellEnv()` spreads `process.env` at each call, and `path-utils`
+    strips a leading `@`.
+
+### What changed (stack `faa8341`)
+
+- **OpenCode plugin, ported.** The one export is `{id: "chorus", setup}`. `@opencode/plugin` is
+  imported for types only, so the module needs nothing at run time. `setup(ctx)` registers:
+  - `session.hook("context")`: the brief as a text part, once per session;
+  - `tool.hook("execute.before")`: `edit` and `write` `input.path`, plus 1.x's `filePath` and
+    `multiedit`; `patch` and `apply_patch` `input.patchText`. It throws to block.
+  - `tool.hook("execute.after")`: notes added as a content part. A string `content`, or one
+    made from `output`, is handled too.
+  - `shell.hook("create.before")`.
+
+  The session's directory is `ctx.session.get({sessionID}).location.directory`, else
+  `ctx.location.directory`. It is looked up only for a relative path, or for the brief when
+  chorus has a project.
+- **Pi extension.** Its handlers are unchanged. Header comments now list the 1.9.0 sources and
+  note that codemode's calls are checked.
+- **Each adapter declares the versions it was tested with**, as a line
+  `const TESTED = "<range>";`: OpenCode `>=2.5.1 <2.6.0`, Pi `>=1.9.0 <1.10.0`. Claude Code's
+  adapter declares none: see deviations.
+- **`chorus hooks status`**
+  - New columns `VERSION` (the harness's `--version`, first `x.y.z`, 10 s limit) and `TESTED`.
+  - `untested` when a readable version is outside the range. A warning on stderr names both
+    versions.
+  - `--probe`, opt-in, asks the harness whether it loads the adapter:
+    - OpenCode: `opencode api GET "/api/plugin?location[directory]=$HOME"`. Our link's entries
+      are checked; any one not `active` means `failed`, with `state.error`. It retries up to 5
+      times, 1 s apart, while a just-started service hasn't listed it yet.
+    - Pi: `pi --offline -ne -e <link> --list-models`. A
+      `Failed to load extension "<path>": <why>` line on stderr means `failed`.
+  - `--json` adds `version`, `tested`, `loaded`, `error`.
+- **README.** New section: what `ok` proves (the link is in place, for a tested version), what
+  it doesn't (that the harness loads it), what `--probe` does and costs, and that neither
+  proves the handlers' behaviour. The OpenCode and Pi sections are updated. AGENTS.md's row for
+  `hooks status --json` is updated. Version 0.2.1.
+
+### The real OpenCode runs
+
+Setup:
+- A temp `HOME` (`$TMPDIR/chorus02b.WWwy/home`) with every `XDG_*` inside it, and
+  `XDG_DATA_DIRS` unset.
+- `PATH`: the temp `~/bin` (a link to the 2.5.1 binary), the worktree's `chorus`, git, yq, jq and
+  the system's.
+- Repos `~/repo` and `~/docs` on `main`, and `chorus project add demo --source ~/docs --repo
+  ~/repo` run with the worktree's `chorus`.
+- The plugin linked as the temp `~/.config/opencode/plugins/chorus.ts`, to the worktree's file.
+- Nothing was copied from the real `~/.config/opencode` or `~/.local/share/opencode`: OpenCode's
+  default free model answered with no config or credentials.
+- `opencode run --auto --format json "..." </dev/null`. OpenCode 2 runs a background service
+  (`opencode serve --service`, registered under `XDG_STATE_HOME`). The temp one ran with the
+  temp `HOME`/`XDG_*` (checked with `ps -E`) and was stopped at the end. No other OpenCode
+  process was running.
+
+| Run | Started in | Asked | Showed |
+| --- | --- | --- | --- |
+| log | | | `loading plugin id=.../plugins/chorus.ts`, no `failed to load plugin`; `GET /api/plugin`: `{"id":"chorus","source":{"type":"local",...},"state":{"status":"active"}}` |
+| 1 | `~/repo` (main) | write `hello.txt` (it used the absolute path) | `write` failed with chorus's reason and the brief as the tool error; the model quoted it; nothing written. Before writing, it had called `skill {id: "chorus"}` (the brief's "Load the chorus skill") |
+| 2 | `~/repo` | without tools, quote any `chorus: this is project` line in your context | quoted the whole brief: it is in the system prompt |
+| 3 | `~/repo-feat` (worktree, branch `feat`) | write `hello.txt` (relative) | `completed`; the file is there |
+| 4 | `~/repo` | write `notes.txt`, relative | blocked: `.../home/repo/notes.txt is on the default branch` (the relative path joined to the session's directory) |
+| 5 | `~/repo` | run `chorus skip ...` | the model refused to run it, citing the brief ("`chorus skip` is reserved for the person"): the brief working, not a test of the environment |
+| 6 | `~/elsewhere` (no project) | run `echo AGENT=$CHORUS_AGENT; chorus skip --project demo "guard test"; echo EXIT=$?`; and is a `chorus: this is project` line in your prompt? | the `shell` tool's output: `AGENT=opencode`, chorus's refusal, `EXIT=77`; no skip recorded; "NO": no brief outside a project |
+| 7 | `~/repo`, project at level `warn` | write `warned.txt` | `completed`; the tool's content parts were `Created file successfully` plus chorus's warning and brief; the model relayed the warning |
+
+Load-failure check: 0.2.0's plugin put beside ours as `plugins/old-chorus.ts` was listed by
+`GET /api/plugin` as `{"state":{"status":"failed","error":"Plugin must export a default
+definition with an id and an effect or setup function."}}`. That is 02's failure, and `--probe`
+reads it.
+
+`chorus hooks status --probe` in that HOME (fake ppm trackers for stack/opencode and stack/pi):
+- With 0.2.1: `opencode ok 2.5.1 >=2.5.1 <2.6.0` and `pi ok 1.9.0 ...`, both `loaded: active`,
+  in 0.7 s.
+- With 0.2.0's plugin in place and the service stopped first: `opencode failed`, plus the
+  warning `opencode does not load chorus's adapter: Plugin must export a default definition...`,
+  in 2.0 s.
+- With a broken Pi file: `pi failed: "...extensions/chorus.ts": Extension does not export a valid
+  factory function`.
+- With a stub `opencode` saying 2.6.0: `opencode untested 2.6.0 >=2.5.1 <2.6.0` and the warning.
+- The worktree files were restored, checked with `cmp`.
+
+### Pi: what was proven, and what was not
+
+No model provider answers on this Mac, so Pi was proven two ways:
+
+1. **Loading, without a model.** `pi --offline -ne -e <file> --list-models` (temp HOME,
+   `PI_CODING_AGENT_DIR` inside it) printed
+   `Failed to load extension "...": Failed to load extension: broken on purpose` for a factory
+   that throws, and `Extension does not export a valid factory function` for a module without
+   one. For chorus's extension it printed no such line. That takes 0.25 s; on its first run it
+   created `auth.json` and `models-store.json` in the temp `.pi/agent`.
+2. **A real Pi 1.9.0 session driven by a scripted model.** A local fake OpenAI-compatible server
+   (a Node script in the session's scratchpad, not in the repo) was registered in the temp
+   `models.json` as provider `fake` (`openai-completions`, `http://127.0.0.1:18471/v1`). On a
+   user turn it returns one scripted tool call; after a tool result it replies
+   `TOOL RESULT: <the result's text>`, and it logs each request body. The extension was found by
+   discovery (the temp `~/.pi/agent/extensions/chorus.ts` link, no `-e`), and each run was
+   `pi --offline --model fake/fake -p "go"`.
+   - `write {path: "pi-hello.txt"}` in `~/repo` (main): blocked. The tool result was chorus's
+     reason (`.../home/repo/pi-hello.txt`: relative, joined to the cwd) and the brief; nothing
+     written.
+   - The system prompt Pi sent carried `<chorus>` + the brief + `</chorus>` after `<cwd>`.
+     There was no `<chorus>` section from `~/elsewhere`.
+   - The same write in `~/repo-feat` (branch): `Successfully wrote to pi-hello.txt`.
+   - `bash` from `~/elsewhere`: `AGENT=pi`, chorus's refusal, `EXIT=77`; no skip recorded.
+   - Level `warn`: `Successfully wrote to pi-warned.txt` followed by chorus's warning and brief
+     in the result.
+
+**Not verified for Pi:**
+- That a real model reads and obeys the brief and the block reason. The scripted model only
+  echoes them, though they are the text Pi sent.
+- `ctx.ui.notify` in the TUI: `-p` has no UI.
+- The `edit` tool in a real session (the Node harness covers it).
+- A codemode script's nested write (`parentToolCallId`; the Node harness covers it, Pi's codemode
+  was not enabled).
+- Interactive mode.
+- Pi's handling of a `tool_call` handler that throws: the adapter never throws.
+
+### Tests
+
+Run in `~/work/chorus-02b/stack`, serially, stdin from `/dev/null`, Node v26.12.0:
+
+| Suite | Result | Time |
+| --- | --- | --- |
+| `timeout 300 bats packages/chorus/tests` | 81/81 ok | 40 s |
+| `timeout 300 bats packages/obsidian/tests` | 101/101 ok | 80 s |
+
+- `opencode.bats` (9): `adapter.mjs` now fakes OpenCode 2's context: `ctx.location`,
+  `ctx.session.get` and the `hook` of session, tool and shell. It covers:
+  - the definition's shape (only `default`, keys `id`,`setup`), the four hooks, and the
+    `TESTED` line;
+  - `path`, plus 1.x's `filePath`;
+  - a relative path joined to the session's directory over the plugin's, both ways;
+  - `patch` and `apply_patch`;
+  - the brief from the session's directory;
+  - `shell` not checked;
+  - the rest as 02's.
+- `pi.bats` (10): a codemode nested call (`t1/1`, `parentToolCallId`) blocked and warned like
+  any other, and the `TESTED` line.
+- `hooks.bats` (10): the new columns. With stub `opencode`/`pi` on PATH:
+  - inside the range: `ok`; outside: `untested`, with both versions in the warning and in
+    `--json`;
+  - `2.5.10` and `1.9.12` count as inside (a numeric comparison);
+  - an unreadable version: `ok`; a refused link stays `refused`;
+  - `--probe`: `ok`/`active` with the exact harness commands recorded; no harness is called
+    without `--probe`; `failed` with each harness's reason, including OpenCode's
+    active-plus-failed pair.
+- `claude.bats`: the new columns in one status line.
+- `bash -n chorus`; `yq` reads `version: 0.2.1`.
+
+### Deviations
+
+1. **The npm package is `@opencode/plugin`**, not the `@opencode-ai/plugin` named in the job:
+   the latter has no 2.x. The 2.5.1 types come from `@opencode/plugin@2.5.1`.
+2. **Probing the harness is opt-in (`hooks status --probe`)**, not the default.
+   - OpenCode's check needs its background service, and `opencode api` starts one when none is
+     running: a lasting process in the person's real HOME.
+   - Pi's check writes its `auth.json`/`models-store.json` on a first run.
+   - The default is the version check, which is cheap and has no side effects beyond OpenCode
+     writing a `cli starting` line to its own log for `--version`.
+3. **The OpenCode probe has a limit.** A service that is already running keeps a plugin it loaded
+   before when the file changes in place, and lists it `active` (seen: 0.2.0's file swapped in
+   under a running service still showed `active` and no failure). It is right on a fresh service,
+   which is the upgrade case (a new binary replaces the service). The README says to run
+   `opencode service restart` after an adapter changes.
+4. **Claude Code's adapter declares no tested range.** 01's log does not record the Claude Code
+   version it was checked with (installed now: 2.1.340), and a range not tested would be false.
+   Its `VERSION`/`TESTED` show `-` and it is never `untested`.
+5. **The OpenCode adapter reads the session's directory from `ctx.session.get`**, beyond the
+   plan's "the session's directory". `ctx.location` is where the plugin instance loaded, and
+   OpenCode 2 has a `cd` tool.
+6. **Pi was driven by a scripted model**, beyond the "Node test harness" the job asked for: a
+   real Pi process, but not a real model.
+
+### Open questions
+
+1. **Should stack/opencode and stack/pi pin harness versions?** Both have `latest` in their
+   mise `conf.d`, which is how 2.5.1 and 1.9.0 arrived under adapters written for 1.18.32 and
+   1.4.0. Recommended:
+   - Pin each to the minor the adapter's `TESTED` names: `opencode = "2.5"` and `pi = "1.9"`.
+     mise takes the latest patch of that minor.
+   - Move a pin only together with a chorus release whose `TESTED` covers the new minor, the
+     same way `TESTED` is bumped after real sessions.
+   - OpenCode first: its plugin API broke between majors, and its 2.x API is still marked
+     experimental in places.
+   - Pi's events were stable across 1.4–1.9, so a pin there is cheaper insurance than a need.
+
+   The alternative, leaving `latest` and relying on `hooks status`'s `untested`, only works if
+   someone runs `hooks status`. The packages were not changed.
+2. **Should `hooks status` (or anfsd) probe on its own schedule**, e.g. after `ppm install` of a
+   harness, so a load failure surfaces without the person asking?
+3. **A wider `TESTED` range**, for example the whole 2.x for OpenCode: only after real sessions on
+   a later minor. Who reruns them when the pin moves (the 02b recipe: temp HOME, `opencode run`,
+   the scripted Pi model)?
+4. **The Claude Code adapter's range**: record the version at the next real check, then add it.
+5. 02's open questions 2–4 (the person's skip inside a harness's shell, `MultiEdit`, a harness
+   installed after chorus) still stand. 02's question 1 (OpenCode's plugin API moving) is
+   answered by this port.
+
+### After the merge
+
+`ppm install stack/chorus` (0.2.1), then `chorus hooks status --probe`. Expect `opencode ok 2.5.1`
+and `pi ok 1.9.0`, both `loaded: active` (the probe starts OpenCode's service if it isn't
+running). Then 02's verification on core's live checkout, with OpenCode only (Pi has no model
+here): blocked from `~/Downloads`, through on a worktree branch, the brief in context, skip 77.
