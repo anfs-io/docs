@@ -79,7 +79,8 @@ anfs-dev.
   as that project's config. Open.
 - **The starting point:** `chorus` today is bash in `stack/packages/obsidian` (`ls`, `show`
   frontmatter, `tests/chorus.bats`); the Ruby chorus is deprecated. It leaves obsidian for its
-  own package or repo.
+  own package: **`stack/chorus`** (decided 2026-12-11, to keep it simple; no package requires it),
+  `chorus` in `~/.local/bin`.
 
 Open beside the six questions below: where chorus ends and anfs's agent layer (dispatch, inbox,
 approvals, coordinator) begins (proposed: anfs runs agents, chorus says what work exists and its
