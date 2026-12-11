@@ -69,7 +69,7 @@ anfs_on   --list [event]             # what is registered, for debugging
 
 - **Event names** are `<tool>.<event>`, in the event log's style (`package.installed`):
   `<verb>ing` fires before the action, `<verb>ed` after it (Rails' `before_`/`after_`).
-  `ssh.connecting`, `ssh.connected`, `fnox.loaded`.
+  `ssh.connecting`, `ssh.disconnected`, `fnox.loaded`.
 - **Before-events can change or stop the action.** A handler runs in the firing function's scope,
   so it can append to that function's local variables (dynamic scope, which bash and zsh both
   have; `arr+=(x)` and `"${arr[@]}"` work in both). A non-zero return from a handler of a
@@ -110,11 +110,11 @@ listener's `$1` branch, and nothing in steps 1-6 needs it.
 ### 4. First users
 
 - **ssh** (stack/ssh): `ssh()` moves to `sh/20-tools/ssh.sh`, portable; it fires
-  `ssh.connecting "$@"` (handlers append to `ssh_opts`, `ssh_env`) and `ssh.connected` (replaces
+  `ssh.connecting "$@"` (handlers append to `ssh_opts`, `ssh_env`) and `ssh.disconnected` (replaces
   the `ssh_cleanup` list). It still chains to an `ssh` defined before it (Ghostty's).
   `ssh_register` is removed.
 - **op** (stack/op): `_op_ssh_hook` registers with `anfs_on ssh.connecting`; ghostty's hook and
-  restore with `ssh.connecting` / `ssh.connected`. bash gets ssh hooks for the first time.
+  restore with `ssh.connecting` / `ssh.disconnected`. bash gets ssh hooks for the first time.
 - **fnox** (stack/fnox), the secrets owner:
   - package secrets live in `~/.config/fnox/<package>.toml` (`git.toml`, `nvim.toml`), shipped by
     the user's layer of that package: values (references), with `env = "exec"` so the shell hook
