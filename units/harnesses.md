@@ -43,6 +43,10 @@ stack/claude. A third owner means a third merger, and the status line cannot be 
 3. Where the drop-in directories live: `~/.config/<harness>/<kind>.d/` (XDG, ours) or beside the
    harness's own (`~/.claude/claude.d/`).
 
+4. herdr's integrations (`herdr integration install`) write into the same places (Claude Code's
+   `settings.json` and `hooks/`, OpenCode's `plugins/`, Pi's `extensions/`): the contract has to
+   admit a tool that installs itself, through its package (`notes/herdr-eval.md`).
+
 ## Plans
 
 To write, in order: `01-claude` (instructions, settings, status line; stack/chorus and

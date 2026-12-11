@@ -100,6 +100,9 @@ In order:
 7. `07-statusline` — the active plan, or "no plan", on the person's screen: one file dropped into
    each harness's status line drop-in (`units/harnesses.md`), after that unit.
 
+herdr (`notes/herdr-eval.md`, 2026-12-11): its sidebar is a second place for 07's line, per
+workspace, and a herdr workspace with its worktrees is close to 06's job.
+
 Chorus's own adapters move onto the drop-ins when `units/harnesses.md` provides them; its
 `settings.json` merging moves to stack/claude.
 
