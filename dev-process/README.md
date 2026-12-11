@@ -51,6 +51,46 @@ What went wrong in the session that wrote this (2026-12-11), as evidence, not bl
 - Findings that matter later lived only in the conversation (listed under "Loose ends" below).
 - `ROADMAP.md` and the unit files are long prose; status is easy to let drift.
 
+### Direction (2026-12-11, with the person; not yet decided in detail)
+
+The review turned into this: **chorus becomes its own tool, an agent-first project manager**, as
+Jira or GitHub issues are for people, built from skills and hooks for agents. Not a format inside
+anfs-dev.
+
+- **Outside the projects it manages.** A project never depends on chorus and does not know it is
+  managed: no chorus file in a code repo, no `chorus:` key in `space.yml` (other tools may manage
+  spaces too). What chorus knows of a project is in chorus's own config (e.g.
+  `~/.config/chorus/projects/<name>.yml`): where its tracker is, which code paths it governs, how
+  strict to be (`warn` or `block`).
+- **The tracker is git and markdown**, as `anfs-io/docs` already is for anfs: a project ~ the
+  tracker repo plus the code it governs, epic ~ unit, issue ~ plan, workflow state ~ the plan's
+  `status:`, comments ~ the log, Jira's dev panel ~ which branch or job carries a plan.
+- **Any kind of project**: a Ruby engine, a bash tool held to anfs's conventions, anfs core.
+  Language and toolkit agnostic.
+- **The point is the agent's awareness.** Whatever directory a session starts in, when it touches
+  a governed path the agent knows chorus manages that project and works its way: a user-scope
+  hook asks `chorus check <path>` (by the path changed, not the starting directory), a skill
+  carries the method, a git hook is the backstop; a status line shows the person the active plan
+  or "no plan"; a logged way out (`chorus skip "<reason>"`) instead of turning it off.
+- **Worktrees are an option per project**, in the project's chorus config: this project works in
+  jobs of worktrees, that one does not. `anfs work`'s general half (worktrees of several repos on
+  one branch, `.job.yml`, list/show/remove refusing unmerged work) may move up into chorus; its
+  anfs half (source aliases, pmm sockets and ssh ports, `ANFS_WORK`) stays anfs-dev's, supplied
+  as that project's config. Open.
+- **The starting point:** `chorus` today is bash in `stack/packages/obsidian` (`ls`, `show`
+  frontmatter, `tests/chorus.bats`); the Ruby chorus is deprecated. It leaves obsidian for its
+  own package or repo.
+
+Open beside the six questions below: where chorus ends and anfs's agent layer (dispatch, inbox,
+approvals, coordinator) begins (proposed: anfs runs agents, chorus says what work exists and its
+state; neither depends on the other); and why not GitHub issues (proposed: plans are long design
+docs, plain files an agent reads cheaply and offline, and enforcement is part of the tool).
+
+Evidence found in the review: the tracking stopped on 2026-10-24 while 149 commits followed in
+core, stack and anfs-dev; unit `status:` lines are prose and several read `pending` for merged
+work (`machine-images`, `cli`, `dev-source`); `~/.claude/CLAUDE.md` links into a pre-anfs ppm path
+and is dangling, so no user-scope instructions load on this Mac.
+
 Questions for the review:
 
 1. What is a unit for, and is the unit/plan/log split still the right grain? Should an ADR always
