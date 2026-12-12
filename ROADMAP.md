@@ -52,6 +52,8 @@ table below it says what each unit is; the plans say how.
       Macs and Linux hosts: tsm, SSH per platform, herdr-core in stack/herdr, keep-awake. After tsm/01
 - [ ] `prompts` (`units/prompts.md`): bash's prompt as polished as p10k's (oh-my-bash themes, or
       Starship in both shells), and one prompt owner per shell. An idea, 2026-12-12; to come back to
+- [ ] `secrets/04-simplify`: review after Bitwarden, tsm and remote-agents: simplify fnox's config
+      chain (static imports) or keep it flexible
 - [ ] `docs-cleanup` (`units/docs-cleanup.md`): anfs-dev's docs true again, the untracked work
       since 2026-10-24 brought in
 - [ ] `harnesses` (`units/harnesses.md`): drop-in instructions, hooks and status line per harness,

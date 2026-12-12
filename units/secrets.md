@@ -115,6 +115,10 @@ Order (with the person, 2026-12-12): vsm/01 and vsm/02 first (the accounts, the 
 After the merge, the person: a new shell, then `pi` and `opencode` against Anthropic and NVIDIA, and
 `gh` and nvim as before.
 
+4. `04-simplify` (draft, 2026-12-12): a review, after Bitwarden (vsm/05), tsm and remote-agents
+   are built: keep the config chain flexible as built, or a static fnox config (`secrets.toml`, vsm's
+   providers, an optional `local.toml`) with no generation at shell start.
+
 ## Related
 
 - `units/vsm.md`: vsm, the generic tool on this contract, after 01.
