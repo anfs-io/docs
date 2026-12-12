@@ -1,6 +1,6 @@
 ---
 objective: herdr-core runs on the laptop, declared by stack/herdr, and Claude Code, pi and opencode each run in it as agents with their keys, their herdr integration and their state visible; tmux stays beside it
-status: ready 2026-12-12 (decided with the person); ROADMAP order 2, started before Bitwarden; facts first, then report before building; no phone, no tailnet
+status: built 2026-12-12 (stack a5d0be4, 6ee5a83); the person's smoke test (Verification) is next; no phone, no tailnet
 ---
 
 # Plan 01: herdr on the laptop, with the three harnesses
@@ -100,12 +100,46 @@ person's real herdr-core.
 
 ## Verification (the person)
 
-1. `ppm install herdr` (from your terminal, if it needs sudo or the app).
-2. Open the UI; start Claude Code, pi (Anthropic and NVIDIA) and opencode as agents; each shows its
-   state and answers a prompt.
-3. `~/.claude/settings.json` still has stack/claude's and chorus's hooks; chorus still blocks an
-   edit on a default branch from an agent inside herdr.
-4. tmux and `trs`/`trw` still work.
+From your own terminal, not an agent's: installing and starting things are yours.
+
+1. **Install.** `ppm install herdr herdr-app`.
+   - `hc --version` says at least 0.1.23.
+   - `ls -l ~/.local/bin/hc ~/.local/bin/herdr-core` shows two links into
+     `~/.local/share/herdr-core/current/`.
+   - `~/.config/herdr-app/settings.json` has `"updates": "notify"`.
+   - Open a new shell so `hca` and the `hc` completion load (`hc <Tab>`).
+2. **The app.** Install it with the line ppm printed (`curl -fsSL
+   https://releases.herdr.dev/app/install.sh | sh`, into `~/Applications/Herdr.app`), then open it.
+   - It doesn't offer to install a core: it uses `~/.local/bin/herdr-core`.
+   - Settings → Updates shows Notify.
+3. **An agent from the app has its keys.** From the app's agent menu, start pi with the Anthropic
+   model and send a prompt; it answers. Then pi with the NVIDIA model, then opencode.
+4. **`hca pi` has its keys.** In a terminal: `hca --bg --name p1 pi`, `hc attach p1`, a prompt, it
+   answers, `ctrl+\` to detach.
+   - For contrast, `hc run --bg --name p2 pi` should fail on its first prompt, with no key, unless pi has a login of its own.
+   - `hc kill p1 p2`.
+5. **State shows.** Start Claude Code and opencode (the app, or `hca`). For each, while it works
+   and when it waits:
+   - its row in the app's sidebar says working, then blocked or done;
+   - `hc ls` agrees.
+
+   pi's was tested; Claude Code's and opencode's are only expected from their binaries (log,
+   fact 4).
+6. **Kept panes come back: do they have keys?** With a pi pane open in the app (kept), run
+   `hc server stop`, then `hc server start`, and reopen the pane. Note in the log:
+   - whether pi came back in its session (OSC 7577);
+   - whether it still answers a prompt, which needs its keys.
+
+   If it has no keys, a resumed pi doesn't go through your shell; that is a follow-up, not a
+   blocker.
+7. **Nothing else changed.** `~/.claude/settings.json` still has stack/claude's and chorus's hooks
+   (nothing herdr's is in it). Inside a herdr agent, chorus still blocks an edit on a default
+   branch. tmux and `trs`/`trw` still work.
+8. **Removal, when you want to try it.** `ppm remove herdr-app`, then `ppm remove herdr`:
+   - it asks before stopping a running core;
+   - `~/.local/state/herdr-core` stays.
+
+   Then `ppm install herdr herdr-app` again.
 
 ## Open questions
 

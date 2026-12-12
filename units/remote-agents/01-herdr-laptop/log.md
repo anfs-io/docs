@@ -246,3 +246,95 @@ resume command (pi sends one) runs again "without Pi's environment". If that is 
    - Claude Code's and opencode's state shows (OSC 7501);
    - a pi started from the app has its keys;
    - a kept pi pane resumed after `hc server stop`/`start` has its keys.
+
+## Build, 2026-12-12
+
+The decisions are the plan's "After the facts". Stack commits:
+- `a5d0be4`: the rename.
+- `6ee5a83`: herdr and herdr-app.
+
+Nothing was installed on the machine. The tests ran against stubs in temp HOMEs.
+
+1. **stack/herdr-tui 0.2.0** is today's stack/herdr, renamed (`git mv`):
+   - `brew: [herdr]`, its `config.toml`, the `hr*` aliases (now in `20-tools/herdr-tui.sh`);
+   - a README naming it the TUI and pointing to `units/herdr-tui.md`;
+   - **stack/firstmate 0.1.5 now depends on `herdr-tui`**: it drives the TUI's sessions and
+     workspaces, not herdr-core.
+
+   The other references in the docs are history and stay: BACKLOG's version tables, `notes/`,
+   firstmate-foundation/01, shell-frameworks/02's log.
+2. **stack/herdr 0.2.0** is herdr-core.
+   - **Install.** `install.sh` `post_install` runs the vendor installer, downloaded to a temp file
+     first so a failed download is said rather than piped into `sh`. It passes
+     `HC_VERSION=$HERDR_CORE_MIN` (0.1.23) and `HC_INSTALL_DIR=~/.local/bin`.
+     - It runs only if no installed core says `hc x.y.z` at or above the pin. It looks at
+       `~/.local/bin/herdr-core` first, then `herdr-core`/`hc` on PATH, and ignores an `hc` that
+       isn't herdr's.
+     - So it never downgrades. A failure is a `ppm_fail`.
+     - `system: {linux: [curl, tar]}`; no service.
+   - **Removal.**
+     - `pre_remove`: if a core or holder of this user is running (`pgrep -u <uid> -f
+       '(^|/)(hc|herdr-core) (serve|hold)'`), it stops it only with `-y` or a "y" at the
+       question. Without a terminal and without `-y`, it refuses, which aborts the removal
+       (`-f` goes past).
+     - `post_remove`: deletes `~/.local/bin/herdr-core`, `~/.local/bin/hc` (only if it is the
+       installer's link to herdr-core) and `~/.local/share/herdr-core`. If a core still runs, it
+       leaves them and says how to finish.
+     - State and config are kept.
+     - A reinstall (`keep_tracker`) leaves everything alone.
+   - **`20-tools/herdr.sh`.**
+     - `hca [hc run options] [--] <agent> [args...]` runs `hc run <opts> -- "${HCA_SHELL:-$SHELL}"
+       -lic '<agent> <args>'`, each argument single-quoted (`'` becomes `'\''`). Options that take
+       a value (`--name --cwd --on --label --parent --timeout`) carry it.
+     - The hc completion is small and hand-written: hc has no completion command, so
+       `anfs_complete` doesn't fit. It is in bash (`complete -F`) and zsh (`compdef`, queued
+       until compinit by stack/zsh): the commands, then `machine`/`server`/`file`'s subcommands,
+       then files. There are no terminal names, because listing them would start a core.
+       `hca` completes as a command.
+   - **README:** what runs where, macOS and Linux, the launch rule (a table, plus
+     `command: zsh -lic <agent>` for templates), security, Linux hosts later
+     (`hc machine add`), removal.
+3. **stack/herdr-app 0.1.0** (`platforms: [macos]`, `depends: [herdr]`) installs nothing.
+   - `post_install` prints where to get the app (herdr.dev/download, or the curl line): it goes
+     in `~/Applications/Herdr.app`, Apple silicon only, and reuses stack/herdr's core.
+   - It sets `"updates": "notify"` in `$HERDR_APP_HOME` or `$XDG_CONFIG_HOME/herdr-app/settings.json`,
+     the path the app uses:
+     - the file is created with only that key if missing;
+     - otherwise only that key is set, through yq (a core ppm component), written atomically,
+       with every other key and the key order kept;
+     - the key is set only when missing or `auto` (the app writes `auto` as no key); a person's
+       `off`/`notify` is kept;
+     - a file that isn't a JSON object is left untouched and is a `ppm_fail`.
+   - `post_remove` takes the key out only if it still says `notify`.
+4. **The stack's `docs/ai.md`** has a short herdr section.
+
+**Tests.** Only these suites ran:
+- `timeout 300 bats packages/herdr/tests </dev/null`: **24/24 ok**.
+  - `install.bats`: the pin and the skip, the version compare (0.1.100 > 0.1.23), a foreign `hc`,
+    download and installer failures, removal with the core stopped, running without `-y`, with
+    `-y`, and past `-f`; a foreign `hc` kept, reinstall, the `pgrep` pattern.
+  - `shell.bats`: parses in `/bin/bash` 3.2, bash 5 and zsh; `hca`'s argv in bash and zsh;
+    quoting round-trips through `sh -c` (`'`, spaces, `$`, backticks, empty, backslashes);
+    options and `--`, `HCA_SHELL`, usage errors; completion registration and lists in both
+    shells.
+- `timeout 300 bats packages/herdr-app/tests </dev/null`: **8/8 ok**. They cover create, merge
+  keeping keys and order, auto/off/notify, a file that isn't JSON or isn't an object, the
+  `HERDR_APP_HOME`/`XDG_CONFIG_HOME` paths, removal, and that nothing is installed.
+- herdr-tui has no tests.
+
+Also checked live, in the temp core from the facts: `hc run -- /bin/zsh -lic '<line>'` takes
+`--`, runs the interactive rc (the `probefn` function) and gets quoted arguments back unchanged.
+
+**Deviations from the coordinator's brief.**
+- "yq/jq-free" was read as "with yq, safely": yq is always there (a core ppm component), and
+  the app reads `settings.json` as strict JSON (serde_json), so a real JSON edit is safer than
+  text edits.
+- Not in the brief, added: herdr-app's removal takes its key back out, so install and removal
+  match; firstmate's dependency moved to herdr-tui.
+- The interactive question in `pre_remove` (the tty branch) has no test (bats has no
+  terminal); the `-y` and no-terminal branches do.
+
+**Open.**
+- Whether a pi pane that the core resumes after a stop or reboot has its keys (Verification 6).
+- Whether Claude Code and opencode show their state (Verification 5).
+- Linux hosts, and herdr-app on Linux: later, with the phone.

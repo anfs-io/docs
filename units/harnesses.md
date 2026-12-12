@@ -45,6 +45,11 @@ stack/claude. A third owner means a third merger, and the status line cannot be 
 4. herdr's integrations (`herdr integration install`) write into the same places (Claude Code's
    `settings.json` and `hooks/`, OpenCode's `plugins/`, Pi's `extensions/`): the contract has to
    admit a tool that installs itself, through its package (`notes/herdr-eval.md`).
+   Partly answered by remote-agents/01 (2026-12-12, its log, fact 4). herdr-core writes nothing
+   into the harnesses: each agent reports its own state through OSC 7501. Only the old TUI's
+   `herdr integration install` writes there. Tested in a temp HOME, it merges into Claude Code's
+   `settings.json`, keeping stack/claude's and chorus's entries, and its uninstall takes out only
+   its own. The optional `units/herdr-tui.md` carries the rest.
 
 ## Plans
 
