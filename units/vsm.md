@@ -188,3 +188,6 @@ from secrets/03).
 5. `05-bitwarden` (draft, 2026-12-12) — a second backend: `stack/bitwarden` (plumbing) with vsm's
    plugin, against bitwarden.com (no self-hosting: the person, 2026-12-12); how vaults and
    remote identities map. Its questions first.
+6. `06-trace` (draft, 2026-12-12) — `vsm secret trace NAME --for CMD`: the chain walked (wrapper,
+   name, file, reference, account, item, what the command received as a fingerprint, the cache),
+   `--expect` from stdin. Not a blocker for anything else.
