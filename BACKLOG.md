@@ -50,6 +50,15 @@ gets a unit.
   reaches bash only with stack/zsh installed. Move them to a package both shells have (stack/cli),
   or to stack/bash too.
 
+- **ppm: a dependency on a layered package installs only its lowest layer** (2026-12-12, to file
+  with `anfs report --package core/ppm`: filing failed here because `gh` had no login in a
+  non-interactive shell). After core `80a0eb0` gave seven core packages `depends: [anfs]`,
+  `ppm install pcm` reinstalled core/anfs alone. Its stow check found `.config/anfs/anfs.env` linked
+  to rjayroach/anfs (the user layer) and aborted everything. `ppm install anfs` by name handles
+  both layers. The workaround is `-s`. Probably the same for any bare dependency on a package a user
+  source layers (stack/op depends on ssh; rjayroach has ssh). Expected: a dependency counts as
+  satisfied when it's installed, or is reinstalled the way `ppm install <name>` does it.
+
 ## chorus
 
 - **An agent's `chorus skip`: refused for now, open** (2026-12-11, chorus 0.1.1). `skip new`
