@@ -133,6 +133,18 @@ Pushing is needed; where it lives is not settled. Options:
    (`pmm up anfs-dev/anfs-test-macos`); a project's pmm.yml can `extends:` one (Compose's `extends`).
    Recommended: keep both; `extends` later.
 
+## The macOS base image is a release behind (the person, 2026-12-13)
+
+The host runs macOS 27; anfs-test-macos builds on `ghcr.io/cirruslabs/macos-tahoe-vanilla:latest`
+(macOS 26: the guest reports 26.6.2). A test of anfs on "a fresh Mac" should be the current release.
+**The person's step, by hand**, when plan 04 (plain images) is built:
+- a Cirrus Labs vanilla image for macOS 27, if one is published (`tart pull`), and `base:` pointed
+  at it; or
+- from Apple's restore image: `tart create --from-ipsw latest <name>`, then the Setup Assistant in
+  tart's window (account, Remote Login on), the result kept as a local base (or pushed to a
+  registry: see Push).
+Then `pmm image build` and the test machine on it. Keep the 26 base until 27 has passed a run.
+
 ## Next
 
 Plans, in order: `03-compose-format` (2, 3, 8), `04-cloud-init` (2, 4), `05-agent-driving` (6),
