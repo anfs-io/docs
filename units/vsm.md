@@ -141,6 +141,16 @@ variable a command gets. `vsm item ls` and `vsm secret ls` each show the other e
 Later: spaces (a space's vaults and remote identity, via wsm's space list); the person's remote
 identity; ssh (9).
 
+**For spaces, consider fnox profiles** (noted with the person, 2026-12-12). A fnox profile is a
+named set of secrets that overrides the default set (`[profiles.<name>.secrets]`, chosen with
+`fnox exec --profile <name>` or `FNOX_PROFILE`), falling back to the defaults for names it doesn't
+define. It is fnox's own way to switch environments (a space's `dev` and `ops`, or staging and
+prod). secrets/01 tested it for per-command values and rejected it there: a profile no file
+defines is an error, and a named profile beats a project's `fnox.toml` (`units/secrets/01-contract/log.md`,
+section 0, and `packages/fnox/tests/profiles.bats`). Neither stops its use for environments,
+where the profile is chosen on purpose. So per-command values use the `<CMD>__<VAR>` prefix and
+profiles stay free for this.
+
 ## Open questions
 
 1. **Writing into the source checkout.** vsm edits `vaults.yml` and the fnox values file in the
