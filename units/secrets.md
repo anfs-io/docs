@@ -92,7 +92,7 @@ Order (with the person, 2026-12-12): vsm/01 and vsm/02 first (the accounts, the 
 
 1. `01-contract`: ready. fnox's precedence written down, and `fnox_wrap` with the prefix and with
    wrapping more than once.
-2. `02-declared`:
+2. `02-declared`: ready.
    - the `meta.fnox.wrap` key (ppm's package.yml docs, the validator if it checks `meta`);
    - stack/fnox's callback and the `wraps` file, rebuilt from every installed package when stack/fnox
      itself is installed;
