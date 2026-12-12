@@ -1,6 +1,6 @@
 ---
 objective: herdr-core runs on the laptop, declared by stack/herdr, and Claude Code, pi and opencode each run in it as agents with their keys, their herdr integration and their state visible; tmux stays beside it
-status: draft 2026-12-12 (asked by the person); ROADMAP order 2, after Bitwarden; no phone, no tailnet (later in this unit)
+status: ready 2026-12-12 (decided with the person); ROADMAP order 2, started before Bitwarden; facts first, then report before building; no phone, no tailnet
 ---
 
 # Plan 01: herdr on the laptop, with the three harnesses
@@ -36,20 +36,41 @@ settled). The research: `notes/herdr-eval.md`. The harnesses' drop-in contract i
 5. herdr-core's security model (`docs/security.md`): who can reach its socket (the eval: no auth
    documented). On the laptop only the person's user should.
 
+## Decisions (with the person, 2026-12-12)
+
+1. **Packages:**
+   - today's stack/herdr (the TUI's brew formula) is renamed **stack/herdr-tui**, kept to try some
+     day (not installed here, so nothing moves on the machine);
+   - **stack/herdr** is herdr-core and `hc`, on macOS and Linux (x86_64, arm64; static Linux builds);
+   - **stack/herdr-app**, the desktop app, its own package depending on stack/herdr. No cask exists:
+     it installs nothing and its install says where to get it (`https://herdr.dev/download/`, or
+     `curl -fsSL https://releases.herdr.dev/app/install.sh | sh`), and that the app must use the
+     herdr-core stack/herdr installed (check: "sets up herdr-core if you don't have it yet").
+2. **Integrations by a ppm callback in stack/herdr, keyed on `meta.agent`** (as psm/wsm sync skills,
+   and stack/fnox keeps its wraps file). stack/herdr registers `herdr_ppm_changed`; on any install or
+   remove it runs `herdr integration install|uninstall <agent>` for the installed packages declaring
+   `meta.agent` (mapping our ids, `claude-code`, `pi`, `opencode`, to herdr's agent names), and on its
+   own install for every installed harness. Harness packages stay herdr-agnostic. A harness declares
+   `meta.herdr` only if it needs something herdr can't do itself (none known).
+3. **Launching agents** (option C): a general rule in stack/herdr, agents start through the person's
+   shell so the fnox wrappers apply, if fact 3 says that isn't already so; no per-harness config
+   unless needed.
+
 ## What it builds
 
-1. **stack/herdr** installs herdr-core (and the desktop app if 2 says so), replacing the TUI's brew
-   formula; `herdr`'s and `hc`'s completions with `anfs_complete`; a README saying what runs where.
-   If herdr-core runs as a service: a launchd agent on macOS (systemd user unit on Linux), declared
-   by the package, started at login.
-2. **The integrations**: stack/herdr's install runs `herdr integration install` for each harness
-   that is installed (the harness packages' `meta.agent`), after 4 confirms it merges. Removing
-   stack/herdr removes them. Note in `units/harnesses.md` (its open question 4) how this went.
-3. **Agents with their keys**: per 3, each harness starts in herdr-core with its fnox wrapper (pi,
-   opencode) or its login (Claude Code). A small `hc` recipe or herdr config per harness if needed,
-   in stack/herdr or the harness's package (whichever herdr's design favours).
-4. **A smoke test the person runs**: start one agent of each harness in herdr-core, see its state
-   (working, waiting, done) in the UI, send it a prompt, stop it.
+1. **The rename**: stack/herdr → stack/herdr-tui (package, README, any references in stack and the
+   docs).
+2. **stack/herdr**: herdr-core declared (fact 1: mise or the vendor script in `install.sh`, never by
+   hand), `hc` completions with `anfs_complete`; if herdr-core runs as a service, a launchd agent
+   (macOS) / systemd user unit (Linux) declared and started at login; a README saying what runs
+   where and how Linux hosts join (`hc machine add`, later).
+3. **The callback** (decision 2), after fact 4 confirms herdr's edit of `~/.claude/settings.json`
+   keeps other owners' entries; removing stack/herdr removes the integrations. Note in
+   `units/harnesses.md` (its open question 4) how this went.
+4. **stack/herdr-app** (decision 1).
+5. **The launch rule** (decision 3), only if fact 3 needs it.
+6. **A smoke test the person runs**: one agent of each harness in herdr-core, its state in the app,
+   a prompt answered, stopped.
 
 ## Tests
 
@@ -70,14 +91,5 @@ person's real herdr-core.
 
 ## Open questions
 
-1. **Decided (the person, 2026-12-12): the desktop app is its own package**, separate from herdr-core
-   (e.g. stack/herdr for herdr-core and `hc`, stack/herdr-app for the app, depending on it). The app
-   installs from `https://releases.herdr.dev/app/install.sh` or the dmg (no cask known), and "sets
-   up herdr-core if you don't have it yet": the app's package must find the core package's
-   install, not make a second one.
-2. Where per-harness launch config lives: stack/herdr, or each harness's package (closer to the
-   harnesses contract)? **To discuss with the person before coding.**
-3. Does stack/herdr keep the TUI at all? It is the original terminal app (v0.9.5, Apache 2.0, "keeps
-   working", not described as deprecated) with its own server: agents in it don't show in herdr-core,
-   the desktop app or the phone ("they don't share agents"). herdr-core has no full terminal UI of its
-   own (`hc attach <terminal>` takes over one terminal).
+- Linux: whether a remote Linux host needs herdr-core installed, or the Mac's core sets it up over
+  SSH (herdr-core's `docs/machines.md` was a 404 on 2026-12-12). For the phone/Linux part later.
