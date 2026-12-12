@@ -28,8 +28,11 @@ table below it says what each unit is; the plans say how.
 - [ ] `shell-frameworks` (`units/shell-frameworks.md`): stack/oh-my-zsh out of stack/zsh,
       stack/oh-my-bash on stack/bash; the first unit chorus manages in use. Decided 2026-12-11:
       p10k goes with oh-my-zsh; every zsh and bash file works without a framework
-  - [ ] `shell-frameworks/01-oh-my-zsh` — ready 2026-12-11: plain zsh stands alone; stack/oh-my-zsh
-  - [ ] `shell-frameworks/02-oh-my-bash` — ready 2026-12-11: stack/oh-my-bash
+  - [x] `shell-frameworks/01-oh-my-zsh` — merged and installed 2026-12-12: plain zsh stands alone;
+        stack/oh-my-zsh with p10k; history in `$XDG_STATE_HOME/zsh/history`
+  - [ ] `shell-frameworks/02-portable` — ready 2026-12-12: one `sh/` file per package, `ANFS_SHELL`,
+        `anfs_complete`, band-major loading (core, stack, cnfs, rjayroach)
+  - [ ] `shell-frameworks/03-oh-my-bash` — ready 2026-12-11: stack/oh-my-bash
 - [ ] `docs-cleanup` (`units/docs-cleanup.md`): anfs-dev's docs true again, the untracked work
       since 2026-10-24 brought in
 - [ ] `harnesses` (`units/harnesses.md`): drop-in instructions, hooks and status line per harness,

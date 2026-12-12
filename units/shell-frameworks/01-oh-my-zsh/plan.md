@@ -1,6 +1,6 @@
 ---
 plan: shell-frameworks/01-oh-my-zsh
-status: built
+status: merged
 ---
 
 # Plan 01 — plain zsh stands alone; oh-my-zsh and p10k become stack/oh-my-zsh

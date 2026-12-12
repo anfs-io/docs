@@ -325,3 +325,20 @@ By hand, with the real oh-my-zsh, p10k and history-substring-search at the pins:
 6. The plain prompt does not escape `$` in a branch name for a shell that turns `prompt_subst` on
    (stack/zsh does not, and OMZ only loads with a theme that owns the prompt). Only `%` is
    escaped.
+
+## Merged and installed (2026-12-12)
+
+- Docs branch rebased onto main (`ad60f44`); stack fast-forwarded to `836bf32`. Not pushed.
+- `ppm install stack/zsh`, then `ppm install stack/oh-my-zsh`: no dangling links. A fresh
+  `zsh -i` loads OMZ from `$XDG_DATA_HOME/omz` with the p10k theme; `zcomp`, `os` and `load_conf`
+  are defined. The person's new Ghostty tab looks as before: the frameworks are still installed,
+  only their package moved.
+- **History**: the first new shell copied `~/.config/zsh/.zsh_history` (macOS's `$ZDOTDIR`
+  default, the live one, 10,337 lines; `~/.zsh_history` was a stale file from 2025) to
+  `$XDG_STATE_HOME/zsh/history`. The old terminals kept writing to the old file, which zsh rewrote
+  on exit, so they were compared entry by entry after the person closed them. 13 entries were in
+  the old file only: 1 from 13:16, and 12 from June and September that `hist_save_no_dups` had kept
+  only once in the new file. They went in by timestamp. `SAVEHIST=10000` trims the oldest on the
+  next write.
+- Open questions 1–3 are done by plan 02 (`02-portable`). 4–6 stay open here.
+

@@ -1,6 +1,6 @@
 ---
 objective: oh-my-zsh and oh-my-bash are packages of their own, each on its shell's package, so a shell can be installed plain and the framework added or removed on its own
-status: decided 2026-12-11 with the person; plans 01 and 02 written for review
+status: 01 merged and installed 2026-12-12; 02 (portable by default) ready; 03 (oh-my-bash) after it
 ---
 
 # shell-frameworks
@@ -21,6 +21,10 @@ in the doing is the input to chorus's plans 03 and 04.
    oh-my-zsh gives today that our files rely on (`compinit`, the completions directory, history
    and shell options, the aliases our files call, a prompt) becomes stack/zsh's own, plainly.
    Installing a framework adds to that; removing it leaves a working shell.
+4. **Portable by default** (2026-12-12). A package's shell code is one `sh/` file. A `zsh/` or
+   `bash/` file is only for code that won't parse in the other shell. `ANFS_SHELL` and
+   `anfs_complete` (core) take the one-word differences, and the rcs load band-major so moving to
+   `sh/` doesn't hand alias precedence to a framework. Plan 02.
 
 ## Found (2026-12-11, for the plans)
 
@@ -34,4 +38,6 @@ in the doing is the input to chorus's plans 03 and 04.
 ## Plans
 
 1. `01-oh-my-zsh` — plain zsh complete on its own; stack/oh-my-zsh with p10k.
-2. `02-oh-my-bash` — stack/oh-my-bash on a bash that already stands alone.
+2. `02-portable` — one `sh/` file per package; `ANFS_SHELL`, `anfs_complete`, band-major
+   loading; plan 01's open questions 1–3 (core's ppm, podman, README).
+3. `03-oh-my-bash` — stack/oh-my-bash on a bash that already stands alone and has everything.

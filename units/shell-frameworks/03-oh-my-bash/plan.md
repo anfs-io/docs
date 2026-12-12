@@ -1,16 +1,19 @@
 ---
-plan: shell-frameworks/02-oh-my-bash
+plan: shell-frameworks/03-oh-my-bash
 status: ready
 ---
 
-# Plan 02 — stack/oh-my-bash, an enhancement on a bash that already stands alone
+# Plan 03 — stack/oh-my-bash, an enhancement on a bash that already stands alone
 
-Written 2026-12-11. After plan 01 (it follows 01's shape: pins, the loading snippet, what the plain
+Written 2026-12-11 as plan 02; renumbered 03 on 2026-12-12, after `02-portable`, so bash
+already has the portable aliases, functions and `anfs_complete` and loads band-major. After plan 01 (it follows 01's shape: pins, the loading snippet, what the plain
 shell keeps). stack/bash has no framework today, so nothing moves out of it.
 
 ## Context — read these files first
 
-- `units/shell-frameworks.md`; plan 01 and its log (the shape to follow, and what was decided
+- `units/shell-frameworks.md`; plan 02 and its log (band-major loading: oh-my-bash's snippet in
+  `bash/10-lib` loads before `sh/20-tools`, so our aliases win over its general aliases; check
+  that it holds); plan 01 and its log (the shape to follow, and what was decided
   there about loading order, a second `compinit`-like double load, and the prompt)
 - stack `packages/bash/`: `package.yml` (why bash itself is not declared), `install.sh`,
   `home/.bashrc` (bash-completion, then the band loop), `home/.bash_profile`
