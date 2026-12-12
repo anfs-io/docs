@@ -1,0 +1,37 @@
+---
+objective: A machine is defined in a file anywhere (a project's pmm.yml, found as Vagrant finds a Vagrantfile), started, shown and provisioned by pmm from the command line, on qemu or tart, with a screen when wanted
+status: decided 2026-12-12 with the person; 01 drafted
+---
+
+# machines
+
+The person used Vagrant a lot: good features, awkward in Ruby; UTM, VirtualBox and the like are
+GUI-first. pmm already has Vagrant's model (images; machines with `image:`, `shares:`, profiles;
+`up down shell exec snapshot reset remove`; networks; qemu and tart) but finds machine definitions
+only in anfs sources (`<source>/machines/<name>/machine.yml`) and `$PMM_MACHINES_HOME`.
+
+The first use: clean machines to try onboarding on (ROADMAP order 4, before setup/06), and the herdr
+reboot test (remote-agents/01) in a macOS VM.
+
+## Decisions (with the person, 2026-12-12)
+
+1. **A `pmm.yml` anywhere**, found from the current directory upwards, or named with `-f`. Several
+   machines per file (`machines:`), each with the keys a source's `machine.yml` has.
+2. **A source's machines are the catalog; a file's are local.** Identity is the file plus the name:
+   two projects may each have a `mac`.
+3. **A screen when wanted**: `gui:` in the file or a flag (a window, or VNC), tart first.
+4. **Provisioning** on the first `up`, and `pmm provision` to run it again, through pmm's
+   provisioners (machine-images/03).
+5. **Not now**: VMs and containers in one file (pcm with pmm, Compose-like): `stacks/04-boxes` is
+   where that meets.
+
+## Plans
+
+1. `01-machine-files` (draft 2026-12-12) — pmm working on this Mac again; `pmm.yml` discovery,
+   identity, relative shares, `gui`, `provision`; the herdr reboot test as its first real use.
+
+## Completion Criteria
+
+- In a directory with a `pmm.yml`, `pmm up` starts its machines and `pmm ps` shows where each came
+  from; `pmm up mac --gui` on tart opens its screen.
+- The onboarding test (setup/06) runs on a clean machine from a `pmm.yml`.
