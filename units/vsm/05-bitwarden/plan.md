@@ -1,0 +1,82 @@
+---
+objective: A second backend, Bitwarden, works through vsm and fnox end to end, so the plugin contract is proven on two backends and onboarding (setup/06) can offer either
+status: draft 2026-12-12 (asked by the person); settle its questions first; after secrets/03 and vsm/04
+---
+
+# Plan 05: Bitwarden, a second backend
+
+The person, 2026-12-12: a Bitwarden package integrated into vsm, so onboarding has two options for
+credentials and vsm and fnox are exercised on more than one backend. The person creates an
+account and puts a credential in it.
+
+## What there is
+
+- **fnox 1.52 has two Bitwarden provider types:** `bitwarden` (the password manager, through the
+  `bw` CLI) and `bitwarden-sm` (Secrets Manager, through `bws`, with machine accounts). Their keys:
+  check (`fnox provider add --help`, fnox's docs), as secrets/01 did for 1password.
+- **`bw`** (brew `bitwarden-cli`): `bw config server <url>`, `bw login` (password, or `--apikey`
+  with `BW_CLIENTID`/`BW_CLIENTSECRET`), `bw unlock` → a `BW_SESSION` token. No biometric unlock
+  in the CLI: unlocking asks for the master password (or `--passwordenv`/`--passwordfile`).
+- **`bws`** (Secrets Manager): a machine-account access token (`BWS_ACCESS_TOKEN`), projects and
+  secrets. Bitwarden's cloud has a free tier (an organization's Secrets Manager); Vaultwarden
+  does not implement Secrets Manager (check before relying on it).
+
+## The server: bitwarden.com, or self-hosted
+
+- **bitwarden.com** (or bitwarden.eu): free account, no operations. Fastest to build the plugin
+  against.
+- **Self-hosted, as a container:**
+  - **Vaultwarden**: community, open source (AGPL), one small container (SQLite), works with `bw`
+    and the apps. No Secrets Manager (so no machine accounts: vsm's "remote identity" would be a
+    personal API key plus the master password, weaker).
+  - **Bitwarden's own server**: the official `bitwarden/self-host` single container ("lite"),
+    needs an installation id and key from bitwarden.com/host; heavier; Secrets Manager included
+    only with a license.
+  - Either as a pcm container (`stack/containers/vaultwarden`). Both need **HTTPS** (the apps and
+    `bw` require it): on our setup, `tailscale serve` gives it a real certificate on the tailnet,
+    so self-hosting waits on `units/tsm.md`, or uses a local CA (Caddy).
+- **Recommended order:** the plugin against bitwarden.com first (both `bw` and `bws`); a
+  Vaultwarden container later, as its own plan, after tsm.
+
+## How vsm's concepts map (to settle)
+
+| vsm | 1Password | Bitwarden (proposal) |
+| --- | --- | --- |
+| account | an account (`op --account`) | a server + login (`bw config server`; one `BW_SESSION`/`BITWARDENCLI_APPDATA_DIR` per account) |
+| vault | a vault | an organization's **collection** (a personal vault has only folders, which aren't access-controlled; a collection is) |
+| private vault (decision 7) | Private, Personal, Shared | the personal vault (items with no organization) |
+| stamp | the vault's description | none native: vsm's YAML (decision 11) |
+| remote identity | a service account | a Secrets Manager machine account (`bws`): its secrets live in **projects**, not collections. Open: does a dev "vault" map to a collection (`bw`) or a project (`bws`)? |
+| reference | `op://vault/item/field` | fnox's `bitwarden` value form (check: item id or name, field) |
+
+## What it builds (sketch)
+
+- **`stack/bitwarden`** (plumbing, decision 13): `brew: [bitwarden-cli]` (and `bws` if 05 uses it;
+  Linux the same), the shell completion, settings (the server URL per account), and the vsm plugin
+  `~/.local/lib/vsm.d/bitwarden/bitwarden.sh` implementing the contract (accounts, account_info,
+  vault list/create, private_vaults, ref_vault/ref_parse/ref, item list/create/move, provider).
+- **Unlocking:** how the plugin and fnox get a session without asking for the master password
+  every call (bw's own session, cached by fnox's daemon; `fnox`'s `bitwarden` provider options).
+- **Tests:** a stubbed `bw` (and `bws`), vsm's suite rerun against the plugin (as stack/op does).
+
+## The person's steps (before the plan starts)
+
+1. Create an account at vault.bitwarden.com (free). Note the master password in 1Password.
+2. Create an **organization** (free plan) and in it a **collection**, e.g. `rjayroach-dev`; put one
+   test credential in it (e.g. a "Login" or "Secure note" named `test` with a dummy value). This is
+   what vsm's "vault" maps to.
+3. Optional, for the remote-identity question: in the organization, turn on **Secrets Manager**
+   (free tier), make a project `rjayroach-dev` with one test secret, and a **machine account**
+   with read access to it. Keep its access token in 1Password.
+4. For the CLI: Account settings → Security → Keys → **API key**: note `client_id` and
+   `client_secret` in 1Password (lets `bw login --apikey` run without the browser).
+
+## Open questions
+
+1. Vault = collection (`bw`) or project (`bws`), or both by `purpose` (dev in collections, ops in
+   projects)?
+2. Remote identity: Secrets Manager machine accounts only (cloud, or licensed self-host), and
+   none on Vaultwarden?
+3. Unlocking and Touch ID: `bw` has none; acceptable to type the master password once per
+   session, or keep it in the macOS keychain (fnox's `keychain` provider) to unlock?
+4. Self-hosting: Vaultwarden as a later plan after tsm, or not at all?
