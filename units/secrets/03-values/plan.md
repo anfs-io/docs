@@ -80,8 +80,19 @@ long a value is cached; `fnox daemon status` showed 0 cached entries soon after 
 
 - Find out (fnox's docs, `fnox daemon --help`, a test with a stub provider that logs each call):
   the default cache lifetime, and what `cache_ttl` / `max_cache_ttl` on a provider change.
-- Set them on the generated provider (vsm's plugin `provider` function; stack/vsm writes it), with
-  the values chosen and why in the log. Not in a values file (decision 1).
+- **The person's preference, with a default** (with the person, 2026-12-12). vsm writes the provider
+  blocks, so vsm owns the setting; fnox's own config has no global cache key, and `FNOX_*` names are
+  fnox's own (`FNOX_PROFILE`, `FNOX_DAEMON`), so none of ours use that prefix.
+  - Default: `VSM_CACHE_TTL` in stack/vsm's `vsm.env` (`#VSM_CACHE_TTL=<default>`), the value chosen
+    from what fnox's default turns out to be and a working session's length, the reason in the log.
+    `vsm config set VSM_CACHE_TTL=8h` sets it for this machine (`vsm.local.env`).
+  - Per account, in `accounts.yml`: `cache_ttl: 8h` beats the setting, so an ops account can be
+    shorter than a dev one. It travels with the person's source; the setting is per machine.
+  - `max_cache_ttl` likewise if fnox's semantics make it worth exposing; otherwise one setting.
+  - The plugin's `provider` function receives the resolved value and writes it in fnox's form;
+    vsm regenerates `imports.d/vsm.toml` when the setting or `accounts.yml` changes (`vsm status`'s
+    `providers` row says when it is stale).
+  - Not in a values file (decision 1).
 - If 01 found that fnox's directory-change hook fetches secrets on `cd`, apply the fix 01 proposed
   here or say where it went.
 
