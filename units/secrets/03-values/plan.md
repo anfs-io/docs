@@ -96,7 +96,34 @@ long a value is cached; `fnox daemon status` showed 0 cached entries soon after 
 - If 01 found that fnox's directory-change hook fetches secrets on `cd`, apply the fix 01 proposed
   here or say where it went.
 
-## 5. Docs
+## 5. opencode's background service (found 2026-12-12, with the person)
+
+opencode 2 runs a background service (`opencode serve --service`; `opencode service
+start|stop|restart|status`), and the CLI only talks to it. The wrapper exports the keys to the CLI
+process, so a service started earlier, or by anything but the wrapper (the desktop app, a login
+item, `command opencode`), has none. Seen: `opencode models` lists no Anthropic or NVIDIA model
+through the service, all of them with `--standalone`; `opencode service restart` through the
+wrapper fixes it until the service is restarted some other way. Keys that change don't reach a
+running service either.
+
+Find out, then fix in stack/opencode (and say what in its package.yml comment and fnox's AGENTS.md,
+"Declared wraps": a command whose work runs in a long-lived service):
+1. **First:** whether opencode's config can name a key for the service to read at request time
+   (`"apiKey": "{env:…}"` or `"{file:…}"` in `provider.<id>.options`). `{env:…}` only helps if the
+   service, not the CLI, resolves it and the service has the variable, so likely not. A `{file:…}`
+   pointing at a file would put the key on disk: not acceptable. Test with a stub server or
+   `--print-logs`, never a real key in a log.
+2. **Else:** the wrapper (stack/opencode's, around fnox's) makes sure the service it talks to was
+   started under fnox: start it when not running; when it runs but wasn't started by the wrapper
+   (a marker the wrapper writes in `$XDG_STATE_HOME/opencode/`, with the service's pid), restart it
+   under the wrapper, saying so once. Never restart while sessions are open without saying so
+   (`opencode service status` may tell).
+3. **Fallback:** `--standalone` on every wrapped run, if 2 can't tell reliably. Measure the start
+   cost first.
+
+Tests in stack/opencode (new suite) with a stub `opencode` that records the env of `service start`.
+
+## 6. Docs
 
 - stack/fnox's README: "your secrets", the one file per source, an example, the prefix.
 - stack/op's README: onboarding writes the values file; no `onepass`.
@@ -117,7 +144,7 @@ long a value is cached; `fnox daemon status` showed 0 cached entries soon after 
   vsm account it stops with the message; `_op_gh_declared` finds it there.
 - stack/vsm and the op plugin: the provider block carries the cache settings.
 - A grep test: no `onepass` left in stack outside the CHANGELOG/log history.
-- Run only: `timeout 300 bats packages/{fnox,op,vsm}/tests </dev/null`. Never the whole stack
+- Run only: `timeout 300 bats packages/{fnox,op,vsm,opencode}/tests </dev/null`. Never the whole stack
   suite, cim or pmm. No real op.
 
 ## Verification (the person, after the merge)
