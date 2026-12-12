@@ -1,0 +1,48 @@
+---
+objective: A clear rule for what an anfs source inventories as a top-level resource kind, and where every tool's definitions come from, so no tool has a split brain (sources vs its own local dir vs an outside registry)
+status: review, started 2026-12-13 with the person; before machines/03-06
+---
+
+# resources
+
+The person (2026-12-13): machines and machine profiles as first-class resources may be an overreach;
+tools differ in whether they have a top-level kind (skills, ISOs, containers, machines...); some
+have a split brain (psm: skills from sources, local, and npx). Step back and settle what sources
+and tools should inventory before pmm's plans go on.
+
+## Today (to be confirmed by the inventory, 01)
+
+| Source directory | Tool | Also defined outside sources |
+| --- | --- | --- |
+| `packages/` | ppm | - |
+| `containers/` | pcm | `~/.config/pcm/containers` (local) |
+| `machines/` (+ `images/`, `networks/`, `profiles.yml`) | pmm | `~/.config/pmm/machines` (local); a project's `pmm.yml` |
+| `skills/` | psm | local configs; remote repos through npx |
+| `spaces/` | wsm | a space's `skills:` pull from npx |
+| `stacks/` | anfs | - |
+| `isos/isos.yml` | anfs (iso) | `~/.config/anfs/isos.yml`; products' release feeds |
+
+## Proposals (for discussion)
+
+**A test for a top-level kind.** A thing earns a directory in a source when all four hold:
+1. it is a definition (versioned, shareable, for many machines), not state or settings;
+2. it has a lifecycle on a machine: install/remove, tracked, with a status;
+3. layering means something (a higher source overriding a lower one is useful);
+4. other things name it (`depends:`, stacks, `from:`, `extends:`).
+
+First reading: packages, containers, skills, spaces, stacks, images pass; `profiles.yml` (pmm's
+setting), machine definitions in sources (nothing but the test box names them), the ISO catalog
+(reference data, no lifecycle) probably fail; networks borderline.
+
+**One rule for origins.** A tool's definitions come from sources only, its own local directory
+counted as the implicit `local` source. An outside origin (npx, brew, an OCI registry, a release
+feed) is something a definition points to, never a parallel catalog: a skill definition says "from
+npx repo X", as a compose file names an image and a package's `brew:` a formula. One list per tool,
+one resolution, and "where did this come from" is always a file to open.
+
+## Plans
+
+1. `01-inventory` — every tool, every origin of its definitions, how each resolves, what is state or
+   config instead (an agent gathers; facts only).
+2. Then: the test and the rule applied per tool, decided with the person; the rule into core
+   AGENTS.md; follow-on plans per tool (pmm's machines/03-06 rewritten against it; psm's origins).
