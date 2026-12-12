@@ -1,6 +1,6 @@
 ---
 objective: vsm manages the person's secrets for anfs's fnox setup, across any backend (1Password now; Bitwarden and KeePass later) through a plugin per backend. It knows the accounts, the vaults and the rules, so nobody hand-writes a provider block, a secret reference or a vault policy
-status: decided 2026-12-12 with the person (user scope first; spaces and ssh later); 01 and 02 next, before secrets
+status: decided 2026-12-12 with the person (user scope first; spaces and ssh later); 01 and 02 ready, before secrets
 ---
 
 # vsm
@@ -19,8 +19,9 @@ but 1Password. fnox is already multi-provider, so the tool on top of it is too.
    - **A backend's plugin** is shipped by that backend's package, in `~/.local/lib/vsm.d/<type>/`
      (stack AGENTS.md's convention for a package that extends a tool). stack/op ships `1password`.
      stack/bitwarden and stack/keepass would ship theirs later, with no change to vsm.
-   - stack/op stays 1Password's package: the CLI, the ssh agent, the token forwarding. Today's
-     `opm` goes. What it knows about 1Password moves into the plugin.
+   - stack/op stays 1Password's package: the CLI, the ssh agent, the token forwarding. What opm
+     knows about 1Password moves into the plugin. opm stays, deprecated, until vsm's spaces replace
+     its scope lifecycle (the person's existing service accounts), and then goes.
 2. **The user scope first.** A solid user-scoped design and build comes before spaces (today's
    scope lifecycle) and before ssh (decision 9).
 3. **vsm's own files, in its own directory:** `~/.config/vsm/accounts.yml` and `vaults.yml`, from one
@@ -142,8 +143,8 @@ identity; ssh (9).
 Order (with the person, 2026-12-12): 01 and 02 first, since credentials need a place before fnox
 uses them. Then `units/secrets.md` 01–03, then 03 here.
 
-1. **vsm core with the user scope:** the files, `init`, `account`, `vault` and `status`, the plugin
+1. `01-core` (ready) — **vsm core with the user scope:** the files, `init`, `account`, `vault` and `status`, the plugin
    contract, the generated fnox providers. Tested against a stub plugin.
-2. **The 1Password plugin, in stack/op:** what opm knows moves there. `opm` and its tests go, and
-   stack/op's README and AGENTS change.
+2. `02-1password` (ready) — **The 1Password plugin, in stack/op:** what opm knows about 1Password
+   moves there; opm stays, deprecated, until spaces.
 3. **`vsm secret`:** writing the fnox values file in the format `units/secrets.md` defines, after its 03.
