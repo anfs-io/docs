@@ -45,6 +45,11 @@ gets a unit.
   Test selection's per-suite platform and limit would have made either hang a quick skip or a named
   failure.
 
+- **stack/zsh's `30-ui` aliases for bash** (`ll`, `lsar`, `ag`, ...; shell-frameworks/02's open
+  question 1, deferred 2026-12-12): they stay zsh-only, because a `sh/` file shipped by stack/zsh
+  reaches bash only with stack/zsh installed. Move them to a package both shells have (stack/cli),
+  or to stack/bash too.
+
 ## chorus
 
 - **An agent's `chorus skip`: refused for now, open** (2026-12-11, chorus 0.1.1). `skip new`
