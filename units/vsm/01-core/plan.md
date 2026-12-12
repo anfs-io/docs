@@ -1,6 +1,6 @@
 ---
 plan: vsm/01-core
-status: ready
+status: built
 ---
 
 # Plan 01: vsm's core, user scope, against a stub plugin
