@@ -50,6 +50,14 @@ gets a unit.
   reaches bash only with stack/zsh installed. Move them to a package both shells have (stack/cli),
   or to stack/bash too.
 
+- **Done** (core `0f664be`, anfs 0.3.4, branch `stack-tools-order`): **install.sh failed on a
+  fresh machine** (2026-12-13, a tart macOS VM): `anfs install system -y` was 69, "pcm is not
+  installed, and the stack has containers", because `stack_install` checked every kind's tool
+  before anything ran, and `system` installs core/pcm in its own packages and has `containers:
+  [core/ui]` (core `6ac190b`). A tool the stack's packages (its own or its stacks') provide now
+  passes the pre-check and is checked, and its kind's state read, once the packages have run; a
+  tool neither installed nor provided is still 69 before anything runs.
+
 - **Done** (core `d60a790`, ppm 0.2.14, anfs 0.3.3, branch `ppm-layered-deps`): a bare dependency
   is now every layer of the name (`anfs_resolve`), and a dependency installed and current in every
   layer is left as is (`-r` installs it again). Kept below for the record.
