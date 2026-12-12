@@ -1,6 +1,6 @@
 ---
 plan: shell-frameworks/03-oh-my-bash
-status: ready
+status: built
 ---
 
 # Plan 03 — stack/oh-my-bash, an enhancement on a bash that already stands alone
