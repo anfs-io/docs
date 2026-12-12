@@ -85,12 +85,24 @@ but 1Password. fnox is already multi-provider, so the tool on top of it is too.
     OP_SERVICE_ACCOUNT_TOKEN` when it runs `op`; the tag as the item index; rotate creates the new
     account before revoking the old.
 
+11. **A feature lives where the backend can do it** (with the person, 2026-12-12).
+    - A plugin declares what its backend does natively (`<type>_capabilities`: `vault_tags`,
+      `remote_identity`, ...). Where it can, the plugin implements the feature natively.
+    - Where a backend can't, vsm implements the feature once, generically, keeping what it needs in
+      its own YAML.
+    - anfs's own attributes (kind, purpose, the default account) are always kept in vsm's YAML.
+      A plugin whose backend can show them (a description stamp, a tag) mirrors them there, never
+      the other way round, so there is one source of truth (decision 8 is the first case).
+    - A feature that can't be done generically (remote identities on KeePass) is reported as
+      unsupported for that type, not imitated.
+
 ## The plugin contract (first sketch)
 
 Bash functions per type, sourced from `~/.local/lib/vsm.d/<type>/`:
 
 | Function | Does |
 | --- | --- |
+| `<type>_capabilities` | what the backend does natively (decision 11) |
 | `<type>_accounts` | the accounts the backend can see, for `init` |
 | `<type>_account_info <id>` | its plan: whether it can have remote identities |
 | `<type>_vault_list\|create\|stamp` | the places secrets live |
