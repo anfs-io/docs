@@ -1,6 +1,6 @@
 ---
 objective: herdr-core runs on the laptop, declared by stack/herdr, and Claude Code, pi and opencode each run in it as agents with their keys, their herdr integration and their state visible; tmux stays beside it
-status: built 2026-12-12 (stack a5d0be4, 6ee5a83); the person's smoke test (Verification) is next; no phone, no tailnet
+status: verified 2026-12-12 (the person; log.md)
 ---
 
 # Plan 01: herdr on the laptop, with the three harnesses

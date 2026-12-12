@@ -348,3 +348,13 @@ Also checked live, in the temp core from the facts: `hc run -- /bin/zsh -lic '<l
   shows in the Agents panel with no integration installed** (OSC 7501, as fact 4 said).
 - Seen: powerlevel10k's two-line prompt redrawn on every pane resize (the app's terminal reflows);
   cosmetic. Relevant to `units/prompts.md`.
+- pi with NVIDIA, opencode and Claude Code in app tabs: work, and show in Agents.
+- `hca --bg --name p1 pi` (bash): started (t3), answered with keys. `hc run --bg --name p2 pi`: no
+  keys, as expected.
+- `hc server stop`/`start`: the app's panes came back as `zsh` (the pane's program), the agent gone;
+  `hc run`/`hca` terminals without `--keep` ended. `hca --keep --bg --name p3 pi`: came back as a
+  shell, pi gone (no resume of the agent). Either way the shell is the person's, so `pi -c`
+  continues with keys. No keys problem; documented in stack/herdr's README.
+- ⇧⌘P (a palette that may start agents): not checked.
+
+**Verified 2026-12-12** (the person): herdr-core and the app on the laptop with all three harnesses.
