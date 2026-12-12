@@ -1,6 +1,6 @@
 ---
 objective: pmm runs machines defined in a pmm.yml anywhere (found upwards from the current directory, or -f), several per file, identified by file and name, with shares relative to the file, a screen on tart (window or VNC) and provisioning on first up; pmm works on this Mac again first
-status: ready 2026-12-12; ROADMAP order 4 (brought forward by the person, "asap")
+status: built 2026-12-12 (core 855a50f, pmm 0.2.0; anfs-dev 9d4e69c; branch machines, not merged); ROADMAP order 4
 ---
 
 # Plan 01: machine files
