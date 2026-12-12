@@ -1,6 +1,6 @@
 ---
 objective: Someone who knows nothing about Tailscale gets a dev host and their phone onto a tailnet, correctly, in a few minutes. tsm explains each step, does what it can, and checks what it can't
-status: decided 2026-12-12 with the person; a rewrite; 01 drafted, starts after secrets and vsm are both done
+status: decided 2026-12-12 with the person; a rewrite; 01 drafted and reviewed, deferred until after Bitwarden, herdr, cli 03-05 and onboarding
 ---
 
 # tsm

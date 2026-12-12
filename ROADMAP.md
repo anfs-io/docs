@@ -14,6 +14,12 @@ table below it says what each unit is; the plans say how.
 
 ### Now: chorus (2026-12-11)
 
+**Order (with the person, 2026-12-12):** 1. Bitwarden (`vsm/05`); 2. herdr, with all three agent
+harnesses running in it (`remote-agents`, `harnesses`); 3. the CLI in cim's format (`cli` 03–05);
+4. onboarding with the interactive refactor (`setup/06`). Then, looked at again with what 1–4
+taught: the vsm/fnox simplification (`secrets/04-simplify`) and the tsm/tailscale one (`tsm/01`,
+reviewed and deferred).
+
 - [ ] `chorus` (`units/chorus.md`, from `dev-process/README.md` Thread 1): chorus becomes an
       agent-first project manager in `stack/chorus`, outside the projects it manages
   - [x] `chorus/01-guard` — merged and installed 2026-12-11 (see `log.md`): projects, `chorus check`/`brief`/`skip`, the Claude

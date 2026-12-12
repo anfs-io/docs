@@ -1,6 +1,6 @@
 ---
 objective: On a Mac or a Linux dev host, `tsm join` puts the host on the person's tailnet with SSH the platform's way, `tsm doctor` says whether the phone can reach it and why not, and `tsm device ls` shows the tailnet
-status: draft 2026-12-12; starts only when units/secrets.md and units/vsm.md are both done (with the person); its open questions settled first
+status: draft 2026-12-12; reviewed with the person 2026-12-12 and deferred: the tsm/tailscale simplification is looked at after Bitwarden, herdr, cli 03-05 and onboarding (setup/06), which will shape it
 ---
 
 # tsm/01: join, doctor, device ls
@@ -66,21 +66,50 @@ with the newcomer's onboarding for dev hosts. `setup`, the guided first run on a
 temp HOME with every `XDG_*` inside. Fixtures of `tailscale status --json` for: not logged in, a
 Mac with a phone and a Linux host, a host with expiry on. Run only this suite, `timeout 300`.
 
-## Open questions (to settle with the person when this starts)
+## Review (with the person, 2026-12-12): proposed changes
+
+Deferred with the plan: onboarding's interactive refactor (setup/06) will decide how a tailnet is
+set up and a host added, and the easy-to-use balance (an auth key vs a browser or app login) is
+open. Recorded here for then.
+
+1. **`doctor` folds into `status`, in cim's shape** (STATUS per check, a summary line, NEXT, then
+   the one next thing; `units/cli.md` 04). tsm would be the second tool in that shape.
+2. **A first-host path in `join`**: when no tailnet is logged in, it says how to sign up (the login
+   to keep) and gives the reset checklist (decision 5); `setup` (02) keeps only the phone walkthrough
+   and MagicDNS polish.
+3. **`tailscale status --json` covers more than assumed**: per device OS, online, key expiry, and
+   whether it runs Tailscale SSH (its ssh host keys). The phone, SSH and expiry checks need no API.
+4. **`tsm leave`**: log out and remove the host, `join`'s reverse (onboarding's offboarding).
+5. **No per-host file**: `tailscale set --hostname` persists in Tailscale's own state.
+6. **To verify first:** whether the standalone macOS app can be a Tailscale SSH server. If it can,
+   Macs need no Remote Login or keys, which simplifies remote-agents a lot.
+
+## Open questions (to settle with the person when this starts; the recommendations are from the 2026-12-12 review)
 
 1. **Unattended join on a Linux host** (set up over ssh with no browser handy): keep an auth key
    from the dev vault (vsm item, fnox wrap) as an option, or the login link and QR only? A key
    expires within 90 days; an OAuth client makes tagged nodes, which decision 3 doesn't want.
+   - Recommended: drop it, login link and QR only (unattended hosts are Ansible's). **Still open:**
+     the person weighs ease of use (a key in the dev vault, `meta.fnox.wrap: {tsm: [TS_AUTHKEY]}`)
+     against a browser or app login.
 2. **The Tailscale API** (turning off key expiry, renaming, later the policy) needs an API access
    token or OAuth client in the dev vault. Worth it for a newcomer's tool, or console links only?
+   - Recommended: console links only; revisit with remote-agents' narrowing of SSH in the policy.
 3. **macOS install:** the `tailscale-app` cask's pkg installer needs sudo, so `ppm install` from a
    script or agent fails (seen 2026-12-12). Install it from the person's terminal and say so, or
    the Mac App Store version (`mas`), which is sandboxed and differs (no CLI in the same place;
    Tailscale SSH server in neither)?
+   - Recommended: the cask from the person's terminal (`ppm install tailscale`, it asks for the
+     password); tsm says so when the app is missing.
 4. **The phone:** is it only `setup`'s instructions (install the app, sign in with the same login),
    or does `doctor` look for it and say when it's missing (as planned above)?
+   - Recommended: `status` looks; no phone is a `warn` with the fix, not a `fail`.
 5. **Remote Login's settings:** check and explain only (as planned), or offer to run the `sudo`
    commands (`systemsetup -setremotelogin on`, an sshd drop-in for keys only) after asking?
+   - Recommended: explain and open the Sharing pane (`open` with its settings URL);
+     `systemsetup -setremotelogin` needs Full Disk Access for the terminal and often fails. Keys only
+     (sshd's `PasswordAuthentication no`): checked, and the one sudo command offered after asking.
 6. **Where the host's own choices live** (its name, whether it is headless): flags only, or a
    small per-host file in the person's source (`hosts.yml` keyed by hostname), which the old
    single `config.yml` got wrong?
+   - Recommended: flags only (change 5).
