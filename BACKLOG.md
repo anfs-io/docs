@@ -75,6 +75,12 @@ gets a unit.
   rule for good, or an agent may ask through the person's inbox (agents/04's approvals) instead
   of telling the person in the conversation; and that it guards a willing agent only (unsetting
   the variable gets past it).
+- **ppm: `remove` does nothing when the package's directory is gone from its source** (2026-12-12,
+  to file with `anfs report --package core/ppm`). secrets/03 deleted rjayroach's nvim and pi layers;
+  `ppm remove -y rjayroach/nvim rjayroach/pi` printed "About to remove: …", exited 0, and left the
+  trackers and the links (`~/.config/fnox/nvim.toml`, `pi.toml`, dangling). Workaround used: put the
+  directories back from git, `ppm remove`, delete them again. Expected: remove works from the
+  tracker's `files:` alone (it lists every link), or says why it can't and exits non-zero.
 - **`ppm install stack/chorus` says "manages no project" when one is declared** (2026-12-11):
   `install.sh`'s message is unconditional; it should say so only when `chorus project list` is
   empty.
