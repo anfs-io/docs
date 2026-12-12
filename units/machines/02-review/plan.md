@@ -50,23 +50,32 @@ rewrites it in place (a new name works); `pmm exec` arguments go through the gue
     Docker Hub or any compliant registry. Configuring them (Ansible, at build time and/or in their
     lifetime) is provisioning, in Packer's terms: pmm's provisioners at build, other tools after.
   - **pmm runs machines locally only.** Running them on AWS, Proxmox or a cluster is another tool's
-    job (unlike a Vagrantfile's providers). The boundary: pmm's job ends at a pushed image.
+    job (unlike a Vagrantfile's providers). Where pushing goes is open (below).
   - Wrapping Packer was considered earlier and declined: pmm wraps qemu and tart, as pcm wraps
     podman. Still the choice.
-  - This replaces core AGENTS.md's "Out of scope: deploying to hypervisors or clouds ... pmm's job
-    with an image ends at a tested build or an exported qcow2": the end is now a pushed image.
+  - core AGENTS.md's "Out of scope: deploying to hypervisors or clouds ... ends at a tested build or
+    an exported qcow2" stays until push is decided.
 
-### What scope brings (to plan)
+### Push: open (the person, 2026-12-13: "not yet entirely sure where it goes")
 
-- **`pmm image push <image>[:<tag>] <target>`** and `pull`, with targets as a pluggable kind, the
-  provisioners' pattern (`$PMM_CONFIG_HOME/registries/<kind>`, pmm's own in its lib): an OCI
-  registry (tart has `tart push`/`pull` natively; qcow2 as an OCI artifact), Proxmox (upload, a
-  template), AWS (import to an AMI). Each converts as it needs (qcow2, raw, vmdk/ova, AMI).
-- **Tags and versions** for builds (`name:version`), as OCI's; the build key stays the cache.
-- **Production images boot with cloud-init** (the guest half of question 2): what makes one image
-  many machines, locally or in a cloud.
-- **Parity with pcm**, command by command (build, run, up/down, ps, logs, exec, push, pull), so a
-  person who knows pcm (or podman) knows pmm.
+Pushing is needed; where it lives is not settled. Options:
+
+- **A. pmm push, targets as plugins** contributed by provider packages (stack/aws stowing
+  `~/.config/pmm/registries/aws`, as vsm's backends and pmm's provisioners). A package per cloud
+  (GCP, DigitalOcean, Hetzner...), each also the home of that cloud's CLI and credentials.
+- **B. A dedicated tool for moving artifacts** (images and containers) to registries and clouds.
+- **C. Split by kind of destination** (recommended):
+  - **OCI registries in pmm and pcm themselves**: `push`/`pull` to any compliant registry (GHCR,
+    Harbor, ECR, a local one) is one generic implementation, no per-provider code: `podman push`,
+    `tart push`, a qcow2 as an OCI artifact (`oras`). That is docker's model exactly: docker pushes
+    to registries, never to AWS. pcm gets the same, for parity.
+  - **A cloud's own image store** (an AMI, a GCP image, a Hetzner snapshot, a Proxmox template) is
+    deployment: done by whatever manages that cloud (OpenTofu, which cim already runs, or a later
+    deploy tool), taking the image from the registry or from `pmm image export`. Per-cloud code
+    lives where that cloud's credentials and SDK already are.
+  - pmm's boundary is then: build, run locally, export, push to a registry.
+- Until decided: nothing built; `export` (qcow2 today; raw, vmdk, tart's .tvm as needed) is the
+  hand-off.
 
 ## Questions, with recommendations
 
@@ -127,5 +136,4 @@ rewrites it in place (a new name works); `pmm exec` arguments go through the gue
 ## Next
 
 Plans, in order: `03-compose-format` (2, 3, 8), `04-cloud-init` (2, 4), `05-agent-driving` (6),
-`06-retire-ppm-vm` (5, in anfs-dev), `07-push` (tags, push/pull, the registry kinds: OCI first),
-then core AGENTS.md's pmm scope rewritten.
+`06-retire-ppm-vm` (5, in anfs-dev). Push: when decided (above).
