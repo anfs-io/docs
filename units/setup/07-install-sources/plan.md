@@ -39,3 +39,11 @@ those standards: the path is whatever the machine file mounts, and install.sh ju
 - The `--repo` finding being checked 2026-12-13 (the repo's own `user.list` names it `rjayroach`,
   not `user`): install.sh's own path, a bug if it reproduces; fixed on its own, not here.
 - `units/setup/06-revisit` (onboarding) uses the same flags.
+
+## Open: `--repo <local path>` and updates (2026-12-13)
+
+After `--repo /src/rjayroach`, the repo's own `user.list` names it by its GitHub URL while
+`sources/rjayroach` is a link to the local checkout, so `anfs src update` runs `git pull` in the
+person's working copy (in the VM it fails harmlessly: the mount is read-only). Decide here with
+`--sources`: a local source is never pulled (as a `local` status source), or pulled only when it is
+clean and on its upstream branch.
