@@ -14,11 +14,17 @@ table below it says what each unit is; the plans say how.
 
 ### Now: chorus (2026-12-11)
 
-**Order (with the person, 2026-12-12):** 1. Bitwarden (`vsm/05`); 2. herdr, with all three agent
-harnesses running in it (`remote-agents`, `harnesses`); 3. the CLI in cim's format (`cli` 03–05);
-4. onboarding with the interactive refactor (`setup/06`). Then, looked at again with what 1–4
-taught: the vsm/fnox simplification (`secrets/04-simplify`) and the tsm/tailscale one (`tsm/01`,
-reviewed and deferred).
+**Order (with the person, 2026-12-12):**
+1. Bitwarden (`vsm/05`).
+2. herdr on the laptop: herdr-core running, with all three agent harnesses (Claude Code, pi,
+   opencode) working in it (`harnesses`; the herdr part of `remote-agents`). No phone yet.
+3. The CLI in cim's format (`cli` 03–05).
+4. pmm: VMs working on this Mac again (tart for the clean macOS box `anfs-test-macos`, qemu for
+   debian-13/fedora-44), its tests back on, so onboarding can be tried on clean machines.
+5. Onboarding with the interactive refactor (`setup/06`), tested by hand on those VMs.
+Then, looked at again with what 1–5 taught: the vsm/fnox simplification (`secrets/04-simplify`) and
+the tsm/tailscale one (`tsm/01`, reviewed and deferred). After those: herdr from the phone (the rest
+of `remote-agents`), over the tailnet.
 
 - [ ] `chorus` (`units/chorus.md`, from `dev-process/README.md` Thread 1): chorus becomes an
       agent-first project manager in `stack/chorus`, outside the projects it manages

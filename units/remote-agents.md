@@ -1,6 +1,6 @@
 ---
 objective: From the phone, the person sees and drives the coding agents running on their Macs and Linux hosts (herdr mobile), safely, with every host set up by anfs
-status: decided 2026-12-12 with the person; plans to write after tsm/01
+status: decided 2026-12-12 with the person; split (the person, 2026-12-12): herdr on the laptop with the three harnesses comes early (ROADMAP order 2); the phone part after vsm and tsm are settled
 ---
 
 # remote-agents
