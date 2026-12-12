@@ -50,6 +50,42 @@ gets a unit.
   reaches bash only with stack/zsh installed. Move them to a package both shells have (stack/cli),
   or to stack/bash too.
 
+- **Done** (core `0449385`, ppm 0.2.15, branch `fresh-install`): **a user layer installed after
+  the core layer stopped on the core layer's link** (2026-12-13, the Mac VM: rjayroach/anfs,
+  brought by core packages' bare `depends: [anfs]`, met core/anfs's `.config/anfs/anfs.env`,
+  "stowed to a different package", and ppm aborted every package). A link that is the same path
+  of another layer of the same package now follows the skip list's rule across runs: a lower
+  layer's is replaced (no `-f`) and dropped from its tracker, a higher layer's is left. A real file
+  in the way is still a conflict.
+
+- **Done** (core `26c80e3`, pcm 0.4.4, branch `fresh-install`): **pcm on a Mac VM** downloaded and
+  created the podman machine, then failed twice with "krunkit exited unexpectedly". It now checks
+  `kern.hv_support` first and exits 69 with one line; `pcm machine supported` asks alone.
+
+- **Done** (core `ab685fb`, anfs 0.3.5, branch `fresh-install`): **`anfs install` on a Mac VM**
+  failed on its containers. `pcm machine supported` 69 makes them a warning with a hint (`pcm up
+  core/ui` on a host that has virtualization); the install ends 0, the stack `partial`. What a kind
+  failed to install gets no `status:` (no second `pcm up`).
+
+- **install.sh --repo and a repo whose user.list does not name itself `user`** (2026-12-13, found
+  checking `--repo /src/rjayroach` for the VM; to confirm in the VM run). `--repo` takes a local
+  path (`anfs src add --top <path> user` links it). But `ppm install -f user/anfs` then links the
+  repo's own user.list over the one that listed it, and rjayroach's lists itself as
+  `git@github.com:rjayroach/anfs  rjayroach`. The `user` source drops off the list while
+  `user/anfs`'s links and tracker stay; the repo is cloned again as `rjayroach`. Either install.sh
+  should keep the repo under the alias its list gives it, or the repo's list should name itself
+  `user`. A design question for install.sh and onboarding.
+
+- **ppm's order for a layered name both named and depended on**: `ppm install core/anfs core/pcm`
+  (the system stack) installs core/anfs, then core/ppm, then rjayroach/anfs (the bare dependency's
+  other layer): the layers of one name are not next to each other, highest first, as
+  `resolve_deps` says. ppm 0.2.15's cross-run rule makes it harmless. Worth putting the layers of a
+  name together anyway.
+
+- **pcm `manifest.bats` test 20** ("machine resize: running containers and no terminal, without
+  -y: nothing done") fails on main (seen 2026-12-13 with `ANFS_TESTS_PMM_PCM=1`), before and after
+  pcm 0.4.4.
+
 - **Done** (core `0f664be`, anfs 0.3.4, branch `stack-tools-order`): **install.sh failed on a
   fresh machine** (2026-12-13, a tart macOS VM): `anfs install system -y` was 69, "pcm is not
   installed, and the stack has containers", because `stack_install` checked every kind's tool

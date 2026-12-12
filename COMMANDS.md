@@ -433,6 +433,7 @@ One line per command. Options are on each command's `--help`.
 | `pcm validate [service...]` | Check services against pcm's conventions |
 | `pcm path`, `pcm cd` | A service definition's directory |
 | `pcm machine resize` | The podman machine (macOS) |
+| `pcm machine supported` | Whether containers can run here: 0, or 69 on a Mac without hardware virtualization (a VM) |
 | `pcm implode` | Delete everything pcm created |
 
 ### pmm
