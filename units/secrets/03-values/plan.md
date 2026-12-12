@@ -72,6 +72,11 @@ from `meta.fnox.wrap`), the last hand-written glue is where the values live.
 - Which source: vsm's (`VSM_SOURCE`, else the one user source; the same resolution as `vsm init`).
   Reuse vsm's function, don't copy it.
 
+- **opm's directory provider** (`opm link`, `print_fnox_snippet`; decided with the person,
+  2026-12-12): keeps a name of its own, not the account's (a project provider named `personal`
+  would replace the person's provider inside that project, secrets/01 finding 4), with
+  `account = "<id>"` added. opm is deprecated and goes when vsm gets spaces; no more than that.
+
 ## 4. fnox's cache
 
 The person noticed a wrapped command waiting on 1Password more often than expected (nvim as
