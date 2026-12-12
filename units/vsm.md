@@ -102,6 +102,12 @@ but 1Password. fnox is already multi-provider, so the tool on top of it is too.
     and the backend do): it lists names and field names, and cross-checks items against the fnox
     references (vsm's own work, decision 11). The plugin lists, creates and moves items.
 
+13. **A backend's package is plumbing** (with the person, 2026-12-12). stack/op installs and
+    configures the 1Password CLI and provides what other tools use: vsm's plugin, the 1Password ssh
+    agent config, the ssh hook that forwards a service-account token. Nothing person-facing: no
+    onboarding steps (removed in secrets/03), and secrets setup is vsm's. opm stays only as
+    deprecated until vsm's spaces. A later backend's package (Bitwarden, KeePass) is the same.
+
 ## The plugin contract (first sketch)
 
 Bash functions per type, sourced from `~/.local/lib/vsm.d/<type>/`:
