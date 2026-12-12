@@ -71,11 +71,10 @@ account and puts a credential in it.
 4. For the CLI: Account settings → Security → Keys → **API key**: note `client_id` and
    `client_secret` in 1Password (lets `bw login --apikey` run without the browser).
 
-## Open questions
+## Open questions (TBD: deferred by the person, 2026-12-12, until this plan starts)
 
-1. Vault = collection (`bw`) or project (`bws`), or both by `purpose` (dev in collections, ops in
-   projects)?
-2. Remote identity: Secrets Manager machine accounts only (cloud, or licensed self-host), and
-   (bitwarden.com has them; self-hosting is out).
-3. Unlocking and Touch ID: `bw` has none; acceptable to type the master password once per
-   session, or keep it in the macOS keychain (fnox's `keychain` provider) to unlock?
+1. TBD: vault = collection (`bw`) or project (`bws`), or both by `purpose` (dev in collections, ops
+   in projects)?
+2. TBD: remote identity through Secrets Manager machine accounts only?
+3. TBD: unlocking with the master password (`bw` has no Touch ID): typed once per session, or kept
+   in the macOS keychain (fnox's `keychain` provider)?
