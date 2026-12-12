@@ -181,8 +181,10 @@ from secrets/03).
    `item_create` and `item_move`; `status` checks references to undeclared vaults (`--dir` for a
    project); 01/02's open questions closed (`ignore:` for declined accounts, yq not jq). Split from
    the old 03 (with the person, 2026-12-12): nothing here needs the values-file layout.
-4. `04-secret` (draft) — `vsm secret add|ls`, writing and reading the fnox values file in the format
-   `units/secrets.md` defines. After secrets/03.
+4. `04-secret` (built, not merged; `04-secret/log.md`) — `vsm secret add|ls`, writing and reading
+   the fnox values file, now `~/.config/fnox/secrets.toml` (`units/secrets.md` decision 5,
+   revised); any vsm command writes stale fnox providers; fnox's `idle_timeout` 8h, paired with
+   `VSM_CACHE_TTL`. stack/vsm 0.4.0, stack/fnox 0.4.6, rjayroach/fnox 0.1.1.
 5. `05-bitwarden` (draft, 2026-12-12) — a second backend: `stack/bitwarden` (plumbing) with vsm's
    plugin, against bitwarden.com (no self-hosting: the person, 2026-12-12); how vaults and
    remote identities map. Its questions first.

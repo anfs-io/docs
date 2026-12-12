@@ -1,6 +1,6 @@
 ---
 objective: `vsm secret` writes and reads the person's fnox values file, so adding a secret is one command from the item in the vault to the variable a command gets; and the follow-ups secrets/03 left are closed
-status: draft 2026-12-12; secrets/03 is built, so nothing blocks it
+status: built 2026-12-12 (branch vsm-secret: stack, rjayroach, docs; not merged); log.md
 ---
 
 # Plan 04: vsm secret, and secrets/03's follow-ups
