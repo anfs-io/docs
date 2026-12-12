@@ -1,6 +1,6 @@
 ---
 objective: `vsm item` lists, adds and moves the items in the person's declared vaults, each beside the fnox references that use it; vsm status catches references to undeclared vaults; and vsm 01/02's open questions are closed
-status: ready 2026-12-12
+status: built 2026-12-12
 ---
 
 # Plan 03: vsm item, and 01/02's open questions

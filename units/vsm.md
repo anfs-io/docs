@@ -171,7 +171,7 @@ from secrets/03).
    contract, the generated fnox providers. Tested against a stub plugin.
 2. `02-1password` (ready) — **The 1Password plugin, in stack/op:** what opm knows about 1Password
    moves there; opm stays, deprecated, until spaces.
-3. `03-item` (ready) — **`vsm item ls|add|mv`** (decision 12) with the plugin's `item_list`,
+3. `03-item` (built) — **`vsm item ls|add|mv`** (decision 12) with the plugin's `item_list`,
    `item_create` and `item_move`; `status` checks references to undeclared vaults (`--dir` for a
    project); 01/02's open questions closed (`ignore:` for declined accounts, yq not jq). Split from
    the old 03 (with the person, 2026-12-12): nothing here needs the values-file layout.
