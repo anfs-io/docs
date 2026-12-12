@@ -1,6 +1,6 @@
 ---
 objective: The prompt has the same polish in bash as p10k gives zsh, and one package owns it in each shell, so a framework's theme and a cross-shell prompt never fight
-status: idea 2026-12-12, to come back to; nothing decided
+status: idea 2026-12-12; bash's default theme done (powerbash10k, stack/oh-my-bash 0.1.2); the rest to come back to
 ---
 
 # prompts
@@ -40,5 +40,6 @@ something else.
 
 ## Plans
 
-None yet. Likely first: the `OSH_THEME` setting (a one-liner in stack/oh-my-bash). Then, if
+Done 2026-12-12 (with the person): stack/oh-my-bash's theme defaults to `powerbash10k`, and an
+`OSH_THEME` set earlier (a `~/.config/bash/00-env/*.bash` file, or the environment) wins. Then, if
 wanted, `stack/starship` and the prompt-owner rule for both shells.
