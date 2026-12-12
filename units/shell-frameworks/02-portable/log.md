@@ -314,3 +314,14 @@ a podman stub reporting the machine running, no terminal. Before: `git archive m
 7. core/anfs is not a declared dependency of ppm, pcm, pmm, psm, wsm, varlock, podman or node,
    whose snippets now call `anfs_complete`/`load_conf`. Today core installs as a whole; if a
    package of core can ever be installed without core/anfs, those calls need a guard.
+
+## After review (2026-12-12, with the person)
+
+- Open question 1 (stack/zsh's `30-ui` aliases for bash) is deferred to BACKLOG.
+- Open question 2: the aliases' definition-time `$1`/`$@` is gone (tmux `trs`/`trw`, herdr `hri*`,
+  podman `pc*`). Expanded when the alias is defined, it was empty at shell start (no change in use)
+  and held whatever `zsrc -c <cmd>` passed (the bug). No other alias in the four sources has one.
+- Open question 7: ppm, pcm, pmm, podman, psm, varlock and wsm declare `depends: [anfs]`. ppm's
+  `extensions.bats` copies core/ppm into a test source, so an empty `anfs` stands in there. ppm
+  103/103, anfs `stacks.bats` 26/26 and `system.bats` 8/8 pass.
+
