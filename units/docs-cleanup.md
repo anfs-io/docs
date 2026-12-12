@@ -22,7 +22,6 @@ unit. The review (`dev-process/README.md`, Thread 1) found the state this starts
   written, unfinished ones updated; which are which is not marked.
 - `AGENT-NATIVE*.md` at the top level, three files, 65 KB.
 - `dev-process/` holds a handoff, three notes and two threads: what stays, what becomes units.
-
 - Core's README opens with "makes a machine reproducible from git repositories". That is narrower
   than what anfs has become, and nothing states the whole idea in one place (below).
 
