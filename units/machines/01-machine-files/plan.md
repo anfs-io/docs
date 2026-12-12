@@ -1,6 +1,6 @@
 ---
 objective: pmm runs machines defined in a pmm.yml anywhere (found upwards from the current directory, or -f), several per file, identified by file and name, with shares relative to the file, a screen on tart (window or VNC) and provisioning on first up; pmm works on this Mac again first
-status: draft 2026-12-12; ROADMAP order 4 (brought forward by the person, "asap")
+status: ready 2026-12-12; ROADMAP order 4 (brought forward by the person, "asap")
 ---
 
 # Plan 01: machine files
@@ -94,9 +94,11 @@ variable inside it. Run only the files touched or added, each with `timeout 400 
    herdr, herdr-app, the app; an agent with keys; reboot the guest; does the resumed pi have keys?
 5. `pmm down`, `pmm remove mac`.
 
-## Open questions
+## Decided (the person, 2026-12-12)
 
-1. The file's name: `pmm.yml` (recommended: says whose it is), `machines.yml`, or both.
-2. A machine in a file defining its own image inline (`image: {from: debian-13, provision: …}`), or
-   images stay in sources and `~/.config/pmm` (recommended for now).
-3. qemu's screen: VNC on localhost, or tart only for now.
+1. The file is `pmm.yml`.
+2. Images stay in sources and `~/.config/pmm`; no inline images.
+3. qemu gets VNC on localhost if it is small; else tart only, noted.
+4. Tests: the agent runs only the stubbed bats files it touches or adds (timeout 400), never e2e,
+   round trips, a VM boot or an image pull (an exception to the ROADMAP's pmm/pcm test hold, for
+   this plan).
