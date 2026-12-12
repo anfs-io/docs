@@ -70,8 +70,14 @@ person's real herdr-core.
 
 ## Open questions
 
-1. The desktop app or `hc` only as the laptop UI (fact 2 first)?
+1. **Decided (the person, 2026-12-12): the desktop app is its own package**, separate from herdr-core
+   (e.g. stack/herdr for herdr-core and `hc`, stack/herdr-app for the app, depending on it). The app
+   installs from `https://releases.herdr.dev/app/install.sh` or the dmg (no cask known), and "sets
+   up herdr-core if you don't have it yet": the app's package must find the core package's
+   install, not make a second one.
 2. Where per-harness launch config lives: stack/herdr, or each harness's package (closer to the
-   harnesses contract)?
-3. Does stack/herdr keep the TUI at all (a different server, agents invisible to the phone), or drop
-   it?
+   harnesses contract)? **To discuss with the person before coding.**
+3. Does stack/herdr keep the TUI at all? It is the original terminal app (v0.9.5, Apache 2.0, "keeps
+   working", not described as deprecated) with its own server: agents in it don't show in herdr-core,
+   the desktop app or the phone ("they don't share agents"). herdr-core has no full terminal UI of its
+   own (`hc attach <terminal>` takes over one terminal).
