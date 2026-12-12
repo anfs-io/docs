@@ -1,6 +1,6 @@
 ---
 objective: Re-evaluate pmm's place in anfs now that it is a general tool, not the test boxes' engine — what it is for, a machine file in a format a dev/ops person already knows, test-only assumptions moved out of images and pmm, and ppm vm/ppm container retired for pmm.yml and compose.yml
-status: review, started 2026-12-13 with the person; decisions to settle before building (and before setup/06 onboarding, which will lean on it)
+status: decided 2026-12-13 with the person; plans 03-07 to write
 ---
 
 # Plan 02: review pmm
@@ -38,14 +38,40 @@ Found on 2026-12-13 driving the VM: the guest caches a shared file's old content
 rewrites it in place (a new name works); `pmm exec` arguments go through the guest's login shell
 (quote-mangling: run a script from a share instead).
 
+## Decided (the person, 2026-12-13)
+
+- **Agreed**: questions 2–8 as recommended below (a Compose-shaped `pmm.yml` with cloud-init for the
+  guest; shares at guest paths; plain images; `ppm vm`/`ppm container` retired; agents driving
+  machines; secrets left to onboarding; catalogs with `extends:` later).
+- **Scope (question 1), the person's**: pmm is to machines what pcm is to containers, and pcm what
+  podman/Compose is: **build, run, push**.
+  - **Images are for production too**, not only throwaway machines: `pmm image` builds images that
+    are converted and pushed to where they run (Proxmox, AWS, an OCI registry), as docker pushes to
+    Docker Hub or any compliant registry. Configuring them (Ansible, at build time and/or in their
+    lifetime) is provisioning, in Packer's terms: pmm's provisioners at build, other tools after.
+  - **pmm runs machines locally only.** Running them on AWS, Proxmox or a cluster is another tool's
+    job (unlike a Vagrantfile's providers). The boundary: pmm's job ends at a pushed image.
+  - Wrapping Packer was considered earlier and declined: pmm wraps qemu and tart, as pcm wraps
+    podman. Still the choice.
+  - This replaces core AGENTS.md's "Out of scope: deploying to hypervisors or clouds ... pmm's job
+    with an image ends at a tested build or an exported qcow2": the end is now a pushed image.
+
+### What scope brings (to plan)
+
+- **`pmm image push <image>[:<tag>] <target>`** and `pull`, with targets as a pluggable kind, the
+  provisioners' pattern (`$PMM_CONFIG_HOME/registries/<kind>`, pmm's own in its lib): an OCI
+  registry (tart has `tart push`/`pull` natively; qcow2 as an OCI artifact), Proxmox (upload, a
+  template), AWS (import to an AMI). Each converts as it needs (qcow2, raw, vmdk/ova, AMI).
+- **Tags and versions** for builds (`name:version`), as OCI's; the build key stays the cache.
+- **Production images boot with cloud-init** (the guest half of question 2): what makes one image
+  many machines, locally or in a cloud.
+- **Parity with pcm**, command by command (build, run, up/down, ps, logs, exec, push, pull), so a
+  person who knows pcm (or podman) knows pmm.
+
 ## Questions, with recommendations
 
-1. **What pmm is for, and where it stops.**
-   - In: the person's dev and test VMs (Vagrant's job), throwaway clean machines, backplane VMs on a
-     dev host.
-   - Out: real hosts (cim/metal), production (Ansible's), containers (pcm).
-   - Recommended: say so in pmm's help and core AGENTS.md; `stacks/04-boxes` is where machines and
-     containers meet.
+1. **What pmm is for, and where it stops.** Decided above: build, run locally, push. Out: running
+   machines anywhere but here (another tool), real hosts (cim/metal), containers (pcm).
 
 2. **The file's convention.** Options:
    - **Compose-shaped** (`machines:` as Compose's `services:`; `image`, `volumes` short syntax
@@ -100,5 +126,6 @@ rewrites it in place (a new name works); `pmm exec` arguments go through the gue
 
 ## Next
 
-Settle 1–8 with the person; then plans: `03-compose-format` (2, 3, 8), `04-cloud-init` (2, 4),
-`05-agent-driving` (6), `06-retire-ppm-vm` (5, in anfs-dev).
+Plans, in order: `03-compose-format` (2, 3, 8), `04-cloud-init` (2, 4), `05-agent-driving` (6),
+`06-retire-ppm-vm` (5, in anfs-dev), `07-push` (tags, push/pull, the registry kinds: OCI first),
+then core AGENTS.md's pmm scope rewritten.
