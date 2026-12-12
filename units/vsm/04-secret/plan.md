@@ -6,9 +6,20 @@ status: draft 2026-12-12; secrets/03 is built, so nothing blocks it
 # Plan 04: vsm secret, and secrets/03's follow-ups
 
 The unit: `units/vsm.md`, decision 12 (`item` is the thing in the vault, `secret` the variable a
-command gets) and the commands table. secrets/03 settled the values file: one per source,
-`~/.config/fnox/<source>.toml`, `[secrets]` only, each `provider = "<account>"`, `env = "exec"`,
+command gets) and the commands table. secrets/03 settled the values file (section 0 renames it): `[secrets]` only, each `provider = "<account>"`, `env = "exec"`,
 shipped by the source's layer of stack/fnox (`rjayroach/packages/fnox`).
+
+## 0. The values file gets a standard name (the person, 2026-12-12)
+
+`~/.config/fnox/<source>.toml` (`rjayroach.toml`) becomes **`~/.config/fnox/secrets.toml`**: one
+source per OS user, so no source name is needed (`units/secrets.md`, decision 5 revised).
+- rjayroach: `git mv` the file in `packages/fnox/home/.config/fnox/`.
+- stack: every mention of `<source>.toml` (fnox's README "Your secrets", AGENTS.md, `values.bats`'s
+  two-sources case becomes "a higher source's `secrets.toml` replaces a lower one's", vsm's README,
+  op's/opm's if any) says `secrets.toml`.
+- vsm writes `packages/fnox/home/.config/fnox/secrets.toml` in the person's source.
+- After merge the person runs `ppm install -s rjayroach/fnox` (check the old `rjayroach.toml` link
+  doesn't stay dangling).
 
 ## 1. `vsm secret add NAME [--for CMD] [--item ITEM] [--vault V] [--field F]`
 

@@ -54,7 +54,11 @@ opencode different `ANTHROPIC_API_KEY`s.
    double underscore marks the name as ours (revised 2026-12-12 from one underscore: avante reads
    its own `AVANTE_ANTHROPIC_API_KEY`). A project's value beats the person's prefixed one inside
    the project.
-5. **Done (03). One values file per source**: `~/.config/fnox/<source>.toml` (`rjayroach.toml`, `rws.toml`),
+5. **One values file, a standard name: `~/.config/fnox/secrets.toml`** (revised with the person,
+   2026-12-12, built in vsm/04 section 0): one source per OS user (RWS is its own user), so the
+   file needn't be named after the source; several sources exist only while anfs is in
+   development, and then layering decides (a higher source's file replaces a lower one's whole).
+   Was, as built in 03: **One values file per source**: `~/.config/fnox/<source>.toml` (`rjayroach.toml`, `rws.toml`),
    shipped by that source's layer of the fnox package (`rjayroach/packages/fnox`).
    - It is named after the source, so two sources never replace each other's file.
    - A secret for a tool that isn't installed costs nothing: nothing asks for it.
