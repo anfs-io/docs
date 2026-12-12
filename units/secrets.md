@@ -98,7 +98,7 @@ Order (with the person, 2026-12-12): vsm/01 and vsm/02 first (the accounts, the 
      itself is installed;
    - git, nvim and pi move to declarations, and opencode gets one;
    - every `*-secrets.sh` goes.
-3. `03-values`:
+3. `03-values`: ready.
    - `rjayroach/packages/fnox` with `rjayroach.toml`, which takes `git.toml`, `nvim.toml` and
      `pi.toml`; `rjayroach/pi` and any other toml-only package goes;
    - op's onboarding steps write there;
