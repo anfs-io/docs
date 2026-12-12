@@ -42,6 +42,8 @@ table below it says what each unit is; the plans say how.
 - [ ] `vsm` (`units/vsm.md`): a generic vault and secrets manager on fnox, a plugin per backend
       (stack/op ships 1Password's; opm goes). User scope first; spaces and ssh later. Decided
       2026-12-12. Order: vsm/01, vsm/02, then secrets/01–03, then vsm/03
+- [ ] `prompts` (`units/prompts.md`): bash's prompt as polished as p10k's (oh-my-bash themes, or
+      Starship in both shells), and one prompt owner per shell. An idea, 2026-12-12; to come back to
 - [ ] `docs-cleanup` (`units/docs-cleanup.md`): anfs-dev's docs true again, the untracked work
       since 2026-10-24 brought in
 - [ ] `harnesses` (`units/harnesses.md`): drop-in instructions, hooks and status line per harness,
