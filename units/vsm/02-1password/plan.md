@@ -1,6 +1,6 @@
 ---
 plan: vsm/02-1password
-status: ready
+status: built
 ---
 
 # Plan 02: the 1Password plugin, in stack/op
