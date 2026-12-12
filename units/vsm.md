@@ -164,13 +164,16 @@ profiles stay free for this.
 ## Plans
 
 Order (with the person, 2026-12-12): 01 and 02 first, since credentials need a place before fnox
-uses them. Then `units/secrets.md` 01–03, then 03 here.
+uses them. Then `units/secrets.md` 01–03, then 04 here (03 first, 2026-12-12: it needs nothing
+from secrets/03).
 
 1. `01-core` (ready) — **vsm core with the user scope:** the files, `init`, `account`, `vault` and `status`, the plugin
    contract, the generated fnox providers. Tested against a stub plugin.
 2. `02-1password` (ready) — **The 1Password plugin, in stack/op:** what opm knows about 1Password
    moves there; opm stays, deprecated, until spaces.
-3. **`vsm item` and `vsm secret`** (decision 12): `item ls|add|mv` with the plugin's `item_list`,
-   `item_create` and `item_move`; `secret add|ls` writing and reading the fnox values file in the
-   format `units/secrets.md` defines. Both cross-check the other end. After secrets/03, since the
-   cross-check needs its values-file layout.
+3. `03-item` (ready) — **`vsm item ls|add|mv`** (decision 12) with the plugin's `item_list`,
+   `item_create` and `item_move`; `status` checks references to undeclared vaults (`--dir` for a
+   project); 01/02's open questions closed (`ignore:` for declined accounts, yq not jq). Split from
+   the old 03 (with the person, 2026-12-12): nothing here needs the values-file layout.
+4. **`04-secret`** — `vsm secret add|ls`, writing and reading the fnox values file in the format
+   `units/secrets.md` defines. After secrets/03.

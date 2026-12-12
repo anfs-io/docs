@@ -41,7 +41,7 @@ table below it says what each unit is; the plans say how.
       built (unmerged); 03 ready
 - [ ] `vsm` (`units/vsm.md`): a generic vault and secrets manager on fnox, a plugin per backend
       (stack/op ships 1Password's; opm goes). User scope first; spaces and ssh later. Decided
-      2026-12-12. Order: vsm/01, vsm/02, then secrets/01–03, then vsm/03 (`vsm item` and `vsm secret`)
+      2026-12-12. Order: vsm/01, vsm/02, then secrets/01–03, vsm/03-item now (before secrets/03), vsm/04-secret after secrets/03
 - [ ] `tsm` (`units/tsm.md`): rewritten as guided Tailscale onboarding for dev hosts and the
       phone (`setup`, `join`, `doctor`, `device ls`); servers are Ansible's. Decided 2026-12-12;
       01 drafted, after secrets and vsm are both done
