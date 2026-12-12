@@ -1,6 +1,6 @@
 ---
 objective: Onboarding is not a mechanism of its own — any manifest (a stack, a space) lists ordinary toolkit commands to run, every command can ask for what it needs with -i, and the same list run backwards is offboarding
-status: plan 01 written
+status: plan 01 written; 06 (revisit) drafted 2026-12-12, after units/cli.md 03–05; stack/op's onboarding steps removed 2026-12-12
 ---
 
 Replaces `anfs onboard` (`lib/anfs/onboard.sh`, `onboard:` in `package.yml`, `ppm __onboard`,
@@ -95,6 +95,9 @@ machine with no browser, and is what the dashboard's forms are made from.
 4. `04-spaces` — after the open questions: a space's setup
 5. `05-forms` — `<tool> __describe <command> --json` (the declarations); the dashboard renders a
    command as a form, and a stack's setup as a wizard
+6. `06-revisit` (draft, 2026-12-12) — onboarding looked at again, after `units/cli.md` 03–05: the
+   person finds today's onboarding not well implemented. Its plan has what changed since 01–05
+   were written.
 
 ## Input to the space-setup rewrite
 
