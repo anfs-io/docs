@@ -1,6 +1,6 @@
 ---
 objective: vsm manages the person's secrets for anfs's fnox setup, across any backend (1Password now; Bitwarden and KeePass later) through a plugin per backend. It knows the accounts, the vaults and the rules, so nobody hand-writes a provider block, a secret reference or a vault policy
-status: decided 2026-12-12 with the person (user scope first; spaces and ssh later); plans to write after secrets/01
+status: decided 2026-12-12 with the person (user scope first; spaces and ssh later); 01 and 02 next, before secrets
 ---
 
 # vsm
@@ -120,7 +120,7 @@ Bash functions per type, sourced from `~/.local/lib/vsm.d/<type>/`:
 | `vsm vault ls` | the vaults: `vault`, `account`, `type`, `kind`, `purpose`, `status` (`ok`, `missing`, `unstamped`, `unknown account`) |
 | `vsm vault create <name>` | makes a declared vault, stamped |
 | `vsm vault add <name> --purpose dev\|ops [--account A]` | adds the entry to `vaults.yml`, then creates it |
-| `vsm secret add NAME [--for CMD] [--vault V]` | the item in the vault, and its declaration in the person's fnox values file (`units/secrets.md`); `--for` writes the per-command name (`PI_ANTHROPIC_API_KEY`) |
+| `vsm secret add NAME [--for CMD] [--vault V]` | the item in the vault, and its declaration in the person's fnox values file (`units/secrets.md`); `--for` writes the per-command name (`PI__ANTHROPIC_API_KEY`) |
 | `vsm secret ls` | what is declared, where, and whether it resolves |
 | `vsm status` | the rules (7), unresolved secrets, unstamped vaults |
 
@@ -139,9 +139,11 @@ identity; ssh (9).
 
 ## Plans
 
-To write after `secrets/01-contract`:
+Order (with the person, 2026-12-12): 01 and 02 first, since credentials need a place before fnox
+uses them. Then `units/secrets.md` 01–03, then 03 here.
+
 1. **vsm core with the user scope:** the files, `init`, `account`, `vault` and `status`, the plugin
    contract, the generated fnox providers. Tested against a stub plugin.
 2. **The 1Password plugin, in stack/op:** what opm knows moves there. `opm` and its tests go, and
    stack/op's README and AGENTS change.
-3. **`vsm secret`:** writing the fnox values file, after `secrets/03-values`.
+3. **`vsm secret`:** writing the fnox values file in the format `units/secrets.md` defines, after its 03.

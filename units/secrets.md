@@ -1,6 +1,6 @@
 ---
 objective: A tool's secrets reach it by convention. stack/fnox owns the provider and the wrapping, a package declares what its tool reads, and the person's source holds only the values
-status: decided 2026-12-12 with the person; plans to write
+status: decided 2026-12-12 with the person; 01 ready; after vsm/01 and vsm/02
 ---
 
 # secrets
@@ -49,8 +49,11 @@ opencode different `ANTHROPIC_API_KEY`s.
    - Two packages declaring the same command add up.
    - Every `<pkg>-secrets.sh` and its `anfs_on fnox.loaded` line goes.
 4. **A per-command value by prefix.** For command `pi` and variable `ANTHROPIC_API_KEY`, the wrapper
-   uses `PI_ANTHROPIC_API_KEY` if a file declares it, else `ANTHROPIC_API_KEY`. Either way it exports
-   the result as `ANTHROPIC_API_KEY`. Shared by default; one more entry separates one tool.
+   uses `PI__ANTHROPIC_API_KEY` if a file declares it, else `ANTHROPIC_API_KEY`. Either way it exports
+   the result as `ANTHROPIC_API_KEY`. Shared by default; one more entry separates one tool. The
+   double underscore marks the name as ours (revised 2026-12-12 from one underscore: avante reads
+   its own `AVANTE_ANTHROPIC_API_KEY`). A project's value beats the person's prefixed one inside
+   the project.
 5. **One values file per source**: `~/.config/fnox/<source>.toml` (`rjayroach.toml`, `rws.toml`),
    shipped by that source's layer of the fnox package (`rjayroach/packages/fnox`).
    - It is named after the source, so two sources never replace each other's file.
@@ -60,28 +63,18 @@ opencode different `ANTHROPIC_API_KEY`s.
    ssh is deferred (`units/vsm.md`, decision 9). Until then `OP_SERVICE_ACCOUNT_TOKEN` stays per
    directory, `env = false`, out of argv.
 
-## To settle in plan 01, before anything is built on it
+## What plan 01 settles
 
-- **Two docs disagree about provider resolution.** stack/op's README and AGENTS (invariant 4) say a
-  bare `{ value = "op://…" }` resolves through 1Password even when a second provider is configured.
-  stack/fnox's AGENTS says it then resolves through neither ("not found", exit 0). Test fnox and
-  correct the one that's wrong.
-- **The same name in two places.** One source per OS user means one values file, but a name can
-  still be in the person's file and a project's `fnox.toml`. stack/op's README says the directory's
-  file wins: test it, and the order between two imported files, and write the rule down.
-- **A project's provider of the same name.** opm's `link` wrote `[providers.onepass]` with
-  `vault = "<scope>"` into project files. Does a project file's provider of the same name as an
-  account's replace it for every secret, the person's included? If so, project files never declare
-  an account's provider name (the vsm unit applies it, with spaces).
-- **Prefix names:** a command like `claude-code` or `git-account` becomes `CLAUDE_CODE_…` (upper
-  case, any non-alphanumeric to `_`). Check that no tool already reads a variable of that shape for
-  something else.
-- **Onboarding:** `fnox --config <file>` alone, before any shell has run `fnox.sh`. That was the
-  reason for self-contained files. It now uses the generated config, or the onboarding step
-  generates it first.
-- **Where working secrets live.** Not in Private, Personal or a vault shared with people: in the
-  person's dev and ops vaults (`units/vsm.md`, decision 7), which a service account can read. The
-  avante key in Private today resolves on this Mac only; it moves.
+Its plan, `secrets/01-contract/plan.md`, has the detail:
+- fnox's precedence, tested and written down: a secret with no provider, the same name in two
+  places, a project's provider of an account's name (recorded only);
+- the prefix against a project's value (the most specific scope wins first, then the prefix);
+- onboarding without a shell;
+- `fnox_wrap`: the per-command prefix `<CMD>__<VAR>` (a double underscore), wrapping more than once,
+  and the cost.
+
+"Where working secrets live" is a rule (`units/vsm.md`, decision 7). Moving the avante key out of
+Private is the person's, in 03.
 
 ## Checked (2026-12-12)
 
@@ -93,12 +86,12 @@ opencode different `ANTHROPIC_API_KEY`s.
 
 ## Plans
 
-1. `01-contract`: settle the questions above, with tests against the real fnox where they're
-   about fnox (no 1Password: a stub provider or fnox's plain-value provider). Then:
-   - stack/fnox's generated config imports vsm's generated providers file when there is one; until
-     vsm exists, the values files keep their provider blocks (03 and vsm's first plan remove them);
-   - `fnox_wrap` gets the prefix lookup, and a second wrap of a command adds its variables;
-   - the fnox and op AGENTS and READMEs say the same thing.
+Order (with the person, 2026-12-12): vsm/01 and vsm/02 first (the accounts, the vaults, the
+1Password plugin: credentials have a place before fnox uses them), then 01–03 here, then vsm/03
+(`vsm secret`, which writes this unit's format).
+
+1. `01-contract`: ready. fnox's precedence written down, and `fnox_wrap` with the prefix and with
+   wrapping more than once.
 2. `02-declared`:
    - the `meta.fnox.wrap` key (ppm's package.yml docs, the validator if it checks `meta`);
    - stack/fnox's callback and the `wraps` file, rebuilt from every installed package when stack/fnox

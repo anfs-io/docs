@@ -35,13 +35,13 @@ table below it says what each unit is; the plans say how.
         bash has everything zsh has. core/pmm not reinstalled (its old `05-pmm.conf`, a loose end)
   - [x] `shell-frameworks/03-oh-my-bash` — merged and installed 2026-12-12: stack/oh-my-bash on
         stack/bash; our aliases win, noclobber off
-- [ ] `secrets` (`units/secrets.md`): stack/fnox owns the provider and the wrapping, a package
+- [ ] `secrets` (`units/secrets.md`): providers from the person's accounts, stack/fnox wraps, a package
       declares what its tool reads (`meta.fnox.wrap`), the person's source holds only values (one
-      file per source), a per-command value by prefix. Decided 2026-12-12; plans 01-contract,
-      02-declared, 03-values to write
+      file per source), a per-command value by prefix (`PI__VAR`). Decided 2026-12-12; 01-contract
+      ready; after vsm/01 and vsm/02
 - [ ] `vsm` (`units/vsm.md`): a generic vault and secrets manager on fnox, a plugin per backend
       (stack/op ships 1Password's; opm goes). User scope first; spaces and ssh later. Decided
-      2026-12-12; after secrets/01
+      2026-12-12. Order: vsm/01, vsm/02, then secrets/01–03, then vsm/03
 - [ ] `docs-cleanup` (`units/docs-cleanup.md`): anfs-dev's docs true again, the untracked work
       since 2026-10-24 brought in
 - [ ] `harnesses` (`units/harnesses.md`): drop-in instructions, hooks and status line per harness,
