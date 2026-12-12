@@ -29,6 +29,10 @@ reboot test (remote-agents/01) in a macOS VM.
 
 1. `01-machine-files` (draft 2026-12-12) — pmm working on this Mac again; `pmm.yml` discovery,
    identity, relative shares, `gui`, `provision`; the herdr reboot test as its first real use.
+   Built (core 855a50f, pmm 0.2.0).
+2. `02-review` (review, 2026-12-13) — pmm's place: testing is one use case; a Compose-shaped
+   machine file with cloud-init for the guest; shares at guest paths; plain images; `ppm vm`/`ppm
+   container` retired; agents driving machines.
 
 ## Completion Criteria
 
