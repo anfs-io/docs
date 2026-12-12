@@ -1041,3 +1041,5 @@ Recent failures in the log (~/.local/state/anfs/anfs.log):
 - The flexibility acceptance test (review §4.1, AGENT-NATIVE principle 9): a second, non-anfsd
   consumer (Pi Durable or Firstmate) handling one space end to end, with 02d's dispatcher-off
   switch and no core change. Roadmap, not the next slice.
+
+- [ ] **A package.yml that is not valid YAML passes its package tests** (2026-12-12): stack/herdr-app shipped `description:` with an unquoted `: ` and its 8 bats passed; ppm then refused it at install. Same as op's description earlier. A check in the package tests helper (or a stack-wide `yq` lint of every package.yml) would catch it.
