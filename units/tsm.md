@@ -1,6 +1,6 @@
 ---
 objective: Someone who knows nothing about Tailscale gets a dev host and their phone onto a tailnet, correctly, in a few minutes. tsm explains each step, does what it can, and checks what it can't
-status: decided 2026-12-12 with the person; a rewrite; plans to write
+status: decided 2026-12-12 with the person; a rewrite; 01 drafted, starts after secrets and vsm are both done
 ---
 
 # tsm
@@ -96,7 +96,11 @@ Each command plans and confirms before changing anything (`-y`, `-n`), with `--j
 
 ## Plans
 
-To write. Likely:
-1. `join` and `doctor` on macOS and Linux, with `device ls`. Verify decision 4's macOS limit.
+Order (with the person, 2026-12-12): after `units/secrets.md` and `units/vsm.md` are both
+done, so a Tailscale key, if kept, is a vsm item reaching tsm by `meta.fnox.wrap`.
+
+1. `01-join-doctor` (draft): `join`, `doctor`, `device ls` and `status` on macOS and Linux; the
+   old code goes. Its six open questions (the open questions above, plus Remote Login's sudo steps
+   and where per-host choices live) are settled with the person first.
 2. `setup`, the guided first run, which builds on 1.
 3. Retire today's code and README, keeping the knowledge.

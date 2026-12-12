@@ -43,7 +43,8 @@ table below it says what each unit is; the plans say how.
       (stack/op ships 1Password's; opm goes). User scope first; spaces and ssh later. Decided
       2026-12-12. Order: vsm/01, vsm/02, then secrets/01–03, then vsm/03 (`vsm item` and `vsm secret`)
 - [ ] `tsm` (`units/tsm.md`): rewritten as guided Tailscale onboarding for dev hosts and the
-      phone (`setup`, `join`, `doctor`, `device ls`); servers are Ansible's. Decided 2026-12-12
+      phone (`setup`, `join`, `doctor`, `device ls`); servers are Ansible's. Decided 2026-12-12;
+      01 drafted, after secrets and vsm are both done
 - [ ] `remote-agents` (`units/remote-agents.md`): herdr mobile from the phone to herdr-core on the
       Macs and Linux hosts: tsm, SSH per platform, herdr-core in stack/herdr, keep-awake. After tsm/01
 - [ ] `prompts` (`units/prompts.md`): bash's prompt as polished as p10k's (oh-my-bash themes, or
