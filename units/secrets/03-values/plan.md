@@ -1,6 +1,6 @@
 ---
 objective: The person's secrets are one values file per source, ~/.config/fnox/<source>.toml, naming the account providers vsm generates; no toml-only packages, no provider block in any values file, and fnox's cache set so a wrapped command rarely waits on 1Password
-status: ready 2026-12-12; after 02
+status: built 2026-12-12 (branch secrets-03 in stack, rjayroach, core, docs; not merged). Section 3 as the person decided, op's onboarding removed. See log.md
 ---
 
 # Plan 03: one values file per source

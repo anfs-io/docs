@@ -1,6 +1,6 @@
 ---
 objective: A tool's secrets reach it by convention. stack/fnox owns the provider and the wrapping, a package declares what its tool reads, and the person's source holds only the values
-status: decided 2026-12-12 with the person; 01 and 02 built; after vsm/01 and vsm/02
+status: built 2026-12-12 with the person (01, 02, 03; 03 not merged); after vsm/01 and vsm/02
 ---
 
 # secrets
@@ -22,7 +22,7 @@ opencode different `ANTHROPIC_API_KEY`s.
 
 ## Decisions (with the person, 2026-12-12)
 
-1. **The providers come from the person's accounts** (revised 2026-12-12, with `units/vsm.md`).
+1. **Done (03). The providers come from the person's accounts** (revised 2026-12-12, with `units/vsm.md`).
    Each account in vsm's `accounts.yml` becomes `[providers.<account>]` of its type: 1Password
    with `account = "<id>"`, and later Bitwarden or KeePass. vsm generates them, and stack/fnox's
    generated config imports them. Secrets name `provider = "<account>"`. There is no fixed
@@ -54,7 +54,7 @@ opencode different `ANTHROPIC_API_KEY`s.
    double underscore marks the name as ours (revised 2026-12-12 from one underscore: avante reads
    its own `AVANTE_ANTHROPIC_API_KEY`). A project's value beats the person's prefixed one inside
    the project.
-5. **One values file per source**: `~/.config/fnox/<source>.toml` (`rjayroach.toml`, `rws.toml`),
+5. **Done (03). One values file per source**: `~/.config/fnox/<source>.toml` (`rjayroach.toml`, `rws.toml`),
    shipped by that source's layer of the fnox package (`rjayroach/packages/fnox`).
    - It is named after the source, so two sources never replace each other's file.
    - A secret for a tool that isn't installed costs nothing: nothing asks for it.
@@ -99,10 +99,13 @@ Order (with the person, 2026-12-12): vsm/01 and vsm/02 first (the accounts, the 
      itself is installed;
    - git, nvim and pi move to declarations, and opencode gets one;
    - every `*-secrets.sh` goes.
-3. `03-values`: ready.
+3. `03-values`: built (`secrets/03-values/log.md`). `rjayroach.toml`, the toml-only layers gone,
+   fnox's cache lifetimes from vsm (`VSM_CACHE_TTL`, an account's `cache_ttl:`), opencode's
+   service started under the wrapper. op's onboarding steps were removed, not moved (the person:
+   secrets setup is vsm's, onboarding is being redesigned).
    - `rjayroach/packages/fnox` with `rjayroach.toml`, which takes `git.toml`, `nvim.toml` and
      `pi.toml`; `rjayroach/pi` and any other toml-only package goes;
-   - op's onboarding steps write there;
+   - op's onboarding steps write there (not built: removed instead);
    - the person's NVIDIA and per-tool keys go in it, the person adding the `op://` references.
 
 After the merge, the person: a new shell, then `pi` and `opencode` against Anthropic and NVIDIA, and
