@@ -1,6 +1,6 @@
 ---
 objective: A tool's secrets reach it by convention. stack/fnox owns the provider and the wrapping, a package declares what its tool reads, and the person's source holds only the values
-status: decided 2026-12-12 with the person; 01 ready; after vsm/01 and vsm/02
+status: decided 2026-12-12 with the person; 01 built; after vsm/01 and vsm/02
 ---
 
 # secrets
@@ -90,7 +90,7 @@ Order (with the person, 2026-12-12): vsm/01 and vsm/02 first (the accounts, the 
 1Password plugin: credentials have a place before fnox uses them), then 01–03 here, then vsm/03
 (`vsm secret`, which writes this unit's format).
 
-1. `01-contract`: ready. fnox's precedence written down, and `fnox_wrap` with the prefix and with
+1. `01-contract`: built. fnox's precedence written down, and `fnox_wrap` with the prefix and with
    wrapping more than once.
 2. `02-declared`: ready.
    - the `meta.fnox.wrap` key (ppm's package.yml docs, the validator if it checks `meta`);

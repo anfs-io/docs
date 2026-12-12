@@ -1,6 +1,6 @@
 ---
 plan: secrets/01-contract
-status: ready
+status: built
 ---
 
 # Plan 01: fnox's precedence, written down, and `fnox_wrap` with a per-command prefix
