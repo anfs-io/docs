@@ -35,3 +35,18 @@ from today, not from them.
 4. What happens to `anfs onboard`, `onboard:` in package.yml, `ppm __onboard` and
    `lib/ppm/onboard.sh` (plan 03 said they go; confirm, and what replaces each).
 5. Which of plans 02–05 survive as written, which are rewritten, which are dropped.
+
+## Note: git onboarding (2026-12-13)
+
+From the fresh-install runs in a VM (machines/01, `~/scratch/vm-mac`):
+- `install.sh --repo` now adds the person's repo under the alias its own `user.list` gives it
+  (`rjayroach`), not `user` (core f1a82ba); `user` is only a brand-new repo's alias
+  (`PPM_USER_REPO_ALIAS`). Who "your repo" is comes from `ppm_user_repo` / `gitsrc_own_repo`.
+- stack/git's onboard steps used `$PPM_USER_REPO_ALIAS` for `ppm file add <alias>/git` and the
+  publish rewrite of `user.list`; moved to `$(ppm_user_repo)` (stack branch `repo-alias-git`,
+  2026-12-13). Review the rest of git onboarding with that in mind.
+- The newcomer has no git repos and maybe no GitHub account: git onboarding has to cover git's
+  identity, an ssh key, a GitHub account (or none), and creating and publishing a customization
+  repo (`anfs onboard --repo` / a new `user` repo), in that order, each skippable.
+- Test it on clean VMs with install.sh's own flags (setup/07-install-sources), with and without
+  `--repo`.
