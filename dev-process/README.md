@@ -167,7 +167,8 @@ What uses it:
 - Agents run that command instead of choosing suites; the docs say so in one line, so the choice
   stops costing tokens.
 
-Known today: the three failing core anfs tests, cim (Linux-only, leaves ssh-agents), anfs-dev's
+Known today: the three failing core anfs tests, cim (Linux-only, leaves ssh-agents; hung again
+2026-12-12, in BACKLOG), anfs-dev's
 work/hooks suites (slow: worktrees), runtime's e2e (needs nats-server and Go), the macOS and Linux
 round trips (e2e).
 
