@@ -1,6 +1,6 @@
 ---
 objective: opm is op for anfs's fnox setup. It creates and manages the person's secrets and each space's vault, service account and token the way the secrets contract expects, so nobody hand-writes a provider block, an op:// path or a vault rule
-status: decided 2026-12-12 with the person; plans to write after secrets/01
+status: decided 2026-12-12 with the person (user scope first; spaces later); plans to write after secrets/01
 ---
 
 # opm
@@ -27,49 +27,79 @@ Spaces were called "scopes" when it was written.
    `onepass` provider, the per-source values file, project `fnox.toml`s, the prefix for a
    per-command value, which vaults a service account can read. The person asks for what they want;
    opm puts it in the right vault and the right file.
-2. **It manages two things:**
-   - the person's secrets, in their source's values file;
-   - each **space**'s vault, service account and token, in the space's `fnox.toml`. "Space", not
-     "scope": the wsm word.
-3. **Built on the secrets contract.** Plan 01 here starts after `secrets/01-contract`, whose
-   answers (provider names in project files, the Private rule) it depends on.
-4. **Kept from today:** op's invariants (stack/op AGENTS.md):
-   - one token crosses ssh;
-   - `env = false` on the token, which is declared per directory;
-   - never in argv;
-   - `env -u` when opm runs `op`;
-   - the tag as the index;
-   - rotate creates the new account before revoking the old.
+2. **The user first; spaces after.** opm gets a solid user-scoped design and build before anything
+   about spaces. Today's scope lifecycle (`create`, `rotate`, `link`, ...) waits for that.
+3. **Working secrets never live in Private, Personal or a vault shared with people.** They go in
+   vaults made for dev and ops (`rjayroach-dev`, `rjayroach-ops`), so a service account can read
+   them and nobody else is given them. opm sets that up and holds to it: it refuses a secret whose
+   `op://` reference is in Private or Personal, and `opm status` lists the ones already there
+   (avante's key). Private keeps only service-account token items, which the person reads with
+   Touch ID.
+4. **Which token a host gets is mapped by host, not by directory.** The ssh hook runs
+   `ssh -G <args>` to get the user and host ssh resolves to, and looks them up in a map the person's
+   source ships. The most specific match wins: `user@host`, then `host`, then a pattern. Still one
+   token per connection (op's invariant 1); never in argv. A space's `fnox.toml` keeps its project
+   job (the PG password) and stops choosing the token. Only the `ssh` wrapper forwards: scp, rsync,
+   git and mosh don't, as today. The map's format and a service account per host role are the
+   user-scope plans' to settle.
+5. **One source provides opm's config per OS user.** A second organisation (RWS) is a separate OS
+   user on the host, with its own `~/.config` and sources, so two sources never declare opm files
+   for one user.
+6. **Two files: `~/.config/opm/accounts.yml` and `vaults.yml`**, shipped by that source's layer of
+   stack/op (`rjayroach/packages/op/home/.config/opm/`):
 
-   `op-ssh.sh` and the sshd drop-in are unchanged.
+   ```yaml
+   # accounts.yml
+   - name: roteoh                  # the short name: --account roteoh, OPM_ACCOUNT=roteoh
+     url: roteoh.1password.com     # what op's --account takes
+     service_accounts: true        # Teams/Business; false: no service accounts planned here
+   ```
 
-## A first sketch (for plan 01 to settle with the person)
+   ```yaml
+   # vaults.yml
+   - name: rjayroach-dev
+     account: roteoh               # may be left out when accounts.yml has one account
+     kind: user                    # user | space (later)
+     purpose: dev                  # dev | ops
+   ```
+
+   - opm shows only what these declare: a subset of the person's real vaults.
+   - With one account, nothing has to name it. With more, `--account` or `OPM_ACCOUNT` (opm.env,
+     opm.local.env, or the environment).
+   - opm finds the source to write to by following the `vaults.yml` link back to its checkout.
+   - A dev vault in an account without service accounts is refused, or warned about.
+7. **1Password can't tag a vault** (op 2.39: name, description, icon, travel mode). So `vaults.yml`
+   is the authority for a vault's kind and purpose, and opm stamps the vault's description
+   (`anfs: user, dev`) for the 1Password app. `opm vault ls` reports a missing stamp.
+8. **Kept from today**, op's invariants (stack/op AGENTS.md): one token crosses ssh; `env = false` on
+   the token; never in argv; `env -u` when opm runs `op`; the tag as the item index; rotate creates
+   the new account before revoking the old. `op-ssh.sh` changes only in how it picks the token (4).
+
+## The user-scoped commands (first sketch)
 
 | Command | Does |
 | --- | --- |
-| `opm secret add NAME [--for CMD] [--space ID] [--vault V]` | Creates the item in the right vault and declares it in the right file. `--for` gives the per-command name (`PI_ANTHROPIC_API_KEY`); `--space` puts it in that space's `fnox.toml`, not the person's file |
-| `opm secret list` | What is declared where: file, name, vault, whether it resolves (`--json`) |
-| `opm secret remove NAME` | The declaration, and the item if opm made it |
-| `opm space create\|status\|rotate\|remove ID` | Today's scope lifecycle, renamed. `create` also writes the space's `fnox.toml`, so `link` goes |
-| `opm list` | Spaces provisioned (today's `list`) |
-| `opm status` | Every declared secret resolves. It warns when one a remote host needs is in Private, and when a space's token is old |
+| `opm init --source <source>` | the first time: creates `accounts.yml` and `vaults.yml` in that source's `op` package, making a minimal package if there is none, and says to `ppm install` it |
+| `opm account ls` | `accounts.yml`'s accounts, and whether `op` is signed in to each (`op account list`) |
+| `opm vault ls` | `vaults.yml`'s vaults: `vault`, `account`, `kind`, `purpose`, `status` (`ok`, `missing`: not in 1Password, `unstamped`, `unknown account`) |
+| `opm vault create <name>` | makes a declared vault, stamped |
+| `opm vault add <name> --purpose dev\|ops [--account A]` | adds the entry to the source's `vaults.yml`, then creates it. It edits the file in the source checkout and says to commit it |
+| `opm status` | the checks: rules (3), unresolved secrets, unstamped vaults |
+
+Next, in this order: the person's secrets (`opm secret add`, writing the source's fnox values file
+from `units/secrets.md`); the service account that reads the person's dev vault; the host map (4).
 
 ## Open questions
 
-1. **A personal service account.** Should the person's own secrets that remote hosts need get a
-   service account and a shared vault of their own (`rjayroach`)? That would let the person's keys
-   work on a VM the way a space's do. Today they resolve on this Mac only.
-2. **Writing into a source checkout.** The person's values file lives in their source's git
-   checkout (`rjayroach/packages/fnox/...`), and a space's `fnox.toml` in the space's repo. Does
-   opm edit there and say "commit this", or commit itself, or write somewhere else that the source
-   picks up?
-3. **Input modes:** keep the wizard and the prompt mode? They were made for infrequent,
-   security-sensitive work, which space lifecycle still is.
-4. **`--expires-in` on service accounts** was not adopted (ADR op-001's revision). Revisit with
-   rotation in `opm status`?
-5. **Tool compliance:** check the rewrite against `dev-process/tool-compliance-review.md`.
+1. **Writing into the source checkout:** opm edits `vaults.yml` (and later the fnox values file)
+   in the source's git checkout. Recommended: it says what to commit and doesn't commit itself;
+   `opm status` lists declarations not yet committed.
+2. **Input modes:** keep the wizard and prompt modes? Deferred by the person until the user design
+   is settled.
+3. **`--expires-in` on service accounts** (ADR op-001's revision): deferred likewise.
+4. **Tool compliance:** check the rewrite against `dev-process/tool-compliance-review.md`.
 
 ## Plans
 
-To write after `secrets/01-contract`. The first settles the command surface with the person, from
-the sketch above.
+To write after `secrets/01-contract`. The first is the user scope: the two files, `init`,
+`account`, `vault` and `status`.

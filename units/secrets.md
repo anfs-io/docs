@@ -54,7 +54,8 @@ opencode different `ANTHROPIC_API_KEY`s.
    - A secret for a tool that isn't installed costs nothing: nothing asks for it.
    - Packages like `rjayroach/pi` that exist only to hold a toml go away.
 6. **A project's secrets stay in its `fnox.toml`** (the project layer), never in the person's file.
-   `OP_SERVICE_ACCOUNT_TOKEN` stays per directory with `env = false` (op's invariants 2 and 3).
+   Which service-account token an ssh connection forwards is no longer the directory's choice: opm
+   maps it by host (`units/opm.md`, decision 4). The token stays `env = false`, out of argv.
 
 ## To settle in plan 01, before anything is built on it
 
@@ -74,9 +75,9 @@ opencode different `ANTHROPIC_API_KEY`s.
 - **Onboarding:** `fnox --config <file>` alone, before any shell has run `fnox.sh`. That was the
   reason for self-contained files. It now uses the generated config, or the onboarding step
   generates it first.
-- **Where secrets needed on remote hosts live.** A service account can't read Private, so a value
-  in Private resolves on this Mac only (the avante key today). The rule ("anything a remote host
-  needs is in a shared vault") is written here. The opm unit checks it and fixes it.
+- **Where working secrets live.** Not in Private, Personal or a vault shared with people: in the
+  person's dev and ops vaults (`units/opm.md`, decision 3), which a service account can read. The
+  avante key in Private today resolves on this Mac only; it moves.
 
 ## Plans
 
