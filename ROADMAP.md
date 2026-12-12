@@ -37,8 +37,8 @@ table below it says what each unit is; the plans say how.
         stack/bash; our aliases win, noclobber off
 - [ ] `secrets` (`units/secrets.md`): providers from the person's accounts, stack/fnox wraps, a package
       declares what its tool reads (`meta.fnox.wrap`), the person's source holds only values (one
-      file per source), a per-command value by prefix (`PI__VAR`). Decided 2026-12-12; 01-contract
-      ready; after vsm/01 and vsm/02
+      file per source), a per-command value by prefix (`PI__VAR`). Decided 2026-12-12; 01 and 02
+      built (unmerged); 03 ready
 - [ ] `vsm` (`units/vsm.md`): a generic vault and secrets manager on fnox, a plugin per backend
       (stack/op ships 1Password's; opm goes). User scope first; spaces and ssh later. Decided
       2026-12-12. Order: vsm/01, vsm/02, then secrets/01–03, then vsm/03 (`vsm item` and `vsm secret`)

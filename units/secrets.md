@@ -1,6 +1,6 @@
 ---
 objective: A tool's secrets reach it by convention. stack/fnox owns the provider and the wrapping, a package declares what its tool reads, and the person's source holds only the values
-status: decided 2026-12-12 with the person; 01 built; after vsm/01 and vsm/02
+status: decided 2026-12-12 with the person; 01 and 02 built; after vsm/01 and vsm/02
 ---
 
 # secrets
@@ -40,7 +40,7 @@ opencode different `ANTHROPIC_API_KEY`s.
 
    It lists everything the tool can read, not only what this person has. A variable that no file
    declares is skipped quietly (today's behaviour), so the person only ever edits values.
-3. **stack/fnox does the wrapping.**
+3. **stack/fnox does the wrapping.** Done in 02 (`secrets/02-declared/log.md`).
    - It registers a ppm callback (`anfs_callback_register ppm`, on `package.installed` and
      `package.removed`).
    - The callback keeps one generated file, `$XDG_STATE_HOME/fnox/wraps`, one line per command:
@@ -92,7 +92,8 @@ Order (with the person, 2026-12-12): vsm/01 and vsm/02 first (the accounts, the 
 
 1. `01-contract`: built. fnox's precedence written down, and `fnox_wrap` with the prefix and with
    wrapping more than once.
-2. `02-declared`: ready.
+2. `02-declared`: built. `meta.fnox.wrap`, the ppm callback and `$XDG_STATE_HOME/fnox/wraps`;
+   git, nvim, pi and opencode declare; no `*-secrets.sh` left; mise's file is `fnox-tool.toml`.
    - the `meta.fnox.wrap` key (ppm's package.yml docs, the validator if it checks `meta`);
    - stack/fnox's callback and the `wraps` file, rebuilt from every installed package when stack/fnox
      itself is installed;
