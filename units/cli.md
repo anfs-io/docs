@@ -37,8 +37,8 @@ Depends on: nothing. Runs as its own job beside `dev-source/01-move`, once `anfs
 5. **`05-interactive`** (to write): `-i, --interactive` is built (setup/01: cli.sh asks for missing
    arguments, then options; exit 77 without a terminal; 64 with `-y`), but its by-hand checks were
    never done and no tool's flows were reviewed with it. Try it at a terminal across the tools,
-   fix what reads badly (prompts, candidates, defaults, colour from 03), and settle the letter
-   (the person said `-I` on 2026-12-12; setup decided `-i`: confirm).
+   fix what reads badly (prompts, candidates, defaults, colour from 03). The letter stays `-i`
+   (confirmed by the person, 2026-12-12).
 
 Order (with the person, 2026-12-12): 03, 04, 05 before onboarding is looked at again
 (`units/setup.md`, plan 06).
