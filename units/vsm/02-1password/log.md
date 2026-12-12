@@ -101,3 +101,13 @@ From `~/work/vsm/stack`:
    between them). With the desktop app's session that should be one unlock; if it prompts more,
    the plugin could cache per process in a file under `$XDG_CACHE_HOME`.
 3. **The plan types** are inferred (above): the person's first `vsm init` confirms them.
+
+## After merge (2026-12-12)
+
+- The person's one account is a `FAMILY` plan (`op account get`), and it has service accounts. The
+  plugin's mapping (only Business and Teams can) was inferred and wrong. op 0.2.1 takes every
+  known plan type as able to have them; an unknown type is still warned about and taken as cannot.
+- `op user list` on that account shows 3 members and no service accounts, so it can't be used to
+  check for them.
+- The person's `accounts.yml` was corrected to `remote: true` for `personal`.
+

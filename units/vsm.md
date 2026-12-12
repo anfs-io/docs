@@ -35,7 +35,7 @@ but 1Password. fnox is already multi-provider, so the tool on top of it is too.
      type: 1password              # the plugin
      id: <account uuid>           # what the plugin passes to op --account (unique; the url is not)
      url: roteoh.1password.com    # for people
-     remote: true                 # it can have service accounts (Teams/Business), from the plugin
+     remote: true                 # it can have service accounts, from the plugin
      default: true
    ```
 
