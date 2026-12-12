@@ -184,3 +184,39 @@ Data-merge directories (nvim `plugins/*`, mise `conf.d`, `~/.ssh/config.d`), pcm
 and onboarding steps work as directories and are left alone. Secrets on remote hosts work as
 today (ADR op-001): the same files are installed there and resolve through the forwarded service
 account token, for references in vaults that token can read.
+
+## Addendum (2026-12-12): band-major loading, `ANFS_SHELL`, `anfs_complete`
+
+Decided with the person for `shell-frameworks/02-portable` (its plan and log). §1 is left as
+written; this changes it in three places.
+
+**Band-major, not tier-major.** The rc loads, for each band in order, `sh/<band>/*.sh` and then
+`<shell>/<band>/*.<shell>`: `sh/00-env`, `zsh/00-env`, `sh/10-lib`, `zsh/10-lib`, and so on.
+§1's tier-major order (the whole `sh/` tier, then the whole `<shell>/` tier) is replaced.
+
+- Needed, not taste: moving our aliases from `zsh/20-tools` to `sh/20-tools` under tier-major
+  would load them before oh-my-zsh (`zsh/10-lib`), and an oh-my-zsh plugin alias of the same name
+  would beat ours, where it had lost before. oh-my-bash (`bash/10-lib`) has the same problem.
+- The band says when a file loads, across tiers. A later `sh/` band can use what an earlier
+  `<shell>/` band set up (mise activated in `00-env`, for every `20-tools` guard).
+- Nothing new is allowed: §1's "within a band, order must not matter" already forbids a `sh/` file
+  calling, as it loads, a function a `<shell>/` file of its band defines.
+
+**One file by default.** A package's shell code is `sh/<band>/<pkg>.sh`. A `zsh/` or `bash/` file
+is only for code that won't parse in the other shell (bash parses a whole file, so a zsh glob
+qualifier fails it even on a branch never taken). A line or two branching on the shell is fine
+inside a `sh/` file.
+
+**Two helpers for the one-word differences:**
+
+- `ANFS_SHELL` (`zsh` or `bash`) is set by each rc in its base-environment block, a shell variable,
+  not exported. One line then serves both shells: `eval "$(mise activate "$ANFS_SHELL")"`.
+- `anfs_complete <cmd> [args...]` (core/anfs, `sh/10-lib/anfs-shell.sh`) replaces `zcomp`, which was
+  zsh-only and stack/zsh's (no shim left). It runs `<cmd> <args...> $ANFS_SHELL` (no args: `<cmd>
+  completion $ANFS_SHELL`) and caches the output with `zcomp`'s staleness rules, in
+  `$PPM_FPATH/_<cmd>` in zsh and in `$XDG_CACHE_HOME/bash/completions/<cmd>` in bash, where it is
+  sourced unless `complete -p <cmd>` already has one. An absent tool does nothing.
+- `os` and `load_conf` move to the same file from stack/zsh, so core's `mconf` and `sconf` work in
+  bash and core no longer borrows from a package repo. §1's band table lists `zcomp` in `10-lib`:
+  read `anfs_complete`. `zsrc` stays stack/zsh's (zsh's reload); bash's is `_ppm_shell_reload`
+  sourcing `.bashrc`.
