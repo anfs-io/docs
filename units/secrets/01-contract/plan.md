@@ -23,7 +23,27 @@ wrapper only.
 - fnox 1.52 itself: `fnox --help`, `fnox config-files`, `fnox list`, `fnox get --help`, and its docs
   (https://fnox.jdx.dev) for import and precedence
 
-## 1. Find out, with tests, and write down
+## 0. First: can fnox's profiles replace the prefix? (with the person, 2026-12-12)
+
+Before building the prefix, test whether fnox's own profiles give a per-command value natively:
+`[profiles.pi.secrets] ANTHROPIC_API_KEY = ...` in a values file, the wrapper running
+`fnox exec --profile pi` (or `FNOX_PROFILE=pi`). Find out, with the real fnox in a temp HOME:
+
+- whether a profile's secrets **fall back** to the top-level `[secrets]`: a variable the profile
+  doesn't name still resolves from the default. If not, a profile per command means repeating
+  every shared secret, and profiles don't fit.
+- whether `[profiles.<name>.secrets]` merges across files: the person's values file, another
+  source's, and the generated config's imports.
+- how a project's `fnox.toml` combines with the person's profile: the project's plain value must
+  still beat the person's per-command one inside the project (1.3's rule).
+- that a profile named in no file is not an error (most commands have none).
+- the cost against the prefix lookups (section 2's measurement).
+
+**Stop and report to the person** with the findings. If profiles fit, decision 4 of
+`units/secrets.md` becomes "a profile per command", section 2's prefix is replaced by
+`--profile <cmd>`, and the Test Spec's prefix items follow. If they don't, the prefix stays as
+planned and the findings are written down in AGENTS.md as why.
+
 
 Every test runs the real fnox (mise's) in a temp HOME with every `XDG_*` variable inside it and
 `FNOX_CONFIG_DIR` pointed there. Use no 1Password: fnox's plain-value secrets, or a provider that
