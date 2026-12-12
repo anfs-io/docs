@@ -190,3 +190,12 @@ checkout: the plain shell, clean.
 5. **Plan 02's open question 1** (stack/zsh's `l`/`ll`/`lsa`/`grep` aliases for bash): with
    oh-my-bash, bash has its own `l`, `la`, `ll`, `lsa` and coloured `grep`, with different flags
    from zsh's; without it, none.
+
+## After review (2026-12-12, with the person)
+
+- Open question 1: `noclobber` is off. oh-my-bash 0.1.1 runs `set +o noclobber` after it loads, so
+  `>` replaces a file in bash as in zsh, and core's `anfs_complete` needs no `>|`. A test covers it
+  (oh-my-bash 16/16).
+- Open questions 2–5 (`command grep` in functions, plain bash's history in XDG state, startup cost,
+  `ll`/`lsa` flags differing from zsh's) go to BACKLOG.
+

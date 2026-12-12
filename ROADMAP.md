@@ -25,7 +25,7 @@ table below it says what each unit is; the plans say how.
 - [x] stack/opencode and stack/pi pinned to their majors (2, 1); pi's `ANTHROPIC_API_KEY` from fnox
       (rjayroach/pi's `pi.toml`, the item avante uses) (2026-12-11). Pi's default provider is set
       after the person's first 1Password approval
-- [ ] `shell-frameworks` (`units/shell-frameworks.md`): stack/oh-my-zsh out of stack/zsh,
+- [x] `shell-frameworks` (`units/shell-frameworks.md`): stack/oh-my-zsh out of stack/zsh,
       stack/oh-my-bash on stack/bash; the first unit chorus manages in use. Decided 2026-12-11:
       p10k goes with oh-my-zsh; every zsh and bash file works without a framework
   - [x] `shell-frameworks/01-oh-my-zsh` — merged and installed 2026-12-12: plain zsh stands alone;
@@ -33,7 +33,8 @@ table below it says what each unit is; the plans say how.
   - [x] `shell-frameworks/02-portable` — merged and installed 2026-12-12: one `sh/` file per
         package, `ANFS_SHELL`, `anfs_complete`, band-major loading (core, stack, cnfs, rjayroach);
         bash has everything zsh has. core/pmm not reinstalled (its old `05-pmm.conf`, a loose end)
-  - [ ] `shell-frameworks/03-oh-my-bash` — ready 2026-12-11: stack/oh-my-bash
+  - [x] `shell-frameworks/03-oh-my-bash` — merged and installed 2026-12-12: stack/oh-my-bash on
+        stack/bash; our aliases win, noclobber off
 - [ ] `secrets` (`units/secrets.md`): stack/fnox owns the provider and the wrapping, a package
       declares what its tool reads (`meta.fnox.wrap`), the person's source holds only values (one
       file per source), a per-command value by prefix. Decided 2026-12-12; plans 01-contract,
