@@ -97,6 +97,11 @@ but 1Password. fnox is already multi-provider, so the tool on top of it is too.
     - A feature that can't be done generically (remote identities on KeePass) is reported as
       unsupported for that type, not imitated.
 
+12. **`vsm item`, beside `vsm secret`** (with the person, 2026-12-12). An item is the backend's
+    object in a vault; a secret is the fnox variable a command gets. vsm never reads a value (fnox
+    and the backend do): it lists names and field names, and cross-checks items against the fnox
+    references (vsm's own work, decision 11). The plugin lists, creates and moves items.
+
 ## The plugin contract (first sketch)
 
 Bash functions per type, sourced from `~/.local/lib/vsm.d/<type>/`:
@@ -107,7 +112,9 @@ Bash functions per type, sourced from `~/.local/lib/vsm.d/<type>/`:
 | `<type>_accounts` | the accounts the backend can see, for `init` |
 | `<type>_account_info <id>` | its plan: whether it can have remote identities |
 | `<type>_vault_list\|create\|stamp` | the places secrets live |
+| `<type>_item_list <account> <vault>` | the items: name, id, field names, updated; never values |
 | `<type>_item_create\|exists` | a secret's item, its value never in argv |
+| `<type>_item_move <account> <item> <from> <to>` | moves an item between vaults (a backend without a native move: create then delete, in the plugin) |
 | `<type>_ref <vault> <item> [field]` | how a secret's reference is written (`op://…`) |
 | `<type>_provider <account>` | the fnox provider block's fields |
 | `<type>_remote_*` (optional, later) | remote identities: service accounts, machine accounts. A type without them says so |
@@ -123,7 +130,13 @@ Bash functions per type, sourced from `~/.local/lib/vsm.d/<type>/`:
 | `vsm vault add <name> --purpose dev\|ops [--account A]` | adds the entry to `vaults.yml`, then creates it |
 | `vsm secret add NAME [--for CMD] [--vault V]` | the item in the vault, and its declaration in the person's fnox values file (`units/secrets.md`); `--for` writes the per-command name (`PI__ANTHROPIC_API_KEY`) |
 | `vsm secret ls` | what is declared, where, and whether it resolves |
+| `vsm item ls [VAULT]` | the items in the declared vaults, across accounts: `item`, `status`, `vault`, `fields` (names only), `updated`, `used by` (`pi: ANTHROPIC_API_KEY`, from the fnox files). Status `ok`, `unused` (nothing references it); a reference to no item shows as `missing` |
+| `vsm item add NAME --vault V` | creates the item, the value from a hidden prompt or stdin, never argv |
+| `vsm item mv ITEM --to V` | moves it between declared vaults and rewrites the references to it in the fnox files (the step the person did by hand on 2026-12-12, from Private to rjayroach-dev) |
 | `vsm status` | the rules (7), unresolved secrets, unstamped vaults |
+
+`item` and `secret` are the two ends of one link (decision 12): the thing in the vault, and the
+variable a command gets. `vsm item ls` and `vsm secret ls` each show the other end.
 
 Later: spaces (a space's vaults and remote identity, via wsm's space list); the person's remote
 identity; ssh (9).
@@ -147,4 +160,7 @@ uses them. Then `units/secrets.md` 01–03, then 03 here.
    contract, the generated fnox providers. Tested against a stub plugin.
 2. `02-1password` (ready) — **The 1Password plugin, in stack/op:** what opm knows about 1Password
    moves there; opm stays, deprecated, until spaces.
-3. **`vsm secret`:** writing the fnox values file in the format `units/secrets.md` defines, after its 03.
+3. **`vsm item` and `vsm secret`** (decision 12): `item ls|add|mv` with the plugin's `item_list`,
+   `item_create` and `item_move`; `secret add|ls` writing and reading the fnox values file in the
+   format `units/secrets.md` defines. Both cross-check the other end. After secrets/03, since the
+   cross-check needs its values-file layout.
