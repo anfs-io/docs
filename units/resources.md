@@ -40,6 +40,28 @@ feed) is something a definition points to, never a parallel catalog: a skill def
 npx repo X", as a compose file names an image and a package's `brew:` a formula. One list per tool,
 one resolution, and "where did this come from" is always a file to open.
 
+## Recommendations after the inventory (2026-12-13; to decide with the person)
+
+1. **Top-level kinds stay**: packages, containers, skills, spaces, stacks, images (each passes the
+   test, or would once named).
+2. **Become pmm's settings or a project's**: `profiles.yml` (pmm config, shipped by core/pmm, a
+   person's in `~/.config/pmm/`); machine definitions in sources (dropped: machines live in a
+   project's `pmm.yml`; anfs-dev's test box becomes a `pmm.yml`); networks (a `pmm.yml`'s
+   `networks:`, as Compose's, plus `network create`; none are defined in any source).
+3. **The ISO catalog** is reference data images name: kept in sources as data, not a kind with a
+   lifecycle; its local file moves beside its settings (`~/.config/iso/`).
+4. **One lookup library and one rule** for every kind: a local origin first where the tool has one,
+   then sources; same name in two sources shadows (the higher wins), except ppm's layering (the one
+   kind that uses it); a dependency resolves in the same or a lower source everywhere (pcm's
+   `x-pcm.depends_on` changes). `resolve.sh` and `catalog.sh` become one.
+5. **psm has one origin**: skills are definitions in sources (and local); a remote skill is a
+   definition pointing at its repo (`skills/<name>/skill.yml: {from: npx:mattpocock/skills}`), not
+   psm's own `~/.config/psm/*.yml`; psm records what it installed. A space's `skills:` names skills
+   (which may point at a remote), not npx repos directly.
+6. **Stack tools' own config is not a resource** (vsm, ovm, cim, chorus...): fine as it is; vsm
+   writing into a source checkout is flagged for vsm's review (secrets/04).
+7. **A cleanup plan**: the doc/code mismatches and pre-anfs leftovers the inventory lists.
+
 ## Plans
 
 1. `01-inventory` — every tool, every origin of its definitions, how each resolves, what is state or
