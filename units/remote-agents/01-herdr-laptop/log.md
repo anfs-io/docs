@@ -338,3 +338,13 @@ Also checked live, in the temp core from the facts: `hc run -- /bin/zsh -lic '<l
 - Whether a pi pane that the core resumes after a stop or reboot has its keys (Verification 6).
 - Whether Claude Code and opencode show their state (Verification 5).
 - Linux hosts, and herdr-app on Linux: later, with the phone.
+
+## The person's smoke test (2026-12-12)
+
+- The app: a sidebar of Spaces, "Search or run" (⇧⌘P), tabs (`+`), an **Agents** panel ("Agents show
+  up here once they report their status"), the machine selector ("This computer"). No separate
+  agent menu seen yet; ⇧⌘P to check.
+- **pi with the Anthropic model, typed in the app's zsh pane: works (keys from the fnox wrapper) and
+  shows in the Agents panel with no integration installed** (OSC 7501, as fact 4 said).
+- Seen: powerlevel10k's two-line prompt redrawn on every pane resize (the app's terminal reflows);
+  cosmetic. Relevant to `units/prompts.md`.
