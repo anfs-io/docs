@@ -1,6 +1,6 @@
 ---
 objective: The facts, per tool, of where its definitions come from and how they resolve, to decide units/resources.md's test and rule against
-status: in progress 2026-12-13 (an agent)
+status: done 2026-12-13
 ---
 
 # Plan 01: inventory
