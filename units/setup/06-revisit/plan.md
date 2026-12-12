@@ -1,6 +1,6 @@
 ---
 objective: Onboarding is redone on what the toolkit is now: a newcomer is taken from a fresh machine to a working one by ordinary commands, asked only for what is missing, in the CLI's own look
-status: draft 2026-12-12; starts after units/cli.md 03 (help and colour), 04 (summary and next) and 05 (-i)
+status: draft 2026-12-12; starts after units/cli.md 03 (help and colour), 04 (summary and next) and 05 (-i), and machines/02's plans (clean VMs to test on; ROADMAP order)
 ---
 
 # Plan 06: onboarding, revisited
