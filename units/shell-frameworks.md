@@ -1,6 +1,6 @@
 ---
 objective: oh-my-zsh and oh-my-bash are packages of their own, each on its shell's package, so a shell can be installed plain and the framework added or removed on its own
-status: 01 merged and installed 2026-12-12; 02 (portable by default) ready; 03 (oh-my-bash) after it
+status: 01 and 02 merged and installed 2026-12-12; 03 (oh-my-bash) next
 ---
 
 # shell-frameworks

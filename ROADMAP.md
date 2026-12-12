@@ -30,9 +30,16 @@ table below it says what each unit is; the plans say how.
       p10k goes with oh-my-zsh; every zsh and bash file works without a framework
   - [x] `shell-frameworks/01-oh-my-zsh` — merged and installed 2026-12-12: plain zsh stands alone;
         stack/oh-my-zsh with p10k; history in `$XDG_STATE_HOME/zsh/history`
-  - [ ] `shell-frameworks/02-portable` — ready 2026-12-12: one `sh/` file per package, `ANFS_SHELL`,
-        `anfs_complete`, band-major loading (core, stack, cnfs, rjayroach)
+  - [x] `shell-frameworks/02-portable` — merged and installed 2026-12-12: one `sh/` file per
+        package, `ANFS_SHELL`, `anfs_complete`, band-major loading (core, stack, cnfs, rjayroach);
+        bash has everything zsh has. core/pmm not reinstalled (its old `05-pmm.conf`, a loose end)
   - [ ] `shell-frameworks/03-oh-my-bash` — ready 2026-12-11: stack/oh-my-bash
+- [ ] `secrets` (`units/secrets.md`): stack/fnox owns the provider and the wrapping, a package
+      declares what its tool reads (`meta.fnox.wrap`), the person's source holds only values (one
+      file per source), a per-command value by prefix. Decided 2026-12-12; plans 01-contract,
+      02-declared, 03-values to write
+- [ ] `opm` (`units/opm.md`): opm rewritten as op for anfs's fnox setup: the person's secrets and
+      each space's vault, service account and token. Decided 2026-12-12; after secrets/01
 - [ ] `docs-cleanup` (`units/docs-cleanup.md`): anfs-dev's docs true again, the untracked work
       since 2026-10-24 brought in
 - [ ] `harnesses` (`units/harnesses.md`): drop-in instructions, hooks and status line per harness,

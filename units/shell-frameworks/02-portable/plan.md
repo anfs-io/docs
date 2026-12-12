@@ -1,6 +1,6 @@
 ---
 plan: shell-frameworks/02-portable
-status: built
+status: merged
 ---
 
 # Plan 02 — portable by default: one file per package in `sh/`, per-shell files only where they must be
