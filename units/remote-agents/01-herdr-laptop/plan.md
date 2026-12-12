@@ -56,6 +56,24 @@ settled). The research: `notes/herdr-eval.md`. The harnesses' drop-in contract i
    shell so the fnox wrappers apply, if fact 3 says that isn't already so; no per-harness config
    unless needed.
 
+## After the facts (with the person, 2026-12-12; `log.md`)
+
+- **Decision 2 dropped**: `herdr integration install` is the TUI's; its hooks act only under
+  `HERDR_*` and do nothing under herdr-core, which reads each agent's state from the agent itself
+  (OSC 7501; pi tested). No callback, nothing written to the harnesses' config. The callback moves
+  to the optional `units/herdr-tui.md`.
+- **No service**: herdr-core starts on demand (launchd job / `systemd-run --user`). stack/herdr runs
+  the vendor script from `install.sh` with `HC_VERSION` pinned (no mise entry exists); removal undoes
+  what the script wrote (stop the core after asking; `~/.local/bin/{hc,herdr-core}`,
+  `~/.local/share/herdr-core`; state kept unless asked).
+- **The version pin is a minimum (a), and the app notifies (b)**: stack/herdr installs at least the
+  pinned version; stack/herdr-app merges `"updates": "notify"` into the app's own
+  `~/.config/herdr-app/settings.json` (one key, never the whole file).
+- **The launch rule, for the command line only**: the app's agent menu and panes already start
+  through the person's interactive shell. stack/herdr adds a helper (`hca <agent> [args]` =
+  `hc run -- "$SHELL" -lic '<agent> …'`) and documents `command: zsh -lic <agent>` for templates.
+- **The app** installs into `~/Applications/Herdr.app` (Apple silicon) and reuses stack/herdr's core.
+
 ## What it builds
 
 1. **The rename**: stack/herdr → stack/herdr-tui (package, README, any references in stack and the
