@@ -56,6 +56,13 @@ code. So:
 
 ## Plans
 
+1. `01-herdr-laptop` (draft, 2026-12-12) — herdr-core on the laptop via stack/herdr, with Claude
+   Code, pi and opencode running in it (keys, integrations, state). ROADMAP order 2. No phone.
+
+The phone part (tailnet, SSH per platform, keep-awake, the end-to-end check) is planned after vsm and
+tsm are settled; the old list follows for then.
+
+
 To write after tsm/01. Likely:
 1. herdr-core in stack/herdr (install, update, how it runs: on demand or as a launchd/systemd
    service), and what the tmux-to-herdr migration means for stack/tmux.
