@@ -35,8 +35,8 @@ account and puts a credential in it.
   - Either as a pcm container (`stack/containers/vaultwarden`). Both need **HTTPS** (the apps and
     `bw` require it): on our setup, `tailscale serve` gives it a real certificate on the tailnet,
     so self-hosting waits on `units/tsm.md`, or uses a local CA (Caddy).
-- **Recommended order:** the plugin against bitwarden.com first (both `bw` and `bws`); a
-  Vaultwarden container later, as its own plan, after tsm.
+- **Decided (with the person, 2026-12-12): bitwarden.com only. No self-hosting, no Vaultwarden.**
+  The plugin is built and tested against bitwarden.com (both `bw` and `bws`).
 
 ## How vsm's concepts map (to settle)
 
@@ -76,7 +76,6 @@ account and puts a credential in it.
 1. Vault = collection (`bw`) or project (`bws`), or both by `purpose` (dev in collections, ops in
    projects)?
 2. Remote identity: Secrets Manager machine accounts only (cloud, or licensed self-host), and
-   none on Vaultwarden?
+   (bitwarden.com has them; self-hosting is out).
 3. Unlocking and Touch ID: `bw` has none; acceptable to type the master password once per
    session, or keep it in the macOS keychain (fnox's `keychain` provider) to unlock?
-4. Self-hosting: Vaultwarden as a later plan after tsm, or not at all?

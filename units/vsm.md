@@ -181,8 +181,8 @@ from secrets/03).
    `item_create` and `item_move`; `status` checks references to undeclared vaults (`--dir` for a
    project); 01/02's open questions closed (`ignore:` for declined accounts, yq not jq). Split from
    the old 03 (with the person, 2026-12-12): nothing here needs the values-file layout.
-4. **`04-secret`** — `vsm secret add|ls`, writing and reading the fnox values file in the format
+4. `04-secret` (draft) — `vsm secret add|ls`, writing and reading the fnox values file in the format
    `units/secrets.md` defines. After secrets/03.
 5. `05-bitwarden` (draft, 2026-12-12) — a second backend: `stack/bitwarden` (plumbing) with vsm's
-   plugin, against bitwarden.com first; how vaults and remote identities map; self-hosting
-   (Vaultwarden in a pcm container, HTTPS through tsm) later. Its questions first.
+   plugin, against bitwarden.com (no self-hosting: the person, 2026-12-12); how vaults and
+   remote identities map. Its questions first.
