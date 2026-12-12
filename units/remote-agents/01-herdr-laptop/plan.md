@@ -42,7 +42,7 @@ settled). The research: `notes/herdr-eval.md`. The harnesses' drop-in contract i
    - today's stack/herdr (the TUI's brew formula) is renamed **stack/herdr-tui**, kept to try some
      day (not installed here, so nothing moves on the machine);
    - **stack/herdr** is herdr-core and `hc`, on macOS and Linux (x86_64, arm64; static Linux builds);
-   - **stack/herdr-app**, the desktop app, its own package depending on stack/herdr. No cask exists:
+   - **stack/herdr-app**, the desktop app, its own package depending on stack/herdr (0.2.0, the person 2026-12-12: it runs the vendor installer when the app is missing and removes the app with the package). No cask exists:
      it installs nothing and its install says where to get it (`https://herdr.dev/download/`, or
      `curl -fsSL https://releases.herdr.dev/app/install.sh | sh`), and that the app must use the
      herdr-core stack/herdr installed (check: "sets up herdr-core if you don't have it yet").
