@@ -67,15 +67,21 @@ gets a unit.
   core/ui` on a host that has virtualization); the install ends 0, the stack `partial`. What a kind
   failed to install gets no `status:` (no second `pcm up`).
 
-- **install.sh --repo and a repo whose user.list does not name itself `user`** (2026-12-13, found
-  checking `--repo /src/rjayroach` for the VM; to confirm in the VM run). `--repo` takes a local
-  path (`anfs src add --top <path> user` links it). But `ppm install -f user/anfs` then links the
-  repo's own user.list over the one that listed it, and rjayroach's lists itself as
-  `git@github.com:rjayroach/anfs  rjayroach`. The `user` source drops off the list while
-  `user/anfs`'s links and tracker stay; the repo is cloned again as `rjayroach`. Either install.sh
-  should keep the repo under the alias its list gives it, or the repo's list should name itself
-  `user`. A design question for install.sh and onboarding.
+- **Done** (core `f1a82ba`, anfs 0.3.6, ppm 0.2.16, branch `repo-alias`): **install.sh --repo and
+  a repo whose user.list does not name itself `user`** (2026-12-13, confirmed in the Mac VM: the
+  `user` source dropped off the list once rjayroach's `user.list` was linked, the repo was cloned
+  again as `rjayroach`, and `anfs install system` stopped on core/anfs's `anfs.env`, which was
+  `user/anfs`'s). `--repo` (and `anfs onboard --repo`) now adds the repo under the alias its own
+  list gives it (`gitsrc_add_own`, `anfs src __own`), found by URL (ssh and https alike), origin
+  or path; `user` with a warning when it names none. Which source is yours: `gitsrc_own_repo`
+  (ppm: `ppm_user_repo`, the default of `ppm file claim`). Open in stack: `stack/git`'s
+  onboard steps still use `$PPM_USER_REPO_ALIAS` for `ppm file add <alias>/git` and the publish
+  rewrite; they should use `$(ppm_user_repo)`.
 
+- **Done** (core `96f1c10`, core/podman 0.1.4, branch `repo-alias`): **every login shell started
+  the podman machine** (`sh/20-tools/podman.sh`), which on a Mac VM printed `Error:
+  podman-machine-default: VM does not exist` at every login. Removed: `pcm up` creates and starts
+  it when a container needs it.
 - **ppm's order for a layered name both named and depended on**: `ppm install core/anfs core/pcm`
   (the system stack) installs core/anfs, then core/ppm, then rjayroach/anfs (the bare dependency's
   other layer): the layers of one name are not next to each other, highest first, as
