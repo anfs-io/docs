@@ -22,10 +22,13 @@ opencode different `ANTHROPIC_API_KEY`s.
 
 ## Decisions (with the person, 2026-12-12)
 
-1. **stack/fnox owns the provider.** `[providers.onepass]` is declared once, in stack/fnox's
-   `config.toml`. That is the contract every source uses: its secrets name `provider = "onepass"`.
-   - A source that needs another account adds a provider of its own name.
-   - A source that doesn't use 1Password at all replaces `config.toml` through ordinary layering.
+1. **The providers come from the person's accounts** (revised 2026-12-12, with `units/vsm.md`).
+   Each account in vsm's `accounts.yml` becomes `[providers.<account>]` of its type: 1Password
+   with `account = "<id>"`, and later Bitwarden or KeePass. vsm generates them, and stack/fnox's
+   generated config imports them. Secrets name `provider = "<account>"`. There is no fixed
+   `onepass`, and no provider block in any values file. (First decided as one `onepass` in
+   stack/fnox's `config.toml`. A 1Password account per provider, and backends other than
+   1Password, made it per account.)
 2. **A package declares what its tool reads**, in `package.yml`:
 
    ```yaml
@@ -54,8 +57,8 @@ opencode different `ANTHROPIC_API_KEY`s.
    - A secret for a tool that isn't installed costs nothing: nothing asks for it.
    - Packages like `rjayroach/pi` that exist only to hold a toml go away.
 6. **A project's secrets stay in its `fnox.toml`** (the project layer), never in the person's file.
-   Which service-account token an ssh connection forwards is no longer the directory's choice: opm
-   maps it by host (`units/opm.md`, decision 4). The token stays `env = false`, out of argv.
+   ssh is deferred (`units/vsm.md`, decision 9). Until then `OP_SERVICE_ACCOUNT_TOKEN` stays per
+   directory, `env = false`, out of argv.
 
 ## To settle in plan 01, before anything is built on it
 
@@ -63,12 +66,13 @@ opencode different `ANTHROPIC_API_KEY`s.
   bare `{ value = "op://…" }` resolves through 1Password even when a second provider is configured.
   stack/fnox's AGENTS says it then resolves through neither ("not found", exit 0). Test fnox and
   correct the one that's wrong.
-- **The same name in two imported files** (`ANTHROPIC_API_KEY` in `rjayroach.toml` and `rws.toml`):
-  which wins, or is it an error? Then either "one source per name" or a stated order.
-- **`opm link`'s project files** declare `[providers.onepass]` with `vault = "<scope>"`. Does a
-  project file's provider of the same name replace the global one for every secret, the person's
-  included? If so, the project gets its own provider name, or `link` writes a default vault some
-  other way. This is the opm unit's to apply; it has to be known here.
+- **The same name in two places.** One source per OS user means one values file, but a name can
+  still be in the person's file and a project's `fnox.toml`. stack/op's README says the directory's
+  file wins: test it, and the order between two imported files, and write the rule down.
+- **A project's provider of the same name.** opm's `link` wrote `[providers.onepass]` with
+  `vault = "<scope>"` into project files. Does a project file's provider of the same name as an
+  account's replace it for every secret, the person's included? If so, project files never declare
+  an account's provider name (the vsm unit applies it, with spaces).
 - **Prefix names:** a command like `claude-code` or `git-account` becomes `CLAUDE_CODE_…` (upper
   case, any non-alphanumeric to `_`). Check that no tool already reads a variable of that shape for
   something else.
@@ -76,14 +80,23 @@ opencode different `ANTHROPIC_API_KEY`s.
   reason for self-contained files. It now uses the generated config, or the onboarding step
   generates it first.
 - **Where working secrets live.** Not in Private, Personal or a vault shared with people: in the
-  person's dev and ops vaults (`units/opm.md`, decision 3), which a service account can read. The
+  person's dev and ops vaults (`units/vsm.md`, decision 7), which a service account can read. The
   avante key in Private today resolves on this Mac only; it moves.
+
+## Checked (2026-12-12)
+
+- fnox 1.52's `1password` provider takes `vault`, `account`, `token`, `auth_command` and cache
+  settings, and passes `account` to `op --account`. A key fnox doesn't know is an error ("unknown
+  field"), so nothing of ours goes in fnox's toml.
+- `op` with the desktop integration sees every account signed in to the app. Without `--account`
+  or `OP_ACCOUNT`, it uses the one signed in last. `op://` references name no account.
 
 ## Plans
 
 1. `01-contract`: settle the questions above, with tests against the real fnox where they're
    about fnox (no 1Password: a stub provider or fnox's plain-value provider). Then:
-   - the provider moves into stack/fnox's `config.toml`;
+   - stack/fnox's generated config imports vsm's generated providers file when there is one; until
+     vsm exists, the values files keep their provider blocks (03 and vsm's first plan remove them);
    - `fnox_wrap` gets the prefix lookup, and a second wrap of a command adds its variables;
    - the fnox and op AGENTS and READMEs say the same thing.
 2. `02-declared`:
@@ -103,5 +116,5 @@ After the merge, the person: a new shell, then `pi` and `opencode` against Anthr
 
 ## Related
 
-- `units/opm.md`: opm is rebuilt on this contract, after 01.
+- `units/vsm.md`: vsm, the generic tool on this contract, after 01.
 - `adr/op-001-remote-credential-forwarding.md`: what crosses ssh (the token only); unchanged.

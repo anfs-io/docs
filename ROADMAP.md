@@ -39,8 +39,9 @@ table below it says what each unit is; the plans say how.
       declares what its tool reads (`meta.fnox.wrap`), the person's source holds only values (one
       file per source), a per-command value by prefix. Decided 2026-12-12; plans 01-contract,
       02-declared, 03-values to write
-- [ ] `opm` (`units/opm.md`): opm rewritten as op for anfs's fnox setup: the person's secrets and
-      each space's vault, service account and token. Decided 2026-12-12; after secrets/01
+- [ ] `vsm` (`units/vsm.md`): a generic vault and secrets manager on fnox, a plugin per backend
+      (stack/op ships 1Password's; opm goes). User scope first; spaces and ssh later. Decided
+      2026-12-12; after secrets/01
 - [ ] `docs-cleanup` (`units/docs-cleanup.md`): anfs-dev's docs true again, the untracked work
       since 2026-10-24 brought in
 - [ ] `harnesses` (`units/harnesses.md`): drop-in instructions, hooks and status line per harness,
