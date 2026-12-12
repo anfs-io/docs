@@ -50,7 +50,10 @@ gets a unit.
   reaches bash only with stack/zsh installed. Move them to a package both shells have (stack/cli),
   or to stack/bash too.
 
-- **ppm: a dependency on a layered package installs only its lowest layer** (2026-12-12, to file
+- **Done** (core `d60a790`, ppm 0.2.14, anfs 0.3.3, branch `ppm-layered-deps`): a bare dependency
+  is now every layer of the name (`anfs_resolve`), and a dependency installed and current in every
+  layer is left as is (`-r` installs it again). Kept below for the record.
+  **ppm: a dependency on a layered package installs only its lowest layer** (2026-12-12, to file
   with `anfs report --package core/ppm`: filing failed here because `gh` had no login in a
   non-interactive shell). After core `80a0eb0` gave seven core packages `depends: [anfs]`,
   `ppm install pcm` reinstalled core/anfs alone. Its stow check found `.config/anfs/anfs.env` linked
