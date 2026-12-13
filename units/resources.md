@@ -68,3 +68,26 @@ one resolution, and "where did this come from" is always a file to open.
    config instead (an agent gathers; facts only).
 2. Then: the test and the rule applied per tool, decided with the person; the rule into core
    AGENTS.md; follow-on plans per tool (pmm's machines/03-06 rewritten against it; psm's origins).
+3. `02-cleanup` — the inventory's doc/code mismatches fixed, the pre-anfs residue listed with a
+   removal script for the person (recommendation 7; started 2026-12-13).
+
+## Decided (2026-12-13)
+
+- **Profiles are pmm's settings**, not a resource kind: core/pmm ships the standard shapes in its
+  config (`~/.config/pmm/`), a person's own beside them; `machines/profiles.yml` leaves the sources.
+
+## Open, with findings
+
+- **Machines in sources** (recommendation 2): the person is not yet sure they go.
+- **Networks are host-scoped.** Findings: the host setup is already its own package,
+  `core/pmm-network` (Linux: libvirt, dnsmasq, qemu's bridge helper, one sudo). A `nat`/`isolated`
+  network is a libvirt network pmm makes on the host, shared by every machine whose
+  `interfaces:` names it; a `bridged` one is only the name of a bridge the host already has (pmm
+  never makes one). `pmm network create` already makes one with no definition, as `podman network
+  create` does. No network definition exists in any source, and none could be portable: a subnet
+  or bridge name depends on the host and its LAN. pcm went the same way earlier (6da0fa4):
+  `registry.yml`'s declared network became a host setting, `PCM_SHARED_NETWORK=dev-net`, made on
+  demand. Proposal: networks leave sources; a host's networks are its pmm config (or `pmm network
+  create`), and a `pmm.yml` follows Compose: its `networks:` are the project's own (made with it,
+  prefixed by the project), and `external: true` names a host network.
+- Recommendations 3-6: the person is considering them.
