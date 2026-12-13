@@ -1,5 +1,5 @@
 ---
-status: in-progress
+status: done
 objective: Fix the doc/code mismatches and list the pre-anfs residue the inventory found
 ---
 

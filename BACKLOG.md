@@ -121,6 +121,16 @@ gets a unit.
   - oh-my-bash adds about 60 ms to a start. Settings that skip `tput`, or fewer libs, not tried.
   - oh-my-bash's `l`/`ll`/`lsa` differ in flags from zsh's (with the deferred 30-ui aliases item).
 
+- **core's `iso.bats` test 29 fails on main** (found by resources/02-cleanup, 2026-12-13): "iso
+  ls: an older release is outdated, the newest verified; ..." expects the SIZE column as `18`
+  (bytes) and `iso ls` prints `18B`. Either the table's size formatting changed under the test,
+  or the test is right and the column should be bytes in the piped form. Not looked into further.
+
+- **stack/containers/telemetry/README.md names `~/.config/pcm/registry.yml`** (its
+  `network_attached_services`, to join `dev-net`): pre-anfs pcm's file, which no code in core or
+  stack reads now (resources/02-cleanup's residue.md). The README's way onto the network needs
+  rewriting against today's pcm.
+
 ## chorus
 
 - **An agent's `chorus skip`: refused for now, open** (2026-12-11, chorus 0.1.1). `skip new`
