@@ -1,6 +1,6 @@
 ---
 objective: A second backend, Bitwarden, works through vsm and fnox end to end, so the plugin contract is proven on two backends and onboarding (setup/06) can offer either
-status: in progress 2026-12-15 (the plugin, unlock and keychain; decided 6 and 7)
+status: done 2026-12-15 (stack 12c839b 5aa601f: vsm 0.8.0, bitwarden 0.3.0; log.md); live login and unlock by the person (log.md, the live test)
 ---
 
 # Plan 05: Bitwarden, a second backend

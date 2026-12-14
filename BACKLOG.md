@@ -13,6 +13,24 @@ gets a unit.
   `--session`, keep the environment. Nothing to do on our side; vsm's plugin passes it in the
   environment only.
 
+- **anfs tool check's onboard rule takes a product's name for a tool's** (2026-12-15, vsm/05):
+  stack/bitwarden ships a tool named `bitwarden`, so every onboarding question that says
+  "Bitwarden" fails `anfs tool check bitwarden` (`onboard: ... names bitwarden`; core's
+  `lib/anfs/tool.sh` `_tc_onboard`, a case-insensitive word match). The product's name is what a
+  newcomer should read. Core's to decide: skip a tool named after the package's `title`, or match
+  the tool's name case-sensitively. Left failing (not changed: core's helpers were out of vsm/05).
+
+- **vsm/05's leftovers (Bitwarden)** (2026-12-15): (1) onboarding's apply step is still a stub
+  (`bitwarden login`, `apikey set`, `unlock` by hand), and how the client secret reaches it at
+  apply is setup/06's open question 1; (2) one Bitwarden session at a time (fnox reads one
+  `BW_SESSION`): unlocking a second profile locks the first; (3) not tried live: bw's prompt on
+  `bw unlock --raw` / `bw login --raw` inside `$(...)` (bw prompts on stderr, as its documented
+  `export BW_SESSION=$(bw unlock --raw)` relies on), fnox's keychain entry on Linux's Secret
+  Service and macOS asking once after a fnox upgrade (a new binary), `bw create org-collection`
+  on the Free plan (two collections) and its maker's `manage`, an item moved between two
+  collections showing in both until the edit lands; (4) the agent locks whenever it starts,
+  so a crash restart (KeepAlive) or a `ppm install bitwarden` again locks a live session.
+
 - **anfs onboard's apply walk, for a newcomer** (2026-12-14, setup/06's UX pass): `--collect` is
   written for a newcomer now (intro, parts, labels, the answers said back), but applying
   (`anfs onboard`, `--answers FILE`) still prints `== <step>: <summary>` lines and the

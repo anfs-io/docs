@@ -68,6 +68,9 @@ but 1Password. fnox is already multi-provider, so the tool on top of it is too.
    with the plugin's fields (`account = "<id>"` for 1Password). vsm writes them to a generated file
    in its state directory, which stack/fnox's generated config imports. Secrets name
    `provider = "<account>"`. That replaces secrets' fixed `onepass` (`units/secrets.md`, decision 1).
+   **Amended for a type whose reference names no vault** (Bitwarden; vsm/05's decided 6,
+   2026-12-15): its plugin says `vault_provider`, and each declared vault of it becomes
+   `[providers.<account>-<vault>]` (its `collection` from `vaults.yml`), which its secrets name.
 7. **Working secrets never live in Private, Personal or a vault shared with people.** They go in the
    person's dev and ops vaults, which a remote identity can read and nobody else is given.
    - vsm creates those vaults and holds to this rule: it refuses a secret whose reference is in

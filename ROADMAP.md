@@ -17,8 +17,9 @@ table below it says what each unit is; the plans say how.
 **Order (with the person, 2026-12-15; replaces 2026-12-14's):** finish the main tools first, then
 move to VMs for the final development and test of onboarding and tailscale on an isolated machine.
 1. ~~**cli/09**: actions' `--json` (JSON Lines) and the tool kit catching up~~ (done 2026-12-15: core 34a03cd, stack f9705dd; log.md).
-2. **vsm: Bitwarden** (`vsm/05`): the vsm plugin and the real `bw` integration (in parallel with
-   1: stack/bitwarden, apart from cli/09's core helpers). Live login/unlock tested by the person.
+2. ~~**vsm: Bitwarden** (`vsm/05`): the vsm plugin and the real `bw` integration~~ (done
+   2026-12-15: stack 12c839b 5aa601f, vsm 0.8.0, bitwarden 0.3.0; log.md). Live login/unlock
+   tested by the person: the steps are log.md's "Live test".
 3. **Smaller items**: wsm→psm passing `--by space:<id>` (moved to chorus, 2026-12-15: it comes
    with psm's space scope, `units/chorus.md` decision 14);
    `residue-remove.sh`; ~~ppm remove restoring stale backups and psm's spurious note on a gone
