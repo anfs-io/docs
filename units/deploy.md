@@ -16,7 +16,7 @@ Depends on: `machine-images` unit complete (`pmm image list --json`, `pmm image 
 | Noun | Is | Lives |
 | --- | --- | --- |
 | Target | A place, its type and how to authenticate. Data only | `targets/<name>/target.yml` in a source |
-| Provider | What knows how to talk to one type of target | an executable, `~/.local/lib/pdm/providers/<kind>` |
+| Provider | What knows how to talk to one type of target | an executable a package ships, `~/.local/lib/pdm.d/<package>/<kind>` (stack AGENTS.md: a tool's extensions, as vsm's backends) |
 | Publication | An image's build, present on a target under a remote id | pdm's state |
 | Deployment | What runs on a target: OpenTofu code plus what it needs from the toolkit | `deployments/<name>/` in a source |
 
@@ -48,8 +48,10 @@ deployments/web/
 - **Publishing an image is not tofu's.** Uploading and converting a multi-gigabyte disk is
   imperative and slow; it is the provider's `publish` verb, and tofu only ever sees the id.
 - **Providers are executables on a verb contract**, as pcm's edges are. A new target type is a
-  file a package stows. This is the extension seam for AWS, GCP and the rest; only `proxmox`
-  ships in this unit.
+  file a package stows (`~/.local/lib/pdm.d/<package>/<kind>`, one directory link, the layout
+  vsm's backends use). This is the extension seam for AWS, GCP and the rest; only `proxmox`
+  ships in this unit. A provider's package is also the home of that cloud's CLI and SDK, and
+  declares the secrets its provider reads (`meta.fnox.wrap`), as every package does.
 - **pdm reads artifacts through the owning tool's `--json`**, never its files:
   `pmm image list --json`, later `pcm image list --json`.
 - **Local stays pmm's and pcm's.** They are conceptually the local target, but overlays,
