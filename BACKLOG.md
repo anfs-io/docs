@@ -6,11 +6,10 @@ gets a unit.
 
 ## Toolkit
 
-- **Help can pull sources** (2026-12-14, found by cli/06-ux-review): `bin/pcm` runs
-  `gitsrc_update_stale` for `up`/`install`, and `bin/pmm` for `install`/`image build`, before
-  `cli_dispatch`, so `pcm up -h` does a `git pull` of stale sources (it hung on an ssh fetch in the
-  review). Pull after the line is parsed, never for `-h`/`--help`. Also from that review: `ppm show
-  pcm` says `Status: installed (v0.4.3)` beside `Version: 0.5.0` while `ppm list` says `outdated`.
+- **ppm show disagrees with ppm list about status** (2026-12-14, found by cli/06-ux-review; what
+  is left of "help can pull sources", fixed by cli/03 phase 1): `ppm show pcm` says `Status:
+  installed (v0.4.3)` beside `Version: 0.5.0` while `ppm list` says `outdated` (06's L8; cli/03
+  phase 2).
 
 - **core/psm's `package.yml` is invalid YAML** (2026-12-14, found by resources/04-install-state;
   core `2434d00`): its `description:` holds an unquoted `: `, so yq refuses the file. `ppm list`
@@ -18,12 +17,18 @@ gets a unit.
   core/psm` (so `anfs install system`) will refuse it as an invalid package.yml. Quote the
   description. Worth a pre-commit check that every `package.yml` parses.
 
-- **ppm tests that source core.sh lose failures** (2026-12-14, found by resources/05-records):
-  core.sh sets its own `trap ... EXIT`, which replaces bats's. `layered-deps.bats` and
-  `records.bats` put bats's back (`bats_exit=$(trap -p EXIT)` ... `eval`); `list.bats` and others
-  do not, so a failing test there is not reported as `not ok`: it vanishes ("Executed 7 instead of
-  expected 10 tests"), and the file can look green with `grep -c '^not ok'`. Restore the trap in
-  every such setup (or have core.sh chain the trap it finds).
+- **settings.bats fails on main** (2026-12-14, found by cli/03): tests 1, 2 and 4: anfs reads
+  `ANFS_LOG_ID` and `ANFS_RECORD_HELD`, ppm `PPM_BY_WRITTEN PPM_CLAIM PPM_MISSING_BY PPM_REMOVE_RC
+  PPM_RUN_LOCK`, pmm `PMM_FILE`, none in its `.env` nor in the test's not-a-setting lists (the
+  records work, resources/05, added most). Each is internal: add it to `not_settings` with why.
+
+- **stack ventoy.bats 3 and 4 fail on main** (2026-12-14, found by cli/03, with core's lib before
+  and after it): `ventoy ls --json` rows no longer match the expected objects (`"iso":null,...`,
+  `"iso":"local/arch","status":"not on disk",...`); iso's list keys moved under it.
+
+- **chorus's `list` summary ends in a colon** (2026-12-14, found by cli/03): its first line is
+  "Chorus documents (*.md with frontmatter) in a directory (default .), or one file:", so every
+  command list shows a dangling colon. A summary's first line stands alone.
 
 - **ppm: a resource handler's seed counts as installed** (resources/04 gap 4, what 05-records left):
   `meta_add_resource` writes a tracker with no `version` before the install writes the real one.
