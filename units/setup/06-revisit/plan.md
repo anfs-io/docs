@@ -47,8 +47,17 @@ without anything being done to the machine.
 3. **Onboarding stacks are profiles**: `stacks/onboard-minimal` (git identity, the toolkit) to
    `stacks/onboard-full` (git, GitHub, ssh key, vsm, the user repo, ...). A profile picks the
    packages, and so the steps, in play. The first question is the profile (a `select`).
-4. **A component's own choices**: vsm's step asks which password managers the person has (`multi`);
-   only those picked are configured. Secrets steps wait for Bitwarden (ROADMAP order 4).
+4. **A component's own choices, from what is available, not what is installed** (the person,
+   2026-12-14): at onboarding nothing is installed yet, so vsm's choices come from the packages
+   the sources offer. A backend's package declares it in its package.yml (`meta.vsm.backend:
+   1password` in stack/op; `bitwarden` in vsm/05's package), as `meta.agent`, `meta.skills` and
+   `meta.fnox.wrap` already declare things for other tools. The question's choices are the
+   packages with that key (a generic ppm query: `ppm list --all --json` gains a way to select by a
+   meta key and show its value; today its JSON has no meta), and **what the person picks is
+   installed** (`ppm install stack/op`), then its own steps ask their own questions (the account).
+   The same query serves every "packages that provide X to tool Y": chorus's harnesses, psm's
+   skill folders, pdm's providers, pmm's provisioners. Secrets steps wait for Bitwarden (ROADMAP
+   order 4).
 5. **gum is the front end** (Charm's: `gum choose`, `--no-limit` for multi, `gum filter` for long
    lists, `gum input`, `gum confirm`), declared in core/anfs's package.yml (`brew: [gum]`), never
    installed by hand. cli.sh's `-i` uses it too, so every tool's prompts get the same pickers.
