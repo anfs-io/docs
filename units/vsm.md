@@ -6,7 +6,7 @@ status: decided 2026-12-12 with the person (user scope first; spaces and ssh lat
 # vsm
 
 The vault and secrets manager. Decided with the person on 2026-12-12, replacing the plan to rewrite
-stack/op's `opm`. Today's opm (526 lines) "was written from a different perspective than what we
+stack/1password's `opm`. Today's opm (526 lines) "was written from a different perspective than what we
 have designed recently". It manages a scope's 1Password vault, service account and token, and
 writes a directory's `fnox.toml`. It knows nothing about the person's own secrets or any backend
 but 1Password. fnox is already multi-provider, so the tool on top of it is too.
@@ -17,9 +17,9 @@ but 1Password. fnox is already multi-provider, so the tool on top of it is too.
    - **vsm** is its own stack package, depending on fnox. It owns the registry, the rules, the
      commands, writing the person's fnox values file, and fnox's provider blocks.
    - **A backend's plugin** is shipped by that backend's package, in `~/.local/lib/vsm.d/<type>/`
-     (stack AGENTS.md's convention for a package that extends a tool). stack/op ships `1password`.
+     (stack AGENTS.md's convention for a package that extends a tool). stack/1password ships `1password`.
      stack/bitwarden and stack/keepass would ship theirs later, with no change to vsm.
-   - stack/op stays 1Password's package: the CLI, the ssh agent, the token forwarding. What opm
+   - stack/1password stays 1Password's package: the CLI, the ssh agent, the token forwarding. What opm
      knows about 1Password moves into the plugin. opm stays, deprecated, until vsm's spaces replace
      its scope lifecycle (the person's existing service accounts), and then goes.
 2. **The user scope first.** A solid user-scoped design and build comes before spaces (today's
@@ -102,7 +102,7 @@ but 1Password. fnox is already multi-provider, so the tool on top of it is too.
     and the backend do): it lists names and field names, and cross-checks items against the fnox
     references (vsm's own work, decision 11). The plugin lists, creates and moves items.
 
-13. **A backend's package is plumbing** (with the person, 2026-12-12). stack/op installs and
+13. **A backend's package is plumbing** (with the person, 2026-12-12). stack/1password installs and
     configures the 1Password CLI and provides what other tools use: vsm's plugin, the 1Password ssh
     agent config, the ssh hook that forwards a service-account token. Nothing person-facing: no
     onboarding steps (removed in secrets/03), and secrets setup is vsm's. opm stays only as
@@ -175,7 +175,7 @@ from secrets/03).
 
 1. `01-core` (ready) — **vsm core with the user scope:** the files, `init`, `account`, `vault` and `status`, the plugin
    contract, the generated fnox providers. Tested against a stub plugin.
-2. `02-1password` (ready) — **The 1Password plugin, in stack/op:** what opm knows about 1Password
+2. `02-1password` (ready) — **The 1Password plugin, in stack/1password:** what opm knows about 1Password
    moves there; opm stays, deprecated, until spaces.
 3. `03-item` (built) — **`vsm item ls|add|mv`** (decision 12) with the plugin's `item_list`,
    `item_create` and `item_move`; `status` checks references to undeclared vaults (`--dir` for a

@@ -6,6 +6,15 @@ gets a unit.
 
 ## Toolkit
 
+- **stack/op is stack/1password** (2026-12-14, the person's decision: a package is named after its
+  product; core 40cd4af ppm 0.7.1 anfs 0.16.3, stack f51c925 1password 0.6.0). No tool turns a
+  package name into an identifier or checks it against a pattern; core ppm's `names.bats` covers
+  a name that starts with a digit. Left: **rjayroach/packages/tailscale** `depends: [op]` and
+  **rws/stacks/backplane** `stack/op` (outside this change's repos: change both to 1password,
+  else they fail to resolve); each machine switches with `ppm install -y stack/1password && ppm
+  remove -y stack/op` (that order keeps the casks). opm's sshd drop-in keeps its name
+  (`50-ppm-op.conf`) and `PPM_OP_SKIP_SSHD` its own.
+
 - **ppm upgrade wants --json for anfsd** (2026-12-14, ppm/01-upgrade): the plan's "later" has anfsd
   run `ppm upgrade -n` daily; it will want the rows as `anfs_result` (kind, name, from, to,
   package), not the lines. Not built: no reader yet.
@@ -188,7 +197,7 @@ gets a unit.
   `ppm install pcm` reinstalled core/anfs alone. Its stow check found `.config/anfs/anfs.env` linked
   to rjayroach/anfs (the user layer) and aborted everything. `ppm install anfs` by name handles
   both layers. The workaround is `-s`. Probably the same for any bare dependency on a package a user
-  source layers (stack/op depends on ssh; rjayroach has ssh). Expected: a dependency counts as
+  source layers (stack/1password depends on ssh; rjayroach has ssh). Expected: a dependency counts as
   satisfied when it's installed, or is reinstalled the way `ppm install <name>` does it.
 
 - **bash, from shell-frameworks/03's log** (2026-12-12):

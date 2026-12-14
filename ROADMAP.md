@@ -57,7 +57,7 @@ table below it says what each unit is; the plans say how.
       file per source), a per-command value by prefix (`PI__VAR`). Decided 2026-12-12; 01 and 02
       built (unmerged); 03 ready
 - [ ] `vsm` (`units/vsm.md`): a generic vault and secrets manager on fnox, a plugin per backend
-      (stack/op ships 1Password's; opm goes). User scope first; spaces and ssh later. Decided
+      (stack/1password ships 1Password's; opm goes). User scope first; spaces and ssh later. Decided
       2026-12-12. Order: vsm/01, vsm/02, then secrets/01–03, vsm/03-item now (before secrets/03), vsm/04-secret after secrets/03
 - [ ] `cli` 03–05 (`units/cli.md`): help in sections and colour for every tool (cim's), the
       status summary and NEXT convention, `-i` reviewed at a terminal. Then `setup/06-revisit`

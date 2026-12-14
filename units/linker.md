@@ -145,7 +145,7 @@ So:
      `~/.config/anfs/system.list` (a real file today only because ppm's protected list holds it).
    - **`platforms:`** means the same at every level: a package's (exists: filters the whole
      package), a `links:` or `files:` entry's (new). user/host becomes `platforms: [macos]` with
-     its files in `home/` (no rename); user/ssh's `authorized_keys` and stack/op's two files become
+     its files in `home/` (no rename); user/ssh's `authorized_keys` and stack/1password's two files become
      `links:` entries with platforms.
    - A line in the user's file (`~/.ssh/config`'s `Include`, stack/ssh's `add_to_file`) is a third
      kind; it stays in `install.sh`. A candidate for `setup:` later.

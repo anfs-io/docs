@@ -57,7 +57,7 @@ account and puts a credential in it.
   vault list/create, private_vaults, ref_vault/ref_parse/ref, item list/create/move, provider).
 - **Unlocking:** how the plugin and fnox get a session without asking for the master password
   every call (bw's own session, cached by fnox's daemon; `fnox`'s `bitwarden` provider options).
-- **Tests:** a stubbed `bw` (and `bws`), vsm's suite rerun against the plugin (as stack/op does).
+- **Tests:** a stubbed `bw` (and `bws`), vsm's suite rerun against the plugin (as stack/1password does).
 
 ## The person's steps (before the plan starts)
 

@@ -50,11 +50,11 @@ without anything being done to the machine.
 4. **A component's own choices, from what is available, not what is installed** (the person,
    2026-12-14): at onboarding nothing is installed yet, so vsm's choices come from the packages
    the sources offer. A backend's package declares it in its package.yml (`meta.vsm.backend:
-   1password` in stack/op; `bitwarden` in vsm/05's package), as `meta.agent`, `meta.skills` and
+   1password` in stack/1password; `bitwarden` in vsm/05's package), as `meta.agent`, `meta.skills` and
    `meta.fnox.wrap` already declare things for other tools. The question's choices are the
    packages with that key (a generic ppm query: `ppm list --all --json` gains a way to select by a
    meta key and show its value; today its JSON has no meta), and **what the person picks is
-   installed** (`ppm install stack/op`), then its own steps ask their own questions (the account).
+   installed** (`ppm install stack/1password`), then its own steps ask their own questions (the account).
    The same query serves every "packages that provide X to tool Y": chorus's harnesses, psm's
    skill folders, pdm's providers, pmm's provisioners. Secrets steps wait for Bitwarden (ROADMAP
    order 4). A newcomer has one password manager, not both: each backend's steps bootstrap it
