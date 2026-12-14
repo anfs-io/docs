@@ -14,14 +14,10 @@ gets a unit.
   every package with a bin in core, stack and anfs-dev; fixed there: the `-h` global-flags line,
   `config list`'s flexible column, core/anfs's description, core's settings via the Internal
   heading). What is left, by rule:
-  - *calls* (4b: a call to another tool's install or remove passes `--by`): core
-    `lib/anfs/onboard.sh` 230, 304, 315 (`tool ppm install` of the person's picks and the user
-    source's anfs); stack `vsm` 565 (`ppm install $VSM_SRC_ALIAS/vsm` under `-y`). Each is on the
-    person's behalf: pass `--by manual` explicitly, or a label (`onboard`)? Decide, then one line
-    each.
-  - *description not quoted* (now a SHOULD, a `warn`): core anfsd, pcm, pmm, ppm, wsm; stack
-    cloud-infrastructure-manager, firstmate, git, obsidian, pikvm, remotefs, rpi-imager, ruby, ssh,
-    tailscale, ventoy, vsm. Quote each when next touched.
+  - *description not quoted* (now a SHOULD, a `warn`): core anfsd, pcm, pmm, wsm; stack
+    cloud-infrastructure-manager, firstmate, obsidian, pikvm, remotefs, rpi-imager, ruby,
+    tailscale, ventoy. Quote each when next touched. (*calls*, ppm, git, ssh, vsm: done in
+    setup/06, 2026-12-14.)
   - *settings*: anfs-agents (`ANFS_AGENTS_GRACE`, no .env), anfs-work (`ANFS_WORK_TMP`, no .env);
     stack chorus (`CHORUS_AGENT`, `CHORUS_NOW`, no chorus.env), cim (17 internal `CIM_*`), tsm
     (`TSM_CACHE`, `TSM_CONFIG`), ventoy (`VENTOY_REL`), remotefs (`REMOTEFS_CONFIG`), rpi-imager.

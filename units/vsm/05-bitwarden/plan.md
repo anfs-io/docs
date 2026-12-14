@@ -105,6 +105,11 @@ the VM from `clean`, which has no 1Password: the Bitwarden-only newcomer.
    the API key's client id and secret, the shared folder), so onboarding's gum `--collect` can
    offer and ask it (built with setup/06's prototype). Then this plan: vsm's plugin and the real
    `bw` integration (login, unlock, keychain, reading items).
+   **The first half built 2026-12-14** (stack 6676dfb, bitwarden 0.1.0; setup/06's log.md):
+   the package and its step's questions (`bitwarden-email`, `-unattended`, `-client-id`,
+   `-client-secret` hidden and never written to answers.yml, `-folder` default `{user}-dev`);
+   applying it is a stub. Open for this plan: how the secret reaches the step at apply (setup/06
+   log, open question 1).
 
 ## Open questions (were TBD 2026-12-12; answered above)
 
