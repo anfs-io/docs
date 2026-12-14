@@ -19,8 +19,10 @@ move to VMs for the final development and test of onboarding and tailscale on an
 1. ~~**cli/09**: actions' `--json` (JSON Lines) and the tool kit catching up~~ (done 2026-12-15: core 34a03cd, stack f9705dd; log.md).
 2. **vsm: Bitwarden** (`vsm/05`): the vsm plugin and the real `bw` integration (in parallel with
    1: stack/bitwarden, apart from cli/09's core helpers). Live login/unlock tested by the person.
-3. **Smaller items**: wsm→psm passing `--by space:<id>`; `residue-remove.sh`; ppm remove
-   restoring stale backups and psm's spurious note on a gone package (BACKLOG).
+3. **Smaller items**: wsm→psm passing `--by space:<id>` (waits for the person: wsm does not call
+   psm, and 05-records' decision 5 keeps a space's skills out of psm's record; BACKLOG);
+   `residue-remove.sh`; ~~ppm remove restoring stale backups and psm's spurious note on a gone
+   package~~ (done 2026-12-15: core a03c420, ppm 0.11.1, psm 0.5.2; BACKLOG).
 4. **pmm / machines** (`units/machines.md`): 04's open commands, profiles as YAML, the machine file
    in Compose's terms, cloud-init, agents driving machines, `space.yml` stanzas, `ppm vm` retired;
    then `setup/07` (`install.sh --sources`). Before it starts, the decisions its plans rest on:

@@ -1274,13 +1274,30 @@ Recent failures in the log (~/.local/state/anfs/anfs.log):
   agent is stopped before another starts. Before: 7 left a run and bats hung to its timeout;
   after: none, and the suite exits in about 70 s. macOS failures unchanged (81 of 115).
 
-- **ppm restores stale backups on remove** (found 2026-12-14, `ppm remove stack/op`): it "restored
+- **Done** (core `a03c420`, ppm 0.11.1): **ppm restores stale backups on remove** (found 2026-12-14, `ppm remove stack/op`): it "restored
   your original" `~/.config/zsh/op.zsh` and `~/.config/zsh/ssh/op.zsh`, which were dangling links
   into the pre-anfs `~/.local/share/ppm/pde-ppm/` (backed up 2026-09-23). A backup that is a
   dangling link (or a link into a source that no longer exists) should be dropped, not restored,
-  with a note. Removed by hand.
-- **psm's removal callback notes every gone package** (same run): `core/psm: stack/op is gone, so
+  with a note. Removed by hand. Fixed: remove and implode drop (`_backup_stale`) a backup that is
+  a link pointing nowhere from where it was, or a link into the sources (ppm's own), with the note
+  `Dropped the backup of ~/<path>, not restored: <why>`; the restore notes say `~` again (bash 5
+  expanded `${p/#$HOME/~}`). Tests: `packages/ppm/tests/backup.bats`.
+- **Done** (core `a03c420`, psm 0.5.2): **psm's removal callback notes every gone package** (same run): `core/psm: stack/op is gone, so
   its agent is unknown; unlink its skills with: psm agents rm <agent>`, though op never declared
   `meta.agent`. When the package.yml is gone, psm should compare its recorded agents with the
   installed packages that still declare them, and say something only when an agent is left
-  without a package.
+  without a package. Fixed: the callback records the installed packages' agent ids
+  (`$PSM_STATE_HOME/agents`: each install run with an agent package, every remove run) and, for a
+  gone package.yml, notes only a recorded id no installed package declares now (`<id>: no
+  installed package declares this agent now (<pkg> is gone); unlink its skills with: psm agents
+  rm <id>`). Until the first such callback on a host there is no record, so nothing is said.
+  Tests: `packages/psm/tests/skills.bats` (callback).
+- **wsm → psm `--by space:<id>` waits for the person** (found 2026-12-15, ROADMAP Now step 3):
+  wsm never calls psm. A space's source skills are linked by wsm itself through
+  `lib/anfs/skill.sh` and its npx skills go to the skills CLI in the space's directory; psm is
+  user-scope only. resources/05-records decided "a space's skills stay out of psm's record (wsm's
+  links are its state)" (plan, decision 5), and resources/03-skills' open question 2 ("keep it as
+  built, or change that?") is unanswered. The log's "wsm may call `psm install --by space:<id>`"
+  needs psm to gain a project scope (a space's directory) and a record per scope first: the
+  person's call. `anfs tool check wsm` already passes `calls` (ok) and `claims` (skip: no
+  record.sh).
