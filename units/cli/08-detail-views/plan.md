@@ -1,11 +1,12 @@
 ---
-status: draft, not started
+status: in progress
 objective: Every detail view (show, info, a one-object status) prints through one library, by ppm show's rules, with --json from the same calls; the generator and anfs tool check hold new tools to it
 ---
 
 # 08 — Detail views
 
-Draft from `findings.md` (2026-12-14). Not started; the person decides the open questions first.
+Draft from `findings.md` (2026-12-14). The person decided the open questions the same day
+("Decided", below); in progress.
 
 ## Context — read these first
 
@@ -83,16 +84,18 @@ plan or when it is next worked on.
 - `printf '%s\n' '{"run":["pcm","show","stack/n8n"]}' | anfs rpc` answers `{"exit":0,"data":{…}}`,
   not `"out"`.
 
-## Open questions (for the person)
+## Decided (2026-12-14, the person)
 
-1. **Labels**: sentence case `Name:` for the first field everywhere (ppm's), or the kind (`Package:`,
-   `Container:`) as lists' first column is? Findings proposes `Name:` in text, the kind as the
-   JSON key.
-2. **pcm's and pmm's trailing YAML** (`# machines/<n>/machine.yml`): keep as a `definition` block,
-   or drop it (the fields already say it, and `pmm path` gives the file)?
-3. **`anfs report status`**: an answer (one line on stderr, the exit code the result), or a detail
-   view on stdout? Proposed: declare it `--detail text`; it is a check, not a view.
-4. **`!` lists in JSON as `{value, note}`**, or the fact as its own key per item
-   (`{"name": "libyaml", "by_ppm": false}`) with the note made from it in text? The first is
-   generic; the second is what a ui would want for ppm's brew/cask lists.
-5. **cim**: in this plan, or left until cim is next worked on (proposed: left)?
+1. **Labels**: `Name:` is the first label in text everywhere; the kind (`package`, `container`,
+   `machine`, ...) is its JSON key, as in the lists.
+2. **pcm's and pmm's trailing YAML** (`# machines/<n>/machine.yml`): dropped. The fields say it,
+   and `<tool> path` gives the file.
+3. **`anfs report status`** stays a check (one line on stderr, the answer the exit code),
+   declared `--detail text`.
+4. **Notes in JSON** are the fact as its own key per item (`{"name": "gum", "by_ppm": true}`),
+   and the text note is made from it (not a generic `{value, note}`).
+5. **cim** is out of scope: left until it is next worked on (a BACKLOG line).
+
+Scope: everything above but cim; and the loose ends findings and BACKLOG name: AGENTS.md's `pcm
+inspect`, `Asked for by` (AGENTS.md, the template), `pikvm status` on stderr, `iso catalog show`'s
+unlabelled second `checksum_url`, `remotefs show`'s full paths.
