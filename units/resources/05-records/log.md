@@ -275,3 +275,11 @@ iterate over all the resources and invoke the proper tool." So:
 - The `<source>/<name>` validation of `--stack` goes; a claim is any non-empty string.
 - Later, separately: wsm may call `psm install --by space:<id>` for a space's skills (revisits
   03-skills' open question 2: one record of every skill install).
+
+Built in core c61d71d (ppm 0.6.0, psm 0.5.0, anfs 0.10.2): `--by <claim>` on ppm and psm install
+and remove (any non-empty word of the record's characters; no `--stack` alias), ppm
+`--if-missing` (psm has no equivalent: installing again only puts links back), anfs passing
+`--by stack:<id> --if-missing` (psm: `--by stack:<id>`) and `--by stack:<id>` on remove. psm
+no longer swaps psm 0.2's bare `stack` claim itself: anfs's one-time migration drops it with
+`psm remove --by stack`. Tested in records.bats (an arbitrary `space:x/y` label, `--if-missing`
+with the manual claim, a `stack:` label without it installs again), skills.bats, stacks.bats.
