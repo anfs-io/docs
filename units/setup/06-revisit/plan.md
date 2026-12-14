@@ -57,7 +57,9 @@ without anything being done to the machine.
    installed** (`ppm install stack/op`), then its own steps ask their own questions (the account).
    The same query serves every "packages that provide X to tool Y": chorus's harnesses, psm's
    skill folders, pdm's providers, pmm's provisioners. Secrets steps wait for Bitwarden (ROADMAP
-   order 4).
+   order 4). A newcomer has one password manager, not both: each backend's steps bootstrap it
+   alone (its own login; an unattended credential into the OS keychain), never from another
+   backend (vsm/05).
 5. **gum is the front end** (Charm's: `gum choose`, `--no-limit` for multi, `gum filter` for long
    lists, `gum input`, `gum confirm`), declared in core/anfs's package.yml (`brew: [gum]`), never
    installed by hand. cli.sh's `-i` uses it too, so every tool's prompts get the same pickers.

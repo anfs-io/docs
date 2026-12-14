@@ -80,8 +80,15 @@ holds on it (e.g. dev and ops).
 
 **Done by the person, 2026-12-14:** account; shared vault `rjayroach` (Free); shared folder
 `rjayroach-dev` with a Secure note `test`; the API key (`client_id`, `client_secret`) noted.
-Step 3 (Secrets Manager, a machine account) not done. Where the master password and the API key
-are kept in 1Password (item names) to confirm before the plan starts; never read by an agent.
+Step 3 (Secrets Manager, a machine account) not done.
+
+**Each backend bootstraps itself** (the person, 2026-12-14: a newcomer has Bitwarden or 1Password,
+not both). Bitwarden's own credentials never live in another backend: interactive use is `bw
+login` / `bw unlock` (email, master password, 2FA; a session key for the shell); unattended use
+(agents, jobs) takes the API key (`BW_CLIENTID`, `BW_CLIENTSECRET`) once, at onboarding, into the
+OS keychain (macOS Keychain, libsecret; fnox's keychain provider), never a plain file. The
+person keeping theirs in 1Password today is their own safekeeping, not part of the flow. Tested on
+the VM from `clean`, which has no 1Password: the Bitwarden-only newcomer.
 
 ## Open questions (TBD: deferred by the person, 2026-12-12, until this plan starts)
 
