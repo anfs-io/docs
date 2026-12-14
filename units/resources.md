@@ -70,7 +70,7 @@ one resolution, and "where did this come from" is always a file to open.
    AGENTS.md; follow-on plans per tool (pmm's machines/03-06 rewritten against it; psm's origins).
 3. `02-cleanup` — the inventory's doc/code mismatches fixed, the pre-anfs residue listed with a
    removal script for the person (recommendation 7; done 2026-12-13).
-4. `03-skills` — live source skills, npx for the rest, scope from who asks, psm's record (draft).
+4. `03-skills` — live source skills, npx for the rest, scope from who asks, psm's record (done 2026-12-14 but step 5, package skills, which waits; log.md has open questions).
 
 ## Decided (2026-12-13)
 

@@ -1,5 +1,5 @@
 ---
-status: in-progress
+status: done
 objective: One model for skills: a source's skills are live links, everything else is npx, and whoever asks for a skill sets its scope; psm records every install
 ---
 

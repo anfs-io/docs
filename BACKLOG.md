@@ -6,6 +6,23 @@ gets a unit.
 
 ## Toolkit
 
+- **Claude Code's claude.ai-synced skills land in the shared `~/.agents/skills`** (2026-12-14,
+  found by resources/03-skills): on rjayroach's Mac `~/.claude/skills` is a link to
+  `~/.agents/skills`, so Claude Code's `~/.claude/skills/synced/` (and `.trash/`) is
+  `~/.agents/skills/synced/`, where pi (which discovers `SKILL.md` recursively) and opencode read
+  too. Decide whether that link should stay; psm no longer needs it (it links into each harness's
+  declared folder and skips one that is the shared folder).
+
+- **A dangling `~/.agents/skills/hello`** on rjayroach's Mac points into
+  `~/.local/share/ppm/ai/packages/skills/...` (pre-anfs ppm). Not psm's or npx's: add it to
+  resources/02-cleanup's residue list, or remove it by hand.
+
+- **A stack entry that psm intercepts reads as not installed** (resources/03-skills): a stack's
+  `skills: [anfs-io/system:pmm-images]` is recorded by psm as `core/pmm-images`, and anfs compares
+  the entry's text with `psm list`'s `skill`, so `anfs show` says missing and each `anfs install`
+  runs `psm install` again (harmless: it is a no-op). Either psm lists the address as given too,
+  or the docs say to write a source's skill as `<source>/<name>` in a stack.
+
 - **pcm/anfs tests failing on main before machines/03** (2026-12-14, core 7473942, seen again at
   c2ab284): `packages/pcm/tests/manifest.bats` 20 ("machine resize: running containers and no
   terminal, without -y: nothing done") expects 1 and gets another status; `toolkit.bats` 3
