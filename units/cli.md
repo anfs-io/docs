@@ -71,7 +71,8 @@ Order (with the person, 2026-12-12): 03, 04, 05 before onboarding is looked at a
   pcm's and pmm's manuals into `help <topic>`; on success a line per thing and a summary; `-v`
   global, `ppm path -v` becomes `--all`; `ppm list` shows installed and outdated, `--all` the
   rest; colour only for states needing attention, no `--color`; child output into a log per run).
-  D8 (`next: <command>` as its own line) asked about: not yet decided.
+  D8 too: `next: <command>` on its own line after an error or an action when an obvious step
+  follows (only that line of cim's shape; replaces the four wordings of a hint).
 - **03 becomes "help, colour and output"**: 06's standard, ppm first.
 
 Order now: records (resources/05) lands; `03-help-and-color` (ppm first); `06-ux-review` decided;
