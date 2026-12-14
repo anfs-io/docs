@@ -61,6 +61,13 @@ account and puts a credential in it.
 
 ## The person's steps (before the plan starts)
 
+**Bitwarden's new names (web vault, seen 2026-12-14):** an *organization* is now a **shared
+vault** (Settings → Add plan; Free: 2 users, 2 shared folders), and a *collection* is a **shared
+folder**. The API and the `bw` CLI may still say organization and collection: check when the plan
+starts. The Free plan's limit of 2 shared folders caps how many vsm vaults one Bitwarden account
+holds on it (e.g. dev and ops).
+
+
 1. Create an account at vault.bitwarden.com (free). Note the master password in 1Password.
 2. Create an **organization** (free plan) and in it a **collection**, e.g. `rjayroach-dev`; put one
    test credential in it (e.g. a "Login" or "Secure note" named `test` with a dummy value). This is
