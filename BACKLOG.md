@@ -6,11 +6,6 @@ gets a unit.
 
 ## Toolkit
 
-- **ppm show disagrees with ppm list about status** (2026-12-14, found by cli/06-ux-review; what
-  is left of "help can pull sources", fixed by cli/03 phase 1): `ppm show pcm` says `Status:
-  installed (v0.4.3)` beside `Version: 0.5.0` while `ppm list` says `outdated` (06's L8; cli/03
-  phase 2).
-
 - **core/psm's `package.yml` is invalid YAML** (2026-12-14, found by resources/04-install-state;
   core `2434d00`): its `description:` holds an unquoted `: `, so yq refuses the file. `ppm list`
   warns "skipping unreadable", `ppm show core/psm` prints only the name, and `ppm install
