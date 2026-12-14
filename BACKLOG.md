@@ -1157,3 +1157,7 @@ Recent failures in the log (~/.local/state/anfs/anfs.log):
   switch and no core change. Roadmap, not the next slice.
 
 - [ ] **A package.yml that is not valid YAML passes its package tests** (2026-12-12): stack/herdr-app shipped `description:` with an unquoted `: ` and its 8 bats passed; ppm then refused it at install. Same as op's description earlier. A check in the package tests helper (or a stack-wide `yq` lint of every package.yml) would catch it.
+
+- **psm prune and dead links** (decided 2026-12-14, resources/05-records open question 5): `psm
+  prune` lists recorded links whose skill is gone from every source and removes them after
+  asking (`-y`), with their claims; `-n` shows. Today only `psm remove <addr>` drops one.

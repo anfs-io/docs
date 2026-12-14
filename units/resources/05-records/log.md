@@ -254,3 +254,8 @@ The person's claim value is `manual` now (decided 2026-12-14), in core 74ffb7d (
 0.3.2, psm 0.3.1): ppm's trackers, psm's record, lib/anfs/record.sh, the messages and `--json`. A
 `hand` written before the rename reads as `manual` and is written back as `manual` (tested in
 record.bats, records.bats, skills.bats).
+
+## 2026-12-14: open questions answered (the person)
+
+- 4: a manual `ppm remove` that leaves a package other claims still ask for exits 0 (kept).
+- 5: `psm prune` lists dead links and removes them after asking (BACKLOG).
