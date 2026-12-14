@@ -347,3 +347,265 @@ Without `--fresh` (collect) the steps done here are said and not asked, and `-n`
 "done: ...; nothing to do". Applying (`--answers ... -y`) is still for the VM from `clean`: on a
 VM with no terminal, github is skipped with its `next:` line and the walk goes on.
 
+
+## The UX pass: onboarding for a newcomer (2026-12-14)
+
+The person, after `--collect` on this Mac: "it needs to be more helpful to the user mostly in the
+text labeling department - I couldn't even understand some of what it was doing ... it lists
+`stack/bitwarden` which a non tech user would have no idea what that means ... by default it can
+assume `onboard-full` unless an option from a power user is specified ... 'Packages on offer to
+install' and mentions vsm's vault - no new user is going to understand this. Also, why is this even
+asked b/c later it asks the user for their password manager anyway". The goal: a newcomer who has
+never heard of anfs, ppm, vsm or fnox can answer every question and knows why it is asked; power
+users keep everything through flags. One job (`~/work/onboard-newcomer`), merged `--ff-only`:
+
+| | core | stack |
+| --- | --- | --- |
+| commit | f20e0ac anfs 0.20.0, ppm 0.9.0 (stacks onboard-full, onboard-minimal 0.2.0) | 2579f54 git 0.4.0, ssh 0.3.0, vsm 0.7.0, bitwarden 0.2.0, 1password 0.7.1 |
+
+Versions: main had moved while this was built (core 8788735 anfs 0.18.0; stack f861794 1password
+0.7.0), and open branches claim anfs 0.19.0 (detail-views) and ppm 0.8.0 (ppm-software,
+detail-views), so this takes anfs 0.20.0, ppm 0.9.0 and 1password 0.7.1; those branches bump past
+them when they rebase.
+
+### What it was, and what changed
+
+1. **"Packages on offer to install" was anfs's own `packages` step** (core/anfs's package.yml, its
+   `install` question): a multi over `anfs __offers`, every package of the sources with an
+   `onboard.offer` that is not installed, shown as `source/name  <offer>`. vsm's offer was "Your
+   vaults and secrets for fnox (vsm), on 1Password or another backend": that is the vault line.
+   It overlapped the password managers because stack/bitwarden and stack/vsm are packages with
+   offers, and onboard-full's own packages (git, ssh, vsm) were offered again too. **Now a power
+   question** (`power: true`): never asked unless `--install` names packages or `--install ask`;
+   `--collect` does not show the step at all otherwise. The password managers are asked once, by
+   vsm's `backend` question.
+2. **The profile is not asked**: `core/onboard-full` (the highest-priority source's onboard-full;
+   `none` when no source has one) unless `--profile` names another. **`--profile ask`** shows the
+   choice, by the stacks' descriptions (at a terminal, without `-y`; not tied to `-i`, which only
+   asks what is missing). The intro says the profile in one line, its description written for a
+   newcomer ("The full setup: about you, your keys and GitHub, your settings and your
+   passwords."); `-v` adds the id. Default for every mode, not only `--collect`: `anfs onboard -y`
+   on a machine whose sources have onboard-full now installs that profile (`--profile none`: the
+   old walk of what is installed).
+3. **Plain names**: package.yml's **`title:`** (ppm owns it; `title: 1Password`, `Bitwarden`,
+   `Git and GitHub`, `SSH keys`, `Secrets for your tools`). Core had nothing equivalent
+   (`description:` is the technical one-liner, `Name:` in `ppm show` is `source/name`). `ppm list`
+   has a `title` column (`--json`, `--columns`), `ppm show` a `Title:` line. vsm's backend
+   choices are `ppm list --all --meta vsm.backend --columns=package,title`: shown "1Password",
+   "Bitwarden", stored `stack/1password`, `stack/bitwarden`.
+4. **Every question declares human text**: `prompt` is the label (the existing field, kept rather
+   than adding `label:` beside it: one name for one thing), **`help:`** (one line, why; shown
+   under the question), **`flag:`** (the option's `--help` text for a power user, default the
+   prompt: the technical wording moved there), choices as **`{value, label, help}`** (a command's
+   lines `value<TAB>label<TAB>help`), **`none:`** (a multi's "Neither": value `none`, installs
+   nothing; with other picks it is dropped), and a default **`{answer: email}`** (Bitwarden's email
+   is the one given for git). Every declared question in core and stack was rewritten from the
+   newcomer's side; the script below is the result.
+5. **Shape**: an intro (what happens, the profile, the parts, that nothing changes yet, Enter and
+   Ctrl-C); the steps grouped by a step's **`topic:`** ("About you", "Your keys and GitHub", "Your
+   settings", "Passwords") with progress per part ("Your settings (3 of 4)"); a step already done
+   is "Already set up: <summary> (<detail>)"; the end says the answers back by label, where they
+   were saved, that nothing changed, and the command that applies them.
+6. **Rules**: core's `skills/anfs-tool` gained "Onboarding text" (MUSTs: newcomer text, no tool
+   names or ids, every question says why; choices by human names; power options are flags, not
+   questions). `anfs tool check` has an **`onboard`** row: fail for a declared question with no
+   `prompt` or `help`, or a listed choice whose label is a `source/name` id (a command's choices
+   cannot be checked statically).
+
+### Decisions
+
+- **Four parts, not three**: the person's examples were "About you", "Your keys and GitHub",
+  "Passwords"; your repo and git's publish are neither, so "Your settings" between keys and
+  passwords. The settings repo is called "your settings repository" (a git repo is "a folder that
+  keeps their history"); `new` is "On this computer and on GitHub".
+- **Progress is by part** ("2 of 4"), not by question: the number of questions changes as answers
+  come (`when:`, a pick's steps), so a question count would jump. The parts are counted before the
+  first question (steps done already count; steps whose questions the line already answered do
+  not) and again when a pick brings a part of its own.
+- **Part order**: a package's steps set the order (walk order, so dependencies and `after:`), anfs's
+  own (your repo) last, so a profile without git does not lead with the repo. **ssh's key is now
+  `after: [identity]`**: "About you" comes first, and the walk applies identity before the key too
+  (stack/git's test order changed: `identity key access github repo publish`).
+- **`n/a` is not done** for `--collect`: git's publish said "n/a" (no repo yet) and so was skipped
+  as done on a fresh machine; now it is asked. A fix the newcomer text made visible ("Already set
+  up: ... (no repo of your own yet)").
+- **A pick is one of those shown**: at a prompt, a command's choices (not checked when given as an
+  option, since they may differ when applying) now refuse a value none of them has (a typo, "4" of
+  3), unless the question's check takes it. Refusals say "pick from the list (its number)" or
+  "that does not look right"; the regex only with `-v`.
+- **`-y` shows no part headings** (nothing is asked): the intro and the answers said back only.
+- **Secrets in the summary**: "(hidden, and not saved: you are asked for it again when you set
+  things up)". A question with no answer under `-y`: "(no answer yet: you are asked when you set
+  things up)".
+- **gum**: a named choice is shown `Label — help` and mapped back to its value by the line (not
+  the first word), the question's help is the header's second line. Choice labels and helps avoid
+  commas: gum's `--selected` is a comma list (they are still turned into `;`).
+- **Plain prompts with a help**: the question on its line, the help indented under it (wrapped at
+  76), then `Answer:`, `Choice [n]:`, `Yes or no [Y/n]:`, `Pick any, by number, with spaces
+  between (Enter: ...)`; without a help the one-line prompts are as before (every other tool's
+  `anfs_prompt`, `anfs_ask`, `-i`).
+- **`--answers -n`** keeps ids and step names (power detail); a power question is said as its
+  default, or "none (not asked: --install names some)".
+- **Not changed**: the apply walk's output (`== step: summary` lines and the STEP/PACKAGE table) is
+  still the technical one; its questions get the new prompts and helps. The newcomer runs
+  `--collect` first; the apply's report is the next UX pass (BACKLOG).
+
+### The script (the default profile, a fresh machine: `anfs onboard --collect --fresh`)
+
+As a newcomer reads it at a terminal without gum (with gum: the same text, the question and help as
+the picker's header, a choice `Label — help`). The answers here are an example: Ada, Enter for the
+suggestions, Bitwarden. `(robertroach-dev)` is this Mac's user name.
+
+```text
+Let's set up this computer for you.
+The full setup: about you, your keys and GitHub, your settings and your passwords.
+
+There are a few questions, in 4 parts: About you, Your keys and GitHub, Your settings, Passwords.
+Nothing on this computer changes now: your answers are saved to a file,
+and you choose when to use them.
+Press Enter to take the suggested answer; Ctrl-C stops at any time.
+
+About you (1 of 4)
+
+What is your full name?
+  It goes on every change you save with git, so others can see who made it.
+  Answer: Ada Lovelace
+
+What email address should go on your work?
+  It is saved with your changes too. If you use GitHub, give the email of
+  your account there.
+  Answer: ada@example.com
+
+Your keys and GitHub (2 of 4)
+
+Which SSH key should this computer use?
+  An SSH key lets GitHub and other computers know it is you, with no password
+  to type. Not sure? Make a new one.
+  1) Make a new one — recommended
+  2) The one already on this computer — if you made one before
+  3) The one my password manager holds — like 1Password's SSH agent
+  4) None for now
+  Choice [1]:
+
+Connect this computer to your GitHub account?
+  Your browser opens to sign in, then this computer's key is added to your
+  account. Say no if you do not use GitHub.
+  Yes or no [Y/n]:
+
+Your settings (3 of 4)
+
+Where should your settings be kept?
+  In a repository: a folder that keeps their history, so your next computer
+  can be set up the same way.
+  1) On this computer for now — you can put it online later
+  2) On this computer and on GitHub — a private repository in your account
+  3) I have one already — you give its address next
+  4) Not now
+  Choice [1]:
+
+  (only after "I have one already":)
+  What is your settings repository's address?
+    On GitHub: its green Code button, then SSH (like
+    git@github.com:you/settings.git).
+    Answer:
+
+Keep your git settings with your other settings?
+  Your name and email for git are saved in your settings repository too. If
+  you chose GitHub for it, it is created there now.
+  Yes or no [Y/n]:
+
+Passwords (4 of 4)
+
+Which password managers do you use?
+  Your tools can then get the passwords and keys they need from them, so you
+  never paste them in.
+  1) 1Password
+  2) Bitwarden
+  3) Neither (or not now)
+  Pick any, by number, with spaces between (Enter: none): 2
+
+  (only after Bitwarden:)
+What email do you sign in to Bitwarden with?
+  Your Bitwarden password is never asked for here.
+  Answer [ada@example.com]:
+
+Should tasks that run on their own be able to get your passwords from Bitwarden?
+  Say yes if scripts or AI helpers on this computer need passwords while you
+  are away. It takes a Bitwarden API key, kept in this computer's keychain.
+  Not sure? Say no.
+  Yes or no [y/N]:
+
+  (only after yes:)
+  What is your Bitwarden API key's client_id?
+    On the Bitwarden website: Settings, Security, Keys, View API key. It starts
+    with user.
+    Answer:
+  What is your Bitwarden API key's client_secret?
+    On the same page. It is hidden as you type, and never saved in the answers
+    file.
+    Answer (hidden):
+
+Which Bitwarden shared folder should keep your tools' passwords?
+  The passwords and keys your tools use are kept there, apart from your own.
+  Not sure? Take the suggestion.
+  Answer [robertroach-dev]:
+
+Your answers
+  What is your full name? Ada Lovelace
+  What email address should go on your work? ada@example.com
+  Which SSH key should this computer use? Make a new one
+  Connect this computer to your GitHub account? Yes
+  Where should your settings be kept? On this computer for now
+  Keep your git settings with your other settings? Yes
+  Which password managers do you use? Bitwarden
+  What email do you sign in to Bitwarden with? ada@example.com
+  Should tasks that run on their own be able to get your passwords from Bitwarden? No
+  Which Bitwarden shared folder should keep your tools' passwords? robertroach-dev
+
+Saved 11 answers to ~/onboard-try.yml (only you can read it).
+Nothing on this computer was changed.
+When you are ready to set things up with these answers:
+next: anfs onboard --answers ~/onboard-try.yml
+```
+
+Without `--fresh`, a step done here is said under its part instead of asked: "Already set up: Your
+name and email for git (Ada Lovelace <ada@example.com>)", and listed at the end ("Already set up,
+so not asked: ..."). The answers file is unchanged in shape: `profile: core/onboard-full`, ids for
+choices (`key: local`, `repo: local`, `backend: [stack/bitwarden]`; Neither is `[none]`).
+
+Power users, by flag: `--profile onboard-minimal|none|ask`, `--install <pkg>|all|ask`, every
+question's `--<name>` (`anfs onboard --help` lists them with their technical `flag:` text), `-v`
+(ids, step names, the profile's id), `--answers FILE -n` (what applying does, with ids and claims).
+
+### Tests (temp HOME, every XDG variable inside it; gum, gh, ssh-add and ppm stubbed)
+
+- core `packages/anfs/tests/onboard.bats` 42 (39 before): expectations moved to the new text, the
+  profile and the extra packages through `--profile ask` / `--install ask`; new: onboard-full by
+  default and never asked, the intro (and `-v`'s id); parts with progress, helps, labels shown and
+  values written, Neither, a refused pick; the power `--install`.
+- core `packages/anfs/tests/gum.bats` 7 (6): a named choice through gum and the plain prompt, the
+  question's help.
+- core `packages/ppm/tests/list.bats` 16: `title` in `--json` and `--columns`; all of ppm's tests
+  green (180).
+- stack `packages/git/tests/onboard.bats` 24 (23): order (identity first), the key's choices, the
+  backends by title; new: a newcomer's `--collect` names no tool and no id in anything said or
+  asked (all but the `next:` line), and Neither skips the backend step when applying.
+- stack `packages/bitwarden/tests/bitwarden.bats` 4 (3): a title, every question a prompt and a
+  help with no tool names, the email's `{answer: email}` default.
+- Also green: core `tool.bats`, `stacks.bats`; stack vsm `item.bats`, `secret.bats`.
+- `anfs tool check anfs` (this job's libraries): all ok, `onboard` ok (4 questions), but `errors`
+  (BACKLOG E1, as before) and claims skip; ppm all ok; the onboard row ok on stack git, ssh, vsm,
+  bitwarden.
+
+### For the person: trying it on this Mac
+
+`~/.local/lib/anfs` and `~/.local/lib/ppm` are links into the sources (core f20e0ac, stack
+2579f54 once merged); nothing to install. `--collect` writes only the answers file.
+
+```sh
+anfs onboard --collect --fresh -o ~/onboard-try.yml     # the newcomer's walk, onboard-full
+anfs onboard --collect --fresh --profile ask -o ~/onboard-try.yml   # pick the setup
+anfs onboard --collect --fresh -v -o ~/onboard-try.yml  # the same, with ids and step names
+cat ~/onboard-try.yml
+anfs onboard --answers ~/onboard-try.yml -n             # what applying would do (power detail)
+```

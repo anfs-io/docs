@@ -6,6 +6,14 @@ gets a unit.
 
 ## Toolkit
 
+- **anfs onboard's apply walk, for a newcomer** (2026-12-14, setup/06's UX pass): `--collect` is
+  written for a newcomer now (intro, parts, labels, the answers said back), but applying
+  (`anfs onboard`, `--answers FILE`) still prints `== <step>: <summary>` lines and the
+  STEP/PACKAGE/STATUS table with ids, and steps' own proposals (`onboard_propose`, ssh-keygen's,
+  gh's) are technical. Next pass: the same parts and plain lines when applying, the table under
+  `-v` or `--check`. Also: `anfs onboard --help` is 83 lines with core and stack as sources (each
+  question is an option); `anfs tool check` measures it with no sources (56), so it passes.
+
 - **stack/op is stack/1password** (2026-12-14, the person's decision: a package is named after its
   product; core 40cd4af ppm 0.7.1 anfs 0.16.3, stack f51c925 1password 0.6.0). No tool turns a
   package name into an identifier or checks it against a pattern; core ppm's `names.bats` covers
