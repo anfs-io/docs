@@ -1,5 +1,5 @@
 ---
-status: ready
+status: done
 objective: Every tool that installs records who asked (`by:`), removes from its record, and writes its record safely; ppm gains prune and a dependents guard; psm's record names its stack
 ---
 

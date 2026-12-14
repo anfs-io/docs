@@ -12,11 +12,21 @@ gets a unit.
   core/psm` (so `anfs install system`) will refuse it as an invalid package.yml. Quote the
   description. Worth a pre-commit check that every `package.yml` parses.
 
-- **ppm's install record gaps** (resources/04-install-state review, with file:line there):
-  `ppm remove` of a package gone from its source is a silent no-op (installer.sh:257); a bare
-  name's remove runs hooks of layers never installed and tells callbacks they were removed; no
-  reverse-dependency check on remove; trackers written non-atomically, no run lock; `-c` installs
-  look like full ones; a gone package lists as `installed`. Fix order proposed in the review.
+- **ppm tests that source core.sh lose failures** (2026-12-14, found by resources/05-records):
+  core.sh sets its own `trap ... EXIT`, which replaces bats's. `layered-deps.bats` and
+  `records.bats` put bats's back (`bats_exit=$(trap -p EXIT)` ... `eval`); `list.bats` and others
+  do not, so a failing test there is not reported as `not ok`: it vanishes ("Executed 7 instead of
+  expected 10 tests"), and the file can look green with `grep -c '^not ok'`. Restore the trap in
+  every such setup (or have core.sh chain the trap it finds).
+
+- **ppm: a resource handler's seed counts as installed** (resources/04 gap 4, what 05-records left):
+  `meta_add_resource` writes a tracker with no `version` before the install writes the real one.
+  If the install dies between, `meta_is_installed` counts it, `ppm list` shows `?`. by.sh already
+  treats a seed as nobody's; `meta_is_installed` could require `version`.
+
+- **psm's npx `version` reads an unverified key** (resources/05-records): `skillFolderHash`, else
+  `version`, of `~/.agents/.skill-lock.json`'s entry. No lock file existed on rjayroach's Mac to
+  check against; confirm with a real `npx skills add -g` and adjust `_rec_ref`.
 
 - **Claude Code's claude.ai-synced skills land in the shared `~/.agents/skills`** (2026-12-14,
   found by resources/03-skills): on rjayroach's Mac `~/.claude/skills` is a link to
@@ -28,12 +38,6 @@ gets a unit.
 - **A dangling `~/.agents/skills/hello`** on rjayroach's Mac points into
   `~/.local/share/ppm/ai/packages/skills/...` (pre-anfs ppm). Not psm's or npx's: add it to
   resources/02-cleanup's residue list, or remove it by hand.
-
-- **A stack entry that psm intercepts reads as not installed** (resources/03-skills): a stack's
-  `skills: [anfs-io/system:pmm-images]` is recorded by psm as `core/pmm-images`, and anfs compares
-  the entry's text with `psm list`'s `skill`, so `anfs show` says missing and each `anfs install`
-  runs `psm install` again (harmless: it is a no-op). Either psm lists the address as given too,
-  or the docs say to write a source's skill as `<source>/<name>` in a stack.
 
 - **pcm/anfs tests failing on main before machines/03** (2026-12-14, core 7473942, seen again at
   c2ab284): `packages/pcm/tests/manifest.bats` 20 ("machine resize: running containers and no
