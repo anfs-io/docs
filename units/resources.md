@@ -69,12 +69,20 @@ one resolution, and "where did this come from" is always a file to open.
 2. Then: the test and the rule applied per tool, decided with the person; the rule into core
    AGENTS.md; follow-on plans per tool (pmm's machines/03-06 rewritten against it; psm's origins).
 3. `02-cleanup` — the inventory's doc/code mismatches fixed, the pre-anfs residue listed with a
-   removal script for the person (recommendation 7; started 2026-12-13).
+   removal script for the person (recommendation 7; done 2026-12-13).
+4. `03-skills` — live source skills, npx for the rest, scope from who asks, psm's record (draft).
 
 ## Decided (2026-12-13)
 
 - **Profiles are pmm's settings**, not a resource kind: core/pmm ships the standard shapes in its
   config (`~/.config/pmm/`), a person's own beside them; `machines/profiles.yml` leaves the sources.
+
+- **Skills (2026-12-14):** a source's skill is live, linked as its whole directory into every place
+  it is installed (user scope, a space, a harness's folder), never copied and never through npx;
+  every other skill is npx's, wrapped by psm, which links any address naming a source skill
+  instead. No local skills directory: skills are developed in a source, like packages. Whoever asks
+  sets the scope (the person's user source, a space, perhaps a package, `psm add` by hand); psm
+  records every install. Plan `03-skills`.
 
 ## Open, with findings
 
@@ -90,4 +98,4 @@ one resolution, and "where did this come from" is always a file to open.
   demand. Proposal: networks leave sources; a host's networks are its pmm config (or `pmm network
   create`), and a `pmm.yml` follows Compose: its `networks:` are the project's own (made with it,
   prefixed by the project), and `external: true` names a host network.
-- Recommendations 3-6: the person is considering them.
+- Recommendations 3, 4 and 6: the person is considering them (5, skills, is decided above).
