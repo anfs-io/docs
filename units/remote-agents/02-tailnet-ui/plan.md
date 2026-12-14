@@ -1,5 +1,5 @@
 ---
-status: review
+status: decided 2026-12-14 with the person (review.md: the design, and one open point: how the phone reaches the aggregating host)
 objective: One view of every anfs host, reachable from the phone over the tailnet, with no dashboard listening on a LAN; and how anfs and herdr's machine model fit together
 ---
 
@@ -8,6 +8,23 @@ objective: One view of every anfs host, reachable from the phone over the tailne
 The person, 2026-12-14: herdr shows many machines as one (desktop and iPhone, over Tailscale);
 anfs's UI runs per host on localhost, and exposing it on the LAN is a security problem. Emulate
 herdr. Facts on herdr: the research of 2026-12-14 (summarised in "herdr's model" below).
+
+## Decided (2026-12-14, the person)
+
+1. **Every host's anfs UI stays on localhost.** Nothing is bound on a LAN.
+2. **Hosts are reached over the tailnet with Tailscale SSH.** One aggregating host gathers the
+   others with `ssh host anfs connect`. The machine list comes from `tailscale status --json`,
+   by tag (`tag:anfs`).
+3. **No herdr integration.** Both of the person's ideas below (anfs enrolling hosts into herdr,
+   and anfs riding on `hc connect`) are dropped.
+4. **No tsnet, and no peer network of anfs's own.** A hosted cloud.anfs.io, doing what herdr's
+   cloud does, is a later roadmap note.
+
+The design: `review.md`. It covers what `anfs connect` exposes, the aggregating host, the
+machine list, host ids, the event stream, what tsm must provide, and the plans in order. Still
+open for the person: how the phone reaches the aggregating host's UI (`tailscale serve`,
+recommended, or an ssh port forward), and review.md's other decisions. Those include what
+tagging does to the laptops, and the open-source `tailscaled` on Macs for Tailscale SSH.
 
 ## herdr's model (hc 0.1.23, open source; researched 2026-12-14)
 
