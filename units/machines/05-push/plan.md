@@ -1,5 +1,5 @@
 ---
-status: draft
+status: review
 objective: Where pushing images lives, and to which kinds of repository, for pmm and pcm
 ---
 
