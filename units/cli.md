@@ -51,14 +51,15 @@ Order (with the person, 2026-12-12): 03, 04, 05 before onboarding is looked at a
   cli.sh's default; ppm checked first). A tool does not opt in.
 - **04 shrinks:** cim's `status` shape (STATUS, NEXT, the summary line) stays cim's own; it is
   lifted into the library when a second tool needs it (YAGNI). The tool skill lists it as a MAY.
-- **A tool generator and a validator, in the dev package:** `anfs tool new <name> [--source S]`
+- **A tool generator and a validator, in core/anfs** (the person, 2026-12-14: not the dev package,
+  which brings Go and the rest of toolkit development): `anfs tool new <name> [--source S]`
   writes a conforming package (package.yml that parses, the tool on cli.sh/table.sh, config and
   `<tool>.env`, completion, `tests/<tool>.bats` with the temp HOME, README) that installs and passes
-  its tests at once; the dev package's own tests generate one and run it, so the template cannot
+  its tests at once; core/anfs's own tests generate one and run it, so the template cannot
   go stale. `anfs tool check <pkg>` tests the mechanical MUSTs. The skill
   (`core/skills/anfs-tool`, RFC 2119 levels: MUST, SHOULD, MAY, MUST NOT) is: generate, check,
-  and the rules that need judgment; the anfs-dev space asks for it. Moves to core/anfs if people
-  write tools in their own sources.
+  and the rules that need judgment; the anfs-dev space asks for it. Being core's, anyone writing a
+  tool in their own source (a user source, lgat) has it.
 - **06: what a person sees, reviewed** (asked 2026-12-14): tools are too verbose; bare
   invocation, `-h` and `--help` must differ; output should let a person see what the command did.
 
