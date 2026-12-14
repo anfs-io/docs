@@ -42,3 +42,25 @@ Depends on: nothing. Runs as its own job beside `dev-source/01-move`, once `anfs
 
 Order (with the person, 2026-12-12): 03, 04, 05 before onboarding is looked at again
 (`units/setup.md`, plan 06).
+
+## Decided (the person, 2026-12-14)
+
+- **ppm is the reference tool** for what a person sees (help, lists, colour, messages), being in
+  core and always installed; not cim or ventoy (stack). Not a code template: it is too large.
+- **03: sectioned, coloured help is every tool's default** (`CLI_HELP_STYLE=sections` becomes
+  cli.sh's default; ppm checked first). A tool does not opt in.
+- **04 shrinks:** cim's `status` shape (STATUS, NEXT, the summary line) stays cim's own; it is
+  lifted into the library when a second tool needs it (YAGNI). The tool skill lists it as a MAY.
+- **A tool generator and a validator, in the dev package:** `anfs tool new <name> [--source S]`
+  writes a conforming package (package.yml that parses, the tool on cli.sh/table.sh, config and
+  `<tool>.env`, completion, `tests/<tool>.bats` with the temp HOME, README) that installs and passes
+  its tests at once; the dev package's own tests generate one and run it, so the template cannot
+  go stale. `anfs tool check <pkg>` tests the mechanical MUSTs. The skill
+  (`core/skills/anfs-tool`, RFC 2119 levels: MUST, SHOULD, MAY, MUST NOT) is: generate, check,
+  and the rules that need judgment; the anfs-dev space asks for it. Moves to core/anfs if people
+  write tools in their own sources.
+- **06: what a person sees, reviewed** (asked 2026-12-14): tools are too verbose; bare
+  invocation, `-h` and `--help` must differ; output should let a person see what the command did.
+
+Order now: records (resources/05) lands; `03-help-and-color` (ppm first); `06-ux-review` decided;
+`07-tool-generator` (new and check, the skill); `05-interactive`.
