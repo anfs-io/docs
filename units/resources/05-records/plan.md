@@ -17,7 +17,9 @@ recommendations** (its "5. Recommendation" and "Decisions for the person"; read 
 4. `lib/anfs/record.sh`: a shared helper for atomic write, a run lock, and claim
    add/remove/list. It is **not** a shared schema: pcm's labels, pmm's `state.yml` and wsm's links
    stay what they are.
-5. A space's skills stay out of psm's record (wsm's links are its state).
+5. A space's skills stay out of psm's record (wsm's links are its state). *Reversed 2026-12-15 by
+   `units/chorus.md` decision 14: psm gets a space scope and a record per scope (built before
+   chorus 03).*
 
 ## Steps
 

@@ -1292,7 +1292,9 @@ Recent failures in the log (~/.local/state/anfs/anfs.log):
   installed package declares this agent now (<pkg> is gone); unlink its skills with: psm agents
   rm <id>`). Until the first such callback on a host there is no record, so nothing is said.
   Tests: `packages/psm/tests/skills.bats` (callback).
-- **wsm → psm `--by space:<id>` waits for the person** (found 2026-12-15, ROADMAP Now step 3):
+- **wsm → psm `--by space:<id>` waits for the person** (found 2026-12-15, ROADMAP Now step 3).
+  Decided 2026-12-15: part of chorus's revision, with psm's space scope (`units/chorus.md`
+  decision 14). Was:
   wsm never calls psm. A space's source skills are linked by wsm itself through
   `lib/anfs/skill.sh` and its npx skills go to the skills CLI in the space's directory; psm is
   user-scope only. resources/05-records decided "a space's skills stay out of psm's record (wsm's

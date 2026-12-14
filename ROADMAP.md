@@ -19,8 +19,8 @@ move to VMs for the final development and test of onboarding and tailscale on an
 1. ~~**cli/09**: actions' `--json` (JSON Lines) and the tool kit catching up~~ (done 2026-12-15: core 34a03cd, stack f9705dd; log.md).
 2. **vsm: Bitwarden** (`vsm/05`): the vsm plugin and the real `bw` integration (in parallel with
    1: stack/bitwarden, apart from cli/09's core helpers). Live login/unlock tested by the person.
-3. **Smaller items**: wsm→psm passing `--by space:<id>` (waits for the person: wsm does not call
-   psm, and 05-records' decision 5 keeps a space's skills out of psm's record; BACKLOG);
+3. **Smaller items**: wsm→psm passing `--by space:<id>` (moved to chorus, 2026-12-15: it comes
+   with psm's space scope, `units/chorus.md` decision 14);
    `residue-remove.sh`; ~~ppm remove restoring stale backups and psm's spurious note on a gone
    package~~ (done 2026-12-15: core a03c420, ppm 0.11.1, psm 0.5.2; BACKLOG).
 4. **pmm / machines** (`units/machines.md`): 04's open commands, profiles as YAML, the machine file
@@ -32,14 +32,17 @@ move to VMs for the final development and test of onboarding and tailscale on an
    test of `--answers`), then a tailscale onboarding profile and **tsm** (`tsm/01`,
    `remote-agents/02-tailnet-ui`), then the phone (`remote-agents`).
 6. **The simplification reviews**: `secrets/04-simplify`, and what 1-5 taught.
-7. **chorus** 03-07 (03 first: status, and the git check that sees shell edits).
+7. **chorus**, as revised 2026-12-15 (`units/chorus.md` decisions 12-16): psm's space scope, then
+   03 scopes and contracts, 04 status, 05 next and note, 06-08.
 
 - [ ] `chorus` (`units/chorus.md`, from `dev-process/README.md` Thread 1): chorus becomes an
       agent-first project manager in `stack/chorus`, outside the projects it manages
   - [x] `chorus/01-guard` — merged and installed 2026-12-11 (see `log.md`): projects, `chorus check`/`brief`/`skip`, the Claude
         Code adapter, the skill, chorus out of obsidian (git hooks: 03)
   - [x] `chorus/02-harnesses` — merged and installed 2026-12-11 (with 02b, see `log.md`): the OpenCode and Pi adapters
-  - [ ] `03-status`, `04-next-and-note`, `05-sources`, `06-jobs`, `07-statusline`
+  - [ ] revised 2026-12-15 (scopes; source, method and orchestrator plugins): psm's space scope,
+        then `03-scopes-and-contracts`, `04-status`, `05-next-and-note`, `06-sources`,
+        `07-orchestrators`, `08-statusline`
   - Paused 2026-12-11 after 02: chorus is used on the next two units first; what goes wrong
     there shapes 03 and 04
 - [x] stack/opencode and stack/pi pinned to their majors (2, 1); pi's `ANTHROPIC_API_KEY` from fnox
