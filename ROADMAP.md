@@ -14,18 +14,22 @@ table below it says what each unit is; the plans say how.
 
 ### Now: chorus (2026-12-11)
 
-**Order (with the person, 2026-12-12):**
-1. Bitwarden (`vsm/05`).
-2. herdr on the laptop: herdr-core running, with all three agent harnesses (Claude Code, pi,
-   opencode) working in it (`harnesses`; the herdr part of `remote-agents`). No phone yet.
-3. The CLI in cim's format (`cli` 03–05).
-4. pmm: VMs working on this Mac again and machines defined in a `pmm.yml` anywhere (`units/machines.md`,
-   `01-machine-files`; brought forward by the person 2026-12-12), so onboarding can be tried on clean
-   machines (tart's `anfs-test-macos`, qemu's debian-13/fedora-44).
-5. Onboarding with the interactive refactor (`setup/06`), tested by hand on those VMs.
-Then, looked at again with what 1–5 taught: the vsm/fnox simplification (`secrets/04-simplify`) and
-the tsm/tailscale one (`tsm/01`, reviewed and deferred). After those: herdr from the phone (the rest
-of `remote-agents`), over the tailnet.
+**Order (with the person, 2026-12-14; replaces 2026-12-12's):**
+1. **Finish cli** (`units/cli.md`): 03 help, colour and output (in progress); `ppm/01-upgrade`; 07
+   the tool generator, `anfs tool check` and the skill; 05 interactive. (herdr on the laptop, the
+   old step 2, is done.)
+2. **pmm, by agents** (`units/machines.md`): 04's open commands, profiles as YAML, the machine file
+   in Compose's terms, cloud-init, agents driving machines, `space.yml` stanzas, `ppm vm` retired;
+   then `setup/07` (`install.sh --sources`). Before it starts, the decisions its plans rest on:
+   machines/04, resources 3/4/6 (the one lookup library), the wsm-spaces review's (space.yml).
+3. **Onboarding with the person, alongside 2** (`setup/06`): designed while pmm changes; tried on
+   clean VMs from the `clean` snapshot with pmm as merged, re-run as pmm lands. Its secrets step
+   waits for 4 (a newcomer with no password manager is Bitwarden's case).
+4. **vsm: Bitwarden** (`vsm/05`; the person's account), then onboarding's secrets step.
+5. **Tailscale: tsm** (`tsm/01`, revised by `remote-agents/02-tailnet-ui`'s open questions), then
+   the phone (`remote-agents`).
+6. **The simplification reviews**: `secrets/04-simplify`, and what 1-5 taught.
+7. **chorus** 03-07 (03 first: status, and the git check that sees shell edits).
 
 - [ ] `chorus` (`units/chorus.md`, from `dev-process/README.md` Thread 1): chorus becomes an
       agent-first project manager in `stack/chorus`, outside the projects it manages
