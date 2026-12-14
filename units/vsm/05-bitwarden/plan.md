@@ -90,7 +90,23 @@ OS keychain (macOS Keychain, libsecret; fnox's keychain provider), never a plain
 person keeping theirs in 1Password today is their own safekeeping, not part of the flow. Tested on
 the VM from `clean`, which has no 1Password: the Bitwarden-only newcomer.
 
-## Open questions (TBD: deferred by the person, 2026-12-12, until this plan starts)
+## Decided (the person, 2026-12-14)
+
+1. A vsm vault is a Bitwarden **shared folder**, through `bw` (Secrets Manager projects, `bws`,
+   maybe later as another `purpose`; `bws` is not in Homebrew).
+2. Remote identity: the API key, in each machine's own OS keychain; not Secrets Manager machine
+   accounts (revisit if per-machine revocation matters).
+3. Unlock: the master password typed once a session (`bw unlock`); only the API key is kept (OS
+   keychain); the master password never.
+4. Having both 1Password and Bitwarden installed is a normal case, not a problem; the rule is only
+   that neither bootstraps the other.
+5. **Split:** first `stack/bitwarden` with `brew: [bitwarden-cli]`, `depends: [fnox, vsm]`,
+   `meta.vsm.backend: bitwarden` and its onboarding declarations (login email, unattended or not,
+   the API key's client id and secret, the shared folder), so onboarding's gum `--collect` can
+   offer and ask it (built with setup/06's prototype). Then this plan: vsm's plugin and the real
+   `bw` integration (login, unlock, keychain, reading items).
+
+## Open questions (were TBD 2026-12-12; answered above)
 
 1. TBD: vault = collection (`bw`) or project (`bws`), or both by `purpose` (dev in collections, ops
    in projects)?
