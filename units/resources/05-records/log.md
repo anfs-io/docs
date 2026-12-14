@@ -259,3 +259,5 @@ record.bats, records.bats, skills.bats).
 
 - 4: a manual `ppm remove` that leaves a package other claims still ask for exits 0 (kept).
 - 5: `psm prune` lists dead links and removes them after asking (BACKLOG).
+  Built in core 31ee4b4 (psm 0.3.2): `dead` entries (no source has the skill by address or name;
+  a moved one stays sync's) go whole with their claims and links; `-n` says, `-y` does not ask.
