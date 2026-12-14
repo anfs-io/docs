@@ -6,6 +6,18 @@ gets a unit.
 
 ## Toolkit
 
+- **core/psm's `package.yml` is invalid YAML** (2026-12-14, found by resources/04-install-state;
+  core `2434d00`): its `description:` holds an unquoted `: `, so yq refuses the file. `ppm list`
+  warns "skipping unreadable", `ppm show core/psm` prints only the name, and `ppm install
+  core/psm` (so `anfs install system`) will refuse it as an invalid package.yml. Quote the
+  description. Worth a pre-commit check that every `package.yml` parses.
+
+- **ppm's install record gaps** (resources/04-install-state review, with file:line there):
+  `ppm remove` of a package gone from its source is a silent no-op (installer.sh:257); a bare
+  name's remove runs hooks of layers never installed and tells callbacks they were removed; no
+  reverse-dependency check on remove; trackers written non-atomically, no run lock; `-c` installs
+  look like full ones; a gone package lists as `installed`. Fix order proposed in the review.
+
 - **Claude Code's claude.ai-synced skills land in the shared `~/.agents/skills`** (2026-12-14,
   found by resources/03-skills): on rjayroach's Mac `~/.claude/skills` is a link to
   `~/.agents/skills`, so Claude Code's `~/.claude/skills/synced/` (and `.trash/`) is

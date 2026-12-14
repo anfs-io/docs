@@ -71,6 +71,9 @@ one resolution, and "where did this come from" is always a file to open.
 3. `02-cleanup` — the inventory's doc/code mismatches fixed, the pre-anfs residue listed with a
    removal script for the person (recommendation 7; done 2026-12-13).
 4. `03-skills` — live source skills, npx for the rest, scope from who asks, psm's record (done 2026-12-14 but step 5, package skills, which waits; log.md has open questions).
+5. `04-install-state` — should psm record installs the way ppm does? ppm's trackers judged (placement
+   good, intent and durability missing), a common record contract and claims vocabulary proposed
+   (review, 2026-12-14; decisions for the person at its end).
 
 ## Decided (2026-12-13)
 
