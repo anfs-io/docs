@@ -6,6 +6,12 @@ gets a unit.
 
 ## Toolkit
 
+- **Help can pull sources** (2026-12-14, found by cli/06-ux-review): `bin/pcm` runs
+  `gitsrc_update_stale` for `up`/`install`, and `bin/pmm` for `install`/`image build`, before
+  `cli_dispatch`, so `pcm up -h` does a `git pull` of stale sources (it hung on an ssh fetch in the
+  review). Pull after the line is parsed, never for `-h`/`--help`. Also from that review: `ppm show
+  pcm` says `Status: installed (v0.4.3)` beside `Version: 0.5.0` while `ppm list` says `outdated`.
+
 - **core/psm's `package.yml` is invalid YAML** (2026-12-14, found by resources/04-install-state;
   core `2434d00`): its `description:` holds an unquoted `: `, so yq refuses the file. `ppm list`
   warns "skipping unreadable", `ppm show core/psm` prints only the name, and `ppm install

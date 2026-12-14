@@ -1,0 +1,51 @@
+# pmm-sections: captured 2026-12-14 in an 80-column pty (script(1)), colour stripped; real HOME, read-only commands only
+# per command: lines, widest line, lines over 80, colour on a terminal, wall time, exit
+
+$ CLI_HELP_STYLE=sections pmm -h
+# 212 lines, width 117, 98 over 80, colour yes, 0.10s, exit 0
+Usage: pmm [FLAGS] <COMMAND>
+
+Commands:
+  run                Start a machine from an image
+  up                 Start machines: a defined one is made first if it is not
+                     yet
+  down, stop         Shut machines down (guest poweroff, then QMP, then kill)
+  provision          Run a running machine's provision: steps again
+  shell, ssh         Log in to a running machine
+  exec               Run a command in a running machine: <machine> -- <cmd>...
+  ps                 Running machines: NAME ARCH BACKEND PID SSH FROM
+  list, ls           Every machine, defined, made or running
+  show               Settings, the build it is on, snapshots
+  reset              Recreate the machine from a snapshot, or onto its image's
+                     current build
+  remove, rm         Stop and delete machines and their snapshots; a definition
+                     is kept
+  path               Print the definition directory
+  cd                 Change to a machine definition (requires the pmm shell
+                     function)
+  validate           Check definitions (all if none given); up runs it first
+  init               Write a starter pmm.yml here: one machine, the other keys
+                     commented
+  snapshot           Saved copies of a machine's disk
+  image              What machines run from: definitions and their builds
+  network            Networks machines are on: names, fixed addresses, bridges
+                     (Linux)
+  install            Create and start machines
+  implode            Stop every machine and delete everything pmm created
+  config             Settings in ~/.config/pmm
+  completion         Output shell completion code
+  help               Show this help, or a command's
+
+Global flags:
+  -d, --debug        Show debug output (always written to the log: anfs log)
+      --trace        Trace every command the tool runs
+      --json         Lists as JSON
+  -i, --interactive  Ask for what is not given
+  -y, --yes          Do not ask
+      --version      Print the version
+[... 172 more lines]
+
+$ CLI_HELP_STYLE=sections pmm --help
+# 212 lines, width 117, 98 over 80, colour yes, 0.10s, exit 0
+(byte-for-byte the same as `CLI_HELP_STYLE=sections pmm -h`)
+

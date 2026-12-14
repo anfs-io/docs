@@ -1,0 +1,69 @@
+# tsm: captured 2026-12-14 in an 80-column pty (script(1)), colour stripped; real HOME, read-only commands only
+# per command: lines, widest line, lines over 80, colour on a terminal, wall time, exit
+
+$ tsm
+# 40 lines, width 101, 11 over 80, colour no, 0.08s, exit 0
+Usage: tsm <command> [args]
+
+Commands:
+  join [-n] [-y]               Join this host to the tailnet using ~/.config/tailscale/config.yml
+  set [-n] [-y]                Reconcile an already-joined node with the config (no re-auth)
+  status [options] [word...]   Tailnet status for this node; what follows goes on to tailscale status
+  show                         Render the flags the config produces, secret masked
+  prereqs                      The manual tailnet setup, plus what can be checked from here
+  info                         Paths, binary, daemon state, credential and key-handoff mode
+  config <list|get|set|unset>  Settings in ~/.config/tsm
+  completion [shell]           Output shell completion code
+  help [command...]            Show this help, or a command's
+
+Options, before the command:
+  -d, --debug        Show debug output (always written to the log: anfs log)
+  --trace            Trace every command the tool runs
+  --json             Lists as JSON (anywhere on the line)
+  -y, --yes          Do not ask (after any command)
+  -i, --interactive  Ask for what is not given (after any command)
+  --version          Print the version
+  -h, --help         This help; after a command, that command's
+
+The first `tsm join` on a host asks you to confirm the tailnet prerequisites (see
+`tsm prereqs`) and caches the answer in ~/.cache/tsm/. Re-pointing the host at a
+different tailnet asks again.
+
+--json is tsm's own; tailscale's is after a --: tsm status -- --json
+
+Config keys: hostname, tags, ssh, accept_dns, accept_routes, advertise_routes,
+advertise_exit_node, exit_node, operator. See config.example.yml for what each does.
+
+Settings (~/.config/tsm/tsm.env documents them; this machine's in tsm.local.env):
+  TSM_AUTHKEY_MODE    file|argv — how the key reaches tailscale (default: probed)
+  TSM_AUTOJOIN        true: the package's install joins the tailnet (tsm join --yes)
+
+Environment:
+  TSM_TAILSCALE_HOME  tailscale's config directory (default ~/.config/tailscale)
+  TSM_CONFIG          Config file (default $TSM_TAILSCALE_HOME/config.yml)
+  TSM_CACHE           Cache dir  (default ~/.cache/tsm)
+  TAILSCALE_BIN       Path to the tailscale CLI
+
+$ tsm -h
+# 40 lines, width 101, 11 over 80, colour no, 0.07s, exit 0
+(byte-for-byte the same as `tsm`)
+
+$ tsm --help
+# 40 lines, width 101, 11 over 80, colour no, 0.08s, exit 0
+(byte-for-byte the same as `tsm`)
+
+$ tsm help join
+# 7 lines, width 70, 0 over 80, colour no, 0.07s, exit 0
+Usage: tsm join [-n] [-y]
+
+Join this host to the tailnet using ~/.config/tailscale/config.yml
+
+Options:
+  -n, --dry-run  Print what would run; touch nothing
+  -y, --yes      Do not ask, the prerequisite acknowledgement included
+
+$ tsm show
+# 2 lines, width 127, 1 over 80, colour no, 0.08s, exit 1
+tsm: no config at /Users/robertroach/.config/tailscale/config.yml
+  copy the example:  cp /Users/robertroach/.config/tailscale/config.example.yml /Users/robertroach/.config/tailscale/config.yml
+

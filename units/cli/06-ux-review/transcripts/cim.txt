@@ -1,0 +1,198 @@
+# cim: captured 2026-12-14 in an 80-column pty (script(1)), colour stripped; real HOME, read-only commands only
+# per command: lines, widest line, lines over 80, colour on a terminal, wall time, exit
+
+$ cim
+# 50 lines, width 97, 9 over 80, colour yes, 0.12s, exit 0
+Usage: cim [FLAGS] <COMMAND>
+
+Commands:
+  status             Every layer, and the one next thing to do
+  plan               What apply would change, for every layer in order
+  apply              Make the whole site so: every layer in order, behind the
+                     gate
+  verify             The checks of every layer, read-only, recorded
+  kinds              What network.yml and services.yml entries can be
+  setup              This machine's toolchain, made or checked
+  site               The sites: a new one, the one cim uses, its key and agent
+  device             The devices: the metal, on its way to being hosts
+  host               The hosts: the devices cim has enrolled, and their layer
+  cluster            The cluster: one entry, cluster.yml, standing on the hosts
+  network            The network: network.yml's entries, standing on the cluster
+  service            The services: services.yml's entries, standing on the
+                     network
+  media              The boot media: a Ventoy image of the site's ISOs, for the
+                     KVM
+  config             Settings in ~/.config/cim
+  completion         Output shell completion code
+  help               Show this help, or a command's
+
+Global flags:
+  -d, --debug        Show debug output (always written to the log: anfs log)
+      --trace        Trace every command the tool runs
+      --json         Lists as JSON
+  -i, --interactive  Ask for what is not given
+  -y, --yes          Do not ask
+      --version      Print the version
+  -h, --help         Print help
+
+A site is a directory with a site.yml, in CIM_SITES_DIR (a repo of its own, e.g. infra/sites/):
+site.yml, inventory/ (hosts.yml, group_vars/), cluster.yml, network.yml, services.yml,
+ssh/authorized_keys. What cim records for a site is in ~/.local/state/cim/sites/<site>/
+(discovered.yml, entries/, ssh/, logs/runs/, logs/hosts/, media/, tofu/); its key in
+~/.local/share/cim/sites/<site>/; the toolchain in ~/.local/share/cim/{venv,collections,plugins}.
+The layers, in order: host, cluster, network, service; each takes plan, apply and verify, and
+cim plan, apply and verify take every layer.
+
+[... 10 more lines]
+
+$ cim -h
+# 50 lines, width 97, 9 over 80, colour yes, 0.11s, exit 0
+(byte-for-byte the same as `cim`)
+
+$ cim --help
+# 50 lines, width 97, 9 over 80, colour yes, 0.12s, exit 0
+(byte-for-byte the same as `cim`)
+
+$ cim help status
+# 29 lines, width 80, 0 over 80, colour yes, 0.11s, exit 0
+Every layer, and the one next thing to do
+
+First the site's line, on stderr: the site, its discovery, its key and agent.
+Then each layer (devices, hosts, cluster, network, services): its STATUS, a
+summary, its NEXT, the command that takes it on. A layer whose layer below is
+not ok is blocked. Then the one next thing: the site's own steps first (the key,
+the agent, a stale discovery), then the lowest layer's NEXT, then the devices'.
+From the records and an ssh probe of the hosts: nothing is planned or run. Exits
+0 whatever the site's state.
+
+Usage: cim status [FLAGS]
+
+Flags:
+      --site <SITE>  The site (default: the directory's, CIM_SITE, the only one)
+
+Global flags:
+  -d, --debug        Show debug output (always written to the log: anfs log)
+      --trace        Trace every command the tool runs
+      --json         Lists as JSON
+  -i, --interactive  Ask for what is not given
+  -y, --yes          Do not ask
+  -h, --help         Print help
+
+Examples:
+  $ cim status
+
+  # the layers, their entries, next and reason
+  $ cim status --json
+
+
+$ cim status -h
+# 21 lines, width 80, 0 over 80, colour yes, 0.11s, exit 0
+Every layer, and the one next thing to do
+
+Usage: cim status [FLAGS]
+
+Flags:
+      --site <SITE>  The site (default: the directory's, CIM_SITE, the only one)
+
+Global flags:
+  -d, --debug        Show debug output (always written to the log: anfs log)
+      --trace        Trace every command the tool runs
+      --json         Lists as JSON
+  -i, --interactive  Ask for what is not given
+  -y, --yes          Do not ask
+  -h, --help         Print help (more with --help)
+
+Examples:
+  $ cim status
+
+  # the layers, their entries, next and reason
+  $ cim status --json
+
+
+$ cim status --help
+# 29 lines, width 80, 0 over 80, colour yes, 0.11s, exit 0
+(byte-for-byte the same as `cim help status`)
+
+$ cim device
+# 28 lines, width 80, 0 over 80, colour yes, 0.11s, exit 0
+The devices: the metal, on its way to being hosts
+
+Usage: cim device <COMMAND>
+
+Commands:
+  list, ls           Every device, and the command that takes it on
+  show               A device: its STATUS and NEXT in full, its definition,
+                     where it is
+
+Add:
+  1. discover        What is on the LAN
+  2. define          A device into hosts.yml, its address from the IP plan
+  3. prepare         A node's OS, unattended, through the KVM and the boot media
+  4. enroll          First contact: the site key, the automation account, its
+                     address
+
+Remove:
+  remove             Out of hosts.yml (only once it is out of the cluster)
+
+Global flags:
+  -d, --debug        Show debug output (always written to the log: anfs log)
+      --trace        Trace every command the tool runs
+      --json         Lists as JSON
+  -i, --interactive  Ask for what is not given
+  -y, --yes          Do not ask
+  -h, --help         Print help (more with --help)
+
+A command's help: cim device <command> -h
+
+$ cim status
+# 1 lines, width 135, 1 over 80, colour no, 0.14s, exit 1
+cim: no site: CIM_SITES_DIR is not set (cim config set CIM_SITES_DIR=<the sites directory>), and ~/.local/share/anfs/sources is in none
+
+$ cim device list
+# 1 lines, width 135, 1 over 80, colour no, 0.15s, exit 1
+cim: no site: CIM_SITES_DIR is not set (cim config set CIM_SITES_DIR=<the sites directory>), and ~/.local/share/anfs/sources is in none
+
+$ cim bogus
+# 51 lines, width 97, 9 over 80, colour yes, 0.12s, exit 64
+cim: unknown command 'bogus'
+Usage: cim [FLAGS] <COMMAND>
+
+Commands:
+  status             Every layer, and the one next thing to do
+  plan               What apply would change, for every layer in order
+  apply              Make the whole site so: every layer in order, behind the
+                     gate
+  verify             The checks of every layer, read-only, recorded
+  kinds              What network.yml and services.yml entries can be
+  setup              This machine's toolchain, made or checked
+  site               The sites: a new one, the one cim uses, its key and agent
+  device             The devices: the metal, on its way to being hosts
+  host               The hosts: the devices cim has enrolled, and their layer
+  cluster            The cluster: one entry, cluster.yml, standing on the hosts
+  network            The network: network.yml's entries, standing on the cluster
+  service            The services: services.yml's entries, standing on the
+                     network
+  media              The boot media: a Ventoy image of the site's ISOs, for the
+                     KVM
+  config             Settings in ~/.config/cim
+  completion         Output shell completion code
+  help               Show this help, or a command's
+
+Global flags:
+  -d, --debug        Show debug output (always written to the log: anfs log)
+      --trace        Trace every command the tool runs
+      --json         Lists as JSON
+  -i, --interactive  Ask for what is not given
+  -y, --yes          Do not ask
+      --version      Print the version
+  -h, --help         Print help
+
+A site is a directory with a site.yml, in CIM_SITES_DIR (a repo of its own, e.g. infra/sites/):
+site.yml, inventory/ (hosts.yml, group_vars/), cluster.yml, network.yml, services.yml,
+ssh/authorized_keys. What cim records for a site is in ~/.local/state/cim/sites/<site>/
+(discovered.yml, entries/, ssh/, logs/runs/, logs/hosts/, media/, tofu/); its key in
+~/.local/share/cim/sites/<site>/; the toolchain in ~/.local/share/cim/{venv,collections,plugins}.
+The layers, in order: host, cluster, network, service; each takes plan, apply and verify, and
+cim plan, apply and verify take every layer.
+[... 11 more lines]
+

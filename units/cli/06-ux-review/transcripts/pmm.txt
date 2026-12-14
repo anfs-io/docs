@@ -1,0 +1,247 @@
+# pmm: captured 2026-12-14 in an 80-column pty (script(1)), colour stripped; real HOME, read-only commands only
+# per command: lines, widest line, lines over 80, colour on a terminal, wall time, exit
+
+$ pmm
+# 212 lines, width 193, 113 over 80, colour no, 0.09s, exit 0
+Usage: pmm <command> [args]
+
+Commands:
+  run [--name NAME] [--rm] [--no-start] [--profile PROFILE] [--cpus N] [--memory SIZE] [--disk SIZE] [--share PATH] [-p PORT] [--media MEDIA] [--user USER] [--gui] [--vnc] [--arch ARCH] [image]
+                                      Start a machine from an image
+  up [--console] [--gui] [--vnc] [--provision] [--media MEDIA] [--share PATH] [-p PORT] [machine...]
+                                      Start machines: a defined one is made first if it is not yet
+  down, stop [machine...]             Shut machines down (guest poweroff, then QMP, then kill)
+  provision [machine...]              Run a running machine's provision: steps again
+  shell, ssh [-u USER] [options] <machine> [cmd...]
+                                      Log in to a running machine
+  exec [-u USER] [options] <machine> <cmd>...
+                                      Run a command in a running machine: <machine> -- <cmd>...
+  ps [-a] [--<key>=GLOBS] [--sort=KEYS] [--columns=KEYS] [pattern...]
+                                      Running machines: NAME ARCH BACKEND PID SSH FROM
+  list, ls [-a] [--<key>=GLOBS] [--sort=KEYS] [--columns=KEYS] [pattern...]
+                                      Every machine, defined, made or running
+  show <machine>                      Settings, the build it is on, snapshots
+  reset [-y] <machine> [snapshot]     Recreate the machine from a snapshot, or onto its image's current build
+  remove, rm [-y] <machine>...        Stop and delete machines and their snapshots; a definition is kept
+  path <machine>                      Print the definition directory
+  cd [machine]                        Change to a machine definition (requires the pmm shell function)
+  validate [machine...]               Check definitions (all if none given); up runs it first
+  init [--name NAME] [image]          Write a starter pmm.yml here: one machine, the other keys commented
+  snapshot <list|create|remove>       Saved copies of a machine's disk
+  image <list|show|new|build|test|export|remove|prune|path|cd|validate>
+                                      What machines run from: definitions and their builds
+  network <list|create|show|path|install|remove>
+                                      Networks machines are on: names, fixed addresses, bridges (Linux)
+  install [-y] <machine-spec>...      Create and start machines
+  implode [-y]                        Stop every machine and delete everything pmm created
+  config <list|get|set|unset>         Settings in ~/.config/pmm
+  completion [shell]                  Output shell completion code
+  help [command...]                   Show this help, or a command's
+
+Options, before the command:
+  -d, --debug        Show debug output (always written to the log: anfs log)
+  --trace            Trace every command the tool runs
+  --json             Lists as JSON (anywhere on the line)
+  -y, --yes          Do not ask (after any command)
+[... 172 more lines]
+
+$ pmm -h
+# 212 lines, width 193, 113 over 80, colour no, 0.11s, exit 0
+(byte-for-byte the same as `pmm`)
+
+$ pmm --help
+# 212 lines, width 193, 113 over 80, colour no, 0.10s, exit 0
+(byte-for-byte the same as `pmm`)
+
+$ pmm help up
+# 16 lines, width 109, 4 over 80, colour no, 0.09s, exit 0
+Usage: pmm up [--console] [--gui] [--vnc] [--provision] [--media MEDIA] [--share PATH] [-p PORT] [machine...]
+
+Start machines: a defined one is made first if it is not yet. In a
+project (a pmm.yml here or above, or -f), none named is all of its
+machines. A machine's provision: steps run after its first up; --provision
+runs them again. Its gui: (window, vnc) is the screen unless --gui or --vnc
+says otherwise
+
+Options:
+  --console           Attach to its console
+  --gui               Give it a screen: a window, or VNC on 127.0.0.1 where the host has none
+  --vnc               Give it a screen over VNC (tart: the guest's Screen Sharing)
+  --provision         Run its provision: steps again
+  --media MEDIA       For this run, boot from an ISO or disk image first: a file, or an ISO's id
+  --share PATH        For this run, share a directory: PATH[:tag][:ro]
+  -p, --publish PORT  For this run, forward a port: host:guest
+
+$ pmm up -h
+# 16 lines, width 109, 4 over 80, colour no, 0.12s, exit 0
+(byte-for-byte the same as `pmm help up`)
+
+$ pmm up --help
+# 16 lines, width 109, 4 over 80, colour no, 0.11s, exit 0
+(byte-for-byte the same as `pmm help up`)
+
+$ pmm help image build
+# 10 lines, width 78, 0 over 80, colour no, 0.09s, exit 0
+Usage: pmm image build [-f] [-v] [--arch ARCH] [--console] [--test] <image>...
+
+Build an image (and its from: parents) unless the build is current
+
+Options:
+  -f, --force    Rebuild
+  -v, --verbose  Show the steps' output
+  --arch ARCH    For that architecture
+  --console      Show the installer's console
+  --test         Run test.sh on the result
+
+$ pmm image
+# 21 lines, width 107, 8 over 80, colour no, 0.10s, exit 0
+Usage: pmm image <list|show|new|build|test|export|remove|prune|path|cd|validate>
+
+What machines run from: definitions and their builds
+
+Commands:
+  list, ls [--<key>=GLOBS] [--sort=KEYS] [--columns=KEYS] [pattern...]
+                                      Images, a row per built arch: IMAGE STATUS ARCH KEY ...
+  show <image>                        Definition, its from: chain, every file a build reads, and its builds
+  new [--from IMAGE] [--copy IMAGE] [--source SOURCE] <name>
+                                      A new image definition: a child or a copy of one
+  build [-f] [-v] [--arch ARCH] [--console] [--test] <image>...
+                                      Build an image (and its from: parents) unless the build is current
+  test [--arch ARCH] <image>          Boot a throwaway copy of the build and run the image's test.sh
+  export [-c] [-o FILE] [--arch ARCH] [-y] <image>
+                                      Write the build as one standalone qcow2
+  remove, rm [-y] [-f] <image>...     Delete every build of the image; the definition is kept
+  prune [-y]                          Delete superseded builds nothing is on
+  path [--disk] [--arch ARCH] <image>
+                                      Print the definition directory
+  cd [image]                          Change to an image definition (requires the pmm shell function)
+  validate [image...]                 Check definitions (all if none given); build runs it first
+
+$ pmm list
+# 4 lines, width 100, 2 over 80, colour no, 0.26s, exit 0
+MACHINE                   STATUS   IMAGE                     ADDRESS        FROM
+anfs-dev/anfs-test-macos  defined  anfs-test-macos           -              source/anfs-dev
+happy                     stopped  core/debian-13            -              -
+vm-mac-b8fb5a1f/mac       running  anfs-dev/anfs-test-macos  192.168.64.19  ~/scratch/vm-mac/pmm.yml
+
+$ pmm ps
+# 2 lines, width 82, 1 over 80, colour no, 0.16s, exit 0
+NAME                 ARCH   BACKEND  PID   SSH            FROM
+vm-mac-b8fb5a1f/mac  arm64  tart     9427  192.168.64.19  ~/scratch/vm-mac/pmm.yml
+
+$ pmm image list
+# 5 lines, width 229, 5 over 80, colour no, 1.38s, exit 0
+IMAGE                     STATUS   ARCH   KEY               DISK                                                              BACKEND  USER   SSHKEY                                              HELD   BUILT                 TESTED
+anfs-dev/anfs-dev         unbuilt  -      -                 -                                                                 qemu     pmm    -                                                   -      -                     -
+anfs-dev/anfs-test-macos  built    arm64  a0803de2fbccdc5f  pmm-image-anfs-test-macos-a0803de2fbccdc5f                        tart     owner  ~/.local/share/pmm/keys/anfs-test-macos/id_ed25519  -      2026-12-12T15:56:16Z  false
+core/debian-13            stale    arm64  393470e5bd6a8b69  ~/.local/share/pmm/images/debian-13/arm64/393470e5bd6a8b69.qcow2  qemu     pmm    ~/.local/share/pmm/keys/debian-13/id_ed25519        happy  2026-10-17T01:25:59Z  false
+core/fedora-44            unbuilt  -      -                 -                                                                 qemu     pmm    -                                                   -      -                     -
+
+$ pmm network list
+# 0 lines, width 0, 0 over 80, colour no, 0.14s, exit 0
+(nothing)
+
+$ pmm show nosuch
+# 1 lines, width 47, 0 over 80, colour no, 0.12s, exit 1
+pmm: machine 'nosuch' not found (see: pmm list)
+
+$ pmm bogus
+# 213 lines, width 193, 113 over 80, colour no, 0.13s, exit 64
+pmm: unknown command 'bogus'
+Usage: pmm <command> [args]
+
+Commands:
+  run [--name NAME] [--rm] [--no-start] [--profile PROFILE] [--cpus N] [--memory SIZE] [--disk SIZE] [--share PATH] [-p PORT] [--media MEDIA] [--user USER] [--gui] [--vnc] [--arch ARCH] [image]
+                                      Start a machine from an image
+  up [--console] [--gui] [--vnc] [--provision] [--media MEDIA] [--share PATH] [-p PORT] [machine...]
+                                      Start machines: a defined one is made first if it is not yet
+  down, stop [machine...]             Shut machines down (guest poweroff, then QMP, then kill)
+  provision [machine...]              Run a running machine's provision: steps again
+  shell, ssh [-u USER] [options] <machine> [cmd...]
+                                      Log in to a running machine
+  exec [-u USER] [options] <machine> <cmd>...
+                                      Run a command in a running machine: <machine> -- <cmd>...
+  ps [-a] [--<key>=GLOBS] [--sort=KEYS] [--columns=KEYS] [pattern...]
+                                      Running machines: NAME ARCH BACKEND PID SSH FROM
+  list, ls [-a] [--<key>=GLOBS] [--sort=KEYS] [--columns=KEYS] [pattern...]
+                                      Every machine, defined, made or running
+  show <machine>                      Settings, the build it is on, snapshots
+  reset [-y] <machine> [snapshot]     Recreate the machine from a snapshot, or onto its image's current build
+  remove, rm [-y] <machine>...        Stop and delete machines and their snapshots; a definition is kept
+  path <machine>                      Print the definition directory
+  cd [machine]                        Change to a machine definition (requires the pmm shell function)
+  validate [machine...]               Check definitions (all if none given); up runs it first
+  init [--name NAME] [image]          Write a starter pmm.yml here: one machine, the other keys commented
+  snapshot <list|create|remove>       Saved copies of a machine's disk
+  image <list|show|new|build|test|export|remove|prune|path|cd|validate>
+                                      What machines run from: definitions and their builds
+  network <list|create|show|path|install|remove>
+                                      Networks machines are on: names, fixed addresses, bridges (Linux)
+  install [-y] <machine-spec>...      Create and start machines
+  implode [-y]                        Stop every machine and delete everything pmm created
+  config <list|get|set|unset>         Settings in ~/.config/pmm
+  completion [shell]                  Output shell completion code
+  help [command...]                   Show this help, or a command's
+
+Options, before the command:
+  -d, --debug        Show debug output (always written to the log: anfs log)
+  --trace            Trace every command the tool runs
+  --json             Lists as JSON (anywhere on the line)
+[... 173 more lines]
+
+$ pmm shell
+# 1 lines, width 60, 0 over 80, colour no, 0.12s, exit 64
+pmm: usage: pmm shell [-u USER] [options] <machine> [cmd...]
+
+$ pmm show happy
+# 13 lines, width 80, 0 over 80, colour yes, 0.68s, exit 0
+happy
+  definition  none: it was run from an image, and its settings are in its record
+  cpus        2
+  memory      2048
+  image       core/debian-13
+  state       stopped
+  build       393470e5bd6a8b69 (arm64, qemu)
+  disk        ~/.local/share/pmm/machines/happy/disk.qcow2 (154M)
+  created     2026-10-17T01:25:59Z
+
+# machines/happy/machine.yml
+image: debian-13
+arch: arm64
+
+$ pmm image show core/debian-13
+# 33 lines, width 110, 5 over 80, colour no, 1.93s, exit 0
+core/debian-13
+  definition  ~/.local/share/anfs/sources/core/machines/images/debian-13
+  backend     qemu
+  distro      debian
+  arch        arm64,amd64
+  user        pmm
+  answer      ~/.local/share/anfs/sources/core/machines/images/debian-13/preseed.cfg
+  vars        HOSTNAME=debian
+              DOMAIN=local
+              LOCALE=en_US.UTF-8
+              KEYBOARD=us
+              TIMEZONE=UTC
+              MIRROR_HOST=deb.debian.org
+              MIRROR_PATH=/debian
+              HTTP_PROXY=
+              PARTITIONING_METHOD=regular
+              PARTITIONING_RECIPE=atomic
+              TASKSEL=standard, ssh-server
+              PACKAGES=openssh-server curl sudo qemu-guest-agent
+              GRUB_DEVICE=default
+  iso arm64   debian-netinst@13.7.0  (~/.cache/anfs/isos/debian-13.7.0-arm64-netinst.iso, present)
+  iso amd64   debian-netinst@13.7.0  (~/.cache/anfs/isos/debian-13.7.0-amd64-netinst.iso, missing)
+  provision   10-base.sh       ~/.local/share/anfs/sources/core/machines/images/debian-13/provision/10-base.sh
+              finalize         (pmm) ~/.local/lib/pmm/defaults/finalize.sh
+  test        ~/.local/share/anfs/sources/core/machines/images/debian-13/test.sh
+  logs        ~/.local/state/pmm/logs/debian-13-arm64/
+  build arm64
+    key       393470e5bd6a8b69
+    built     2026-10-17T01:25:59Z
+    disk      ~/.local/share/pmm/images/debian-13/arm64/393470e5bd6a8b69.qcow2 (1.8G)
+    tested    no
+    held by   happy
+    stale     the definition changed since (pmm image build debian-13)
+

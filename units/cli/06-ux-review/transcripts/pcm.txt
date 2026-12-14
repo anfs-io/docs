@@ -1,0 +1,197 @@
+# pcm: captured 2026-12-14 in an 80-column pty (script(1)), colour stripped; real HOME, read-only commands only
+# per command: lines, widest line, lines over 80, colour on a terminal, wall time, exit
+
+$ pcm
+# 165 lines, width 113, 20 over 80, colour no, 0.08s, exit 0
+Usage: pcm <command> [args]
+
+Commands:
+  list, ls [--<key>=GLOBS] [--sort=KEYS] [--columns=KEYS] [pattern...]
+                                      Every definition and its state: CONTAINER STATUS VERSION FROM
+  show <service>                      A service: its definition, images, data, containers and ports
+  path <service>                      Print the definition directory
+  cd [service]                        Change to a service definition (requires the pcm shell function)
+  install [-y] <service-spec>...      Validate and start services
+  up [options] <service>...           Start services
+  down, stop [-f] [options] <service>...
+                                      Stop services
+  remove, rm [-y] [-f] <service>...   Down, then delete everything pcm created for it
+  provision [--as NAME] <service> [setting...]
+                                      Run a service's provision hook for a host-run consumer
+  deprovision [--as NAME] <service> [setting...]
+                                      Run a service's deprovision hook for that consumer
+  ps [--<key>=GLOBS] [--sort=KEYS] [--columns=KEYS] [pattern...]
+                                      Running containers: NAME STATUS SERVICE IMAGE PORTS FROM
+  exec [-u USER] [-s NAME] [options] <service> <cmd>...
+                                      Run a command in a running service's container: <service> -- <cmd>...
+  logs [-f] [--tail N] [--since TIME] [-s NAME] [options] <service>
+                                      A service's logs
+  run [--keep] [-u USER] [-s NAME] [options] <service> [cmd...]
+                                      A one-off container of a service
+  shell [-u USER] [-s NAME] [options] <service> [cmd...]
+                                      A login shell in a running service's container
+  snapshot <list|create|remove>       Saved copies of a service: its containers' images and its data
+  reset [-y] <service> [snapshot]     Recreate the service from a snapshot or its definition
+  validate [service...]               Check definitions (all if none given); up runs it first
+  machine <resize|supported>          The podman machine containers run in (macOS)
+  implode [-y]                        Delete every container, network, volume and directory pcm created
+  config <list|get|set|unset>         Settings in ~/.config/pcm
+  completion [shell]                  Output shell completion code
+  help [command...]                   Show this help, or a command's
+
+Options, before the command:
+  -d, --debug        Show debug output (always written to the log: anfs log)
+  --trace            Trace every command the tool runs
+  --json             Lists as JSON (anywhere on the line)
+[... 125 more lines]
+
+$ pcm -h
+# 165 lines, width 113, 20 over 80, colour no, 0.08s, exit 0
+(byte-for-byte the same as `pcm`)
+
+$ pcm --help
+# 165 lines, width 113, 20 over 80, colour no, 0.08s, exit 0
+(byte-for-byte the same as `pcm`)
+
+$ pcm help up
+# 4 lines, width 59, 0 over 80, colour no, 0.08s, exit 0
+Usage: pcm up [options] <service>...
+
+Start services, detached unless -d/--detach is given; other
+options go on to podman compose
+
+$ pcm logs -h
+# 11 lines, width 76, 0 over 80, colour no, 0.09s, exit 0
+Usage: pcm logs [-f] [--tail N] [--since TIME] [-s NAME] [options] <service>
+
+A service's logs (podman compose logs): every compose service's
+containers, or -s NAME's; one-offs only when -s names one (pcm ps). Other
+options, or any after --, go on to compose logs
+
+Options:
+  -f, --follow        Keep following
+  --tail N            The last N lines of each
+  --since TIME        From then on (a timestamp, or 10m)
+  -s, --service NAME  Of that compose service, or that one-off
+
+$ pcm logs --help
+# 11 lines, width 76, 0 over 80, colour no, 0.09s, exit 0
+(byte-for-byte the same as `pcm logs -h`)
+
+$ pcm machine
+# 7 lines, width 72, 0 over 80, colour no, 0.09s, exit 0
+Usage: pcm machine <resize|supported>
+
+The podman machine containers run in (macOS)
+
+Commands:
+  resize [-y] [size]  Stop, resize and start the podman machine
+  supported           Whether containers can run here (exit 69 when not)
+
+$ pcm snapshot
+# 10 lines, width 81, 1 over 80, colour no, 0.09s, exit 0
+Usage: pcm snapshot <list|create|remove>
+
+Saved copies of a service: its containers' images and its data
+
+Commands:
+  list, ls [--<key>=GLOBS] [--sort=KEYS] [--columns=KEYS] <service>
+                                      A service's snapshots: NAME STATUS (active)
+  create [-y] <service> [snapshot]    Save the service as it is
+  remove, rm [-y] <service> <snapshot>
+                                      Delete a snapshot
+
+$ pcm list
+# 18 lines, width 59, 0 over 80, colour no, 0.70s, exit 0
+CONTAINER                  STATUS  VERSION  FROM
+anfs-dev/anfs-test-debian  -       0.1.0    source/anfs-dev
+anfs-dev/anfs-test-fedora  -       0.1.0    source/anfs-dev
+stack/authentik            -       0.4.0    source/stack
+stack/cloudflared          -       0.1.1    source/stack
+stack/dnsmasq              -       0.2.0    source/stack
+stack/dockge               -       0.1.1    source/stack
+cnfs/gemstash              -       0.1.0    source/cnfs
+stack/glitchtip            -       0.2.0    source/stack
+stack/n8n                  -       0.1.1    source/stack
+stack/netboot              -       0.2.0    source/stack
+stack/postgres             -       0.1.0    source/stack
+cnfs/ruby-ci               -       0.1.1    source/cnfs
+stack/telemetry            -       0.2.0    source/stack
+stack/traefik              -       0.1.1    source/stack
+lgat/twenty                -       0.1.0    source/lgat
+core/ui                    -       0.3.4    source/core
+stack/valkey               -       0.1.0    source/stack
+
+$ pcm ps
+# 0 lines, width 0, 0 over 80, colour no, 0.20s, exit 0
+(nothing)
+
+$ pcm show nosuch
+# 1 lines, width 47, 0 over 80, colour no, 0.09s, exit 1
+pcm: service 'nosuch' not found (see: pcm list)
+
+$ pcm bogus
+# 166 lines, width 113, 20 over 80, colour no, 0.10s, exit 64
+pcm: unknown command 'bogus'
+Usage: pcm <command> [args]
+
+Commands:
+  list, ls [--<key>=GLOBS] [--sort=KEYS] [--columns=KEYS] [pattern...]
+                                      Every definition and its state: CONTAINER STATUS VERSION FROM
+  show <service>                      A service: its definition, images, data, containers and ports
+  path <service>                      Print the definition directory
+  cd [service]                        Change to a service definition (requires the pcm shell function)
+  install [-y] <service-spec>...      Validate and start services
+  up [options] <service>...           Start services
+  down, stop [-f] [options] <service>...
+                                      Stop services
+  remove, rm [-y] [-f] <service>...   Down, then delete everything pcm created for it
+  provision [--as NAME] <service> [setting...]
+                                      Run a service's provision hook for a host-run consumer
+  deprovision [--as NAME] <service> [setting...]
+                                      Run a service's deprovision hook for that consumer
+  ps [--<key>=GLOBS] [--sort=KEYS] [--columns=KEYS] [pattern...]
+                                      Running containers: NAME STATUS SERVICE IMAGE PORTS FROM
+  exec [-u USER] [-s NAME] [options] <service> <cmd>...
+                                      Run a command in a running service's container: <service> -- <cmd>...
+  logs [-f] [--tail N] [--since TIME] [-s NAME] [options] <service>
+                                      A service's logs
+  run [--keep] [-u USER] [-s NAME] [options] <service> [cmd...]
+                                      A one-off container of a service
+  shell [-u USER] [-s NAME] [options] <service> [cmd...]
+                                      A login shell in a running service's container
+  snapshot <list|create|remove>       Saved copies of a service: its containers' images and its data
+  reset [-y] <service> [snapshot]     Recreate the service from a snapshot or its definition
+  validate [service...]               Check definitions (all if none given); up runs it first
+  machine <resize|supported>          The podman machine containers run in (macOS)
+  implode [-y]                        Delete every container, network, volume and directory pcm created
+  config <list|get|set|unset>         Settings in ~/.config/pcm
+  completion [shell]                  Output shell completion code
+  help [command...]                   Show this help, or a command's
+
+Options, before the command:
+  -d, --debug        Show debug output (always written to the log: anfs log)
+  --trace            Trace every command the tool runs
+[... 126 more lines]
+
+$ pcm logs
+# 1 lines, width 81, 1 over 80, colour no, 0.09s, exit 64
+pcm: usage: pcm logs [-f] [--tail N] [--since TIME] [-s NAME] [options] <service>
+
+$ pcm show stack/postgres
+# 14 lines, width 89, 2 over 80, colour no, 1.68s, exit 0
+stack/postgres  ~/.local/share/anfs/sources/stack/containers/postgres
+  version      0.1.0
+  description  The shared pcm postgres; dependents get their own database
+  upstream     docker.io/library/postgres:17-alpine
+  image        docker.io/library/postgres:17-alpine
+  status       not created
+  depends on   —
+  used by      lgat/twenty, stack/authentik, stack/glitchtip, stack/n8n
+  data         ~/.local/share/pcm/volumes/postgres  145M
+  reads env    POSTGRES_PASSWORD POSTGRES_USER POSTGRES_DB POSTGRES_PORT PCM_VOLUMES_HOME
+
+declared (not created)
+  postgres  port   5432:5432
+  postgres  mount  ~/.local/share/pcm/volumes/postgres -> /var/lib/postgresql/data
+

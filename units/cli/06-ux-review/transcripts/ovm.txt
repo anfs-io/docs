@@ -1,0 +1,84 @@
+# ovm: captured 2026-12-14 in an 80-column pty (script(1)), colour stripped; real HOME, read-only commands only
+# per command: lines, widest line, lines over 80, colour on a terminal, wall time, exit
+
+$ ovm
+# 61 lines, width 181, 32 over 80, colour no, 0.07s, exit 0
+Usage: ovm <command> [args]
+
+Commands:
+  init [--no-plugins] [dir]           Make an entry of ~/vaults (default .) a vault: vault.yml; in a fresh one (no .obsidian/) our plugin settings and templates; then what sync does
+  new [--no-plugins] <name>           Create ~/vaults/NAME and init it
+  sync [vault...]                     Place the pinned plugins a vault is missing and enable them; nothing there is touched (every vault if none given)
+  update [vault...]                   Bring the plugins in a vault to the pinned versions; nothing else (every vault if none given)
+  list, ls [--<key>=GLOBS] [--sort=KEYS] [--columns=KEYS] [pattern...]
+                                      The entries of ~/vaults: the vaults
+  cd [vault-or-doc]                   Change to a vault (default: the one you are in) or a document's directory (requires the ovm shell function)
+  path [--dir] [vault-or-doc]         Print the path of a vault (default: the one you are in) or of a document
+  docs [--to SPEC] [--<key>=GLOBS] [--sort=KEYS] [--columns=KEYS] [vault-or-space]
+                                      List documents: id, type, title, space, path (of a vault, a vault space or a DIR)
+  tasks [--to SPEC] [--<key>=GLOBS] [--sort=KEYS] [--columns=KEYS] [vault-or-space]
+                                      List open tasks (- [ ] lines): space, file, line, text (of a vault, a vault space or a DIR)
+  show [--body] <doc>                 Print a document by id
+  space <list|add|remove|link|unlink|apply>
+                                      Vault spaces (the folders under a vault's spaces_path) and the wsm spaces links.yml links them into
+  validate [--fix] [--strict] [path]  Check documents against the vault's vocabulary (vault.yml)
+  config <list|get|set|unset>         Settings in ~/.config/ovm
+  completion [shell]                  Output shell completion code
+  help [command...]                   Show this help, or a command's
+
+Options, before the command:
+  -d, --debug        Show debug output (always written to the log: anfs log)
+  --trace            Trace every command the tool runs
+  --json             Lists as JSON (anywhere on the line)
+  -y, --yes          Do not ask (after any command)
+  -i, --interactive  Ask for what is not given (after any command)
+  --version          Print the version
+  -h, --help         This help; after a command, that command's
+
+A vault is an entry of ~/vaults (OVM_VAULTS_HOME), a directory or a link to one,
+with a vault.yml; it is named by its entry, its id or a unique id prefix (4+ characters). A vault
+stored elsewhere is a link there. A vault space is any folder under the vault's spaces_path
+(vault.yml, default spaces; . is the vault's root), named by its path there: <vault>/<path>
+(apex/anfs/product: the first part is the vault), or <space> in the vault you are in. Which vault
+spaces are linked into which wsm spaces is declared in ~/.config/ovm/links.yml (links.local.yml
+beside it for this machine; ovm space link and unlink write them); one may hold another (anfs and
+anfs/product) under different names. A document's space is the deepest linked vault space holding
+[... 21 more lines]
+
+$ ovm -h
+# 61 lines, width 181, 32 over 80, colour no, 0.07s, exit 0
+(byte-for-byte the same as `ovm`)
+
+$ ovm --help
+# 61 lines, width 181, 32 over 80, colour no, 0.07s, exit 0
+(byte-for-byte the same as `ovm`)
+
+$ ovm help sync
+# 3 lines, width 113, 1 over 80, colour no, 0.06s, exit 0
+Usage: ovm sync [vault...]
+
+Place the pinned plugins a vault is missing and enable them; nothing there is touched (every vault if none given)
+
+$ ovm space
+# 12 lines, width 160, 7 over 80, colour no, 0.07s, exit 0
+Usage: ovm space <list|add|remove|link|unlink|apply>
+
+Vault spaces (the folders under a vault's spaces_path) and the wsm spaces links.yml links them into
+
+Commands:
+  list, ls [--<key>=GLOBS] [--sort=KEYS] [--columns=KEYS] [vault]
+                                      The vault spaces (top-level, and linked deeper ones) and where each is linked: the vault you are in, VAULT, or every vault
+  add <space>                         Make a vault space: its folder (and those above it) under spaces_path
+  remove, rm [-y] <space>             Unlink a vault space from every wsm space; its folder and its notes stay
+  link [--as NAME] <space> <spec>     Link a vault space into a wsm space, and declare it in links.yml
+  unlink <space> [spec]               Remove a vault space's links (into SPEC, or every one) and their links.yml entries
+  apply [--event EVENT] [spec...]     Make the links links.yml declares that are missing on this machine
+
+$ ovm list
+# 0 lines, width 0, 0 over 80, colour no, 0.07s, exit 0
+(nothing)
+
+$ ovm space list
+# 0 lines, width 0, 0 over 80, colour no, 0.25s, exit 0
+(nothing)
+

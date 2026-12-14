@@ -1,0 +1,51 @@
+# pcm-sections: captured 2026-12-14 in an 80-column pty (script(1)), colour stripped; real HOME, read-only commands only
+# per command: lines, widest line, lines over 80, colour on a terminal, wall time, exit
+
+$ CLI_HELP_STYLE=sections pcm -h
+# 164 lines, width 113, 6 over 80, colour yes, 0.09s, exit 0
+Usage: pcm [FLAGS] <COMMAND>
+
+Commands:
+  list, ls           Every definition and its state: CONTAINER STATUS VERSION
+                     FROM
+  show               A service: its definition, images, data, containers and
+                     ports
+  path               Print the definition directory
+  cd                 Change to a service definition (requires the pcm shell
+                     function)
+  install            Validate and start services
+  up                 Start services
+  down, stop         Stop services
+  remove, rm         Down, then delete everything pcm created for it
+  provision          Run a service's provision hook for a host-run consumer
+  deprovision        Run a service's deprovision hook for that consumer
+  ps                 Running containers: NAME STATUS SERVICE IMAGE PORTS FROM
+  exec               Run a command in a running service's container: <service>
+                     -- <cmd>...
+  logs               A service's logs
+  run                A one-off container of a service
+  shell              A login shell in a running service's container
+  snapshot           Saved copies of a service: its containers' images and its
+                     data
+  reset              Recreate the service from a snapshot or its definition
+  validate           Check definitions (all if none given); up runs it first
+  machine            The podman machine containers run in (macOS)
+  implode            Delete every container, network, volume and directory pcm
+                     created
+  config             Settings in ~/.config/pcm
+  completion         Output shell completion code
+  help               Show this help, or a command's
+
+Global flags:
+  -d, --debug        Show debug output (always written to the log: anfs log)
+      --trace        Trace every command the tool runs
+      --json         Lists as JSON
+  -i, --interactive  Ask for what is not given
+  -y, --yes          Do not ask
+      --version      Print the version
+[... 124 more lines]
+
+$ CLI_HELP_STYLE=sections pcm --help
+# 164 lines, width 113, 6 over 80, colour yes, 0.08s, exit 0
+(byte-for-byte the same as `CLI_HELP_STYLE=sections pcm -h`)
+

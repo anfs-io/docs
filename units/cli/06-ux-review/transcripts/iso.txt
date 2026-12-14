@@ -1,0 +1,109 @@
+# iso: captured 2026-12-14 in an 80-column pty (script(1)), colour stripped; real HOME, read-only commands only
+# per command: lines, widest line, lines over 80, colour on a terminal, wall time, exit
+
+$ iso
+# 25 lines, width 106, 5 over 80, colour no, 0.07s, exit 0
+Usage: iso <command> [args]
+
+Commands:
+  list, ls [--<key>=GLOBS] [--sort=KEYS] [--columns=KEYS] [pattern...]
+                                      The ISOs in the store
+  pull, get [-f] [--arch ARCH] <iso>...
+                                      Download releases into the store and verify them
+  remove, rm [-y] <stored>...         Delete ISOs from the store
+  path [--arch ARCH] <iso>            Print a release's path in the store, there or not
+  prune [-y]                          Delete the files in the store no entry names now
+  catalog <list|show|add|remove|update>
+                                      The catalog: the ISOs you could have (iso src: where they come from)
+  src <list|path|cd>                  The sources: the catalog files the entries come from
+  config <list|get|set|unset>         Settings in ~/.config/iso
+  completion [shell]                  Output shell completion code
+  help [command...]                   Show this help, or a command's
+
+Options, before the command:
+  -d, --debug        Show debug output (always written to the log: anfs log)
+  --trace            Trace every command the tool runs
+  --json             Lists as JSON (anywhere on the line)
+  -y, --yes          Do not ask (after any command)
+  -i, --interactive  Ask for what is not given (after any command)
+  --version          Print the version
+  -h, --help         This help; after a command, that command's
+
+$ iso -h
+# 25 lines, width 106, 5 over 80, colour no, 0.07s, exit 0
+(byte-for-byte the same as `iso`)
+
+$ iso --help
+# 25 lines, width 106, 5 over 80, colour no, 0.07s, exit 0
+(byte-for-byte the same as `iso`)
+
+$ iso help pull
+# 13 lines, width 82, 1 over 80, colour no, 0.07s, exit 0
+Usage: iso pull [-f] [--arch ARCH] <iso>...
+
+Download releases into the store and verify them
+
+<id> is the newest release (found now when no iso catalog update has), <id>@13 the
+newest 13.x, <id>@13.7.0 that one; a glob over the ids each of them
+('fedora*'). A file that is there is left.
+
+Alias: get
+
+Options:
+  -f, --force  Download again
+  --arch ARCH  amd64 or arm64 (default: ISO_ARCH)
+
+$ iso catalog
+# 13 lines, width 99, 6 over 80, colour no, 0.07s, exit 0
+Usage: iso catalog <list|show|add|remove|update>
+
+The catalog: the ISOs you could have (iso src: where they come from)
+
+Commands:
+  list, ls [--<key>=GLOBS] [--sort=KEYS] [--columns=KEYS] [pattern...]
+                                      The catalog's entries, and whether the store has each
+  show <iso>...                       Each entry: where it is defined, its releases, files and sums
+  add [--id ID] [--name TEXT] [--arch ARCH] [--sha256 HEX] [--checksum-url URL] [-f] <url|file>
+                                      Add an entry of your own, from a URL or a file
+  remove, rm [-y] <iso>...            Drop entries of your own from the catalog; their files stay
+  update [--<key>=GLOBS] [--sort=KEYS] [--columns=KEYS] [iso...]
+                                      Ask the publishers for each product's newest release
+
+$ iso list
+# 2 lines, width 84, 2 over 80, colour yes, 0.21s, exit 0
+ISO                  STATUS    ARCH   VERSION  FILE                             SIZE
+core/debian-netinst  verified  arm64  13.7.0   debian-13.7.0-arm64-netinst.iso  701M
+
+$ iso catalog list
+# 19 lines, width 102, 19 over 80, colour yes, 0.22s, exit 0
+ISO                         STATUS      ARCH   VERSION  FILE                                      SIZE
+stack/ubuntu                unresolved  amd64  -        -                                         -
+stack/arch                  unresolved  amd64  -        -                                         -
+stack/alpine                unresolved  amd64  -        -                                         -
+stack/alpine                unresolved  arm64  -        -                                         -
+stack/truenas               unresolved  amd64  -        -                                         -
+stack/mint                  unresolved  amd64  -        -                                         -
+stack/fedora                unresolved  amd64  -        -                                         -
+stack/proxmox               unresolved  amd64  -        -                                         -
+stack/cachyos               missing     amd64  260809   cachyos-desktop-linux-260809.iso          -
+stack/omarchy               missing     amd64  4.5.0    omarchy-4.5.0-x86.iso                     -
+core/debian-netinst         unresolved  amd64  -        -                                         -
+core/debian-netinst         unresolved  arm64  -        -                                         -
+core/debian-netinst         missing     amd64  13.7.0   debian-13.7.0-amd64-netinst.iso           -
+core/debian-netinst         present     arm64  13.7.0   debian-13.7.0-arm64-netinst.iso           701M
+core/fedora-server-netinst  unresolved  amd64  -        -                                         -
+core/fedora-server-netinst  unresolved  arm64  -        -                                         -
+core/fedora-server-netinst  missing     amd64  44       Fedora-Server-netinst-x86_64-44-1.7.iso   -
+core/fedora-server-netinst  missing     arm64  44       Fedora-Server-netinst-aarch64-44-1.7.iso  -
+
+$ iso src ls
+# 4 lines, width 74, 0 over 80, colour no, 0.14s, exit 0
+SOURCE  CATALOG                                          ENTRIES  STATUS
+local   ~/.config/anfs/isos.yml                          0        none yet
+stack   ~/.local/share/anfs/sources/stack/isos/isos.yml  9        ok
+core    ~/.local/share/anfs/sources/core/isos/isos.yml   2        ok
+
+$ iso path nosuch
+# 1 lines, width 68, 0 over 80, colour no, 0.14s, exit 1
+iso: no ISO 'nosuch' in the catalog (list them with: iso catalog ls)
+

@@ -39,6 +39,10 @@ Depends on: nothing. Runs as its own job beside `dev-source/01-move`, once `anfs
    never done and no tool's flows were reviewed with it. Try it at a terminal across the tools,
    fix what reads badly (prompts, candidates, defaults, colour from 03). The letter stays `-i`
    (confirmed by the person, 2026-12-12).
+6. **`06-ux-review`** (reviewed 2026-12-14, `cli/06-ux-review/review.md`, transcripts beside it):
+   what a person sees from each tool, measured; a MUST/SHOULD/MAY standard for help levels, action
+   output, lists, errors and colour; the tools ranked; library vs per-tool work; decisions D1–D8
+   for the person.
 
 Order (with the person, 2026-12-12): 03, 04, 05 before onboarding is looked at again
 (`units/setup.md`, plan 06).

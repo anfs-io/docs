@@ -1,0 +1,94 @@
+# vsm: captured 2026-12-14 in an 80-column pty (script(1)), colour stripped; real HOME, read-only commands only
+# per command: lines, widest line, lines over 80, colour on a terminal, wall time, exit
+
+$ vsm
+# 29 lines, width 102, 7 over 80, colour no, 0.07s, exit 0
+Usage: vsm <command> [args]
+
+Commands:
+  init [--source SOURCE] [--add NAMES] [--default ACCOUNT] [--all] [-n] [-y]
+                                      Your accounts, from the backends: accounts.yml, fnox's providers
+  account <list>                      The backend accounts vsm knows (accounts.yml)
+  vault <list|create|add>             The places secrets live (vaults.yml)
+  stamp [--all] [--account ACCOUNT] [-n] [-y] [vault]
+                                      Stamp vaults the backend shows no stamp on (made by hand)
+  item <list|add|move>                The items in your vaults, each beside the secrets that use it
+  secret <add|list>                   The fnox secrets your commands get, each from an item in a vault
+  status [--dir DIR] [--<key>=GLOBS] [--sort=KEYS] [--columns=KEYS] [pattern...]
+                                      The rules, checked: accounts, vaults, providers, references
+  config <list|get|set|unset>         Settings in ~/.config/vsm
+  completion [shell]                  Output shell completion code
+  help [command...]                   Show this help, or a command's
+
+Options, before the command:
+  -d, --debug        Show debug output (always written to the log: anfs log)
+  --trace            Trace every command the tool runs
+  --json             Lists as JSON (anywhere on the line)
+  -y, --yes          Do not ask (after any command)
+  -i, --interactive  Ask for what is not given (after any command)
+  --version          Print the version
+  -h, --help         This help; after a command, that command's
+
+Your files: ~/.config/vsm/accounts.yml and vaults.yml, linked from your source's
+packages/vsm/ (vsm init makes them). vsm writes them there and never commits.
+Plugins: ~/.local/lib/vsm.d/<package>/<type>.sh, one per backend (stack/op: 1password).
+
+$ vsm -h
+# 29 lines, width 102, 7 over 80, colour no, 0.07s, exit 0
+(byte-for-byte the same as `vsm`)
+
+$ vsm --help
+# 29 lines, width 102, 7 over 80, colour no, 0.07s, exit 0
+(byte-for-byte the same as `vsm`)
+
+$ vsm help status
+# 26 lines, width 89, 1 over 80, colour no, 0.07s, exit 0
+Usage: vsm status [--dir DIR] [--<key>=GLOBS] [--sort=KEYS] [--columns=KEYS] [pattern...]
+
+The rules, checked: accounts, vaults, providers, references
+
+One row per check: CHECK STATUS DETAIL, STATUS ok, warn or fail; exit 1 when a
+check fails. account <name>: signed in. vault <name>: there and stamped.
+providers: fnox's providers file is what accounts.yml and the cache settings
+give (every vsm command writes it again when it is not).
+private vault: no secret in your fnox files points into a vault working secrets
+must not be in (Private, Personal): one row per secret that does.
+references: every reference is to a vault vaults.yml declares (warn: one row per
+one that is not). uncommitted: your source's vsm and fnox files, committed.
+--dir also checks the fnox.toml files that apply in a directory.
+
+Options:
+  --dir DIR  Also the secrets of the fnox.toml files that apply in DIR
+
+List flags:
+  [pattern...]      Only rows whose check matches one of these globs (node*)
+  --<key>=<VALUE>   Only rows whose <key> matches: check, status, detail
+  --sort=<KEYS>     Sort by these keys, comma-separated (-key: descending)
+  --columns=<KEYS>  Only these columns, in this order
+
+VALUE is a comma list of globs, any of them; a leading ^ negates the
+whole flag (`--status=^a,b`: neither). Flags AND, case-insensitive; a
+list key matches when any of its items does.
+
+$ vsm vault
+# 11 lines, width 100, 4 over 80, colour no, 0.07s, exit 0
+Usage: vsm vault <list|create|add>
+
+The places secrets live (vaults.yml)
+
+Commands:
+  list, ls [--<key>=GLOBS] [--sort=KEYS] [--columns=KEYS] [pattern...]
+                                      The vaults vaults.yml declares, and their state in the backend
+  create [--account ACCOUNT] [-n] [-y] <vault>
+                                      Make a declared vault that is missing, stamped
+  add [--purpose PURPOSE] [--kind KIND] [--account ACCOUNT] [-f] [-n] [-y] <vault>
+                                      Declare a vault in vaults.yml, then make it
+
+$ vsm config list
+# 5 lines, width 43, 0 over 80, colour no, 0.08s, exit 0
+NAME               VALUE      FROM     TOOL
+VSM_ACCOUNT        -          default  vsm
+VSM_SOURCE         rjayroach  local    vsm
+VSM_CACHE_TTL      8h         default  vsm
+VSM_MAX_CACHE_TTL  -          default  vsm
+

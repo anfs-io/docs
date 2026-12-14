@@ -1,0 +1,98 @@
+# ppm-sections: captured 2026-12-14 in an 80-column pty (script(1)), colour stripped; real HOME, read-only commands only
+# per command: lines, widest line, lines over 80, colour on a terminal, wall time, exit
+
+$ CLI_HELP_STYLE=sections ppm -h
+# 34 lines, width 80, 0 over 80, colour yes, 0.09s, exit 0
+Usage: ppm [FLAGS] <COMMAND>
+
+Commands:
+  list, ls           Available packages, and the version installed
+  category           The categories packages are grouped in (package.yml
+                     categories:)
+  install            Install packages and their dependencies
+  remove, rm         Remove packages (and the software ppm installed for them)
+  show               A package: layers, dependencies, what is installed
+  deps               A package's dependency tree
+  path               Print a package's directory
+  cd                 Change to a package directory (requires the ppm shell
+                     function)
+  file               Own single files: claim them into your repo, or detach them
+                     from ppm
+  implode            Remove every package ppm installed, then ppm's own files
+  move               Move a package to another source, with its history
+  config             Settings in ~/.config/ppm
+  completion         Output shell completion code
+  help               Show this help, or a command's
+
+Global flags:
+  -d, --debug        Show debug output (always written to the log: anfs log)
+      --trace        Trace every command the tool runs
+      --json         Lists as JSON
+  -i, --interactive  Ask for what is not given
+  -y, --yes          Do not ask
+      --version      Print the version
+  -h, --help         Print help
+
+ppm cd [package] changes to a package directory (needs the ppm shell function).
+Sources are anfs's: anfs src list.
+
+A command's help: ppm <command> -h
+
+$ CLI_HELP_STYLE=sections ppm --help
+# 34 lines, width 80, 0 over 80, colour yes, 0.08s, exit 0
+(byte-for-byte the same as `CLI_HELP_STYLE=sections ppm -h`)
+
+$ CLI_HELP_STYLE=sections ppm install -h
+# 22 lines, width 76, 0 over 80, colour yes, 0.08s, exit 0
+Install packages and their dependencies
+
+Usage: ppm install [FLAGS] <PACKAGE-SPEC>…
+
+Arguments:
+  <PACKAGE-SPEC>…
+
+Flags:
+  -c, --config       Config only: no hooks, no declared software
+  -f, --force        Replace conflicting files
+  -n, --dry-run      Print what would be linked, kept or in the way; change
+                     nothing
+  -r, --reinstall    Re-stow what is installed
+  -s, --skip-deps    Skip dependencies
+  -y, --yes          Do not ask before installing a whole repo/ or @category
+
+Global flags:
+  -d, --debug        Show debug output (always written to the log: anfs log)
+      --trace        Trace every command the tool runs
+      --json         Lists as JSON
+  -i, --interactive  Ask for what is not given
+  -h, --help         Print help
+
+$ CLI_HELP_STYLE=sections ppm install --help
+# 22 lines, width 76, 0 over 80, colour yes, 0.08s, exit 0
+(byte-for-byte the same as `CLI_HELP_STYLE=sections ppm install -h`)
+
+$ CLI_HELP_STYLE=sections ppm list -h
+# 22 lines, width 80, 0 over 80, colour yes, 0.08s, exit 0
+Available packages, and the version installed
+
+Usage: ppm list [FLAGS] [PATTERN]…
+
+Alias: ls
+
+List flags:
+  [PATTERN]…            Only rows whose package matches one of these globs
+                        (node*)
+      --<key>=<VALUE>   Only rows whose <key> matches: package, status, version,
+                        description, categories
+      --sort=<KEYS>     Sort by these keys, comma-separated (-key: descending)
+      --columns=<KEYS>  Only these columns, in this order
+
+Global flags:
+  -d, --debug           Show debug output (always written to the log: `anfs
+                        log`)
+      --trace           Trace every command the tool runs
+      --json            Lists as JSON
+  -i, --interactive     Ask for what is not given
+  -y, --yes             Do not ask
+  -h, --help            Print help (more with --help)
+

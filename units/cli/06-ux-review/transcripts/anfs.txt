@@ -1,0 +1,186 @@
+# anfs: captured 2026-12-14 in an 80-column pty (script(1)), colour stripped; real HOME, read-only commands only
+# per command: lines, widest line, lines over 80, colour on a terminal, wall time, exit
+
+$ anfs
+# 48 lines, width 115, 16 over 80, colour no, 0.09s, exit 0
+Usage: anfs <command> [args]
+
+Commands:
+  src <list|add|remove|ssh|update|push|install>
+                                      The sources every tool reads
+  list, ls [--<key>=GLOBS] [--sort=KEYS] [--columns=KEYS] [pattern...]
+                                      Every stack in every source: STACK STATUS VERSION
+  show [--<key>=GLOBS] [--sort=KEYS] [--columns=KEYS] <stack>
+                                      A stack's resources, in install order, and their status
+  install [-y] [-t TARGET] [--build] <stack>...
+                                      Install stacks, and the stacks they depend on
+  remove, rm [-y] [-t TARGET] <stack>...
+                                      Undo stacks: what their install added
+  path <stack>                        Print a stack's directory
+  onboard [--check] [-y] [--install PACKAGE] [--repo REPO] [--<key>=GLOBS] [--sort=KEYS] [--columns=KEYS] [step...]
+                                      Make a fresh install yours, step by step
+  implode [-y] [--all]                Remove everything the toolkit put on this machine
+  callbacks [--<key>=GLOBS] [--sort=KEYS] [--columns=KEYS] [pattern...]
+                                      Who listens to which tool's events
+  log [-f] [tool]                     Print the log every tool writes; of one tool when named
+  rpc [--grant GRANT] [--token]       The toolkit's API: JSON requests on stdin, answers on stdout
+  report <new|diag|check|status|list|show|close|reopen|note|wait>
+                                      Report a bug in an anfs tool, and follow it until it is fixed
+  interaction <note|list>             Candidates for a structured exchange between agents or layers
+  events <list|validate>              The event log: what happened, in which space, by whom
+  config <list|get|set|unset>         Settings in ~/.config/anfs
+  completion [shell]                  Output shell completion code
+  help [command...]                   Show this help, or a command's
+
+Tools:
+  package, ppm                        Packages: software and dotfiles (ppm <command>)
+  container, pcm                      Containers: podman compose services (pcm <command>)
+  machine, pmm                        Machines, their images and networks (pmm <command>)
+  skill, psm                          Agent skills (psm <command>)
+  space, wsm                          Spaces (wsm <command>)
+  iso                                 ISOs: the catalog and the store (iso <command>)
+
+Options, before the command:
+  -d, --debug        Show debug output (always written to the log: anfs log)
+  --trace            Trace every command the tool runs
+[... 8 more lines]
+
+$ anfs -h
+# 48 lines, width 115, 16 over 80, colour no, 0.09s, exit 0
+(byte-for-byte the same as `anfs`)
+
+$ anfs --help
+# 48 lines, width 115, 16 over 80, colour no, 0.09s, exit 0
+(byte-for-byte the same as `anfs`)
+
+$ anfs help install
+# 12 lines, width 73, 0 over 80, colour no, 0.08s, exit 0
+Usage: anfs install [-y] [-t TARGET] [--build] <stack>...
+
+Install stacks, and the stacks they depend on
+
+Install stacks: the stacks they depend on, then packages, skills,
+spaces, containers and machines, each kind by its tool,
+then the status: entries. Recorded, for remove.
+
+Options:
+  -y, --yes            Do not ask before installing the plan
+  -t, --target TARGET  Where: host (the default; the only one for now)
+  --build              Only what belongs in an image: packages and skills
+
+$ anfs src
+# 14 lines, width 99, 3 over 80, colour no, 0.08s, exit 0
+Usage: anfs src <list|add|remove|ssh|update|push|install>
+
+The sources every tool reads
+
+Commands:
+  list, ls [--<key>=GLOBS] [--sort=KEYS] [--columns=KEYS] [pattern...]
+                                      The sources in priority order: status, and what each provides
+  add [--top] <url> [alias]           Add a source to your list (and clone it)
+  remove, rm [-y] <source>            Take a source off your list
+  ssh [source]                        Switch GitHub HTTPS sources and their remotes to SSH
+  update [source...]                  Clone missing sources and pull the others
+  push [--all] [-n] [--<key>=GLOBS] [--sort=KEYS] [--columns=KEYS] [source...]
+                                      Push the current branch of each source to its upstream
+  install [-y] <source>...            Install everything a source holds
+
+$ anfs src list
+# 9 lines, width 112, 6 over 80, colour yes, 0.48s, exit 0
+SOURCE      STATUS    URL                                LIST    PROVIDES
+rjayroach   unpushed  git@github.com:rjayroach/anfs      user    packages spaces
+lgat        clean     git@github.com:lgat-io/anfs        user    containers spaces
+cnfs        unpushed  git@github.com:cnfs-io/anfs        user    packages containers spaces
+anfs-dev    unpushed  git@github.com:anfs-io/dev-anfs    user    packages containers machines spaces
+anfs-admin  clean     git@github.com:anfs-io/admin-anfs  user    spaces
+rws         unpushed  git@github.com:rjayroach/rws-anfs  user    packages spaces stacks
+stack       unpushed  git@github.com:anfs-io/stack       system  packages containers machines skills isos
+core        unpushed  git@github.com:anfs-io/system.git  system  packages containers machines skills stacks isos
+
+$ anfs list
+# 3 lines, width 31, 0 over 80, colour no, 2.04s, exit 0
+STACK          STATUS   VERSION
+rws/backplane  -        0.1.0
+core/system    partial  0.1.2
+
+$ anfs callbacks
+# 6 lines, width 57, 0 over 80, colour no, 0.14s, exit 0
+TOOL  LISTENER        STATUS  HANDLER                  ON
+ppm   core/psm        ok      psm_ppm_changed          -
+ppm   core/wsm        ok      wsm_ppm_changed          -
+ppm   stack/fnox      ok      fnox_ppm_changed         -
+wsm   core/pvm        stale   pvm link apply --event   -
+wsm   stack/obsidian  ok      ovm space apply --event  -
+
+$ anfs config list
+# 5 lines, width 48, 0 over 80, colour no, 0.09s, exit 0
+NAME                        VALUE  FROM     TOOL
+ANFS_UPDATE_CACHE_DURATION  86400  shipped  anfs
+ANFS_QUIET_SKIPPED_REPOS    true   shipped  anfs
+HOMEBREW_NO_AUTO_UPDATE     1      shipped  anfs
+HOMEBREW_NO_ENV_HINTS       1      shipped  anfs
+
+$ anfs bogus
+# 49 lines, width 115, 16 over 80, colour no, 0.09s, exit 64
+anfs: unknown command 'bogus'
+Usage: anfs <command> [args]
+
+Commands:
+  src <list|add|remove|ssh|update|push|install>
+                                      The sources every tool reads
+  list, ls [--<key>=GLOBS] [--sort=KEYS] [--columns=KEYS] [pattern...]
+                                      Every stack in every source: STACK STATUS VERSION
+  show [--<key>=GLOBS] [--sort=KEYS] [--columns=KEYS] <stack>
+                                      A stack's resources, in install order, and their status
+  install [-y] [-t TARGET] [--build] <stack>...
+                                      Install stacks, and the stacks they depend on
+  remove, rm [-y] [-t TARGET] <stack>...
+                                      Undo stacks: what their install added
+  path <stack>                        Print a stack's directory
+  onboard [--check] [-y] [--install PACKAGE] [--repo REPO] [--<key>=GLOBS] [--sort=KEYS] [--columns=KEYS] [step...]
+                                      Make a fresh install yours, step by step
+  implode [-y] [--all]                Remove everything the toolkit put on this machine
+  callbacks [--<key>=GLOBS] [--sort=KEYS] [--columns=KEYS] [pattern...]
+                                      Who listens to which tool's events
+  log [-f] [tool]                     Print the log every tool writes; of one tool when named
+  rpc [--grant GRANT] [--token]       The toolkit's API: JSON requests on stdin, answers on stdout
+  report <new|diag|check|status|list|show|close|reopen|note|wait>
+                                      Report a bug in an anfs tool, and follow it until it is fixed
+  interaction <note|list>             Candidates for a structured exchange between agents or layers
+  events <list|validate>              The event log: what happened, in which space, by whom
+  config <list|get|set|unset>         Settings in ~/.config/anfs
+  completion [shell]                  Output shell completion code
+  help [command...]                   Show this help, or a command's
+
+Tools:
+  package, ppm                        Packages: software and dotfiles (ppm <command>)
+  container, pcm                      Containers: podman compose services (pcm <command>)
+  machine, pmm                        Machines, their images and networks (pmm <command>)
+  skill, psm                          Agent skills (psm <command>)
+  space, wsm                          Spaces (wsm <command>)
+  iso                                 ISOs: the catalog and the store (iso <command>)
+
+Options, before the command:
+  -d, --debug        Show debug output (always written to the log: anfs log)
+[... 9 more lines]
+
+$ anfs show
+# 1 lines, width 77, 0 over 80, colour no, 0.08s, exit 64
+anfs: usage: anfs show [--<key>=GLOBS] [--sort=KEYS] [--columns=KEYS] <stack>
+
+$ anfs show core/system
+# 13 lines, width 93, 1 over 80, colour no, 2.07s, exit 0
+core/system 0.1.2: The anfs toolkit itself, what install.sh installs and anfs implode removes
+KIND        RESOURCE                DECLARED  ACTUAL     FROM
+packages    core/anfs               -         installed  core/system
+packages    core/ppm                -         installed  core/system
+packages    core/pcm                -         installed  core/system
+packages    core/psm                -         installed  core/system
+packages    core/wsm                -         installed  core/system
+packages    core/podman             -         installed  core/system
+packages    core/node               -         installed  core/system
+packages    core/varlock            -         installed  core/system
+skills      core/anfs-bug-report    -         -          core/system
+skills      core/anfs-interactions  -         -          core/system
+containers  core/ui                 running   -          core/system
+

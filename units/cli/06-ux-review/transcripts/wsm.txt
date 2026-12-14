@@ -1,0 +1,153 @@
+# wsm: captured 2026-12-14 in an 80-column pty (script(1)), colour stripped; real HOME, read-only commands only
+# per command: lines, widest line, lines over 80, colour on a terminal, wall time, exit
+
+$ wsm
+# 83 lines, width 104, 38 over 80, colour no, 0.09s, exit 0
+Usage: wsm <command> [args]
+
+Commands:
+  list, ls [--<key>=GLOBS] [--sort=KEYS] [--columns=KEYS] [spec]
+                                      The spaces the sources define, and the state of each installed one
+  install [-n] [-f] [-y] [spec...]    Link spaces and clone their repositories
+  remove, rm [-y] <space>...          Unlink installed spaces; clones and your files stay
+  new <space>                         Create a space in a source
+  add <file>...                       Move files from the spaces tree into the source and link them back
+  cd [-s] [query]                     Change to an installed space (requires the wsm shell function)
+  path [-s] [query]                   Print that path; no QUERY means the installed space containing .
+  implode [-y]                        Unlink every installed space and delete wsm's state
+  repo <list|install|ssh|push>        The repositories the spaces' space.yml files declare
+  skill <list|install|remove>         The agent skills the spaces declare
+  id [--new] [--<key>=GLOBS] [--sort=KEYS] [--columns=KEYS] [spec]
+                                      Print a space's id
+  events <list>                       The event log: what happened, in which space, by whom
+  lease <list|holder|claim|renew|release>
+                                      Leases: a role held in a space by one process at a time
+  listen [--claim ID] [--type GLOB] [--window DURATION] [--max DURATION] [--hook] <role>
+                                      Wait for the events that wake ROLE's holder
+  move [-f] [-n] <spec> <source>      Move a space to another source, with its history
+  config <list|get|set|unset>         Settings in ~/.config/wsm
+  completion [shell]                  Output shell completion code
+  help [command...]                   Show this help, or a command's
+
+Options, before the command:
+  -d, --debug        Show debug output (always written to the log: anfs log)
+  --trace            Trace every command the tool runs
+  --json             Lists as JSON (anywhere on the line)
+  -y, --yes          Do not ask (after any command)
+  -i, --interactive  Ask for what is not given (after any command)
+  --version          Print the version
+  -h, --help         This help; after a command, that command's
+
+A space is any directory of a source's spaces/ with a space.yml, at any depth; its id is the
+source and its path (spaces/space.yml is the space <source>). A file belongs to the nearest
+space above it; a file under no space is not linked.
+
+  depends: [lgat/tech, org]   # installed first: an id, or a path in this source (or a lower one)
+[... 43 more lines]
+
+$ wsm -h
+# 83 lines, width 104, 38 over 80, colour no, 0.09s, exit 0
+(byte-for-byte the same as `wsm`)
+
+$ wsm --help
+# 83 lines, width 104, 38 over 80, colour no, 0.09s, exit 0
+(byte-for-byte the same as `wsm`)
+
+$ wsm help install
+# 12 lines, width 80, 0 over 80, colour no, 0.08s, exit 0
+Usage: wsm install [-n] [-f] [-y] [spec...]
+
+Link spaces and clone their repositories
+
+Link spaces into $WSM_SPACES_HOME/<id> and clone their repositories,
+dependencies first. SPEC is an id (source, source/path, or a path) or a
+prefix ending in / (source/, source/path/); none is the space at .
+
+Options:
+  -n, --dry-run  Say what would be done
+  -f, --force    Move what is in the way aside ($WSM_STATE_HOME/backup) and link
+  -y, --yes      Do not ask before installing a prefix
+
+$ wsm repo
+# 11 lines, width 91, 5 over 80, colour no, 0.08s, exit 0
+Usage: wsm repo <list|install|ssh|push>
+
+The repositories the spaces' space.yml files declare
+
+Commands:
+  list, ls [--<key>=GLOBS] [--sort=KEYS] [--columns=KEYS] [spec]
+                                      Each repository under SPEC, and its git state
+  install [-n] [spec|repository]      Clone the repositories installed spaces declare
+  ssh [spec]                          Switch the clones under SPEC from https to ssh
+  push [--all] [-n] [--<key>=GLOBS] [--sort=KEYS] [--columns=KEYS] [spec-or-repository...]
+                                      Push the current branch of each clone to its upstream
+
+$ wsm list
+# 13 lines, width 70, 0 over 80, colour no, 0.18s, exit 0
+SPACE            STATUS   DIR                     NOTE
+rjayroach/evals  -        -                       no id
+lgat/next        partial  ~/spaces/lgat/next      coordinator outdated
+lgat/orig        -        -                       -
+lgat/spikes      ok       ~/spaces/lgat/spikes    -
+cnfs/apps        -        -                       -
+cnfs/appwork     -        -                       -
+cnfs/orig        partial  ~/spaces/cnfs/orig      coordinator outdated
+cnfs/partitia    ok       ~/spaces/cnfs/partitia  -
+anfs-dev         partial  ~/spaces/anfs-dev       coordinator outdated
+anfs-dev/orig    -        -                       no id
+anfs-admin       -        -                       no id
+rws              -        -                       no id
+
+$ wsm repo list
+# 33 lines, width 114, 31 over 80, colour yes, 0.88s, exit 0
+REPOSITORY                             STATUS         URL
+rjayroach/evals/firstmate              not installed  git@github.com:kunchenguid/firstmate
+rjayroach/evals/paperclip              not installed  git@github.com:paperclipai/paperclip
+rjayroach/evals/open-knowledge-format  not installed  git@github.com:GoogleCloudPlatform/open-knowledge-format.git
+rjayroach/evals/durable-pi             not installed  git@github.com:disler/durable-pi.git
+rjayroach/evals/plane                  not installed  git@github.com:makeplane/plane.git
+rjayroach/evals/gstack                 not installed  git@github.com:garrytan/gstack.git
+rjayroach/evals/agent-skills           not installed  git@github.com:addyosmani/agent-skills.git
+rjayroach/evals/skills                 not installed  git@github.com:mattpocock/skills.git
+lgat/next/docs                         clean          git@github.com:lgat-io/docs
+lgat/next/admin                        clean          git@github.com:lgat-io/admin
+lgat/next/chain                        clean          git@github.com:lgat-io/chain
+lgat/orig/lgat                         not installed  git@github.com:maxcole/lgat
+lgat/spikes/anchor                     clean          git@github.com:lgat-io/spikes-anchor
+lgat/spikes/docs                       clean          git@github.com:lgat-io/spikes-docs
+lgat/spikes/rust                       clean          git@github.com:lgat-io/spikes-rust
+lgat/spikes/services                   clean          git@github.com:lgat-io/spikes-services
+lgat/spikes/solana                     clean          git@github.com:lgat-io/spikes-solana
+cnfs/apps/testbed                      not installed  git@github.com:cnfs-io/testbed
+cnfs/apps/showcase                     not installed  git@github.com:cnfs-io/showcase
+cnfs/appwork/appwork                   not installed  git@github.com:cnfs-io/appwork
+cnfs/orig/gems                         clean          git@github.com:cnfs-io/gems
+cnfs/orig/cli-gems                     missing        git@github.com:cnfs-io/cli-gems
+cnfs/partitia/partitia                 clean          git@github.com:cnfs-io/partitia
+cnfs/partitia/doc                      clean          git@github.com:cnfs-io/docs
+anfs-dev/docs                          unpushed       git@github.com:anfs-io/docs
+anfs-dev/runtime                       unpushed       git@github.com:anfs-io/runtime
+anfs-dev/events                        clean          git@github.com:anfs-io/events
+anfs-dev/orig/marketplace              not installed  git@github.com:anfs-io/marketplace
+anfs-dev/orig/ans                      not installed  git@github.com:anfs-io/ans
+anfs-admin/infra                       not installed  git@github.com:anfs-io/infra
+anfs-admin/website                     not installed  git@github.com:anfs-io/website
+rws/infra                              not installed  git@github.com:rjayroach/rws-infra
+
+$ wsm skill list
+# 6 lines, width 56, 0 over 80, colour no, 2.11s, exit 0
+SKILL                          STATUS  REPO
+lgat/spikes/wayfinder          ok      mattpocock/skills
+lgat/spikes/grill-with-docs    ok      mattpocock/skills
+lgat/spikes/teach              ok      mattpocock/skills
+cnfs/partitia/grill-with-docs  ok      mattpocock/skills
+anfs-dev/grill-with-docs       ok      mattpocock/skills
+
+$ wsm path nosuch
+# 1 lines, width 50, 0 over 80, colour no, 0.11s, exit 1
+wsm: no installed space matching 'nosuch' (wsm ls)
+
+$ wsm path anfs-dev
+# 1 lines, width 34, 0 over 80, colour no, 0.11s, exit 0
+/Users/robertroach/spaces/anfs-dev
+

@@ -1,0 +1,155 @@
+tool	command	lines	width	over80	colour	seconds	exit
+ppm	ppm	33	106	8	no	.090	0
+ppm	ppm -h	33	106	8	no	.080	0
+ppm	ppm --help	33	106	8	no	.079	0
+pcm	pcm	165	113	20	no	.080	0
+pcm	pcm -h	165	113	20	no	.079	0
+pcm	pcm --help	165	113	20	no	.082	0
+pmm	pmm	212	193	113	no	.092	0
+pmm	pmm -h	212	193	113	no	.106	0
+pmm	pmm --help	212	193	113	no	.098	0
+anfs	anfs	48	115	16	no	.094	0
+anfs	anfs -h	48	115	16	no	.085	0
+anfs	anfs --help	48	115	16	no	.085	0
+psm	psm	45	102	8	no	.063	0
+psm	psm -h	45	102	8	no	.065	0
+psm	psm --help	45	102	8	no	.062	0
+wsm	wsm	83	104	38	no	.088	0
+wsm	wsm -h	83	104	38	no	.090	0
+wsm	wsm --help	83	104	38	no	.089	0
+iso	iso	25	106	5	no	.067	0
+iso	iso -h	25	106	5	no	.066	0
+iso	iso --help	25	106	5	no	.065	0
+vsm	vsm	29	102	7	no	.068	0
+vsm	vsm -h	29	102	7	no	.074	0
+vsm	vsm --help	29	102	7	no	.073	0
+chorus	chorus	37	119	18	no	.062	0
+chorus	chorus -h	37	119	18	no	.058	0
+chorus	chorus --help	37	119	18	no	.060	0
+ovm	ovm	61	181	32	no	.070	0
+ovm	ovm -h	61	181	32	no	.071	0
+ovm	ovm --help	61	181	32	no	.072	0
+ventoy	ventoy	47	102	18	no	.071	0
+ventoy	ventoy -h	47	102	18	no	.070	0
+ventoy	ventoy --help	47	102	18	no	.071	0
+cim	cim	50	97	9	yes	.116	0
+cim	cim -h	50	97	9	yes	.110	0
+cim	cim --help	50	97	9	yes	.115	0
+tsm	tsm	40	101	11	no	.076	0
+tsm	tsm -h	40	101	11	no	.075	0
+tsm	tsm --help	40	101	11	no	.080	0
+ppm	ppm help install	11	81	1	no	.085	0
+ppm	ppm install -h	11	81	1	no	.079	0
+ppm	ppm install --help	11	81	1	no	.073	0
+ppm	ppm help list	17	100	1	no	.072	0
+ppm	ppm file	11	98	4	no	.074	0
+ppm	ppm config	10	90	4	no	.077	0
+ppm	ppm list	80	58	0	no	.862	0
+ppm	ppm ls --status=installed	37	43	0	no	.823	0
+ppm	ppm show pcm	54	70	0	no	.267	0
+ppm	ppm deps pmm	7	31	0	no	.148	0
+ppm	ppm path pcm	1	66	0	no	.085	0
+ppm	ppm install -n pcm	34	71	0	no	.629	0
+ppm	ppm install -n core/	76	76	0	no	1.586	0
+ppm	ppm show nosuch	1	35	0	no	.099	1
+ppm	ppm bogus	34	106	8	no	.077	64
+ppm	ppm install	1	75	0	no	.075	64
+ppm	ppm list --bogus=x	2	140	1	no	.083	64
+ppm	ppm config list	4	56	0	no	.090	0
+pcm	pcm help up	4	59	0	no	.079	0
+pcm	pcm logs -h	11	76	0	no	.091	0
+pcm	pcm logs --help	11	76	0	no	.091	0
+pcm	pcm machine	7	72	0	no	.093	0
+pcm	pcm snapshot	10	81	1	no	.091	0
+pcm	pcm list	18	59	0	no	.699	0
+pcm	pcm ps	0	0	0	no	.204	0
+pcm	pcm show nosuch	1	47	0	no	.088	1
+pcm	pcm bogus	166	113	20	no	.096	64
+pcm	pcm logs	1	81	1	no	.086	64
+pmm	pmm help up	16	109	4	no	.091	0
+pmm	pmm up -h	16	109	4	no	.115	0
+pmm	pmm up --help	16	109	4	no	.113	0
+pmm	pmm help image build	10	78	0	no	.091	0
+pmm	pmm image	21	107	8	no	.103	0
+pmm	pmm list	4	100	2	no	.255	0
+pmm	pmm ps	2	82	1	no	.159	0
+pmm	pmm image list	5	229	5	no	1.384	0
+pmm	pmm network list	0	0	0	no	.137	0
+pmm	pmm show nosuch	1	47	0	no	.119	1
+pmm	pmm bogus	213	193	113	no	.130	64
+pmm	pmm shell	1	60	0	no	.116	64
+anfs	anfs help install	12	73	0	no	.080	0
+anfs	anfs src	14	99	3	no	.083	0
+anfs	anfs src list	9	112	6	yes	.479	0
+anfs	anfs list	3	31	0	no	2.035	0
+anfs	anfs callbacks	6	57	0	no	.136	0
+anfs	anfs config list	5	48	0	no	.092	0
+anfs	anfs bogus	49	115	16	no	.088	64
+anfs	anfs show	1	77	0	no	.079	64
+psm	psm help install	16	70	0	no	.062	0
+psm	psm install -h	16	70	0	no	.065	0
+psm	psm install --help	16	70	0	no	.064	0
+psm	psm agents	8	84	2	no	.061	0
+psm	psm list	0	0	0	no	.072	0
+psm	psm ls --all	7	40	0	no	.092	0
+wsm	wsm help install	12	80	0	no	.078	0
+wsm	wsm repo	11	91	5	no	.081	0
+wsm	wsm list	13	70	0	no	.180	0
+wsm	wsm repo list	33	114	31	yes	.875	0
+wsm	wsm skill list	6	56	0	no	2.113	0
+wsm	wsm path nosuch	1	50	0	no	.114	1
+iso	iso help pull	13	82	1	no	.071	0
+iso	iso catalog	13	99	6	no	.066	0
+iso	iso list	2	84	2	yes	.208	0
+iso	iso catalog list	19	102	19	yes	.222	0
+iso	iso src ls	4	74	0	no	.136	0
+vsm	vsm help status	26	89	1	no	.074	0
+vsm	vsm vault	11	100	4	no	.070	0
+vsm	vsm config list	5	43	0	no	.079	0
+chorus	chorus help check	7	87	3	no	.058	0
+chorus	chorus check -h	7	87	3	no	.058	0
+chorus	chorus check --help	7	87	3	no	.059	0
+chorus	chorus project	11	105	2	no	.060	0
+chorus	chorus project list	2	179	1	no	.069	0
+chorus	chorus hooks status	4	63	0	no	.577	0
+chorus	chorus skip list	2	120	2	no	.070	0
+chorus	chorus brief ~/spaces/anfs-dev/docs	8	197	5	no	.070	0
+chorus	chorus check ~/spaces/anfs-dev/docs/units/cli.md	0	0	0	no	.072	0
+chorus	chorus list ~/spaces/anfs-dev/docs/units	40	86	39	no	.217	0
+ovm	ovm help sync	3	113	1	no	.062	0
+ovm	ovm space	12	160	7	no	.066	0
+ovm	ovm list	0	0	0	no	.071	0
+ovm	ovm space list	0	0	0	no	.254	0
+ventoy	ventoy help copy	20	123	4	no	.069	0
+ventoy	ventoy disk	12	102	4	no	.068	0
+ventoy	ventoy list	2	82	2	no	.254	0
+ventoy	ventoy disk list	1	26	0	no	.105	0
+cim	cim help status	29	80	0	yes	.107	0
+cim	cim status -h	21	80	0	yes	.106	0
+cim	cim status --help	29	80	0	yes	.111	0
+cim	cim device	28	80	0	yes	.113	0
+cim	cim status	1	135	1	no	.137	1
+cim	cim device list	1	135	1	no	.146	1
+cim	cim bogus	51	97	9	yes	.116	64
+tsm	tsm help join	7	70	0	no	.073	0
+tsm	tsm show	2	127	1	no	.078	1
+pcm	pcm show stack/postgres	14	89	2	no	1.683	0
+pmm	pmm show happy	13	80	0	yes	.679	0
+pmm	pmm image show core/debian-13	33	110	5	no	1.926	0
+wsm	wsm path anfs-dev	1	34	0	no	.109	0
+anfs	anfs show core/system	13	93	1	no	2.067	0
+psm	psm agents list	4	11	0	no	.497	0
+ppm	ppm install -n nosuch	1	33	0	no	.090	1
+ppm	ppm deps nosuch	1	33	0	no	.093	1
+psm	psm install nosuch -n	2	51	0	no	.064	64
+iso	iso path nosuch	1	68	0	no	.145	1
+chorus	chorus show nosuch	1	32	0	no	.062	1
+ppm-sections	CLI_HELP_STYLE=sections ppm -h	34	80	0	yes	.086	0
+ppm-sections	CLI_HELP_STYLE=sections ppm --help	34	80	0	yes	.084	0
+pcm-sections	CLI_HELP_STYLE=sections pcm -h	164	113	6	yes	.087	0
+pcm-sections	CLI_HELP_STYLE=sections pcm --help	164	113	6	yes	.081	0
+pmm-sections	CLI_HELP_STYLE=sections pmm -h	212	117	98	yes	.099	0
+pmm-sections	CLI_HELP_STYLE=sections pmm --help	212	117	98	yes	.098	0
+ppm-sections	CLI_HELP_STYLE=sections ppm install -h	22	76	0	yes	.079	0
+ppm-sections	CLI_HELP_STYLE=sections ppm install --help	22	76	0	yes	.081	0
+ppm-sections	CLI_HELP_STYLE=sections ppm list -h	22	80	0	yes	.081	0

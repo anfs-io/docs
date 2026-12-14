@@ -1,0 +1,21 @@
+# cim status and device list, in a temp HOME with the sg fixture site from tests/cim.bats (sg_site; key generated; no discovery), ANFS_TABLE=aligned. Not the real HOME: cim is not installed there.
+$ cim status
+site sg · RJ - SG · not discovered yet · key authorized · agent 8h 00m left
+LAYER     STATUS   SUMMARY                                                NEXT
+devices   pending  0 enrolled · 1 unmanaged · 5 on their way · 0 unknown  cim device discover
+hosts     none     no hosts yet: the devices' next                        -
+cluster   none     nothing declared (cluster.yml)                         -
+network   none     nothing declared (network.yml)                         -
+services  none     nothing declared (services.yml)                        -
+
+next: cim device discover
+rc=0
+$ cim device list
+site sg · RJ - SG
+DEVICE  STATUS   NEXT                           ROLE       OS         MAC                IP  TARGET
+gw1     defined  -                              unmanaged  unmanaged  A8:9C:6C:82:BC:1D  -   172.31.1.1
+kvm1    defined  cim device discover            kvm        pikvm      D8:3A:DD:E3:E6:89  -   172.31.1.21
+nas1    defined  cim device discover            nas        truenas    E8:FF:1E:DF:94:05  -   172.31.1.31
+node1   defined  cim device define <MAC> node1  node       debian     -                  -   172.31.1.101
+node2   defined  cim device define node2 -i     node       debian     70:70:FC:05:2D:69  -   172.31.1.102
+node3   defined  cim device define node3 -i     node       debian     B0:41:6F:12:66:F1  -   172.31.1.103

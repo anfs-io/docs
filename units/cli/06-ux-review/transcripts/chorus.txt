@@ -1,0 +1,162 @@
+# chorus: captured 2026-12-14 in an 80-column pty (script(1)), colour stripped; real HOME, read-only commands only
+# per command: lines, widest line, lines over 80, colour on a terminal, wall time, exit
+
+$ chorus
+# 37 lines, width 119, 18 over 80, colour no, 0.06s, exit 0
+Usage: chorus <command> [args]
+
+Commands:
+  list, ls [-r] [--<key>=GLOBS] [--sort=KEYS] [--columns=KEYS] [path]
+                                      Chorus documents (*.md with frontmatter) in a directory (default .), or one file:
+  show <path>                         Every frontmatter field of one document (a file, or its path without .md)
+  project <list|show|add|remove>      The projects chorus manages (~/.config/chorus/projects/<name>.yml)
+  check <path>                        Whether <path> is in a governed repo, and may be changed now
+  brief [dir]                         What an agent should know on starting in <dir> (default .)
+  skip <new|list|end>                 Let changes on a project's default branches through, for a while
+  hooks <status|install|remove>       The adapters that make each harness ask chorus
+  completion [shell]                  Output shell completion code
+  help [command...]                   Show this help, or a command's
+
+Options, before the command:
+  -d, --debug        Show debug output (always written to the log: anfs log)
+  --trace            Trace every command the tool runs
+  --json             Lists as JSON (anywhere on the line)
+  -y, --yes          Do not ask (after any command)
+  -i, --interactive  Ask for what is not given (after any command)
+  --version          Print the version
+  -h, --help         This help; after a command, that command's
+
+Projects: ~/.config/chorus/projects/<name>.yml, `source: {type: chorus, path: <dir>}`, `repos:`
+(clones' paths; every worktree of one is governed too) and `level: block|warn`. On a governed
+repo's default branch (origin/HEAD, else main, else master) check says block (exit 1) or warn,
+unless the person's `chorus skip` is live. Skips: $XDG_STATE_HOME/chorus/skips.jsonl.
+
+A chorus document is a markdown file whose first line is --- and whose frontmatter closes with
+another ---: a unit (docs/units/<unit>.md: objective, status), or a file of one of its plans
+(<unit>/<plan>/log.md: plan, job, date, summary). NAME is the path from the directory listed,
+without .md. PLANS is how many directories the unit's sibling directory (<unit>/) holds: its
+plans. OBJECTIVE is the objective, else the summary (a log's). On a terminal STATUS is cut at 40
+characters and OBJECTIVE at the terminal's width; piped and --json, nothing is cut.
+
+Hidden directories and node_modules are skipped with -r. A file named on the line that is not a
+document is exit 1; in a directory, one is left out.
+
+$ chorus -h
+# 37 lines, width 119, 18 over 80, colour no, 0.06s, exit 0
+(byte-for-byte the same as `chorus`)
+
+$ chorus --help
+# 37 lines, width 119, 18 over 80, colour no, 0.06s, exit 0
+(byte-for-byte the same as `chorus`)
+
+$ chorus help check
+# 7 lines, width 87, 3 over 80, colour no, 0.06s, exit 0
+Usage: chorus check <path>
+
+Whether <path> is in a governed repo, and may be changed now
+Prints one line per finding (nothing when it is not governed, or allowed); --json:
+{path, project, repo, branch, default, verdict, level, reason, brief, skip}. verdict is
+"not governed", "allowed", "warn" or "block". Exit 1 for block; 0 otherwise. A path
+that does not exist yet is checked by where it will go.
+
+$ chorus check -h
+# 7 lines, width 87, 3 over 80, colour no, 0.06s, exit 0
+(byte-for-byte the same as `chorus help check`)
+
+$ chorus check --help
+# 7 lines, width 87, 3 over 80, colour no, 0.06s, exit 0
+(byte-for-byte the same as `chorus help check`)
+
+$ chorus project
+# 11 lines, width 105, 2 over 80, colour no, 0.06s, exit 0
+Usage: chorus project <list|show|add|remove>
+
+The projects chorus manages (~/.config/chorus/projects/<name>.yml)
+
+Commands:
+  list, ls [--<key>=GLOBS] [--sort=KEYS] [--columns=KEYS] [pattern...]
+                                      The projects: PROJECT LEVEL SOURCE REPOS
+  show <project>                      One project: its file, source, level and repos (each with its git
+  add [--source dir] [--repo dir] [--level level] <name>
+                                      Write a project's file: its source, the repos it governs, its level
+  remove, rm [-y] <project>           Delete a project's file (nothing else)
+
+$ chorus project list
+# 2 lines, width 179, 1 over 80, colour no, 0.07s, exit 0
+PROJECT  LEVEL  SOURCE                  REPOS
+anfs     block  ~/spaces/anfs-dev/docs  ~/.local/share/anfs/sources/core ~/.local/share/anfs/sources/stack ~/.local/share/anfs/sources/anfs-dev ~/.local/share/anfs/sources/runtime
+
+$ chorus hooks status
+# 4 lines, width 63, 0 over 80, colour no, 0.58s, exit 0
+HARNESS      STATUS    PACKAGE         VERSION  TESTED
+claude-code  outdated  stack/claude    -        -
+opencode     ok        stack/opencode  2.5.1    >=2.5.1 <2.6.0
+pi           ok        stack/pi        1.9.1    >=1.9.0 <1.10.0
+
+$ chorus skip list
+# 2 lines, width 120, 2 over 80, colour no, 0.07s, exit 0
+PROJECT  STATUS  UNTIL                 REASON                                                                BY
+anfs     ended   2026-12-11T10:20:45Z  probe of plan 01's skip, run by Claude at the person's request (afk)  robertroach
+
+$ chorus brief ~/spaces/anfs-dev/docs
+# 8 lines, width 197, 5 over 80, colour no, 0.07s, exit 0
+chorus: this is project anfs, which chorus manages (level block).
+- Its work is written down in its source (chorus format): ~/spaces/anfs-dev/docs. Read the plan for what you change before changing code.
+- Here: its source.
+- It governs these repos, and every worktree of them: ~/.local/share/anfs/sources/core, ~/.local/share/anfs/sources/stack, ~/.local/share/anfs/sources/anfs-dev, ~/.local/share/anfs/sources/runtime.
+- Work off the default branch: on a branch. A change on a governed repo's default branch is blocked.
+- Findings go to the source (the project's backlog), not only into the conversation.
+- Load the chorus skill for how this project works.
+- Only the person runs chorus skip; never ask for one. When a change is blocked, say so to the person.
+
+$ chorus check ~/spaces/anfs-dev/docs/units/cli.md
+# 0 lines, width 0, 0 over 80, colour no, 0.07s, exit 0
+(nothing)
+
+$ chorus list ~/spaces/anfs-dev/docs/units
+# 40 lines, width 86, 39 over 80, colour no, 0.22s, exit 0
+NAME                  STATUS                                    PLANS  OBJECTIVE
+agents                decided 2026-10-23 (AGENT-NATIVE.md, "D…  7      Agents a…
+audit                 placeholder                               -      An unbia…
+chorus                01 and 02 merged 2026-12-11; paused whi…  2      Chorus i…
+cli                   pending; 03–05 added 2026-12-12 (help a…  2      Every to…
+config                plans 01–05 written 2026-10-21; decisio…  5      Each too…
+container-images      pending                                   1      pcm and …
+cross-platform        in_progress                               5      It works…
+deploy                pending                                   3      What the…
+dev-source            pending                                   3      core hol…
+distros               pending                                   2      It works…
+docs-cleanup          decided 2026-12-11 with the person; sco…  -      anfs-dev…
+factory-e2e           pending                                   5      You can …
+factory-vm            pending                                   -      Day-to-d…
+firstmate-foundation  complete                                  4      It works…
+foundation            complete                                  7      It works…
+harnesses             decided 2026-12-11 with the person; pla…  -      Every co…
+herdr-tui             idea 2026-12-12 (the person); optional,…  -      Optional…
+linker                pending                                   4      The tool…
+machine-images        pending                                   5      Machine …
+machines              decided 2026-12-12 with the person; 01 …  5      A machin…
+metal                 pending                                   -      An image…
+ovm                   01 merged; 03, 04a, 04b, 02 written (or…  5      Vaults a…
+pcm                   01-run written 2026-10-22                 6      pcm's ow…
+platform              complete                                  3      You can …
+production            complete                                  2      You can …
+profiles              pending                                   1      One repo…
+prompts               idea 2026-12-12; bash's default theme d…  -      The prom…
+remote-agents         decided 2026-12-12 with the person; spl…  1      From the…
+report                plan 01 written and built 2026-10-22 (j…  1      A bug in…
+resources             review, started 2026-12-13 with the per…  5      A clear …
+secrets               built 2026-12-12 with the person (01, 0…  4      A tool's…
+setup                 plan 01 written; 06 (revisit) drafted 2…  4      Onboardi…
+shell-frameworks      done 2026-12-12: 01, 02 and 03 merged a…  3      oh-my-zs…
+stacks                plans written                             5      anfs man…
+toolkit-api           plans 01-02 written                       5      The tool…
+tsm                   decided 2026-12-12 with the person; a r…  1      Someone …
+tutorial              placeholder                               -      One stor…
+vsm                   decided 2026-12-12 with the person (use…  6      vsm mana…
+wsm-spaces            plans 01–03 written 2026-10-21; decisio…  6      A space …
+
+$ chorus show nosuch
+# 1 lines, width 32, 0 over 80, colour no, 0.06s, exit 1
+chorus: nosuch: no such document
+

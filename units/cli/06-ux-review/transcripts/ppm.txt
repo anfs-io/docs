@@ -1,0 +1,404 @@
+# ppm: captured 2026-12-14 in an 80-column pty (script(1)), colour stripped; real HOME, read-only commands only
+# per command: lines, widest line, lines over 80, colour on a terminal, wall time, exit
+
+$ ppm
+# 33 lines, width 106, 8 over 80, colour no, 0.09s, exit 0
+Usage: ppm <command> [args]
+
+Commands:
+  list, ls [--<key>=GLOBS] [--sort=KEYS] [--columns=KEYS] [pattern...]
+                                      Available packages, and the version installed
+  category <list>                     The categories packages are grouped in (package.yml categories:)
+  install [-c] [-f] [-n] [-r] [-s] [-y] <package-spec>...
+                                      Install packages and their dependencies
+  remove, rm [-f] [-y] <installed>...
+                                      Remove packages (and the software ppm installed for them)
+  show <package>                      A package: layers, dependencies, what is installed
+  deps <package>...                   A package's dependency tree
+  path [-v] <package>                 Print a package's directory
+  cd [package]                        Change to a package directory (requires the ppm shell function)
+  file <add|claim|reset|protect|unprotect>
+                                      Own single files: claim them into your repo, or detach them from ppm
+  implode [-y]                        Remove every package ppm installed, then ppm's own files
+  move [-f] [-n] <package> <source>   Move a package to another source, with its history
+  config <list|get|set|unset>         Settings in ~/.config/ppm
+  completion [shell]                  Output shell completion code
+  help [command...]                   Show this help, or a command's
+
+Options, before the command:
+  -d, --debug        Show debug output (always written to the log: anfs log)
+  --trace            Trace every command the tool runs
+  --json             Lists as JSON (anywhere on the line)
+  -y, --yes          Do not ask (after any command)
+  -i, --interactive  Ask for what is not given (after any command)
+  --version          Print the version
+  -h, --help         This help; after a command, that command's
+
+ppm cd [package] changes to a package directory (needs the ppm shell function).
+Sources are anfs's: anfs src list.
+
+$ ppm -h
+# 33 lines, width 106, 8 over 80, colour no, 0.08s, exit 0
+(byte-for-byte the same as `ppm`)
+
+$ ppm --help
+# 33 lines, width 106, 8 over 80, colour no, 0.08s, exit 0
+(byte-for-byte the same as `ppm`)
+
+$ ppm help install
+# 11 lines, width 81, 1 over 80, colour no, 0.09s, exit 0
+Usage: ppm install [-c] [-f] [-n] [-r] [-s] [-y] <package-spec>...
+
+Install packages and their dependencies
+
+Options:
+  -c, --config     Config only: no hooks, no declared software
+  -f, --force      Replace conflicting files
+  -n, --dry-run    Print what would be linked, kept or in the way; change nothing
+  -r, --reinstall  Re-stow what is installed
+  -s, --skip-deps  Skip dependencies
+  -y, --yes        Do not ask before installing a whole repo/ or @category
+
+$ ppm install -h
+# 11 lines, width 81, 1 over 80, colour no, 0.08s, exit 0
+(byte-for-byte the same as `ppm help install`)
+
+$ ppm install --help
+# 11 lines, width 81, 1 over 80, colour no, 0.07s, exit 0
+(byte-for-byte the same as `ppm help install`)
+
+$ ppm help list
+# 17 lines, width 100, 1 over 80, colour no, 0.07s, exit 0
+Usage: ppm list [--<key>=GLOBS] [--sort=KEYS] [--columns=KEYS] [pattern...]
+
+Available packages, and the version installed; an installed package no
+source has any more too. --status=installed,outdated: what is installed;
+--categories=ai: a category's (ppm category list: the categories)
+
+Alias: ls
+
+List flags:
+  [pattern...]      Only rows whose package matches one of these globs (node*)
+  --<key>=<VALUE>   Only rows whose <key> matches: package, status, version, description, categories
+  --sort=<KEYS>     Sort by these keys, comma-separated (-key: descending)
+  --columns=<KEYS>  Only these columns, in this order
+
+VALUE is a comma list of globs, any of them; a leading ^ negates the
+whole flag (`--status=^a,b`: neither). Flags AND, case-insensitive; a
+list key matches when any of its items does.
+
+$ ppm file
+# 11 lines, width 98, 4 over 80, colour no, 0.07s, exit 0
+Usage: ppm file <add|claim|reset|protect|unprotect>
+
+Own single files: claim them into your repo, or detach them from ppm
+
+Commands:
+  add <target> <file>...              Move files no package owns into <repo/package> and stow them
+  claim [--repo REPO] [--package PACKAGE] <file>...
+                                      Copy stowed files into your repo and stow them from there
+  reset [-y] <file>...                Remove claimed files and restore the original links
+  protect <file>...                   Detach files from ppm; keep a local copy stow will not touch
+  unprotect <file>...                 Let ppm manage the files again
+
+$ ppm config
+# 10 lines, width 90, 4 over 80, colour no, 0.08s, exit 0
+Usage: ppm config <list|get|set|unset>
+
+Settings in ~/.config/ppm: ppm.local.env over ppm.env (shipped), the environment over both
+
+Commands:
+  list, ls [--export] [--<key>=GLOBS] [--sort=KEYS] [--columns=KEYS] [pattern...]
+                                      Every setting: its value and where it is from
+  get <setting>                       Print a setting's value; exit 1 when it has none
+  set <assignment>...                 Set settings in ppm.local.env (NAME=VALUE)
+  unset <setting>...                  Take settings out of ppm.local.env
+
+$ ppm list
+# 80 lines, width 58, 0 over 80, colour no, 0.86s, exit 0
+PACKAGE                             STATUS     VERSION
+rjayroach/anfs                      installed  0.1.1
+rjayroach/claude                    installed  0.1.0
+rjayroach/ethereum                  -          0.1.2
+rjayroach/fnox                      installed  0.1.1
+rjayroach/git                       installed  0.1.2
+rjayroach/host                      -          0.1.1
+rjayroach/pjm                       -          0.1.3
+rjayroach/ssh                       installed  0.1.1
+rjayroach/tailscale                 -          0.1.1
+rjayroach/tmuxinator                -          0.1.0
+rjayroach/vsm                       installed  0.1.0
+cnfs/rails                          installed  0.1.6
+anfs-dev/dev                        -          0.1.19
+rws/anfs                            installed  0.1.2
+rws/git                             installed  0.1.0
+rws/ssh                             installed  0.1.0
+rws/tmuxinator                      -          0.1.0
+stack/ansible                       -          0.1.3
+stack/antigravity                   -          0.1.2
+stack/bash                          installed  0.2.1
+stack/beads                         -          0.1.0
+stack/chorus                        installed  0.2.2
+stack/claude                        outdated   0.1.5
+stack/cli                           installed  0.1.3
+stack/cloud-infrastructure-manager  -          0.3.2
+stack/elixir                        -          0.1.3
+stack/ethereum                      -          0.1.1
+stack/firstmate                     -          0.1.5
+stack/fnox                          installed  0.4.6
+stack/gam                           -          0.1.3
+stack/ghostty                       installed  0.1.3
+stack/git                           outdated   0.1.12
+stack/go                            -          0.1.2
+stack/hammerspoon                   -          0.1.1
+stack/herdr-app                     outdated   0.1.1
+stack/herdr-tui                     -          0.2.0
+stack/herdr                         installed  0.2.0
+stack/hermes                        -          0.1.2
+stack/mosh                          -          0.1.4
+[... 40 more lines]
+
+$ ppm ls --status=installed
+# 37 lines, width 43, 0 over 80, colour no, 0.82s, exit 0
+PACKAGE              STATUS     VERSION
+rjayroach/anfs       installed  0.1.1
+rjayroach/claude     installed  0.1.0
+rjayroach/fnox       installed  0.1.1
+rjayroach/git        installed  0.1.2
+rjayroach/ssh        installed  0.1.1
+rjayroach/vsm        installed  0.1.0
+cnfs/rails           installed  0.1.6
+rws/anfs             installed  0.1.2
+rws/git              installed  0.1.0
+rws/ssh              installed  0.1.0
+stack/bash           installed  0.2.1
+stack/chorus         installed  0.2.2
+stack/cli            installed  0.1.3
+stack/fnox           installed  0.4.6
+stack/ghostty        installed  0.1.3
+stack/herdr          installed  0.2.0
+stack/network-tools  installed  0.1.4
+stack/nvim           installed  0.1.9
+stack/obsidian       installed  0.8.1
+stack/oh-my-bash     installed  0.1.2
+stack/oh-my-zsh      installed  0.1.1
+stack/op             installed  0.4.0
+stack/rails          installed  0.1.5
+stack/remotefs       installed  0.1.4
+stack/rpi-imager     installed  0.2.3
+stack/ruby           installed  0.1.6
+stack/rust           installed  0.1.3
+stack/solana         installed  0.1.3
+stack/ssh            installed  0.1.8
+stack/tmux           installed  0.1.3
+stack/ventoy         installed  0.3.2
+stack/vsm            installed  0.4.0
+stack/zsh            installed  0.3.0
+core/node            installed  0.1.2
+core/varlock         installed  0.1.4
+core/pvm             installed  0.1.0
+
+$ ppm show pcm
+# 54 lines, width 70, 0 over 80, colour no, 0.27s, exit 0
+package: core/pcm
+The container manager (pcm), podman compose services with their config
+
+Version: 0.5.0
+Dependencies:
+  - anfs
+  - podman
+  - varlock
+
+Placed:
+  link     ~/.local/lib/pcm/ (one link)  (ok)
+
+Status: installed (v0.4.3)
+
+Stowed files:
+  ~/.config/sh/20-tools/pcm.sh
+  ~/.config/pcm/pcm.env
+  ~/.local/bin/pcm
+  ~/.local/lib/pcm
+
+home/
+├── .config
+│   ├── pcm
+│   │   └── pcm.env
+│   └── sh
+│       └── 20-tools
+│           └── pcm.sh
+└── .local
+    ├── bin
+    │   └── pcm
+    └── lib
+        └── pcm
+            ├── box.sh
+            ├── commands.sh
+            ├── completion.sh
+            ├── compose.sh
+            ├── core.sh
+            ├── deps.sh
+            ├── edges
+            │   ├── cloudflare-tunnel
+[... 14 more lines]
+
+$ ppm deps pmm
+# 7 lines, width 31, 0 over 80, colour no, 0.15s, exit 0
+Install order (6 packages):
+  core/ppm
+  rjayroach/anfs
+  rws/anfs
+  core/anfs
+  core/qemu
+  core/pmm
+
+$ ppm path pcm
+# 1 lines, width 66, 0 over 80, colour no, 0.09s, exit 0
+/Users/robertroach/.local/share/anfs/sources/core/packages/pcm
+
+$ ppm install -n pcm
+# 34 lines, width 71, 0 over 80, colour no, 0.63s, exit 0
+Installed and current, left as is (-r installs them again): varlock
+Plan for 6 package(s); nothing is changed (-n):
+Install core/ppm
+  keep      ~/.config/ppm/ppm.env
+  keep      ~/.config/sh/20-tools/mise.sh
+  keep      ~/.config/sh/20-tools/ppm.sh
+  keep      ~/.config/sh/00-env/mise.sh
+  keep      ~/.local/bin/ppm
+  keep      ~/.local/lib/ppm
+Install rjayroach/anfs
+  keep      ~/.config/anfs/anfs.env
+  keep      ~/.config/anfs/user.list
+Install rws/anfs
+  skip      ~/.config/anfs/anfs.env
+  skip      ~/.config/anfs/user.list
+Install core/anfs
+  skip      ~/.config/anfs/anfs.env
+  skip      ~/.config/anfs/system.list
+  keep      ~/.config/iso/iso.env
+  keep      ~/.config/sh/20-tools/anfs.sh
+  keep      ~/.config/sh/10-lib/anfs-shell.sh
+  keep      ~/.config/sh/10-lib/anfs-events.sh
+  keep      ~/.config/sh/10-lib/anfs.sh
+  keep      ~/.config/zsh/20-tools/anfs.zsh
+  keep      ~/.local/bin/anfs
+  keep      ~/.local/bin/iso
+  keep      ~/.local/lib/anfs
+Install core/podman
+  keep      ~/.config/sh/20-tools/podman.sh
+Install core/pcm
+  keep      ~/.config/sh/20-tools/pcm.sh
+  keep      ~/.config/pcm/pcm.env
+  keep      ~/.local/bin/pcm
+  keep      ~/.local/lib/pcm
+
+$ ppm install -n core/
+# 76 lines, width 76, 0 over 80, colour no, 1.59s, exit 0
+About to install all packages (13) from repo 'core':
+  core/anfs
+  core/anfsd
+  core/nats
+  core/node
+  core/pcm
+  core/pmm-network
+  core/pmm
+  core/podman
+  core/ppm
+  core/psm
+  core/qemu
+  core/varlock
+  core/wsm
+Plan for 15 package(s); nothing is changed (-n):
+Install core/ppm
+  keep      ~/.config/ppm/ppm.env
+  keep      ~/.config/sh/20-tools/mise.sh
+  keep      ~/.config/sh/20-tools/ppm.sh
+  keep      ~/.config/sh/00-env/mise.sh
+  keep      ~/.local/bin/ppm
+  keep      ~/.local/lib/ppm
+Install core/anfs
+  skip      ~/.config/anfs/anfs.env  (rjayroach's layer of it, a higher one)
+  skip      ~/.config/anfs/system.list
+  keep      ~/.config/iso/iso.env
+  keep      ~/.config/sh/20-tools/anfs.sh
+  keep      ~/.config/sh/10-lib/anfs-shell.sh
+  keep      ~/.config/sh/10-lib/anfs-events.sh
+  keep      ~/.config/sh/10-lib/anfs.sh
+  keep      ~/.config/zsh/20-tools/anfs.zsh
+  keep      ~/.local/bin/anfs
+  keep      ~/.local/bin/iso
+  keep      ~/.local/lib/anfs
+Install core/nats
+  link      ~/.config/nats/nats.env
+Install core/anfsd
+  link      ~/.config/anfsd/anfsd.env
+  link      ~/.local/bin/anfs-bus
+  link      ~/.local/bin/anfs-agents
+[... 36 more lines]
+
+$ ppm show nosuch
+# 1 lines, width 35, 0 over 80, colour no, 0.10s, exit 1
+ppm: package 'nosuch' not found
+
+$ ppm bogus
+# 34 lines, width 106, 8 over 80, colour no, 0.08s, exit 64
+ppm: unknown command 'bogus'
+Usage: ppm <command> [args]
+
+Commands:
+  list, ls [--<key>=GLOBS] [--sort=KEYS] [--columns=KEYS] [pattern...]
+                                      Available packages, and the version installed
+  category <list>                     The categories packages are grouped in (package.yml categories:)
+  install [-c] [-f] [-n] [-r] [-s] [-y] <package-spec>...
+                                      Install packages and their dependencies
+  remove, rm [-f] [-y] <installed>...
+                                      Remove packages (and the software ppm installed for them)
+  show <package>                      A package: layers, dependencies, what is installed
+  deps <package>...                   A package's dependency tree
+  path [-v] <package>                 Print a package's directory
+  cd [package]                        Change to a package directory (requires the ppm shell function)
+  file <add|claim|reset|protect|unprotect>
+                                      Own single files: claim them into your repo, or detach them from ppm
+  implode [-y]                        Remove every package ppm installed, then ppm's own files
+  move [-f] [-n] <package> <source>   Move a package to another source, with its history
+  config <list|get|set|unset>         Settings in ~/.config/ppm
+  completion [shell]                  Output shell completion code
+  help [command...]                   Show this help, or a command's
+
+Options, before the command:
+  -d, --debug        Show debug output (always written to the log: anfs log)
+  --trace            Trace every command the tool runs
+  --json             Lists as JSON (anywhere on the line)
+  -y, --yes          Do not ask (after any command)
+  -i, --interactive  Ask for what is not given (after any command)
+  --version          Print the version
+  -h, --help         This help; after a command, that command's
+
+ppm cd [package] changes to a package directory (needs the ppm shell function).
+Sources are anfs's: anfs src list.
+
+$ ppm install
+# 1 lines, width 75, 0 over 80, colour no, 0.07s, exit 64
+ppm: usage: ppm install [-c] [-f] [-n] [-r] [-s] [-y] <package-spec>...
+
+$ ppm list --bogus=x
+# 2 lines, width 140, 1 over 80, colour no, 0.08s, exit 64
+ppm: unknown option '--bogus' (a list flag is --<key>, --sort or --columns; the keys: package, status, version, description, categories)
+ppm: usage: ppm list [--<key>=GLOBS] [--sort=KEYS] [--columns=KEYS] [pattern...]
+
+$ ppm config list
+# 4 lines, width 56, 0 over 80, colour no, 0.09s, exit 0
+NAME                            VALUE  FROM     TOOL
+PPM_BREW_UPDATE_CACHE_DURATION  86400  shipped  ppm
+PPM_DEFAULT_REPO                user   default  ppm
+PPM_LOGIN_SHELL                 zsh    default  ppm
+
+$ ppm install -n nosuch
+# 1 lines, width 33, 0 over 80, colour no, 0.09s, exit 1
+Error: package 'nosuch' not found
+
+$ ppm deps nosuch
+# 1 lines, width 33, 0 over 80, colour no, 0.09s, exit 1
+Error: package 'nosuch' not found
+

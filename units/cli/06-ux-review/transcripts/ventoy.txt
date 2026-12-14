@@ -1,0 +1,102 @@
+# ventoy: captured 2026-12-14 in an 80-column pty (script(1)), colour stripped; real HOME, read-only commands only
+# per command: lines, widest line, lines over 80, colour on a terminal, wall time, exit
+
+$ ventoy
+# 47 lines, width 102, 18 over 80, colour no, 0.07s, exit 0
+Usage: ventoy <command> [args]
+
+Commands:
+  disk <list|prepare|status|prune|path>
+                                      The disk: find it, install or upgrade Ventoy on it
+  plugin <list|sync>                  The disk's plugin files: ventoy/ (ventoy.json and what it names)
+  list, ls [--<key>=GLOBS] [--sort=KEYS] [--columns=KEYS] [location]
+                                      The ISOs in the store, or on the disk
+  copy, cp [-a] [-y] [place...]       Copy ISOs between the disk, the store and a directory
+  remove, rm [-y] <place>...          Delete ISOs from the disk or the store
+  config <list|get|set|unset>         Settings in ~/.config/ventoy
+  completion [shell]                  Output shell completion code
+  help [command...]                   Show this help, or a command's
+
+Options, before the command:
+  -d, --debug        Show debug output (always written to the log: anfs log)
+  --trace            Trace every command the tool runs
+  --json             Lists as JSON (anywhere on the line)
+  -y, --yes          Do not ask (after any command)
+  -i, --interactive  Ask for what is not given (after any command)
+  --version          Print the version
+  -h, --help         This help; after a command, that command's
+
+The disk is VENTOY_DISK when it is set, else found: the one USB disk with Ventoy on it (ventoy
+disk list says which; more than one, and VENTOY_DISK has to choose). VENTOY_DISK is a disk or its data
+partition (Linux), a disk image file (Linux; attached with losetup and detached again), or a
+mounted directory. A data partition that is mounted already (a desktop's automount, macOS's
+/Volumes/Ventoy) is used where it is; one that is not is mounted for the command and unmounted
+again (Linux). For one command: VENTOY_DISK=/dev/sdc ventoy ls disk:. Only *.iso files on the disk are
+ever copied or removed, and the files under ventoy/ by plugin sync.
+
+A disk image can be served to a PiKVM over NFS and presented to its host as a USB flash
+drive. Never change it while the PiKVM has it connected: pikvm msd with -- ventoy cp store:x disk:
+
+Settings (~/.config/ventoy/ventoy.env documents them; this machine's in ventoy.local.env; the
+environment wins; ventoy config ls shows them):
+  VENTOY_DISK     The disk, when it is not to be found, e.g. /dev/disk/by-id/usb-... (stable across
+                  replugs, unlike /dev/sdX), or a disk image, e.g. /srv/nfs/pikvm/ventoy.img
+  VENTOY_IMAGE_SIZE  Size of images created by disk prepare (default 64G)
+  VENTOY_ARCH     The architecture an id means here (default amd64): store:alpine is its
+[... 7 more lines]
+
+$ ventoy -h
+# 47 lines, width 102, 18 over 80, colour no, 0.07s, exit 0
+(byte-for-byte the same as `ventoy`)
+
+$ ventoy --help
+# 47 lines, width 102, 18 over 80, colour no, 0.07s, exit 0
+(byte-for-byte the same as `ventoy`)
+
+$ ventoy help copy
+# 20 lines, width 123, 4 over 80, colour no, 0.07s, exit 0
+Usage: ventoy copy [-a] [-y] [place...]
+
+Copy ISOs between the disk, the store and a directory
+
+The destination comes last, as with cp:
+  ventoy cp store:arch disk:
+  ventoy cp disk: store:
+  ventoy cp 'disk:deb*' ~/isos
+A source is disk:<glob> (paths as ventoy ls disk: shows them; disk: alone is every
+ISO) or store:<id|glob> (a catalog id, its newest release in the store, or a glob
+over the store's names and ids). A destination is disk:, store: or a directory.
+To disk:, nothing on the disk is removed: an older release left beside its newer
+one is replaced, and ventoy disk prune deletes it. To store:, from the disk, an ISO goes in as the release the catalog says
+it is, checked against its sha256. Nothing is downloaded: iso pull <id>.
+
+Alias: cp
+
+Options:
+  -a, --add  To store:, add an ISO no catalog entry names, as iso catalog add <file>
+  -y, --yes  Do not ask to update Ventoy on the disk first
+
+$ ventoy disk
+# 12 lines, width 102, 4 over 80, colour no, 0.07s, exit 0
+Usage: ventoy disk <list|prepare|status|prune|path>
+
+The disk: find it, install or upgrade Ventoy on it
+
+Commands:
+  list, ls [--<key>=GLOBS] [--sort=KEYS] [--columns=KEYS] [pattern...]
+                                      The USB disks, and which have Ventoy
+  prepare [-f] [--size SIZE] [-y] [options] [disk]
+                                      Install or update Ventoy on a disk, to the release pinned here
+  status [disk]                       The disk, and its Ventoy against the release pinned here
+  prune [-y]                          Delete the disk's ISOs that a newer release on the disk replaces
+  path                                Print the disk: VENTOY_DISK, else the Ventoy disk plugged in
+
+$ ventoy list
+# 2 lines, width 82, 2 over 80, colour no, 0.25s, exit 0
+ISO                  STATUS  ARCH   VERSION  FILE                             SIZE
+core/debian-netinst  -       arm64  13.7.0   debian-13.7.0-arm64-netinst.iso  701M
+
+$ ventoy disk list
+# 1 lines, width 26, 0 over 80, colour no, 0.10s, exit 0
+ventoy: no USB disks found
+
