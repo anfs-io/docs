@@ -126,7 +126,7 @@ gets a unit.
   records it (the review's projection, `AGENT-NATIVE-REVIEW.md` 4.2), replacing `anfs report
   new`'s STATE write when it runs inside a run. A plan in `units/agents` after 02d.
 
-- **stack cim's suite leaks ssh-agents and hangs bats** (part of the dev loop's test selection,
+- **Partly done** (stack `42f2d43`: the first part; the agents are stopped, so bats no longer hangs and the second part is not needed): **stack cim's suite leaks ssh-agents and hangs bats** (part of the dev loop's test selection,
   `dev-process/README.md` Thread 2). The suite is Linux-only: on macOS it fails (`ip is required
   (iproute2)`, `stat -c`). Its tests start `ssh-agent -a <tmp>/sites/<site>/agent.sock` and never
   stop them. Each agent holds its test's output file (fd 4), so bats never exits. It has hung twice:
@@ -1203,10 +1203,16 @@ Recent failures in the log (~/.local/state/anfs/anfs.log):
 
 - [ ] **A package.yml that is not valid YAML passes its package tests** (2026-12-12): stack/herdr-app shipped `description:` with an unquoted `: ` and its 8 bats passed; ppm then refused it at install. Same as op's description earlier. A check in the package tests helper (or a stack-wide `yq` lint of every package.yml) would catch it.
 
-- **cim's bats tests leak ssh-agents** (found 2026-12-14): tests 17–20 and 48 (`sites/<site>/agent.sock`
+- **Done** (stack `42f2d43`, cim 0.4.1): **cim's bats tests leak ssh-agents** (found 2026-12-14): tests 17–20 and 48 (`sites/<site>/agent.sock`
   under the bats temp dir) start `ssh-agent -a` and never kill it; three runs left 15 orphans
   (reparented to launchd) and kept the cli/03 agent's task looking alive for 2 h after it finished.
-  Fix: each test's teardown kills its agent (`SSH_AGENT_PID`, or `ssh-agent -k`).
+  Cause: the teardown globbed `$CIM_RUNTIME_DIR/*/agent.pid`, one level short of
+  `sites/<site>/agent.pid`, so it never matched. Fixed: `tests/helper.bash`'s
+  `cim_test_reap_agents` (teardown) stops every `ssh-agent -a` under the test's temp dir and the
+  test's `SSH_AGENT_PID`; a last guard test fails if any is left under the run's dir. cim:
+  `cim site agent --stop` finds the agent by its socket (not only `agent.pid`), and a stale
+  agent is stopped before another starts. Before: 7 left a run and bats hung to its timeout;
+  after: none, and the suite exits in about 70 s. macOS failures unchanged (81 of 115).
 
 - **ppm restores stale backups on remove** (found 2026-12-14, `ppm remove stack/op`): it "restored
   your original" `~/.config/zsh/op.zsh` and `~/.config/zsh/ssh/op.zsh`, which were dangling links
