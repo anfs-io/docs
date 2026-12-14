@@ -261,3 +261,17 @@ record.bats, records.bats, skills.bats).
 - 5: `psm prune` lists dead links and removes them after asking (BACKLOG).
   Built in core 31ee4b4 (psm 0.3.2): `dead` entries (no source has the skill by address or name;
   a moved one stays sync's) go whole with their claims and links; `-n` says, `-y` does not ask.
+
+## 2026-12-14: tools stay stack-blind (the person)
+
+"None of the tools should be aware that there's such a thing as a stack. The stack's job is to
+iterate over all the resources and invoke the proper tool." So:
+
+- `--stack <id>` (ppm, psm) becomes **`--by <claim>`**: an opaque label the tool stores and
+  matches on remove, never parses (`stack:core/system`, `space:<id>`, `package:<pkg>`, `onboard`;
+  default `manual`; ppm's own `dep:<pkg>` unchanged). Only the caller knows what its label means.
+- ppm's stack-only behaviour (`_drop_satisfied_deps`: a `stack:` claim leaves an installed name
+  as it is) becomes a general flag, **`--if-missing`**, which anfs passes for stacks.
+- The `<source>/<name>` validation of `--stack` goes; a claim is any non-empty string.
+- Later, separately: wsm may call `psm install --by space:<id>` for a space's skills (revisits
+  03-skills' open question 2: one record of every skill install).
