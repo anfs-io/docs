@@ -74,6 +74,8 @@ one resolution, and "where did this come from" is always a file to open.
 5. `04-install-state` — should psm record installs the way ppm does? ppm's trackers judged (placement
    good, intent and durability missing), a common record contract and claims vocabulary proposed
    (review, 2026-12-14; decisions for the person at its end).
+6. `05-records` — `by:` in every tool's record, ppm removing from its tracker, prune, safe writes
+   (ready, 2026-12-14).
 
 ## Decided (2026-12-13)
 
@@ -99,6 +101,11 @@ one resolution, and "where did this come from" is always a file to open.
   `profiles.local.yml` beside it, merged by name; `stack/machines/profiles.yml` goes.
 - **pcm and pmm** share commands where the meaning is the same and never hide the underlying
   thing (machines/03-05).
+
+- **Records (2026-12-14):** all of `04-install-state`'s recommendations: `by:` in each tool's
+  record decides removal (`hand`, `stack:<id>`, `dep:<pkg>`, `package:<pkg>`); ppm removes from its
+  tracker, gains `prune` and a dependents guard; `lib/anfs/record.sh` for safe writes, a lock and
+  claims (not a shared schema); space skills stay wsm's. Plan `05-records`.
 
 ## Open, with findings
 
