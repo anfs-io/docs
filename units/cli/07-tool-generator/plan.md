@@ -54,6 +54,19 @@ hand; SHOULD share command names with sibling tools where the meaning is the sam
 `status` with NEXT (see cim), `cd`, `implode`. ppm named as the reference for what a person sees.
 The anfs-dev space asks for it (`space.yml` `skills:`).
 
+## 4b. Claims (added 2026-12-14, the person; resources/05-records log, "tools stay stack-blind")
+
+- **Skill:** MUST: a tool that installs things records who asked (`by:`, record.sh) and takes
+  `--by <claim>` on install and remove, storing the label as given and matching it on remove.
+  MUST NOT interpret a claim label or know what a stack, space or onboarding is (only the caller
+  knows its label). MUST: a tool installing through another tool passes `--by <its own label>`
+  (anfs `stack:<id>`, wsm `space:<id>`). SHOULD: `--if-missing` where "make sure it is there"
+  differs from install.
+- **`anfs tool check`:** a tool that sources record.sh declares `--by` on its install and remove
+  commands; no tool's code (outside anfs's stacks) matches a claim prefix such as `stack:`.
+- **The generator:** a tool generated with `--records` (or the template's install/remove, if it has
+  them) comes with `--by` and record.sh wired.
+
 ## 5. Run the checker over today's tools
 
 Report (log.md) what `anfs tool check` says of core's and stack's tools; fix only the trivial,
