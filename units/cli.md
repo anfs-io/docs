@@ -73,6 +73,13 @@ Order (with the person, 2026-12-12): 03, 04, 05 before onboarding is looked at a
   rest; colour only for states needing attention, no `--color`; child output into a log per run).
   D8 too: `next: <command>` on its own line after an error or an action when an obvious step
   follows (only that line of cim's shape; replaces the four wordings of a hint).
+- **Colour and quiet, as the industry does** (the person, 2026-12-14; replaces D6's "no
+  `--color`"): a tool colours only on a terminal; `NO_COLOR` (any value) and `CLICOLOR=0` turn it
+  off; `CLICOLOR_FORCE=1` and `FORCE_COLOR` turn it on through a pipe; a global
+  `--color=auto|always|never` beats them all. **`ANFS_COLOR` is removed** (no alias: the standard
+  names replace it). Only the 16 basic ANSI colours, so the terminal's theme decides the shades.
+  A global **`-q, --quiet`** silences per-item lines, summaries, `next:` and notes; errors still go
+  to stderr, data (`list`, `show`, `--json`) still prints, and `-q` answers no question (`-y` does).
 - **03 becomes "help, colour and output"**: 06's standard, ppm first.
 
 Order now: records (resources/05) lands; `03-help-and-color` (ppm first); `06-ux-review` decided;
