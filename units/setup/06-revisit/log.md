@@ -2,7 +2,8 @@
 
 Built on the design in `plan.md` ("The design", "The prototype"), in six steps, each merged
 (`--ff-only`) into core and stack main. Not tried at a terminal or on a VM yet: that is the
-person's (below).
+person's (below). Then three follow-ups the person approved (open questions 2-4): "Follow-ups"
+at the end; the try-it commands there replace the earlier ones.
 
 ## Commits
 
@@ -159,19 +160,190 @@ reach Bitwarden's. `anfs onboard --answers ~/onboard-try.yml` applies them; on t
    secret`, which leaks into shell history and `ps`) but deliberately kept out of the facts file;
    vsm/05 needs a channel: an env var to `ppm __onboard`, or the step asking itself (`onboard_ask`
    with a hidden prompt), or straight into the keychain by the runner.
-2. **stack/git's github and publish steps** use proposals (`onboard_propose`), not questions: in
-   `onboard-minimal` they come along with identity, and under `-y` with no terminal github stops
-   (`gh auth login` needs a browser). Declare them as confirm questions ("Sign in to GitHub?",
-   "Publish your repo?"), or a profile that names steps, not only packages?
-3. **Steps a profile's dependencies bring** (stack/git depends on ssh): only the listed packages'
-   steps are in play at collect; after the stack is installed, ssh's steps join anyway (it is
-   installed). Follow `depends:` at collect too?
-4. **`--answers` for a profile on this Mac**: applying installs the stack with claims; on a VM that
-   is the point, here it is a real install. A `--dry-run` for apply (detects + the plan) may be
-   wanted before the VM run.
+2. ~~**stack/git's github and publish steps** use proposals, not questions~~ **Answered**
+   (follow-ups below): declared `confirm` questions `github` and `publish`; with no terminal the
+   browser sign-in is skipped with a `next:` line, so `-y` unattended goes on.
+3. ~~**Steps a profile's dependencies bring**~~ **Answered** (follow-ups below): `--collect` (and
+   `-n`, and the walk) follow `depends:`; dependencies first, each question once.
+4. ~~**`--answers` for a profile on this Mac**~~ **Answered** (follow-ups below): `anfs onboard
+   --answers FILE -n`, a dry run with each install's claims; acts on nothing.
 5. **The answers file's place**: one per machine in CONFIG; for the VM, `-o` to a shared path.
    Should a user repo carry one (a person's preseed for every new machine)?
 6. **Bitwarden's step detect** says not done until vsm/05; collect always asks it, apply always
    reports `optional`.
 7. setup.md's `setup:` manifest runner (plan 02) and this walk now overlap: the questions are the
    manifest's `-i`. Decide with the VM run whether plans 02-05 are dropped.
+
+## Follow-ups: open questions 2-4 (2026-12-14)
+
+Approved by the person. One job (`~/work/onboard-followups`), merged `--ff-only`:
+
+| | core | stack |
+| --- | --- | --- |
+| commit | 8c2153b anfs 0.17.0, ppm 0.7.2 | c18bf87 git 0.3.0 |
+
+1. **github and publish are declared `confirm` questions** (stack/git package.yml): `--github
+   yes|no` ("Sign in to GitHub (in a browser) and put your ssh key on your account", default yes)
+   and `--publish yes|no` (default yes), so `--collect` asks them up front and they go in the
+   answers file. `no` skips the step (row `skip`). The answer replaces the step's own proposals
+   (sign in, add the key; keep the config, create the repo); with no answer the step still
+   proposes. **No terminal and not signed in** (no `gh auth`, no `GH_TOKEN`): github is skipped,
+   not the walk's end (it was `anfs_die`): the row is `skip` ("needs a browser, and there is no
+   terminal") and, after the table, `next: gh auth login --web --git-protocol ssh --scopes
+   admin:public_key (or set GH_TOKEN), then anfs onboard github`. That is a new helper,
+   `onboard_next` (lib/ppm/onboard.sh, ppm 0.7.2): a step's `_next` fact, collected by the runner
+   and said once the walk is over; git falls back to the fact when an older ppm lacks the helper.
+2. **The steps in play follow `depends:`** (`_ob_step_files`): the packages a profile or an
+   `installs:` pick brings, plus everything they depend on (resolved by `anfs_resolve`, as ppm
+   resolves an install; a bare name every layer). Only files that declare steps; ordered
+   **dependencies first**, then `after:`/`before:` as before. Picking stack/git puts stack/ssh's
+   `key` in play and asks it before git's identity. A step, and a question, is asked once (by
+   name). This holds for the walk too: on a machine with both installed the order is now `key
+   access identity github repo publish` (was `identity key ...`); git's test says so.
+3. **`anfs onboard --answers FILE -n`** (`--dry-run`): the walk's order, each step said under its
+   package (`stack/git (not installed: installed first, then its steps run)`): its detect when its
+   package is installed (a done step: "nothing to do"; a skipped one: why), its answers (a secret
+   "given", never shown; a `left_out:` one "asked at apply (left out of the answers file)"; one
+   nothing answers "asked at apply (default: X)", or with `-y` the default), what anfs's own steps
+   would do (the profile's `anfs install -y`, the packages' and the picks' `ppm install --by
+   manual`, the repo's init or clone), and **every install with the claims it would make**:
+   `stack:<profile>`, `manual`, `dep:<layer>`, with "installed already" or "installed by then"
+   (by an earlier step) when the claim is only added. No step runs, nothing is installed or
+   asked, ppm is called only for `__onboard` detects and `list` (no `ppm install -n` either: its
+   own preview). A given answer a question does not take is 64, as applying; `-n` with
+   `--collect` or `--check` is 64.
+
+### Decisions
+
+- **Dependency order applies to the walk too**, not only to `--collect`: one order for collect,
+  `-n` and apply, so `-n` says what apply does. Only installed packages, and the closure of the
+  profile's and picks' packages, are in play: an installed package's missing dependency is not.
+- **When a resolve fails** (an unknown name, a cycle: `anfs_resolve` is fatal) the order found is
+  kept and `-n` says the install "would fail" (`not found in your sources`). A source list's
+  order matters: on this Mac stack is above core in system.list, so stack/vsm's bare `anfs`
+  dependency resolves; with core first it would not (ppm would fail the same way).
+- **`-n` prints to stdout** (it is the command's output), no table; ends with a summary and
+  `next: anfs onboard --answers FILE [-y]`.
+- **github's no-terminal skip is the apply only**: `--check` with no terminal still says `todo`
+  for a machine not signed in (a fact set by the apply marks it `skip` for that run's table).
+- **onboard `--help` trimmed** (description, the collect/apply options' help) to stay within 60
+  lines with `--github`, `--publish` and `-n` added (`anfs tool check anfs`: command-help ok).
+  The option list grows with every question a source declares; that limit will bite again.
+
+### Tests (temp HOME with every XDG variable inside it; gum, gh, ssh-add and ppm stubbed)
+
+- core `packages/anfs/tests/onboard.bats` 39 (35 before): depends at collect (a profile package's
+  dependency asked first, once; one no profile names too), `-n` with a profile, a pick, a
+  `left_out:` secret and `-y`; `-n` on a done step and a refused answer (64); `-n` with
+  `--collect`/`--check` (64).
+- core `packages/anfs/tests/gum.bats` 6: test 6 ("no gum on PATH") failed once gum was installed
+  on this Mac (Homebrew, 17:21 today): the test inherited PATH. It now takes the directory of an
+  installed gum off PATH (bash and yq linked in). Not a change to cli.sh.
+- stack `packages/git/tests/onboard.bats` 23 (19 before): the questions in `--help`; `--github no
+  --publish no`; `-y` with no terminal and gh signed out (skip, `next:`, the walk goes on, repo
+  and publish ok); `--collect -y --install stack/git` (key asked, first: `install key github repo
+  publish`); `--answers -n` (claims `stack/ssh by: dep:stack/git`, `stack/git by: manual`; no
+  ppm install, no gh call, no repo, no git config). One expectation changed: the order (above).
+- stack `packages/ssh/tests/ssh-key.bats` 8: unchanged, green.
+- `anfs tool check anfs`: all ok but `errors` (sources.sh's `Error:` lines, already in BACKLOG
+  under "anfs tool check over today's tools", E1; fails on main too) and claims skip.
+
+### Sample: `anfs onboard --answers ~/onboard-try.yml -n`
+
+A temp HOME (every XDG variable inside it), core and stack (this job's) as sources, stack above
+core as on this Mac; core/anfs and core/ppm installed, nothing else; ppm, gh, gum and ssh-add
+stubbed (none was called). The answers: onboard-full, both backends, Bitwarden unattended, the
+client secret in `left_out:`.
+
+```text
+anfs onboard -n: what applying ~/onboard-try.yml would do. Nothing is done: no step runs, nothing is installed or asked (a preview of one install: ppm install -n <package>).
+
+anfs's own steps
+== profile: which packages, and so which steps, are in play
+   now: core/onboard-full, not installed
+   profile: core/onboard-full
+   would install the stack core/onboard-full (anfs install -y core/onboard-full), claiming:
+     stack/ssh  by: stack:core/onboard-full, dep:stack/git
+     stack/git  by: stack:core/onboard-full
+     core/ppm  by: dep:core/anfs (installed already: the claim is added)
+     core/anfs  by: dep:stack/vsm (installed already: the claim is added)
+     stack/fnox  by: dep:stack/vsm
+     stack/vsm  by: stack:core/onboard-full
+== packages: what your sources offer to install
+   now: on offer: stack/bitwarden stack/git stack/ssh stack/vsm (--install)
+   install: asked at apply
+   would install nothing (none picked)
+
+stack/ssh (not installed: installed first, then its steps run)
+== key: An ssh key to be you with
+   key: local
+   would run the step (ppm __onboard stack/ssh onboard_key)
+== access: Your agent's keys for logging in to this host
+   authorize: the step asks for it itself, when it needs it
+   would run the step (ppm __onboard stack/ssh onboard_access)
+
+stack/git (not installed: installed first, then its steps run)
+== identity: Your git name and email
+   name: Ada Lovelace
+   email: ada@example.com
+   would run the step (ppm __onboard stack/git onboard_identity)
+== github: Sign in to GitHub; your ssh key on your account
+   github: yes
+   would run the step (ppm __onboard stack/git onboard_github)
+
+anfs's own steps
+== repo: Your own repo, the 'user' source
+   now: no repo of your own
+   repo: url
+   repo-url: git@github.com:ada/anfs.git
+   would clone git@github.com:ada/anfs.git, list it first under the alias its own user.list gives it, and stow its anfs package: ppm install --by manual -f <alias>/anfs
+
+stack/git (not installed: installed first, then its steps run)
+== publish: Your git config in your repo; your repo on GitHub
+   publish: yes
+   would run the step (ppm __onboard stack/git onboard_publish)
+
+stack/vsm (not installed: installed first, then its steps run)
+== backend: Where your secrets are kept, a backend's package
+   backend: stack/bitwarden, stack/1password
+   would install: ppm install --by manual stack/bitwarden stack/1password, claiming:
+     stack/fnox  by: dep:stack/vsm, dep:stack/bitwarden, dep:stack/1password (installed by then: the claim is added)
+     core/ppm  by: dep:core/anfs (installed already: the claim is added)
+     core/anfs  by: dep:stack/vsm (installed already: the claim is added)
+     stack/vsm  by: dep:stack/bitwarden, dep:stack/1password (installed by then: the claim is added)
+     stack/bitwarden  by: manual
+     stack/ssh  by: dep:stack/1password (installed by then: the claim is added)
+     stack/1password  by: manual
+   would run the step (ppm __onboard stack/vsm onboard_backend)
+
+stack/bitwarden (not installed: installed first, then its steps run)
+== bitwarden: Your Bitwarden login, and the shared folder vsm keeps its vault in
+   bitwarden-email: ada@example.com
+   bitwarden-unattended: yes
+   bitwarden-client-id: user.0f3a9c1e-1234-4abc-9def-0123456789ab
+   bitwarden-client-secret: asked at apply (left out of the answers file)
+   bitwarden-folder: ada-dev
+   would run the step (ppm __onboard stack/bitwarden onboard_bitwarden)
+
+dry run: 10 steps, 0 done already; nothing done in 1s
+next: anfs onboard --answers ~/onboard-try.yml
+```
+
+### For the person: trying it on this Mac
+
+Nothing to install: `~/.local/lib/anfs` and `~/.local/lib/ppm` are links into the sources, which
+are at core 8c2153b and stack c18bf87 now. `--collect` writes only the answers file; `-n` changes
+nothing at all.
+
+```sh
+anfs onboard --collect --fresh -o ~/onboard-try.yml   # pick core/onboard-full: now asks github and
+                                                      # publish, and ssh's key comes with git
+cat ~/onboard-try.yml
+anfs onboard --answers ~/onboard-try.yml -n           # what applying would do, and the claims
+anfs onboard --answers ~/onboard-try.yml -n -y        # the same, -y's defaults for what is missing
+```
+
+Without `--fresh` (collect) the steps done here are said and not asked, and `-n` says them
+"done: ...; nothing to do". Applying (`--answers ... -y`) is still for the VM from `clean`: on a
+VM with no terminal, github is skipped with its `next:` line and the walk goes on.
+

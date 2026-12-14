@@ -1,6 +1,6 @@
 ---
 objective: Onboarding is redone on what the toolkit is now: a newcomer is taken from a fresh machine to a working one by ordinary commands, asked only for what is missing, in the CLI's own look
-status: design decided 2026-12-14 (below); prototype built 2026-12-14 (log.md: core 3790800 anfs 0.16.2, ppm 0.7.0; stack e144a4d), to try with --collect at a terminal, then --answers on a clean VM (ROADMAP order 3)
+status: design decided 2026-12-14 (below); prototype built 2026-12-14 (log.md: core 3790800 anfs 0.16.2, ppm 0.7.0; stack e144a4d); follow-ups 2026-12-14 (log.md open questions 2-4 answered: core 8c2153b anfs 0.17.0, ppm 0.7.2; stack c18bf87 git 0.3.0), to try with --collect and --answers -n at a terminal, then --answers on a clean VM (ROADMAP order 3)
 ---
 
 # Plan 06: onboarding, revisited
@@ -71,7 +71,11 @@ without anything being done to the machine.
 
 **Built 2026-12-14** (`log.md`): declared questions, `ppm list --meta`, `--collect`/`--answers`,
 profiles `core/onboard-minimal` and `core/onboard-full`, gum, `--by manual`; and stack/bitwarden's
-declarations (vsm/05 decided 5). Not yet tried at a terminal, nor on a VM.
+declarations (vsm/05 decided 5). Follow-ups the same day (log.md, open questions 2-4): stack/git's
+github and publish are `confirm` questions (no terminal: github skipped with a `next:` line);
+the steps in play follow `depends:`, dependencies first; `anfs onboard --answers FILE -n` is a
+dry run with each install's claims. Open still: log.md's questions 1 and 5-7. Not yet tried at a
+terminal, nor on a VM.
 
 `--collect` with declared questions for a few real steps (the profile, packages, repo, git
 identity, ssh key, vsm's backends) and two profiles; gum wired into cli.sh's `-i`. The person runs
