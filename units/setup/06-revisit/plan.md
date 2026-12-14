@@ -1,6 +1,6 @@
 ---
 objective: Onboarding is redone on what the toolkit is now: a newcomer is taken from a fresh machine to a working one by ordinary commands, asked only for what is missing, in the CLI's own look
-status: design decided 2026-12-14 (below); prototype built 2026-12-14 (log.md: core 3790800 anfs 0.16.2, ppm 0.7.0; stack e144a4d); follow-ups 2026-12-14 (log.md open questions 2-4 answered: core 8c2153b anfs 0.17.0, ppm 0.7.2; stack c18bf87 git 0.3.0); the UX pass 2026-12-14 (log.md "The UX pass": core f20e0ac anfs 0.20.0, ppm 0.9.0; stack 2579f54: onboard-full by default, plain names and helps, parts with progress), to try with --collect and --answers -n at a terminal, then --answers on a clean VM (ROADMAP order 3)
+status: design decided 2026-12-14 (below); prototype built 2026-12-14 (log.md: core 3790800 anfs 0.16.2, ppm 0.7.0; stack e144a4d); follow-ups 2026-12-14 (log.md open questions 2-4 answered: core 8c2153b anfs 0.17.0, ppm 0.7.2; stack c18bf87 git 0.3.0); the UX pass 2026-12-14 (log.md "The UX pass": core c45f1d8 anfs 0.20.0, ppm 0.9.0; stack 2579f54: onboard-full by default, plain names and helps, parts with progress), to try with --collect and --answers -n at a terminal, then --answers on a clean VM (ROADMAP order 3)
 ---
 
 # Plan 06: onboarding, revisited

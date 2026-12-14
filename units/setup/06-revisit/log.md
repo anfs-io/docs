@@ -361,12 +361,14 @@ users keep everything through flags. One job (`~/work/onboard-newcomer`), merged
 
 | | core | stack |
 | --- | --- | --- |
-| commit | f20e0ac anfs 0.20.0, ppm 0.9.0 (stacks onboard-full, onboard-minimal 0.2.0) | 2579f54 git 0.4.0, ssh 0.3.0, vsm 0.7.0, bitwarden 0.2.0, 1password 0.7.1 |
+| commit | c45f1d8 anfs 0.20.0, ppm 0.9.0 (stacks onboard-full, onboard-minimal 0.2.0) | 2579f54 git 0.4.0, ssh 0.3.0, vsm 0.7.0, bitwarden 0.2.0, 1password 0.7.1 |
 
 Versions: main had moved while this was built (core 8788735 anfs 0.18.0; stack f861794 1password
 0.7.0), and open branches claim anfs 0.19.0 (detail-views) and ppm 0.8.0 (ppm-software,
 detail-views), so this takes anfs 0.20.0, ppm 0.9.0 and 1password 0.7.1; those branches bump past
-them when they rebase.
+them when they rebase. ppm-software (ppm 0.8.0, `ppm list`'s `latest` column) landed on main
+before the merge: rebased onto it, `title` sits after `value` in `ppm list`'s columns, and
+`ppm upgrade -n` (which prints list rows) declares `PPM_LIST_TITLE` too; ppm's 195 tests green.
 
 ### What it was, and what changed
 
@@ -599,7 +601,7 @@ question's `--<name>` (`anfs onboard --help` lists them with their technical `fl
 
 ### For the person: trying it on this Mac
 
-`~/.local/lib/anfs` and `~/.local/lib/ppm` are links into the sources (core f20e0ac, stack
+`~/.local/lib/anfs` and `~/.local/lib/ppm` are links into the sources (core c45f1d8, stack
 2579f54 once merged); nothing to install. `--collect` writes only the answers file.
 
 ```sh
