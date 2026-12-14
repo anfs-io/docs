@@ -84,6 +84,19 @@ one resolution, and "where did this come from" is always a file to open.
   sets the scope (the person's user source, a space, perhaps a package, `psm add` by hand); psm
   records every install. Plan `03-skills`.
 
+- **The scope rule (2026-12-14):** definitions live in sources (or a tool's `~/.config/<tool>`, or
+  a project file); scope comes from who asks. Host: cim/Ansible and host packages (networks,
+  bridges). User: a stack (`stack.yml`). Space: `space.yml`. Project: a `compose.yml`/`pmm.yml` in
+  any directory. **`space.yml` and `stack.yml` reference, never define**, alike for every kind
+  (packages, skills, containers, machines, spaces). Instances are named by scope (`postgres`,
+  `<space>/postgres`, `<project>/postgres`).
+- **Machines stay in sources** as reusable definitions (a Postgres configured a certain way, a
+  surfpool box), as containers do.
+- **Profiles** are YAML: core/pmm ships `~/.config/pmm/profiles.yml`; a larger host adds
+  `profiles.local.yml` beside it, merged by name; `stack/machines/profiles.yml` goes.
+- **pcm and pmm** share commands where the meaning is the same and never hide the underlying
+  thing (machines/03-05).
+
 ## Open, with findings
 
 - **Machines in sources** (recommendation 2): the person is not yet sure they go.

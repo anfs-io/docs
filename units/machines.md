@@ -33,6 +33,16 @@ reboot test (remote-agents/01) in a macOS VM.
 2. `02-review` (review, 2026-12-13) — pmm's place: testing is one use case; a Compose-shaped
    machine file with cloud-init for the guest; shares at guest paths; plain images; `ppm vm`/`ppm
    container` retired; agents driving machines.
+3. `03-cli-parity` (ready, 2026-12-14) — pcm and pmm share every command whose meaning is the same:
+   `list`/`ps`, `snapshot` as a group in both, flags, columns and `from`.
+4. `04-cli-open` (draft) — the five commands still to decide: `logs`, `run`, `provision`, `init`,
+   `network`.
+5. `05-push` (draft) — exploring push and the repositories it might go to.
+
+Later, from 02 and the resources review: profiles as pmm's YAML settings (`profiles.yml` shipped,
+`profiles.local.yml` beside it); the machine file's format (Compose's key names, `extends:`,
+project networks); cloud-init; agents driving machines; `space.yml` `containers:`/`machines:`;
+`ppm vm`/`ppm container` retired.
 
 ## Completion Criteria
 
