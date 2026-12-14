@@ -1,5 +1,5 @@
 ---
-status: draft
+status: in-progress
 objective: ppm upgrade [pkg...] brings the software packages declared, and the packages themselves, up to date
 ---
 
