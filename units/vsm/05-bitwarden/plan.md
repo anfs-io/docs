@@ -118,3 +118,58 @@ the VM from `clean`, which has no 1Password: the Bitwarden-only newcomer.
 2. TBD: remote identity through Secrets Manager machine accounts only?
 3. TBD: unlocking with the master password (`bw` has no Touch ID): typed once per session, or kept
    in the macOS keychain (fnox's `keychain` provider)?
+
+## Found when the plan started (2026-12-15): two questions for the person
+
+Checked against `bw` 2026.11.2 (`bw <cmd> --help`, `bw status`; installed with `ppm install -s
+stack/bitwarden`, never logged in) and fnox 1.52 (its docs, and its `bitwarden` provider run in a
+temp HOME against a stub `bw` that logs argv and environment). The CLI still says organization and
+collection (`bw list collections|org-collections|organizations`, `--collectionid`,
+`--organizationid`, `bw edit item-collections`, `bw move <id> <orgId>`). Building stopped here:
+both answers change what the plugin does, and the first amends vsm's decision 6.
+
+**What fnox does** (seen, not read):
+- A reference is `value = "<item>[/<field>]"`: the item by name (or id when the provider has a
+  `collection`), the field `password` by default, else `username`, `notes`, `uri`, `totp` or a
+  custom field's name; an item name cannot hold `/`. **No vault in it**: the vault is the
+  provider's `collection = "<collection id>"` (fnox runs `bw get item <name> --collectionid <id>`).
+- Provider keys: `backend` (`bw`|`rbw`), `folder`, `collection`, `organization_id`, `profile`.
+  `profile = "<p>"` makes fnox run bw with `BITWARDENCLI_APPDATA_DIR` = bw's own directory plus
+  `" <p>"` (macOS: `~/Library/Application Support/Bitwarden CLI <p>`): one directory, one login,
+  per account.
+- The session: `FNOX_BW_SESSION`, else `BW_SESSION`, from the calling process's environment on
+  every call, daemon or not (a cached value is not served to a call without one); or a config
+  secret `BW_SESSION = { provider = …, value = … }`, which fnox resolves first (tested with a
+  plain provider: works, after logging an error). fnox passes it to bw as `--session <key>`, in
+  bw's argv (fnox's doing; visible in `ps`).
+- `bw login --apikey` (`BW_CLIENTID`/`BW_CLIENTSECRET`) logs in without 2FA but leaves the vault
+  **locked**: reading anything still needs `bw unlock` (the master password, or a session key
+  from one).
+
+**Question 1: where a Bitwarden vault goes, since fnox's reference has none.** vsm's decision 6 is
+one fnox provider per account, and vsm reads the vault from the reference (`ref_vault`,
+`ref_parse`: the private-vault check, `item ls`'s USED_BY, `secret ls`, `item mv`'s rewrite).
+- **A (recommended): one provider per declared Bitwarden vault.** `vaults.yml` keeps the vault's
+  `collection: <id>` (decision 3 already names it as bitwarden's own key; `vault add`/`create`
+  fill it); vsm writes `[providers.<account>-<vault>]` (or the vault's name) with `collection`
+  and `profile`; a secret names that provider and `value = "<item>/<field>"`; vsm's contract gains
+  a provider-per-vault capability and passes the provider to `ref_parse`. Every vsm check keeps
+  working. Changes stack/vsm (not core) and decision 6 for this type.
+- **B: decision 6 as it is**, one provider per account with no `collection`, references by item
+  id (`<uuid>/<field>`, unambiguous across the account). vsm cannot tell a reference's vault:
+  the private-vault check, USED_BY, `secret ls`'s statuses and `item mv`'s rewrite do not cover
+  Bitwarden secrets (or the plugin asks bw per reference, an unlock for every `vsm status`).
+
+**Question 2: unattended use needs the session kept, not only the API key.** Decisions 2 and 3
+keep only the API key; but an API-key login leaves the vault locked, so with only the API key
+nothing unattended can read a secret.
+- **A (recommended): `bw unlock`'s session key in the OS keychain until locked.** A helper of
+  this package (`bitwarden unlock`: bw asks the password itself, never vsm) stores the key in the
+  keychain (macOS `security -i` on stdin, Linux `secret-tool store` on stdin: never argv, never a
+  file); fnox reads it as the config secret `BW_SESSION` through its `keychain` provider, the
+  plugin the same way; `bitwarden lock` runs `bw lock` and deletes it. Typed once, valid for
+  everything (agents, jobs) until locked; the master password never kept. The API key (keychain
+  too) only re-logs in without 2FA.
+- **B: the session only in the shell** (`export BW_SESSION=$(bw unlock --raw)`): nothing kept;
+  only commands started from that shell get secrets; agents and jobs started elsewhere get none,
+  so "unattended" means "from the person's unlocked shell".
