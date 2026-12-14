@@ -1,5 +1,5 @@
 ---
-status: decided 2026-12-14 with the person (review.md: the design, and one open point: how the phone reaches the aggregating host)
+status: deferred 2026-12-14 by the person (until after the cli work); the design decided, seven questions open with recommendations below
 objective: One view of every anfs host, reachable from the phone over the tailnet, with no dashboard listening on a LAN; and how anfs and herdr's machine model fit together
 ---
 
@@ -25,6 +25,30 @@ machine list, host ids, the event stream, what tsm must provide, and the plans i
 open for the person: how the phone reaches the aggregating host's UI (`tailscale serve`,
 recommended, or an ssh port forward), and review.md's other decisions. Those include what
 tagging does to the laptops, and the open-source `tailscaled` on Macs for Tailscale SSH.
+
+## Open, with recommendations (2026-12-14; the person to decide when this resumes)
+
+`review.md` found two conflicts with tsm/01's decisions; the recommendations keep tsm's.
+
+1. **The phone's way in: `tailscale serve` on the aggregating host.** Tailnet-only HTTPS; the UI
+   reads the caller's login from `Tailscale-User-Login` and checks an allowlist; the phone gets
+   443, not a shell. Not an ssh port forward (it dies when the iOS app is backgrounded, and the UI
+   learns no caller).
+2. **Tags only on always-on servers, not laptops.** A tag replaces a device's user identity, which
+   tsm decision 3 avoided. Laptops are listed explicitly in anfs's host list (`hosts.d`, as herdr
+   lists machines); the tailnet policy's `autogroup:self` lets the person's own devices reach each
+   other untagged. Servers may also be found by `tag:anfs`.
+3. **Macs: Remote Login (the Mac's sshd) over the tailnet**, with a key restricted to `anfs
+   connect` (`command=` in `authorized_keys`), keeping tsm decision 4 (the Mac App Store
+   Tailscale, which cannot run Tailscale SSH). Tighter than Tailscale SSH, which cannot force a
+   command. Linux hosts may use Tailscale SSH.
+4. **Tags applied in the Tailscale console** after a browser login, for now; auth keys or an OAuth
+   client from the dev vault later (tsm's open question 1).
+5. **Other hosts read-only at first**; actions on another host later.
+6. **Which host aggregates:** an always-on Linux host is best (the backplane box?); the person to
+   name it, or start on the laptop.
+7. **Remove `ANFS_UI_BIND=0.0.0.0`** (the UI on the LAN with no login), or keep it with a warning:
+   remove recommended.
 
 ## herdr's model (hc 0.1.23, open source; researched 2026-12-14)
 

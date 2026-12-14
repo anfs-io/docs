@@ -58,7 +58,7 @@ code. So:
 
 1. `01-herdr-laptop` (built 2026-12-12; the person's smoke test next) — herdr-core on the laptop via stack/herdr, with Claude
    Code, pi and opencode running in it (keys, integrations, state). ROADMAP order 2. No phone.
-2. `02-tailnet-ui` (review, 2026-12-14) — one view of every anfs host from the phone over the
+2. `02-tailnet-ui` (deferred 2026-12-14: design decided, seven questions open in its plan) — one view of every anfs host from the phone over the
    tailnet, no dashboard on a LAN; herdr's model, and anfs joining herdr or riding on `hc connect`.
 
 The phone part (tailnet, SSH per platform, keep-awake, the end-to-end check) is planned after vsm and

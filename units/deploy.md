@@ -1,6 +1,6 @@
 ---
 objective: What the toolkit builds can be put somewhere other than this machine — a target is a place, a deployment is what runs there, and a new target type is one file
-status: pending
+status: deferred (the person, 2026-12-14); the tool's name (pdm a placeholder) to settle before plan 01
 ---
 
 The "deployment" end of "from dotfiles to deployment". pmm and pcm build artifacts and run them
