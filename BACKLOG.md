@@ -1189,3 +1189,8 @@ Recent failures in the log (~/.local/state/anfs/anfs.log):
   switch and no core change. Roadmap, not the next slice.
 
 - [ ] **A package.yml that is not valid YAML passes its package tests** (2026-12-12): stack/herdr-app shipped `description:` with an unquoted `: ` and its 8 bats passed; ppm then refused it at install. Same as op's description earlier. A check in the package tests helper (or a stack-wide `yq` lint of every package.yml) would catch it.
+
+- **cim's bats tests leak ssh-agents** (found 2026-12-14): tests 17–20 and 48 (`sites/<site>/agent.sock`
+  under the bats temp dir) start `ssh-agent -a` and never kill it; three runs left 15 orphans
+  (reparented to launchd) and kept the cli/03 agent's task looking alive for 2 h after it finished.
+  Fix: each test's teardown kills its agent (`SSH_AGENT_PID`, or `ssh-agent -k`).
