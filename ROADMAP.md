@@ -384,3 +384,9 @@ Moved ahead of the rest of stacks and setup (2026-10-21).
 | The deploy tool's name | `deploy` | step 8 |
 | Where amd64 images for Proxmox are built (the Mac emulates) | `deploy` plan 02 | step 8 |
 | Does pcs deploy through the deploy tool | `metal` | step 10 |
+
+## Someday
+
+- **cloud.anfs.io** (the person, 2026-12-14): a hosted service doing for anfs hosts what herdr's
+  cloud does for herdr (sign-in, invites, relays, a host list beyond one tailnet). Not now: anfs
+  UIs stay on localhost and hosts are reached with Tailscale SSH (`units/remote-agents/02-tailnet-ui`).
