@@ -1,6 +1,6 @@
 ---
 objective: A second backend, Bitwarden, works through vsm and fnox end to end, so the plugin contract is proven on two backends and onboarding (setup/06) can offer either
-status: draft 2026-12-12 (asked by the person); settle its questions first; after secrets/03 and vsm/04
+status: in progress 2026-12-15 (the plugin, unlock and keychain; decided 6 and 7)
 ---
 
 # Plan 05: Bitwarden, a second backend
@@ -110,6 +110,20 @@ the VM from `clean`, which has no 1Password: the Bitwarden-only newcomer.
    `-client-secret` hidden and never written to answers.yml, `-folder` default `{user}-dev`);
    applying it is a stub. Open for this plan: how the secret reaches the step at apply (setup/06
    log, open question 1).
+
+6. **Q1 of 2026-12-15 (where a Bitwarden vault goes): option A.** One fnox provider per declared
+   Bitwarden vault; `vaults.yml` keeps the vault's `collection: <id>`; vsm's plugin contract gets a
+   provider-per-vault capability, and the provider is passed to `ref_parse`. vsm's decision 6
+   (a provider per account) is amended for this type (a stack/vsm change, not core).
+7. **Q2 of 2026-12-15 (the session): option A, as a session agent like 1Password's.**
+   `bitwarden unlock` runs `bw unlock --raw` (bw asks for the master password itself) and keeps the
+   session as the standard `BW_SESSION`, for agents and jobs too (not one shell), in the OS
+   keychain; fnox reads it through its keychain provider as a config secret, the plugin the same
+   way. It ends like Bitwarden's own clients': at `bitwarden lock` (runs `bw lock`, deletes it),
+   after a timeout (default 12h, 1Password's CLI hard limit; a setting), and at logout or reboot
+   (macOS: cleared at login, so it never outlives the boot; Linux the same with libsecret).
+   `bitwarden status`: locked or unlocked, and until when. The master password is never stored;
+   the API key only logs in again without 2FA.
 
 ## Open questions (were TBD 2026-12-12; answered above)
 

@@ -6,6 +6,13 @@ gets a unit.
 
 ## Toolkit
 
+- **Upstream (fnox): the Bitwarden session in bw's argv** (2026-12-15, vsm/05): fnox 1.52's
+  `bitwarden` provider runs `bw get … --session <key>`, so the session key is in bw's argv
+  (visible in `ps` to the user's processes) for the call's length, though it also passes it as
+  `BW_SESSION` in bw's environment, which bw reads by itself. Report to fnox (jdx/fnox): drop
+  `--session`, keep the environment. Nothing to do on our side; vsm's plugin passes it in the
+  environment only.
+
 - **anfs onboard's apply walk, for a newcomer** (2026-12-14, setup/06's UX pass): `--collect` is
   written for a newcomer now (intro, parts, labels, the answers said back), but applying
   (`anfs onboard`, `--answers FILE`) still prints `== <step>: <summary>` lines and the
@@ -52,6 +59,33 @@ gets a unit.
   HOME is empty, so no tool has a list row to show. A fixture per tool (a package, a container, a
   machine definition in the temp HOME) would let the rows run; until then the registry test and
   each tool's own show tests hold the rule.
+
+- **cim's --json after cli/09** (2026-12-15, cli/09): cim was left out of the conversion (the
+  person's decision), but it calls core's `anfs_result`. So `cim site show --json`, `status`,
+  `device ...` and `site key` now print `{"result":{...}}` lines with untyped values, and an
+  empty value is null. cim's tests that read `.site`, `.device` and so on will fail until cim
+  moves its shows to lib/anfs/detail.sh (cli/08's cim line) and its actions to the helpers.
+  Not run (cim's tests are excluded).
+
+- **Actions that print their own lines under --json** (2026-12-15, cli/09): these print text on
+  stdout where the JSON Lines should be.
+  - `anfs onboard -n` prints its plan as text. It is the one new fail of `anfs tool check`'s
+    `json` row; do it with the apply walk's rework above.
+  - ppm `install -n`'s link plan; `remove`'s `Warning: pre_remove failed` / `Aborted` echo
+    lines; installer's `WARNING! stowing`.
+  - `anfs remove <stack>` lets its children's stdout through, where `install` sends it to stderr.
+  The check can only run `-n` commands with no arguments. A fixture HOME per tool (the
+  detail-json item above) would let it run an action with arguments.
+
+- **anfs-ui's rpc_spec not run for cli/09** (2026-12-15): the new example ("shows an action's
+  JSON lines ... as the lines a person reads") and `Anfs::RPC.line` were checked only with `ruby
+  -c` and by hand. The gems are not installed on the Mac where cli/09 ran. Run `bundle exec
+  rspec spec/anfs/rpc_spec.rb && bundle exec rubocop` in the dev image.
+
+- **Failing on main, found during cli/09** (2026-12-15): core `iso.bats` 29 ("iso ls: an older
+  release is outdated ...": the first `iso ls` row) and stack `remotefs.bats` 1 ("help lists the
+  commands": `mount, up [-a] [label...]` is not in the help). Both fail with main's own lib.
+  `onboard.bats` 23 failed once under load and passed alone.
 
 - **anfs tool check over today's tools** (2026-12-14, cli/07 step 5 and 4b; `anfs tool check` on
   every package with a bin in core, stack and anfs-dev; fixed there: the `-h` global-flags line,
