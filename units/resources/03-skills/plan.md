@@ -1,5 +1,5 @@
 ---
-status: draft
+status: in-progress
 objective: One model for skills: a source's skills are live links, everything else is npx, and whoever asks for a skill sets its scope; psm records every install
 ---
 
@@ -25,7 +25,7 @@ Decided with the person on 2026-12-14 (`../../resources.md`, "Decided"). Today's
 
    | Who asks | Declared in | Scope |
    | --- | --- | --- |
-   | The person, everywhere | their user source (e.g. `rjayroach/skills.yml`, the shape is this plan's to settle) | user, on every host with that source |
+   | The person, everywhere | a stack in their user source (`stack.yml` `skills:`, the scope rule) | user, on every host that applies the stack |
    | A space | `space.yml` `skills:` | that space's directory |
    | A package (to decide: below) | `package.yml` `skills:` | user, while the package is installed |
    | By hand | `psm add <addr>` | user, this host; recorded, so it can be listed and removed |
@@ -73,7 +73,15 @@ psm's docs.
 `psm adopt <addr> <source>` copies an npx skill into `<source>/skills/<name>`, removes the npx
 install and links it: the one step from "use it" to "change it".
 
-## To decide in this plan
+## Settled for this plan (2026-12-14, by the scope rule; the person may override)
+
+- **The person's list is a stack's `skills:`** (user scope is a stack's: `../../resources.md`,
+  "the scope rule"); no new file. `psm add` by hand is this host's, recorded only in psm's record.
+- **A space's skill links are ignored through `.git/info/exclude`**, which changes no tracked file.
+- **Package-attached skills are not built here** (step 5 waits for the person); `psm install
+  <source>/` stays until they are.
+
+## Was open
 
 - **Package-attached skills** (`package.yml` `skills:`): recommended, so a skill about a tool
   arrives and leaves with it (pcm-containers with pcm, pmm-images with pmm, anfs-bug-report with
