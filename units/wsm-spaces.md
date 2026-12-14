@@ -202,6 +202,8 @@ source/ws/space"; plan 01 rewords them (stack is in its job). On this Mac ovm's 
 | 02 | `02-repo-lib` | `lib/anfs/repo.sh` under `anfs src` and `wsm repo`; one clone, one URL parser; `wsm repo ssh` | core |
 | 03 | `03-skills-and-links` | `lib/anfs/skill.sh`, psm on it (`ANFS_SKILLS_CLI_VERSION`); `wsm skill install\|list\|remove`; `skills:` and `links:` in `space.yml`; agent installs re-sync spaces' skills | core |
 | 04 | `04-repo-push` | `anfs_repo_push` and one CLI helper in `repo.sh`: `anfs src push` and `wsm repo push` (names or `--all`, `-n`, a list of outcomes) | core |
+| 05 | `05-push-spec` | `wsm repo push [spec\|repository...]`: a space spec scopes the push (`cnfs/`); log only, no plan | core |
+| 06 | `06-review` | Review (2026-12-14): how spaces work today, what wsm/psm/vsm put into a space directory and whether it can reach git, where a space's `fnox.toml` goes, doc/code mismatches, decisions for the person (`06-review/review.md`) | none |
 
 01 comes first: 02 and 03 build on its ids and computed state. 02 and 03 do not depend on each
 other and can run side by side (both edit wsm and core `AGENTS.md`, in different places;
