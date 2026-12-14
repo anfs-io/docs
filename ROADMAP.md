@@ -12,7 +12,7 @@ images on targets, and hardware installs from the same image definitions.
 The master list: what is next, in the order it will be done. Tick a line when it is done. The
 table below it says what each unit is; the plans say how.
 
-### Now: chorus (2026-12-11)
+### Now (order of 2026-12-14; chorus last)
 
 **Order (with the person, 2026-12-14; replaces 2026-12-12's):**
 1. **Finish cli** (`units/cli.md`): 03 help, colour and output (in progress); `ppm/01-upgrade`; 07
