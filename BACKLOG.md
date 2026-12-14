@@ -10,31 +10,30 @@ gets a unit.
   run `ppm upgrade -n` daily; it will want the rows as `anfs_result` (kind, name, from, to,
   package), not the lines. Not built: no reader yet.
 
-- **anfs tool check over today's tools** (2026-12-14, cli/07 step 5; `anfs tool check` on every
-  package with a bin in core and stack; fixed there: the `-h` global-flags line, `config list`'s
-  flexible column, core/anfs's description). What is left, by rule:
-  - *description not quoted* (a `: ` breaks YAML, as psm's did): core anfsd, pcm, pmm, ppm, wsm;
-    stack cloud-infrastructure-manager, firstmate, git, obsidian, pikvm, remotefs, rpi-imager,
-    ruby, ssh, tailscale, ventoy, vsm. Quote each (a version bump each); a pre-commit hook could
-    run `anfs tool check --status=fail` on a changed package's package.yml rules.
-  - *settings*: core anfs, ppm, pmm (the settings.bats item below), anfs-agents reads
-    `ANFS_AGENTS_GRACE` and ships no `.env`, pcm.env names `PCM_TUNNEL_NAME` that pcm no longer
-    reads; stack chorus (`CHORUS_AGENT`, `CHORUS_NOW`, no chorus.env), cim (17 internal `CIM_*`),
-    tsm (`TSM_CACHE`, `TSM_CONFIG`: paths), ventoy (`VENTOY_REL`), remotefs (`REMOTEFS_CONFIG`).
-    A stack tool's internal switches have no exception list (`anfs_tool_not_settings` is core's):
-    decide where they go (cli/07 open question).
+- **anfs tool check over today's tools** (2026-12-14, cli/07 step 5 and 4b; `anfs tool check` on
+  every package with a bin in core, stack and anfs-dev; fixed there: the `-h` global-flags line,
+  `config list`'s flexible column, core/anfs's description, core's settings via the Internal
+  heading). What is left, by rule:
+  - *calls* (4b: a call to another tool's install or remove passes `--by`): core
+    `lib/anfs/onboard.sh` 230, 304, 315 (`tool ppm install` of the person's picks and the user
+    source's anfs); stack `vsm` 565 (`ppm install $VSM_SRC_ALIAS/vsm` under `-y`). Each is on the
+    person's behalf: pass `--by manual` explicitly, or a label (`onboard`)? Decide, then one line
+    each.
+  - *description not quoted* (now a SHOULD, a `warn`): core anfsd, pcm, pmm, ppm, wsm; stack
+    cloud-infrastructure-manager, firstmate, git, obsidian, pikvm, remotefs, rpi-imager, ruby, ssh,
+    tailscale, ventoy, vsm. Quote each when next touched.
+  - *settings*: anfs-agents (`ANFS_AGENTS_GRACE`, no .env), anfs-work (`ANFS_WORK_TMP`, no .env);
+    stack chorus (`CHORUS_AGENT`, `CHORUS_NOW`, no chorus.env), cim (17 internal `CIM_*`), tsm
+    (`TSM_CACHE`, `TSM_CONFIG`), ventoy (`VENTOY_REL`), remotefs (`REMOTEFS_CONFIG`), rpi-imager.
+    Each one: a setting line, or a `# NAME: why` line under its `.env`'s `# --- Internal ---`
+    heading.
   - *E1*: core `lib/anfs/sources.sh` has five `echo "Error: ..."` (gitsrc_add, gitsrc_remove,
     gitsrc_add_own); tests read the words of one (sources.bats 'local' is reserved).
   - *help width (H2)*: `--help` of opm 89, pikvm 94, remotefs 106, gem-local 95: their epilogue or
     settings paragraph, not wrapped at 80.
   - *command help (H1)*: `pmm run -h` 27 lines (25); `cim device define --help` 62 (60).
-  - *not cli.sh tools*: stack firstmate, rpi-imager (also no tests), ruby's bip39. Port them, or a
-    way for a package to say a bin is not a tool (cli/07 open question).
-
-- **settings.bats fails on main** (2026-12-14, found by cli/03): tests 1, 2 and 4: anfs reads
-  `ANFS_LOG_ID` and `ANFS_RECORD_HELD`, ppm `PPM_BY_WRITTEN PPM_CLAIM PPM_MISSING_BY PPM_REMOVE_RC
-  PPM_RUN_LOCK`, pmm `PMM_FILE`, none in its `.env` nor in the test's not-a-setting lists (the
-  records work, resources/05, added most). Each is internal: add it to `not_settings` with why.
+  - *not cli.sh tools*: stack firstmate, rpi-imager (also no tests), ruby's bip39. Port them, or
+    name them in `package.yml`'s `meta.scripts: [name]` (the check then skips them).
 
 - **Three core tests fail on main in a temp HOME/XDG run of `tests/all`** (2026-12-14, found by
   cli/07, core 55262f2 and after): runner.bats 7 (bare `!` test lines in log.bats 287, pins.bats

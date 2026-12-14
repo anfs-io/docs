@@ -190,12 +190,99 @@ Temp HOME with every XDG variable inside, named files and `timeout 300 bats <fil
   ventoy 34, pikvm 31, remotefs 19, vsm cli 7, tailscale tsm 31, cim `--filter
   'help|usage|unknown|option|-h'` 9: all pass. anfs-dev dev space 6, hooks 20 against it: pass.
 
-## Open questions
+## Open questions (answered 2026-12-14 by the person; built in 4b below)
 
-- A stack tool's internal switches and test hooks (chorus's `CHORUS_NOW`, cim's 17) have no home:
-  `anfs_tool_not_settings` is core's list. A `# not settings: ...` line in `<tool>.env`, or the
-  names documented, or a lib/<tool>.d hook? Left as fails (BACKLOG).
-- firstmate, rpi-imager and bip39 are not cli.sh tools: port them, or let a package mark a bin as
-  not a tool (`package.yml`?) so check leaves it out.
-- The quoted-description rule fails 16 packages whose description parses fine: keep it a MUST (a
-  `: ` breaks YAML, psm's did), or check only that it parses as one string?
+- ~~A stack tool's internal switches~~: under an "Internal" heading in its own `<tool>.env`; the
+  check recognises it, in place of core's hard-coded list.
+- ~~Not cli.sh tools~~: `meta.scripts: [name]` in package.yml marks a bin script as not a tool;
+  everything else in bin/ is one.
+- ~~Quoted description~~: MUST parse as one string under 80; quoting is a SHOULD.
+
+## 4b. Claims, and the answers (2026-12-14; core 0607601, anfs 0.11.0)
+
+Rebased onto the other agent's rename (core c61d71d: ppm 0.6.0, psm 0.5.0, anfs 0.10.2, `--by`
+and `--if-missing`) before merging; ppm and psm pass every claims rule on it, so nothing about
+them is left to note.
+
+**`anfs tool check`**, three rules (columns as before; no `rule` id: 06 has none for them):
+
+- `stack-blind`: no code but `lib/anfs/stacks.sh` compares against a caller's claim prefix:
+  `stack:` or `space:` (not `[:space:]`) on a line that compares (`==`, `!=`, `=~`, a case
+  pattern `stack:*)`, `test(`, `startswith`, `select(`, `grep`). wsm's own `space:` is its label, so
+  only `stack:` is looked for in wsm. Before the rename it caught ppm `installer.sh:145` (`case
+  ... stack:*`) and psm `:250` (`test("^stack:")`), both gone in c61d71d.
+- `calls`: each call to another tool's install or remove (`ppm`, `psm`, `anfs ppm|psm|package|
+  skill`, also through `$X/ppm` or `tool ppm`) passes `--by`. A static awk
+  (`lib/anfs/tool/calls.awk`). Quoted text with a space, which covers messages and multi-line
+  help, is left out, as are heredoc bodies and comments. A quoted word (`"$ANFS_BIN_DIR/ppm"`)
+  stays, and continued lines are joined. Over every package it finds exactly the 4 real calls,
+  and no messages (`... (ppm install core/x)`) or help text. stacks.sh calls through `"$bin"`,
+  which the awk does not see; it passes `--by "stack:$q"` anyway (its `install -y
+  "${theirs[@]}"`, the person's own, stays `manual` by design). No runtime `ANFS_CALLER`, as
+  the person decided.
+- `claims`: a tool that sources `record.sh` (by name, or a `for` loop's `record` word, comments
+  out) shows a `--by` flag row in `install --help` and `remove --help`; `skip` when it records
+  nothing.
+
+A tool's code for these is its own (bin + `lib/<tool>/`). For anfs that is `lib/anfs/`, so iso
+does not repeat anfs's rows. `lib/<tool>/` is now every file, not just `*.sh`, as settings.bats
+reads it. That cleared the survey's pcm `PCM_TUNNEL_NAME` "not read", a false positive (it is
+read in `edges/cloudflare-tunnel`).
+
+**The answers.** Description: `tag == !!str`, one line, under 80 is the fail; unquoted is a
+`warn` "(SHOULD)". `meta.scripts`: a named bin gets one `<name> tool skip` row and nothing else.
+Internal: `# --- Internal ---` (any comment line starting `Internal` after `#`, `-` and spaces), then
+`# NAME: why` lines; `anfs_tool_internal_settings` reads them, `anfs_tool_file_settings` stops
+at the heading, and an Internal name the code no longer reads fails like a stale setting. The
+`# NAME:` form (not `#NAME=`) keeps `config list` and `anfs_load_conf` blind to them, with no
+change to config.sh. `anfs_tool_not_settings` is gone: its lists moved, name for name (checked by
+diff), into anfs.env, ppm.env, pcm.env and pmm.env. The eight names settings.bats failed on
+(`ANFS_LOG_ID ANFS_RECORD_HELD PPM_BY_WRITTEN PPM_CLAIM PPM_MISSING_BY PPM_REMOVE_RC PPM_RUN_LOCK
+PMM_FILE`) went there too, so settings.bats passes 8/8. ppm 0.6.1, pcm 0.6.2 and pmm 0.3.1 were
+bumped for their `.env`. The template's `.env` ends with an empty Internal heading.
+
+**The generator.** `anfs tool new <name> --records` keeps the template's `#{{if records}}`
+blocks and drops their `#{{else}}` (marker lines only, removed before the placeholders are
+filled; without `--records` the reverse). The tool gains:
+
+- `install <item>... [--by CLAIM] [--description TEXT]` and `remove|rm <item>... [--by CLAIM]
+  [-y]` on `files.sh` and `record.sh`;
+- a record per item in `~/.local/state/<tool>/installed/<item>.yml`, with `by:` held under the
+  run lock (75 when it is taken);
+- `--by` stored as given (default `manual`; one word of record.sh's characters, else 64);
+- remove drops that claim only, and deletes the item once `anfs_record_unclaim` says nobody is
+  left (`kept   still asked for by ...` otherwise);
+- `list` with a `by` key in `--json`, and `show` with "Asked for by";
+- the README's two lines and a paragraph on claims, and 4 more template tests (12 in all).
+
+`CLI_COMMON` becomes `list install remove show`.
+
+**The skill.** "Claims: who asked" has the plan's MUST, MUST NOT, MUST (pass `--by` through
+another tool, fail-safe as the reason the check is the guard) and SHOULD (`--if-missing`). The
+Internal heading is under "Where things go", and `meta.scripts` and `--records` are in Generate
+and Check.
+
+**Survey after** (core 0607601, stack and anfs-dev main; the same packages plus anfs-dev's dev):
+444 rows, 365 ok, 27 fail, 18 warn (the unquoted descriptions, now SHOULD), 34 skip. New fails:
+`calls` on anfs (`onboard.sh:230, 304, 315`: `tool ppm install` for the person's picks and the
+user source's anfs) and vsm (`vsm:565`, `ppm install $VSM_SRC_ALIAS/vsm` under `-y`). Each is the
+person's own install, so `manual` is arguably right: either pass `--by manual` (or a label such
+as `onboard`) or accept them as exempt. Left as they are: BACKLOG. Gone: settings on anfs, ppm,
+pmm and pcm, and every description fail. Still failing: settings on anfs-agents, chorus, cim, tsm,
+ventoy, remotefs, rpi-imager and anfs-work (now a matter of an Internal heading or a line each),
+errors, help-width, command-help, and the plain scripts (firstmate, rpi-imager, bip39), which want
+porting or `meta.scripts`.
+
+Decisions (the conservative option): rows without a `rule` id; the `calls` check is static and
+name-based (a tool's own calls exempt via `self`); `claims` reads `--help` rather than the
+`cli_cmd` source; `PMM_FILE` is Internal (a per-run value, `-f`'s), not a setting; core's
+callers of `anfs_tool_read_settings` pass `<env>` (a new second argument; settings.bats and
+tool.sh are its only callers); not fixed here: onboard's and vsm's calls (which label is a
+decision) and the stack tools' settings (theirs to sort into Internal or settings).
+
+Tests (temp HOME, every XDG variable inside, `timeout 300 bats <file> </dev/null`):
+
+- core tool 10/10, settings 8/8, config 18/18, conf 17/17, registry 75/75, ppm login-shell 12/12
+  and brew 3/3, pcm edges, manifest, validate and provision, every pmm file: all pass.
+- pcm-local-env 14/15: test 2 fails, as on main (BACKLOG).
+- The generated `--records` tool's own bats 12/12, and the plain one's 8/8.
