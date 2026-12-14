@@ -43,13 +43,15 @@ gets a unit.
   287, pins.bats 70-84, report.bats 781, skill.bats 181-213, tool.bats 162-163, login-shell.bats
   105/139, wsm skills.bats 375 start a line with `! `. upgrade.bats' were fixed there (`not`).
 
-- **Detail views: loose ends** (2026-12-14, `units/cli/08-detail-views/findings.md`; not fixed
-  there, a review): core AGENTS.md's "Lists and --json" names `pcm inspect`, which does not exist
-  (it is `pcm show`, `lib/pcm/inspect.sh`), and says `Asked for by` where `ppm show` 0.7.4 says
-  `Requested by`; the tool template's `show` still prints `Asked for by:` inline; `pikvm status`
-  prints its fields with `anfs_info`, so on stderr (piped: nothing on stdout); `iso catalog show`
-  prints a second `checksum_url` value at column 0, unlabelled; `remotefs show` prints `/Users/...`
-  paths (06's A7). cli/08 would fix each on the way; any of them can go first.
+- **cim's detail views** (2026-12-14, cli/08 left it out by decision): stack cim's show, info and
+  one-object status are not on `lib/anfs/detail.sh` (`Name:` first, lists as sections, `--json`
+  from the same calls; AGENTS.md "Detail views and --json"). Move them when cim is next worked on;
+  its tests leak ssh-agents (below), so run only the files it changes, with care.
+
+- **anfs tool check's detail-json and detail-text always skip** (2026-12-14, cli/08): the check's
+  HOME is empty, so no tool has a list row to show. A fixture per tool (a package, a container, a
+  machine definition in the temp HOME) would let the rows run; until then the registry test and
+  each tool's own show tests hold the rule.
 
 - **anfs tool check over today's tools** (2026-12-14, cli/07 step 5 and 4b; `anfs tool check` on
   every package with a bin in core, stack and anfs-dev; fixed there: the `-h` global-flags line,

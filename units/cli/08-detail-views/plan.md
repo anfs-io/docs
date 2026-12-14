@@ -1,12 +1,12 @@
 ---
-status: in progress
+status: done
 objective: Every detail view (show, info, a one-object status) prints through one library, by ppm show's rules, with --json from the same calls; the generator and anfs tool check hold new tools to it
 ---
 
 # 08 — Detail views
 
 Draft from `findings.md` (2026-12-14). The person decided the open questions the same day
-("Decided", below); in progress.
+("Decided", below); done the same day (log.md).
 
 ## Context — read these first
 
