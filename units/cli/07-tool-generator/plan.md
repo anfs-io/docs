@@ -64,6 +64,12 @@ The anfs-dev space asks for it (`space.yml` `skills:`).
   differs from install.
 - **`anfs tool check`:** a tool that sources record.sh declares `--by` on its install and remove
   commands; no tool's code (outside anfs's stacks) matches a claim prefix such as `stack:`.
+- **`anfs tool check`, also:** a tool's code that calls another tool's install or remove (`ppm
+  install`, `psm install`, ...) passes `--by` (a static grep; added 2026-12-14). Forgetting it is
+  fail-safe (the install is recorded `manual`, never removed unasked), so this check at write time
+  is the guard. A runtime one (cli.sh exporting `ANFS_CALLER` to children, `--by` then required) was
+  considered and declined as over-engineering for a handful of call sites; revisit if mislabelled
+  `manual` leftovers turn up or tools call each other widely.
 - **The generator:** a tool generated with `--records` (or the template's install/remove, if it has
   them) comes with `--by` and record.sh wired.
 
