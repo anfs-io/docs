@@ -1,6 +1,6 @@
 ---
 objective: Onboarding is redone on what the toolkit is now: a newcomer is taken from a fresh machine to a working one by ordinary commands, asked only for what is missing, in the CLI's own look
-status: draft 2026-12-12; starts after units/cli.md 03 (help and colour), 04 (summary and next) and 05 (-i), and machines/02's plans (clean VMs to test on; ROADMAP order)
+status: design decided 2026-12-14 (below); the prototype is built once cli/03 lands; tried on clean VMs alongside pmm (ROADMAP order 3)
 ---
 
 # Plan 06: onboarding, revisited
@@ -25,7 +25,45 @@ from today, not from them.
 - **`-i` is built** (plan 01); `units/cli.md` 05 reviews it at a terminal.
 - **`git account` and `ssh-key`** are commands (plan 03a).
 
-## To decide when it starts
+## The design (the person, 2026-12-14)
+
+Onboarding is an **orchestrator** over components, and **collecting answers is separate from
+acting on them**. The person wants to design and test the flow (`-i` and the guided workflow)
+without anything being done to the machine.
+
+1. **Components are packages' steps, as now** (`onboard:` in package.yml: stack/git's `identity`,
+   `github`, `publish`; stack/ssh's key; anfs's `packages` and `repo`; ordering by `after`/
+   `before`). Each step **declares its questions** instead of hiding them in its code: per
+   question a name, a type (`input`, `confirm`, `select`, `multi`), its choices (a list, or a
+   command that prints them: vsm offers the backends its installed plugins provide, 1Password and
+   Bitwarden), a default (or a command that finds one: git's existing name), and a check. The flag
+   list (`options:`) is derived from the questions, not written twice.
+2. **Collect, then apply.** `anfs onboard --collect [-o answers.yml]` asks every question of the
+   steps in play and acts on nothing; `anfs onboard --answers answers.yml` applies them (asking
+   only what the file lacks, with `-i`). A preseed / cloud-init user-data for a person. It makes
+   the flow testable here with no side effects, and VM runs unattended (the same file each time).
+   A step's "look at the machine first" still decides what it asks: an answered or already-done
+   step is skipped.
+3. **Onboarding stacks are profiles**: `stacks/onboard-minimal` (git identity, the toolkit) to
+   `stacks/onboard-full` (git, GitHub, ssh key, vsm, the user repo, ...). A profile picks the
+   packages, and so the steps, in play. The first question is the profile (a `select`).
+4. **A component's own choices**: vsm's step asks which password managers the person has (`multi`);
+   only those picked are configured. Secrets steps wait for Bitwarden (ROADMAP order 4).
+5. **gum is the front end** (Charm's: `gum choose`, `--no-limit` for multi, `gum filter` for long
+   lists, `gum input`, `gum confirm`), declared in core/anfs's package.yml (`brew: [gum]`), never
+   installed by hand. cli.sh's `-i` uses it too, so every tool's prompts get the same pickers.
+   Without gum, or without a terminal, cli.sh's plain prompts; with no terminal `-i` still exits 77
+   and `--answers` is the unattended way. huh (Charm's Go forms library) is the later option if
+   onboarding grows into a forms app.
+
+### The prototype (first, once cli/03 has landed)
+
+`--collect` with declared questions for a few real steps (the profile, packages, repo, git
+identity, ssh key, vsm's backends) and two profiles; gum wired into cli.sh's `-i`. The person runs
+it at a terminal on this Mac: it writes only the answers file. Then `--answers` on a VM from the
+`clean` snapshot.
+
+## To decide when it starts (2026-12-12; 1, 2 and 4 are largely answered by the design above)
 
 1. Is plan 02's manifest runner (`setup:` lists, the record, offboarding as its reverse) still the
    shape, or do the steps become one guided command (`anfs setup`) that calls the tools?
