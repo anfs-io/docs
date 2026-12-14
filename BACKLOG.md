@@ -15,9 +15,25 @@ gets a unit.
   remove -y stack/op` (that order keeps the casks). opm's sshd drop-in keeps its name
   (`50-ppm-op.conf`) and `PPM_OP_SKIP_SSHD` its own.
 
-- **ppm upgrade wants --json for anfsd** (2026-12-14, ppm/01-upgrade): the plan's "later" has anfsd
-  run `ppm upgrade -n` daily; it will want the rows as `anfs_result` (kind, name, from, to,
-  package), not the lines. Not built: no reader yet.
+- **Done** (ppm/02-software, ppm 0.8.0): ~~ppm upgrade wants --json for anfsd~~: `ppm upgrade -n
+  --json` is `{"packages": [...], "software": [...]}`, the rows of `ppm list` and `ppm software
+  list`; anfsd's daily check can read it (or `ppm software list --status=outdated --json`).
+
+- **anfs-ui: a Software kind** (2026-12-14, ppm/02-software): `ppm software list --json` is ready
+  for the ui, but a kind is a `Kind.new` with every status's meaning (`containers/ui/lib/anfs/
+  kinds.rb`, held by kinds_spec to core AGENTS.md's keys table), not one line: not added. Its
+  first column is not `source/name` (`sourced: false`), `packages` is a list (tags), statuses
+  current/outdated/missing/pinned/unknown. `ppm list`'s new `latest` key is not in the Packages
+  kind's columns either.
+
+- **herdr's upgrade_check could say it is current** (2026-12-14, ppm/02-software): `ppm software
+  list` takes an `upgrade_check` line whose `<from>` is its `<to>` as `current`; herdr prints
+  nothing when current, so its row is `stack/herdr current` with no version. Printing `herdr-core
+  <have> <have>` would show the version (stack, herdr's install.sh).
+
+- **runner.bats' bare `!` check fails on main** (2026-12-14, seen in ppm/02-software): log.bats
+  287, pins.bats 70-84, report.bats 781, skill.bats 181-213, tool.bats 162-163, login-shell.bats
+  105/139, wsm skills.bats 375 start a line with `! `. upgrade.bats' were fixed there (`not`).
 
 - **Detail views: loose ends** (2026-12-14, `units/cli/08-detail-views/findings.md`; not fixed
   there, a review): core AGENTS.md's "Lists and --json" names `pcm inspect`, which does not exist
