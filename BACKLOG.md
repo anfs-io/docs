@@ -6,12 +6,6 @@ gets a unit.
 
 ## Toolkit
 
-- **ppm upgrade: mise and yq themselves are not upgraded** (2026-12-14, found by ppm/01-upgrade):
-  core's install.sh brews them as ppm's own components, and no package declares them, so `ppm
-  upgrade` leaves them (mise said 2026.12.7 is out while 2026.9.7 runs). Declare them in
-  core/ppm's (or core/anfs's) `brew:` so ppm upgrade covers them, or let `anfs upgrade` (later)
-  do it.
-
 - **ppm upgrade wants --json for anfsd** (2026-12-14, ppm/01-upgrade): the plan's "later" has anfsd
   run `ppm upgrade -n` daily; it will want the rows as `anfs_result` (kind, name, from, to,
   package), not the lines. Not built: no reader yet.
