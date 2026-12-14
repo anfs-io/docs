@@ -17,13 +17,22 @@ gets a unit.
   PPM_RUN_LOCK`, pmm `PMM_FILE`, none in its `.env` nor in the test's not-a-setting lists (the
   records work, resources/05, added most). Each is internal: add it to `not_settings` with why.
 
+- **pmm `image-validate.bats` 2 fails on main** (2026-12-14, found by cli/03 phase 3): "iso: an
+  id per declared arch..." expects `iso.arm64: the catalog entry 'loose' pins no sha256` and pmm
+  validate no longer says it. Not looked into.
+
+- **pcm `edges.bats` 8-13 fail on main** (2026-12-14, found by cli/03 phase 3, with
+  `ANFS_TESTS_PMM_PCM=1`): the cloudflare-tunnel tests. Not looked into.
+
+- **Help rows one column too wide** (2026-12-14, cli/03 phase 4): a list's `--help` has the
+  library's `[PATTERN]…  Only rows whose <key> matches one of these globs (node*)` row at 81-82
+  columns when the first key is long (anfs list, psm list, pcm ps, vsm status, every `config list`);
+  `ppm install --help`'s `<PACKAGE-SPEC>…` row is 81. Not looked into (the label column, or how
+  the wrap counts `…`). `cim device define --help` is 61 lines (limit 60).
+
 - **stack ventoy.bats 3 and 4 fail on main** (2026-12-14, found by cli/03, with core's lib before
   and after it): `ventoy ls --json` rows no longer match the expected objects (`"iso":null,...`,
   `"iso":"local/arch","status":"not on disk",...`); iso's list keys moved under it.
-
-- **chorus's `list` summary ends in a colon** (2026-12-14, found by cli/03): its first line is
-  "Chorus documents (*.md with frontmatter) in a directory (default .), or one file:", so every
-  command list shows a dangling colon. A summary's first line stands alone.
 
 - **ppm: a resource handler's seed counts as installed** (resources/04 gap 4, what 05-records left):
   `meta_add_resource` writes a tracker with no `version` before the install writes the real one.

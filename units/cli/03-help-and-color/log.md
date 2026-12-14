@@ -8,13 +8,10 @@ started_at: "2026-12-14"
 
 ## Where it stopped
 
-Phases 0, 1 and 2 are merged (core, stack). Phase 5 is partly done: core AGENTS.md describes what
-landed (help levels, errors, -v, colour, lists that fit, an action's output, anfs_run). **Not
-started**: phase 3 (pcm and pmm: manuals into `help <topic>`, podman compose and the build log
-through `anfs_run`, fewer default list columns), phase 4 (anfs, psm, wsm, iso; stack's vsm, chorus,
-ovm, ventoy, tsm, cim), the rest of phase 5 (the rules marked for `anfs tool check` listed for
-cli/07; stack AGENTS.md naming ppm the reference). The next session starts at phase 3 from core
-main; nothing is half-merged and no worktree is left.
+Every phase is in: 0-2 (earlier sessions), 3 (pcm, pmm), the colour and quiet batch, 4 (anfs, psm,
+wsm, iso; stack's vsm, chorus, ovm, ventoy, tsm, cim), the classic help's removal and 5 (docs).
+Merged to core and stack main; no worktree is left. Status `done`, not `verified`: the named test
+files pass but for failures that are on main too (each listed below, all in BACKLOG).
 
 ## Phase 0 — trustworthy ppm tests
 
@@ -157,20 +154,188 @@ Expectations changed, and why:
 - manifest.bats 16: the invalid package's line is `failed  invalid package.yml`, and its errors
   are a `note stack/bad: ERROR: ...`, not the `[stack/bad] ERROR:` stderr line.
 
+## Phase 3 — pcm and pmm
+
+- core `4f6edbd` pcm 0.6.0, pmm 0.3.0.
+- pcm: the manual is in `pcm help <topic>` (new `lib/pcm/topics.sh`: services, manifest,
+  dependencies, ingress, one-offs, configuration, validation); `--help` ends in one line pointing
+  there. `CLI_DESCRIPTION`, `CLI_COMMON="list up down logs show"`, examples. `list`'s FROM is
+  `--json` only. `up`/`down`: podman compose (and the podman machine's init/start/stop/set) run
+  through `anfs_run`; a line per service and dependency (`started`, `running`, `stopped`,
+  `failed`), a summary, `next: pcm logs <svc> -f` or `next: pcm up -v <failed>`; the no-service
+  case is `service 'x' not found` + `next: pcm list`. Hints in parentheses → `next:` lines
+  (sources, logs, provision, run, box, validate).
+- pmm: `lib/pmm/topics.sh` (machines, projects, definition, networks, images, provisioners,
+  builds); `CLI_DESCRIPTION`, `CLI_COMMON="list up down shell run image"`. `image list`: IMAGE
+  STATUS ARCH BUILT HELD by default, `key disk backend user sshkey tested` `--json` only (the
+  row's fields reordered to match). `image build`: `Building <id> (<arch>): <key>`, a line per
+  step with its time; a failed step prints its exit and the last 10 lines; the installer's
+  progress tail only with `-v` (on a terminal a one-line `installing, Nm` otherwise).
+- core AGENTS.md: pcm list FROM, pmm image list keys, the `help <topic>` references, topics.sh.
+
+Tests (temp HOME, `ANFS_TESTS_PMM_PCM=1`): pcm box 13, ingress 15, logs 8, machine 10,
+privileges 8, provision 13, remove 3, run 24 (3 new: up's lines, the run log and `-v`, a failure,
+down's line), sources 18, validate 10; pmm holds 8, image-build 11, image-sources 14, machine 16,
+media 7, network 11, project 13, provision 14, qemu 8, sources 7, tart 4, template 5; registry 75.
+All pass. On main too, not caused here: pcm `edges.bats` 8-13 (cloudflare-tunnel), `manifest.bats`
+20, `toolkit.bats` 3 (BACKLOG); pmm `image-validate.bats` 2 (BACKLOG, added).
+
+Expectations changed: box, logs, remove, run (the up/down lines, `next:`), sources (FROM is
+`--json`'s); pmm holds (the `--json` key order), image-build (the step lines), image-sources,
+machine, project, provision (`next:` lines).
+
+## Colour and quiet (units/cli.md, "Colour and quiet")
+
+- core `032ed15` anfs 0.8.0, ppm 0.4.1; stack `2b248e1` cim 0.3.3 (its help test).
+- log.sh `anfs_color_on [fd]`: off with `NO_COLOR` (any value) or `CLICOLOR=0`; on, through a
+  pipe too, with `CLICOLOR_FORCE` or `FORCE_COLOR` non-empty and not `0`; else a terminal.
+  `--color=auto|always|never` (or `--color WHEN` before the command) sets those variables,
+  exported, so it beats the environment and reaches a child. Only SGR 30-37, bold, dim.
+  `ANFS_COLOR` is gone, no alias. Help documents `--color <WHEN>`; the globals line is `-d -v -q
+  -y -i --json --color --trace`.
+- `-q, --quiet` before or after the command (a command's own `-q` wins): `ANFS_QUIET`, exported.
+  `anfs_info`, `anfs_item` (a failed item still prints), `anfs_summary`, `anfs_next` and (phase 4)
+  `anfs_note` say nothing; errors, warnings and data print; it answers no question. ppm's
+  "Installing" line and its package notes follow it.
+- `ANFS_COLOR` was only in core's lib, tests and AGENTS.md and stack's cim.bats: not in core's
+  ui container (`app/view.rb`, `bin/dev`), `anfs-shell.sh`, chorus's tests or anfs-dev's dev
+  tests on main. Nothing to rename there.
+
+Tests added: log.bats (the colour variables, each way; `-q` silences info/item/summary/next and
+keeps a failed item, warnings, errors), registry.bats (`-q` before and after the command, `-q`
+answers no question, `--color=always|never` against the environment, `--color` in help),
+table.bats (sources log.sh so the colour rules are the library's). Results: log 27, table 23,
+registry 77, ppm layered-deps 17, messages 2, list 12 pass; settings.bats 1, 2, 4 fail as on main.
+
+## Phase 4 — the other tools
+
+- core `d8779cf` anfs 0.9.0, psm 0.4.0, wsm 0.16.0, pcm 0.6.1; stack `e9d421a` vsm 0.5.0, chorus
+  0.3.0, ovm (obsidian) 0.9.0, ventoy 0.4.0, tsm (tailscale) 0.2.0, cim 0.4.0.
+- Every tool: `CLI_DESCRIPTION`, `CLI_COMMON`; the manual (`cli_help_epilogue`) into topics, a
+  one-line pointer left (wsm: spaces, install, repositories, move, query; psm: addresses,
+  records, live, harnesses; chorus: projects, documents; ovm: vaults, plugins, tasks; ventoy:
+  disk, pikvm, store; tsm: join, environment; cim: sites); hints in parentheses → `next:`
+  (anfs_die_next / anfs_fail_next) where the hint is one command.
+- anfs: `anfs install <stack>` runs each tool with `-q` and prints a line per resource
+  (`installed`, `present`, `partial`, `failed`, `started`, `cloned`) and a summary (`Installed X: N
+  resources`, or `Installed k of n` + `next: anfs install -v X`); the `== <tool> ...` banners are
+  gone. `anfs src install` the same, a line per tool.
+- **`anfs_warn` says `<tool>: warning: <msg>`** (the person's answer): `warning:` yellow, the tool
+  name plain. New `anfs_note` for what a tool is doing (no `warning:`, `-q` leaves it out): pcm's
+  "starting the podman machine", "starting X (required by Y)", provision's lines, implode's and
+  remove's "removing", run's "kept".
+- wsm `repo list`: URL `--json`/`--columns` only. psm `list` empty: `no skills installed` + `next:
+  psm ls --all`. iso: `ANFS_TABLE_FLEX=FILE`. chorus `brief`: wrapped at the terminal's width (80
+  at most) with a hanging indent on a terminal, as it was through a pipe (hooks); `list`'s
+  summary no longer ends in a colon (BACKLOG item removed). tsm: paths as `~` in messages and
+  show/info. cim: the no-site errors shortened, `next:` lines.
+- The bare help's footer keeps to 80: `topics: <tool> help topics` goes on its own line when the
+  line would not fit (chorus, ventoy).
+- **`CLI_HELP_STYLE=classic` is removed** (the person's answer), and `cli_help`'s classic body,
+  `cli_help_commands` and its helpers. registry.bats 19-21 (classic) are gone, their checks that
+  still mean something folded into "sections: the only help"; 22 and the classic half of 58 and of
+  the `cli_section` test are dropped.
+
+Sizes, 80 columns, temp HOME (lines / widest; limits: bare 15, `-h` 40, `--help` 80; a command's
+`-h` 25, `--help` 60). Before = main before this phase (after phase 1 for these tools):
+
+| tool | bare | `-h` | `--help` before | `--help` after |
+| --- | --- | --- | --- | --- |
+| anfs | 9/79 → 11/76 | 32/79 → 32/79 | 53/89 | 54/80 |
+| iso | 7/73 → 10/79 | 18/76 → 18/76 | 33/79 | 33/79 |
+| psm | 9/77 → 10/78 | 21/79 → 22/79 | 57/80 | 44/79 |
+| wsm | 8/77 → 12/77 | 25/80 → 26/80 | 93/102 | 54/79 |
+| vsm | 8/78 → 10/74 | 17/78 → 17/78 | 40/87 | 41/80 |
+| chorus | 7/81 → 14/79 | 18/80 → 19/80 | 51/96 | 42/80 |
+| ovm | 8/77 → 13/80 | 31/80 → 32/80 | 76/99 | 53/80 |
+| ventoy | 7/81 → 11/72 | 15/78 → 16/78 | 56/102 | 38/79 |
+| tsm | 7/74 → 10/80 | 17/80 → 18/80 | 55/84 | 42/79 |
+| cim | 8/81 → 11/76 | 23/76 → 24/76 | 59/97 | 47/80 |
+| pcm (phase 3) | 9/78 → 11/79 | 31/80 → 31/80 | 168/113 | 59/79 |
+| pmm (phase 3) | 9/80 → 12/76 | 32/80 → 33/80 | 216/117 | 62/80 |
+| ppm (phase 2) | | | | 43/80 |
+
+`bogus` is 2 lines in every tool. pcm/pmm's after includes the colour batch's two global rows.
+Topics (no limit) all fit 80: wsm spaces 33, install 29, move 31; ovm tasks 37; ventoy disk 29;
+tsm join 20; cim sites 15; pcm services 25, dependencies 28; pmm images 59, definition 46.
+
+Command help: every `<cmd> --help` of these 13 tools is ≤ 60 lines but `cim device define`
+(61/80). 81-82 wide still: the list flags row `[PATTERN]…  Only rows whose <name> matches one of
+these globs (node*)` in every list's `--help` (the library's row, one column too long with a long
+first key), `ppm install --help`'s `<PACKAGE-SPEC>…` row, `cim site new --help`'s example (cut to
+fit: 84 → 80). Open (BACKLOG).
+
+Tests (named files, temp HOME, stack with `ANFS_TEST_LIB` = the worktree's lib): core anfs
+registry 74, log 28, table 23, config 17, isolation 9, events 32, interaction 10, report,
+onboard, push 10, stacks 38, system 8, cd, rpc, work, callbacks 19, bash, iso 35; every ppm file
+(17); psm skills 26; every wsm file (coordinator, events, ids 8, install, lease, links,
+listen-idle, listen, manage 36, move, skills); pcm run, sources, box, logs, provision, remove,
+machine, validate, privileges, ingress; pmm machine, project, sources, network, holds. stack:
+every vsm, chorus, obsidian file, ventoy, tsm 31, ruby, claude, herdr, op, opencode, ssh; cim.bats
+`--filter 'help|usage|unknown|option|-h|site|names'` (52). anfs-dev dev hooks 20, work 24, space 6
+against the new core. All pass but, on main too (checked):
+
+- core `settings.bats` 1, 2, 4 (internal switches; 3 was `PCM_ITEMS`, phase 3's, fixed here);
+  `iso.bats` 29 (SIZE `18B`). BACKLOG.
+- stack `ventoy.bats` 3, 4 (`ventoy ls --json` rows). BACKLOG.
+- stack cim.bats: 32 of the 52 filtered fail on macOS (`cim: ip is required (iproute2)`, `stat
+  -c`): the suite is Linux-only (BACKLOG). The same set fails on main; test 1 (help) failed on
+  main and passes now.
+
+Expectations changed, and why:
+
+- `warning:` (anfs_warn): core log.bats 2, 17, 18 and the colour test (`demo: warning: ...`,
+  `warning:` yellow, not the name); config.bats 9; push.bats 1; callbacks.bats 8; wsm ids.bats 7
+  (twice). stack and anfs-dev: none matched a warning's words.
+- `-q` children: stacks.bats (every `<tool> install/up/repo install` line is `<tool> -q ...`; the
+  stubs skip `-q`; the migration test's direct calls are unchanged); system.bats 1, 4, 7, 8.
+  New: the per-resource lines and the summary in "install: the tools in kind order".
+- `next:` lines: wsm ids.bats 2, vsm secret.bats 4, cim.bats 7 and 22 (and 518, 628 before).
+- Topics: chorus.bats 12, obsidian docs.bats 23 and vaults.bats 14, ventoy.bats 1, cim.bats 2
+  read the text where it now is (`<tool> help <topic>`).
+- wsm manage.bats 10: the URL is `--json`/`--columns`'s.
+- cim.bats 1: stale since phase 1 (group `-h`'s pointer, examples and list flags are `--help`'s).
+- registry.bats: the classic tests (above); log.bats: new `anfs_note` test.
+
+## Phase 5 — docs
+
+- core AGENTS.md: `anfs_warn`'s `warning:`, `anfs_note`, no other help style (with phase 4);
+  `-q`, `--color` and the colour variables (with the colour batch); pcm/pmm topics (phase 3).
+- stack AGENTS.md: core's ppm is the model, not ventoy.
+- The rules for `anfs tool check` (cli/07), from review.md's **[check]** marks, with how each is
+  checked here and what cli/07 can reuse:
+  - **H1** bare ≠ `-h` ≠ `--help`; bare ≤ 15, `-h` ≤ 40, `--help` ≤ 80 lines. registry.bats
+    "levels" tests; the size script used for this log (temp HOME, `COLUMNS=80`, per level).
+  - **H2** every help line ≤ 80 columns at 80. Walk `__complete` for every command and group,
+    `--help` each, count visible characters (the 82-wide list-flags row above would fail it).
+  - **H3** help reads no network, changes nothing, < 200 ms: `cli_wants_help` before any pull
+    (pcm, pmm); time it with no network.
+  - **H8** unknown command ≤ 3 lines, never the help, `next: <tool> -h`. registry.bats 18.
+  - **A1** an action ≤ 1 + one per thing + 3 lines (+ one per warning), against the generator's
+    fixture: ppm install (layered-deps), pcm up (run.bats), anfs install (stacks.bats) model it.
+  - **L1** a typical row's default columns fit 80; long values `--json`/`--columns` only (pcm
+    FROM, pmm image keys, wsm URL, ppm list's).
+  - **E1** an error is one stderr line through anfs_die/anfs_fail, no `Error:`: grep for `echo
+    "Error` and `echo ".*" >&2` in a tool.
+  - **C1** colour only on a terminal (now: the standard variables and `--color`): no escape codes
+    piped; registry/log/table tests.
+
 ## Questions and decisions taken
 
-- **`CLI_HELP_STYLE=classic` is kept** as a way back while phases 3 and 4 check each tool;
-  registry.bats tests it. Remove it (and `cli_help`'s classic body) once every tool is checked?
-- **`anfs_warn` does not say `warning:`** (the review's library list has it): it would change the
-  words of every warning in every tool and many tests' expectations across three repos. Only the
-  colour (yellow tool name, red for errors) is in. Decide in phase 4, or keep.
-- **ppm install prints no `next:` on success**: ppm cannot know a package's use command (the
-  review's `next: pcm list`). A package.yml key (`next:`) would give it; not invented here.
+- **`CLI_HELP_STYLE=classic`**: kept while phases 3 and 4 checked each tool; the person: remove
+  it once they are in. Removed in phase 4.
+- **`anfs_warn` says `warning:`** (the person's answer): done in phase 4. Progress lines that went
+  through anfs_warn are `anfs_note` now (no `warning:`, quiet with `-q`).
+- **ppm install prints no `next:` on success**: ppm cannot know a package's use command. The
+  person: no `next:` key in package.yml.
 - **ppm list, piped, is the default too** (what is installed): L5 is about a person's lists and
   pipes are a person's; `--json` stays every package for the tools that read it (review's rule).
   A completion cache written by a default run now holds only installed rows (values for
   `--status=`); install's completion is file names and is not affected.
-- **A hook that fails still writes the tracker**, as before; only the line now says `failed`. A
-  `-v` run shows a child's output live, before its package's line (not under it).
-- `--color` is not added (D6: no).
+- **A hook that fails still writes the tracker**, as before; only the line now says `failed` (the
+  person: not here; BACKLOG). A `-v` run shows a child's output live, before its package's line.
+- `--color` was not added (D6), then was: units/cli.md "Colour and quiet" replaced D6.
 - `ppm file`'s usage errors stay exit 1 (now on stderr, with the tool's name).
+- **Open**: the list-flags row is 81-82 wide in a list's `--help` (the library's `[PATTERN]…`
+  row); `cim device define --help` is 61 lines; anfs's own stack-install lines name each
+  resource's kind in the singular (`package`, `container`) as the fact. BACKLOG has the first two.
