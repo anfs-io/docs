@@ -1199,3 +1199,14 @@ Recent failures in the log (~/.local/state/anfs/anfs.log):
   under the bats temp dir) start `ssh-agent -a` and never kill it; three runs left 15 orphans
   (reparented to launchd) and kept the cli/03 agent's task looking alive for 2 h after it finished.
   Fix: each test's teardown kills its agent (`SSH_AGENT_PID`, or `ssh-agent -k`).
+
+- **ppm restores stale backups on remove** (found 2026-12-14, `ppm remove stack/op`): it "restored
+  your original" `~/.config/zsh/op.zsh` and `~/.config/zsh/ssh/op.zsh`, which were dangling links
+  into the pre-anfs `~/.local/share/ppm/pde-ppm/` (backed up 2026-09-23). A backup that is a
+  dangling link (or a link into a source that no longer exists) should be dropped, not restored,
+  with a note. Removed by hand.
+- **psm's removal callback notes every gone package** (same run): `core/psm: stack/op is gone, so
+  its agent is unknown; unlink its skills with: psm agents rm <agent>`, though op never declared
+  `meta.agent`. When the package.yml is gone, psm should compare its recorded agents with the
+  installed packages that still declare them, and say something only when an agent is left
+  without a package.
