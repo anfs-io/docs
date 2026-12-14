@@ -16,7 +16,7 @@ table below it says what each unit is; the plans say how.
 
 **Order (with the person, 2026-12-14; replaces 2026-12-12's):**
 1. **Finish cli** (`units/cli.md`): 03 help, colour and output (in progress); `ppm/01-upgrade`; 07
-   the tool generator, `anfs tool check` and the skill; 05 interactive. (herdr on the laptop, the
+   the tool generator, `anfs tool check` and the skill (done 2026-12-14); 05 interactive. (herdr on the laptop, the
    old step 2, is done.)
 2. **pmm, by agents** (`units/machines.md`): 04's open commands, profiles as YAML, the machine file
    in Compose's terms, cloud-init, agents driving machines, `space.yml` stanzas, `ppm vm` retired;

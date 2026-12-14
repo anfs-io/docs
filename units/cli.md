@@ -47,7 +47,7 @@ Depends on: nothing. Runs as its own job beside `dev-source/01-move`, once `anfs
 Order (with the person, 2026-12-12): 03, 04, 05 before onboarding is looked at again
 (`units/setup.md`, plan 06).
 
-8. `07-tool-generator` (ready 2026-12-14) — `anfs tool new`, `anfs tool check`, the anfs-tool skill.
+8. `07-tool-generator` (done 2026-12-14) — `anfs tool new`, `anfs tool check`, the anfs-tool skill.
 
 ## Decided (the person, 2026-12-14)
 

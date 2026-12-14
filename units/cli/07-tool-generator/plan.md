@@ -1,5 +1,5 @@
 ---
-status: ready
+status: done
 objective: `anfs tool new` writes a conforming tool that installs and passes its tests at once; `anfs tool check` tests the mechanical rules; the anfs-tool skill says the rest
 ---
 
