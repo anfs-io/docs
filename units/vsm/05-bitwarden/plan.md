@@ -78,6 +78,11 @@ holds on it (e.g. dev and ops).
 4. For the CLI: Account settings → Security → Keys → **API key**: note `client_id` and
    `client_secret` in 1Password (lets `bw login --apikey` run without the browser).
 
+**Done by the person, 2026-12-14:** account; shared vault `rjayroach` (Free); shared folder
+`rjayroach-dev` with a Secure note `test`; the API key (`client_id`, `client_secret`) noted.
+Step 3 (Secrets Manager, a machine account) not done. Where the master password and the API key
+are kept in 1Password (item names) to confirm before the plan starts; never read by an agent.
+
 ## Open questions (TBD: deferred by the person, 2026-12-12, until this plan starts)
 
 1. TBD: vault = collection (`bw`) or project (`bws`), or both by `purpose` (dev in collections, ops
