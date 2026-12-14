@@ -6,6 +6,18 @@ gets a unit.
 
 ## Toolkit
 
+- **pcm/anfs tests failing on main before machines/03** (2026-12-14, core 7473942, seen again at
+  c2ab284): `packages/pcm/tests/manifest.bats` 20 ("machine resize: running containers and no
+  terminal, without -y: nothing done") expects 1 and gets another status; `toolkit.bats` 3
+  ("macOS: compose runs with the grant's token in its environment") runs `compose_run a/ui`, which
+  exits 127 (command not found: the `showenv` RUNNER, or varlock, is not there under the test);
+  `packages/anfs/tests/pcm-local-env.bats` 2 runs `cmd_list` directly rather than `cli_call list`,
+  and fails. pcm's suites are off by default (ANFS_TESTS_PMM_PCM), so nobody saw them.
+
+- **pcm's run, logs and provision say an unknown service is 64** (`cli_usage_err`), where every
+  other pcm command and pmm say 1 (`service 'x' not found`, machines/03). Left for
+  machines/04-cli-open, which owns those rows.
+
 - **Rename the `stack` source** (anfs-io/stack): with `stacks/` a resource, `stack/ruby` and
   `stacks/` read alike. Later; live with it until then (2026-10-19).
 

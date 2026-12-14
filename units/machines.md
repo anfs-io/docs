@@ -35,6 +35,7 @@ reboot test (remote-agents/01) in a macOS VM.
    container` retired; agents driving machines.
 3. `03-cli-parity` (ready, 2026-12-14) — pcm and pmm share every command whose meaning is the same:
    `list`/`ps`, `snapshot` as a group in both, flags, columns and `from`.
+   Built (core c2ab284, pcm 0.5.0, pmm 0.2.1); three questions open in its log.
 4. `04-cli-open` (draft) — the five commands still to decide: `logs`, `run`, `provision`, `init`,
    `network`.
 5. `05-push` (draft) — exploring push and the repositories it might go to.
