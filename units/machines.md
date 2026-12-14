@@ -38,7 +38,9 @@ reboot test (remote-agents/01) in a macOS VM.
    Built (core c2ab284, pcm 0.5.0, pmm 0.2.1); three questions open in its log.
 4. `04-cli-open` (draft) — the five commands still to decide: `logs`, `run`, `provision`, `init`,
    `network`.
-5. `05-push` (draft) — exploring push and the repositories it might go to.
+5. `05-push` (decided 2026-12-14) — option C: `pmm image push|pull` (oras; tart push) and `pcm
+   push|pull` to OCI registries; a cloud's image store is pdm's `publish`. pcm's side can be
+   planned any time; pmm's after cloud-init.
 
 Later, from 02 and the resources review: profiles as pmm's YAML settings (`profiles.yml` shipped,
 `profiles.local.yml` beside it); the machine file's format (Compose's key names, `extends:`,

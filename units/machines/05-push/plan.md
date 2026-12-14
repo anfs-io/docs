@@ -1,5 +1,5 @@
 ---
-status: review
+status: decided
 objective: Where pushing images lives, and to which kinds of repository, for pmm and pcm
 ---
 
@@ -28,3 +28,19 @@ deployment).
 
 A table of repositories against these questions, a recommendation among A, B and C (or another),
 and the commands it implies (`pmm image push`, `pcm push`). No code.
+
+## Decided (the person, 2026-12-14)
+
+All six of `findings.md`'s decisions, as recommended:
+
+1. **Option C, reconciled with pdm.** Registries are pmm's and pcm's. A cloud's image store is
+   pdm's `publish`, with one provider per cloud in its package, Proxmox first. `deploy.md` is
+   changed: a registry is not a target.
+2. **oras is pmm's client for qcow2** (a new dependency of core/pmm).
+3. **Credentials:** a one-time `podman login`/`tart login` now; a `docker-credential-fnox` helper
+   from stack/fnox later, when an agent or a second registry needs it.
+4. **Defaults:** `PMM_IMAGE_REGISTRY` and `PCM_REGISTRY`, tagged `<arch>-<build key>` plus
+   `latest`.
+5. **The anfs media types** (`application/vnd.anfs.pmm.*`) are written into core AGENTS.md.
+6. **Order:** `pmm image push|pull` after cloud-init (a pulled image needs keys at first boot);
+   `pcm push|pull` and a local `registry:2` service any time.

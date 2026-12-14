@@ -33,8 +33,11 @@ deployments/web/
 ## Decisions
 
 - **A tool of its own, not a pmm command.** Building is local and cached by content; deploying
-  needs credentials, remote state and a different failure model. Container images need the same
-  thing (a registry is a target), so it cannot belong to pmm or to pcm.
+  needs credentials, remote state and a different failure model. A cloud's image store (an AMI, a
+  Proxmox template) is a target, so publishing there cannot belong to pmm or to pcm. **A registry
+  is not a target** (changed 2026-12-14, machines/05-push): pushing to and pulling from an OCI
+  registry is pmm's and pcm's (`pmm image push|pull`, `pcm push|pull`), as docker pushes, and a
+  provider's `publish` takes a registry ref or an export as its input.
 - **Targets and deployments are two kinds.** A place and what you put there change at different
   rates and have different owners: pcs will write targets for the hosts it stands up; a person
   writes the deployment. A Cloudflare target with DNS deployments and no image at all is the
