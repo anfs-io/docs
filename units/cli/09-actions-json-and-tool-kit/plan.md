@@ -1,11 +1,11 @@
 ---
 objective: Every command that prints something has a --json form, actions included, from the same output helpers; and the anfs-tool skill, `anfs tool new` and `anfs tool check` carry every revision made since cli/07
-status: draft 2026-12-14 (asked by the person); starts after cli/08, ppm/02-software and the onboarding newcomer pass land
+status: ready 2026-12-14 (A confirmed by the person); starts after cli/08, ppm/02-software and the onboarding newcomer pass land
 ---
 
 # Plan 09: actions speak JSON; the tool kit catches up
 
-## A. `--json` for actions (proposed; the person to confirm)
+## A. `--json` for actions (decided: the person, 2026-12-14, as proposed)
 
 Today: lists (`anfs_table`) and, after cli/08, detail views (`detail.sh`) have `--json`. An action
 (`ppm install`, `pcm up`, `psm add`) prints 06's A form through `anfs_item`, `anfs_summary`,
@@ -48,7 +48,7 @@ every revision decided since cli/07:
 - one source of truth: a command that previews (`-n`) prints the lists it acts on;
 - newcomer text (setup/06's pass): prompts and onboarding say why, no tool names or ids, choices
   by human names (`title:`), power-user options as flags;
-- A above, once confirmed.
+- A above.
 
 Each as a skill rule (MUST/SHOULD), in the template where it applies, and a check where it can be
 mechanical. Then `anfs tool check` over every tool, results into BACKLOG.
