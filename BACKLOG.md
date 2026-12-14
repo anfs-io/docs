@@ -19,6 +19,14 @@ gets a unit.
   run `ppm upgrade -n` daily; it will want the rows as `anfs_result` (kind, name, from, to,
   package), not the lines. Not built: no reader yet.
 
+- **Detail views: loose ends** (2026-12-14, `units/cli/08-detail-views/findings.md`; not fixed
+  there, a review): core AGENTS.md's "Lists and --json" names `pcm inspect`, which does not exist
+  (it is `pcm show`, `lib/pcm/inspect.sh`), and says `Asked for by` where `ppm show` 0.7.4 says
+  `Requested by`; the tool template's `show` still prints `Asked for by:` inline; `pikvm status`
+  prints its fields with `anfs_info`, so on stderr (piped: nothing on stdout); `iso catalog show`
+  prints a second `checksum_url` value at column 0, unlabelled; `remotefs show` prints `/Users/...`
+  paths (06's A7). cli/08 would fix each on the way; any of them can go first.
+
 - **anfs tool check over today's tools** (2026-12-14, cli/07 step 5 and 4b; `anfs tool check` on
   every package with a bin in core, stack and anfs-dev; fixed there: the `-h` global-flags line,
   `config list`'s flexible column, core/anfs's description, core's settings via the Internal

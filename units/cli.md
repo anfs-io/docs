@@ -48,6 +48,9 @@ Order (with the person, 2026-12-12): 03, 04, 05 before onboarding is looked at a
 (`units/setup.md`, plan 06).
 
 8. `07-tool-generator` (done 2026-12-14) — `anfs tool new`, `anfs tool check`, the anfs-tool skill.
+9. `08-detail-views` (findings 2026-12-14; plan draft, not started) — `show`/`info`/one-object
+   `status` through one library (`lib/anfs/detail.sh`) by `ppm show`'s rules, `--json` from the same
+   calls; the generator and `anfs tool check` hold new tools to it. Open questions in its plan.
 
 ## Decided (the person, 2026-12-14)
 
