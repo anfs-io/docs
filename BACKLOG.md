@@ -13,7 +13,9 @@ gets a unit.
   `--session`, keep the environment. Nothing to do on our side; vsm's plugin passes it in the
   environment only.
 
-- **anfs tool check's onboard rule takes a product's name for a tool's** (2026-12-15, vsm/05):
+- **Done** (core `41b7ff0`, anfs 0.23.1; a tool's name counts as written, case-sensitive, or in
+  backticks; a word that is a package's `title:` is a product's name): ~~**anfs tool check's
+  onboard rule takes a product's name for a tool's**~~ (2026-12-15, vsm/05):
   stack/bitwarden ships a tool named `bitwarden`, so every onboarding question that says
   "Bitwarden" fails `anfs tool check bitwarden` (`onboard: ... names bitwarden`; core's
   `lib/anfs/tool.sh` `_tc_onboard`, a case-insensitive word match). The product's name is what a
