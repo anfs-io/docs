@@ -12,22 +12,23 @@ images on targets, and hardware installs from the same image definitions.
 The master list: what is next, in the order it will be done. Tick a line when it is done. The
 table below it says what each unit is; the plans say how.
 
-### Now (order of 2026-12-14; chorus last)
+### Now (order of 2026-12-15; finish the main tools, then VMs)
 
-**Order (with the person, 2026-12-14; replaces 2026-12-12's):**
-1. **Finish cli** (`units/cli.md`): 03 help, colour and output (in progress); `ppm/01-upgrade`; 07
-   the tool generator, `anfs tool check` and the skill (done 2026-12-14); 05 interactive. (herdr on the laptop, the
-   old step 2, is done.)
-2. **pmm, by agents** (`units/machines.md`): 04's open commands, profiles as YAML, the machine file
+**Order (with the person, 2026-12-15; replaces 2026-12-14's):** finish the main tools first, then
+move to VMs for the final development and test of onboarding and tailscale on an isolated machine.
+1. **cli/09**: actions' `--json` (JSON Lines) and the tool kit catching up (in progress).
+2. **vsm: Bitwarden** (`vsm/05`): the vsm plugin and the real `bw` integration (in parallel with
+   1: stack/bitwarden, apart from cli/09's core helpers). Live login/unlock tested by the person.
+3. **Smaller items**: wsm→psm passing `--by space:<id>`; `residue-remove.sh`; ppm remove
+   restoring stale backups and psm's spurious note on a gone package (BACKLOG).
+4. **pmm / machines** (`units/machines.md`): 04's open commands, profiles as YAML, the machine file
    in Compose's terms, cloud-init, agents driving machines, `space.yml` stanzas, `ppm vm` retired;
    then `setup/07` (`install.sh --sources`). Before it starts, the decisions its plans rest on:
    machines/04, resources 3/4/6 (the one lookup library), the wsm-spaces review's (space.yml).
-3. **Onboarding with the person, alongside 2** (`setup/06`): designed while pmm changes; tried on
-   clean VMs from the `clean` snapshot with pmm as merged, re-run as pmm lands. Its secrets step
-   waits for 4 (a newcomer with no password manager is Bitwarden's case).
-4. **vsm: Bitwarden** (`vsm/05`; the person's account), then onboarding's secrets step.
-5. **Tailscale: tsm** (`tsm/01`, revised by `remote-agents/02-tailnet-ui`'s open questions), then
-   the phone (`remote-agents`).
+5. **On VMs, near the end:** onboarding (`setup/06`'s open items: apply wording, `--help` length,
+   the Bitwarden secret at apply, answers files in the user repo, the old `setup:` runner, the VM
+   test of `--answers`), then a tailscale onboarding profile and **tsm** (`tsm/01`,
+   `remote-agents/02-tailnet-ui`), then the phone (`remote-agents`).
 6. **The simplification reviews**: `secrets/04-simplify`, and what 1-5 taught.
 7. **chorus** 03-07 (03 first: status, and the git check that sees shell edits).
 
