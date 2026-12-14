@@ -3,6 +3,10 @@ objective: Every coding-agent harness anfs installs can be extended by dropping 
 status: decided 2026-12-11 with the person; plans to write
 ---
 
+> **Folded into chorus (2026-12-15, `units/chorus.md` decision 12):** chorus is the one manager
+> of the harnesses' drop-ins, as psm is of skills; packages hand their files to chorus. The drop-in
+> kinds and bands below still hold.
+
 # harnesses
 
 From the chorus review (`units/chorus.md`, decision 10). Today each package that extends a harness

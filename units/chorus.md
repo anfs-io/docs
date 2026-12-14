@@ -1,6 +1,6 @@
 ---
-objective: Chorus is an agent-first project manager — a bridge between wherever a project's work is written down and the agents doing it — so an agent that touches a managed project, from any directory and in any harness, knows it is managed and works its way
-status: 01 and 02 merged 2026-12-11; revised 2026-12-15 with the person (scopes; a core with plugin backends: decisions 12-16); waits at the end of the roadmap
+objective: Chorus is anfs's opt-in agent layer: at the user scope it manages every installed harness's hooks and tooling, sees every agent session and puts it on the bus, gates changes by the rules of whatever workflow a scope installed, and carries the agent tooling anfs used to ship (dispatch, the inbox and approvals, the coordinator)
+status: 01 and 02 merged 2026-12-11; revised 2026-12-15 with the person (decisions 12-19: chorus the agent layer, the workflow a separate package, anfs's agent tooling moves in); waits at the end of the roadmap
 ---
 
 # chorus
@@ -71,51 +71,68 @@ Agent-first means three things the others are not:
     (mise resolves the latest of the major). An adapter declares the range it was tested with;
     `hooks status` says `untested` outside it.
 
-## Revision (with the person, 2026-12-15): scopes and plugin backends
+## Revision (with the person, 2026-12-15): the agent layer, and the workflow apart
 
-As specified above, chorus is a layer at the user scope with one workflow for every agent in
-every space. The person, 2026-12-15: skills install globally or to a space, and chorus could be as
-flexible (it contains skills; its hooks and other agent tooling should follow one rule at either
-scope); and the workflow is what a user or space buys into, but where documents and tickets live,
-and how the work is carried out, should be backends, as vsm's are.
+Talked through with the person on 2026-12-15, in three steps. A first draft (scopes for chorus,
+psm managing all agent tooling, a core with source/method/orchestrator plugins) was replaced the
+same day by what follows. Chorus at the user scope sees every harness and every session, which
+makes it the capstone of anfs's agent story, closer to the bus than to a workflow. The workflow
+anfs-dev uses is a second, separate thing. And the agent tooling anfs built in October
+(`units/agents.md`), before chorus meant this, belongs in chorus. `AGENT-NATIVE.md` principle 9
+("anfs ships mechanisms; workflows are tenants") already draws that line: it names the risk of
+"anfsd accreting workflow opinions until it is chorus again". Chorus is that tenant, by design.
 
-12. **Chorus installs at the user scope or a space's.** What a scope buys into (a source, a
-    method, an orchestrator, and their skills and rules) is chosen per scope: the user scope is
-    the default for every path, a space's choice wins for paths under that space. A space's
-    install is claimed `--by space:<id>`, as the tools' claims are (cli/07 4b). Decision 1 holds:
-    projects never depend on chorus; where a space's choice is written is open question 3.
-13. **Hooks stay at the user scope: one thin dispatcher per harness.** On each event it works out
-    the scope from the path changed (decision 9) and runs that scope's method, or nothing. Not a
-    space-level harness config: `.claude/settings.json` in a space loads only for a session
-    started under it, the case decision 9 exists for (2026-12-11). 01/02's adapters become this
-    dispatcher.
-14. **One manager of agent tooling at both scopes: psm.** Skills, hooks, commands, MCP servers and
-    instructions are one kind of resource; psm grows from the skills manager into their manager,
-    with a space scope and a record per scope. This reverses resources/05-records' decision 5 ("a
-    space's skills stay out of psm's record"), answers resources/03-skills' open question 2 (its log.md), and
-    lets wsm call `psm install --by space:<id>` (BACKLOG, 2026-12-15). At the user scope psm
-    places files through the harness packages' drop-ins (`units/harnesses.md`); chorus ships
-    tooling and is psm's client, never a second manager of it.
-15. **A small core plus three plugin contracts, like vsm.** The core: the scope from a path, the
-    hook dispatch, the contracts, each scope's choice. The plugins, each with a default:
-    - **source**: where work is written down. Default: the format these docs use (units, plans,
-      logs, roadmap, backlog, ADRs), now one plugin among others (GitHub issues, Jira, Linear).
-      Decision 2, with the default format no longer special.
-    - **method**: how an agent works: the brief, the rules `chorus check` enforces (off the
-      default branch, a plan before the change, findings to the backlog), the skill. Default:
-      today's.
-    - **orchestrator**: who carries the work out. Default: none (the one agent in the session).
-      A crew, such as Firstmate (one agent you talk to, workers in worktrees), is another. Its
-      contract starts from `notes/orchestrators-eval.md` section 2, already written, with
-      Firstmate packaged by `units/firstmate-foundation.md`. Method and orchestrator are separate
-      plugins so that any method combines with any orchestrator; decision 8 (how work is
-      isolated) and plan 06's jobs move to the orchestrator.
-16. **Contracts written now; a second plugin only when a need appears.** The defaults ship first;
-    a second source (GitHub issues) or orchestrator (Firstmate) proves its contract when it is
-    wanted, as Bitwarden proves vsm's (vsm/05).
+12. **Chorus wraps the harnesses, as pmm wraps machines and ppm wraps brew and mise.** It lives at
+    the user scope only. It knows which harnesses are installed (Claude Code, OpenCode, Pi), owns
+    their hooks, instructions and status line, and sees every session in every harness. Decision
+    10(a) becomes its main job. `units/harnesses.md`'s drop-ins fold into chorus: chorus is the
+    one manager of them (as psm is of skills); a package that extends a harness hands its file
+    to chorus, never to the harness's config.
+13. **One hook dispatcher per harness, with two roles.** *Report:* every harness event (a
+    session started, a file edited, a tool run) goes on the bus as an event
+    (`io.anfs.agent.*`, the spec's catalog), for any listener. *Gate:* a change is allowed or
+    refused at once, by the rules of the workflow installed for the path's scope (decision 9:
+    the path changed decides). The bus cannot gate (it is fire-and-forget), so chorus answers
+    the gate itself and publishes the rest. 01/02's adapters become this dispatcher.
+14. **The workflow is a separate package**: anfs-dev's way of working (units, plans and logs,
+    the roadmap and backlog, findings written down, work off the default branch), installed
+    globally or for a space. It is skills plus **rules declared as data** (e.g. `protected:
+    default-branch`, `plan: required`); it ships no hook code. A skill can advise but not
+    enforce, so chorus's gate enforces whatever rules the scope's workflow declares. Where the
+    work is written down (the docs format) belongs to the workflow, not to chorus. Its name is
+    open (question 6).
+15. **psm stays the skills manager** (it wraps the skills CLI), gaining a space scope and a
+    record per scope, so a workflow's skills install per space and wsm calls `psm install --by
+    space:<id>`. This reverses resources/05-records' decision 5 for skills only, and answers
+    resources/03-skills' open question 2 (its log.md).
+16. **anfs keeps the mechanisms; the agent tooling moves into chorus** (opt-in: installed when
+    the person lets chorus manage their agents):
+    - **Stays anfs:** the event log (`anfs_emit`, `anfs events`, the spool, the spec), callbacks,
+      `anfs rpc` and the ui, NATS and anfsd's shipper, recorder and podman follower, space ids and
+      the actor fields, `anfs report` (filing a bug is for people too), the lease library
+      (`lib/anfs/lease.sh`), `anfs tool`. The `anfs-bug-report` skill stays with anfs.
+    - **Moves to chorus:** dispatch (`anfs agents`, anfsd's rules that run agent CLIs,
+      `dispatch:`); the inbox and approvals (`anfs inbox`, `land:`, `approvals:`) and their
+      notifications (`notify:`); the coordinator (agents/06: the role leases, `wsm listen`, the
+      Claude hooks, the prompt hook showing pending items); `anfs interaction` and its skill;
+      `anfs work`'s general half (with the workflow or a later orchestrator, decision 8).
+    - **How:** anfsd stays one daemon; its dispatcher, inbox and notifier are off unless chorus
+      is installed (agents/02d's per-space "dispatcher off" becomes the default). chorus ships
+      `anfs-agents` and `anfs-inbox` (anfs already runs a package's `anfs-<name>`), so without
+      chorus they are not there. **wsm stops writing a space's `.claude/settings.json`**
+      (agents/06): harness settings are chorus's, at the user scope (decision 13).
+17. **The line, for now:** no orchestrators (Firstmate, beads) and no other sources (GitHub
+    issues, Jira, Linear). They come later as plugins (the orchestrator contract is in
+    `notes/orchestrators-eval.md` section 2; Firstmate is packaged, `units/firstmate-foundation.md`),
+    and shape nothing now.
+18. **Chorus answers its open question 1:** it is anfs's agent layer, the view of every agent
+    session on the bus, and the home of dispatch. Not a second bus: it is a tenant of anfs's.
+19. **Built at the end of the roadmap**, after pmm, on the VMs (see Plans). agents/02b, 04 and 06
+    are merged and installed: the move is real work across core (anfs, wsm), runtime (anfsd) and
+    their tests, written as plans here, not done ahead.
 
-Kept: 1 (refined by 12), 3-5, 7, 9, 11. Refined: 2 by 15; 6's adapters by 13; 8 by 15; 10(a)
-narrows to chorus's own pieces (open question 4).
+Kept: 1 (projects never depend on chorus), 2 (now the workflow's concern; sources deferred), 3-5,
+7, 9, 11. Changed: 6 by 13; 8 by 16; 10 by 12.
 
 ## The review's six questions, as they stand
 
@@ -130,53 +147,47 @@ narrows to chorus's own pieces (open question 4).
 
 ## Plans
 
-01 and 02 are built and stand: their guard becomes the default method, their adapters the
-dispatcher (decision 13). The rest, revised 2026-12-15:
+01 and 02 are built and stand: their guard's rules become the workflow's first declared rules,
+their adapters the dispatcher (decision 13). The rest, revised 2026-12-15:
 
 1. `01-guard` — done 2026-12-11.
 2. `02-harnesses` — done 2026-12-11.
-3. `03-scopes-and-contracts` — the core: the scope from a path, the dispatcher, the three
-   contracts written down, today's behaviour moved into the default source and method. Needs
-   psm's space scope first (decision 14; a resources plan to write).
-4. `04-status` (was 03) — status that cannot drift (question 2), through the source contract; the
-   git pre-commit backstop.
-5. `05-next-and-note` (was 04) — `chorus next`, `chorus note`.
-6. `06-sources` (was 05) — a second source, when one is needed (decision 16).
-7. `07-orchestrators` (was 06-jobs) — the orchestrator contract from `notes/orchestrators-eval.md`;
-   the single-agent default; jobs of worktrees (`anfs work`'s general half); Firstmate as the
-   second, when wanted.
-8. `08-statusline` (was 07) — the active plan on the person's screen, per harness.
+3. `03-harness-layer` — chorus as the harnesses' manager: the dispatcher's two roles (gate,
+   report), `io.anfs.agent.*` events, the drop-ins folded in from `units/harnesses.md`.
+4. `04-workflow` — the workflow package (decision 14): its skills, its rules as data, the gate
+   enforcing them per scope. Needs psm's space scope first (decision 15, a resources plan).
+5. `05-agent-tooling` — dispatch, the inbox and approvals, the coordinator and `anfs
+   interaction` move from core and anfsd into chorus (decision 16); wsm stops writing harness
+   settings.
+6. `06-status` — status that cannot drift (question 2), the workflow's; the git pre-commit
+   backstop.
+7. `07-next-and-note` — `chorus next`, `chorus note`.
+8. `08-statusline` — the active plan on the person's screen, per harness (herdr's sidebar too,
+   `notes/herdr-eval.md`).
 
-Outside chorus, before 03: **psm's space scope** (decision 14): a record per scope, `--by
-space:<id>`, wsm calling psm for a space's skills, hooks and the other tooling as psm resources.
-
-herdr (`notes/herdr-eval.md`, 2026-12-11): its sidebar is a second place for 08's line, per
-workspace, and a herdr workspace with its worktrees is close to 07's jobs.
+Later, not planned (decision 17): orchestrators, other sources, jobs of worktrees.
 
 ## Open questions
 
-1. **Chorus and anfs's agent layer** (dispatch, inbox, approvals, the coordinator). Proposed: anfs
-   runs agents (where, when, with what access), chorus says what work exists and its state;
-   neither depends on the other; either may publish events the other consumes.
+1. ~~Chorus and anfs's agent layer~~: answered 2026-12-15, decision 18.
 2. **Where chorus's own tracking lives.** Here (anfs-dev's docs) until chorus can manage a
    project; then wherever its project config says, like any other.
-
-3. **Where a space's choice is written** (decision 12): in chorus's own config keyed by the space
-   (decision 1 as it is), or a `space.yml` stanza (the wsm-spaces review's stanzas).
-4. **What is left of decision 10(a)** once psm manages agent tooling: likely `chorus doctor` for
-   its own pieces only (`hooks status --probe`), the harnesses' versions being their packages'.
-5. **The method's brief and the instructions drop-in** (`units/harnesses.md`): one mechanism or
-   two.
-
-Open question 1 now meets the orchestrator contract (decision 15): anfs runs agents, an
-orchestrator plugin is how chorus hands work to whatever runs them.
+3. **Where a space's choice of workflow is written**: chorus's config keyed by the space
+   (decision 1 as it is), or a `space.yml` stanza (AGENT-NATIVE.md's "slots", the wsm-spaces
+   review's stanzas).
+4. **The workflow's rules as data**: their vocabulary, and what the gate does with a rule it
+   does not know.
+5. **The events chorus publishes**: which harness events, how much of each (a prompt? a file's
+   path, never its content), and the privacy rule for them.
+6. **The workflow's name.** The person's to choose.
 
 ## Completion Criteria
 
 - An agent in any of the three harnesses, started in any directory, is told the project, its
-  source and its rules before its first change to a governed path, and is stopped (or warned, as
-  the project says) on a governed repo's main branch.
+  workflow and its rules before its first change to a governed path, and is stopped (or warned,
+  as the rules say) where they say.
+- Every session in every harness is visible on the bus as it happens.
+- A space can install its own workflow; elsewhere the user scope's applies.
+- Without chorus, anfs has no agent commands (`anfs agents`, `anfs inbox`) and anfsd runs no
+  agents; with it, they work as they did.
 - A unit's status is never written by hand, and `chorus next` is how a session finds the work.
-- Two sources behind one interface, the default format one of them.
-- A space can choose its own source, method or orchestrator, and an agent changing a path under
-  it works by that space's choice; elsewhere, by the user scope's.

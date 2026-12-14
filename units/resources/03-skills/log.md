@@ -130,7 +130,7 @@ installed on this host, and nothing was installed.
    `skills-lock.json` are its state, as before, and wsm does not need psm. Recording a space's
    skills in psm's record would make wsm call psm (or share the file). Keep it as built, or
    change that? *Answered 2026-12-15: change it, with chorus's revision (`units/chorus.md`
-   decision 14): psm gets a space scope, and wsm calls psm.*
+   decision 15): psm gets a space scope, and wsm calls psm.*
 3. **`.git/info/exclude` applies only when the space's directory is inside a git repository.**
    None of this Mac's space directories is (`~/spaces/anfs-dev` is a plain directory, and the
    clones live inside it). So today the rule does nothing on this host. A space whose directory
