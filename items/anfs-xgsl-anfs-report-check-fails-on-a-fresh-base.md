@@ -1,0 +1,20 @@
+---
+type: item
+id: anfs-xgsl
+title: "anfs report check fails on a fresh base install: gh is not in the base"
+kind: idea
+state: ready
+unit: report
+created: 2026-12-16
+generated: {by: claude-code, at: "2026-12-16T01:55:11+08:00"}
+---
+
+# anfs report check fails on a fresh base install: gh is not in the base
+
+## Spec
+
+Found 2026-12-16 (the clean macOS 27 VM, `anfs-base-27`): after a successful base install,
+`anfs report check` exits 1 (`gh: not on PATH (brew install gh)`, then `gh-auth`), because the
+default `ANFS_REPORT_TO=github` needs gh and core/system doesn't bring it. **Needs the person:**
+should the base include gh (core/system, or core/anfs `brew: [gh]`), or should a fresh machine's
+default report target work without it (a file until `gh auth login`, as the check could say)?
