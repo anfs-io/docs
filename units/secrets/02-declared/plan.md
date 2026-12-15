@@ -1,6 +1,6 @@
 ---
 objective: A package declares the variables its command reads in package.yml, and stack/fnox wraps every declared command at shell start from one generated file; no package ships a *-secrets.sh
-status: built 2026-12-12 (branch secrets-02 in stack, core, docs; on secrets-01; not merged). See log.md
+status: built 2026-12-12, merged (core 5061984 and stack)
 ---
 
 # Plan 02: declared wraps
