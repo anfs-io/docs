@@ -4,7 +4,6 @@ id: anfs-skck
 title: "A Linear-style ui over chorus items, for people who don't work in chat"
 kind: plan
 state: ready
-needs: person
 unit: toolkit-api
 priority: 0
 repos: [stack, core]
@@ -79,9 +78,9 @@ no `item.*` events yet.
 - [x] T001 chorus: JSON arrays and code-only progress (anfs-ay5g)
 - [x] T002 chorus: richer list/show JSON and filters
 - [x] T003 chorus: state, promote, set (anfs-zr85)
-- [ ] T004 [P] ui plugin seam: design for the person's review
-- [ ] T005 ui plugin seam: build (after T004's review)
-- [ ] T006 Items plugin (after T001-T003, T005)
+- [x] T004 [P] ui plugin seam: design for the person's review
+- [x] T005 ui plugin seam: build (after T004's review)
+- [x] T006 Items plugin (after T001-T003, T005)
 
 ## Design: the plugin seam (T004)
 
@@ -231,7 +230,7 @@ the body edited anywhere but an editor, live updates, timeline beyond what `show
   remote feed through its own tool (anfs-pu32's news), per-plugin grants, recreating the ui on a
   `package.*` event, plugins baked into a release image.
 
-**Needs the person:** review this design before T005; decide (a) the Items plugin inside the chorus package (as here) or a separate `chorus-ui` package that depends on it; (b) `meta.rpc` with explicit verbs on the tool's package (as here) versus `anfs rpc` running any tool a ui plugin names; (c) whether anfs-zj4i's reports and hosts are a plugin (a core package's) or the ui's own pages; (d) adding a markdown gem (kramdown, pure Ruby) to the ui.
+The person's review (taken 2026-12-16, below): review this design before T005; decide (a) the Items plugin inside the chorus package (as here) or a separate `chorus-ui` package that depends on it; (b) `meta.rpc` with explicit verbs on the tool's package (as here) versus `anfs rpc` running any tool a ui plugin names; (c) whether anfs-zj4i's reports and hosts are a plugin (a core package's) or the ui's own pages; (d) adding a markdown gem (kramdown, pure Ruby) to the ui.
 
 **Decided:** (the person, 2026-12-16) the design's recommendations: (a) the Items plugin lives in
 the chorus package; (b) tools expose their commands to the ui with explicit verbs in their own
@@ -259,3 +258,37 @@ repository id, `anfs-dev/docs`) or **`--space <id>`** (when the space has one ch
   replaced by these in 0.9.1 (the person's decision).
 - **Decided:** list's progress detail is flat (`commits` as `repo@sha`, counts), since a toolkit
   list carries strings, numbers and lists of words; the subjects are `show`'s `commit_log`.
+- T005 done in core@b431e28 (core/ui 0.6.0, pcm 0.15.0, anfs 0.34.0) and core@975dfc5; T006 in
+  stack@8110251 (chorus 0.10.0). Built as designed: pcm's `plugins: ui.plugin` (mounts at
+  `/plugins/<source>/<package>`, `ANFS_UI_PLUGINS`), `anfs rpc` honouring `meta.rpc`, the ui's
+  `Anfs::Plugin.define` (nav with counts, routes, `read`, actions as jobs), plugin assets and the
+  exported Stimulus application, the `keys` layer, `Views::Markdown` (kramdown), `plugin_helper.rb`,
+  `bin/plugin-spec`, the hello fixture plugin; chorus's `meta.ui`/`meta.rpc` and `ui/` (list, board,
+  item, waiting on you, S, P, ⌘K, ⌘., ⌘⇧.). Tests: the ui's rspec (151, 0 failures) and RuboCop
+  clean in its dev image; the plugin's 14 specs and RuboCop through `bin/plugin-spec`; node's
+  keys.js tests; `rpc-declared.bats` (7), `pcm/tests/plugins.bats` (6), rpc, toolkit, packages,
+  settings and isolation bats.
+- Where building changed the design (the smallest thing each time):
+  - The project is not in the URL (`/items/<project>`) but a per-browser setting: a cookie set from
+    the page's Project select, or `?repo=`; the first chorus project whose source `wsm repo list`
+    knows by default; the page says which. Pages are `/items`, `/items/board`, `/items/waiting`,
+    `/items/<id>`. The ui gained Roda's `cookies` plugin for it.
+  - A plugin page has no watch of its own: when a job it started ends, its hub key
+    (`plugin:<name>`) makes the event stream send a Turbo `refresh` (morph, scroll kept), and the
+    plugin's 15 s read cache is cleared first. Smaller than a per-page watch, same effect.
+  - A declared tool's verb must be `run[1]` (or a group's two words) with no option before it:
+    `_rpc_verb` skips options but not their values, so `chorus --repo list state x done` would have
+    passed as the read `list`.
+  - `Jobs#command(owner:, verb:, subject:, argv:)`: the owner (a kind, a plugin) gives its hub key
+    and where the job's page links back.
+  - chorus's declared reads leave out `lint`; writes are `state promote set` (the ui uses state, set).
+  - `Views::Markdown` requires kramdown when it renders, not at load: the merge reloaded the
+    person's running ui's `views/` on its old image (no kramdown) and it answered 500 until
+    core@975dfc5; it serves again, the plugin pages after the rebuild below.
+- To see it: `ppm upgrade core/anfs core/pcm stack/chorus` (the rpc declarations and pcm's
+  `plugins:`; chorus's tracker change makes `anfs rpc` read them again), then `pcm down ui &&
+  podman rmi localhost/anfs-ui:dev && pcm up ui` (the Gemfile gained kramdown), then
+  http://localhost:9292/items.
+- Left for later (as the design's phasing): saved views (the URL is the view), A and C, plugin kinds
+  and bus subscriptions, `delegate:` and `item.*` events, board/detail/⌘K moved into the ui for a
+  second plugin.
