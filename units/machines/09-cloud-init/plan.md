@@ -1,5 +1,5 @@
 ---
-status: decided 2026-12-15 with the person; not started (after 08)
+status: Linux half done 2026-12-15 (core 86e17ae, pmm 0.9.0, qemu 0.1.3; log.md); macOS half not started (BACKLOG)
 objective: A machine's first boot described in cloud-init (`user_data:`), run natively by qemu guests (a NoCloud seed) and as a documented subset over ssh on macOS guests; images become plain and the test specifics move to the test machines' files
 ---
 
@@ -49,6 +49,34 @@ The fourth of the pmm plans (`../../machines.md`, decided 2026-12-15). Draft; th
 3. **macOS: a subset over ssh** (a user, an ssh key, a script).
 4. **The macOS 27 base image is the person's step, by hand, before this plan** (02's "The macOS
    base image is a release behind").
+
+## Decisions made building the Linux half (2026-12-15)
+
+1. **The seed is an ISO 9660 volume labelled `CIDATA`, written by bsdtar** (`--format iso9660`):
+   macOS ships bsdtar and core/qemu already declares libarchive-tools/bsdtar on Linux, so no new
+   install (no xorriso, genisoimage, mtools). Kept beside it: `seed/{meta-data,user-data,
+   network-config}`, readable. Attached read-only at every `up`.
+2. **pmm's login comes from the seed, not the image**: pmm's user is the first of `users:`
+   (passwordless sudo, locked password, the image's key and the document's top-level
+   `ssh_authorized_keys`). Not `system_info.default_user`: cloud-init 24.2 deprecates it in
+   user-data and the boot ends "degraded". A cloud build's poweroff takes the key out of the
+   image (`ssh_poweroff_unkey`); every boot pmm makes (build, child build, `image test`, machine)
+   gets a seed. So the images are generic (05-push).
+3. **instance-id = `<name>.<project>-<build key>`**, recorded in state.yml (`seed:`): create and a
+   reset onto the build run user_data; a snapshot's reset keeps the disk's instance and does not
+   (the seed is written again from the recorded id). `up` waits for `cloud-init status --wait`.
+4. **Image naming**: core's `debian-13` and `fedora-44` are the cloud images (what machines and
+   `from:` children use); the installer builds are `debian-13-netinst` and `fedora-44-netinst`
+   (exports, ventoy, cim). anfs-dev's `from: debian-13` moves to the cloud image unchanged.
+5. **Pinning**: `cloud_image.<arch>: <id>@<release>` in image.yml, the same catalog as ISOs
+   (core `isos/isos.yml`: `debian-13-generic@20261209-2687`, `fedora-cloud-base@44` respin 1.7).
+   Debian publishes only SHA512SUMS, which the catalog cannot read: its sha256 are pinned by hand
+   after checking the files against SHA512SUMS. Debian's `generic`, not `genericcloud`: the
+   cloud kernel has no 9p (`CONFIG_NET_9P` unset), which pmm's volumes are.
+6. **`pmm exec` passes argv** (each word quoted for the guest's shell); `pmm shell -- words` stays
+   a line the guest's shell parses (anfs-dev's round trips use `shell X -- 'bash -s'`).
+7. **The disk gets `bootindex=0`** on a cloud-rooted machine: the copied UEFI vars find the
+   removable path by PCI address, which moves when other `-device`s come first.
 
 ## Open points (for the person)
 

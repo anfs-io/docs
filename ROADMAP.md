@@ -31,7 +31,9 @@ move to VMs for the final development and test of onboarding and tailscale on an
    Plans `machines/06`-`10` in order: ~~06 the one lookup library~~ (done 2026-12-15: core
    6ca4f4b; log.md); ~~07 the machine file, networks and pcm's project files~~ (done 2026-12-15:
    core 43d1cad, pmm 0.5.0, pcm 0.10.0; log.md), ~~08 the commands and
-   space.yml~~ (done 2026-12-15: core c2e28fb, pcm 0.11.0, pmm 0.6.0, wsm 0.17.0; log.md), 09 cloud-init, 10 `ppm vm` retired (drafts, each with open points for the person).
+   space.yml~~ (done 2026-12-15: core c2e28fb, pcm 0.11.0, pmm 0.6.0, wsm 0.17.0; log.md), 09 cloud-init
+   (Linux half done 2026-12-15: core 86e17ae, pmm 0.9.0, qemu 0.1.3; log.md; the macOS half in
+   BACKLOG), 10 `ppm vm` retired (drafts, each with open points for the person).
    ~~`setup/07` `install.sh --sources`~~ (done 2026-12-15, ahead of 09/10: core 73fe8e0, anfs
    0.26.0; anfs-dev e16c6c6, dev 0.1.24; log.md): the round trips and `ppm container|vm install`
    run `install.sh --sources /src`; a linked source is never pulled. The round trips not run yet

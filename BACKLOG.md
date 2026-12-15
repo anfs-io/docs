@@ -5,7 +5,7 @@ touches. `ROADMAP.md` holds the master checklist (what is next, in order); an it
 gets a unit.
 
 - **machines/09's macOS half: user_data on tart machines** (the Linux half done 2026-12-15, core
-  7d9953c; `units/machines/09-cloud-init/log.md`). Today `user_data:` on a tart machine is a
+  86e17ae; `units/machines/09-cloud-init/log.md`). Today `user_data:` on a tart machine is a
   validate error ("not applied on a tart (macOS) machine yet"). Left:
   - pmm applies a documented subset over ssh after a tart machine's first boot (decision 3: users,
     `ssh_authorized_keys`, `write_files`, `runcmd`; `packages` through brew), once per instance

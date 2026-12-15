@@ -1,6 +1,6 @@
 ---
 objective: A machine is defined in a file anywhere (a project's pmm.yml, found as Vagrant finds a Vagrantfile), started, shown and provisioned by pmm from the command line, on qemu or tart, with a screen when wanted
-status: decided 2026-12-12 with the person; the pmm plans (2026-12-15): 06, 07 and 08 built, 09-10 decided
+status: decided 2026-12-12 with the person; the pmm plans (2026-12-15): 06, 07 and 08 built, 09's Linux half built, 09's macOS half and 10 decided
 ---
 
 # machines
@@ -51,8 +51,10 @@ reboot test (remote-agents/01) in a macOS VM.
    alias); space.yml's unused features dropped (`depends:`, `files:`, `ref:`, directory and
    platform links; a stack's `spaces:`), `machines:`/`containers:` as references, never started.
    Built (core, pcm 0.11.0, pmm 0.6.0, wsm 0.17.0, anfs 0.25.0; stack; cnfs rails 0.1.7): log.md.
-9. `09-cloud-init` (draft) — `user_data:`: a NoCloud seed for qemu guests, a subset over ssh for
-   macOS; plain images; agents driving machines.
+9. `09-cloud-init` (Linux half done 2026-12-15) — `user_data:`: a NoCloud seed for qemu guests
+   (an ISO 9660 CIDATA volume by bsdtar), a subset over ssh for macOS (not built: BACKLOG); plain
+   images (core's `debian-13`/`fedora-44` are the distros' cloud images, the installer builds
+   `-netinst`); `pmm exec` passes argv. Built (core 86e17ae, pmm 0.9.0, qemu 0.1.3): log.md.
 10. `10-retire-ppm-vm` (draft) — anfs-dev's round trips on a `pmm.yml` and a `compose.yml`;
     `ppm vm`/`ppm container` gone. Then `setup/07`.
 
