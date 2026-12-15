@@ -32,7 +32,7 @@ gets a unit.
   refuses to start the second, as for two sources' definitions. Completion does not offer a
   project's services yet.
 
-- **pcm `anfs/tests/pcm-local-env.bats` 2 still fails on main** (2026-12-15, seen again by
+- **Done** (core `375a7ed`, anfs 0.25.2; the test called `cmd_list` directly, which has no `--table`: `cli_call list`, a stale test. edges 8-13, manifest 8, 9, 21, bind 3 (was provision 3), run 11 and toolkit 3 done too, see their entries; pcm's whole suite passes with `ANFS_TESTS_PMM_PCM=1` at core `c4f4e69`): ~~**pcm `anfs/tests/pcm-local-env.bats` 2 still fails on main**~~ (2026-12-15, seen again by
   machines/07 at core 6ca4f4b, the file alone): `run cmd_list` directly, status not 0 (already
   noted below, "pcm/anfs tests failing on main before machines/03"). The pcm and pmm suites at
   6ca4f4b otherwise fail only where already noted: pmm `image-validate.bats` 2, pcm `edges.bats`
@@ -50,7 +50,7 @@ gets a unit.
   decided 2026-12-15). Also: pcm's `validate.bats`/`sources.bats` were changed by 06 and not run
   (pcm's suites off): run them when the suites come back.
 
-- **wsm `skills.bats` 5 fails on main** (2026-12-15, found by machines/06-lookup at core 41b7ff0,
+- **Done** (core `375a7ed`, anfs 0.25.2; as guessed: Homebrew's node puts an npx in /opt/homebrew/bin, which the test's `grep -v mise|node` kept, so the real skills CLI ran and tried GitHub; the test's PATH now has no npx at all, a stale test): ~~**wsm `skills.bats` 5 fails on main**~~ (2026-12-15, found by machines/06-lookup at core 41b7ff0,
   the file alone under `env -i` with a temp HOME/XDG): "no npx: a warning, not a failure; a space
   without skills never asks for it" (line 99, `[ "$status" -eq 0 ]`). Not looked into; perhaps the
   test's PATH still finds an npx (mise's).
@@ -151,7 +151,7 @@ gets a unit.
   -c` and by hand. The gems are not installed on the Mac where cli/09 ran. Run `bundle exec
   rspec spec/anfs/rpc_spec.rb && bundle exec rubocop` in the dev image.
 
-- **Failing on main, found during cli/09** (2026-12-15): core `iso.bats` 29 ("iso ls: an older
+- **Done** (iso: core `375a7ed`, anfs 0.25.2, code: `iso ls`'s SIZE was `ls -lh`'s, `18B` on macOS and `18` on GNU; the B is dropped. remotefs: stack `625903f`, remotefs 0.3.1, a stale test: the help's command list has had summaries only since cli/03; also add's and cd's summaries, which ran on mid-sentence and had a literal `\n`, are one line): ~~**Failing on main, found during cli/09**~~ (2026-12-15): core `iso.bats` 29 ("iso ls: an older
   release is outdated ...": the first `iso ls` row) and stack `remotefs.bats` 1 ("help lists the
   commands": `mount, up [-a] [label...]` is not in the help). Both fail with main's own lib.
   `onboard.bats` 23 failed once under load and passed alone.
@@ -186,7 +186,7 @@ gets a unit.
   id per declared arch..." expects `iso.arm64: the catalog entry 'loose' pins no sha256` and pmm
   validate no longer says it. Not looked into.
 
-- **pcm `edges.bats` 8-13 fail on main** (2026-12-14, found by cli/03 phase 3, with
+- **Done** (core `375a7ed`, anfs 0.25.2; the provider sources `~/.local/lib/anfs/bash.sh` and died under a temp HOME: the test gives it a HOME with the checkout's lib, as logs.bats does; stale test): ~~**pcm `edges.bats` 8-13 fail on main**~~ (2026-12-14, found by cli/03 phase 3, with
   `ANFS_TESTS_PMM_PCM=1`): the cloudflare-tunnel tests. Not looked into.
 
 - **Help rows one column too wide** (2026-12-14, cli/03 phase 4): a list's `--help` has the
@@ -219,7 +219,7 @@ gets a unit.
   `~/.local/share/ppm/ai/packages/skills/...` (pre-anfs ppm). Not psm's or npx's: add it to
   resources/02-cleanup's residue list, or remove it by hand.
 
-- **pcm/anfs tests failing on main before machines/03** (2026-12-14, core 7473942, seen again at
+- **Done** (core `375a7ed`, anfs 0.25.2: manifest's resize test expects 77, the contract since setup/01; toolkit's runner is a script (pcm execs it); pcm-local-env uses `cli_call list`; all stale tests): ~~**pcm/anfs tests failing on main before machines/03**~~ (2026-12-14, core 7473942, seen again at
   c2ab284): `packages/pcm/tests/manifest.bats` 20 ("machine resize: running containers and no
   terminal, without -y: nothing done") expects 1 and gets another status; `toolkit.bats` 3
   ("macOS: compose runs with the grant's token in its environment") runs `compose_run a/ui`, which
@@ -313,7 +313,7 @@ gets a unit.
   `resolve_deps` says. ppm 0.2.15's cross-run rule makes it harmless. Worth putting the layers of a
   name together anyway.
 
-- **pcm `manifest.bats` test 20** ("machine resize: running containers and no terminal, without
+- **Done** (core `375a7ed`, anfs 0.25.2, now manifest.bats 21: 77 expected): ~~**pcm `manifest.bats` test 20**~~ ("machine resize: running containers and no terminal, without
   -y: nothing done") fails on main (seen 2026-12-13 with `ANFS_TESTS_PMM_PCM=1`), before and after
   pcm 0.4.4.
 
@@ -346,7 +346,7 @@ gets a unit.
   - oh-my-bash adds about 60 ms to a start. Settings that skip `tput`, or fewer libs, not tried.
   - oh-my-bash's `l`/`ll`/`lsa` differ in flags from zsh's (with the deferred 30-ui aliases item).
 
-- **core's `iso.bats` test 29 fails on main** (found by resources/02-cleanup, 2026-12-13): "iso
+- **Done** (core `375a7ed`, anfs 0.25.2; the column: macOS's `ls -h` says `18B`, GNU's `18`; code): ~~**core's `iso.bats` test 29 fails on main**~~ (found by resources/02-cleanup, 2026-12-13): "iso
   ls: an older release is outdated, the newest verified; ..." expects the SIZE column as `18`
   (bytes) and `iso ls` prints `18B`. Either the table's size formatting changed under the test,
   or the test is right and the column should be bytes in the piped form. Not looked into further.
@@ -416,7 +416,7 @@ gets a unit.
   instead.
 
 
-- pcm suite (`ANFS_TESTS_PMM_PCM=1`), two old failures found in pcm/01-run: `manifest.bats` 55
+- Done (core `375a7ed`, anfs 0.25.2, both stale tests, now manifest 21 and toolkit 3): ~~pcm suite (`ANFS_TESTS_PMM_PCM=1`), two old failures found in pcm/01-run:~~ `manifest.bats` 55
   expects exit 1 but a confirm without a terminal returns 77 since setup/01; `toolkit.bats` 83
   uses a shell function as the compose runner, which pcm can't `exec`. One-line fixes each.
 - `units/container-images.md` plan 01 still proposes `pcm run <image>`; decided against
@@ -1403,7 +1403,21 @@ Recent failures in the log (~/.local/state/anfs/anfs.log):
   - the out-of-scope items wait for the person: tenant layer, kinds' output contracts, sites on
     the lookup library, deploy/metal/ctm, the node and cluster plays.
 
-- **pcm, found running cim's tests as a project** (2026-12-15, pcm 0.10.0 then 0.11.0, macOS,
+- **Done** (core `c4f4e69`, pcm 0.12.0), each finding: (1) validate refuses a variable in
+  another's default, naming the line (podman-compose half-expands it anywhere, not only in
+  volumes: `E: ${A:-${B}/y}` becomes `${B/y}` silently); up and run validate, so they refuse it
+  too. (2) run builds a missing `build:` image first through `anfs_run` (the run's log, `-v`
+  shows it), and starts siblings the same way. (3) podman compose's `Error: executing ...: exit
+  status N` is dropped from run's stderr; the exit stays the command's. (4) `pcm build
+  [service...]` added: a passthrough to compose build, resolved as up. (5) Compose's semantics
+  keep a built image that `image:` names, so the behaviour was right and the message wrong: remove
+  now names each built image, deleted or kept (with the `podman rmi` for it); it also deletes the
+  unnamed ones when the service is already down, which it did not. (6) the 77 was not a bug: the
+  log's two 77 runs were `remove cim-tests/cim` without `-y` (cli.sh logs `-y` as given; the next
+  run, with it, ended 0). All checked against a throwaway project with real podman. Left: on a
+  project's first `pcm run`, podman-compose prints the new pod's id on stdout (its `pod create`),
+  mixed with the command's output. Was:
+  ~~**pcm, found running cim's tests as a project**~~ (2026-12-15, pcm 0.10.0 then 0.11.0, macOS,
   podman-compose 1.5.0; not filed: `anfs report` goes to GitHub and asks):
   - `pcm validate` passes a volume source with a nested default (`${A:-${HOME}/x}`) that
     podman-compose cannot parse; `pcm run` then prints podman-compose's Python traceback
