@@ -1,5 +1,5 @@
 ---
-status: draft
+status: decided 2026-12-15 with the person; not started (after 09; run with the person present)
 objective: anfs-dev's `ppm vm` and `ppm container` retired: the round trips run from a `pmm.yml` (macOS) and a `compose.yml` (the Linux boxes) with plain `pmm`/`pcm` commands
 ---
 
@@ -34,6 +34,15 @@ Draft; the full spec after 09.
 - anfs-dev: dev's commands, its AGENTS.md, the round-trip docs; the test boxes' definitions move.
 - core: nothing, unless a pcm/pmm gap shows up (then a BACKLOG entry or a small fix there).
 - ROADMAP's testing rules that name `ppm vm`.
+
+## Decided (the person, 2026-12-15)
+
+"All as recommended", every open point below:
+
+1. **`harness` stays** (podman alone, so a broken pcm cannot break its own test).
+2. **`ppm vm` and `ppm container` are removed at once**, no deprecation period.
+3. **Machines stay a kind in sources** (`machines/<name>/machine.yml`, the catalog).
+4. **Run with the person present**: the first plan since the suites went off that boots a VM.
 
 ## Open points (for the person)
 

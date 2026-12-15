@@ -1,5 +1,5 @@
 ---
-status: draft
+status: in progress (decided 2026-12-15 with the person; building)
 objective: pmm.yml in Compose's terms (with project networks as Compose has them), and pcm gets project files the same way — a compose.yml found upward, `pcm init`, `-a`, instances `<project>/<name>`
 ---
 
@@ -52,6 +52,21 @@ open points; the full spec is written when 06 is done.
   names in `list`, `ps`, `show`.
 - Docs: core AGENTS.md (pmm projects, networks, pcm), the `pmm-images` and `pcm-containers`
   skills, `pmm help`'s topics.
+
+## Decided (the person, 2026-12-15)
+
+"All as recommended", every open point below:
+
+1. **Old keys: a clean break.** `shares:` and `interfaces:` are no longer read; `pmm validate`
+   (and so `up`) names the new key (`volumes:`, `networks:`).
+2. **Project identity: Compose's rule.** A project is its directory's name; a top-level `name:`
+   overrides it (as Compose's). Machines made under the old `<dir>-<hash>` names show in `pmm ps
+   -a` (and `pmm list -a`) and get a one-time adoption step to their new name.
+3. **pcm's project volumes are separate from the catalog's**, prefixed by the project (Compose's
+   way): a project's `postgres` never shares data with the catalog's.
+4. **A project file (the local origin) may depend on anything in the catalog**
+   (`x-pcm.depends_on`, 06's rule: it is the highest origin).
+5. **No `depends_on` between pcm and pmm** for now (`stacks/04-boxes`, later).
 
 ## Open points (for the person)
 

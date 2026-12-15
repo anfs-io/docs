@@ -1,5 +1,5 @@
 ---
-status: draft
+status: in progress (decided 2026-12-15 with the person; after 07)
 objective: The commands decided in 04 — `pmm logs`, pcm's `provision` renamed `bind`/`unbind`, `pmm init` on the new file — and space.yml's unused features dropped, with its `machines:`/`containers:` reference stanzas
 ---
 
@@ -46,6 +46,20 @@ old keys).
 - pmm: a new `logs`; `init`'s output.
 - wsm: keys removed (spaces in rjayroach, lgat, cnfs, anfs-dev, anfs-admin, rws checked first);
   two stanzas; dropping `depends:` also drops wsm's use of `anfs_resolve` (06).
+
+## Decided (the person, 2026-12-15)
+
+"All as recommended", every open point below:
+
+1. **`pcm provision` → `bind`/`unbind`: a clean rename, no alias.** The hooks already in sources
+   (core and stack: the postgres-type containers' `provision`/`deprovision` files) are renamed in
+   the same plan; `x-pcm.depends_on`'s hook key is `bind:`.
+2. **`unbind` only on `pcm remove`.** `pcm down` keeps the data and the credentials.
+3. **space.yml: drop each feature a search of the spaces shows unused**; `depends:` too, decided
+   by that search.
+4. **A space only declares machines and containers** (references, never definitions); starting
+   them stays explicit (`pmm up`, `pcm up`).
+5. **`pmm logs` on tart shows pmm's own run log**, and its help says so (qemu: the console log).
 
 ## Open points (for the person)
 

@@ -1,5 +1,5 @@
 ---
-status: draft
+status: decided 2026-12-15 with the person; not started (after 08)
 objective: A machine's first boot described in cloud-init (`user_data:`), run natively by qemu guests (a NoCloud seed) and as a documented subset over ssh on macOS guests; images become plain and the test specifics move to the test machines' files
 ---
 
@@ -37,6 +37,18 @@ The fourth of the pmm plans (`../../machines.md`, decided 2026-12-15). Draft; th
   definitions; ssh key injection moves from the image build to first boot (so a pushed image is
   generic: 05-push).
 - anfs-dev: the test machine's file, the round trips' assumptions about users and `/src`.
+
+## Decided (the person, 2026-12-15)
+
+"All as recommended", every open point below:
+
+1. **The distros' cloud images for machines**; the installer (preseed/kickstart) builds stay for
+   exported and hardware images (ventoy, cim).
+2. **`user_data` runs on first boot only** (cloud-init's rule); `pmm provision` reruns pmm's own
+   steps.
+3. **macOS: a subset over ssh** (a user, an ssh key, a script).
+4. **The macOS 27 base image is the person's step, by hand, before this plan** (02's "The macOS
+   base image is a release behind").
 
 ## Open points (for the person)
 
