@@ -3,9 +3,10 @@ type: item
 id: anfs-krnm
 title: "Format 2 for a second project: what cnfs's feature lists need"
 kind: idea
-state: draft
+state: done
 unit: chorus
 created: 2026-12-16
+closed: 2026-12-16
 generated: {by: claude-code, at: "2026-12-16T03:55:13+08:00"}
 ---
 
@@ -121,6 +122,7 @@ Built (stack 0.14.0, the friction appwork listed, point by point):
 
 ### 2026-12-16
 
+- state: draft → done (claude-code): built in chorus 0.14.0 (stack a91d390); cnfs's conversion handed to appwork 2026-12-16 (cnfs-dev space reusing cnfs-io/docs)
 - Built in stack@a91d390 (chorus 0.14.0): feature catalogs (FORMAT.md 2.7) with `chorus
   features`, `show <unit>#<slug>`, `promote <unit>#<slug>`, slugs as trailers; tags with a meaning
   (2.8); chorus.yml's `planned`, `priorities`, `adr`; `chorus verify`; lint rules `features`,
