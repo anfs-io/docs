@@ -421,6 +421,26 @@ than wait for verification; agents keep committing docs to main, one file per it
 trailers provisional (`Chorus-Item:`), renamed with the workflow package's name (chorus open
 question 6). LGAT's placement stays open.
 
+## Done (2026-12-15)
+
+Built the same night: stack's chorus 0.8.0 and 0.8.1. The spec is stack's
+`packages/chorus/FORMAT.md`, and these docs were migrated to it (MIGRATION.md; `chorus lint`
+reports them clean). Section 6 below is kept as the proposal; FORMAT.md is the one source of the rules.
+
+| # | State | What was built; what is left (an item each, unit chorus) |
+|---|---|---|
+| 0 | done | `units/<unit>.md` + `items/<id>-<slug>.md`, kind plan, bug, idea or task; `chorus list --unit`, `units sync`, `new item`; 138 plans and 96 backlog entries migrated |
+| R1 | done | `state` (draft, ready, done, dropped) is the only status written by hand. Progress comes from the `Chorus-Item:` trailer and from branches. `chorus lint` flags an item that is done but whose commits are not merged. Left: the other contradictions (commits for a draft item; merged commits and no log) |
+| R2 | done | one file per item under `items/` (not `backlog/`, per 0). Left: `anfs report`'s file backend writing items |
+| R3 | done | the skill and `chorus brief` say to use `git commit --only -- <paths>` |
+| R4 | done | random ids (`anfs-7k3q`, beads-style), kept forever; old names in `aka:`; `chorus lint` flags a renamed id |
+| R5 | done | FORMAT.md (format 2) and `chorus lint`. Left: a docs pre-commit hook |
+| R6 | partly | `type` and `id` on units and items. Left: notes/ and adr/ |
+| R7 | done | decisions are `### D<n>.` headings, and the report finds them. Old numbered decisions stay |
+| R8 | not done | ROADMAP and DELIVERABLE are not yet rewritten as references |
+| R9 | partly | `chorus new item` writes `generated` when CHORUS_AGENT is set. Left: a `Chorus-Agent` trailer set by the brief |
+| R10 | done | the skill is linked from stack (`psm install stack/chorus`; the chorus stack's `skills:`) and points at FORMAT.md |
+
 ## 6. Chorus format v2 (proposed spec)
 
 Normative words: MUST, SHOULD, MAY. Every rule marked **[lint]** is checked by `chorus lint`.

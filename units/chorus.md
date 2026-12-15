@@ -279,8 +279,15 @@ Later, not planned (decision 17): orchestrators, other sources.
 - [anfs-kb4x](../items/anfs-kb4x-nothing-parses-a-package-s-before-ppm.md) idea, draft: Nothing parses a package's `package.yml` before ppm does
 - [anfs-1z1y](../items/anfs-1z1y-ppm-does-nothing-when-the-package-s.md) bug, draft: ppm: `remove` does nothing when the package's directory is gone from its source
 - [anfs-lqyu](../items/anfs-lqyu-what-the-first-managed-unit-showed.md) idea, draft: What the first managed unit showed
+- [anfs-3u7q](../items/anfs-3u7q-chorus-lint-the-other-contradictions-r1.md) idea, draft: chorus lint: the other contradictions R1 names (commits for a draft item; merged, no log)
 - [anfs-81u2](../items/anfs-81u2-the-base-and-the-stack-what-is-left.md) task, draft: The base and the `chorus` stack: what is left
+- [anfs-941c](../items/anfs-941c-chorus-export-import-tool-adapters-for.md) idea, draft: chorus export|import <tool>: adapters for beads, spec-kit, Backlog.md, Linear
+- [anfs-9lut](../items/anfs-9lut-export-items-to-beads-and-linear-format.md) idea, draft: Export items to beads and Linear (FORMAT.md 6's mapping)
+- [anfs-bu4y](../items/anfs-bu4y-install-the-github-issue-forms-chorus.md) task, draft: Install the GitHub issue forms (chorus format github) into the governed repos
+- [anfs-ibu0](../items/anfs-ibu0-chorus-report-facts-the-migration-s-day.md) idea, draft: chorus report facts: the migration's day lists every item as added
 - [anfs-j0ud](../items/anfs-j0ud-chorus-report-what-is-left.md) task, draft: chorus report: what is left
+- [anfs-ng2d](../items/anfs-ng2d-core-agents-md-s-development-section.md) task, draft: core AGENTS.md's Development section still describes chorus format 1 (plan.md, log.md)
+- [anfs-z66h](../items/anfs-z66h-chorus-import-gh-issue-an-issue-filed.md) idea, draft: chorus import gh <issue>: an issue filed with the forms becomes an item (issue:)
 - [anfs-ko1r](../items/anfs-ko1r-guard.md) plan, done: the guard: chorus knows its projects, and an agent is told before it changes one
 - [anfs-bl0i](../items/anfs-bl0i-harnesses.md) plan, done: OpenCode and Pi: the same guard and brief in two more harnesses
 <!-- /chorus:items -->

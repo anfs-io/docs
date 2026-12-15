@@ -29,7 +29,8 @@ than remembered, and machines that can be brought in line after big changes with
 The person wants to start here. The format is 18 months old, from when they first worked with
 agents; review it before building more on it.
 
-What it is today (`../README.md`):
+What it was (format 1; replaced on 2026-12-15 by chorus format 2, `../README.md` and
+[the review](../notes/doc-structure-review.md)):
 
 - `units/<unit>.md`: frontmatter `objective`, `status`; the unit's case, decisions, completion
   criteria. `units/<unit>/NN-name/plan.md` and `log.md` per plan.
@@ -181,7 +182,7 @@ loops bands-only, anfs-dev's pre-commit refuses a snippet outside a band. `zconf
 band (`zconf 20-tools/git`). Step 8, the docs (core AGENTS.md "Shell Integration" and "Callbacks" in
 full, `notes/shell-sort.md` marked adopted), is not started. None of it is pushed.
 
-## Loose ends (move to BACKLOG.md, or the unit that takes them)
+## Loose ends (move to items/, or the unit that takes them)
 
 - This Mac, not relinked in step 6: core/pmm (`~/.ssh/config.d/05-pmm.conf` is a real file from an
   old pmm, `Host happy`; settle it, then `ppm install -f pmm`), and stack/rails (never linked; its

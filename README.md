@@ -38,11 +38,11 @@ This repository holds the planning and design docs for [anfs](https://github.com
 - [AGENT-NATIVE-REVIEW.md](AGENT-NATIVE-REVIEW.md): a review of that plan and its first implementation, with recommendations.
 - [ROADMAP.md](ROADMAP.md): the master checklist for the toolkit: images, one API, deployment, in order.
 - [ROADMAP-apps.md](ROADMAP-apps.md): the second roadmap: apps, infrastructure, components.
-- [BACKLOG.md](BACKLOG.md): ideas not yet units, and the bug reports filed against the toolkit.
+- [items/](items/): every piece of work, one file each: plans, bugs, ideas and tasks (`chorus list`, `chorus list --unit <unit>`, `chorus show <id>`). What was BACKLOG.md is here; [MIGRATION.md](MIGRATION.md) maps the old paths and entries to their ids.
 
 ### Directories
 
-- [units/](units/): one file per unit of work (`units/<unit>.md`: objective, status, decisions), with its plans and logs in `units/<unit>/`. Good entry points: [agents](units/agents.md) (the bus, dispatch, inbox, coordinator), [stacks](units/stacks.md), [wsm-spaces](units/wsm-spaces.md), [report](units/report.md), [tutorial](units/tutorial.md).
+- [units/](units/): one file per unit of work (`units/<unit>.md`: objective, state, decisions, and a generated list of its items). Good entry points: [agents](units/agents.md) (the bus, dispatch, inbox, coordinator), [stacks](units/stacks.md), [wsm-spaces](units/wsm-spaces.md), [report](units/report.md), [tutorial](units/tutorial.md).
 - [notes/](notes/): evaluations and one-off investigations: [orchestrators](notes/orchestrators-eval.md), [ONCE and ingress](notes/once-eval.md), [shell snippet order](notes/shell-sort.md), [package debug mode](notes/dev-debug.md), [herdr and the bus](notes/herdr-eval.md), [old names](notes/old-names.md).
 - [adr/](adr/): architecture decision records, named `<package>-NNN-<title>.md`: [op-001 remote credential forwarding](adr/op-001-remote-credential-forwarding.md).
 - [dev-process/](dev-process/README.md): how anfs itself is developed: chorus, the dev loop, the handoff between sessions.
@@ -50,14 +50,26 @@ This repository holds the planning and design docs for [anfs](https://github.com
 
 ## Repository layout
 
+The docs are in chorus format 2: stack's
+[packages/chorus/FORMAT.md](https://github.com/anfs-io/stack/blob/main/packages/chorus/FORMAT.md)
+holds the rules, and `chorus lint` checks them.
+
 ```
-units/<unit>.md     a unit: objective, status, decisions, completion criteria
-units/<unit>/       its plans (NN-name/plan.md) and logs (log.md)
+units/<unit>.md     a unit: objective, state, decisions (### D<n>.), its items (generated: chorus units sync)
+items/<id>-<slug>.md  a piece of work: kind plan, bug, idea or task; state draft, ready, done, dropped;
+                    the body is its spec, its log under ## Log or in <id>-<slug>.log.md
+MIGRATION.md        format 1's paths and BACKLOG entries, and their ids
 notes/              evaluations and one-off investigations
 adr/                architecture decision records, named <package>-NNN-<title>.md
 reviews/            reviews of tools and settings around the toolkit
 dev-process/        how anfs itself is developed: the tracking format, the dev loop (README.md)
 ```
+
+Ids are `anfs-<base36>` (`anfs-7k3q`), random and permanent; an item made from a format 1 plan
+keeps its old name in `aka:` (`chorus show machines/09` finds it). Whether an item is active or
+merged comes from git: every commit for it carries the trailer `Chorus-Item: <id>`. New work:
+`chorus new item --kind <kind> --unit <unit> <title>`; commit only your paths
+(`git commit --only -- <paths>`).
 
 Docs written before the repos merged use old names: see [notes/old-names.md](notes/old-names.md).
 
