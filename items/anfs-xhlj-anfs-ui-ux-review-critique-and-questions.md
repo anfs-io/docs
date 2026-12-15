@@ -3,10 +3,9 @@ type: item
 id: anfs-xhlj
 title: "anfs-ui UX review: critique and questions for the person"
 kind: plan
-state: draft
+state: ready
 unit: toolkit-api
 priority: 1
-needs: person
 repos: [core, stack]
 created: 2026-12-16
 generated: {by: claude-code, at: "2026-12-16T07:49:59+08:00"}
@@ -14,7 +13,7 @@ generated: {by: claude-code, at: "2026-12-16T07:49:59+08:00"}
 
 # anfs-ui UX review: critique and questions for the person
 
-**Needs the person:** answer the numbered questions below (reply "accept all", or "accept all but 3 and 7: …") and pick an option for S1, S2 and S3 (or take the recommendations).
+**Decided:** (the person, 2026-12-16) accept all recommendations: every question's **Recommended:** answer (1-20), and the structural options S1 B (four places, Home, Work, System, Activity, with a bottom tab bar on the phone), S2 B (needs you first, then a compact row of counts; today's source-by-kind matrix on System), S3 B (Linear-style one-line rows grouped Active, Ready, Draft; the item page body left, properties right) with C's one-item-at-a-time Waiting on you on the phone.
 
 ## Spec
 
@@ -174,7 +173,7 @@ Spec …
 ## Tasks
 
 - [x] T001 Screenshots of every page, desktop and phone, light and dark; the critique (the attachment)
-- [ ] T002 The person's answers and choices
+- [x] T002 The person's answers and choices
 - [ ] T003 [P] The fixes no answer changes (Plan 2)
 - [ ] T004 The structural slices (Plan 3), after T002
 
@@ -182,4 +181,5 @@ Spec …
 
 ### 2026-12-16
 
+- state: draft → ready (claude-code)
 - The review, from screenshots of the running ui (core/ui 0.9.2, stack/chorus plugin from the stack checkout) and the views. Restarted the ui once (`pcm down ui && pcm up ui`) because every Items page answered 500; no code changed. This page itself was checked on Waiting on you at 390 px, light and dark (the attachment's last section).
