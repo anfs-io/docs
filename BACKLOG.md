@@ -17,7 +17,8 @@ gets a unit.
   and three spaces still use `{repo, skills}` (all `mattpocock/skills`; wsm-spaces review R6:
   migrate them to addresses, then deprecate the form). Those spaces are the person's to edit.
 
-- **cnfs: `cnfs.bats` 1 fails on main** (2026-12-15, seen by machines/08 at cnfs dc565d2, the file
+- **Done** (cnfs `f71ab31`, rails 0.1.8; test 1 checks the sections and the group's -h now):
+  ~~**cnfs: `cnfs.bats` 1 fails on main**~~ (2026-12-15, seen by machines/08 at cnfs dc565d2, the file
   alone under `env -i`, a temp HOME, `ANFS_TEST_LIB` at core's lib): "help lists the commands"
   expects `template <list|apply>` in the help (line 58). The same on the branch; not looked into.
   (Without `ANFS_TEST_LIB` every cnfs test skips: the runner must pass it.)
@@ -1415,7 +1416,8 @@ Recent failures in the log (~/.local/state/anfs/anfs.log):
     built from `build:` when the service also names `image:` (`localhost/cim-tests:latest`); once
     it exited 77 with `-y` (seen in pcm's log), not reproduced.
 
-- **cnfs: the tool-check fixes and a help polish** (`notes/cnfs-review.md`, 2026-12-15; after
+- **Done** (cnfs `f71ab31`, rails 0.1.8; `notes/cnfs-review.md` "Done"): ~~**cnfs: the
+  tool-check fixes and a help polish**~~ (`notes/cnfs-review.md`, 2026-12-15; after
   machines/08 merges, which updates cnfs for `pcm bind`): the help test (cli/03's group form),
   `package.yml` description, `CNFS_CD_FILE` declared, help width; then the help polish (one-line
   summaries, sections with the app's steps, settings out to a topic, topics, examples, `next:`).

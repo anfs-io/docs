@@ -68,3 +68,29 @@ First case: machines/08 renames `pcm provision|deprovision` to `bind|unbind` wit
   providers. Align with secrets/04.
 - `list`, `services` and `smoke` against cli/08 and cli/09 (`--json` shapes, detail views).
 - Include cnfs (and other sources' tools) in `anfs tool check`'s survey.
+
+## Done (2026-12-15, cnfs `f71ab31`, rails 0.1.8)
+
+- **Tool check**: no fail. `package.yml` has a quoted description; `CNFS_CD_FILE` is declared
+  under `# --- Internal ---` in `cnfs.env` (a per-run handshake with the shell function, not a
+  setting: `config list` leaves it out); help within 80 columns. Help: bare 12 lines, -h 29,
+  --help 53 (was 76).
+- **Help**: `CLI_DESCRIPTION` "Rails apps and engines on Partitia: make, serve, sign in, check,
+  CI" and `CLI_COMMON`; every command a one-line summary, its detail after a blank line (cli.sh's
+  commit-message form: `-h` shows the summary, `--help` the whole); examples on every command.
+- **Sections**: the steps need one section to number them, so the order is a `--steps` section
+  "An app, from new to signed in" (new, services, server, bootstrap, smoke), then *Apps* (list,
+  path, cd, log), *Engines and CI* (engine, ci, template), *Settings and help* (config,
+  completion, help: cli_standard's, which would otherwise fall into the last section). *Services
+  and sign-in* is the steps section's second half rather than a section of its own.
+- **Topics**: getting-started, recipes, services, tenants, engines, settings (the old epilogue's
+  settings prose); the epilogue is one line pointing at getting-started and settings.
+- **`next:`**: `new` → `cnfs services <name>` (stdout); `services` → `cnfs server` (`cnfs cd
+  <app> && cnfs server` when an app was named; stderr, since stdout is the table; none after
+  `--down` or a failure); `server` → `cnfs bootstrap` (`--url` with the port when it is not
+  CNFS_PORT; only for an app with partitia-iam in its Gemfile.lock, or the engine's for a dummy);
+  `bootstrap` → `cnfs smoke` (`--host <tenant>.CNFS_HOST` or `--url`; stderr, since stdout is
+  ROOT=/LINK_TOKEN=/LOGIN_URL=). `-q` silences them. No other output or behaviour changed.
+- **Tests**: 65 of 65 pass (`ANFS_TEST_LIB` at `~/.local/lib/anfs`, a temp HOME): test 1 on the
+  sections; new tests for the top help (summary line, ≤ 80 lines and columns, no settings prose),
+  the topics, a command's full `--help` vs `-h`, and the hints.
