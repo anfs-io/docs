@@ -299,3 +299,10 @@ repository id, `anfs-dev/docs`) or **`--space <id>`** (when the space has one ch
 ui working: the person's ui serves core main live (dev target), so a break shows at once and is
 fixed in the next commit. Agents don't add work to protect it. If it ever matters, run the ui from
 a release image instead of the live tree (a setting, not a discipline).
+
+**Decided:** (the person, 2026-12-16) anfs-ui adopts **Tailwind CSS and ruby_ui**: one stack with
+cnfs (which leans on ruby_ui), ruby_ui's component library for every plugin, and Tailwind as the
+standard agents know best. No Node: the `tailwindcss-ruby` gem's standalone binary; in dev a watch
+process beside Puma (the edit-reload loop stays), `@source` scanning the mounted plugins, the CSS
+built once in the release image. The existing CSS migrates gradually. (Before, the accordion had
+adapted ruby_ui's pattern only, to avoid a build step.)
