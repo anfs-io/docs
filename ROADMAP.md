@@ -36,7 +36,13 @@ move to VMs for the final development and test of onboarding and tailscale on an
    the Bitwarden secret at apply, answers files in the user repo, the old `setup:` runner, the VM
    test of `--answers`), then a tailscale onboarding profile and **tsm** (`tsm/01`,
    `remote-agents/02-tailnet-ui`), then the phone (`remote-agents`).
-6. **The simplification reviews**: `secrets/04-simplify`, and what 1-5 taught.
+6. **The simplification reviews**, as a **wheel audit** (the person, 2026-12-15): for each tool, one
+   paragraph on what it adds over what it wraps and what deleting it would lose; then keep it thin,
+   slim it, or replace it with the upstream tool. Build where anfs composes across tools, gives
+   agents a contract, or nothing exists; wrap thinly where a mature tool exists; delete a wrapper
+   that only renames. First candidates: vsm (fnox and the OS keychain; `secrets/04-simplify`), pmm
+   (against Lima and tart, more so after cloud-init), ppm's dotfiles half (against chezmoi, stow,
+   home-manager). Likely to pass: pcm, psm, cim. And what 1-5 taught.
 7. **chorus**, as revised 2026-12-15 (`units/chorus.md` decisions 12-19): the user-level agent
    layer, built on the VMs: psm's space scope, then 03 harness layer, 04 workflow, 05 agent
    tooling moved in, 06 status, 07 next and note, 08 status line.
