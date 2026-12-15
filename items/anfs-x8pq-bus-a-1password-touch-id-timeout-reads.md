@@ -3,9 +3,10 @@ type: item
 id: anfs-x8pq
 title: "bus: a 1Password/Touch ID timeout reads as 'no password for this host'"
 kind: bug
-state: ready
+state: done
 unit: remote-agents
 created: 2026-12-16
+closed: 2026-12-16
 generated: {by: claude-code, at: "2026-12-16T05:30:14+08:00"}
 ---
 
@@ -22,3 +23,9 @@ the secret was in vsm all along: `fnox get` timed out waiting for Touch ID. core
 Expected: tell "not found" from "could not read" (fnox's exit/stderr: locked, timed out, no provider):
 the latter says "could not read the secret (1Password locked or Touch ID not approved?): unlock and
 `anfs bus restart nats`", and never suggests `vsm secret add` unless fnox says the secret is absent.
+
+## Log
+
+### 2026-12-16
+
+- state: ready → done (claude-code): core 54563ce: fnox's not_found is no password; any other failure is 'could not read the secret ... unlock, then anfs bus restart nats' (ANFS_NATS_UNREAD), never vsm secret add
