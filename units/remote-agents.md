@@ -94,6 +94,7 @@ To write after tsm/01. Likely:
 - [anfs-9i7j](../items/anfs-9i7j-chorus-notify-other-hosts-approval.md) idea, draft: chorus-notify: other hosts' approval.requested and run.resolved, without doubling
 - [anfs-dj40](../items/anfs-dj40-runtime-clone-main-cannot-fast-forward.md) task, draft: runtime clone: main cannot fast-forward to the rebased anfsd-050; stale v0.4.0 tag
 - [anfs-wliw](../items/anfs-wliw-one-bus-after-remote-agents-03.md) task, draft: One bus, after remote-agents/03
+- [anfs-basy](../items/anfs-basy-a-message-between-agents-or-hosts-over.md) idea, draft: a message between agents or hosts over the bus
 - [anfs-dd5r](../items/anfs-dd5r-chorus-net-hosts-keep-themselves-in-sync.md) idea, draft: chorus-net: hosts keep themselves in sync when a package moves
 - [anfs-koe9](../items/anfs-koe9-herdr-laptop.md) plan, done: herdr on the laptop, with the three harnesses
 - [anfs-l00k](../items/anfs-l00k-one-bus.md) plan, done: One bus across two Macs
