@@ -3,7 +3,7 @@ type: item
 id: anfs-6p3i
 title: "pmm anfs provisioner (sources: host) writes user.list as a file; a source's anfs layer shipping…"
 kind: bug
-state: ready
+state: done
 unit: machines
 report: r-20261215-2
 created: 2026-12-15
@@ -140,6 +140,15 @@ Recent failures in the log (~/.local/state/anfs/anfs.log):
 ## Log
 
 ### 2026-12-15
+
+Landed in core@066a667 (pmm 0.9.1), on core@a9a5f44: the fix cherry-picked from core@159e43e,
+which is b9e6f3f recovered from the other Mac's reflog and pushed to anfs-io/system's branch
+`r-20261215-2-fix`. Host mode copies the host's sources to the guest's
+`~/.local/share/anfs/host-sources/` and runs `install.sh --sources` (and `--repo`, which may name
+a host source's alias); no `user.list` is written. The pick onto main (cloud-init's pmm 0.9.0 and
+after) had no conflicts; 066a667 bumps pmm to 0.9.1 and updates `pmm help definition`. Tests:
+pmm's provision.bats, image-sources.bats, image-validate.bats and anfs's install-sources.bats
+pass. Not pushed; the branch `r-20261215-2-fix` can go once main is.
 
 Reopened. anfsd's report sink recorded it fixed in core b9e6f3f ("the provisioner predated
 install.sh --sources; it now passes --sources and --repo instead of writing user.list, and the
