@@ -3,11 +3,12 @@ type: item
 id: anfs-skck
 title: "A Linear-style ui over chorus items, for people who don't work in chat"
 kind: plan
-state: ready
+state: done
 unit: toolkit-api
 priority: 0
 repos: [stack, core]
 created: 2026-12-16
+closed: 2026-12-16
 generated: {by: claude-code, at: "2026-12-16T03:02:26+08:00"}
 ---
 
@@ -243,6 +244,7 @@ repository id, `anfs-dev/docs`) or **`--space <id>`** (when the space has one ch
 
 ### 2026-12-16
 
+- state: ready → done (claude-code): the plugin seam and the Items plugin built and merged
 - T001-T003 done in stack@ab1548d (chorus 0.9.0) and stack@03da2d3 (chorus 0.9.1). `list --json`
   is valid JSON (every list key an array); progress counts only the code repos (an item's
   `repos:`, else every governed repo but the source), so a fresh item's docs commit is no longer
