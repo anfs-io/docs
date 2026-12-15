@@ -1,0 +1,13 @@
+# chorus project anfs: found by chorus in this repo (chorus FORMAT.md 2.6). Repos are ids,
+# never paths: a source's alias (anfs src ls) or a wsm repository id (wsm repo list).
+name: anfs
+level: block
+repos:
+  - core
+  - stack
+  - anfs-dev
+  - anfs-dev/runtime
+report:
+  repos:
+    - cnfs
+    - anfs-dev/events
