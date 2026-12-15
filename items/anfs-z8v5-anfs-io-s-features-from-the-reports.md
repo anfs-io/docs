@@ -30,3 +30,5 @@ GitHub Actions on main; package name still `cnfs-web`, pages `index` and `archit
   `report.closed` / a release, or a weekly run, with the person approving the PR.
 - **Start small:** a features page generated from done plans per unit; the agent's PR reviewed by
   the person; full automation only once a few runs look right.
+
+**Agnostic (the person, 2026-12-16):** for anfs, cnfs and lgat alike: see anfs-oqlu.

@@ -54,3 +54,5 @@ and whether it's one shared feed or per-person interests.
 cut is the wrapped tools' news: `meta.news` in package.yml, the gatherer over `ppm list --all
 --meta news`, categorized entries in the news repo, the ui's tiles. Podcasts come after: they need
 more than a declaration (transcripts or speech-to-text, longer summaries, rights).
+
+**Agnostic (the person, 2026-12-16):** for anfs, cnfs and lgat alike: see anfs-oqlu.
