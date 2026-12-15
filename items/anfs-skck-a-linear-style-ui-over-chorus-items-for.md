@@ -294,3 +294,8 @@ repository id, `anfs-dev/docs`) or **`--space <id>`** (when the space has one ch
 - Left for later (as the design's phasing): saved views (the URL is the view), A and C, plugin kinds
   and bus subscriptions, `delegate:` and `item.*` events, board/detail/⌘K moved into the ui for a
   second plugin.
+
+**Decided:** (the person, 2026-12-16) during heavy development a change need not keep the running
+ui working: the person's ui serves core main live (dev target), so a break shows at once and is
+fixed in the next commit. Agents don't add work to protect it. If it ever matters, run the ui from
+a release image instead of the live tree (a setting, not a discipline).
