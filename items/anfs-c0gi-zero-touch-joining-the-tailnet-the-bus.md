@@ -61,3 +61,16 @@ as one automated step, not commands the person types:
   warns when a funnel or a non-loopback bind publishes the ui.
 - Undo: `tailscale serve reset` (only the ui's entry) and the setting removed.
 - Done by hand on mbp2 on 2026-12-16 (the first trial); the phone-wide multi-host view is anfs-n9lr.
+
+## VMs (the person, 2026-12-16)
+
+A VM can join too, and its ui be seen from the phone. Two ways:
+- **A. The VM joins as its own device** (long-lived VMs): stack/tailscale in the guest (`TSM_AUTOJOIN`),
+  an **ephemeral, tagged pre-auth key** (`tag:anfs-vm`; gone from the tailnet with the VM; from
+  vsm, never typed), then the ui steps above inside it (its own `<vm>.<tailnet>.ts.net`), and the
+  bus as a leaf over the tailnet. The automation of this item.
+- **B. The host publishes it** (throwaway VMs): pmm forwards the guest's ui port to the host's
+  loopback, the host's Serve publishes it on another HTTPS port (`tailscale serve --bg --https=8443
+  <port>`). No new device, no key. Tried on mbp2 2026-12-16 (see Log).
+- **A macOS VM cannot run the ui**: containers need hardware virtualization, which a Mac guest lacks
+  (`pcm machine supported` is 69). Linux VMs (pmm's debian-13) only.
