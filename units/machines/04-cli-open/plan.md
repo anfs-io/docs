@@ -1,5 +1,5 @@
 ---
-status: draft
+status: decided 2026-12-15 with the person; built in the pmm plans (units/machines.md)
 objective: Decide the five commands where pcm and pmm do not obviously share a meaning
 ---
 
@@ -14,3 +14,17 @@ From `03-cli-parity`'s review with the person (2026-12-14). Each needs a decisio
 | `provision` | pcm: a dependency's hook for a consumer on the host (makes a database); pmm: the provision steps inside the guest | rename pcm's (`grant`/`revoke`, or `connect`/`disconnect`) and keep `provision` for configuring inside |
 | `init` | pmm writes a starter `pmm.yml`; pcm has no project file | only if pcm gets project files (a `compose.yml` found upward, as `pmm.yml` is) |
 | `network` | pmm has the group; pcm has `PCM_SHARED_NETWORK`, and podman has `podman network` | pmm only, unless project networks (Compose's, both tools) need pcm to list them |
+
+## Decided (the person, 2026-12-15)
+
+- `logs`: `pmm logs` added, showing the console log (boot, cloud-init); its help says so.
+- `run`: both kept, each as its underlying tool means it.
+- `provision`: pcm's becomes **`bind` / `unbind`** (the industry's service binding: Cloud Foundry,
+  the Open Service Broker API, the Kubernetes Service Binding spec): `pcm bind n8n postgres`;
+  `x-pcm.depends_on`'s hook `bind:`. `provision` stays pmm's: configuring inside the guest.
+- `init`: **both**. pcm gets project files in this refactor: a `compose.yml` found from the
+  current directory upwards (as `pmm.yml`), pcm's keys under `x-pcm` so `podman compose` still
+  works on it; the project's name is its directory's (Compose's); instances `<project>/<name>`;
+  `pcm init` writes a starter; `-a` widens `list`/`ps` to everything, as pmm's. Sources'
+  containers stay the catalog. Any Compose project is a pcm project.
+- `network`: pmm only (networks: `units/resources.md`, decided 2026-12-15).

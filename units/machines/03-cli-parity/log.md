@@ -109,6 +109,10 @@ Run in a temp HOME with XDG inside, `ANFS_TESTS_PMM_PCM=1`, `timeout 300 bats <f
 
 ## Open questions
 
+*Answered by the person, 2026-12-15:* 1, no `pmm down -f` (a kill without poweroff would be
+`--kill`, if ever wanted); 2, `pcm list -a` comes with pcm's project files (04, decided); 3, the
+columns as built (NAME, STATUS, SERVICE; `pcm list` keeps CONTAINER).
+
 1. **`pmm down -f`.** The plan's row names `down -f` as a flag to share. pcm's `-f` stops running
    dependents first; a machine has no dependents, and the only other meaning (skip the guest's
    poweroff, kill at once) is a different one, so by the rule it was not added. Is there a meaning

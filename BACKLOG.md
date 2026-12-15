@@ -1323,3 +1323,8 @@ Recent failures in the log (~/.local/state/anfs/anfs.log):
   needs psm to gain a project scope (a space's directory) and a record per scope first: the
   person's call. `anfs tool check wsm` already passes `calls` (ok) and `claims` (skip: no
   record.sh).
+
+- **Review the ISO decision later** (the person, 2026-12-15: "good enough for now"):
+  `units/resources.md` decided 3 keeps the ISO catalog as data in sources, `iso` in core/anfs
+  (pmm, ventoy and cim use its store), the local catalog in `~/.config/iso/`. Revisit whether ISOs
+  should be a kind after all (a lifecycle: pull, prune, claims by image), and where `iso` belongs.

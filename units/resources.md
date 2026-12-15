@@ -121,4 +121,19 @@ one resolution, and "where did this come from" is always a file to open.
   demand. Proposal: networks leave sources; a host's networks are its pmm config (or `pmm network
   create`), and a `pmm.yml` follows Compose: its `networks:` are the project's own (made with it,
   prefixed by the project), and `external: true` names a host network.
-- Recommendations 3, 4 and 6: the person is considering them (5, skills, is decided above).
+- ~~Recommendations 3, 4 and 6~~ and the networks proposal: decided 2026-12-15 (below).
+
+## Decided (2026-12-15)
+
+- **The ISO catalog (3)** is reference data, not a kind with a lifecycle: entries stay in sources
+  (`<source>/isos/isos.yml`), images name them; `iso` stays in core/anfs (pmm, ventoy and cim use
+  its store); the local catalog moves from `~/.config/anfs/isos.yml` to `~/.config/iso/`. "Good
+  enough for now", to review later (BACKLOG).
+- **One lookup library (4)**: `resolve.sh` and `catalog.sh` become one; a tool's local origin
+  first, then sources in order; the same name in two sources, the higher wins (ppm's layering
+  stays ppm's alone); a dependency resolves in the same or a lower source (pcm's
+  `x-pcm.depends_on` changes). The first of the pmm plans (`units/machines.md`).
+- **Stack tools' own config (6)** is not a resource; as it is.
+- **Networks** leave sources: a host's networks are its pmm config or `pmm network create`; a
+  `pmm.yml`'s `networks:` follow Compose (the project's own, prefixed; `external: true` names a
+  host network).

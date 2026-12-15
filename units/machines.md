@@ -42,6 +42,13 @@ reboot test (remote-agents/01) in a macOS VM.
    push|pull` to OCI registries; a cloud's image store is pdm's `publish`. pcm's side can be
    planned any time; pmm's after cloud-init.
 
+**Decided 2026-12-15** (04, the resources review's 3/4/6 and networks, wsm-spaces' 4 and 5): the
+pmm plans, in order: (1) one lookup library; (2) the machine file in Compose's terms, networks,
+and pcm's project files (`compose.yml` found upward, `pcm init`, `-a`); (3) the commands (`pmm
+logs`, pcm `provision` → `bind`/`unbind`, `pmm init`), with space.yml's unused features dropped
+and its `machines:`/`containers:` stanzas; (4) cloud-init; (5) `ppm vm`/`ppm container` retired;
+then `setup/07`.
+
 Later, from 02 and the resources review: profiles as pmm's YAML settings (`profiles.yml` shipped,
 `profiles.local.yml` beside it); the machine file's format (Compose's key names, `extends:`,
 project networks); cloud-init; agents driving machines; `space.yml` `containers:`/`machines:`;

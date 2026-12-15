@@ -331,6 +331,11 @@ With this approach, also:
 
 ## Decisions for the person
 
+*2026-12-15:* 4 answered by chorus's revision (`units/chorus.md` decision 16: `agents:`/`dispatch:`
+move to chorus; where a space's choice is written is chorus's open question 3). 5 decided: drop
+the unused features before pmm adds a `machines:` stanza (with the pmm plans). 1-3 and 6 stay
+open: wsm's and vsm's, not pmm's.
+
 1. **The space's `fnox.toml`**:
    - a space file in the source, linked at the space's root (recommended);
    - or a `links:` entry to a vsm-owned file;
