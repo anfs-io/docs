@@ -26,3 +26,10 @@ container> 0` (find the container from `diskutil list -plist`), once, and says s
 anfs-test-macos image does it in a provision step that runs at every first boot. Also: give
 anfs-test-macos a default `machine.size`/disk that fits Xcode's tools (60G+), and make install.sh
 say "not enough disk space" when the CLT install fails for that reason.
+
+## Log
+
+- 2026-12-15: after `pmm reset` with `disk: 80G`, the macOS 27 guest had already grown its APFS
+  container (disk4 on disk1s2: 74.1 GB of 80 GB) with nothing run by hand; the disk is `disk1`, not
+  `disk0`. So the APFS step is not needed on macOS 27 (check 26 before dropping it); what remains:
+  anfs-test-macos's default disk (60G+) and install.sh naming "not enough disk space".
