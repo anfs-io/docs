@@ -161,3 +161,15 @@ Run in order on the Mac. Each step: what you should see.
 
 Report back anything that differs, especially steps 3 (bw's prompt visible), 7 (keychain
 prompt), 5 (collection made and visible) and 10-11 (the agent).
+
+## Live test, 2026-12-15 (the person)
+
+- Steps 1-4 ok (step 4's grep counted itself: fixed to the bracket form). Step 5: `vsm init`'s
+  default-account question was read as naming the account (now a select list: BACKLOG / live-fixes);
+  the default is back on the 1Password account, the Bitwarden login named `bitwar`. A first
+  `vault add` without `--account` found the existing 1Password vault; with `--account bitwar` the
+  collection was made and recorded.
+- Step 6 ok (`item add`, `secret add` with `--account bitwar`).
+- Step 7 failed: fnox 1.52's `bw get --collectionid` (`unknown option`), fixed in fnox 1.53.0
+  (released 2026-12-15); mise's 24 h minimum release age holds it until 2026-12-16 15:31 +08. Steps
+  7-9 then; 10-11 (the agent) can run before.
