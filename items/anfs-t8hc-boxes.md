@@ -18,9 +18,9 @@ created: 2026-10-13
 
 - `units/dev-source.md`; plan 02 and its `log.md` (`anfs work`, the job's number, `env`)
 - `anfs-dev` `packages/dev/home/.local/lib/ppm/{container,vm,user}.sh` — what is replaced
-- `container-images/01-run-exec-snapshot` and its `log.md` — `pcm run --name`, `pcm exec`,
+- `items/anfs-tys9-run-exec-snapshot.md` and its `log.md` — `pcm run --name`, `pcm exec`,
   `pcm snapshot`
-- `machine-images/01-fold-pim-into-pmm/log.md` — `pmm run --name`, `pmm exec`, `pmm snapshot`
+- `items/anfs-w6iv-fold-pim-into-pmm.log.md` — `pmm run --name`, `pmm exec`, `pmm snapshot`
 - `anfs-dev` `containers/anfs-test-*`, `machines/images/anfs-test-macos` — the boxes' contract:
   users `owner` (sudo with a password) and `other` (none), the sources read-only at
   `/src/<alias>`

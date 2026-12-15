@@ -47,6 +47,6 @@ ppm remove ai/herdr
 ## Verification
 
 - `herdr` is on PATH in a fresh login shell in the box.
-- Record the protocol, the version, and whether a bottle was used or brew built from source (with wall time) in `log.md`.
+- Record the protocol, the version, and whether a bottle was used or brew built from source (with wall time) in `anfs-n2t5-herdr-linux.log.md`.
 - Snapshot the box as `herdr` for later plans: `harness snapshot debian herdr`.
 - macOS host: `ppm install ai/herdr` is a no-op apart from the version bump.

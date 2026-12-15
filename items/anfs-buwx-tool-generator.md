@@ -13,12 +13,12 @@ v1_status: "done"
 
 # 07 — The tool generator, the checker and the skill
 
-Decided with the person on 2026-12-14 (`../../cli.md`, "Decided (2026-12-14)"): in **core/anfs**
+Decided with the person on 2026-12-14 (`../units/cli.md`, "Decided (2026-12-14)"): in **core/anfs**
 (not the dev package); ppm is the reference for what a person sees, too large to be a template;
 the rules are RFC 2119 levels (MUST, SHOULD, MAY, MUST NOT); the skill points into AGENTS.md
 rather than repeating it.
 
-Inputs: `../06-ux-review/review.md` (the output standard), `../03-help-and-color/log.md` (the
+Inputs: `anfs-p295-ux-review.md` (the output standard), `anfs-ys52-help-and-color.log.md` (the
 rules marked [check]: H1, H2, H3, H8, A1, L1, E1, C1, and how phase 2's ppm meets them), core
 AGENTS.md ("The Command Line", "Lists and --json", "Messages", "Configuration", "Records",
 "Linking"), stack AGENTS.md ("Tools shipped by packages").
@@ -62,7 +62,7 @@ hand; SHOULD share command names with sibling tools where the meaning is the sam
 `status` with NEXT (see cim), `cd`, `implode`. ppm named as the reference for what a person sees.
 The anfs-dev space asks for it (`space.yml` `skills:`).
 
-## 4b. Claims (added 2026-12-14, the person; resources/05-records log, "tools stay stack-blind")
+## 4b. Claims (added 2026-12-14, the person; items/anfs-h33f-records.md log, "tools stay stack-blind")
 
 - **Skill:** MUST: a tool that installs things records who asked (`by:`, record.sh) and takes
   `--by <claim>` on install and remove, storing the label as given and matching it on remove.
@@ -83,5 +83,5 @@ The anfs-dev space asks for it (`space.yml` `skills:`).
 
 ## 5. Run the checker over today's tools
 
-Report (log.md) what `anfs tool check` says of core's and stack's tools; fix only the trivial,
+Report (anfs-buwx-tool-generator.log.md) what `anfs tool check` says of core's and stack's tools; fix only the trivial,
 list the rest in BACKLOG.

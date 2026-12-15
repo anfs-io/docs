@@ -4,7 +4,7 @@ job: rpc
 date: 2026-10-19
 ---
 
-# Log — toolkit-api/01-rpc
+# Log — items/anfs-tz42-rpc.md
 
 ## Built
 

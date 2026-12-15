@@ -49,7 +49,7 @@ date: 2026-10-24
 8. **The manifest's fields are always present** (`null` where they do not apply) and carry an `about` string, so a consumer's struct is fixed. It has a top-level `version`.
 9. **cnfs examples use space id `m2vq7cfr4k`**, not the plan's `k3x7q2mbzp`: runtime's `bash.jsonl` line 1, promoted as is, already uses `k3x7q2mbzp` with `spacepath` `anfs-dev`, and one id must not name two spaces in the fixtures. lgat's examples use `q7mwx4ne2r`.
 10. **No LICENSE file.** None of anfs-io's repositories has one (core, runtime, docs, stack: none on disk, and GitHub reports no license for any of them), so "consistent with the others" is none. A public spec that other organizations vendor should have one; choosing it is the person's decision (see below).
-11. **01's pointer is not added.** The plan's 05a lists "01's pointer" (a line in `units/agents/01-events/plan.md` naming the repository); this job's docs worktree was for this log only. It belongs with 05b's docs changes, or a one-line edit by hand.
+11. **01's pointer is not added.** The plan's 05a lists "01's pointer" (a line in `items/anfs-fg1v-events.md` naming the repository); this job's docs worktree was for this log only. It belongs with 05b's docs changes, or a one-line edit by hand.
 12. **check-jsonschema's dependencies are pinned to versions at least two weeks old**: `certifi` 2026.7.22, not the resolver's 2026.10.23; the rest are the resolver's.
 
 ## By hand, for the person

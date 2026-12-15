@@ -110,7 +110,7 @@ core's `spaces/space.yml` (source level) lists three repositories: `anfs-io/docs
 - `anfs-dev/spaces/space.yml` lists `anfs-io/docs`. core's `spaces/` is deleted, and
   `anfs src list` no longer shows `spaces` for core.
 - `infra` and `website` go to `admin-anfs`'s `spaces/space.yml`. That source is private and not
-  in the worktrees an agent has: write the file's content into `log.md` for a person to commit.
+  in the worktrees an agent has: write the file's content into `anfs-ps91-move.log.md` for a person to commit.
 - The clone moves from `~/spaces/anfs/docs` to `~/spaces/anfs-dev/docs` (wsm installs under the
   source's alias). For step 6: `wsm remove anfs/` leaves clones in place by design, so the
   person moves the three directories and then runs `wsm install anfs-dev/`, which finds the
@@ -133,7 +133,7 @@ core's `spaces/space.yml` (source level) lists three repositories: `anfs-io/docs
 
 ### 6. This Mac
 
-Not for an agent; listed in `log.md` for the person who merges:
+Not for an agent; listed in `anfs-ps91-move.log.md` for the person who merges:
 
 1. `ppm remove core/dev` before pulling core (its files are about to leave the source).
 2. Pull core, stack and `anfs-dev`; `ppm install anfs-dev/dev`.

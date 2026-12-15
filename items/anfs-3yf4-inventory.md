@@ -13,7 +13,7 @@ v1_status: "done 2026-12-13"
 
 # Plan 01: inventory
 
-Facts only, no recommendations beyond a short "observations" section. Output: `inventory.md` beside
+Facts only, no recommendations beyond a short "observations" section. Output: `anfs-3yf4-inventory.inventory.md` beside
 this plan.
 
 For each tool (core: anfs incl. stacks and iso, ppm, pcm, pmm, psm, wsm; stack tools with their own

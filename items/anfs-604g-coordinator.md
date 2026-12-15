@@ -25,7 +25,7 @@ Binding: `AGENT-NATIVE.md` (principle 9 "anfs ships mechanisms; workflows are te
 
 The jobs would be `anfs work new agents-06a core events docs`, `anfs work new agents-06b core runtime anfs-dev docs`, `anfs work new agents-06c runtime core anfs-dev docs`.
 
-- docs: `AGENT-NATIVE.md`, `AGENT-NATIVE-REVIEW.md` §4, this plan, `units/agents/04-inbox/plan.md` (sections 1, 3, 3a, 5), `units/agents/02-daemon/02d-safe.md` section 3 and `02d-log.md` (`--setting-sources=`, the per-run spool and its late ingestion), `units/agents/05-spec/05b-log.md` (the recorder's `.bus.jsonl`), `reviews/claude-settings.md`
+- docs: `AGENT-NATIVE.md`, `AGENT-NATIVE-REVIEW.md` §4, this plan, `items/anfs-yaem-inbox.md` (sections 1, 3, 3a, 5), `items/anfs-g47v-safe.md` section 3 and `02d-log.md` (`--setting-sources=`, the per-run spool and its late ingestion), `items/anfs-orrt-spec.05b-log.md` (the recorder's `.bus.jsonl`), `reviews/claude-settings.md`
 - core: `packages/anfs/home/.local/lib/anfs/events.sh` (`anfs_events_space_at`, `_anfs_ev_actor`, `anfs_events_ls`, `anfs_events_follow_init`, `anfs_events_follow`, `_anfs_ev_drain`), `lib/anfs/report.sh` (`_anfs_report_lock`: the mkdir lock this plan reuses), `lib/anfs/paths.sh` (`ANFS_STATE_HOME`), `packages/wsm/home/.local/bin/wsm` (`_meta_load`, `_mf_plan`, `_home_ok`, install and remove), `packages/anfsd/home/.local/bin/anfs-agents` (the CLI shape), AGENTS.md ("Events", "`space.yml`")
 - runtime: `go/internal/supervise/supervise.go` (`alive`, `psStart`: the pid plus `ps -o lstart=` check this plan copies), `go/internal/space` (`dispatcher: anfsd|none`, the precedent for `coordinator: claude|none`), `go/internal/sink` (a consumer's shape, for 06c)
 - events: `REGISTRY.md` (anfs's catalog), `examples/`, `tools/check`

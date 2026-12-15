@@ -4,7 +4,7 @@ summary: user_data: on a machine runs as cloud-init's first boot from a NoCloud 
 started_at: "2026-12-15"
 ---
 
-# Log: machines/09-cloud-init, the Linux half (core 86e17ae)
+# Log: items/anfs-qcky-cloud-init.md, the Linux half (core 86e17ae)
 
 Worked in a worktree (`~/work/cloud-init/core`, branch `cloud-init`) from core 45d2316, rebased
 onto live-fixes' b45603c (pmm 0.8.0, qemu snapshots as qcow2 layers; so this is pmm 0.9.0) and

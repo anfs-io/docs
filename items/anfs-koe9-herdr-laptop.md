@@ -64,7 +64,7 @@ settled). The research: `notes/herdr-eval.md`. The harnesses' drop-in contract i
    shell so the fnox wrappers apply, if fact 3 says that isn't already so; no per-harness config
    unless needed.
 
-## After the facts (with the person, 2026-12-12; `log.md`)
+## After the facts (with the person, 2026-12-12; `anfs-koe9-herdr-laptop.log.md`)
 
 - **Decision 2 dropped**: `herdr integration install` is the TUI's; its hooks act only under
   `HERDR_*` and do nothing under herdr-core, which reads each agent's state from the agent itself

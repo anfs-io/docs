@@ -4,7 +4,7 @@ job: config-01
 date: 2026-10-22
 ---
 
-# Log: config/01-tool-env
+# Log: items/anfs-obvd-tool-env.md
 
 ## The plan against current main
 

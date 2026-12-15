@@ -4,7 +4,7 @@ job: stacks-02
 date: 2026-10-19
 ---
 
-# Log: stacks/02-system
+# Log: items/anfs-ohgz-system.md
 
 ## What was built
 

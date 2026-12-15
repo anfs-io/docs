@@ -4,7 +4,7 @@ job: config-04
 date: 2026-10-22
 ---
 
-# Log: config/04-pcm-local-env
+# Log: items/anfs-j4ba-pcm-local-env.md
 
 ## The plan against the job's base
 

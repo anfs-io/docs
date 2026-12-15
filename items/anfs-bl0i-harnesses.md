@@ -19,7 +19,7 @@ each harness gets a thin adapter that only translates its events into `chorus ch
 
 ## Context — read these files first
 
-- `docs/units/chorus.md` (decisions 1, 6, 7, 9); `docs/units/chorus/01-guard/plan.md` and `log.md`
+- `docs/units/chorus.md` (decisions 1, 6, 7, 9); `docs/units/chorus/01-guard/plan.md` and `anfs-bl0i-harnesses.log.md`
   (above all the deviations: warn is no `allow`, the brief also for the directory holding a
   source or a governed repo, `check --json` always an object, the cheap path in the adapter)
 - stack `packages/chorus/`: `home/.local/bin/chorus` (`check --json`'s fields, `brief`,

@@ -135,7 +135,7 @@ one resolution, and "where did this come from" is always a file to open.
 - **One lookup library (4)**: `resolve.sh` and `catalog.sh` become one; a tool's local origin
   first, then sources in order; the same name in two sources, the higher wins (ppm's layering
   stays ppm's alone); a dependency resolves in the same or a lower source (pcm's
-  `x-pcm.depends_on` changes). Built 2026-12-15: `units/machines/06-lookup` (core 6ca4f4b); psm
+  `x-pcm.depends_on` changes). Built 2026-12-15: `items/anfs-1il8-lookup.md` (core 6ca4f4b); psm
   and iso still to move (BACKLOG).
 - **Stack tools' own config (6)** is not a resource; as it is.
 - **Networks** leave sources: a host's networks are its pmm config or `pmm network create`; a

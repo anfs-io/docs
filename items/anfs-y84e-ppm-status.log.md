@@ -4,7 +4,7 @@ job: ppm-status
 date: 2026-10-19
 ---
 
-# Log — cli/02-ppm-status
+# Log — items/anfs-y84e-ppm-status.md
 
 ## What changed
 

@@ -11,7 +11,7 @@ created: 2026-12-14
 
 # anfs-ui: a Software kind
 
-**anfs-ui: a Software kind** (2026-12-14, ppm/02-software): `ppm software list --json` is ready
+**anfs-ui: a Software kind** (2026-12-14, items/anfs-lgd3-software.md): `ppm software list --json` is ready
 for the ui, but a kind is a `Kind.new` with every status's meaning (`containers/ui/lib/anfs/
 kinds.rb`, held by kinds_spec to core AGENTS.md's keys table), not one line: not added. Its
 first column is not `source/name` (`sourced: false`), `packages` is a list (tags), statuses

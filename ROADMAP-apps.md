@@ -25,7 +25,7 @@ infrastructure definitions, stacks); the dashboard lists them from every source,
 
 ## Before this roadmap starts
 
-From `ROADMAP.md`: `stacks/04-boxes`, `05-roundtrips`, the linker, wsm without levels (an app
+From `ROADMAP.md`: `items/anfs-9mr4-boxes.md`, `05-roundtrips`, the linker, wsm without levels (an app
 lives in a space). The `deploy` unit moves here as section 2.
 
 Cross-cutting, settled in the first section that needs them:

@@ -13,13 +13,13 @@ v1_status: "Linux half done 2026-12-15 (core 86e17ae, pmm 0.9.0, qemu 0.1.3; log
 
 # 09 — cloud-init
 
-The fourth of the pmm plans (`../../machines.md`, decided 2026-12-15). Draft; the full spec after 08.
+The fourth of the pmm plans (`../units/machines.md`, decided 2026-12-15). Draft; the full spec after 08.
 
 ## Context
 
-- `../02-review/plan.md`, questions 2 (both conventions, each for its half), 4 (plain images),
+- `anfs-ydvw-review.md`, questions 2 (both conventions, each for its half), 4 (plain images),
   6 (agents driving machines) and "The macOS base image is a release behind".
-- `../05-push/plan.md`: `pmm image push|pull` waits for this (a pulled image needs keys at first
+- `anfs-zbtf-push.md`: `pmm image push|pull` waits for this (a pulled image needs keys at first
   boot).
 - core `machines/images/debian-13`, `fedora-44` (preseed/kickstart, provision steps);
   anfs-dev's `anfs-test-macos` image; `lib/pmm/provisioners/`.

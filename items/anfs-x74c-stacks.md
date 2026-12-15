@@ -96,7 +96,7 @@ resources:
 
 - `before: true` when the resource was already installed before this stack's install (ask the
   tool: `ppm list --installed --json`, `pcm list --json`, `wsm list --json`, `psm list --json`,
-  `pmm list --json`). Read the keys as `cli/01-one-shape` made them.
+  `pmm list --json`). Read the keys as `items/anfs-gizn-one-shape.md` made them.
 - `anfs remove <stack>` removes a resource only if `before: false` and no other record holds it.
   It lists what it removes and what it keeps (and why) before the confirm.
 - A resource removed by hand since is skipped, not an error. The record is deleted at the end.

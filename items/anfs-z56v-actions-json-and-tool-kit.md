@@ -52,7 +52,7 @@ every revision decided since cli/07:
   blank line between sections, exceptions marked on the item, `Requested by`), JSON keys = the
   list's keys plus more, facts as keys (`by_ppm`), never padded labels;
 - lists of what a tool manages are first-class lists, never free text in another command's
-  output (ppm/02-software: `ppm software list`, `upgrade -n` built on lists);
+  output (anfs-lgd3-software.md: `ppm software list`, `upgrade -n` built on lists);
 - one source of truth: a command that previews (`-n`) prints the lists it acts on;
 - newcomer text (setup/06's pass): prompts and onboarding say why, no tool names or ids, choices
   by human names (`title:`), power-user options as flags;

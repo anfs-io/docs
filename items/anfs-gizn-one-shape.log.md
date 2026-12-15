@@ -4,7 +4,7 @@ job: cli-shape
 date: 2026-10-19
 ---
 
-# Log — cli/01-one-shape
+# Log — items/anfs-gizn-one-shape.md
 
 ## What changed
 

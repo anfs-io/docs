@@ -13,8 +13,8 @@ v1_status: "done"
 
 # 03 — Skills: live source skills, npx for the rest
 
-Decided with the person on 2026-12-14 (`../../resources.md`, "Decided"). Today's behaviour is in
-`../01-inventory/inventory.md` §4 and §5.
+Decided with the person on 2026-12-14 (`../units/resources.md`, "Decided"). Today's behaviour is in
+`anfs-3yf4-inventory.inventory.md` §4 and §5.
 
 ## The model
 
@@ -83,7 +83,7 @@ install and links it: the one step from "use it" to "change it".
 
 ## Settled for this plan (2026-12-14, by the scope rule; the person may override)
 
-- **The person's list is a stack's `skills:`** (user scope is a stack's: `../../resources.md`,
+- **The person's list is a stack's `skills:`** (user scope is a stack's: `../units/resources.md`,
   "the scope rule"); no new file. `psm add` by hand is this host's, recorded only in psm's record.
 - **A space's skill links are ignored through `.git/info/exclude`**, which changes no tracked file.
 - **Package-attached skills are not built here** (step 5 waits for the person); `psm install

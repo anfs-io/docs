@@ -15,7 +15,7 @@ Needs plan 01.
 
 ## Context — read these files first
 
-- `units/stacks.md`, `units/stacks/01-stacks/plan.md` and its `log.md`
+- `units/stacks.md`, `items/anfs-x74c-stacks.md` and its `anfs-ohgz-system.log.md`
 - core `install.sh` — `main`: `stow_base`, `anfs src update`, `install_packages`
 - core `packages/anfs/package.yml` — `depends:` (every tool and the software they run on), and
   its comment

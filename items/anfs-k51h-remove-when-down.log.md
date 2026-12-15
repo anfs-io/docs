@@ -9,7 +9,7 @@ What: `pcm remove` and `pcm down` skip compose down when the service's project h
 Why: podman-compose 1.6 down stops and removes every container the compose file defines and its pod whether they exist or not, so an already-down service printed `Error: no container with name or ID` per container and `Error: unable to find pod`.
 How: `project_objects_rm` in runtime.sh, shared with implode (which now removes the pod too); a failing podman is an error (remove keeps the data), not "nothing there". `reset` was already guarded.
 
-# Log: pcm/05-remove-when-down
+# Log: items/anfs-k51h-remove-when-down.md
 
 ## Tests
 

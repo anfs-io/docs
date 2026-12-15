@@ -42,7 +42,7 @@ Paths below are core's unless they name another repo.
 - anfs-dev `packages/dev/tests/roundtrip` (lines 4, 145), `roundtrip-macos` (line 124)
 - user `packages/pjm/` — `package.yml`, `home/.config/pjm/config.yml`, `home/.local/bin/pjm`
   (comments at 5 and 211)
-- linker plan `units/linker/01-link-library/plan.md` section 3, last bullet: the one place it
+- linker plan `items/anfs-r88t-link-library.md` section 3, last bullet: the one place it
   names pvm (another job, `linker-01`, is running it; see `units/ovm.md`, "linker")
 
 ## Overview
@@ -146,7 +146,7 @@ stack with `vaults:` refused (64), anfs-ui without the Vaults and Vault links pa
 - user `packages/pjm`: `depends: [obsidian, fnox]` (with the comment: ovm, in stack's
   obsidian package); `config.yml`'s `[pvm, items, ...]` lines and the `pvm.yml` comment → `ovm`;
   `bin/pjm`'s two comments. `items` stays a command ovm does not have (the open question in
-  `units/ovm.md`); say so in `log.md`. Bump pjm's version.
+  `units/ovm.md`); say so in `anfs-b619-pvm-to-ovm.log.md`. Bump pjm's version.
 - docs: `units/stacks.md` (line 8 drops `vaults/` pvm; the kind lists at 40 and 61 drop
   vaults; add one line: vaults left the kinds in `ovm/01`); `BACKLOG.md` line 31 (the "pvm is a
   core tool now" note) is replaced by "pvm left core as stack's `ovm` (`units/ovm.md`)";
@@ -154,7 +154,7 @@ stack with `vaults:` refused (64), anfs-ui without the Vaults and Vault links pa
   credentials kept somewhere "after pvm leaves core") are removed: pvm was never for secrets
   (decided 2026-10-21); credentials are `op`/`fnox`'s. `ROADMAP.md` is not touched. Old plans and logs keep pvm:
   they are history.
-- linker's plan 01 is another job's; do not edit it. `log.md` notes its pvm line.
+- linker's plan 01 is another job's; do not edit it. `anfs-b619-pvm-to-ovm.log.md` notes its pvm line.
 
 ## Test Spec
 
@@ -209,10 +209,10 @@ moved in the real `~/.local/state/pvm`).
       nothing; `grep -rn 'vault' ...` the same: only onboard's 1Password and wsm's `opm.yml`
       fixture. In stack: nothing.
 - [ ] Once, at the end: `anfs work run <job> core -- packages/anfs/tests/all`
-- Not run, for the person after merge (in `log.md`): `ppm remove user/pvm` (its source is gone,
+- Not run, for the person after merge (in `anfs-b619-pvm-to-ovm.log.md`): `ppm remove user/pvm` (its source is gone,
   so if the hook cannot run, unregister by hand: `anfs callbacks wsm` must not list `user/pvm`),
   delete the dangling `~/.local/bin/pvm`, `ppm install obsidian`, `mv ~/.local/state/pvm
   ~/.local/state/ovm`, rename `pvm.yml` to `ovm.yml` in apex, `ovm scan`, then `ovm list` (apex `ok`),
   `ovm link list` (the `anfs/` link `ok`), `anfs callbacks wsm` (`stack/obsidian` `ok`).
-- Deferred to the end of the roadmap (named in `log.md`): `roundtrip debian`, `roundtrip-macos`
+- Deferred to the end of the roadmap (named in `anfs-b619-pvm-to-ovm.log.md`): `roundtrip debian`, `roundtrip-macos`
   with the changed checks.

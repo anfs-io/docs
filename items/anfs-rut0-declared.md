@@ -19,7 +19,7 @@ only where the wraps come from: a declaration instead of a snippet per package.
 
 ## Context: read these first
 
-- `units/secrets.md` (decisions 2–4) and `units/secrets/01-contract/{plan,log}.md`.
+- `units/secrets.md` (decisions 2–4) and `items/anfs-ebue-contract.md{plan,log}.md`.
 - stack/fnox: `AGENTS.md` ("The secrets model"), `home/.config/sh/20-tools/fnox.sh` (`fnox_wrap`,
   `_fnox_wrap_run`, `_fnox_state_config`, the `fnox.loaded` event), `tests/`.
 - ppm's callbacks: core `packages/ppm/home/.local/lib/ppm/core.sh` ("Post-run callbacks") and

@@ -1,6 +1,6 @@
 # Log: setup/06, the onboarding prototype (2026-12-14)
 
-Built on the design in `plan.md` ("The design", "The prototype"), in six steps, each merged
+Built on the design in `anfs-eysi-revisit.md` ("The design", "The prototype"), in six steps, each merged
 (`--ff-only`) into core and stack main. Not tried at a terminal or on a VM yet: that is the
 person's (below). Then three follow-ups the person approved (open questions 2-4): "Follow-ups"
 at the end; the try-it commands there replace the earlier ones.

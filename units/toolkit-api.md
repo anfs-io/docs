@@ -90,7 +90,7 @@ One JSON object per line, each way.
 - The app's code lives in core, `containers/ui/`, for now (not its own repo): the `dev` target
   builds the gems and the code is mounted from the source; `release` copies it in.
 
-Plans: `toolkit-api/01-rpc`, `02-socket`; then anfs-ui's client (plan 04, reduced).
+Plans: `../items/anfs-tz42-rpc.md`, `02-socket`; then anfs-ui's client (plan 04, reduced).
 
 ## Open Questions
 

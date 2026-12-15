@@ -1,4 +1,4 @@
-# Log: machines/01-machine-files (core 855a50f, pmm 0.2.0; anfs-dev 9d4e69c)
+# Log: items/anfs-kwfi-machine-files.md (core 855a50f, pmm 0.2.0; anfs-dev 9d4e69c)
 
 Branch `machines` in core, anfs-dev and docs; not pushed, not merged.
 

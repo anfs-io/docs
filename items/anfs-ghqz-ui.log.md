@@ -55,7 +55,7 @@ date: 2026-10-23
 
 | Repo | Commit | What |
 | --- | --- | --- |
-| docs | `47c2e6d` | plan.md |
+| docs | `47c2e6d` | anfs-ghqz-ui.md |
 | core | `6037d84` | the ui on the bus, the watch removed from `anfs rpc`, docs and tests; ui 0.2.0 (anfs stays 0.2.17: the hook says it was already bumped since its last push) |
 | docs | (this) | this log |
 

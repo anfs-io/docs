@@ -4,7 +4,7 @@ job: config-05
 date: 2026-10-22
 ---
 
-# Log: config/05-xdg-rule
+# Log: items/anfs-51ww-xdg-rule.md
 
 ## The plan against current main
 

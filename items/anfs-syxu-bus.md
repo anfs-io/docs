@@ -14,7 +14,7 @@ Part of [anfs-6gjf](anfs-6gjf-daemon.md).
 # Plan 02a — the bus: core/nats, the shipper, `anfs bus`
 
 Written 2026-10-23 against core main `870eece` and an empty `anfs-io/runtime`. Part of
-[plan 02](plan.md), whose decisions 1, 2, 6, 7 and 8 this builds. Mergeable alone: after it,
+[plan 02](anfs-6gjf-daemon.md), whose decisions 1, 2, 6, 7 and 8 this builds. Mergeable alone: after it,
 every event is on a durable bus, and `anfs report wait` no longer polls git.
 
 ## Context — read these files first
@@ -22,8 +22,8 @@ every event is on a durable bus, and `anfs report wait` no longer polls git.
 The job is `anfs work new agents-02a core runtime docs` (runtime is anfs-dev's space repository,
 as docs is). Paths are core's unless they name another repo.
 
-- docs: `AGENT-NATIVE.md`, `units/agents.md`, `units/agents/01-events/{plan,log}.md` (the profile),
-  [plan.md](plan.md) here
+- docs: `AGENT-NATIVE.md`, `units/agents.md`, `items/anfs-fg1v-events.md{plan,log}.md` (the profile),
+  [anfs-6gjf-daemon.md](anfs-6gjf-daemon.md) here
 - `AGENTS.md`: "Where files go", "Configuration", "Package Structure" (`install.sh` hooks),
   "The toolkit API" and "The listener", "Events", Testing
 - `lib/anfs/listener.sh` and `packages/anfs/install.sh` (the pattern for written units, stubbed
@@ -106,7 +106,7 @@ packages/anfsd/
 ```
 
 - **Placed** as core/nats is: `~/.local/share/anfsd/<version>/anfsd`, linked from `~/.local/bin`.
-  `ANFSD_BIN` (in `anfsd.local.env`) overrides it with a binary built from source (plan.md, 6).
+  `ANFSD_BIN` (in `anfsd.local.env`) overrides it with a binary built from source (anfs-6gjf-daemon.md, 6).
 - **Settings** (`anfsd.env`): `ANFSD_BIN`, `ANFSD_STREAM_MAX_AGE=90d`, `ANFSD_STREAM_MAX_BYTES=1GiB`,
   `ANFSD_DUP_WINDOW=24h`, `ANFSD_SHIP_RATE=100`, `ANFSD_SHIP_BURST=1000`. anfsd reads both files
   itself (`KEY=value`, `~/` expanded, nothing else), with `anfs_conf_read`'s rules.
@@ -129,7 +129,7 @@ README.md, AGENTS.md              how to build, test, release; the layout; "anfs
 ```
 
 - `anfsd run`: loads config; ensures `ANFS` (create, or update its limits; another stream already
-  holding `anfs.>` is an error in the log and `anfs bus status`); ships (plan.md, 2); SIGTERM
+  holding `anfs.>` is an error in the log and `anfs bus status`); ships (anfs-6gjf-daemon.md, 2); SIGTERM
   drains in-flight acks for up to 5 s and writes the cursors. Logs one line per state change (to
   stderr: launchd's file, the journal).
 - No HTTP, no RPC: `anfs bus status` reads anfsd's state files and NATS's monitoring port.
@@ -166,7 +166,7 @@ Under the toolkit API, `status` and `logs` (without `-f`) are reads; the rest wr
   table's new rows and the units among the accepted exceptions, Testing); `README.md`;
   `skills/anfs-bug-report/SKILL.md`; `packages/anfs/tests/{report,events,xdg}.bats`
 - runtime: everything above (the first commit)
-- docs: this plan's `02a-log.md`
+- docs: this plan's `anfs-syxu-bus.log.md`
 
 ## Test Spec
 
@@ -207,7 +207,7 @@ runtime (Go, embedded server; then e2e):
 
 - While working: `anfs work run agents-02a core -- bats packages/nats/tests </dev/null` (and
   `anfsd`, the `anfs` files touched); `anfs work run agents-02a runtime -- sh -c 'cd go && go test
-  -race ./...'`; `anfs work run agents-02a runtime -- bats go/test/e2e.bats </dev/null` (needs a
+  -race anfs-6gjf-daemon.md...'`; `anfs work run agents-02a runtime -- bats go/test/e2e.bats </dev/null` (needs a
   `nats-server` on PATH: a binary fetched into the job's TMPDIR with the pinned sum, never
   installed)
 - Once, at the end: `anfs work run agents-02a core -- packages/anfs/tests/all </dev/null`

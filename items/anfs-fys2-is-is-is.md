@@ -13,7 +13,7 @@ closed: 2026-12-15
 # `profile:` is `size:`, `pmm run --profile` is `--size`, `machines/profiles.yml` is…
 
 **Done** (core 3fc21a7, pmm 0.7.0; stack 2f0d62b; the person's decision 2026-12-15: rename the
-size key; `units/machines.md`): `profile:` is `size:`, `pmm run --profile` is `--size`,
+size key; `../units/machines.md`): `profile:` is `size:`, `pmm run --profile` is `--size`,
 `machines/profiles.yml` is `machines/sizes.yml` (a source's and `$PMM_MACHINES_HOME`'s),
 `machine.profile` in an image is `machine.size`; the old names are validate errors naming the
 new (a run machine's record from before 0.7 keeps `profile:`, still read). `profiles:` stays

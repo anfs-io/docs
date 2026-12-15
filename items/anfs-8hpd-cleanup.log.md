@@ -28,7 +28,7 @@ fast-forward merged into `main`. The worktrees are removed and nothing was pushe
     its header already said "symlink". The machine's `~/.config/anfs/system.list` is a plain
     file because the person protected it (`~/.local/state/ppm/installed/protected.yml`, `git@`
     URLs). Its "stow symlink" header is the copy's own old text. That file was left alone and is
-    a row in residue.md.
+    a row in anfs-8hpd-cleanup.residue.md.
 
 **stack** (`1ad9c5f..08fb028`)
 - `08fb028` AGENTS.md: the catalog and the store have one command, core's `iso`. ventoy calls
@@ -51,7 +51,7 @@ inside it.
 
 ## On this machine
 
-`residue.md` and `residue-remove.sh` are written here. The script was not run on the real
+`anfs-8hpd-cleanup.residue.md` and `residue-remove.sh` are written here. The script was not run on the real
 `$HOME`. It was only checked with `bash -n` and on a scratch HOME.
 
 ## Backlog

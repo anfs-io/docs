@@ -5,7 +5,7 @@ date: 2026-12-11
 summary: stack/chorus 0.1.0 with projects, chorus check, brief, skip, hooks and the Claude Code adapter; the chorus skill; obsidian 0.8.0 without chorus
 ---
 
-# Log: chorus/01-guard
+# Log: items/anfs-ko1r-guard.md
 
 The job was made by hand as git worktrees (`~/work/chorus-guard/{stack,docs}`, branch
 `chorus-guard`), not with `anfs work`, which is not installed on this Mac. Nothing was installed,

@@ -25,7 +25,7 @@ machines/images/<name>/
   provision/                   steps, run in name order after the install
   files/                       copied into the guest for the steps
   test.sh                      what proves a build is good
-  README.md
+  machine-images.readme.md
 ```
 
 ## 1. What is there

@@ -13,9 +13,9 @@ separate `SOURCE`, ppm's `PACKAGE` as `source/name`) and on the word for state (
 `STATE`, `NOTE`).
 
 After this unit, a person or an agent who knows one tool's lists can read every tool's, and
-`anfs <resource> list` (from `dev-source/02-work`) looks the same for every resource.
+`anfs <resource> list` (from `../items/anfs-rshe-work.md`) looks the same for every resource.
 
-Depends on: nothing. Runs as its own job beside `dev-source/01-move`, once `anfs work` exists.
+Depends on: nothing. Runs as its own job beside `../items/anfs-ps91-move.md`, once `anfs work` exists.
 
 ## Decisions
 
@@ -42,7 +42,7 @@ Depends on: nothing. Runs as its own job beside `dev-source/01-move`, once `anfs
    never done and no tool's flows were reviewed with it. Try it at a terminal across the tools,
    fix what reads badly (prompts, candidates, defaults, colour from 03). The letter stays `-i`
    (confirmed by the person, 2026-12-12).
-6. **`06-ux-review`** (reviewed 2026-12-14, `cli/06-ux-review/review.md`, transcripts beside it):
+6. **`06-ux-review`** (reviewed 2026-12-14, `../items/anfs-p295-ux-review.md`, transcripts beside it):
    what a person sees from each tool, measured; a MUST/SHOULD/MAY standard for help levels, action
    output, lists, errors and colour; the tools ranked; library vs per-tool work; decisions D1–D8
    for the person.

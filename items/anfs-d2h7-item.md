@@ -21,7 +21,7 @@ after `units/secrets.md` 03.
 ## Context: read these first
 
 - `units/vsm.md` (decisions 7, 10, 11, 12; the contract and commands tables), and the logs
-  `units/vsm/01-core/log.md`, `units/vsm/02-1password/log.md` (the code as built, open questions).
+  `items/anfs-yp0x-core.log.md`, `items/anfs-51nf-1password.log.md` (the code as built, open questions).
 - stack/vsm: `home/.local/bin/vsm`, `home/.local/lib/vsm/{backend,files,plugin,source}.sh`,
   `tests/` (`helper.bash`, the `fake` plugin), README.
 - stack/op: `home/.local/lib/vsm.d/op/1password.sh`, `tests/vsm-plugin.{bash,bats}` (which reruns

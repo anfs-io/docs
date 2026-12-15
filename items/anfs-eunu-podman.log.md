@@ -77,7 +77,7 @@ date: 2026-10-23
 
 ## Tests
 
-- **Go** (`go test -race ./...` in `runtime/go`; three runs with `-count=3`, none failing; gofmt
+- **Go** (`go test -race anfs-6gjf-daemon.md...` in `runtime/go`; three runs with `-count=3`, none failing; gofmt
   and vet clean): **76 tests** (02b: 67).
   - `internal/podman` (8 new):
     - The recorded lines give exactly the 12 expected events: types, subjects, data, all valid

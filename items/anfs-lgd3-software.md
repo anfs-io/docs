@@ -28,7 +28,7 @@ Asked for by the person on 2026-12-14, after running `ppm upgrade -n` (ppm 0.7.4
 
 - core `AGENTS.md`: "package.yml" (the `ppm upgrade` bullet), "Lists and --json" (the one shape,
   rules 1-5; the keys table).
-- `units/ppm/01-upgrade` (plan and log): what upgrade asks, and why `-n` is read-only.
+- `items/anfs-imju-upgrade.md` (plan and log): what upgrade asks, and why `-n` is read-only.
 - `packages/ppm/home/.local/lib/ppm/upgrade.sh` (`_upgrade_plan*`), `packages.sh` (`cmd_list`,
   `_list_row`), `bin/ppm` (the declarations), `lib/anfs/table.sh`.
 

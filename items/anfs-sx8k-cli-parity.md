@@ -39,7 +39,7 @@ AGENTS.md.
 ## Steps
 
 1. A side-by-side table of both tools' full help (commands, flags, exit codes, `--json` keys) in
-   `log.md`: the facts, before changes.
+   `anfs-sx8k-cli-parity.log.md`: the facts, before changes.
 2. pcm `snapshot` as a group; its tests.
 3. `list`/`ps` and their columns; `from` in pcm.
 4. The drift found in step 1 for the shared commands, fixed in whichever tool drifted (prefer the

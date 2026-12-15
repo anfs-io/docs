@@ -92,7 +92,7 @@ Pushing is needed; where it lives is not settled. Options:
 
 2. **The file's convention.** Options:
    - **Compose-shaped** (`machines:` as Compose's `services:`; `image`, `volumes` short syntax
-     `./:/work:ro`, `ports`, `environment`, `profiles`, `depends_on`, `x-` extensions). Familiar to
+     `anfs-ydvw-review.md:/work:ro`, `ports`, `environment`, `profiles`, `depends_on`, `x-` extensions). Familiar to
      every dev; gives a guest path for shares for free.
    - **cloud-init** (`#cloud-config`: `users`, `ssh_authorized_keys`, `packages`, `write_files`,
      `runcmd`). The standard for what happens *inside* a VM at first boot (Lima, Multipass, every
@@ -109,7 +109,7 @@ Pushing is needed; where it lives is not settled. Options:
      file holds containers and VMs? Recommended: not now; pmm.yml mirrors Compose, and stacks/04
      decides whether they merge.
 
-3. **Shares mount where the file says.** `./:/work`, `${ANFS_SOURCES_HOME}/core:/src/core:ro`. Each
+3. **Shares mount where the file says.** `anfs-ydvw-review.md:/work`, `${ANFS_SOURCES_HOME}/core:/src/core:ro`. Each
    backend makes it true: qemu mounts at the path (fstab or cloud-init `mounts`); tart mounts under
    `My Shared Files` and pmm links (or `synthetic.conf`, which needs a reboot) to the path after boot.
    Recommended: yes; the anfs-test-macos image stops doing it.
@@ -157,4 +157,4 @@ Then `pmm image build` and the test machine on it. Keep the 26 base until 27 has
 
 Plans, in order: `03-compose-format` (2, 3, 8), `04-cloud-init` (2, 4), `05-agent-driving` (6),
 `06-retire-ppm-vm` (5, in anfs-dev). Push: when decided (above).
-(Renumbered 2026-12-14, after the resources review: see `../../machines.md`, "Plans".)
+(Renumbered 2026-12-14, after the resources review: see `../units/machines.md`, "Plans".)

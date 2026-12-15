@@ -39,7 +39,7 @@ The pre-anfs residue: `~/.config/pim/`, `~/.config/pcm/{registry.yml,system.list
 `~/.local/state/wsm/{installed,stow,workspaces}`, and any other dangling link under `~/.config`,
 `~/.local/{bin,lib,share,state}` into a path that no longer exists. For each: what it is, that no
 current code reads it (grep core and stack), and whether it holds anything a person wrote. The
-result is `residue.md` here and a script `residue-remove.sh` the person reviews and runs; nothing
+result is `anfs-8hpd-cleanup.residue.md` here and a script `residue-remove.sh` the person reviews and runs; nothing
 is deleted by the agent.
 
 ## Not here

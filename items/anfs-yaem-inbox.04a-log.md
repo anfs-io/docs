@@ -181,7 +181,7 @@ the job's TMPDIR (`/tmp/anfs-work-501-1/iso.*`), `ANFS_*`, `NATS_*`, `PPM_*`, `W
 `SSH_AUTH_SOCK`, `GH_TOKEN` unset, PATH the system's plus links to go, gofmt, bats, yq, bash, the
 pinned nats-server v2.15.1 and nats, git and perl; `GOPROXY=off`.
 
-- **Go** (`go test -race ./...`; gofmt and vet clean; `GOOS=linux go build` clean): **130 tests**,
+- **Go** (`go test -race anfs-yaem-inbox.md...`; gofmt and vet clean; `GOOS=linux go build` clean): **130 tests**,
   0 failed. `-count=3` on land, supervise, dispatch and cmd/anfsd: none flaky. New: space
   (approvals, land/verify valid and invalid), dispatch (a rate-held run released), land (16: merge
   then install, auto with a skipped install, a `space.yml` forcing person, verify failing and no

@@ -280,7 +280,7 @@ is the **protocol**, not anfs:
 
 1. **The envelope is the contract**: strict CloudEvents 1.0 with our extensions (`actor`, `actorspace`, `actorrole`, space ids),
    type naming, and semantics (append-only, at-least-once), versioned (`v: 1`), written as a
-   short language-neutral spec with conformance examples (`agents/05-spec`). Nothing in an event
+   short language-neutral spec with conformance examples (`items/anfs-orrt-spec.md`). Nothing in an event
    depends on a host or a filesystem: ids are UUIDv7, a space's identity is its id (its path is
    informational).
 2. **Implementations per environment**: on a dev host, anfs (bash emitters, JSONL, `anfsd`), the

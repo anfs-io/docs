@@ -5,7 +5,7 @@ date: 2026-12-11
 summary: stack/zsh 0.2.0 is plain zsh that stands alone (completion, history in XDG state, options, keys, aliases, a prompt); stack/oh-my-zsh 0.1.0 holds oh-my-zsh, powerlevel10k and the instant prompt at pinned commits
 ---
 
-# Log: shell-frameworks/01-oh-my-zsh
+# Log: items/anfs-08jy-oh-my-zsh.md
 
 Worked in the job's worktrees `~/work/shell-frameworks/{stack,docs}`, branch `shell-frameworks`.
 Nothing was installed, pushed or merged. The live checkouts under `~/.local/share/anfs/sources/`

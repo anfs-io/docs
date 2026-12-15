@@ -159,14 +159,14 @@ boots a VM or a box runs, nothing is installed on this host, and no machine or c
 
 - [ ] Re-run the audit against the job's trees (the same greps: every write into
       `$XDG_CONFIG_HOME`, `*_CONFIG_HOME`, `~/.config`, `~/.ssh`), and write the final table into
-      `log.md`, each finding with what was done
+      `anfs-51ww-xdg-rule.log.md`, each finding with what was done
 - [ ] While working, the file you touch: `bats packages/anfs/tests/isolation.bats`,
       `bats packages/ppm/tests/<file>`; pmm's files: `bash -n` and `shellcheck` (its suites are off)
 - [ ] `bats packages/anfs/tests`, `bats packages/ppm/tests`
 - [ ] stack: `anfs work run <job> stack -- env ANFS_TEST_LIB=<job's core>/packages/anfs/home/.local/lib/anfs
       bats packages/ruby/tests`
 - [ ] Once, at the end: `anfs work run <job> core -- packages/anfs/tests/all`
-- Not run, for the person after merge (in `log.md`): `ppm install -f core/pcm core/pmm stack/ruby`;
+- Not run, for the person after merge (in `anfs-51ww-xdg-rule.log.md`): `ppm install -f core/pcm core/pmm stack/ruby`;
   if cloudflared runs here, delete the `TUNNEL_TOKEN=` line from its env file (`~/.config/pcm/env/cloudflared.env`
   or `containers/cloudflared/local.env`, whichever exists) and `pcm up cloudflared` (it refetches
   the token into `$PCM_STATE_HOME`; a line left in the user's file would win over it);
@@ -176,5 +176,5 @@ boots a VM or a box runs, nothing is installed on this host, and no machine or c
   `~/.config/pmm/machines/{images,networks}` if you keep no definitions there. On a Linux host,
   stop every pmm machine before upgrading pmm (their sockets move to `$XDG_RUNTIME_DIR/pmm`).
   Run pmm's suites (`ANFS_TESTS_PMM_PCM=1 packages/anfs/tests/all pmm`).
-- Deferred to the end of the roadmap (named in `log.md`): `pmm`'s e2e on Debian (sockets under
+- Deferred to the end of the roadmap (named in `anfs-51ww-xdg-rule.log.md`): `pmm`'s e2e on Debian (sockets under
   `$XDG_RUNTIME_DIR/pmm`, ssh through the state file), `roundtrip debian`, `roundtrip-macos`.

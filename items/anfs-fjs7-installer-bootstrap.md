@@ -114,5 +114,5 @@ Run in VMs, snapshot before each case.
 - [ ] No `NOPASSWD` check and no GitHub `yq` download remain in `install.sh`
 - [ ] No hardcoded `/opt/homebrew` outside `brew_prefix()`
 - [ ] Brew prefix is never chmod/chgrp'd by the installer
-- [ ] Cases 1–9 pass; results recorded in `log.md`
+- [ ] Cases 1–9 pass; results recorded in `anfs-fjs7-installer-bootstrap.log.md`
 - [ ] README and header comment match the behavior

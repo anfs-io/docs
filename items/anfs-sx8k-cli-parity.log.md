@@ -5,7 +5,7 @@ started_at: "2026-12-14"
 completed_at: "2026-12-14"
 ---
 
-# Log: machines/03-cli-parity (core c2ab284, pcm 0.5.0, pmm 0.2.1; anfs-dev 531d75b, dev 0.1.19)
+# Log: items/anfs-sx8k-cli-parity.md (core c2ab284, pcm 0.5.0, pmm 0.2.1; anfs-dev 531d75b, dev 0.1.19)
 
 Worked in worktrees (`~/work/cli-parity`, `~/work/cli-parity-dev`), fast-forwarded into main, not pushed.
 Status is `done`, not `verified`: three tests in the named files failed, all failing on main before

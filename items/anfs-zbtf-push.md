@@ -14,7 +14,7 @@ v1_status: "decided"
 # 05 — Push: exploration
 
 The person (2026-12-14): explore push, including the backend repositories we might push to. The
-options so far are in `../02-review/plan.md`, "Push: open" (A: pmm push with per-provider plugins;
+options so far are in `anfs-ydvw-review.md`, "Push: open" (A: pmm push with per-provider plugins;
 B: a separate tool; C, recommended: OCI registries in pmm and pcm, a cloud's image store is
 deployment).
 
@@ -39,7 +39,7 @@ and the commands it implies (`pmm image push`, `pcm push`). No code.
 
 ## Decided (the person, 2026-12-14)
 
-All six of `findings.md`'s decisions, as recommended:
+All six of `anfs-zbtf-push.findings.md`'s decisions, as recommended:
 
 1. **Option C, reconciled with pdm.** Registries are pmm's and pcm's. A cloud's image store is
    pdm's `publish`, with one provider per cloud in its package, Proxmox first. `deploy.md` is

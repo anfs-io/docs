@@ -23,7 +23,7 @@ v1_status: "built, awaiting review"
 - core `packages/pmm/tests/{helper.bash,e2e}` — `PMM_SOCK_DIR`, `PMM_SSH_PORT_BASE`, the temp HOME
 - core `packages/pcm/tests/helper.bash` — what a pcm test shares with the host (podman)
 - `ROADMAP.md`, "For an agent running this list"
-- `machine-images/01-fold-pim-into-pmm/log.md` — the live machine's sockets deleted by a test
+- `items/anfs-w6iv-fold-pim-into-pmm.log.md` — the live machine's sockets deleted by a test
   run: the accident this plan's isolation rules come from
 
 ## Overview
@@ -216,5 +216,5 @@ core: the grep test of section 3; `packages/pmm/tests/helper.bash` and `e2e` hon
 
 1. **Decided: `anfs work`**, through the seam of section 2, which is anfs's only.
 2. **Does a job get its own install to try by hand** (a shell with a temp HOME whose tools are
-   the job's)? The e2e scripts already build one, and `machine-images/README.md` does it by
+   the job's)? The e2e scripts already build one, and `units/machine-images.readme.md` does it by
    hand. Plan 03 has it as the `home` box.

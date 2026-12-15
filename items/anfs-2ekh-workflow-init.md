@@ -21,17 +21,17 @@ The job is `anfs work new <job> stack docs`. Paths are stack's unless they name 
 
 - `units/ovm.md` — the decisions of 2026-10-22, and "Obsidian, checked 2026-10-22" (what is
   verified about plugin files, restricted mode and Templater, with sources); 04a's plan and
-  `log.md`
+  `anfs-2ekh-workflow-init.log.md`
 - `packages/obsidian/home/.local/bin/ovm` — `cmd_init`, `cmd_new`, `say`, `anfs_result`, the
   exit codes
 - core `packages/anfs/home/.local/lib/anfs/files.sh` — `anfs_files_plan`, `anfs_files_apply`
   (copy-if-missing: `missing`, `present`, `differs`, `in the way`); read only
-- `units/linker/02-links-and-files/plan.md` — `files:` semantics (copied when missing, never
+- `items/anfs-iy80-links-and-files.md` — `files:` semantics (copied when missing, never
   again, the user's once there), and `links: [<dir>/]` (a directory as one link)
 - stack `packages/tailscale/` — `package.yml` (`links: [.local/lib/tsm/]`) and how `tsm` finds
   `~/.local/lib/tsm`; stack `packages/rpi-imager/home/.local/bin/rpi-imager` — `fetch_image`
   (download to a cache, `.part`, resume) and `sha256_stdin`
-- `units/config/05-xdg-rule/plan.md` — the rule (CACHE is rebuildable; a tool writes a user's
+- `items/anfs-51ww-xdg-rule.md` — the rule (CACHE is rebuildable; a tool writes a user's
   files only by an explicit command)
 - user `packages/pjm/tests/helper.bash` — the curl stub pattern
 
@@ -83,7 +83,7 @@ Obsidian with the three plugins listed, enabled after the one "Turn on community
   The ids, repos, tags and asset names were checked on 2026-10-22 (`units/ovm.md`); all three
   releases carry the three files as separate assets. The agent fetches each asset once while
   writing this file, computes the sha256s, and checks the `manifest.json`'s `id` and `version`
-  match the key and the pin (record the commands in `log.md`). Templater 2.26.0 is eleven days old
+  match the key and the pin (record the commands in `anfs-2ekh-workflow-init.log.md`). Templater 2.26.0 is eleven days old
   at writing; if its release notes show a regression, pin 2.25.x and say why. Not Buttons
   (decision 3).
 - `home/.local/lib/ovm/vault/` — the skeleton, every file a candidate for copy-if-missing:
@@ -226,9 +226,9 @@ installed on this host; no real vault, `~/vaults` or `~/.cache/ovm` is touched.
 - [ ] While working: `bats packages/obsidian/tests/init.bats` (`-f <name>` for one)
 - [ ] At the end: `bats packages/obsidian/tests`
 - [ ] `packages/obsidian/tests/pins` once (it reaches GitHub; the only network step), and its
-      output in `log.md`
+      output in `anfs-2ekh-workflow-init.log.md`
 - [ ] shellcheck on `ovm`
-- Not run, for the person after merge (in `log.md`): `ppm install obsidian`; `ovm new scratch`;
+- Not run, for the person after merge (in `anfs-2ekh-workflow-init.log.md`): `ppm install obsidian`; `ovm new scratch`;
   open `~/vaults/scratch` in Obsidian, turn on community plugins (one click), turn on Templater's
   "Trigger Templater on new file creation"; make a note at the root and see the template applied
   with an id; open a `task-list` note and press the button (a notification from `ovm validate`).

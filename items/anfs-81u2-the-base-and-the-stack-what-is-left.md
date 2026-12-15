@@ -12,7 +12,7 @@ created: 2026-12-15
 # The base and the `chorus` stack: what is left
 
 **The base and the `chorus` stack: what is left** (chorus decision 20, built 2026-12-15:
-cce5b7b, af71f22; `units/chorus.md`):
+cce5b7b, af71f22; `../units/chorus.md`):
 - **Onboarding may ask whether to scale up** (later, with setup/06's VM work): "more than one
   machine, or agents working for you?" → `anfs install chorus`. Not before the onboarding revisit.
 - **Dispatch, the inbox and approvals still ship in core/anfsd** (`anfs-agents`, `anfs-inbox`),
@@ -72,7 +72,7 @@ cce5b7b, af71f22; `units/chorus.md`):
 - **`anfs events validate` stays in the base** as an optional path: it needs only anfsd's
   binary as the validator, not the bus. Move it to anfsd's package (`anfs-events`?) only if a
   second validator command appears. Done (core b82721e, anfs 0.30.0, anfsd 0.5.1; decided
-  in units/chorus.md decision 20's notes): it no longer names `anfs install chorus` (core's
+  in ../units/chorus.md decision 20's notes): it no longer names `anfs install chorus` (core's
   code names no stack of another source) but `next: ppm install core/anfsd`; core/anfsd's `anfs
   bus|agents|inbox` say `ppm install -r core/nats`; system.bats holds core's code to it.
 - **`anfs report wait` needs no bus path** (the person asked for "the bus when running, else

@@ -12,7 +12,7 @@ created: 2026-10-22
 # Plan 04a — `vault.yml`, vault spaces, `links.yml`: `ovm space` replaces `ovm link`
 
 Written 2026-10-22 from the decisions with the person that day (`units/ovm.md`, "Decided with the
-person (2026-10-22)"). Runs after `ovm/03-vaults-home`: it assumes `~/vaults` is the list of
+person (2026-10-22)"). Runs after `items/anfs-0o0q-vaults-home.md`: it assumes `~/vaults` is the list of
 vaults and that a vault is named by its entry there. Before `04b-workflow-init` and
 `02-tasks`, which build on the `vault.yml` and the scopes made here.
 
@@ -27,7 +27,7 @@ so 04a goes first and 04b rebases on it. One agent per plan.
 The job is `anfs work new <job> stack docs`. Paths are stack's unless they name another repo.
 
 - `units/ovm.md` — the decisions of 2026-10-21 and 2026-10-22, all of them; plan 03 and its
-  `log.md` (what 03 left: `_vault_resolve` on `~/vaults`, `cmd_list`, `cmd_init` inside
+  `anfs-r0hj-vault-spaces.log.md` (what 03 left: `_vault_resolve` on `~/vaults`, `cmd_list`, `cmd_init` inside
   `~/vaults` only)
 - `packages/obsidian/home/.local/bin/ovm` — all of it, especially: `OVM_CONFIG`, `_cfg_id`,
   `_cfg_name`, `_find_root`, `cmd_init`'s template, `_links_load`, `_space_of`, `_doc_files`,
@@ -48,7 +48,7 @@ The job is `anfs work new <job> stack docs`. Paths are stack's unless they name 
 The marker becomes `vault.yml`, named for the kind as `space.yml` is. It holds only the vault's
 own concerns: where its spaces are, what to skip, and the vocabulary its documents are checked
 against. A **vault space** is any folder under `spaces_path`, named by its path there
-(`anfs/product`; revised 2026-10-22, see `log.md`, "Revision: nested vault spaces"). Which vault spaces show up in
+(`anfs/product`; revised 2026-10-22, see `anfs-r0hj-vault-spaces.log.md`, "Revision: nested vault spaces"). Which vault spaces show up in
 which wsm spaces is not the vault's business, and not wsm's: it is this person's, declared in
 `~/.config/ovm/links.yml`, and ovm is the only bridge. `ovm space` replaces `ovm link`.
 
@@ -100,7 +100,7 @@ spaces:                          # per vault space: more vocabulary (no links: s
   `.git`) and `node_modules` are always skipped, as now. One function, `_walk <root> <dir>`,
   prints the `.md` files under `<dir>` with the vault's `exclude` applied, and `_doc_files`,
   `_doc_scan`, `_doc_find` and `02-tasks` all go through it (today three copies of the same
-  `find`). `index.md` and `log.md` stay out of the document scan (OKF), not out of `_walk`.
+  `find`). `index.md` and `anfs-r0hj-vault-spaces.log.md` stay out of the document scan (OKF), not out of `_walk`.
 - **The vocabulary, merged** for a document under vault space S: `required` and `tags` are the
   union of the vault's and S's; `kinds` and `fields` are the vault's with S's entries replacing
   the same names. A document outside every space gets the vault's.
@@ -158,7 +158,7 @@ target, as" to "vault root, space folder, wsm space, as".
 | `space apply [--event install\|remove] [wsm-space...]` | Without `--event`: every `links.yml` link whose vault and folder are here, made when missing (what `link apply` did, but machine-wide, since the declaration is). With `--event`: wsm's listener, exactly as `link apply --event` today (install: the entries whose `to` names a space just installed; remove: from the record). Never fails its emitter |
 
 - `apply` is not one of the five commands of decision 4; it stays because wsm's listener needs a
-  command, and because a fresh machine needs "make what links.yml says". Say so in `log.md`.
+  command, and because a fresh machine needs "make what links.yml says". Say so in `anfs-r0hj-vault-spaces.log.md`.
 - `install.sh`: the listener is `ovm space apply --event`; the messages say `ovm space link`.
   `anfs_callback_register` overwrites by package, so reinstalling the package replaces the old
   handler.
@@ -276,7 +276,7 @@ installed on this host, and nothing touches `~/vaults`, `~/.config/ovm` or apex.
 - [ ] `grep -rn 'ovm\.yml\|ovm link\|link apply\|profile:' packages/obsidian` finds nothing but
       the hint text of section 1 and its tests
 - [ ] shellcheck on `ovm` and `install.sh`, as stack's other tools
-- Not run, for the person after merge (in `log.md`): in apex, rename `ovm.yml` to `vault.yml`;
+- Not run, for the person after merge (in `anfs-r0hj-vault-spaces.log.md`): in apex, rename `ovm.yml` to `vault.yml`;
   move `items.exclude` to `exclude:` as patterns (`[_generated, _templates, _archive, "0 - Me",
   "1 - GTD"]` matched whole names, not substrings as the old key said); `profile.required` to
   `required:`; delete `links:`; decide what `spaces/anfs/product` (today linked into `anfs-dev` as

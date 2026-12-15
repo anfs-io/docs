@@ -87,7 +87,7 @@ installed, its `~/.local/bin/pvm` dangling and its wsm listener registered as `u
 
 ## linker
 
-`linker/01-link-library` (job `linker-01`) replaces stow in ppm and wsm with
+`../items/anfs-r88t-link-library.md` (job `linker-01`) replaces stow in ppm and wsm with
 `lib/anfs/link.sh`. It touches pvm only in prose: its section 3 says "pvm's links into wsm levels
 (`pvm link`, `_link_make`) are not in any tracker and are left alone by remove, as today". That
 stays true of ovm's links, which are absolute symlinks into a vault outside the sources: wsm's new

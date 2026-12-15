@@ -12,8 +12,8 @@ code and their bats files. No code changed.
 
 Context read: core AGENTS.md "Lists and --json" (and its line "Detail views (`pcm inspect`, `ppm
 show`) are not tables and do not go through this"), "The Command Line", "The toolkit API (anfs
-rpc)"; `../../cli.md`; `../06-ux-review/review.md` (finding 11, L8, A5, A7); `../07-tool-generator/`
-(plan and log); `../../toolkit-api.md` ("Decisions", "Out of Scope"); stack AGENTS.md "Tools
+rpc)"; `../units/cli.md`; `anfs-p295-ux-review.md` (finding 11, L8, A5, A7); `anfs-buwx-tool-generator.md`
+(plan and log); `../units/toolkit-api.md` ("Decisions", "Out of Scope"); stack AGENTS.md "Tools
 shipped by packages"; `core/containers/ui` (`lib/anfs/kinds.rb`, `cli.rb`, `app.rb`, README).
 
 A **detail view** here is a command that prints one thing rather than rows of things: `show`,

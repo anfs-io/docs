@@ -9,7 +9,7 @@ What: `pcm logs <service> [-s NAME] [-f|--follow] [--tail N] [--since T] [-- com
 Why: logs were only `podman compose --pcm logs`, a zsh function in pcm.zsh, so bash, scripts and agents could not get them.
 How: `compose_flags` + `compose_run ... logs` (as up runs compose); the zsh wrapper is kept (other compose subcommands) and its logs path is `cli_call logs` in `compose_wrapper`.
 
-# Log: pcm/06-logs
+# Log: items/anfs-djo3-logs.md
 
 ## Decisions
 

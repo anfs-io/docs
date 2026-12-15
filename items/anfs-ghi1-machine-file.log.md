@@ -5,7 +5,7 @@ started_at: "2026-12-15"
 completed_at: "2026-12-15"
 ---
 
-# Log: machines/07-machine-file (core 43d1cad, anfs-dev 8dd0fe6)
+# Log: items/anfs-ghi1-machine-file.md (core 43d1cad, anfs-dev 8dd0fe6)
 
 Worked in worktrees (`~/work/pmm-07/{core,anfs-dev}`, branch `pmm-07`), fast-forwarded into
 main, not pushed; worktrees and branches removed. Status is `done`, not `verified`: no VM was
@@ -22,7 +22,7 @@ networks on libvirt have run only against the stubs.
   provision steps see, pmm's own names winning), `depends_on:` (the same file's machines; `up`
   with none named starts them in that order, a cycle is an error), `x-*` (ignored).
 - **Old keys: a clean break.** `shares:` and `interfaces:` fail validate with `shares: is now
-  volumes: (HOST:GUEST[:ro], the guest path where it is mounted: "./:/work")` and the same for
+  volumes: (HOST:GUEST[:ro], the guest path where it is mounted: "anfs-ghi1-machine-file.md:/work")` and the same for
   `networks:`. `pmm run --share` is `--volume HOST:GUEST[:ro]` (relative from the current
   directory); `pmm show` prints `Volumes:` (`volumes` in `--json`) as written.
 - **Mounted at the guest path.** qemu: a 9p export per volume, tagged with GUEST's basename
@@ -88,7 +88,7 @@ anything that boots a VM.
 
 - **`~/scratch/vm-mac/pmm.yml` must be edited by hand**: `shares: ["${ANFS_SOURCES_HOME}/*:ro",
   ".:work"]` is now a validate error. The same mounts: `volumes:
-  ["${ANFS_SOURCES_HOME}/*:/src:ro", "./:/work"]` (choose the guest paths you want; each source is
+  ["${ANFS_SOURCES_HOME}/*:/src:ro", "anfs-ghi1-machine-file.md:/work"]` (choose the guest paths you want; each source is
   then at `/src/<alias>`).
 - Its machine `vm-mac-b8fb5a1f/mac` is `renamed` in `pmm list -a`: `pmm down vm-mac-b8fb5a1f/mac`
   if it runs, then `pmm up` in `~/scratch/vm-mac` adopts it as `vm-mac/mac`.

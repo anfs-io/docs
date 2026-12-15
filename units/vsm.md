@@ -158,7 +158,7 @@ named set of secrets that overrides the default set (`[profiles.<name>.secrets]`
 `fnox exec --profile <name>` or `FNOX_PROFILE`), falling back to the defaults for names it doesn't
 define. It is fnox's own way to switch environments (a space's `dev` and `ops`, or staging and
 prod). secrets/01 tested it for per-command values and rejected it there: a profile no file
-defines is an error, and a named profile beats a project's `fnox.toml` (`units/secrets/01-contract/log.md`,
+defines is an error, and a named profile beats a project's `fnox.toml` (`items/anfs-ebue-contract.log.md`,
 section 0, and `packages/fnox/tests/profiles.bats`). Neither stops its use for environments,
 where the profile is chosen on purpose. So per-command values use the `<CMD>__<VAR>` prefix and
 profiles stay free for this.

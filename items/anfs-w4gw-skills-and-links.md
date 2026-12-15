@@ -19,7 +19,7 @@ unit (independent of plan 02)
 The job is `anfs work new <job> core`. Paths are core's.
 
 - `units/wsm-spaces.md` — decisions 7, 10, 11; "Decided here"; decision 2026-10-21/5 (skills in
-  parent directories); plan 01's `log.md`
+  parent directories); plan 01's `anfs-w4gw-skills-and-links.log.md`
 - `packages/psm/home/.local/bin/psm` — all of it: `require_npx`, `skills_cli`,
   `_package_agents`, `_installed_agents`, `_agent_display`, `_dir_skills`, `_anfs_skill_sources`,
   `_config_sources`, `_load_installed`, `_skill_agents`, `_has_skill`, `_sync_rows`, `cmd_list`,
@@ -203,8 +203,8 @@ tests.
       from its documentation, written into the same section; nothing changed for it
 - [ ] `bats packages/wsm/tests`, `bats packages/psm/tests`, `bats packages/anfs/tests`
 - [ ] Once, at the end: `anfs work run <job> core -- packages/anfs/tests/all`
-- Not run, for the person after merge (in `log.md`): `ppm install core/anfs core/psm core/wsm`;
+- Not run, for the person after merge (in `anfs-w4gw-skills-and-links.log.md`): `ppm install core/anfs core/psm core/wsm`;
   add `links: [{src: ~/.local/share/anfs/sources}]` to anfs-dev's `space.yml` and `wsm install
   anfs-dev`: the existing `~/spaces/anfs-dev/sources` is `ok` untouched; `skills:` in one space
   and `wsm skill list`.
-- Deferred to the end of the roadmap (named in `log.md`): `roundtrip debian`, `roundtrip-macos`.
+- Deferred to the end of the roadmap (named in `anfs-w4gw-skills-and-links.log.md`): `roundtrip debian`, `roundtrip-macos`.

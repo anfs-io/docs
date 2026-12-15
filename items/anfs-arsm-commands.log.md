@@ -5,7 +5,7 @@ started_at: "2026-12-15"
 completed_at: "2026-12-15"
 ---
 
-# Log: machines/08-commands (core c2e28fb, stack ca2be8b, anfs-dev 5901a08, cnfs f29f3c0)
+# Log: items/anfs-arsm-commands.md (core c2e28fb, stack ca2be8b, anfs-dev 5901a08, cnfs f29f3c0)
 
 Worked in worktrees (`~/work/pmm-08/{core,stack,anfs-dev,cnfs}`, branch `pmm-08`), fast-forwarded
 into main, not pushed; worktrees and branches removed. core and cnfs were merged together (cnfs
@@ -94,4 +94,4 @@ that boots a VM or a real container.
 - The `skills:` map form, kept (three spaces use it): BACKLOG.
 - cnfs's rows still say `provisioned`/`deprovisioned` (its own words; renaming them would change
   what reads cnfs's output).
-- `units/pcm/02-provision` keeps its name (history); bind.bats's header names it.
+- `items/anfs-x603-provision.md` keeps its name (history); bind.bats's header names it.

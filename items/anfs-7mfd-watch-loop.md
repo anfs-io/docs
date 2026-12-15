@@ -9,6 +9,6 @@ aka: [toolkit-api/06]
 created: 2026-10-23
 ---
 
-# Log: toolkit-api/06-watch-loop
+# Log: items/anfs-7mfd-watch-loop.md
 
 No plan was written for this work before chorus format 2; what was done is in [its log](anfs-7mfd-watch-loop.log.md).

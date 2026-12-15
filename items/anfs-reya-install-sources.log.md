@@ -5,7 +5,7 @@ started_at: "2026-12-15"
 completed_at: "2026-12-15"
 ---
 
-# Log: setup/07-install-sources (core 73fe8e0, anfs-dev e16c6c6)
+# Log: items/anfs-reya-install-sources.md (core 73fe8e0, anfs-dev e16c6c6)
 
 Reviewed first (the plan's "Review" section), then built in worktrees (`~/work/setup-07/{core,anfs-dev}`,
 branch `setup-07`), rebased onto main, fast-forwarded, not pushed; worktrees and branches removed.

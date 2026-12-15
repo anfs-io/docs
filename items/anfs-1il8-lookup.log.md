@@ -5,7 +5,7 @@ started_at: "2026-12-15"
 completed_at: "2026-12-15"
 ---
 
-# Log: machines/06-lookup (core 6ca4f4b)
+# Log: items/anfs-1il8-lookup.md (core 6ca4f4b)
 
 Worked in a worktree (`~/work/pmm-lookup/core`, branch `pmm-lookup`), fast-forwarded into main,
 not pushed. Status is `done`, not `verified`: pcm's and pmm's bats suites were not run (off, per

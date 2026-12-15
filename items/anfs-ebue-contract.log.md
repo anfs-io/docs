@@ -4,7 +4,7 @@ branch: secrets-01 (stack, docs)
 date: 2026-12-12
 ---
 
-# Log: secrets/01-contract
+# Log: items/anfs-ebue-contract.md
 
 ## Section 0: can fnox's profiles replace the prefix?
 

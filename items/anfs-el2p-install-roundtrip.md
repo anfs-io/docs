@@ -47,4 +47,4 @@ Copy the structure of `anfs/tests/roundtrip` and trim it.
 
 ## Verification
 
-- Record the run time and any `IGNORE_RE` additions, with reasons, in `log.md`.
+- Record the run time and any `IGNORE_RE` additions, with reasons, in `anfs-el2p-install-roundtrip.log.md`.

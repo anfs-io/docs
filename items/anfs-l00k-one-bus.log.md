@@ -4,7 +4,7 @@ job: one-bus
 date: 2026-12-15
 ---
 
-# Log: remote-agents/03-one-bus
+# Log: items/anfs-l00k-one-bus.md
 
 Built 2026-12-15 on branch `one-bus` in each repo (worktrees `~/work/one-bus/<repo>`), merged
 fast-forward into local main, not pushed. Commits and versions are in the plan's status.

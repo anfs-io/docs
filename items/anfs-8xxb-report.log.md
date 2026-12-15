@@ -5,11 +5,11 @@ status: done
 summary: chorus report (tech, summary, direction), report facts, report check, report list, chorus timer; stack 95f45f6, chorus 0.5.0; the first real tech and summary reports
 ---
 
-# Log: workflow/01-report
+# Log: items/anfs-8xxb-report.md
 
 **Built** in stack/chorus (stack `95f45f6`, chorus 0.4.1 → 0.5.0), on branch `report` in
 `~/work/report/stack`, rebased on main (unchanged) and merged `--ff-only`; nothing pushed. The
-settled open points are in plan.md ("Settled"); the package's README ("Reports") is the reference.
+settled open points are in anfs-8xxb-report.md ("Settled"); the package's README ("Reports") is the reference.
 
 ## What there is
 

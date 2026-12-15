@@ -22,7 +22,7 @@ tools on `cli.sh`. Paths are core's unless they name another repo.
 
 - `units/config.md` — decisions 1, 2 (as revised), 3 (`anfs config list` shows `ANFS_WORK`);
   "Decided here" ("default", what a tool declares, which tools declare the group, which tools
-  `--all` shows); plan 01's `log.md`
+  `--all` shows); plan 01's `anfs-9tgz-config-command.log.md`
 - `packages/anfs/home/.local/lib/anfs/paths.sh` after plan 01 — `anfs_conf_files`,
   `anfs_conf_read`, `anfs_load_conf`
 - `packages/anfs/home/.local/lib/anfs/cli.sh` — `cli_group`, `cli_cmd "<group> <sub>"`,
@@ -160,9 +160,9 @@ command declarations change; `bash -n` and `shellcheck` on their files); the log
 - [ ] stack: `anfs work run <job> stack -- env ANFS_TEST_LIB=<job's core>/packages/anfs/home/.local/lib/anfs
       bats packages/{obsidian,tailscale,ventoy,remotefs,pikvm,op}/tests` (those that have tests)
 - [ ] Once, at the end: `anfs work run <job> core -- packages/anfs/tests/all`
-- Not run, for the person after merge (in `log.md`): `ppm install -f core/anfs core/ppm core/pcm
+- Not run, for the person after merge (in `anfs-9tgz-config-command.log.md`): `ppm install -f core/anfs core/ppm core/pcm
   core/pmm core/wsm` and the six stack tools installed here; `pcm config list` (this Mac's
   `PCM_MACHINE_MEMORY` FROM `local`, once plan 01's by-hand move is done); `pcm config set
   PCM_HEALTH_TIMEOUT=300`, `get`, `unset`; `anfs container config list`; `anfs config list --all`.
   Run pcm's and pmm's suites (`ANFS_TESTS_PMM_PCM=1 packages/anfs/tests/all pcm pmm`).
-- Deferred to the end of the roadmap (named in `log.md`): none (no box or VM behaviour changes).
+- Deferred to the end of the roadmap (named in `anfs-9tgz-config-command.log.md`): none (no box or VM behaviour changes).

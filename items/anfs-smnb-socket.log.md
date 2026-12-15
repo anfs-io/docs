@@ -4,7 +4,7 @@ job: socket
 date: 2026-10-19
 ---
 
-# Log — toolkit-api/02-socket
+# Log — items/anfs-smnb-socket.md
 
 ## Built
 

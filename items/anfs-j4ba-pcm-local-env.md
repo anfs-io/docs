@@ -21,7 +21,7 @@ The job is `anfs work new <job> core stack`: core for pcm, its docs, `containers
 name another repo.
 
 - `units/config.md` — decisions 4, 6, 7; "Conflicts" (`pcm expose` does not exist; the tunnel
-  token); decision 9 (the token to STATE, plan 05's); plan 01's `log.md`
+  token); decision 9 (the token to STATE, plan 05's); plan 01's `anfs-j4ba-pcm-local-env.log.md`
 - `packages/pcm/home/.local/bin/pcm` — the defaults block (`PCM_ENV_HOME`), the help's
   "Configuration" paragraph (lines ~112–116) and the `local` source line (~145)
 - `packages/pcm/home/.local/lib/pcm/runtime.sh` — `export_env_overrides`, `in_service_dir`,
@@ -130,11 +130,11 @@ a VM or a box runs, nothing is installed on this host, and no container is start
 - [ ] `bats packages/anfs/tests` (catalogue, registry)
 - [ ] `grep -rn 'PCM_ENV_HOME\|pcm/env'` in core and stack finds nothing
 - [ ] Once, at the end: `anfs work run <job> core -- packages/anfs/tests/all`
-- Not run, for the person after merge (in `log.md`): `ppm install -f core/pcm`; move
+- Not run, for the person after merge (in `anfs-j4ba-pcm-local-env.log.md`): `ppm install -f core/pcm`; move
   `~/.config/pcm/env/ui.env` to `~/.config/pcm/containers/ui/local.env`, then `rmdir
   ~/.config/pcm/env`; `pcm show ui` names it and `pcm up ui` keeps listening where it did. The
   eight empty directories under `~/.config/pcm/containers/` (authentik, dnsmasq, dockge,
   glitchtip, n8n, netboot, postgres, telemetry; empty since 2026-10-01) are neither definitions
   nor settings: `rmdir` them (`pcm validate` now warns about them). Run pcm's suites
   (`ANFS_TESTS_PMM_PCM=1 packages/anfs/tests/all pcm`).
-- Deferred to the end of the roadmap (named in `log.md`): `roundtrip debian` (pcm's part).
+- Deferred to the end of the roadmap (named in `anfs-j4ba-pcm-local-env.log.md`): `roundtrip debian` (pcm's part).

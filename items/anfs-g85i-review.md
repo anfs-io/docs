@@ -15,12 +15,12 @@ v1_status: "review"
 
 The person, 2026-12-14: wsm and spaces were built a while ago, and they don't fully recall how they
 were meant to work beyond `space.yml` being a link from the source. Skills now link into spaces
-(`resources/03-skills`, with `.git/info/exclude` when a space's directory is in a git repo). vsm is
+(`items/anfs-6jk9-skills.md`, with `.git/info/exclude` when a space's directory is in a git repo). vsm is
 meant to link a `fnox.toml` into a space for credentials, and they're unsure whether that causes git
 conflicts.
 
 Read for this review: the unit and plans 01–05, `units/resources.md` (the scope rule),
-`resources/03-skills/{plan,log}.md`, `units/vsm.md`, `units/secrets.md`, inventory §5, core
+`items/anfs-6jk9-skills.md{plan,log}.md`, `units/vsm.md`, `units/secrets.md`, inventory §5, core
 `packages/wsm` (wsm 3,625 lines, at core `7d58e0c`), core AGENTS.md "wsm: spaces", stack/fnox's
 AGENTS.md, and stack/vsm. On this Mac, read-only: `wsm list --json`, `~/spaces/*`, the sources'
 `space.yml` files. fnox's file lookup was checked against fnox 1.52.0 in a scratch directory, with
@@ -123,7 +123,7 @@ on a repository's tracked path. "Host" means a committed copy would break on ano
 | The space's files, `space.yml` included | wsm install | relative link to `~/.local/share/anfs/sources/<src>/spaces/…` | anywhere below the space, **including under a repository's path** | yes / **yes** / yes (it only resolves with the same `~` layout) | nothing for single files. Only a *directory* link that overlaps a repository is refused (`_mf_plan`). `wsm add` refuses repository paths, but install doesn't (`_in_repository` is called only by `add`) |
 | `links: {src, dest}` | wsm install | relative link out of the tree | `dest` anywhere inside the space, **including inside a clone** | yes / yes / yes | `_repo_path_ok` (it stays in the space). Not checked against repositories. Not excluded |
 | `files:` copies | wsm install | regular file | anywhere in the space, including inside a clone | yes / yes / no (it is a copy) | nothing |
-| A source skill's links: `.agents/skills/<name>`, `.claude/skills/<name>` | wsm (`resources/03-skills`) | relative link into `<source>/skills/<name>` | the space's root | only if the space directory is in a repo / no / yes | `.git/info/exclude` lines when the space directory is inside a repository. That is **a no-op on this host**: no space directory is in one |
+| A source skill's links: `.agents/skills/<name>`, `.claude/skills/<name>` | wsm (`items/anfs-6jk9-skills.md`) | relative link into `<source>/skills/<name>` | the space's root | only if the space directory is in a repo / no / yes | `.git/info/exclude` lines when the space directory is inside a repository. That is **a no-op on this host**: no space directory is in one |
 | npx skills: `.agents/skills/<name>/` (a copy), `.claude/skills/<name>` (a link to it), `skills-lock.json` | `npx skills add` from wsm | files, plus one relative link inside the space | the space's root | only if the space directory is in a repo / no / no (self-contained) | nothing (not excluded). `wsm add` skips them |
 | Clones | wsm install, `wsm repo install` | git repositories | `repositories:` paths | n/a | the path rules above |
 | ovm vault links | ovm | relative links (`anfs_link_one`) | wherever ovm is told | as for `links:` | nothing. A clash with a `links:` dest shows as `in the way` |

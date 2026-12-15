@@ -75,19 +75,19 @@ without anything being done to the machine.
    and `--answers` is the unattended way. huh (Charm's Go forms library) is the later option if
    onboarding grows into a forms app.
 
-**The UX pass (2026-12-14, log.md "The UX pass")** changes 3: the profile is not asked
+**The UX pass (2026-12-14, anfs-eysi-revisit.log.md "The UX pass")** changes 3: the profile is not asked
 (onboard-full unless `--profile` names one; `--profile ask`), nor are the extra packages
 (`--install`, `--install ask`); questions are written for a newcomer (help, labelled choices,
 package titles, parts with progress).
 
 ### The prototype (first, once cli/03 has landed)
 
-**Built 2026-12-14** (`log.md`): declared questions, `ppm list --meta`, `--collect`/`--answers`,
+**Built 2026-12-14** (`anfs-eysi-revisit.log.md`): declared questions, `ppm list --meta`, `--collect`/`--answers`,
 profiles `core/onboard-minimal` and `core/onboard-full`, gum, `--by manual`; and stack/bitwarden's
-declarations (vsm/05 decided 5). Follow-ups the same day (log.md, open questions 2-4): stack/git's
+declarations (vsm/05 decided 5). Follow-ups the same day (anfs-eysi-revisit.log.md, open questions 2-4): stack/git's
 github and publish are `confirm` questions (no terminal: github skipped with a `next:` line);
 the steps in play follow `depends:`, dependencies first; `anfs onboard --answers FILE -n` is a
-dry run with each install's claims. Open still: log.md's questions 1 and 5-7. Not yet tried at a
+dry run with each install's claims. Open still: anfs-eysi-revisit.log.md's questions 1 and 5-7. Not yet tried at a
 terminal, nor on a VM.
 
 `--collect` with declared questions for a few real steps (the profile, packages, repo, git
@@ -118,5 +118,5 @@ From the fresh-install runs in a VM (machines/01, `~/scratch/vm-mac`):
 - The newcomer has no git repos and maybe no GitHub account: git onboarding has to cover git's
   identity, an ssh key, a GitHub account (or none), and creating and publishing a customization
   repo (`anfs onboard --repo` / a new `user` repo), in that order, each skippable.
-- Test it on clean VMs with install.sh's own flags (setup/07-install-sources), with and without
+- Test it on clean VMs with install.sh's own flags (anfs-reya-install-sources.md), with and without
   `--repo`.

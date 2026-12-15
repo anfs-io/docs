@@ -5,10 +5,10 @@ objective: The design for one anfs view of every host on the phone over the tail
 
 # Review: 02-tailnet-ui, one anfs UI across the tailnet
 
-The brief: `plan.md`. Its "Decided (2026-12-14)" section holds the person's decisions, which
+The brief: `anfs-n9lr-tailnet-ui.md`. Its "Decided (2026-12-14)" section holds the person's decisions, which
 this review turns into a design. Read for it:
-- the docs: `units/remote-agents.md`, `units/tsm.md`, `tsm/01-join-doctor/plan.md` and
-  `remote-agents/01-herdr-laptop/{plan,log}.md`;
+- the docs: `units/remote-agents.md`, `units/tsm.md`, `items/anfs-4y7p-join-doctor.md` and
+  `items/anfs-koe9-herdr-laptop.md{plan,log}.md`;
 - core's AGENTS.md ("The toolkit API", "The listener", "Events", "Leases", "The bus");
 - `core/containers/ui` (README, `app.rb`, `compose.yml`, `container.yml`) and stack/tailscale;
 - hc 0.1.23 through `--help` and `hc schema` (read only).

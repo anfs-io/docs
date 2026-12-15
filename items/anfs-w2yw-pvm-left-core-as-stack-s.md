@@ -9,6 +9,6 @@ tags: [sources]
 created: 2026-10-22
 ---
 
-# pvm left core as stack's `ovm` (`units/ovm.md`).
+# pvm left core as stack's `ovm` (`../units/ovm.md`).
 
-pvm left core as stack's `ovm` (`units/ovm.md`).
+pvm left core as stack's `ovm` (`../units/ovm.md`).

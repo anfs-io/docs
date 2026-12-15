@@ -4,7 +4,7 @@ job: ovm-02
 date: 2026-10-22
 ---
 
-# Log: ovm/02-tasks
+# Log: items/anfs-v5b1-tasks.md
 
 Branch `ovm-02`, cut from `ovm-04b` (stack `e2612d2`, on `ovm-04a` `b4739e7`; neither merged): if
 either changes, this rebases on it. Rebased 2026-10-22 on 04b `0e6932c` (on 04a `d3a6630`); see
@@ -101,7 +101,7 @@ the frontmatter, ```` ``` ````, `~~~`, four backticks "closed" by three); an unc
 and CRLF; `section` (null before the first heading, `## Closing ##`, `### C# #` → `C#`, a `#`
 line in a fence, `#tag` is not a heading); `parent` (open, done, two levels, a sibling, a plain
 bullet stops it, a two-tab child of a 4-space parent, a paragraph ends it); `tags` (several,
-`two/sub`, once each, inline code, `#123`, `x#no`); `doc` (id, null, `index.md`/`log.md` null);
+`two/sub`, once each, inline code, `#123`, `x#no`); `doc` (id, null, `index.md`/`anfs-v5b1-tasks.log.md` null);
 `space` (`notes/product` from a deep file, null at the root and directly in `spaces/`, a custom
 `spaces_path`); the scopes (in a vault, every vault, `<vault>`, `<vault>/<space>`, a bare space,
 DIR, errors 1, an empty space `[]` 0); `--space` (one space in two wsm spaces, two vaults in one,

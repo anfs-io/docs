@@ -4,7 +4,7 @@ branch: secrets-03 (stack, rjayroach, docs)
 date: 2026-12-12
 ---
 
-# Log: secrets/03-values
+# Log: items/anfs-u8k0-values.md
 
 ## Sections 1–2
 

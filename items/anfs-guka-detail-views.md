@@ -13,12 +13,12 @@ v1_status: "done"
 
 # 08 — Detail views
 
-Draft from `findings.md` (2026-12-14). The person decided the open questions the same day
-("Decided", below); done the same day (log.md).
+Draft from `anfs-guka-detail-views.findings.md` (2026-12-14). The person decided the open questions the same day
+("Decided", below); done the same day (anfs-guka-detail-views.log.md).
 
 ## Context — read these first
 
-- `findings.md` here: the inventory, the YAGNI answer, the proposed API, the effort.
+- `anfs-guka-detail-views.findings.md` here: the inventory, the YAGNI answer, the proposed API, the effort.
 - core AGENTS.md: "Lists and --json" (the model, and the detail-view line this replaces), "The
   Command Line" (`cli_cmd`, `--table`), "The toolkit API (anfs rpc)" (a read gets `--json`).
 - core `packages/ppm/home/.local/lib/ppm/packages.sh` `cmd_show`, `_show_list`, `_show_section`,
@@ -27,7 +27,7 @@ Draft from `findings.md` (2026-12-14). The person decided the open questions the
 - core `lib/anfs/table.sh` (`anfs_table`, `anfs_result`, `_anfs_json_str`, `_anfs_tone`),
   `lib/anfs/cli.sh` (`--table` parsing, `CLI_TABLE`), `tests/registry.bats` (the `--table` rule).
 - core `lib/anfs/tool.sh`, `lib/anfs/tool/template/` (`cmd_show`), `tests/tool.bats`.
-- `../06-ux-review/review.md`: A5, A7, L8, C1-C4; `../07-tool-generator/log.md`.
+- `anfs-p295-ux-review.md`: A5, A7, L8, C1-C4; `anfs-buwx-tool-generator.log.md`.
 
 ## Overview
 

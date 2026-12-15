@@ -14,7 +14,7 @@ Part of [anfs-6gjf](anfs-6gjf-daemon.md).
 # Plan 02d — safe to turn on dispatch
 
 Written 2026-10-24 against runtime main `ae71386` (02c), core and anfs-dev main, after the review
-(`AGENT-NATIVE-REVIEW.md`, 5.2) and `reviews/claude-settings.md`. Part of [plan 02](plan.md).
+(`AGENT-NATIVE-REVIEW.md`, 5.2) and `reviews/claude-settings.md`. Part of [plan 02](anfs-6gjf-daemon.md).
 Mergeable alone. After it, a dispatched run's own events reach the bus under the run's identity,
 a run gets no credential anfsd happens to hold, a dispatched Claude Code loads only what anfs hands
 it, a full queue or a spent rate delays a report instead of dropping it, and a space can turn
@@ -39,7 +39,7 @@ The review's findings this builds, checked against the code (2026-10-24):
 The job is `anfs work new agents-02d runtime core docs`.
 
 - docs: `AGENT-NATIVE.md` ("Decided"), `AGENT-NATIVE-REVIEW.md` (4.1, 4.3, 5.2), `reviews/claude-settings.md`,
-  [plan.md](plan.md), [02b](02b-dispatch.md) and its log (the decisions there, especially 1, 6 and 9)
+  [anfs-6gjf-daemon.md](anfs-6gjf-daemon.md), [02b](anfs-ahq1-dispatch.md) and its log (the decisions there, especially 1, 6 and 9)
 - runtime: `go/internal/supervise` (`baseEnv`, `execute`, `prepare`, `end`, `finishDead`,
   `Start`'s adoption, `Has`/`index`/`byEvent`, `Full`), `internal/dispatch` (`Decide`, `Handle`),
   `internal/harness`, `internal/cloudevent`, `internal/spool`, `internal/shipper`, `internal/space`
@@ -246,7 +246,7 @@ Golden files: `claude.golden` (argv: the two flags; `claude.json`: `claudeMdExcl
   carries the hold**: `held` (`rate` or `queue`) and `detail`, the reason (e.g. "20 runs in the
   last 1h (rate: 20/h)"); a run not held has neither key. Leaving hold emits nothing; the next
   event is `run.working`, or a terminal state.
-  - Why not `run.delayed`: the `run.*` types are A2A's task states (plan.md 3), and 04, 05 and the
+  - Why not `run.delayed`: the `run.*` types are A2A's task states (anfs-6gjf-daemon.md 3), and 04, 05 and the
     ui are built on that set. "Waiting" is `submitted` with a reason. A2A has no delayed state,
     and a type outside the set is one more thing every reader must learn.
 - **The guards in `Decide`**, in order:
@@ -349,7 +349,7 @@ another tool handle it, change no core code", minus the other tool.
     table, settings isolation, `overflow:`/`hold:`, `redispatch`, `dispatcher:`); "Events" (the
     `actorrun` and `actorclaimed` extensions); "`space.yml`".
   - Tests.
-- **docs:** `02d-log.md`.
+- **docs:** `anfs-g47v-safe.log.md`.
 - **anfs-dev:** nothing. The rules are turned on by hand, below.
 
 ## Order of the work (commits, each green on its own)
@@ -375,7 +375,7 @@ another tool handle it, change no core code", minus the other tool.
 6. **runtime: `dispatcher: none`.**
 7. **core: `anfs agents redispatch`, `ls --unhandled`, statuses, `anfs bus status`**, AGENTS.md,
    tests.
-8. **docs: `02d-log.md`.**
+8. **docs: `anfs-g47v-safe.log.md`.**
 
 ## Test Spec
 
@@ -464,7 +464,7 @@ anfs-dev: `bats packages/dev/tests`, unchanged (both rules still `disabled`).
 
 ## Verification
 
-- While working: `anfs work run agents-02d runtime -- sh -c 'cd go && go test -race ./...'`
+- While working: `anfs work run agents-02d runtime -- sh -c 'cd go && go test -race anfs-6gjf-daemon.md...'`
   (three times with `-count=3` at the end); the e2e bats with `ANFS_CORE_LIB` set; `anfs work run
   agents-02d core -- bats packages/anfs/tests/events.bats packages/anfsd/tests </dev/null`.
 - Once, at the end: core's `packages/anfs/tests/all`, and anfs-dev's `bats packages/dev/tests`.

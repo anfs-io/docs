@@ -96,5 +96,5 @@ install.sh --sources /src --repo /src/rjayroach    # with a user repo
 
 ## Related
 
-- `units/setup/06-revisit` (onboarding) uses the same flags.
-- `units/machines/10-retire-ppm-vm`: the round trips' machines as project files.
+- `items/anfs-eysi-revisit.md` (onboarding) uses the same flags.
+- `items/anfs-hps9-retire-ppm-vm.md`: the round trips' machines as project files.

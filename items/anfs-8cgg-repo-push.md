@@ -29,7 +29,7 @@ The job is `anfs work new repo-push core docs`. Paths are core's.
   (`cli_usage_err`, `CLI_OPT`), `log.sh` (`anfs_warn`, `anfs_fail`)
 - `packages/anfs/tests/registry.bats` — every `anfs_table` header held to the list shape
 - `AGENTS.md` — "Lists and --json", "The Command Line", "wsm: spaces", "Lib Structure"
-- plan 02's `plan.md` and `log.md` (how `repo.sh` is shared: `sources.sh` loads it, wsm sources it)
+- plan 02's `anfs-8cgg-repo-push.md` and `anfs-8cgg-repo-push.log.md` (how `repo.sh` is shared: `sources.sh` loads it, wsm sources it)
 
 ## Overview
 
@@ -144,5 +144,5 @@ against the real sources or spaces.
 - [ ] While working: `bats packages/anfs/tests/repo.bats`, `push.bats`, `registry.bats`,
       `bats packages/wsm/tests/manage.bats`
 - [ ] Once, at the end: `packages/anfs/tests/all`
-- For the person after merge (in `log.md`): reinstall core/anfs and core/wsm, then `anfs src push
+- For the person after merge (in `anfs-8cgg-repo-push.log.md`): reinstall core/anfs and core/wsm, then `anfs src push
   -n --all` and `wsm repo push -n --all` (read-only). The real push is the person's call.

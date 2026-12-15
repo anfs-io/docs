@@ -27,7 +27,7 @@ loaded kind around its calls). **iso is not moved; what blocks it, precisely:**
    `_anfs_skill_keep_sources` does, or take the library's state per call;
 3. the local file's move to `~/.config/iso/` (decided 2026-12-15, not built) changes the local
    origin's directory: do both together.
-Was: **psm and iso onto the one lookup library** (2026-12-15, machines/06-lookup): both already
+Was: **psm and iso onto the one lookup library** (2026-12-15, items/anfs-1il8-lookup.md): both already
 follow the rule (local first where there is one, the first origin with the name wins) but in
 their own code. psm's `_anfs_skill_by_name` (lib/anfs/skill.sh) loops over `anfs_sources
 skills` itself; moving it to `anfs_find`/`anfs_id` needs the marker passed per call, since

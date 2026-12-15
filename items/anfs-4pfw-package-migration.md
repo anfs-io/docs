@@ -139,4 +139,4 @@ In macOS and Debian 13 VMs, as owner and as a second user:
 - [ ] No `^os:` key in any `package.yml`
 - [ ] Every remaining apt/sudo/curl-to-shell use in hooks has a comment explaining why it is not declared
 - [ ] `install_dep` removed from `lib/core.sh`; docs updated
-- [ ] VM results per repo recorded in `log.md`
+- [ ] VM results per repo recorded in `anfs-4pfw-package-migration.log.md`

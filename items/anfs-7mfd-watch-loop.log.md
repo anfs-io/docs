@@ -4,7 +4,7 @@ job: ui-rpc-loop
 date: 2026-10-23
 ---
 
-# Log: toolkit-api/06-watch-loop
+# Log: items/anfs-7mfd-watch-loop.md
 
 ## What
 

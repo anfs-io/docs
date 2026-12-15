@@ -19,7 +19,7 @@ The job is `anfs work new <job> core anfs-dev`: core for the work, anfs-dev only
 stow dependencies in its tests (section 4). Paths below are core's unless they name another source. `ppm move` (anfs-dev's `packages/dev/home/.local/lib/ppm/move.sh`) is plan 03's.
 It calls `unstow_package`, `PPM_IGNORE_ARGS`, `_stow_ignore_arg` and `stow`, so it is broken from
 this plan until plan 03 decides its fate (it may go, in favour of the shell `mv`). Accepted
-(2026-10-21): no shims; `log.md` says so.
+(2026-10-21): no shims; `anfs-r88t-link-library.log.md` says so.
 
 - `units/linker.md` — the table of every stow call and what replaces it
 - `packages/ppm/home/.local/lib/ppm/installer.sh` — `stow_package`, `stow_subdir`,
@@ -211,5 +211,5 @@ boots a VM or a box runs.
 - [ ] Once, at the end: `packages/anfs/tests/all`
 - [ ] On an isolated copy of this Mac's `$HOME` state (47 packages, 228 tracked files on
       2026-10-21): `ppm install -n` for every installed package plans only `keep`
-- Deferred to the end of the roadmap (named in `log.md`, not run): `roundtrip debian` from a
+- Deferred to the end of the roadmap (named in `anfs-r88t-link-library.log.md`, not run): `roundtrip debian` from a
   bootstrap snapshot with no stow, `$HOME` diff clean; `roundtrip-macos`

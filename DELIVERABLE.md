@@ -1,7 +1,7 @@
 # ANFS 1.0: the deliverable
 
 **Status: agreed with the person (2026-12-15).** What "done" means for ANFS, in
-milestones with checkable criteria, so a direction report (the workflow package's report, `units/workflow/01-report`) can say
+milestones with checkable criteria, so a direction report (the workflow package's report, `items/anfs-8xxb-report.md`) can say
 how far along we are. Drawn from README.md, ROADMAP.md, AGENT-NATIVE*.md and the decisions of
 2026-12-15. Status as of 2026-12-15.
 

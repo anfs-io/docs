@@ -115,4 +115,4 @@ On Apple silicon with podman:
 - [ ] Working-tree mode needs no changes to `install.sh` or ppm libs
 - [ ] Sudo password prompt is testable interactively
 - [ ] Snapshots and reset work
-- [ ] Test Spec results recorded in `log.md`
+- [ ] Test Spec results recorded in `anfs-vtx9-container-harness.log.md`

@@ -5,7 +5,7 @@ date: 2026-12-12
 summary: one sh/ file per package in core, stack, cnfs and rjayroach; ANFS_SHELL and core/anfs anfs_complete, os, load_conf; band-major rcs (stack/zsh 0.3.0, stack/bash 0.2.0); bash gets every package's aliases, functions and completions, and starts ~95 ms faster once its completions are cached
 ---
 
-# Log: shell-frameworks/02-portable
+# Log: items/anfs-jg01-portable.md
 
 Worked in the job's worktrees `~/work/portable/{core,stack,cnfs,rjayroach,docs}`, branch
 `portable`. Nothing was installed, pushed or merged; no `ppm install`/`remove`. The live checkouts
@@ -60,7 +60,7 @@ in bash). "Twin" marks a zsh and a bash file of one package that do the same thi
 | stack/mosh | `zsh/20-tools/mosh.zsh` | 6 | moves | a function |
 | stack/network-tools | `zsh/20-tools/network-tools.zsh` | 72 | moves | functions, portable as they are |
 | stack/nfs | `zsh/20-tools/nfs.zsh` | 24 | moves | functions, portable as they are |
-| stack/nvim | `zsh/20-tools/nvim.zsh` | 80 | splits | `EDITOR`, `nconf`, `vi`, `vid`, `vif` → `sh/20-tools/nvim.sh`. `viall` stays: `emulate -L zsh`, `./**/${~pat}(D.N)`, `${files:#…}` |
+| stack/nvim | `zsh/20-tools/nvim.zsh` | 80 | splits | `EDITOR`, `nconf`, `vi`, `vid`, `vif` → `sh/20-tools/nvim.sh`. `viall` stays: `emulate -L zsh`, `anfs-jg01-portable.md**/${~pat}(D.N)`, `${files:#…}` |
 | stack/obsidian | `zsh/20-tools/obsidian.zsh` | 25 | moves | `os`, an alias, `cdi`, `oconf` |
 | stack/obsidian | `zsh/20-tools/ovm.zsh` | 6 | merges | completion into `ovm.sh` |
 | stack/oh-my-zsh | `zsh/10-lib/oh-my-zsh.zsh` | 31 | stays | loads oh-my-zsh, a zsh framework |

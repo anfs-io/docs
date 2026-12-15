@@ -9,7 +9,7 @@ What: `pcm remove` passes `--rmi local` to compose down only when the definition
 Why: podman-compose 1.6 down --rmi collects images from the project's containers and runs `podman rmi --ignore --force` even with none, so a stock-image definition printed "Error: image name or ID must be specified".
 How: `builds_images` in remove.sh (shared with remove's summary); pcm's own podman list calls (one-offs, implode, snapshot images, networks, volumes) were already guarded or looped, so unchanged.
 
-# Log: pcm/04-empty-image-list
+# Log: items/anfs-jfno-empty-image-list.md
 
 ## Tests
 

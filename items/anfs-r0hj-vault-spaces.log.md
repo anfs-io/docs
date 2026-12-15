@@ -4,7 +4,7 @@ job: ovm-04a
 date: 2026-10-22
 ---
 
-# Log: ovm/04a-vault-spaces
+# Log: items/anfs-r0hj-vault-spaces.md
 
 ## What was built (stack, `packages/obsidian`)
 
@@ -12,12 +12,12 @@ date: 2026-10-22
   entry of `~/vaults` with only an `ovm.yml` is `not a vault`. `init`'s template: `id`,
   `spaces_path: spaces`, `exclude: [_templates]`, `required: [type, id]`, the rest (`kinds`,
   `fields`, `tags`, `spaces`) commented out. An existing `vault.yml` only gets a missing id.
-- **`_vault_cfg <root>`**: `spaces_path` (default `spaces`; a leading `./` and trailing `/`
+- **`_vault_cfg <root>`**: `spaces_path` (default `spaces`; a leading `anfs-r0hj-vault-spaces.md` and trailing `/`
   dropped; absolute, hidden or `..` makes it unusable, and `validate` says why) and `exclude:`
   (a list or one string), read with one yq per vault per run (cached).
-- **`_walk <root> <dir>`**: the one walk. `find` from the vault's root with `-path "./<pattern>"
+- **`_walk <root> <dir>`**: the one walk. `find` from the vault's root with `-path "anfs-r0hj-vault-spaces.md<pattern>"
   -prune` per `exclude:` pattern (find's `-path` matches `*` across `/`, as `[[ $rel == $pat ]]`
-  does), hidden names and `node_modules` always pruned. `_doc_files` (drops `index.md`/`log.md`),
+  does), hidden names and `node_modules` always pruned. `_doc_files` (drops `index.md`/`anfs-r0hj-vault-spaces.log.md`),
   `_doc_scan` and `_doc_find` go through it. 02-tasks should too.
 - **links.yml** (`$OVM_CONFIG_HOME/links.yml`, then `links.local.yml`): `_pairs_load` reads both
   into one pair per (vault, space, wsm space), the first wins; `K_RO` marks a pair declared by a
@@ -80,7 +80,7 @@ docs:
   (and a space's kinds), `fields` (each type, a list of values, a list value's items, an unknown
   type said once), `tags` (frontmatter list and string, inline, fenced and inline code ignored,
   `project/x` allowed by `project`, a space's tags only in that space), `vault.yml`'s findings
-  with the three hints. `DIR` arguments are now `./...` or absolute.
+  with the three hints. `DIR` arguments are now `anfs-r0hj-vault-spaces.md...` or absolute.
 - `vaults.bats` (16): the template's keys; an `ovm.yml` alone is `not a vault`; help shows
   `space <list|add|remove|link|unlink|apply>` and `~/.config/ovm/links.yml`; the tab press
   offers `<vault>/<space>` (a custom `spaces_path` too) and the bare names inside a vault.

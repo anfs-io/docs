@@ -21,10 +21,10 @@ JetStream native on the host, `core/nats` and `core/anfsd`, anfsd not a broker, 
 
 | Plan | What | Repos |
 | --- | --- | --- |
-| [02a — the bus](02a-bus.md) | `core/nats` (pinned binaries, config, service); `core/anfsd` with only the shipper (spool → JetStream); `anfs bus` (status, start, stop, logs, the CLI with credentials); the runtime repo, its CI and release; `lib/anfs/service.sh`, `lib/anfs/pins.sh`; `anfs src update` emits `source.updated`, and `anfs report wait` waits on events (the git polling goes) | core, runtime, docs |
-| [02b — dispatch](02b-dispatch.md) | `dispatch:`, `agents:` and `access:` in `space.yml`; the dispatcher and the supervisor in anfsd; `anfs agents` (ls, show, logs, stop, rules); `run.*` events; the report sink (BACKLOG.md becomes a view; report ids unique per space); anfs-dev's rule that retires the grep watcher | core, runtime, anfs-dev, docs |
-| [02c — podman events](02c-podman.md) | anfsd follows `podman events` and emits `container.*` and `pod.*` into the host scope (03 needs them) | runtime, core (docs, types), docs |
-| [02d — safe to turn on dispatch](02d-safe.md) | after the review (F1, F5, F6, F7): a per-run spool anfsd ingests and stamps with the run's identity (`actorrun`, `actorclaimed`); runs get an environment allow-list; dispatched claude loads no user or project settings (`--setting-sources local --strict-mcp-config`, `--bare` opt-in); `queue` and `rate` hold instead of dropping (`overflow:`, `hold:`, `anfs agents redispatch`); `dispatcher: none` per space. Then anfs-dev's rules may be turned on | runtime, core, docs |
+| [02a — the bus](anfs-syxu-bus.md) | `core/nats` (pinned binaries, config, service); `core/anfsd` with only the shipper (spool → JetStream); `anfs bus` (status, start, stop, logs, the CLI with credentials); the runtime repo, its CI and release; `lib/anfs/service.sh`, `lib/anfs/pins.sh`; `anfs src update` emits `source.updated`, and `anfs report wait` waits on events (the git polling goes) | core, runtime, docs |
+| [02b — dispatch](anfs-ahq1-dispatch.md) | `dispatch:`, `agents:` and `access:` in `space.yml`; the dispatcher and the supervisor in anfsd; `anfs agents` (ls, show, logs, stop, rules); `run.*` events; the report sink (BACKLOG.md becomes a view; report ids unique per space); anfs-dev's rule that retires the grep watcher | core, runtime, anfs-dev, docs |
+| [02c — podman events](anfs-eunu-podman.md) | anfsd follows `podman events` and emits `container.*` and `pod.*` into the host scope (03 needs them) | runtime, core (docs, types), docs |
+| [02d — safe to turn on dispatch](anfs-g47v-safe.md) | after the review (F1, F5, F6, F7): a per-run spool anfsd ingests and stamps with the run's identity (`actorrun`, `actorclaimed`); runs get an environment allow-list; dispatched claude loads no user or project settings (`--setting-sources local --strict-mcp-config`, `--bare` opt-in); `queue` and `rate` hold instead of dropping (`overflow:`, `hold:`, `anfs agents redispatch`); `dispatcher: none` per space. Then anfs-dev's rules may be turned on | runtime, core, docs |
 
 Why three: 02a is useful alone (every event is on the bus, durable, and `report wait` no longer
 polls), 02b is the person's main review point and depends on a running bus, and 02c is small and
@@ -102,7 +102,7 @@ it got. In anfsd, `internal/spool` and `internal/shipper`.
 
 In the space's `space.yml`, beside 01's `id:`. `agents:` names the roles the space runs; each role
 is the address `<space path>/<role>`. `dispatch:` says which event starts which role. The full
-format and the semantics are in [02b](02b-dispatch.md); in short:
+format and the semantics are in [02b](anfs-ahq1-dispatch.md); in short:
 
 ```yaml
 access:                                    # what this space's dispatched agents may reach beyond their job
@@ -184,7 +184,7 @@ refuses a rule that asks for one. `links:` stays for people and is not access.
   `README.md`, `AGENTS.md`. Dependencies: `nats.go` v1.54.0 (its `jetstream` package; v1.55.0 is
   from today, too new to pin), `nats-server/v2` v2.15.1 (tests only, embedded), `fsnotify`,
   `google/uuid` (v7), a YAML parser. Go from `go.mod`'s `go` line (stack/go has go1.27.3).
-- **CI** (`ci.yml`, push and PR): `gofmt -l`, `go vet`, `go test -race ./...`, and the e2e bats
+- **CI** (`ci.yml`, push and PR): `gofmt -l`, `go vet`, `go test -race anfs-6gjf-daemon.md...`, and the e2e bats
   with the pinned nats-server. **Release** (`release.yml`, a `v*` tag): four builds
   (`darwin`/`linux` × `arm64`/`amd64`, `CGO_ENABLED=0`, `-trimpath`, version stamped),
   `anfsd-<tag>-<os>-<arch>.tar.gz` each and `SHA256SUMS`, attached by `gh release create` with the

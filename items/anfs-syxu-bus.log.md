@@ -55,7 +55,7 @@ date: 2026-10-23
 
 | Repo | Commit | What |
 | --- | --- | --- |
-| docs | `001bf51` | plan.md: the five open questions recorded as decided |
+| docs | `001bf51` | anfs-6gjf-daemon.md: the five open questions recorded as decided |
 | runtime | `c3fdb13` | all of `go/`, CI and release, README, AGENTS.md |
 | core | `3b121f0` | core/nats, core/anfsd, anfs bus, lib/anfs/{pins,service,bus}.sh, report wait on events, source.updated, the docs and tests (anfs 0.2.17 already bumped since its last push; nats and anfsd new at 0.1.0) |
 | docs | (this) | this log |
@@ -64,7 +64,7 @@ date: 2026-10-23
 
 1. `events ls` reads the files even when NATS is up. 2. The dispatched maintainer fixes and
 commits in its job (02b). 3. Stream bounds 90 days / 1 GiB, the files kept forever. 4. `job: none`
-allowed until `anfs work` moves to core (02b). 5. NATS on 47222. Recorded in plan.md.
+allowed until `anfs work` moves to core (02b). 5. NATS on 47222. Recorded in anfs-6gjf-daemon.md.
 
 ## Decisions made during the work (deviations from the plan, and why)
 
@@ -114,7 +114,7 @@ allowed until `anfs work` moves to core (02b). 5. NATS on 47222. Recorded in pla
   `registry.bats` and `settings.bats` updated.
 - **The full run, once**: `packages/anfs/tests/all`: **726 passed, 0 failed**, 53 files (pmm and
   pcm off), 56 s (01 ended at 691).
-- **Go** (`go test -race ./...` in `runtime/go`): **29 tests**, all passing, three runs with
+- **Go** (`go test -race anfs-6gjf-daemon.md...` in `runtime/go`): **29 tests**, all passing, three runs with
   `-count=3` and none flaky; gofmt and vet clean. Among them: N events are N messages on the right
   subjects; a crash between ack and cursor still gives N; NATS down at start then up; NATS
   restarted mid-stream loses nothing; the rate limit holds; an invalid line logged once; the

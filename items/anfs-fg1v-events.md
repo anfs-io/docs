@@ -200,4 +200,4 @@ reader `events ls` stays for a host without the daemon and for a person's shell.
 
 - While working: `anfs work run agents-01 core -- bats <file> </dev/null`
 - Once, at the end: `anfs work run agents-01 core -- packages/anfs/tests/all </dev/null`
-- By hand, after merge: in `log.md`
+- By hand, after merge: in `anfs-fg1v-events.log.md`

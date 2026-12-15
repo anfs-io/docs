@@ -4,7 +4,7 @@ job: ovm-01
 date: 2026-10-21
 ---
 
-# Log: ovm/01-pvm-to-ovm
+# Log: items/anfs-b619-pvm-to-ovm.md
 
 ## What was built
 
@@ -158,4 +158,4 @@ All through the job (`anfs work run ovm-01 <repo> -- ... </dev/null`).
    list` shows its link into `anfs/` as `ok`; `anfs callbacks wsm` lists `stack/obsidian` `ok`
    and nothing stale; `anfs vault` is 64.
 7. anfs-ui: restart it (`pcm up ui`) to drop the two panels.
-8. Tick `ovm/01-pvm-to-ovm` in `ROADMAP.md`; then `anfs work remove ovm-01`.
+8. Tick `items/anfs-b619-pvm-to-ovm.md` in `ROADMAP.md`; then `anfs work remove ovm-01`.

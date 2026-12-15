@@ -80,5 +80,5 @@ are. `up`'s provisioning is unchanged (the existing dependents' tests, and one h
 
 - `ANFS_TESTS_PMM_PCM=1 bats packages/pcm/tests` before and after (old failures: manifest.bats 55,
   toolkit.bats 83); `packages/anfs/tests/all` once at the end.
-- By hand, after merge (in `log.md`): `ppm install -f core/pcm`, then `pcm provision postgres --as
+- By hand, after merge (in `anfs-x603-provision.log.md`): `ppm install -f core/pcm`, then `pcm provision postgres --as
   smoke-test database=smoke_test` and `pcm deprovision postgres --as smoke-test database=smoke_test`.

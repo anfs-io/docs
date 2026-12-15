@@ -17,7 +17,7 @@ below; the choices this plan makes are marked **Decided here**.
 
 ## Context — read these files first
 
-- `ROADMAP.md`: "For an agent running this list", the Next item `pcm/01-run`, the Last item on
+- `ROADMAP.md`: "For an agent running this list", the Next item `items/anfs-9ozx-run.md`, the Last item on
   `pcm show` (podman 6)
 - `units/container-images.md` and its plan 01: they proposed `pcm run <image>`; the person
   decided against it (below), so this plan settles that part
@@ -120,7 +120,7 @@ or `down` reads its own), and in it:
 
 `inspect.sh`'s mounts format uses `{{$.Name}}` inside `range .Mounts`; podman 6 makes `$` the
 list of inspect results. The format becomes `{{$n := .Name}}{{range .Mounts}}{{$n}}…`; a test
-pins the exact string. The roadmap's Last item is ticked "in pcm/01-run".
+pins the exact string. The roadmap's Last item is ticked "in items/anfs-9ozx-run.md".
 
 ### 6. Help, README, skill, AGENTS.md, version
 
@@ -162,5 +162,5 @@ container, machine or image is created, started or removed; podman is stubbed in
       packages/pcm/tests/run.bats`.
 - [ ] After: `ANFS_TESTS_PMM_PCM=1 bats packages/pcm/tests`, compared with before.
 - [ ] Once, at the end: `packages/anfs/tests/all`.
-- For the person after merge (in `log.md`): `ppm install -f core/pcm`, then a live `pcm run`
+- For the person after merge (in `anfs-9ozx-run.log.md`): `ppm install -f core/pcm`, then a live `pcm run`
   against a real service on this Mac.

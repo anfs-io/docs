@@ -13,7 +13,7 @@ Part of [anfs-6gjf](anfs-6gjf-daemon.md).
 
 # Plan 02c — `podman events` into the bus
 
-Written 2026-10-23, to be built after 02a is merged (02b is not needed). Part of [plan 02](plan.md).
+Written 2026-10-23, to be built after 02a is merged (02b is not needed). Part of [plan 02](anfs-6gjf-daemon.md).
 Mergeable alone: after it, containers and pods starting and stopping are events in the host
 scope, which is what 03 moves the ui onto.
 
@@ -22,7 +22,7 @@ scope, which is what 03 moves the ui onto.
 The job is `anfs work new agents-02c runtime core docs`.
 
 - docs: `AGENT-NATIVE.md` (principle 6: real event sources, polling only as a slow reconcile),
-  [plan.md](plan.md), [02a](02a-bus.md) and its log
+  [anfs-6gjf-daemon.md](anfs-6gjf-daemon.md), [02a](anfs-syxu-bus.md) and its log
 - core `AGENTS.md`: "pcm: containers" (the podman machine on macOS, names and labels pcm sets),
   "Events"; `containers/ui/lib/anfs/poller.rb` (what the ui refreshes today)
 - runtime: `go/internal/{cloudevent,spool}`
@@ -57,7 +57,7 @@ The job is `anfs work new agents-02c runtime core docs`.
 - core: `anfs-bus` (the `podman` row); `anfsd.env` (`ANFSD_PODMAN`); `lib/anfs/events.sh`
   (`container.*`, `pod.*` in the completion types); `AGENTS.md` ("Events": the host scope's
   container events); `packages/anfsd/README.md`
-- docs: `02c-log.md`
+- docs: `anfs-eunu-podman.log.md`
 
 ## Test Spec
 
@@ -75,7 +75,7 @@ The job is `anfs work new agents-02c runtime core docs`.
 
 ## Verification
 
-- `anfs work run agents-02c runtime -- sh -c 'cd go && go test -race ./...'` and the e2e bats
+- `anfs work run agents-02c runtime -- sh -c 'cd go && go test -race anfs-6gjf-daemon.md...'` and the e2e bats
 - `anfs work run agents-02c core -- bats packages/anfsd/tests </dev/null`; core's `tests/all` once
 
 ## By hand, for the person after merge

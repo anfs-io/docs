@@ -4,7 +4,7 @@ job: stacks-01
 date: 2026-10-19
 ---
 
-# Log: stacks/01-stacks
+# Log: items/anfs-x74c-stacks.md
 
 ## What was built
 

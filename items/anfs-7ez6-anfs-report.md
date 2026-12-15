@@ -264,6 +264,6 @@ on this host; no `gh` call reaches GitHub (the real `gh` is never run).
 - [ ] While working: `anfs work run anfs-report core -- bats packages/anfs/tests/report.bats
       </dev/null`, `registry.bats`, `settings.bats`, `bash.bats`
 - [ ] Once, at the end: `anfs work run anfs-report core -- packages/anfs/tests/all </dev/null`
-- By hand, after merge (in `log.md`): `anfs src update`; `ANFS_REPORT_TO=~/spaces/anfs-dev/docs/BACKLOG.md`
+- By hand, after merge (in `anfs-7ez6-anfs-report.log.md`): `anfs src update`; `ANFS_REPORT_TO=~/spaces/anfs-dev/docs/BACKLOG.md`
   in `~/.config/anfs/anfs.local.env`; `psm install core/anfs-bug-report`; `anfs report check`;
   a file report, `close` and `status` against BACKLOG.md by hand.

@@ -4,7 +4,7 @@ job: ovm-04b
 date: 2026-10-22
 ---
 
-# Log: ovm/04b-workflow-init
+# Log: items/anfs-2ekh-workflow-init.md
 
 Branch `ovm-04b`, cut from `ovm-04a` (stack `b4739e7`, not merged yet): if 04a changes, this
 rebases on it. Rebased 2026-10-22 on 04a's revision (stack `d3a6630`; see "Revision" below). The shared lines are `cmd_init` (04a's `vault.yml` template is kept byte for byte)

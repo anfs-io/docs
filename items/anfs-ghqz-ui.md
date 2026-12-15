@@ -80,7 +80,7 @@ slow reconcile.
   `views/{events,layout,overview}.rb`, `Gemfile{,.lock}`, `compose.yml`, `.env.schema`,
   `container.yml` (0.2.0), README; specs.
 - core `packages/anfs`: `bin/anfs` (watch removed), `tests/rpc.bats`; `AGENTS.md`.
-- docs: this plan, `log.md`.
+- docs: this plan, `anfs-ghqz-ui.log.md`.
 
 ## Tests
 
@@ -102,5 +102,5 @@ slow reconcile.
 
 ## By hand, after merge
 
-In log.md: rebuild the dev image (a new gem), restart the ui, the events page while valkey goes
+In anfs-ghqz-ui.log.md: rebuild the dev image (a new gem), restart the ui, the events page while valkey goes
 down and up, a scratch report filed and closed, and the API's request rate and `top` checked.

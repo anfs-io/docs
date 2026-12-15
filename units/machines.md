@@ -25,7 +25,7 @@ reboot test (remote-agents/01) in a macOS VM.
 3. **A screen when wanted**: `gui:` in the file or a flag (a window, or VNC), tart first.
 4. **Provisioning** on the first `up`, and `pmm provision` to run it again, through pmm's
    provisioners (machine-images/03).
-5. **Not now**: VMs and containers in one file (pcm with pmm, Compose-like): `stacks/04-boxes` is
+5. **Not now**: VMs and containers in one file (pcm with pmm, Compose-like): `../items/anfs-9mr4-boxes.md` is
    where that meets.
 
 ## Plans

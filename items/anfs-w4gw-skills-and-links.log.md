@@ -4,7 +4,7 @@ job: wsm-03
 date: 2026-10-21
 ---
 
-# Log: wsm-spaces/03-skills-and-links
+# Log: items/anfs-w4gw-skills-and-links.md
 
 ## What was built
 
@@ -35,7 +35,7 @@ date: 2026-10-21
     and `in the way` fail unless `-f` moves them aside with `_backup`. `remove` deletes one only
     while its text is still `src`. `wsm ls` counts `missing`/`wrong`/`in the way` into the row
     (`missing src` and `invalid` do not); `wsm ls <id> --json` adds `links: [{dest, src, status}]`.
-  - **`skills:`** (`[{repo, skills?}]`): a path repo (`.`, `./`, `../`, `/`, `~`) resolved from the
+  - **`skills:`** (`[{repo, skills?}]`): a path repo (`.`, `anfs-w4gw-skills-and-links.md`, `../units/wsm-spaces/`, `/`, `~`) resolved from the
     source `space.yml`'s directory with `cd -P`, its skills by name when left out (`*` for a remote).
     Installed in the space's directory for the detected agents, after files, clones and links; a
     path's every run (force_local), a remote's when missing. No agent: `waiting`; no npx: one

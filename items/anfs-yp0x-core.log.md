@@ -5,7 +5,7 @@ date: 2026-12-12
 summary: stack/vsm 0.1.0, vsm's core with the user scope (init, account, vault, stamp, status, the plugin contract, fnox's providers), tested against a fake plugin; stack/fnox 0.2.0 imports $XDG_STATE_HOME/fnox/imports.d/*.toml
 ---
 
-# Log: vsm/01-core
+# Log: items/anfs-yp0x-core.md
 
 Worked in `~/work/vsm/stack` and `~/work/vsm/docs`, branch `vsm`. Nothing installed, pushed or
 merged; no `ppm install`/`remove`. Every test ran with a temp `HOME` and every `XDG_*` inside it,

@@ -11,4 +11,4 @@ created: 2026-10-19
 
 # The tools' command lines alike (psm groups, `wsm repo`, one list shape)
 
-The tools' command lines alike (psm groups, `wsm repo`, one list shape): `units/cli.md`.
+The tools' command lines alike (psm groups, `wsm repo`, one list shape): `../units/cli.md`.

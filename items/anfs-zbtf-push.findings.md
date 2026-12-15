@@ -7,11 +7,11 @@ objective: Where pushing images lives and which repositories it reaches, from th
 
 Researched 2026-12-14 (web sources below, each read that day). No code.
 
-Context read first: this plan, `../02-review/plan.md` ("Push: open"), `../../machines.md`, the
+Context read first: this plan, `anfs-ydvw-review.md` ("Push: open"), `../units/machines.md`, the
 resources unit's "Decided" (pcm and pmm share commands where the meaning is the same), core
-AGENTS.md's pmm sections (images, `export`, tart), `../../vsm.md`, `../../secrets.md`, and two units
-02's options did not name: **`../../deploy.md`** (pdm: targets, providers, `publish`, already
-decided) and **`../../machine-images.md`** ("`export`, not `publish`: publish is the deploy tool's
+AGENTS.md's pmm sections (images, `export`, tart), `../units/vsm.md`, `../units/secrets.md`, and two units
+02's options did not name: **`../units/deploy.md`** (pdm: targets, providers, `publish`, already
+decided) and **`../units/machine-images.md`** ("`export`, not `publish`: publish is the deploy tool's
 word").
 
 ## The repositories

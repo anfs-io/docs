@@ -43,7 +43,7 @@ scripted; the one step that needs a quiet window is splitting the BACKLOG.
   (method.md). This is the part of the method that has aged best. Keep.
 - **Chorus outside the project** (chorus decisions 1-2): the project never depends on chorus;
   the source is an interface. Keep; it is what makes portability possible.
-- **Facts first, AI narrative second, mechanical checks after** (workflow/01-report). The right
+- **Facts first, AI narrative second, mechanical checks after** (../items/anfs-8xxb-report.md). The right
   architecture: it is exactly why a typed format pays off, since every typed field removes a
   heuristic from `report.sh`.
 - **`**Needs the person:**`**: the one marker that was designed rather than improvised. Keep it,
@@ -98,7 +98,7 @@ scripted; the one step that needs a quiet window is splitting the BACKLOG.
 ### P3. No stable ids; plans are numbered by order and renumbered (severity: medium-high)
 
 - shell-frameworks `02-oh-my-bash` became `03-oh-my-bash` (ca99f35); `chorus/09-report` became
-  `workflow/01-report` (7fd9b64). Every commit message, ROADMAP line, DELIVERABLE row and report
+  `items/anfs-8xxb-report.md` (7fd9b64). Every commit message, ROADMAP line, DELIVERABLE row and report
   that said the old name now points nowhere, and `report.sh` groups commits by `unit/NN` taken
   from messages and paths.
 - Order is improvised past the numbers: `02a-bus.md`, `02b-dispatch.md`, `06b2-global.md`,
@@ -148,7 +148,7 @@ scripted; the one step that needs a quiet window is splitting the BACKLOG.
 
 - The format assumes "the person", a DELIVERABLE table of a set shape, units named after
   packages (the report's "a commit with no plan counts for the unit its package is named
-  after"). The workflow/01-report "Next" already lists this as work.
+  after"). The items/anfs-8xxb-report.md "Next" already lists this as work.
 - **LGAT already has its own format** (`lgat/next/docs/AGENTS.md`): an Obsidian vault with
   `canon/`, `decisions/NNNN_title.md`, `spec/`, `_gtd/`, and a `status` frontmatter meaning
   *how settled* a document is. cnfs has `doc/adrs`, `doc/notes`. Chorus v2 must coexist with
@@ -543,7 +543,7 @@ view filters); `chorus backlog --archive` MAY move items closed more than 90 day
 ### 6.7 ROADMAP and DELIVERABLE
 
 - **ROADMAP.md** (`type: roadmap`): `## Now`, `## Next`, `## Later`, each an ordered list whose
-  items begin with a link to a plan or unit (`[machines/10](units/machines/10-retire-ppm-vm/plan.md)`)
+  items begin with a link to a plan or unit (`[machines/10](../items/anfs-hps9-retire-ppm-vm.md)`)
   and one line of why. No checkboxes, no done lines, no commit hashes. **[lint]** every link
   resolves; a `done` plan in Now warns.
 - **DELIVERABLE.md** (`type: deliverable`): the milestone table with columns `#`, `Milestone`,

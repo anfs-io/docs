@@ -5,7 +5,7 @@ date: 2026-12-12
 summary: stack/oh-my-bash 0.1.0 holds oh-my-bash at a pinned commit, loaded from bash/10-lib (font theme, git/ansible/kubectl plugins, ls aliases, completions only where nothing else completes); our aliases, PROMPT_COMMAND entries, completions and mise's cd survive it; +~60 ms startup; stack/bash 0.2.1 gets a plain-shell test
 ---
 
-# Log: shell-frameworks/03-oh-my-bash
+# Log: items/anfs-lp0r-oh-my-bash.md
 
 Worked in the job's worktrees `~/work/oh-my-bash/{stack,docs}`, branch `oh-my-bash`. Nothing was
 installed, pushed or merged; no `ppm install`/`remove`. The live checkouts under

@@ -4,7 +4,7 @@ job: linker-01
 date: 2026-10-21
 ---
 
-# Log: linker/01-link-library
+# Log: items/anfs-r88t-link-library.md
 
 ## What was built
 
@@ -15,7 +15,7 @@ date: 2026-10-21
     `anfs_link_owner` says it) and `conflict` (`a file`, `a directory`, `a link to X`,
     `a file where a directory goes: X`, `a link out of the target on the way: X`). It returns 1
     on any `other` or `conflict` and 2 when it refuses (see Decisions).
-  - The link text is stow's: `../` for each directory between the link and `<to>`, then
+  - The link text is stow's: `../units/linker/` for each directory between the link and `<to>`, then
     `<to>`→`<from>` relative, then the file (`../../.local/share/anfs/sources/...`). It is not
     the shortest relative path. That is what makes it byte for byte stow's, and it is what the
     live links on this Mac look like.

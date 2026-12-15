@@ -13,12 +13,12 @@ v1_status: "done"
 
 # 06 — One lookup library
 
-The first of the pmm plans (`../../machines.md`, decided 2026-12-15); the resources review's
-recommendation 4, decided the same day (`../../resources.md`).
+The first of the pmm plans (`../units/machines.md`, decided 2026-12-15); the resources review's
+recommendation 4, decided the same day (`../units/resources.md`).
 
 ## Context — read these first
 
-- `../../resources/01-inventory/inventory.md` — section 0 ("Two lookup libraries"), the summary
+- `anfs-3yf4-inventory.inventory.md` — section 0 ("Two lookup libraries"), the summary
   rows "Lookup library", "Same name in two sources", "Dependency between definitions".
 - core `packages/anfs/home/.local/lib/anfs/resolve.sh` — `anfs_sources`, `anfs_find`,
   `anfs_resolve` (ppm, wsm, stacks, onboard, move).
@@ -97,4 +97,4 @@ recommendation 4, decided the same day (`../../resources.md`).
 
 ## Behaviour changes
 
-Listed in `log.md`.
+Listed in `anfs-1il8-lookup.log.md`.

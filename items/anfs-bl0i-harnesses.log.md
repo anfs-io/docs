@@ -5,7 +5,7 @@ date: 2026-12-11
 summary: stack/chorus 0.2.0 with the OpenCode plugin and the Pi extension (the brief, every edit checked, CHORUS_AGENT in the agent's shell) and chorus hooks for three harnesses; tested by loading each adapter under Node with a fake API
 ---
 
-# Log: chorus/02-harnesses
+# Log: items/anfs-bl0i-harnesses.md
 
 The job was plain git worktrees (`~/work/chorus-harnesses/{stack,docs}`, branch
 `chorus-harnesses`). Nothing was installed, pushed or merged; the live checkouts under

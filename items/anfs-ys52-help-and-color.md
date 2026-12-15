@@ -13,9 +13,9 @@ v1_status: "done"
 
 # 03 — Help, colour and output
 
-**The spec is `../06-ux-review/review.md`**: its MUST/SHOULD/MAY rules, its renders for ppm and
+**The spec is `anfs-p295-ux-review.md`**: its MUST/SHOULD/MAY rules, its renders for ppm and
 pcm, and its split between shared-library and per-tool work. The person's decisions are in
-`../../cli.md`, "Decided (2026-12-14)": D1-D8 as recommended, sectioned coloured help the
+`../units/cli.md`, "Decided (2026-12-14)": D1-D8 as recommended, sectioned coloured help the
 default for every tool, cim's status/NEXT shape stays cim's (only the `next:` line is shared), ppm
 the reference.
 

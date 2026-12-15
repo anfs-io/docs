@@ -145,7 +145,7 @@ While checking the layer-user rendering, the sub-agent ran `anfs_bus_nats_users`
 
 ## Tests
 
-- **Go** (`go test -race ./...` in `runtime/go`; gofmt and vet clean): **110 tests** (02d: 97). Three runs with `-count=3`: none flaky.
+- **Go** (`go test -race anfs-orrt-spec.md...` in `runtime/go`; gofmt and vet clean): **110 tests** (02d: 97). Three runs with `-count=3`: none flaky.
   - Conformance: all 64 examples through `Parse` (each invalid one with the manifest's rule) and through the schema, plus the canonical flag, the subject both ways and the two derived ids.
   - Rules the examples do not show; types and subjects; `Canonical`.
   - space: other namespaces' filters, `on.type` in both forms, a number in data never matches nor renders.

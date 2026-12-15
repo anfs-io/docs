@@ -4,7 +4,7 @@ job: wsm-01
 date: 2026-10-21
 ---
 
-# Log: wsm-spaces/01-spaces
+# Log: items/anfs-lkuz-spaces.md
 
 ## What was built
 

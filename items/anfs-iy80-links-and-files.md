@@ -25,8 +25,8 @@ job's business). anfs-dev is not in the job (see "Not in this plan").
 
 Paths are core's unless they name another source.
 
-- `units/linker.md` (the Decisions, all of them); plan 01's `log.md`; `units/wsm-spaces.md`
-  (decisions 4, 7, 11) and `wsm-spaces/03-skills-and-links/log.md` (`links:` as built)
+- `units/linker.md` (the Decisions, all of them); plan 01's `anfs-iy80-links-and-files.log.md`; `units/wsm-spaces.md`
+  (decisions 4, 7, 11) and `items/anfs-w4gw-skills-and-links.log.md` (`links:` as built)
 - `packages/anfs/home/.local/lib/anfs/link.sh` — all of it: `_anfs_link_classify` (the stow-form
   text `"$up$base/$f"`), `_anfs_link_dir` (a link on the way that resolves inside `<to>` is
   followed), `anfs_link_check` (`_ANFS_ABS`), `anfs_unlink_tree`, `anfs_link_one` (fails only via
@@ -536,7 +536,7 @@ gone, so the library directory comes first:
 
 ## Update 2026-10-21 (after review)
 
-- `src:` entries are **allowed** in `package.yml` (not refused): `ovm/03-vaults-home` needs
+- `src:` entries are **allowed** in `package.yml` (not refused): `items/anfs-0o0q-vaults-home.md` needs
   `links: [{src: ~/Library/.../apex, dest: vaults/apex, platforms: [macos]}]` in a user layer of
   `obsidian`. Relative, as every link; `missing src` is a state, not an error.
 - **Per-tool opt-in (2026-10-21).** `manifest.sh` knows every entry kind (per-file `path`,

@@ -11,4 +11,4 @@ created: 2026-10-14
 
 # Our own linker instead of GNU stow; per-platform files under `stow:`; `anfs mv`
 
-Our own linker instead of GNU stow; per-platform files under `stow:`; `anfs mv`: `units/linker.md`.
+Our own linker instead of GNU stow; per-platform files under `stow:`; `anfs mv`: `../units/linker.md`.

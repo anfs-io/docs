@@ -4,7 +4,7 @@ job: config-02
 date: 2026-10-22
 ---
 
-# Log: config/02-config-command
+# Log: items/anfs-9tgz-config-command.md
 
 ## The plan against the code
 
@@ -163,7 +163,7 @@ None blocking. One for the person:
 
 ## By hand, for the person after merge
 
-After plan 01's steps (its `log.md`):
+After plan 01's steps (its `anfs-9tgz-config-command.log.md`):
 
 1. `anfs src update` (`lib/anfs` is one link: `config.sh` is live at once; the tools' new
    declarations come with the pull, as their scripts are linked from the clones). Then, as the

@@ -18,7 +18,7 @@ unit (independent of plan 03)
 
 The job is `anfs work new <job> core`. Paths are core's.
 
-- `units/wsm-spaces.md` — decision 9; plan 01's `log.md`
+- `units/wsm-spaces.md` — decision 9; plan 01's `anfs-g662-repo-lib.log.md`
 - `packages/anfs/home/.local/lib/anfs/sources.sh` — `gitsrc_parse_line` (the alias from
   `basename "$url" .git`), `gitsrc_add` (the same), `gitsrc_dir_status`, `gitsrc_dir_ahead`,
   `gitsrc_github_ssh_url`, `gitsrc_ssh` (the remote rewrite), `gitsrc_update` (clone, the dirty
@@ -125,6 +125,6 @@ a VM or a box runs, and nothing is installed on this host.
 - [ ] `bats packages/anfs/tests`, `bats packages/wsm/tests`, `bats packages/ppm/tests`,
       `bats packages/psm/tests` (they source `sources.sh`)
 - [ ] Once, at the end: `anfs work run <job> core -- packages/anfs/tests/all`
-- Not run, for the person after merge (in `log.md`): `anfs src update` and `anfs src list` on this
+- Not run, for the person after merge (in `anfs-g662-repo-lib.log.md`): `anfs src update` and `anfs src list` on this
   Mac, `wsm repo ls`, both as before.
-- Deferred to the end of the roadmap (named in `log.md`): `roundtrip debian`, `roundtrip-macos`.
+- Deferred to the end of the roadmap (named in `anfs-g662-repo-lib.log.md`): `roundtrip debian`, `roundtrip-macos`.

@@ -149,4 +149,4 @@ Scratch repo with test packages in the Debian 13 and macOS VMs:
 - [ ] Trackers record only ppm-installed names; removal honors shared declarations
 - [ ] No automatic system package removal
 - [ ] bash 3.2 compatible (no associative arrays)
-- [ ] All Test Spec cases recorded in `log.md`
+- [ ] All Test Spec cases recorded in `anfs-2kv5-declarative-deps.log.md`

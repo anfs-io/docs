@@ -36,7 +36,7 @@ A review found these and they are fixed in 616bc88, each with a test:
   exits 1, and leaves `unlisted` rows out of `--all` while that is so.
 - **Image ISOs were strays.** An image names its ISO by URL, so `prune` offered it and
   `pmm iso pull` could not fetch it. Core's catalogue (above) names them.
-- **`iso remove` followed `filename: ../..` out of the store.** A file name with a `/`, or none,
+- **`iso remove` followed `filename: ../units/machine-images/..` out of the store.** A file name with a `/`, or none,
   is refused by `anfs_iso_file` and `anfs_iso_fetch`; `list` shows the entry as `invalid`.
 - `iso remove` asks before deleting a file whose entry has no url.
 - `iso prune --json` answers `{"deleted": N}` (the listing goes to stderr); `size` is bytes in JSON.

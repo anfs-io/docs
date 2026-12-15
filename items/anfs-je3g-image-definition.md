@@ -113,7 +113,7 @@ same as an object (`anfs_result`).
 
 ### 6. Fixes found in the audit
 
-- The help for `export` said the default output is `./<image>-<arch>.qcow2`; it is
+- The help for `export` said the default output is `anfs-je3g-image-definition.md<image>-<arch>.qcow2`; it is
   `$PMM_DATA_HOME/exports/<name>-<arch>-<key>.qcow2`. The declaration is corrected.
 - `image.yml`'s `cpus`, `memory`, `disk` move under `build:` (`build: {cpus, memory, disk}`), so
   the file reads as two blocks: what the build runs with, and `machine:` for what machines get.

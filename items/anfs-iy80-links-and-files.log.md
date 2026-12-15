@@ -4,7 +4,7 @@ job: linker-02
 date: 2026-10-22
 ---
 
-# Log: linker/02-links-and-files
+# Log: items/anfs-iy80-links-and-files.md
 
 Built against the plan with its "Update 2026-10-21 (after review)": `src:` allowed in
 `package.yml`, per-tool opt-in of entry kinds, `platform()`/`os()` in `lib/anfs/platform.sh`,

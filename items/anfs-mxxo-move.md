@@ -24,7 +24,7 @@ anfs-dev only loses `ppm move`.
 
 Paths are core's unless they name another source.
 
-- `units/linker.md` (the Decisions, all of them); plan 02's `log.md`; plan 03's notes at its top
+- `units/linker.md` (the Decisions, all of them); plan 02's `anfs-mxxo-move.log.md`; plan 03's notes at its top
   (the `file` group and `anfs owner|mv|status`; this plan is what its 3a becomes)
 - anfs-dev `packages/dev/home/.local/lib/ppm/move.sh` — today's `ppm move`, broken since plan 01
   (it calls `stow` and loops over `${PPM_GROUP_ID:-}`). Its comments are the semantics this plan

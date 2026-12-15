@@ -4,7 +4,7 @@ branch: secrets-02 (stack, core, docs), on secrets-01 (unmerged)
 date: 2026-12-12
 ---
 
-# Log: secrets/02-declared
+# Log: items/anfs-rut0-declared.md
 
 The person's decisions on 01's open questions, applied here:
 

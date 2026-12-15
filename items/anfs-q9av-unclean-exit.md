@@ -9,6 +9,6 @@ aka: [pcm/03]
 created: 2026-10-22
 ---
 
-# Log: pcm/03-unclean-exit
+# Log: items/anfs-q9av-unclean-exit.md
 
 No plan was written for this work before chorus format 2; what was done is in [its log](anfs-q9av-unclean-exit.log.md).

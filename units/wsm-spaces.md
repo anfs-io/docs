@@ -15,10 +15,10 @@ It then gives a space the two things it lacks: its own agent skills and links ou
 
 Written against main plus two branches that were unmerged when this started and were merged the
 same day (core `b45c368`): job `linker-01` (wsm and ppm link with `lib/anfs/link.sh`, no stow;
-`units/linker/01-link-library/`) and job `ovm-01` (pvm left core as stack's `ovm`; vaults are no
+`items/anfs-r88t-link-library.md`) and job `ovm-01` (pvm left core as stack's `ovm`; vaults are no
 resource; `units/ovm.md`). Every plan names the code as it is with both in.
 
-Depends on: `linker/01-link-library` and `ovm/01-pvm-to-ovm`, both merged. See "linker" below
+Depends on: `../items/anfs-r88t-link-library.md` and `../items/anfs-b619-pvm-to-ovm.md`, both merged. See "linker" below
 for plans 03 and 04 of that unit.
 
 ## What wsm is today (main + linker-01)

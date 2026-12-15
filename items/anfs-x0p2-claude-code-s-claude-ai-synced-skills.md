@@ -11,7 +11,7 @@ created: 2026-12-14
 # Claude Code's claude.ai-synced skills land in the shared `~/.agents/skills`
 
 **Claude Code's claude.ai-synced skills land in the shared `~/.agents/skills`** (2026-12-14,
-found by resources/03-skills): on rjayroach's Mac `~/.claude/skills` is a link to
+found by items/anfs-6jk9-skills.md): on rjayroach's Mac `~/.claude/skills` is a link to
 `~/.agents/skills`, so Claude Code's `~/.claude/skills/synced/` (and `.trash/`) is
 `~/.agents/skills/synced/`, where pi (which discovers `SKILL.md` recursively) and opencode read
 too. Decide whether that link should stay; psm no longer needs it (it links into each harness's

@@ -33,8 +33,8 @@ what the two implementations must change, and what cnfs and lgat get from it.
 ## Context — read these files first
 
 - docs: `AGENT-NATIVE.md`, `AGENT-NATIVE-REVIEW.md` (F2, F3, F6, §5.3, §7, §9.1, §11),
-  `units/agents.md`, `units/agents/01-events/plan.md` ("The envelope"),
-  `units/agents/02-daemon/{plan,02a-bus,02c-podman}.md` and `02c-log.md`
+  `units/agents.md`, `items/anfs-fg1v-events.md` ("The envelope"),
+  `items/anfs-6gjf-daemon.md{plan,02a-bus,02c-podman}.md` and `02c-log.md`
 - core: `packages/anfs/home/.local/lib/anfs/events.sh` (`_anfs_ev_envelope`, `_anfs_emit`,
   `_anfs_ev_str`, `_anfs_ev_parse`), `packages/anfs/home/.local/lib/anfs/bus.sh`
   (`anfs_bus_nats_users`, the server config's users and permissions)

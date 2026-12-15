@@ -123,7 +123,7 @@ Recent failures in the log (~/.local/state/anfs/anfs.log):
 ```
 
 - core `packages/anfs/tests/rpc.bats` line 193: a bare `! grep -q '"tool":"anfs"'` can never fail
-  a bats test, so that watch assertion checks nothing (found in toolkit-api/06-watch-loop; the
+  a bats test, so that watch assertion checks nothing (found in items/anfs-7mfd-watch-loop.md; the
   new test there counts instead). Grep the suites for other bare `! cmd` lines.
 
 - Space ids (agents/01): only anfs-dev has one. To do by hand: `wsm id --new` for anfs-admin,
@@ -141,7 +141,7 @@ Recent failures in the log (~/.local/state/anfs/anfs.log):
 - ppm, pmm, wsm and psm emit no events yet, so anfs-ui shows their changes made in a terminal
   only at its 5-minute reconcile (agents/03). A follow-up plan: emitters in those tools.
 
-- anfsd, smaller findings from `AGENT-NATIVE-REVIEW.md` (F8, 2026-10-24), to fix when they bite:
+- anfsd, smaller findings from `../AGENT-NATIVE-REVIEW.md` (F8, 2026-10-24), to fix when they bite:
   per-scope token buckets don't isolate scopes (`limiter.Wait` runs inside one batch, so a
   flooding scope stalls shipping for all); the report sink's `MaxAckPending: 1` with nak delays
   up to 5 minutes lets one failing event hold up all rendering for about 12 minutes; a consumer
@@ -190,25 +190,25 @@ Recent failures in the log (~/.local/state/anfs/anfs.log):
   rm <id>`). Until the first such callback on a host there is no record, so nothing is said.
   Tests: `packages/psm/tests/skills.bats` (callback).
 - **wsm → psm `--by space:<id>` waits for the person** (found 2026-12-15, ROADMAP Now step 3).
-  Decided 2026-12-15: part of chorus's revision, with psm's space scope (`units/chorus.md`
+  Decided 2026-12-15: part of chorus's revision, with psm's space scope (`../units/chorus.md`
   decision 14). Was:
   wsm never calls psm. A space's source skills are linked by wsm itself through
   `lib/anfs/skill.sh` and its npx skills go to the skills CLI in the space's directory; psm is
-  user-scope only. resources/05-records decided "a space's skills stay out of psm's record (wsm's
-  links are its state)" (plan, decision 5), and resources/03-skills' open question 2 ("keep it as
+  user-scope only. items/anfs-h33f-records.md decided "a space's skills stay out of psm's record (wsm's
+  links are its state)" (plan, decision 5), and items/anfs-6jk9-skills.md' open question 2 ("keep it as
   built, or change that?") is unanswered. The log's "wsm may call `psm install --by space:<id>`"
   needs psm to gain a project scope (a space's directory) and a record per scope first: the
   person's call. `anfs tool check wsm` already passes `calls` (ok) and `claims` (skip: no
   record.sh).
 
 - **Review the ISO decision later** (the person, 2026-12-15: "good enough for now"):
-  `units/resources.md` decided 3 keeps the ISO catalog as data in sources, `iso` in core/anfs
+  `../units/resources.md` decided 3 keeps the ISO catalog as data in sources, `iso` in core/anfs
   (pmm, ventoy and cim use its store), the local catalog in `~/.config/iso/`. Revisit whether ISOs
   should be a kind after all (a lifecycle: pull, prune, claims by image), and where `iso` belongs.
 
 - **Done** (stack `990fac5`, cim 0.5.0: each member's own saved `-target` plan, applied as saved,
-  refused when it holds what the confirmed plan did not; `notes/cim-eval.md` "Done"): **cim: a multi-member apply runs other than the confirmed plan** (found 2026-12-15,
-  `notes/cim-eval.md`): `sh/cmd/layered.sh:247-262` runs `-target` applies with `-auto-approve`,
+  refused when it holds what the confirmed plan did not; `../notes/cim-eval.md` "Done"): **cim: a multi-member apply runs other than the confirmed plan** (found 2026-12-15,
+  `../notes/cim-eval.md`): `sh/cmd/layered.sh:247-262` runs `-target` applies with `-auto-approve`,
   then a full apply with `-auto-approve`, not the saved `tfplan`, so a destroy can pass that the
   person never saw. Not yet hit (no network/services entry applied for real); fix before the first
   real network apply (e.g. the vyos pair): apply exactly the confirmed plan, or confirm per member.
@@ -232,7 +232,7 @@ Recent failures in the log (~/.local/state/anfs/anfs.log):
     `size: medium`. A `~/.config/pmm/machines/profiles.yml` of their own would be `sizes.yml` (none
     exists on this Mac).
 
-- **cim: what 0.5.0 left** (2026-12-15, `notes/cim-eval.md` "Done"):
+- **cim: what 0.5.0 left** (2026-12-15, `../notes/cim-eval.md` "Done"):
   - ~~register `io.anfs.site.applied`, `site.failed`, `site.blocked` in `events/REGISTRY.md`~~
     (done, anfs-io/events 52d7319, v1.2.0, untagged: a Sites section, three examples, the
     manifest, SPEC.md's version, CHANGELOG; `tools/check --no-schema` passes, the schema half not
@@ -277,8 +277,8 @@ Recent failures in the log (~/.local/state/anfs/anfs.log):
     built from `build:` when the service also names `image:` (`localhost/cim-tests:latest`); once
     it exited 77 with `-y` (seen in pcm's log), not reproduced.
 
-- **Done** (cnfs `f71ab31`, rails 0.1.8; `notes/cnfs-review.md` "Done"): ~~**cnfs: the
-  tool-check fixes and a help polish**~~ (`notes/cnfs-review.md`, 2026-12-15; after
+- **Done** (cnfs `f71ab31`, rails 0.1.8; `../notes/cnfs-review.md` "Done"): ~~**cnfs: the
+  tool-check fixes and a help polish**~~ (`../notes/cnfs-review.md`, 2026-12-15; after
   machines/08 merges, which updates cnfs for `pcm bind`): the help test (cli/03's group form),
   `package.yml` description, `CNFS_CD_FILE` declared, help width; then the help polish (one-line
   summaries, sections with the app's steps, settings out to a topic, topics, examples, `next:`).
@@ -286,11 +286,11 @@ Recent failures in the log (~/.local/state/anfs/anfs.log):
 - **cnfs later** (same review): an app's services as a pcm project file; secrets through vsm;
   `--json`/detail views; cnfs in `anfs tool check`'s survey.
 
-- **Push the sources and docs** (2026-12-15, `notes/multi-machine.md`): core, stack, anfs-dev,
+- **Push the sources and docs** (2026-12-15, `../notes/multi-machine.md`): core, stack, anfs-dev,
   docs and cnfs are far ahead of their remotes. cnfs 0.1.9 calls `pcm bind` (core's pcm 0.11), so
   core, stack and cnfs go together; the other machine then runs `anfs src update`. Waits for the
   person (an unlocked ssh agent, and their go).
 
-- **Push credentials: options to discuss** (`notes/push-credentials.md`, 2026-12-15, not
+- **Push credentials: options to discuss** (`../notes/push-credentials.md`, 2026-12-15, not
   decided): 1Password's agent loosened, a token, a token through fnox, or a machine user with a
   key per machine (keychain, Secret Service, a file or the TPM on headless Linux).

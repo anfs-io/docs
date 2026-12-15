@@ -28,15 +28,15 @@ herdr. Facts on herdr: the research of 2026-12-14 (summarised in "herdr's model"
 4. **No tsnet, and no peer network of anfs's own.** A hosted cloud.anfs.io, doing what herdr's
    cloud does, is a later roadmap note.
 
-The design: `review.md`. It covers what `anfs connect` exposes, the aggregating host, the
+The design: `anfs-n9lr-tailnet-ui.review.md`. It covers what `anfs connect` exposes, the aggregating host, the
 machine list, host ids, the event stream, what tsm must provide, and the plans in order. Still
 open for the person: how the phone reaches the aggregating host's UI (`tailscale serve`,
-recommended, or an ssh port forward), and review.md's other decisions. Those include what
+recommended, or an ssh port forward), and anfs-n9lr-tailnet-ui.review.md's other decisions. Those include what
 tagging does to the laptops, and the open-source `tailscaled` on Macs for Tailscale SSH.
 
 ## Open, with recommendations (2026-12-14; the person to decide when this resumes)
 
-`review.md` found two conflicts with tsm/01's decisions; the recommendations keep tsm's.
+`anfs-n9lr-tailnet-ui.review.md` found two conflicts with tsm/01's decisions; the recommendations keep tsm's.
 
 1. **The phone's way in: `tailscale serve` on the aggregating host.** Tailnet-only HTTPS; the UI
    reads the caller's login from `Tailscale-User-Login` and checks an allowlist; the phone gets

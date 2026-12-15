@@ -175,7 +175,7 @@ a VM or a box runs, and nothing is installed on this host. pmm's and pcm's suite
       and `pmm help` run; `env -i HOME=… bash -c 'source …/paths.sh; anfs_tool_paths pcm; env' `
       shows `PCM_HEALTH_TIMEOUT` only when `pcm.env` has it active
 - [ ] Once, at the end: `anfs work run <job> core -- packages/anfs/tests/all`
-- Not run, for the person after merge (in `log.md`), by hand: `ppm install -f core/anfs core/ppm
+- Not run, for the person after merge (in `anfs-obvd-tool-env.log.md`), by hand: `ppm install -f core/anfs core/ppm
   core/pcm core/pmm core/wsm` (links each `<tool>.env`); move this Mac's
   `~/.config/anfs/anfs.local.conf` lines: `PCM_MACHINE_MEMORY=…` to
   `~/.config/pcm/pcm.local.env`, `PPM_GROUP_ID` dropped (linker 02 removed it); then delete
@@ -185,5 +185,5 @@ a VM or a box runs, and nothing is installed on this host. pmm's and pcm's suite
   `anfs.env`, the whole file). stack tools: `ppm install -f stack/<tool>` for each installed one; if you set `OP_*` for opm or
   `TSM_CONFIG_HOME` for tsm anywhere (your shell, fnox), rename them to `OPM_*` and
   `TSM_TAILSCALE_HOME`.
-- Deferred to the end of the roadmap (named in `log.md`): `roundtrip debian`, `roundtrip-macos`
+- Deferred to the end of the roadmap (named in `anfs-obvd-tool-env.log.md`): `roundtrip debian`, `roundtrip-macos`
   (a fresh install.sh: no `anfs.local.conf` written, `anfs.env` linked).

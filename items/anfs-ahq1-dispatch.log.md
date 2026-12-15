@@ -76,7 +76,7 @@ plan's `-p "say ok"` checks were not run.
 - opencode 1.18.35 and pi 1.1.0: their `--help` matches the plan's rows (opencode shows no `--`,
   so its prompt is the plain positional; pi documents `--`).
 
-The rows in `02b-dispatch.md` are corrected to this.
+The rows in `anfs-ahq1-dispatch.md` are corrected to this.
 
 ## Decisions made during the work (deviations from the plan, and why)
 
@@ -101,7 +101,7 @@ The rows in `02b-dispatch.md` are corrected to this.
 6. **A `/bin/sh` wrapper writes the harness's exit status** into the run's directory, so a run that
    ends while anfsd is down, or while adopted (anfsd is not its parent), ends with its real status;
    `orphaned` is only a run that left neither an exit status nor a cancel marker.
-7. **opencode rules are `partial`** too (plan.md, decision 5: "Partly"; 02b named only
+7. **opencode rules are `partial`** too (anfs-6gjf-daemon.md, decision 5: "Partly"; 02b named only
    antigravity).
 8. **claude's settings** also set `defaultMode: dontAsk`, `sandbox.failIfUnavailable: true`,
    `sandbox.allowUnsandboxedCommands: false`, and deny `Bash(<cmd>)` beside `Bash(<cmd>:*)`.
@@ -125,7 +125,7 @@ The rows in `02b-dispatch.md` are corrected to this.
 
 ## Tests
 
-- **Go** (`go test -race ./...`, three runs with `-count=3`, none flaky; gofmt and vet clean): **67
+- **Go** (`go test -race anfs-6gjf-daemon.md...`, three runs with `-count=3`, none flaky; gofmt and vet clean): **67
   tests** (02a: 29). New: space (every key, 31 invalid cases, missing programs, statuses,
   duplicates, matching, filter subjects, templates, discover); harness (golden files per harness,
   claude.json's shape, opencode's config, pi read-only, summaries, render); supervise (a job made

@@ -4,7 +4,7 @@ job: config-03
 date: 2026-10-22
 ---
 
-# Log: config/03-work-switch
+# Log: items/anfs-ca1h-work-switch.md
 
 ## The plan against current main
 

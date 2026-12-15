@@ -81,7 +81,7 @@ carry in future, whose hooks would run untrusted.
 
 ## Decided 2026-10-24
 
-1. **Superseded by 02d** (`units/agents/02-daemon/02d-safe.md`, section 3 and its open question
+1. **Superseded by 02d** (`items/anfs-g47v-safe.md`, section 3 and its open question
    1): dispatched claude runs with `--setting-sources local --strict-mcp-config` plus
    `claudeMdExcludes`, keeping the subscription login; `--bare` is opt-in
    (`ANFSD_CLAUDE_BARE=on`, with an API key), since it drops that login. Not `--bare` always, as

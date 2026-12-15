@@ -9,6 +9,6 @@ aka: [pcm/05]
 created: 2026-10-22
 ---
 
-# Log: pcm/05-remove-when-down
+# Log: items/anfs-k51h-remove-when-down.md
 
 No plan was written for this work before chorus format 2; what was done is in [its log](anfs-k51h-remove-when-down.log.md).

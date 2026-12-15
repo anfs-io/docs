@@ -4,7 +4,7 @@ job: agents-01
 date: 2026-10-23
 ---
 
-# Log: agents/01-events
+# Log: items/anfs-fg1v-events.md
 
 ## What was built
 

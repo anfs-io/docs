@@ -11,7 +11,7 @@ created: 2026-10-19
 
 # Plan 04 — Boxes: a stack applied to a container or a VM
 
-Needs plans 01 and 03. Replaces `dev-source/03-boxes`.
+Needs plans 01 and 03. Replaces `items/anfs-t8hc-boxes.md`.
 
 ## Context — read these files first
 

@@ -30,7 +30,7 @@ The job is `anfs work new <job> stack user docs`. **user is the person's own rep
 `packages/pjm` changes there (its shipped `config.yml` and three comments), and the person merges
 it separately. Paths are stack's unless they name another repo.
 
-- `units/ovm.md`; plans 04a and 04b and their `log.md`
+- `units/ovm.md`; plans 04a and 04b and their `anfs-v5b1-tasks.log.md`
 - `packages/obsidian/home/.local/bin/ovm` — `_walk` (04a), `FM_AWK`, `_doc_scan`, `_space_of`,
   the space addressing and `docs`' argument forms (04a), `_links_read` (or whatever 04a named the
   `links.yml` reader), `cmd_docs`, completion
@@ -82,7 +82,7 @@ open questions).
   closed by the same character at least as many times, per CommonMark); files and directories
   `_walk` prunes (hidden ones, `node_modules`, `exclude:`). Not handled, and said in help:
   indented code blocks (indentation is how tasks nest), `%% %%` and HTML comments, setext headings.
-- `index.md` and `log.md` are read (they are left out of the document scan only because OKF
+- `index.md` and `anfs-v5b1-tasks.log.md` are read (they are left out of the document scan only because OKF
   reserves their frontmatter); their `doc` is null.
 - **parent**: indentation is the leading whitespace before the marker, a tab counting to the next
   multiple of 4, blockquote markers stripped first. The parent is the nearest task line above
@@ -170,7 +170,7 @@ installed on this host; no real vault, `links.yml` or pjm state is read or writt
 - [ ] user: `bats packages/pjm/tests`
 - [ ] `grep -rn 'items' packages/obsidian` in stack and `grep -rn 'ovm items\|pvm' packages/pjm`
       in user find nothing
-- Not run, for the person after merge (in `log.md`): merge the user branch; in their live
+- Not run, for the person after merge (in `anfs-v5b1-tasks.log.md`): merge the user branch; in their live
   `~/.config/pjm/config.yml` (the user repo's file, linked), check the source line is
   `[ovm, tasks, --json, --space, anfs-dev]` (or the scopes they want) and `projects:` uses
   `<vault>/<space>` names; add `go` to apex's `vault.yml` `tags:` if they use `ovm validate`'s tag

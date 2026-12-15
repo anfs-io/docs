@@ -13,25 +13,25 @@ v1_status: "done (2026-12-15: core 43d1cad, anfs-dev 8dd0fe6; log.md)"
 
 # 07 — The machine file in Compose's terms; pcm's project files
 
-The second of the pmm plans (`../../machines.md`, decided 2026-12-15). Draft: objective, scope and
+The second of the pmm plans (`../units/machines.md`, decided 2026-12-15). Draft: objective, scope and
 open points; the full spec is written when 06 is done.
 
 ## Context
 
-- `../02-review/plan.md`, questions 2, 3 and 8 (a Compose-shaped `pmm.yml`; shares at guest
+- `anfs-ydvw-review.md`, questions 2, 3 and 8 (a Compose-shaped `pmm.yml`; shares at guest
   paths; catalog vs file, `extends:` later).
-- `../04-cli-open/plan.md`, "Decided": `init` for both, pcm's project files, `-a`.
-- `../../resources.md`, "Decided (2026-12-15)": networks leave sources; a `pmm.yml`'s `networks:`
+- `anfs-dk9y-cli-open.md`, "Decided": `init` for both, pcm's project files, `-a`.
+- `../units/resources.md`, "Decided (2026-12-15)": networks leave sources; a `pmm.yml`'s `networks:`
   follow Compose.
 - core AGENTS.md, pmm's "Projects: a pmm.yml" and "Networks (Linux)"; `lib/pmm/project.sh`,
   `lib/pmm/network.sh`; pcm's `lib/pcm/sources.sh`, `compose.sh`.
-- `../06-lookup/` — the lookup library both tools' catalogs now use.
+- `anfs-1il8-lookup.md` — the lookup library both tools' catalogs now use.
 
 ## Scope
 
 **pmm.yml in Compose's terms.**
 - `machines:` as Compose's `services:`; Compose's key names where the meaning is the same: `image`,
-  `volumes` (short syntax `./:/work:ro`, the guest path real: qemu mounts at it, tart links it after
+  `volumes` (short syntax `anfs-ghi1-machine-file.md:/work:ro`, the guest path real: qemu mounts at it, tart links it after
   boot), `ports`, `environment`, `profiles`, `depends_on`, `networks`, `x-` extensions; pmm's own
   keys (`cpus`, `memory`, `disk`, `gui`, `provision`) kept, named as pmm names them.
 - The project's name is its directory's (Compose's), not `<dir>-<hash>`.
@@ -74,7 +74,7 @@ open points; the full spec is written when 06 is done.
    way): a project's `postgres` never shares data with the catalog's.
 4. **A project file (the local origin) may depend on anything in the catalog**
    (`x-pcm.depends_on`, 06's rule: it is the highest origin).
-5. **No `depends_on` between pcm and pmm** for now (`stacks/04-boxes`, later).
+5. **No `depends_on` between pcm and pmm** for now (`items/anfs-9mr4-boxes.md`, later).
 
 ## Open points (for the person)
 
@@ -90,4 +90,4 @@ open points; the full spec is written when 06 is done.
 4. **`x-pcm.depends_on` from a project file**: the project is a new, highest origin; by 06's rule
    it may depend on anything in the catalog. Confirm.
 5. **`depends_on` across tools** (a machine on a container, or the reverse): not now
-   (`stacks/04-boxes`), as decided 2026-12-12?
+   (`items/anfs-9mr4-boxes.md`), as decided 2026-12-12?

@@ -9,6 +9,6 @@ aka: [pcm/06]
 created: 2026-10-22
 ---
 
-# Log: pcm/06-logs
+# Log: items/anfs-djo3-logs.md
 
 No plan was written for this work before chorus format 2; what was done is in [its log](anfs-djo3-logs.log.md).

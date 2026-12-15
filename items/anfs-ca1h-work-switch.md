@@ -23,7 +23,7 @@ preamble line in `pjm` (decision 12, nothing else of the user's repo). Paths are
 they name another repo.
 
 - `units/config.md` — decisions 3, 11, 12, 15; "Decided here" (the hand-over, a missing job); "Conflicts"
-  (one root; `bash.sh` before the preamble); plan 01's `log.md`
+  (one root; `bash.sh` before the preamble); plan 01's `anfs-ca1h-work-switch.log.md`
 - `packages/anfs/home/.local/lib/anfs/bash.sh` — the bootstrap set (3.2), how it re-execs `"$0"`
 - `packages/anfs/home/.local/lib/anfs/paths.sh` after plan 01 — `ANFS_LIB_DIR`, `ANFS_BIN_DIR`
 - Every entry script's header, down to its last `source`:
@@ -39,7 +39,7 @@ they name another repo.
   layout (a worktree per repo, named by alias); `tests/work.bats`
 - `packages/anfs/tests/{bash,isolation}.bats`; the test helpers that set `HOME`
   (`packages/*/tests/helper.bash`, stack's, anfs-dev's)
-- linker plan 02's `log.md`: which library directories are now one link (`lib/anfs`, `lib/pcm`,
+- linker plan 02's `anfs-ca1h-work-switch.log.md`: which library directories are now one link (`lib/anfs`, `lib/pcm`,
   `lib/pmm`, stack's `lib/tsm`, `lib/rpi-imager`) and that `lib/ppm` stays per file; the
   `link.sh` fallbacks it deleted
 
@@ -198,11 +198,11 @@ the log says so.
       hands over to a job's `pjm` but its libraries stay the installed ones)
 - [ ] user: `anfs work run <job> user -- bats packages/pjm/tests` (the one line changed)
 - [ ] Once, at the end: `anfs work run <job> core -- packages/anfs/tests/all`
-- Not run, for the person after merge (in `log.md`): `ppm install -f core/anfs core/ppm core/pcm
+- Not run, for the person after merge (in `anfs-ca1h-work-switch.log.md`): `ppm install -f core/anfs core/ppm core/pcm
   core/pmm core/psm core/wsm anfs-dev/dev user/pjm` and each installed stack tool; then with a job that
   has a visible change in pcm: `ANFS_WORK=<job> pcm help` (the change, and `anfs: running job
   <job>` once); `ANFS_WORK=<job> ventoy help` (stack not in the job: runs as installed, with the
   job's `lib/anfs`); `ANFS_WORK=nosuch pcm list` exits 64; `anfs work run <job> core -- env |
   grep ANFS_WORK=` prints nothing while `ANFS_WORK` is exported in the shell.
-- Deferred to the end of the roadmap (named in `log.md`): `roundtrip debian` (Linux readlink
+- Deferred to the end of the roadmap (named in `anfs-ca1h-work-switch.log.md`): `roundtrip debian` (Linux readlink
   forms, the preamble under Debian's bash), `roundtrip-macos`.

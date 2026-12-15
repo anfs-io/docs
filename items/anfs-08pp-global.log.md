@@ -6,7 +6,7 @@ date: 2026-10-24
 
 # Log: agents/06b2, the coordinator's hooks in the user's Claude settings
 
-The plan is `06b2-global.md` (copied into this job's docs from main's working tree, where it was untracked, with decision 2's revision and the by-hand steps updated). Built on core `d179042` (06b, unpushed).
+The plan is `anfs-08pp-global.md` (copied into this job's docs from main's working tree, where it was untracked, with decision 2's revision and the by-hand steps updated). Built on core `d179042` (06b, unpushed).
 
 ## What changed
 

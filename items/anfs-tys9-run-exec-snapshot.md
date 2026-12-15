@@ -14,7 +14,7 @@ created: 2026-10-13
 ## Context — read these files first
 
 - `units/container-images.md` — the command table this plan makes true, and its decisions
-- `units/machine-images/01-fold-pim-into-pmm/plan.md` steps 1a and 1b, and its `log.md` — how
+- `items/anfs-w6iv-fold-pim-into-pmm.md` steps 1a and 1b, and its `log.md` — how
   `pmm run` and `pmm snapshot` came out. They are the reference
 - `packages/pmm/home/.local/lib/pmm/commands.sh` — the declarations to match word for word
 - `packages/pmm/home/.local/lib/pmm/machine.sh` (`cmd_run`, `mach_gone_if_rm`) and `snapshot.sh`

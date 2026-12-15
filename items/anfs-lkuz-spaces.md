@@ -111,7 +111,7 @@ anfs_link_check <from> <to> <files-file>   print "<state>\t<file>" for each file
   file), `missing` (nothing there), `wrong` (a link to anything else), `in the way` (a file, a
   directory, or a directory on the way that is not real).
 - No fork per file: `-L`/`-e`/`-d` tests in bash, the expected text built by string operations
-  (`../` per directory of the file, then `anfs_relpath <to> <from>` once, then the file), and the
+  (`../units/wsm-spaces/` per directory of the file, then `anfs_relpath <to> <from>` once, then the file), and the
   text of every link read with **one** `readlink -- <link>...` (BSD and GNU take many operands;
   a name with a newline or a tab is refused as in the plan). Only a link whose text differs is
   resolved (`_anfs_link_resolve`).
@@ -177,7 +177,7 @@ is linked, every file named (today's behaviour).
   summary, `2 missing, 1 in the way`). STATUS: null (not installed, `dir` null), `ok`, `partial`
   (any count above 0), `not in the source`. **`wsm list <id> --json`** (an id, not a prefix) adds
   `files: [{file, status}]`: `anfs_link_check`'s states plus `leftover`, relative to the space.
-  One check per source; `log.md` records `wsm ls`'s time.
+  One check per source; `anfs-lkuz-spaces.log.md` records `wsm ls`'s time.
 - **`wsm path` / `wsm cd [-s] [QUERY]`**: an installed id; failing that, the installed ids that
   end in `/<QUERY>` (`web`, `tech/web`); failing that, `<source>/` or `<source>` names
   `<root>/<source>`. Several: the candidates and exit 2. No QUERY: the deepest installed space
@@ -331,13 +331,13 @@ boots a VM or a box runs, and nothing is installed on this host.
       sources and `WSM_SPACES_HOME` at a copy of the links under `~/spaces` (not the clones):
       `wsm ls` lists `lgat/next`, `lgat/tech`, `lgat/orig`, `cnfs/partitia`, `cnfs/orig`,
       `user/evals` and the four root spaces (`anfs-admin`, `anfs-dev`, `roteoh`, `rws`); record
-      its time in `log.md` against the 56 ms check of the unit's "Performance"
+      its time in `anfs-lkuz-spaces.log.md` against the 56 ms check of the unit's "Performance"
 - [ ] Once, at the end: `anfs work run <job> core -- packages/anfs/tests/all`
-- Not run, for the person after merge (in `log.md`), by hand: `ppm install core/anfs core/wsm`;
+- Not run, for the person after merge (in `anfs-lkuz-spaces.log.md`), by hand: `ppm install core/anfs core/wsm`;
   `rm -rf ~/.local/state/wsm` (the old trackers and stow directory, ignored by the new wsm);
   remove the stale directories the old levels left, after checking each holds only wsm's dangling
   `space.yml` link and clones you no longer want: `~/spaces/lgat/spikes/{tech,orig}`,
   `~/spaces/cnfs/dev`, `~/spaces/user/dev` (`wsm ls` does not see them: they are deeper than the
   walk's one level). Then `wsm ls`: every installed space `ok`.
-- Deferred to the end of the roadmap (named in `log.md`): `roundtrip debian`, `roundtrip-macos`
+- Deferred to the end of the roadmap (named in `anfs-lkuz-spaces.log.md`): `roundtrip debian`, `roundtrip-macos`
   (the wsm checks, the acme fixture's `depends: [main/org]`).

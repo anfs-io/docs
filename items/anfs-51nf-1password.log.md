@@ -5,7 +5,7 @@ date: 2026-12-12
 summary: stack/op 0.2.0 ships vsm's 1password plugin (~/.local/lib/vsm.d/op/1password.sh); vsm's whole suite passes against it with op stubbed; opm deprecated for the user scope, unchanged
 ---
 
-# Log: vsm/02-1password
+# Log: items/anfs-51nf-1password.md
 
 Worked in `~/work/vsm/stack` and `~/work/vsm/docs`, branch `vsm`, after plan 01 (stack
 `318e940`). Nothing installed, pushed or merged. The real `op` ran only as `op <cmd> --help`

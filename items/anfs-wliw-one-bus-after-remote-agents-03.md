@@ -11,7 +11,7 @@ created: 2026-12-15
 
 # One bus, after remote-agents/03
 
-**One bus, after remote-agents/03** (2026-12-15; `units/remote-agents/03-one-bus/log.md`):
+**One bus, after remote-agents/03** (2026-12-15; `anfs-l00k-one-bus.log.md`):
 - **Needs the person:** release runtime v0.5.0, then pin it. Tag and release runtime; then
   core/anfsd's `pins.yml` gets its four sums (`packages/anfsd/tests/pins --print`) and a version
   bump. Until then core pins v0.4.0, which has no host extension, sourcing or foreign guard, so

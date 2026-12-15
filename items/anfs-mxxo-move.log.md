@@ -4,7 +4,7 @@ job: linker-05
 date: 2026-10-22
 ---
 
-# Log: linker/05-move
+# Log: items/anfs-mxxo-move.md
 
 ## The plan against current main
 

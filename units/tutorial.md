@@ -40,7 +40,7 @@ Depends on: everything on the roadmap before it. Written last, against what was 
 - **How it is kept true.** Each chapter's commands are a script that runs in a box, so a change
   to a tool that breaks the tutorial fails a test.
 
-`units/machine-images/README.md` is the first piece written this way (images and provisioners,
+`units/machine-images.readme.md` is the first piece written this way (images and provisioners,
 for one reader) and is the model for a chapter's level of detail.
 
 ## Plans

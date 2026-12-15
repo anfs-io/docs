@@ -4,7 +4,7 @@ job: ui-client
 date: 2026-10-19
 ---
 
-# Log: toolkit-api/04-anfs-ui-client
+# Log: items/anfs-sj57-anfs-ui-client.md
 
 ## Built
 

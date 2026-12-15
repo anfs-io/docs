@@ -5,7 +5,7 @@ date: 2026-12-12
 summary: stack/vsm 0.2.0 (vsm item ls|add|mv, status's references check and --dir, init's ignore:), stack/op 0.3.0 (the 1password plugin's items, yq instead of jq); tested with the fake plugin and with the 1password plugin against a stubbed op
 ---
 
-# Log: vsm/03-item
+# Log: items/anfs-d2h7-item.md
 
 Worked in `~/work/vsm-item/stack` and `~/work/vsm-item/docs`, branch `vsm-item`. Nothing
 installed, pushed or merged. Every test and manual check ran in a temp HOME with every `XDG_*`

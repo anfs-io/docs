@@ -43,7 +43,7 @@ opencode different `ANTHROPIC_API_KEY`s.
 
    It lists everything the tool can read, not only what this person has. A variable that no file
    declares is skipped quietly (today's behaviour), so the person only ever edits values.
-3. **stack/fnox does the wrapping.** Done in 02 (`secrets/02-declared/log.md`).
+3. **stack/fnox does the wrapping.** Done in 02 (`../items/anfs-rut0-declared.log.md`).
    - It registers a ppm callback (`anfs_callback_register ppm`, on `package.installed` and
      `package.removed`).
    - The callback keeps one generated file, `$XDG_STATE_HOME/fnox/wraps`, one line per command:
@@ -72,7 +72,7 @@ opencode different `ANTHROPIC_API_KEY`s.
 
 ## What plan 01 settles
 
-Its plan, `secrets/01-contract/plan.md`, has the detail:
+Its plan, `../items/anfs-ebue-contract.md`, has the detail:
 - fnox's precedence, tested and written down: a secret with no provider, the same name in two
   places, a project's provider of an account's name (recorded only);
 - the prefix against a project's value (the most specific scope wins first, then the prefix);
@@ -106,7 +106,7 @@ Order (with the person, 2026-12-12): vsm/01 and vsm/02 first (the accounts, the 
      itself is installed;
    - git, nvim and pi move to declarations, and opencode gets one;
    - every `*-secrets.sh` goes.
-3. `03-values`: built (`secrets/03-values/log.md`). `rjayroach.toml`, the toml-only layers gone,
+3. `03-values`: built (`../items/anfs-u8k0-values.log.md`). `rjayroach.toml`, the toml-only layers gone,
    fnox's cache lifetimes from vsm (`VSM_CACHE_TTL`, an account's `cache_ttl:`), opencode's
    service started under the wrapper. op's onboarding steps were removed, not moved (the person:
    secrets setup is vsm's, onboarding is being redesigned).

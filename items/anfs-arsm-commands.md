@@ -13,14 +13,14 @@ v1_status: "done (decided 2026-12-15 with the person; built 2026-12-15: log.md)"
 
 # 08 — The commands, and space.yml's stanzas
 
-The third of the pmm plans (`../../machines.md`, decided 2026-12-15). Draft; the full spec after 07.
+The third of the pmm plans (`../units/machines.md`, decided 2026-12-15). Draft; the full spec after 07.
 
 ## Context
 
-- `../04-cli-open/plan.md`, "Decided (the person, 2026-12-15)".
-- `../../wsm-spaces/06-review/review.md`, §4 ("unused features") and decision 5 (drop them before
+- `anfs-dk9y-cli-open.md`, "Decided (the person, 2026-12-15)".
+- `anfs-g85i-review.md`, §4 ("unused features") and decision 5 (drop them before
   pmm adds a stanza).
-- `../../resources.md`, the scope rule (2026-12-14): `space.yml` and `stack.yml` reference, never
+- `../units/resources.md`, the scope rule (2026-12-14): `space.yml` and `stack.yml` reference, never
   define.
 - core `lib/pcm/provision.sh`, `deps.sh` (the hook), `lib/pmm/project.sh` (`pmm init`), wsm's bin.
 

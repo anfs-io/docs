@@ -6,7 +6,7 @@ deviations: cli_section in cli.sh. A sixth job variable, ANFS_WORK_NUMBER, and A
 summary: Plan 02 is built on branch anfs-work in core (5 commits), anfs-dev (3) and docs; not pushed, not merged, not installed. The review's blocker (remove -f deleting an unmerged branch unlisted) and both should-fixes are fixed, with most minors. Full core run 478 passed, 0 failed (40 files); anfs-dev 26 of 26. Two jobs ran pmm's bats suites at once from an isolated HOME (113 and 113, separate socket dirs, port bases and TMPDIRs, /tmp/pmm-501 untouched). Not verified - every VM and box check (deferred), anfs work against the real sources, zsh.
 ---
 
-# Log: dev-source/02-work
+# Log: items/anfs-rshe-work.md
 
 Built 2026-10-19 on the branch `anfs-work` in core, anfs-dev and docs (`~/work/anfs-work/`, the
 last job set up by hand). Not pushed, not merged, nothing installed. Starting points: core

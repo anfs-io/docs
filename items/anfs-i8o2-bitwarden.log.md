@@ -5,7 +5,7 @@ date: 2026-12-15
 summary: stack 12c839b (vsm 0.8.0, 1password 0.7.2: a fnox provider per vault, vault record) and 5aa601f (bitwarden 0.3.0, git 0.4.1: vsm's bitwarden plugin, the bitwarden tool, the session in the keychain and its agent); live login and unlock left to the person
 ---
 
-# Log: vsm/05-bitwarden
+# Log: items/anfs-i8o2-bitwarden.md
 
 Worked in `~/work/vsm-05/stack`, branch `vsm-05` off main f9705dd (cli/09's last stack commit);
 main did not move, so the rebase was a no-op; fast-forwarded into the live checkout, the worktree

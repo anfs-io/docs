@@ -195,7 +195,7 @@ explicitly broke tests that set only HOME (push, onboard, stacks, system, ppm co
 `ANFS_WORK` was never set.
 
 - **runtime**:
-  - `go test -race ./...`: every package ok (gofmt and vet clean), apart from
+  - `go test -race anfs-604g-coordinator.md...`: every package ok (gofmt and vet clean), apart from
     `supervise.TestRunSpoolRefusals`, which failed once. It is a pre-existing millisecond race:
     `spoolLine` takes `time` and the id's time from two clock reads, so "time is not the id's"
     when they straddle a millisecond. It passed on `-count=3` of supervise, land and cmd/anfsd.

@@ -106,8 +106,8 @@ anfs-dev uses is a second, separate thing. And the agent tooling anfs built in O
     open (question 6).
 15. **psm stays the skills manager** (it wraps the skills CLI), gaining a space scope and a
     record per scope, so a workflow's skills install per space and wsm calls `psm install --by
-    space:<id>`. This reverses resources/05-records' decision 5 for skills only, and answers
-    resources/03-skills' open question 2 (its log.md).
+    space:<id>`. This reverses ../items/anfs-h33f-records.md' decision 5 for skills only, and answers
+    ../items/anfs-6jk9-skills.md' open question 2 (its log.md).
 16. **anfs keeps the mechanisms; the agent tooling moves into chorus** (opt-in: installed when
     the person lets chorus manage their agents):
     - **Stays anfs:** the event log (`anfs_emit`, `anfs events`, the spool, the spec), callbacks,

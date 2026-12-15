@@ -11,7 +11,7 @@ created: 2026-12-14
 # Partly done
 
 **Partly done** (stack `42f2d43`: the first part; the agents are stopped, so bats no longer hangs and the second part is not needed): **stack cim's suite leaks ssh-agents and hangs bats** (part of the dev loop's test selection,
-`dev-process/README.md` Thread 2). The suite is Linux-only: on macOS it fails (`ip is required
+`../dev-process/README.md` Thread 2). The suite is Linux-only: on macOS it fails (`ip is required
 (iproute2)`, `stat -c`). Its tests start `ssh-agent -a <tmp>/sites/<site>/agent.sock` and never
 stop them. Each agent holds its test's output file (fd 4), so bats never exits. It has hung twice:
 for an hour on 2026-12-11, and for about 10 minutes on 2026-12-12. The second time, the

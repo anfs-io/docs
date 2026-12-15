@@ -11,7 +11,7 @@ created: 2026-12-14
 
 # herdr's upgrade_check could say it is current
 
-**herdr's upgrade_check could say it is current** (2026-12-14, ppm/02-software): `ppm software
+**herdr's upgrade_check could say it is current** (2026-12-14, items/anfs-lgd3-software.md): `ppm software
 list` takes an `upgrade_check` line whose `<from>` is its `<to>` as `current`; herdr prints
 nothing when current, so its row is `stack/herdr current` with no version. Printing `herdr-core
 <have> <have>` would show the version (stack, herdr's install.sh).

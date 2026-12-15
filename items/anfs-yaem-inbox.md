@@ -39,8 +39,8 @@ all the recommendations.
 The job would be `anfs work new agents-04 runtime core anfs-dev docs`.
 
 - docs: `AGENT-NATIVE.md`, `AGENT-NATIVE-REVIEW.md` (F5, F6),
-  `units/agents/02-daemon/{plan,02b-dispatch,02b-log}.md`, 02d's plan and log,
-  `units/agents/03-ui/{plan,log}.md`, `reviews/claude-settings.md`, this plan
+  `items/anfs-6gjf-daemon.md{plan,02b-dispatch,02b-log}.md`, 02d's plan and log,
+  `items/anfs-ghqz-ui.md{plan,log}.md`, `reviews/claude-settings.md`, this plan
 - runtime: `go/internal/{space,dispatch,supervise,harness,cloudevent}` (02b: rules, runs, the
   `Denied` list, claude's settings file; `cloudevent`: data is `map[string]string`, a line is at
   most 4096 bytes)

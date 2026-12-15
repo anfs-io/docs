@@ -4,7 +4,7 @@ job: wsm-02
 date: 2026-10-21
 ---
 
-# Log: wsm-spaces/02-repo-lib
+# Log: items/anfs-g662-repo-lib.md
 
 ## What was built
 

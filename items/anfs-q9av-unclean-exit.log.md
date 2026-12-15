@@ -9,7 +9,7 @@ What: `pcm show` prints `exited (unclean)` for an exited container whose finish 
 Why: podman builds its Status from the zero FinishedAt, so pcm passed through "Exited (0) 292 years ago".
 How: show's containers rows carry State and ExitedAt and are rewritten in pcm; everything else is podman's Status.
 
-# Log: pcm/03-unclean-exit
+# Log: items/anfs-q9av-unclean-exit.md
 
 ## The real shape
 

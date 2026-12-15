@@ -187,7 +187,7 @@ account token, for references in vaults that token can read.
 
 ## Addendum (2026-12-12): band-major loading, `ANFS_SHELL`, `anfs_complete`
 
-Decided with the person for `shell-frameworks/02-portable` (its plan and log). §1 is left as
+Decided with the person for `items/anfs-jg01-portable.md` (its plan and log). §1 is left as
 written; this changes it in three places.
 
 **Band-major, not tier-major.** The rc loads, for each band in order, `sh/<band>/*.sh` and then

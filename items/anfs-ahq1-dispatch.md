@@ -13,7 +13,7 @@ Part of [anfs-6gjf](anfs-6gjf-daemon.md).
 
 # Plan 02b — dispatch, supervision, `access:`, and the report as a view
 
-Written 2026-10-23, to be built after 02a is merged and installed. Part of [plan 02](plan.md),
+Written 2026-10-23, to be built after 02a is merged and installed. Part of [plan 02](anfs-6gjf-daemon.md),
 whose decisions 3, 4 and 5 this builds. Mergeable alone: after it, a report filed into anfs-dev
 starts the maintainer in a job with nobody watching, and BACKLOG.md is written by the bus.
 
@@ -21,8 +21,8 @@ starts the maintainer in a job with nobody watching, and BACKLOG.md is written b
 
 The job is `anfs work new agents-02b core runtime anfs-dev docs`.
 
-- docs: `AGENT-NATIVE.md`, [plan.md](plan.md), [02a](02a-bus.md) and its log,
-  `units/report/01-anfs-report/plan.md` (the file sink, ids, `close`, `status`)
+- docs: `AGENT-NATIVE.md`, [anfs-6gjf-daemon.md](anfs-6gjf-daemon.md), [02a](anfs-syxu-bus.md) and its log,
+  `items/anfs-7ez6-anfs-report.md` (the file sink, ids, `close`, `status`)
 - core `AGENTS.md`: "wsm: spaces" (`space.yml`), "Reporting a bug", "Events", "The bus" (02a);
   `lib/anfs/report.sh`; `packages/anfsd/home/.local/bin/anfs-bus`
 - anfs-dev: `packages/dev/home/.local/bin/anfs-work` (`new`, `path`, `env`), `spaces/space.yml`
@@ -107,7 +107,7 @@ They are A2A 1.0's task states (submitted, working, completed, failed, canceled,
 | --- | --- |
 | claude | `claude -p --output-format stream-json --verbose --permission-mode dontAsk --settings <run dir>/claude.json --add-dir <each path beyond the cwd> [--model M] [--max-budget-usd N] --name <rule>:<run> -- <prompt>` (corrected at 02b's start against 2.1.296's `--help`: `-p` takes no value and `--add-dir` takes several, so the prompt goes last, after `--`). `claude.json`: `permissions.defaultMode: dontAsk`, `permissions.allow` (`Read` for every path, `Edit`/`Write` for the job, its TMPDIR and the write paths, `Bash`), `permissions.deny` (the list below, as `Bash(<cmd>)` and `Bash(<cmd>:*)`), `sandbox` with `enabled: true`, `failIfUnavailable: true` (a missing backend fails, not an unconfined shell), `allowUnsandboxedCommands: false`, `filesystem.allowWrite` the write paths (keys from 2.1.296's binary). Under `-p` a settings file that fails validation is silently ignored (its `--help`): anfsd writes it from a struct and its tests hold its shape; that 2.1.296 loads it was not run here (no harness is started in this job): the person's first run shows it. The summary is the stream's `result` |
 | opencode | `opencode run --format json --dir <cwd> [--model M] <prompt>` with `OPENCODE_CONFIG_CONTENT`: `permission.external_directory` (each access path `allow`, `*` `deny`), `permission.bash` (the denials `deny`, `*` `allow`). The summary is the last text event |
-| pi | `pi -p --mode json [--model M] <prompt>`; a rule whose access is only `read` adds `--tools read,grep,find,ls,bash`. Not enforced (plan.md, 5): `anfs agents rules` marks pi rules `unenforced` |
+| pi | `pi -p --mode json [--model M] <prompt>`; a rule whose access is only `read` adds `--tools read,grep,find,ls,bash`. Not enforced (anfs-6gjf-daemon.md, 5): `anfs agents rules` marks pi rules `unenforced` |
 | antigravity | `agy -p <prompt> --sandbox --add-dir <each access path> --print-timeout <timeout>` (macOS). No read/write split: marked `partial`. At 02b's start `agy --help`, `-h` and `--version` (1.3.3) all hung with no output (10 s each, stdin `/dev/null`): the flags are from its binary's strings and changelog, not verified by its help; an expired `--print-timeout` exits 0 with the partial answer, so anfsd's own timeout is what fails the run. `anfs bus status` never asks agy's version |
 
 **What a dispatched agent may not do before 04** (denied to every harness that can deny, and said
@@ -120,11 +120,11 @@ The first task of the job: check the claude and agy rows against the installed v
 `--settings` file with `sandbox` and `permissions` loads under `-p`; `agy -p` runs headless
 without hanging); what does not hold is a finding in the log, and the table is corrected. (Done
 with `--help` only, no harness started: the person's instruction for the job. The rows above are
-the corrected ones; `02b-log.md` has the findings.)
+the corrected ones; `anfs-ahq1-dispatch.log.md` has the findings.)
 
 ## Supervision and `anfs agents` (core/anfsd's `anfs-agents`)
 
-As plan.md, 4. Commands:
+As anfs-6gjf-daemon.md, 4. Commands:
 
 | Command | Does |
 | --- | --- |
@@ -198,7 +198,7 @@ A report with no `package` (the owner is core) matches neither; `package: "*"` w
   completion types); `AGENTS.md` ("Dispatch", "`space.yml`" keys `access:`, `agents:`, `dispatch:`;
   "Reporting a bug"); the skill (filing and `show`); tests
 - anfs-dev: `spaces/space.yml`, `spaces/prompts/report-filed.md`
-- docs: `02b-log.md`; ROADMAP's "Retiring" line (the grep watcher, BACKLOG as a view, the ids done)
+- docs: `anfs-ahq1-dispatch.log.md`; ROADMAP's "Retiring" line (the grep watcher, BACKLOG as a view, the ids done)
 
 ## Test Spec
 
@@ -228,7 +228,7 @@ anfs-dev: `anfsd rules` against the job's `spaces/space.yml` gives two `ok` rule
 
 ## Verification
 
-- While working: `anfs work run agents-02b runtime -- sh -c 'cd go && go test -race ./...'`; the
+- While working: `anfs work run agents-02b runtime -- sh -c 'cd go && go test -race anfs-6gjf-daemon.md...'`; the
   e2e bats (02a's, plus a rule whose fake harness writes a file: one `report.filed` line in the
   spool gives `run.submitted`, `run.working`, `run.completed` in the stream); `anfs work run
   agents-02b core -- bats packages/anfs/tests/report.bats </dev/null` and anfsd's files

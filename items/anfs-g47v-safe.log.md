@@ -175,7 +175,7 @@ code.claude.com's cli-reference, settings, settings-reference, sandboxing, memor
 
 ## Tests
 
-- **Go** (`go test -race ./...` in `runtime/go`, then three runs with `-count=3`; gofmt and vet
+- **Go** (`go test -race anfs-6gjf-daemon.md...` in `runtime/go`, then three runs with `-count=3`; gofmt and vet
   clean): **97 tests** (02c: 76). Three runs with `-count=3` all passed: none flaky.
   - New: the env allow-list (claude and opencode; a `HOME` gitconfig whose helper hands out a
     password gives none, `git credential fill` exits 128; the job's `GIT_CONFIG_COUNT` kept; anfs's

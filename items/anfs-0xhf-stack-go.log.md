@@ -4,7 +4,7 @@ job: stack-go
 date: 2026-10-23
 ---
 
-# Log: agents/00-stack-go
+# Log: items/anfs-0xhf-stack-go.md
 
 Go is for building `anfsd`, the daemon in `anfs-io/runtime`'s `go/` (agents/02).
 It comes in through anfs-dev's `dev` package because only people working on anfs build it.

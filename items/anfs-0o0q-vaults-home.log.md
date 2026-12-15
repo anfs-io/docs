@@ -4,7 +4,7 @@ job: ovm-03
 date: 2026-10-22
 ---
 
-# Log: ovm/03-vaults-home
+# Log: items/anfs-0o0q-vaults-home.md
 
 ## What was built (stack, `packages/obsidian`)
 

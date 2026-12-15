@@ -50,7 +50,7 @@ containers:
 ## Commands
 
 The stack is anfs's main resource, so it is at anfs's top level (the shape every tool has since
-`cli/01-one-shape`):
+`../items/anfs-gizn-one-shape.md`):
 
 ```
 anfs list                        STACK STATUS VERSION (source/name, installed|partial|-)
@@ -92,8 +92,8 @@ nothing else holds: not another installed stack's resource, and not one that was
 | 04 | `04-boxes` | A box is a Containerfile + compose + a stack, or a pmm image whose `anfs` step names one; `-t container:\|machine:`; pcm validate's mount roots; the anfs-dev box replaces `ppm container` and `ppm vm` |
 | 05 | `05-roundtrips` | The round trips become "a stack onto a target" |
 
-Superseded by this unit: `machine-images/05-pmm-optional` (pmm is not in `system`),
-`profiles/01-profiles` (a host's role is a stack that depends on stacks), `dev-source/03-boxes`
+Superseded by this unit: `../items/anfs-cbec-pmm-optional.md` (pmm is not in `system`),
+`../items/anfs-wwsz-profiles.md` (a host's role is a stack that depends on stacks), `../items/anfs-t8hc-boxes.md`
 (plan 04).
 
 Later: the `stack` source is renamed, so `stack/...` and `stacks/` do not read alike.

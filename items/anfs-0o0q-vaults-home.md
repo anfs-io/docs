@@ -11,8 +11,8 @@ created: 2026-10-21
 
 # Plan 03 — `~/vaults` is where vaults are; no registry, no scan
 
-Written 2026-10-21. Runs after `linker/02-links-and-files` (`src:` entries in `package.yml`) and
-`config/01-tool-env` (`ovm.env`).
+Written 2026-10-21. Runs after `items/anfs-iy80-links-and-files.md` (`src:` entries in `package.yml`) and
+`items/anfs-obvd-tool-env.md` (`ovm.env`).
 
 ## Why
 
@@ -53,11 +53,11 @@ worktrees, `~/spaces` for spaces. Vaults get `~/vaults`.
 
 ## Context
 
-- `units/ovm.md`; plans 01 (and `log.md`), 02 (stub)
+- `units/ovm.md`; plans 01 (and `anfs-0o0q-vaults-home.log.md`), 02 (stub)
 - stack `packages/obsidian/` — `home/.local/bin/ovm` (the functions above, `cmd_init`,
   `cmd_new`, `cmd_list`, `_vault_resolve`, `_doc_scan`, `_find_root`), `home/.config/sh/ovm.sh`,
   completion, `tests/{vaults,links,docs,cd,install}.bats`, `README.md`
-- `units/linker/02-links-and-files/plan.md` (`src:` in `package.yml`), `units/config.md`
+- `items/anfs-iy80-links-and-files.md` (`src:` in `package.yml`), `units/config.md`
   (`ovm.env`)
 
 ## Test Spec

@@ -30,8 +30,8 @@ sees; sectioned, coloured help (`CLI_HELP_STYLE=sections`) becomes every tool's 
 - Every command ran in an 80-column pty (`script(1)`, `stty cols 80`, `COLUMNS=80`), so lists
   printed their terminal form and colour was on where the tool colours. Line counts, the widest
   line, lines over 80, colour, wall time and exit status are in
-  [transcripts/metrics.tsv](transcripts/metrics.tsv); the output, colour stripped and cut at 40
-  lines a command, is in `transcripts/<tool>.txt`.
+  [anfs-p295-ux-review.transcripts/metrics.tsv](anfs-p295-ux-review.transcripts/metrics.tsv); the output, colour stripped and cut at 40
+  lines a command, is in `anfs-p295-ux-review.transcripts/<tool>.txt`.
 - The real HOME, read-only commands only: help, `list`/`ls`, `show`, `ps`, `path`, `config list`,
   `-n`, `chorus brief|check`. Not run: anything that installs, starts, stops, syncs, pulls or
   calls `op` (so not `vsm status`, `vsm item list`, `tsm status|info`).
@@ -39,7 +39,7 @@ sees; sectioned, coloured help (`CLI_HELP_STYLE=sections`) becomes every tool's 
   running them, even in a temp HOME, reaches the shared Homebrew (`brew update`) and podman.
 - cim and tsm are not installed on this Mac; they ran from the stack checkout. `cim status` was
   rendered in a temp HOME with the `sg` fixture site from `tests/cim.bats`
-  ([transcripts/cim-status-temp-home.txt](transcripts/cim-status-temp-home.txt)).
+  ([anfs-p295-ux-review.transcripts/cim-status-temp-home.txt](anfs-p295-ux-review.transcripts/cim-status-temp-home.txt)).
 - **One side effect happened**: `pcm up -h` ran a `git pull` of the stale `cnfs` source before
   printing help (finding 6). It hung on the fetch and was killed; nothing was merged (cnfs is still
   `ahead 2`, no lock files).
@@ -169,7 +169,7 @@ and `wsm skill list` take about 2 s.
 12. **cim is closest to the target**: sectioned and coloured help, `-h` shorter than `--help`
     for a command, groups whose commands are numbered steps (`cim device`: Add 1–4, Remove), and
     `status` with a NEXT per layer and one `next:` line
-    ([transcript](transcripts/cim-status-temp-home.txt)). But its top level still has `-h` equal
+    ([transcript](anfs-p295-ux-review.transcripts/cim-status-temp-home.txt)). But its top level still has `-h` equal
     to `--help` and a 19-line manual, and its no-site error is 135 columns.
 
 ## Proposed standard

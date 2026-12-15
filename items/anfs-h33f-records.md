@@ -13,7 +13,7 @@ v1_status: "done"
 
 # 05 — Records: who asked, removal from the record, safe writes
 
-Decided with the person on 2026-12-14: **all of `../04-install-state/review.md`'s
+Decided with the person on 2026-12-14: **all of `anfs-8uxg-install-state.md`'s
 recommendations** (its "5. Recommendation" and "Decisions for the person"; read both first):
 
 1. Each tool's own `by:` decides whether something may go. anfs's stack records stop guessing
