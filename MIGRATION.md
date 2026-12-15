@@ -572,3 +572,74 @@ in the last column. Correct an item's `state` where it is wrong.
 | anfs-8cgg | `wsm-spaces/04` | (none) | done |
 | anfs-wpnn | `wsm-spaces/05` | (none) | done |
 | anfs-g85i | `wsm-spaces/06` | review | ready |
+
+## Integrated from the other Mac (2026-12-15)
+
+Fifty format-1 commits made on the other Mac (cc8e5b4..246fb75, the GitHub branch
+`other-mac-1215-merged`; Oct 24 to Dec 15), brought into format 2 on 2026-12-15 by three
+commits: notes, COMMANDS, ROADMAP and README; the agents' plans and logs; the backlog. Every file
+and every BACKLOG.md entry they touched, and where it went.
+
+### Files
+
+| Was | Change | Commits | Now | How |
+|---|---|---|---|---|
+| BACKLOG.md | changed | a0c5413 04f384b 1500531 740ec94 470f237 cc5dbba 081861f 760c849 80bf8e3 fe653b0 4db91e9 62d9020 2e3fdc4 246fb75 | items (the next table) | each entry an item |
+| COMMANDS.md | changed | 1500531 75bac5a 68ef0e3 2217926 f6991ca | `COMMANDS.md` | merged with this side's edits |
+| README.md | changed | 657f8f8 | `README.md` | merged with this side's edits |
+| ROADMAP.md | changed | 5514084 429385a 09c6f0e | `ROADMAP.md` | merged with this side's edits; "<sub>-log.md beside the plan" said as format 2's log |
+| notes/decision-dialogues.md | added | ae4c38f | `notes/decision-dialogues.md` | applied |
+| notes/dev-speed.md | added | 657f8f8 5486897 8364515 1bec05c 429385a | `notes/dev-speed.md` | applied |
+| notes/dev-speed/bang-log.md | added | 7be929c | `notes/dev-speed/bang-log.md` | applied |
+| notes/dev-speed/bumps-log.md | added | c3a9ac3 | `notes/dev-speed/bumps-log.md` | applied |
+| notes/dev-speed/bumps.md | added | 7dce2d1 | `notes/dev-speed/bumps.md` | applied |
+| notes/dev-speed/code.md | added | 657f8f8 | `notes/dev-speed/code.md` | applied; one path rewritten to its item |
+| notes/dev-speed/interactions-log.md | added | c1b30f9 | `notes/dev-speed/interactions-log.md` | applied |
+| notes/dev-speed/interactions.md | added | 740ec94 | `notes/dev-speed/interactions.md` | applied |
+| notes/dev-speed/phase1-log.md | added | b55dd66 | `notes/dev-speed/phase1-log.md` | applied |
+| notes/dev-speed/phase1.md | added | 4f62a32 | `notes/dev-speed/phase1.md` | applied |
+| notes/dev-speed/phase2-log.md | added | 3d9d574 | `notes/dev-speed/phase2-log.md` | applied |
+| notes/dev-speed/phase2.md | added | 7dce2d1 | `notes/dev-speed/phase2.md` | applied |
+| notes/dev-speed/pipeline.md | added | 657f8f8 | `notes/dev-speed/pipeline.md` | applied |
+| notes/dev-speed/post-merge-log.md | added | 2217926 | `notes/dev-speed/post-merge-log.md` | applied |
+| notes/dev-speed/post-merge.md | added | 429385a | `notes/dev-speed/post-merge.md` | applied |
+| notes/dev-speed/push-retry-log.md | added | 75bac5a | `notes/dev-speed/push-retry-log.md` | applied |
+| notes/dev-speed/slow-log.md | added | 2ae7c08 7be929c | `notes/dev-speed/slow-log.md` | applied |
+| notes/dev-speed/slow.md | added | 429385a | `notes/dev-speed/slow.md` | applied |
+| notes/dev-speed/tests.md | added | 657f8f8 | `notes/dev-speed/tests.md` | applied |
+| units/agents/02-daemon/sink-commit-log.md | added | fcf6b46 | `items/anfs-6gjf-daemon.sink-commit-log.md` | attachment of the plan's item |
+| units/agents/03-ui/help-log.md | added | 04ed38c | `items/anfs-b1fp-the-ui-explains-itself-status-help.log.md` | its log |
+| units/agents/03-ui/help.md | added | 42c2b2c | `items/anfs-b1fp-the-ui-explains-itself-status-help.md` | new item (plan) |
+| units/agents/03-ui/time-log.md | added | 9d203e7 56c0e43 | `items/anfs-ghqz-ui.time-log.md` | attachment of the plan's item |
+| units/agents/04-inbox/feedback-log.md | added | eb8d67f | `items/anfs-yaem-inbox.feedback-log.md` | attachment of the plan's item |
+| units/agents/04-inbox/outcomes-log.md | added | 68ef0e3 | `items/anfs-dxxz-every-run-s-outcome-is-handled-and-the.log.md` | its log |
+| units/agents/04-inbox/outcomes.md | added | b41a3a8 | `items/anfs-dxxz-every-run-s-outcome-is-handled-and-the.md` | new item (plan) |
+| units/agents/04-inbox/plan.md | changed | eb8d67f 68ef0e3 | `items/anfs-yaem-inbox.md` | edits applied |
+| units/agents/06-coordinator/anfs-key-log.md | added | 27b5221 | `items/anfs-4tt7-anfs-enabled-none-per-space-one-default.log.md` | its log |
+| units/agents/06-coordinator/anfs-key.md | added | c7cde50 | `items/anfs-4tt7-anfs-enabled-none-per-space-one-default.md` | new item (plan) |
+| units/agents/06-coordinator/lib-d-log.md | added | 6bafbc4 | `items/anfs-jlep-local-lib-tool-d-where-packages-extend-a.log.md` | its log |
+| units/agents/06-coordinator/lib-d.md | added | f6f7778 | `items/anfs-jlep-local-lib-tool-d-where-packages-extend-a.md` | new item (plan) |
+| units/agents/06-coordinator/plan.md | changed | eb8d67f | `items/anfs-604g-coordinator.md` | edits applied |
+| units/agents/06-coordinator/polish-log.md | added | a679d21 | `items/anfs-604g-coordinator.polish-log.md` | attachment of the plan's item |
+| units/agents/06-coordinator/to-stack-log.md | added | bd54319 | `items/anfs-ig07-the-claude-code-adapter-moves-to-stack.log.md` | its log |
+| units/agents/06-coordinator/to-stack.md | added | 09c6f0e | `items/anfs-ig07-the-claude-code-adapter-moves-to-stack.md` | new item (plan) |
+| units/agents/06-coordinator/wsm-d-log.md | added | c6ef94c | `items/anfs-hqzm-the-claude-code-adapter-to-wsm-d-claude.log.md` | its log |
+| units/agents/06-coordinator/wsm-d.md | added | 99c8bd8 | `items/anfs-hqzm-the-claude-code-adapter-to-wsm-d-claude.md` | new item (plan) |
+| units/agents/07-asks/plan.md | added | a5fa4bc 740ec94 | `items/anfs-shvh-asks-between-spaces-then-decision.md` | new item (plan) |
+
+### BACKLOG.md entries
+
+| Entry | Commits | Id | File | Kind | State |
+|---|---|---|---|---|---|
+| r-20261024-1 bare 'anfs inbox' prints nothing and exits 0 | 04f384b | anfs-83wb | [items/anfs-83wb-bare-anfs-inbox-prints-nothing-and-exits.md](items/anfs-83wb-bare-anfs-inbox-prints-nothing-and-exits.md) | bug | done |
+| r-20261024-2 anfs-bug-report skill documents 'anfs report wait --interval' | 04f384b | anfs-f9no | [items/anfs-f9no-anfs-bug-report-skill-documents-anfs.md](items/anfs-f9no-anfs-bug-report-skill-documents-anfs.md) | bug | done |
+| r-20261024-3 anfs agents show prints yq warnings | 04f384b | anfs-5yyp | [items/anfs-5yyp-anfs-agents-show-prints-yq-default.md](items/anfs-5yyp-anfs-agents-show-prints-yq-default.md) | bug | done |
+| r-20261025-1 psm install without -y says only 'failed' | 470f237 | anfs-y5tw | [items/anfs-y5tw-psm-install-without-y-says-only-failed.md](items/anfs-y5tw-psm-install-without-y-says-only-failed.md) | bug | ready (open) |
+| r-20261025-2 tsm.bats test 25 expects --yes to be rejected | cc5dbba 760c849 | anfs-lyx1 | [items/anfs-lyx1-tsm-bats-test-25-expects-yes-to-be.md](items/anfs-lyx1-tsm-bats-test-25-expects-yes-to-be.md) | bug | done (fixed in stack 4b0a428) |
+| r-20261025-3 op/ssh-hook.bats: 4 tests fail | 081861f 80bf8e3 | anfs-oju4 | [items/anfs-oju4-op-ssh-hook-bats-4-tests-fail-ssh-zsh.md](items/anfs-oju4-op-ssh-hook-bats-4-tests-fail-ssh-zsh.md) | bug | done (fixed in stack 4a448a5) |
+| r-20261215-1 core main fails at 73fe8e0 (14 tests) | fe653b0 246fb75 | anfs-xx2m | [items/anfs-xx2m-core-main-fails-at-73fe8e0-packages-anfs.md](items/anfs-xx2m-core-main-fails-at-73fe8e0-packages-anfs.md) | bug | ready (open; 246fb75's note in its body) |
+| r-20261215-2 pmm anfs provisioner writes user.list as a file | 4db91e9 62d9020 2e3fdc4 | anfs-6p3i | [items/anfs-6p3i-pmm-anfs-provisioner-sources-host-writes.md](items/anfs-6p3i-pmm-anfs-provisioner-sources-host-writes.md) | bug | ready (fixed in core b9e6f3f, then reopened) |
+| Are OS notifications worth it? (new) | a0c5413 | anfs-5nld | [items/anfs-5nld-are-os-notifications-worth-it.md](items/anfs-5nld-are-os-notifications-worth-it.md) | idea | draft |
+| verify: under load (new) | a0c5413 | anfs-ug6j | [items/anfs-ug6j-verify-under-load.md](items/anfs-ug6j-verify-under-load.md) | bug | draft |
+| Asks and decision dialogues between layers (new: agents/07 parked) | 740ec94 | anfs-shvh | [items/anfs-shvh-asks-between-spaces-then-decision.md](items/anfs-shvh-asks-between-spaces-then-decision.md) | plan | draft (the entry is its log, not an item of its own) |
+| The pre-commit hook and a pathspec commit (changed) | 1500531 | anfs-42ka | [items/anfs-42ka-the-pre-commit-hook-and-a-pathspec.md](items/anfs-42ka-the-pre-commit-hook-and-a-pathspec.md) | idea | draft (updated) |
