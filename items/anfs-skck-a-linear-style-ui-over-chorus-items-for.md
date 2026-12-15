@@ -76,9 +76,9 @@ no `item.*` events yet.
 
 ## Tasks
 
-- [ ] T001 chorus: JSON arrays and code-only progress (anfs-ay5g)
-- [ ] T002 chorus: richer list/show JSON and filters
-- [ ] T003 chorus: state, promote, set (anfs-zr85)
+- [x] T001 chorus: JSON arrays and code-only progress (anfs-ay5g)
+- [x] T002 chorus: richer list/show JSON and filters
+- [x] T003 chorus: state, promote, set (anfs-zr85)
 - [ ] T004 [P] ui plugin seam: design for the person's review
 - [ ] T005 ui plugin seam: build (after T004's review)
 - [ ] T006 Items plugin (after T001-T003, T005)
@@ -239,3 +239,23 @@ package (`meta.rpc`); (c) anfs-zj4i's reports and hosts become a plugin from cor
 may add kramdown. And: chorus finds a project from the ui by **`--repo <space>/<path>`** (wsm's
 repository id, `anfs-dev/docs`) or **`--space <id>`** (when the space has one chorus source), not a
 `--project` flag: the existing layouts and names.
+
+## Log
+
+### 2026-12-16
+
+- T001-T003 done in stack@ab1548d (chorus 0.9.0) and stack@03da2d3 (chorus 0.9.1). `list --json`
+  is valid JSON (every list key an array); progress counts only the code repos (an item's
+  `repos:`, else every governed repo but the source), so a fresh item's docs commit is no longer
+  `merged`. `list --json` adds `needs_line`, `blocks`, `closed`, `priority` (a number),
+  `assignee`, `tags`, `repos`, `merged`, `unmerged`, `branches`, `commits` (`repo@sha`),
+  `tasks_done`, `tasks_total`; `show --json` adds `commit_log` (`[{sha, repo, subject, merged}]`),
+  `body` and `sections` (by heading). Filters are the toolkit's list flags (`--state ready,draft
+  --needs person --assignee 'claude*'`). `chorus state`, `promote`, `set` (anfs-zr85), one commit
+  each with the trailer, units synced, `--json` the result object.
+- The ui's addressing (Design above): `--repo <wsm repository id>` (`anfs-dev/docs`) or `--space
+  <wsm space id>` on list, show, units, new item, lint, state, promote, set and project list|show,
+  resolved by `wsm repo list --json`; the project found by its source. 0.9.0's `--project` was
+  replaced by these in 0.9.1 (the person's decision).
+- **Decided:** list's progress detail is flat (`commits` as `repo@sha`, counts), since a toolkit
+  list carries strings, numbers and lists of words; the subjects are `show`'s `commit_log`.
