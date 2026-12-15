@@ -496,6 +496,31 @@ gets a unit.
 
 ## chorus
 
+- **chorus report: what is left** (workflow/01-report, built 2026-12-15: stack 95f45f6, chorus
+  0.5.0; its log.md):
+  - **The daily timer waits for the person**: `chorus timer install` (18:00, tech and summary).
+    Untested: Claude Code's login from a launchd agent (`claude -p` with no terminal); the first
+    timed run's `~/.local/state/chorus/timer.log` will say.
+  - **`ppm upgrade stack/chorus`** (or `ppm install stack/chorus`): ppm still records 0.2.2 and has
+    not linked `~/.config/chorus/chorus.env` (the code runs through the package's links already).
+  - **direction's facts are too large for a week** (2026-12-08 → 15 Dec: 391 commits, 324 version
+    bumps, 214 events): give direction the milestones, their units' commit subjects and plan
+    changes, without bodies, files or events, before its first run.
+  - **Claims are checked mechanically only** (commits, versions, plans, internals): the first real
+    summary overstated one cause ("failed on most Macs"). A judge pass (a second, cheap model run
+    over facts and report) is the next step, if wanted.
+  - **What waits on the person is phrase-matched** ("waits for the person", "the person's step",
+    "needs you", ...) in BACKLOG, ROADMAP and open or changed plans: it misses a step written in
+    other words (the sample's "Tag events v1.2.0"). A convention (a `waits: person` marker) would
+    make it exact.
+  - **Sources are this machine's governed repos and the docs**: cnfs and events (the sample's)
+    are not governed by project anfs, so not in the facts; runtime is not cloned here. A
+    project's extra report-only repos would be a `report:` key in the project file, if wanted.
+  - **cli.sh has no nested groups** (`report timer install` dispatches `cmd_report_timer`), so the
+    timer is `chorus timer`; when the workflow package exists it is that package's.
+  - **chorus's older multi-line command summaries lose their details in `-h`/`--help`** (no blank
+    line after the first line: `skip new`, `check`, `brief`, `project add`, `hooks status`, ...):
+    cli.sh takes the details from after a blank line. Before 0.5.0 too.
 - **An agent's `chorus skip`: refused for now, open** (2026-12-11, chorus 0.1.1). `skip new`
   refuses with 77 when `CHORUS_AGENT` is set (the adapters set it). Open: whether that is the
   rule for good, or an agent may ask through the person's inbox (agents/04's approvals) instead

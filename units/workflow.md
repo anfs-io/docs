@@ -18,6 +18,6 @@ session); **the workflow package** is a way of working a scope installs. Until t
 
 ## Plans
 
-1. `01-report` (draft 2026-12-15, was `chorus/09-report`) — what was done over a stated period,
+1. `01-report` (built 2026-12-15: stack 95f45f6, chorus 0.5.0, as `chorus report`; was `chorus/09-report`) — what was done over a stated period,
    for the person, a manager and the CEO (DELIVERABLE.md); reads git, the docs and the event log
    files, run by hand or a timer. Can come before chorus 03-08.
