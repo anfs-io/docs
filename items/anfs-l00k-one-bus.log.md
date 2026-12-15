@@ -179,3 +179,8 @@ notifier was stopped. That was fixed with a background child, `wait` and a TERM 
   (`no route to host` on a Mac: Local Network). Sapphire's anfsd is still a dev build (an old
   `ANFSD_BIN`): remove it. The leaf password appeared in a pasted server.conf: the person rotates
   it. Next: the report test; the tailnet on 2026-12-16.
+- 2026-12-15, the report test passed: r-20261215-3 filed on sapphire notified on mbp2 (chorus-notify,
+  Bus: hub), and `anfs report show r-20261215-3 --host sapphire` on mbp2 printed it from the event.
+  Sapphire's `ANFSD_BIN` was removed; both hosts run anfsd v0.5.0 (release). Small fix owed: on
+  sapphire itself, `anfs report show <id> --host sapphire` fails ("no report ... from sapphire in
+  this host's log"); `--host` naming this host should read the local record.
