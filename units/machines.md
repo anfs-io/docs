@@ -1,6 +1,6 @@
 ---
 objective: A machine is defined in a file anywhere (a project's pmm.yml, found as Vagrant finds a Vagrantfile), started, shown and provisioned by pmm from the command line, on qemu or tart, with a screen when wanted
-status: decided 2026-12-12 with the person; the pmm plans (2026-12-15): 06 built, 07-10 drafted
+status: decided 2026-12-12 with the person; the pmm plans (2026-12-15): 06 and 07 built, 08-10 decided
 ---
 
 # machines
@@ -44,9 +44,9 @@ reboot test (remote-agents/01) in a macOS VM.
 6. `06-lookup` (2026-12-15) — one lookup library (`resolve.sh` takes `catalog.sh`) and one rule:
    local origin first, the higher source wins (ppm's layering its own), a dependency in the same
    or a lower source (pcm's `x-pcm.depends_on` now too). Built: log.md.
-7. `07-machine-file` (draft) — `pmm.yml` in Compose's terms; networks as Compose's (project's own,
+7. `07-machine-file` (2026-12-15) — `pmm.yml` in Compose's terms; networks as Compose's (project's own,
    `external: true`), out of sources; pcm's project files (`compose.yml` found upward, `pcm init`,
-   `-a`, `<project>/<name>`).
+   `-a`, `<project>/<name>`). Built (core 43d1cad, pmm 0.5.0, pcm 0.10.0): log.md.
 8. `08-commands` (draft) — `pmm logs`, pcm `provision` → `bind`/`unbind` (and the hook), `pmm init`
    on the new file; space.yml's unused features dropped, `machines:`/`containers:` stanzas.
 9. `09-cloud-init` (draft) — `user_data:`: a NoCloud seed for qemu guests, a subset over ssh for

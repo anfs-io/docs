@@ -6,6 +6,29 @@ gets a unit.
 
 ## Toolkit
 
+- **Compose's `profiles:` in pmm.yml: the person's question** (2026-12-15, machines/07): pmm.yml
+  takes Compose's machine keys but not `profiles:` (Compose's: a service started only when its
+  profile is asked for), which would clash with pmm's `profile:` (a size: small, medium...) and
+  `pmm run --profile`. Keep it out, or take it under another name (`x-` or a renamed size key)?
+  Deferred; nothing reads it today (an unknown key, a validate error).
+
+- **pcm projects: what 07 left** (2026-12-15, machines/07): a project's snapshots and `reset` are
+  refused (its data is podman's named volumes, which `snapshot create` does not copy); a project is
+  only reachable from its directory (or `-f`): `pcm ps -a` elsewhere shows its containers as
+  `<project>/<service>` with FROM `project`, but `pcm down <project>` there does not find it (pmm
+  finds a project's machines anywhere by their records; pcm keeps none for a project). A project
+  and a catalog service of one name are one compose project (Compose's rule, `-p <name>`): pcm
+  refuses to start the second, as for two sources' definitions. Completion does not offer a
+  project's services yet.
+
+- **pcm `anfs/tests/pcm-local-env.bats` 2 still fails on main** (2026-12-15, seen again by
+  machines/07 at core 6ca4f4b, the file alone): `run cmd_list` directly, status not 0 (already
+  noted below, "pcm/anfs tests failing on main before machines/03"). The pcm and pmm suites at
+  6ca4f4b otherwise fail only where already noted: pmm `image-validate.bats` 2, pcm `edges.bats`
+  8-13, `manifest.bats` 8, 9, 21, `provision.bats` 3, `run.bats` 11, `toolkit.bats` 3. Not
+  looked into (manifest 8/9, provision 3, run 11 are not in this file before: they fail on main,
+  the same with 07's changes).
+
 - **psm and iso onto the one lookup library** (2026-12-15, machines/06-lookup): both already
   follow the rule (local first where there is one, the first origin with the name wins) but in
   their own code. psm's `_anfs_skill_by_name` (lib/anfs/skill.sh) loops over `anfs_sources

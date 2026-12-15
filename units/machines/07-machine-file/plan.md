@@ -1,5 +1,5 @@
 ---
-status: in progress (decided 2026-12-15 with the person; building)
+status: done (2026-12-15: core 43d1cad, anfs-dev 8dd0fe6; log.md)
 objective: pmm.yml in Compose's terms (with project networks as Compose has them), and pcm gets project files the same way — a compose.yml found upward, `pcm init`, `-a`, instances `<project>/<name>`
 ---
 
