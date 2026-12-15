@@ -23,3 +23,9 @@ Fix: vsm's `no plugin` rows (and its 69 exits) name the package that provides th
 for it. Consider: the person's vsm layer, or `vsm init`, declares the plugin packages its
 accounts' types need, so installing the layer brings them (its package.yml `depends:` from the
 types in accounts.yml).
+
+Also seen there: after the plugin was installed and vsm wrote `imports.d/vsm.toml`, fnox still said
+"No providers configured", because stack/fnox's generated `~/.local/state/fnox/config.toml` (its
+`import =` list) is written at shell start and predated the file. vsm, after writing a providers
+file, should regenerate that list (stack/fnox's generator, callable outside a shell start) or
+say "open a new shell".
