@@ -1,6 +1,6 @@
 # ANFS 1.0: the deliverable
 
-**Status: draft for the person's review (2026-12-15).** What "done" means for ANFS, in
+**Status: agreed with the person (2026-12-15).** What "done" means for ANFS, in
 milestones with checkable criteria, so a direction report (`chorus report --for direction`) can say
 how far along we are. Drawn from README.md, ROADMAP.md, AGENT-NATIVE*.md and the decisions of
 2026-12-15. Status as of 2026-12-15.
@@ -28,8 +28,11 @@ spaces of their own.
 | M7 | **The agent layer (chorus)** | every session in every harness visible on the bus; a scope's workflow enforced by the gate; dispatch, inbox and approvals opt-in through chorus; the workflow package (jobs, status that cannot drift) | **Designed** (chorus decisions 12-19); 01-02 built; the rest at the end of the roadmap |
 | M8 | **Several machines and remote** | machines on one tailnet; agents seen and driven from a phone (herdr); one bus across machines; pushing without prompts; the rule against diverged checkouts | **Started.** Tailscale proven by hand (the demo); tsm, herdr mobile and push credentials open |
 
-**Not in 1.0** (the layers above, or later): cim and ctm (the cloud and its tenants: RWS's),
-deploy, metal, orchestrators (Firstmate, beads), other work sources (GitHub issues, Jira).
+**ANFS 1.1** (the person, 2026-12-15): cim and ctm, the cloud and its tenants (RWS builds on
+them); `notes/cim-eval.md`, ROADMAP step 8.
+
+**Later, not planned**: deploy, metal, orchestrators (Firstmate, beads), other work sources
+(GitHub issues, Jira).
 
 ## How the direction report uses this
 
@@ -39,8 +42,8 @@ measured by its criteria. Direction changes (a milestone added, dropped or reord
 out. The report reads its facts from the units and plans each milestone names, and this file is
 updated when the person changes the deliverable.
 
-## For the person
+## Agreed (the person, 2026-12-15)
 
-1. Is the one-sentence deliverable right?
-2. The milestones: anything missing, merged or to split? Is M8 in 1.0?
-3. cim and ctm outside 1.0 (they are RWS's): agreed?
+1. The one-sentence deliverable: yes.
+2. The milestones M1-M8 as they are, M8 in 1.0.
+3. cim and ctm: ANFS 1.1.
