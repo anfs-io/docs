@@ -17,6 +17,13 @@ gets a unit.
   output as they are; `snapshot remove` must not break a chain other snapshots stand on (rebase or
   refuse). Tests on Linux in a VM (the VM phase).
 
+- **vsm's Bitwarden providers need fnox ≥ 1.53.0** (the person's live test, 2026-12-15): a
+  `bitwarden` provider with `collection` (decision 6's provider per vault) fails on fnox 1.52 with
+  `unknown option '--collectionid'` (fnox passed it to `bw get`); fixed in fnox 1.53.0 (jdx/fnox#1376,
+  released 2026-12-15). Declare the minimum in stack/bitwarden (or fnox's package), and have
+  `vsm status`/`bitwarden status` warn on an older fnox. mise's cached version list hid 1.53 for a
+  while (`MISE_FETCH_REMOTE_VERSIONS_CACHE=0 mise upgrade fnox`).
+
 ## Toolkit
 
 - **The base and the `chorus` stack: what is left** (chorus decision 20, built 2026-12-15:
