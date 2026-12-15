@@ -184,10 +184,10 @@ core/anfsd's `anfs-inbox` (beside `anfs-agents`), `--json` on every command:
 | --- | --- |
 | `anfs inbox [ls] [SPEC] [--all]` | `ID STEP SPACE WHAT RUN AGE STATE`; pending items addressed to the person, `--all` the last 30 days. STEP is the approval's step, or `dispatch` for unhandled work (3a). WHAT: `core +3 (r-20261023-4)`, `core/pcm, core/anfs`, `origin main`, `report.filed r-20261024-2 (queue)` |
 | `anfs inbox show <id> [--diff] [--log]` | the step and why it is the person's; the trigger (report id and title); the run (rule, role, harness, status, its summary); per repo base..head, the commits, the diffstat, a warning when a `space.yml` changed; `verify:`'s result (exit, the last 20 lines, the log's path); **the exact commands approve will run**; then what the next steps would be. `--diff` the full diff, `--log` the run's log (`anfs agents logs`) |
-| `anfs inbox approve <id>... [--through install\|push] [-y]` | asks unless `-y`; `--through` gives the later steps of the same run now (each recorded as its own `approval.given` when requested) |
+| `anfs inbox approve <id>... [--through install\|push] [-y]` | asks unless `-y`; `--through` gives the later steps of the same run now (each recorded as its own `approval.given` when requested). Then (since `inbox-feedback`) waits up to 60 s for anfsd and says what happened per step, what is left by hand and what follows; exit 1 when a step failed |
 | `anfs inbox refuse <id> [--reason TEXT] [-y]` | the run ends `canceled`; the job stays |
-| `anfs inbox request merge\|install\|push --job J [--repos R...]` | a request without a run, for a session that worked in a job by hand (this orchestration's ff-merge, through the inbox). Requesting is not approving |
-| `anfs inbox redispatch <id>... [-y]` | unhandled work (3a): dispatch the event again now, through 02d's `anfs agents redispatch`; the item is done when the new run is recorded |
+| `anfs inbox request merge\|install\|push --job J [--repos R...]` | a request without a run, for a session that worked in a job by hand (this orchestration's ff-merge, through the inbox). Requesting is not approving. Asked in a space (since `inbox-feedback`), it is that space's: its events reach the space's coordinator |
+| `anfs inbox redispatch <id>... [--note TEXT] [-y]` | unhandled work (3a): dispatch the event again now, through 02d's `anfs agents redispatch`; the item is done when the new run is recorded. `--note` (since `outcomes`) goes into the new run's prompt |
 | `anfs inbox dismiss <id>... [--reason TEXT] [-y]` | unhandled work (3a): nobody will handle it; recorded with the answerer, and the item leaves `ls` |
 
 - **Addressing**: every item is `to: person` in 04, and `ls` lists those. When roles come, `to`
@@ -226,9 +226,8 @@ Three sources, all 02d's records (04 adds no guard and changes none):
   run may redispatch or dismiss.
 - `stale` and `loop` stay terminal for dispatch (02d); the inbox only makes them visible and
   answerable by a person.
-- Not here: a run that failed (it is in `anfs agents ls` and has its `run.failed`), a report no
-  rule matched (that is the rules' business, not lost work). Both can be added when roles bring
-  notices.
+- **Outcomes** (decided 2026-10-24, [outcomes.md](anfs-dxxz-every-run-s-outcome-is-handled-and-the.md)): the inbox gets only what needs the person; everything else resolves itself and leaves a notice (`run.resolved`, in the coordinator's wake set and notify's default). The agent ends with `VERDICT: fixed | already-fixed | not-a-bug | needs-decision` and a reason (none: fixed with commits, needs-decision without). A verify that fails the first time is redispatched once by anfsd (the check's tail in the prompt, the job reused), never twice for one rule and event; a second failure is an item (STEP `dispatch`, status `failed`). already-fixed and not-a-bug close the report with the reason (`anfs report close --reason`, reopenable with `anfs report reopen`). needs-decision (and a close that failed, or a verdict the commits contradict) is an item (status `decide`). `redispatch` takes `--note`, put in the new run's prompt; `dismiss` takes these items too.
+- Not here: a run that failed otherwise (exit, timeout: it is in `anfs agents ls`, has its `run.failed` and its `retries:`), a report no rule matched (that is the rules' business, not lost work).
 
 *Alternatives:* approvals only (the first version's answer to its open question 5: an overflow
 would then be visible only in `anfs agents ls`, and the first slice's "nobody is watching" fails
@@ -457,6 +456,7 @@ No test starts a real harness, touches the running bus or merges a real repo.
    (section 3a). This replaces the first version's "approvals only" (review F5). Still out: failed
    runs and reports no rule took, until roles bring notices.
    **Decided:** (2026-10-24) approvals plus unhandled work, as section 3a.
+   **Decided:** (2026-10-24, changed in `outcomes`) a verify that failed again and a needs-decision are items too; everything else resolves itself with a notice (section 3a, [outcomes.md](anfs-dxxz-every-run-s-outcome-is-handled-and-the.md)).
 6. 02b's open question 1 (`--setting-sources`/`--bare` for dispatched claude): goes with 02d's
    settings isolation now, not 04a.
    **Decided:** (2026-10-24) with 02d (decided there: `--setting-sources local --strict-mcp-config`,

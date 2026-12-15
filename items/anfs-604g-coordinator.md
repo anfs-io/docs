@@ -259,13 +259,13 @@ coordinator: claude          # or none (the default when absent)
 # the long form, when a space wants other wake types or the fallback:
 coordinator:
   harness: claude
-  wake: [report.filed, run.completed, run.failed, run.canceled, run.rejected, run.auth-required, approval.requested]
+  wake: [report.filed, run.completed, run.failed, run.canceled, run.rejected, run.auth-required, approval.requested, approval.done, approval.failed, approval.expired, approval.refused]
   window: 5s
   arm: hooks                 # or task (section 5's fallback)
 notify: [approval.requested] # 06c: what anfsd turns into OS notifications ([] for none)
 ```
 
-**The default wake set** is the list above: a report filed into the space, a run ending (A2A's terminal states) or waiting on the person (04's `run.auth-required`), an approval requested, and unhandled work (02d's `run.rejected`, which 04's inbox shows as an item). Not `run.submitted`/`run.working` (the coordinator's own dispatch noise), not `container.*` (the ui's), not `lease.*`. Unknown keys under `coordinator:` or a value other than `claude`/`none` make wsm warn and treat it as `none`.
+**The default wake set** is the list above: a report filed into the space, a run ending (A2A's terminal states) or waiting on the person (04's `run.auth-required`), an approval requested, what came of an answer (`approval.done`, `.failed`, `.expired`, `.refused`; added 2026-10-24 in `inbox-feedback`, see `items/anfs-yaem-inbox.feedback-log.md`: a request from `anfs inbox request` has no run, so these are the only events that say "merged X / install failed"), and unhandled work (02d's `run.rejected`, which 04's inbox shows as an item). Not `approval.given` (its done or failed follows within the step), not `run.submitted`/`run.working` (the coordinator's own dispatch noise), not `container.*` (the ui's), not `lease.*`. Unknown keys under `coordinator:` or a value other than `claude`/`none` make wsm warn and treat it as `none`.
 
 **What wsm does at `install`** (and `wsm install` again after `space.yml` changes; `anfs src update` does not run it):
 
@@ -365,7 +365,7 @@ After **06c**: rebuild and restart anfsd; `ppm install core/anfsd`; `brew instal
 3. **Sessions started below the space's root** (`~/spaces/anfs-dev/runtime`) read no space settings (Claude Code reads project settings from the starting directory only). Accept it (start at the root, as `wsm cd` does), or later add a user-scope hook owned by core's package that resolves the space from `cwd`. **Pick: accept for 06**; revisit if it bites.
 4. **TTLs:** `ttl` 90 s with a renewal every 30 s while listening, `work_ttl` 2 h while a woken or prompted session works. **Pick: these defaults**, overridable per claim; a turn longer than 2 h loses the role to the next session that prompts, which is acceptable for a companion.
 5. **The inbox line in spaces without a coordinator:** wsm then manages `.claude/settings.json` in every installed space. **Pick: yes**, every installed space gets the inbox entry; `ANFS_INBOX_HINT=off` per session.
-6. **The default wake set:** `report.filed`, the terminal `run.*` states, `run.auth-required`, `run.rejected`, `approval.requested`. **Pick: as listed**; a space narrows or widens it with `coordinator: {wake: [...]}`.
+6. **The default wake set:** `report.filed`, the terminal `run.*` states, `run.auth-required`, `run.rejected`, `approval.requested` (and since `inbox-feedback` `approval.done|failed|expired|refused`). **Pick: as listed**; a space narrows or widens it with `coordinator: {wake: [...]}`.
 7. **Notifications:** always on `approval.requested` (not answered within 10 s), per-space `notify:` list, host switch `ANFSD_NOTIFY`; no idle detection. **Pick: as described**; unhandled work (`run.rejected`) not notified by default.
 8. **Runs and leases:** `wsm lease claim` refuses in a dispatched run (77). **Pick: refuse**; a run that should hold a role is a different design (a long-lived worker), not a task.
 9. **Where the lease commands live:** in wsm (`wsm lease`, `anfs space lease` through the alias) with the library in core/anfs, against a new top-level `anfs lease`. **Pick: wsm**, beside `wsm events`.
