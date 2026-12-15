@@ -104,7 +104,7 @@ project networks); cloud-init; agents driving machines; `space.yml` `containers:
 - [anfs-iu9f](../items/anfs-iu9f-space-yml-s-map-form-still-used-so-kept.md) idea, draft: space.yml's `skills:` map form: still used, so kept by machines/08
 - [anfs-p53b](../items/anfs-p53b-pmm-after-machines-09.md) task, draft: pmm, after machines/09
 - [anfs-v6r5](../items/anfs-v6r5-machines-09-s-macos-half-user-data-on.md) idea, draft: machines/09's macOS half: user_data on tart machines
-- [anfs-njkz](../items/anfs-njkz-pmm-push-from-macos-copies-appledouble.md) bug, draft: pmm push from macOS copies AppleDouble ._ files into the guest
+- [anfs-f73n](../items/anfs-f73n-pmm-a-guest-paused-on-io-error-host-disk.md) bug, draft: pmm: a guest paused on io-error (host disk full) hangs provision and ssh silently
 - [anfs-xvox](../items/anfs-xvox-dev-vms-that-know-the-project.md) idea, draft: Dev VMs that know the project: credentials carried in, tooling detected
 - [anfs-kwfi](../items/anfs-kwfi-machine-files.md) plan, done: machine files
 - [anfs-sx8k](../items/anfs-sx8k-cli-parity.md) plan, done: pcm and pmm: the commands they share
@@ -114,4 +114,5 @@ project networks); cloud-init; agents driving machines; `space.yml` `containers:
 - [anfs-1il8](../items/anfs-1il8-lookup.md) plan, done: One lookup library
 - [anfs-ghi1](../items/anfs-ghi1-machine-file.md) plan, done: The machine file in Compose's terms; pcm's project files
 - [anfs-arsm](../items/anfs-arsm-commands.md) plan, done: The commands, and space.yml's stanzas
+- [anfs-njkz](../items/anfs-njkz-pmm-push-from-macos-copies-appledouble.md) bug, done: pmm push from macOS copies AppleDouble ._ files into the guest
 <!-- /chorus:items -->

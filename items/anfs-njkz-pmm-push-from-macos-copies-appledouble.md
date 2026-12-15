@@ -3,9 +3,10 @@ type: item
 id: anfs-njkz
 title: "pmm push from macOS copies AppleDouble ._ files into the guest"
 kind: bug
-state: draft
+state: done
 unit: machines
 created: 2026-12-16
+closed: 2026-12-16
 generated: {by: claude-code, at: "2026-12-16T05:28:59+08:00"}
 ---
 
@@ -35,3 +36,9 @@ Fix: the push's sending tar must not write Mac metadata: `COPYFILE_DISABLE=1` in
 (bsdtar honours it; GNU tar ignores it), or `--no-mac-metadata`/`--no-xattrs` where bsdtar is the
 tar. A bats test: a pushed directory from macOS has no `._*` entry. The workaround used in the
 trial: `COPYFILE_DISABLE=1 pmm provision ...` after removing the copies in the guest.
+
+## Log
+
+### 2026-12-16
+
+- state: draft → done (claude-code): core a4084ba: pmm's push tars with COPYFILE_DISABLE=1 --no-xattrs --exclude='._*' (the fresh guest's sources: host copy stowed cleanly)
