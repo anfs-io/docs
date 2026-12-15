@@ -44,3 +44,19 @@ For anfs (pmm projects already mount a folder and the host's sources, and provis
 
 Compare when designing: devvm's devcontainer.json support (a standard others read), its
 read-only shared toolchains, and its network allowlist for agents.
+
+## Sequencing (the person, 2026-12-16)
+
+**Decided:** after cnfs's conversion to chorus, this is next, for LGAT's Solana work. Order:
+0. **The VM bugs found by the Debian ui trial (anfs-c0gi's Log)** as a batch first: anfs-njkz,
+   anfs-l64j, anfs-5if9, anfs-fn05, anfs-p81v, anfs-2y2l, anfs-zwoc. Two of them report success on
+   failure (p81v, 2y2l): a dev VM must not be built on tools that lie about it.
+1. **Solana on arm64 Linux:** the Mac's guests are arm64; check whether Agave ships aarch64 Linux
+   releases or needs a source build (slow once, then baked into the image); x86 under emulation is
+   too slow for `solana-test-validator`. Likely what sank the first attempt: confirm from its notes.
+2. **Detection** (`meta: detect`, `Anchor.toml` → a solana package) and **an image per stack**
+   (`from: debian-13` plus the packages; snapshots for the before-agent state). Linux guests only
+   (a macOS guest has no containers). Budget memory/disk; forward 8899/8900 (and the tailnet trick,
+   anfs-c0gi option B, for the phone).
+3. **Credentials carried, not copied**, before any mainnet work: devnet/test keypairs may live in
+   the guest; **mainnet keys never enter it**, above all with an agent inside (devvm's proxy model).
