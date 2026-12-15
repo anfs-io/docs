@@ -175,7 +175,10 @@ their adapters the dispatcher (decision 13). The rest, revised 2026-12-15:
 8. `08-statusline` — the active plan on the person's screen, per harness (herdr's sidebar too,
    `notes/herdr-eval.md`).
 
-Later, not planned (decision 17): orchestrators, other sources, jobs of worktrees.
+9. `09-report` (draft 2026-12-15) — `chorus report`: what was done over a stated period, for the
+   person, a manager and the CEO (DELIVERABLE.md); can come before 03-08.
+
+Later, not planned (decision 17): orchestrators, other sources.
 
 ## Open questions
 
