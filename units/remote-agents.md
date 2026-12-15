@@ -90,6 +90,7 @@ To write after tsm/01. Likely:
 - [anfs-n9lr](../items/anfs-n9lr-tailnet-ui.md) plan, ready: A unified anfs UI across the tailnet (review)
 - [anfs-ox8c](../items/anfs-ox8c-guard-against-syncing-away-unpushed-work.md) task, ready: Guard against syncing away unpushed work
 - [anfs-yanr](../items/anfs-yanr-anfsd-s-report-sink-still-writes-backlog.md) bug, ready: anfsd's report sink still writes BACKLOG.md (format 1) into the docs repo
+- [anfs-2erw](../items/anfs-2erw-anfs-report-list-shows-nothing-for-a.md) bug, ready: anfs report list shows nothing for a chorus project target (reads BACKLOG.md's headings)
 - [anfs-9i7j](../items/anfs-9i7j-chorus-notify-other-hosts-approval.md) idea, draft: chorus-notify: other hosts' approval.requested and run.resolved, without doubling
 - [anfs-dj40](../items/anfs-dj40-runtime-clone-main-cannot-fast-forward.md) task, draft: runtime clone: main cannot fast-forward to the rebased anfsd-050; stale v0.4.0 tag
 - [anfs-wliw](../items/anfs-wliw-one-bus-after-remote-agents-03.md) task, draft: One bus, after remote-agents/03
