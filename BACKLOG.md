@@ -6,6 +6,24 @@ gets a unit.
 
 ## Toolkit
 
+- **Done** (core 73fe8e0, anfs 0.26.0; anfs-dev e16c6c6, dev 0.1.24; `units/setup/07`):
+  `install.sh --sources DIR` links the sources it would clone from `DIR/<alias>`; a source whose
+  directory is a link is never cloned or pulled (`gitsrc_linked`), so a local `--repo` is not pulled
+  either; the round trips and `ppm container|vm install` run it, nothing pre-linked. Left:
+  - **core/ui fails on a fresh install** (setup/07's Linux container, 2026-12-15, local main): core/system
+    starts core/ui, whose compose.yml mounts `${HOME}/.local/state/nats/users/reader`, which only
+    core/nats makes and core/system does not install. `pcm: warning: core/ui: ... allowed mount ...
+    does not exist`, core/system `partial`, `anfs install system` and so install.sh exit non-zero.
+    The round trips' "core/system installed" check would fail the same. Make the mount optional
+    (or the reader file core/anfs's), or put core/nats in core/system.
+  - **The person's `~/scratch/vm-mac/install-anfs*.sh`** still pre-link `/src` and write `user.list`:
+    `bash /src/core/install.sh --sources /src [--repo /src/rjayroach]` replaces that.
+  - `anfs src add <local path>` links the source only at the next `anfs src update` (`anfs src
+    install` then says "not cloned yet"); the round trips run both. Link at add?
+  - pcm: two `pcm run` of one project at once collide (`pod_<project>` already exists, podman
+    compose's traceback); `pcm remove` with no service named is a usage error in a project
+    directory, though `up`/`down`/`validate` act on the project.
+
 - **Done** (core 3fc21a7, pmm 0.7.0; stack 2f0d62b; the person's decision 2026-12-15: rename the
   size key; `units/machines.md`): `profile:` is `size:`, `pmm run --profile` is `--size`,
   `machines/profiles.yml` is `machines/sizes.yml` (a source's and `$PMM_MACHINES_HOME`'s),
@@ -1431,8 +1449,8 @@ Recent failures in the log (~/.local/state/anfs/anfs.log):
   - anfs-io/events' REGISTRY.md says "The types are core's `ANFS_EVENT_TYPES`
     (`lib/anfs/events.sh`)": core has no such list now (anfs_publish takes any short type). Fix
     the sentence with the next registry change.
-  - anfs `settings.bats` 3 fails at main (pcm reads `PCM_FILE`, pcm.env does not document it; from
-    machines/07): pcm's.
+  - ~~anfs `settings.bats` 3 fails at main (pcm reads `PCM_FILE`, pcm.env does not document it; from
+    machines/07): pcm's.~~ Done (core 73fe8e0, pcm 0.12.1: `PCM_FILE` under pcm.env's Internal).
   - The person: `~/scratch/vm-mac/pmm.yml`'s `profile: medium` is now a validate error: make it
     `size: medium`. A `~/.config/pmm/machines/profiles.yml` of their own would be `sizes.yml` (none
     exists on this Mac).
