@@ -104,6 +104,7 @@ project networks); cloud-init; agents driving machines; `space.yml` `containers:
 - [anfs-iu9f](../items/anfs-iu9f-space-yml-s-map-form-still-used-so-kept.md) idea, draft: space.yml's `skills:` map form: still used, so kept by machines/08
 - [anfs-p53b](../items/anfs-p53b-pmm-after-machines-09.md) task, draft: pmm, after machines/09
 - [anfs-v6r5](../items/anfs-v6r5-machines-09-s-macos-half-user-data-on.md) idea, draft: machines/09's macOS half: user_data on tart machines
+- [anfs-xvox](../items/anfs-xvox-dev-vms-that-know-the-project.md) idea, draft: Dev VMs that know the project: credentials carried in, tooling detected
 - [anfs-kwfi](../items/anfs-kwfi-machine-files.md) plan, done: machine files
 - [anfs-sx8k](../items/anfs-sx8k-cli-parity.md) plan, done: pcm and pmm: the commands they share
 - [anfs-6p3i](../items/anfs-6p3i-pmm-anfs-provisioner-sources-host-writes.md) bug, done: pmm anfs provisioner (sources: host) writes user.list as a file; a source's anfs layer shipping…
