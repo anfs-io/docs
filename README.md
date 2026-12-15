@@ -60,3 +60,5 @@ dev-process/        how anfs itself is developed: the tracking format, the dev l
 ```
 
 Docs written before the repos merged use old names: see [notes/old-names.md](notes/old-names.md).
+
+chorus-format: 2
