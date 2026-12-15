@@ -232,3 +232,10 @@ the body edited anywhere but an editor, live updates, timeline beyond what `show
   `package.*` event, plugins baked into a release image.
 
 **Needs the person:** review this design before T005; decide (a) the Items plugin inside the chorus package (as here) or a separate `chorus-ui` package that depends on it; (b) `meta.rpc` with explicit verbs on the tool's package (as here) versus `anfs rpc` running any tool a ui plugin names; (c) whether anfs-zj4i's reports and hosts are a plugin (a core package's) or the ui's own pages; (d) adding a markdown gem (kramdown, pure Ruby) to the ui.
+
+**Decided (the person, 2026-12-16):** the design's recommendations: (a) the Items plugin lives in
+the chorus package; (b) tools expose their commands to the ui with explicit verbs in their own
+package (`meta.rpc`); (c) anfs-zj4i's reports and hosts become a plugin from core/anfsd; (d) the ui
+may add kramdown. And: chorus finds a project from the ui by **`--repo <space>/<path>`** (wsm's
+repository id, `anfs-dev/docs`) or **`--space <id>`** (when the space has one chorus source), not a
+`--project` flag: the existing layouts and names.
