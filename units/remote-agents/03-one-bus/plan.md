@@ -1,5 +1,5 @@
 ---
-status: draft 2026-12-15 (asked by the person); waits for the person's approval; after the push and the other Mac's repair
+status: built 2026-12-15 (approved by the person 2026-12-15); the two-server test passed on this Mac; the live test on the two Macs waits for the person (Needs the person, below) and for runtime v0.5.0's release
 objective: Two Macs, one bus: an event on either host (first: a filed report) reaches the other within seconds, and the person is notified; the thin first slice of M8, before the rest of chorus
 ---
 
@@ -78,3 +78,97 @@ the VM phase).
 1. Hub: this Mac or the other one? Recommended: whichever stays on; a third always-on host later.
 2. Notify on which events, beyond `report.filed`? Recommended: `report.*`, `site.failed`, and later
    chorus's approvals.
+
+## Status (2026-12-15)
+
+Built on branch `one-bus`, merged fast-forward into local main, not pushed (log.md):
+
+| Repo | Commits | Versions |
+| --- | --- | --- |
+| anfs-io/events | 4a59ee0 | spec 1.3.0 (`host`; report.filed `summary`, `summary_cut`) |
+| runtime | b70d6b7, 6d2b098 | anfsd, next tag v0.5.0 (not tagged: the person's) |
+| core | 4f2d732 | anfs 0.31.0, nats 0.3.0, anfsd 0.6.0 |
+| stack | b233a22 | chorus 0.7.0, stack chorus 0.2.0 |
+
+anfs-dev needed no change.
+
+## Decisions (2026-12-15, the build)
+
+1. **A star.** The hub's `ANFS` sources each leaf's through its JetStream domain, and nothing
+   sources the hub's. A leaf's anfsd records the hub's `ANFS` into its own log through a durable
+   consumer on the hub. No stream sources one that sources it back, so nothing loops and nothing is
+   left to the dedup window. Two-way sourcing would echo each event back to its origin, and
+   after a sleep longer than the 24 h window the echo is stored twice.
+2. **The extension is `host`**, not `anfshost`: the spec's extension names carry no prefix (§10).
+3. **The report travels in the event.** report.filed carries `summary`, at most 2048 bytes of the
+   report without its diagnostics, with `summary_cut` when cut. `anfs report show <id> --host H`
+   reads it from the local log. Nothing is fetched over the bus, and the filing host may be
+   asleep.
+4. **Only this host's events act.** Dispatch and the report sink skip other hosts' events; the
+   recorder records them all.
+5. **A NATS user per leaf host, with password only.** The password is the secret
+   `ANFS_NATS_LEAF_<HOST>`, the same on both ends. nats-server takes no `permissions` on a leafnode
+   user. The leaf's remote denies `anfs.>` both ways.
+6. **chorus-notify** is a pull consumer per host, `chorus-notify-<host>`. On a leaf it reads the
+   hub's stream, so it reports every host's events wherever it runs. Its events, hosts and
+   notifier are settings (answers Open 2: `report.filed report.closed site.failed` by default).
+
+## Needs the person
+
+**Needs the person:** the live test on the two Macs over the tailnet.
+
+1. **Choose the hub.** Pick the Mac that stays on; below it is **A**, and the other Mac is **B**.
+   On each Mac, choose its bus name, `ANFS_HOST`: short, `a-z0-9-`, for example `mini` and
+   `mbp2`. Set it on each Mac with `anfs config set ANFS_HOST=<name>`, or in
+   `~/.config/anfs/anfs.local.env`.
+2. **Release anfsd v0.5.0.** Push runtime's main, tag `v0.5.0` and publish its release (the
+   release workflow, `release.yml`, builds the four binaries). Then, in core, run
+   `packages/anfsd/tests/pins --print` and put the new version and sums into
+   `packages/anfsd/pins.yml`; this bumps core/anfsd. Until then, set
+   `ANFSD_BIN=<a go build of runtime main>` on both Macs: v0.4.0 has no host, sourcing or guard.
+   Also bring the other Mac's unpushed runtime commits (agents/04a, 06b, 06c) in before the tag
+   (BACKLOG).
+3. **Make B's password in 1Password**, once, on either Mac:
+   1. Run `vsm secret add ANFS_NATS_LEAF_<B> --vault <your ops vault>`. Paste a value from
+      `openssl rand -hex 32` at the hidden prompt.
+   2. Commit and push your source's fnox `secrets.toml`, then pull it on the other Mac
+      (`ppm install <source>/fnox` there if vsm says so).
+   3. Check it on both Macs with `fnox get ANFS_NATS_LEAF_<B> >/dev/null && echo ok`. It must not
+      print the value.
+
+   vsm warns that no package declares the name for a command. That is expected: core/nats reads it
+   with `fnox get`.
+4. **Install the chorus stack on this Mac.** Push core and stack first, then run
+   `anfs install chorus`. The other Mac has it already; update it with `ppm install -r` for
+   core/anfs, core/nats, core/anfsd and stack/chorus.
+5. **Settings on A** (the hub), in `~/.config/nats/nats.local.env`:
+
+       ANFS_NATS_HUB=true
+       ANFS_NATS_LEAF_LISTEN=<A's tailnet IPv4: tailscale ip -4>
+       ANFS_NATS_LEAVES=<B>
+
+6. **Settings on B** (the leaf), in `~/.config/nats/nats.local.env`:
+
+       ANFS_NATS_LEAF_URL=nats-leaf://<A's tailnet name>:7422
+       ANFS_NATS_HUB_NAME=<A's ANFS_HOST>   # only when the tailnet name's first part is not it
+
+7. **Restart and check.** On A, then on B: `anfs bus restart`, which renders server.conf and
+   link.env and restarts nats and then anfsd. Then run `anfs bus status`. On A, the row
+   `link <B>` should be `ok up`; on B, `link ok up: a leaf of <A>`. Run `chorus notify status` on
+   each: the service is running and the bus is hub, or "leaf of <A>".
+8. **Verify the done-when.**
+   1. On B, in a space, run
+      `anfs report --title "one bus test" --actual "testing" --expected "a notification"`.
+      Within seconds A shows "chorus: a report filed on <B>", naming
+      `anfs report show <id> --host <B>`. B notifies too, through the hub's stream; set
+      `CHORUS_NOTIFY_HOSTS` on B to leave its own events out.
+   2. On A, `anfs events ls` lists it with a HOST column of `<B>`, and
+      `anfs report show <id> --host <B>` prints its summary.
+   3. Swap the roles of filer and reader: file on A. B notifies, and B's `anfs events ls` shows
+      it, recorded from the hub.
+   4. Take B off the bus: on B, run `anfs bus stop nats`, or take it off the tailnet.
+      1. While it is off, A's `anfs bus status` shows `link <B> down`, with when it was last seen.
+      2. File a report on B, then bring B back: `anfs bus start`.
+      3. The report reaches A and is notified once.
+      4. Do the same with B asleep or rebooted, filing on A while it sleeps. B records A's report
+         when it wakes.

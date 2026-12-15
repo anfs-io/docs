@@ -49,7 +49,16 @@ move to VMs for the final development and test of onboarding and tailscale on an
    that only renames. First candidates: vsm (fnox and the OS keychain; `secrets/04-simplify`), pmm
    (against Lima and tart, more so after cloud-init), ppm's dotfiles half (against chezmoi, stow,
    home-manager). Likely to pass: pcm, psm, cim. And what 1-5 taught.
-7. **chorus**, as revised 2026-12-15 (`units/chorus.md` decisions 12-20): the user-level agent
+7. **chorus**, as revised 2026-12-15 (`units/chorus.md` decisions 12-20). **M8's first slice moved
+   ahead** (the person, 2026-12-15): ~~`remote-agents/03-one-bus`~~ (built 2026-12-15, not pushed;
+   log.md).
+   - It gives two Macs one bus: NATS leaf nodes as a star, `host` on every event (spec 1.3.0),
+     `chorus notify` and `anfs report show --host`.
+   - The two-server test passed on this Mac.
+   - The live test on the two Macs, and anfsd v0.5.0's release, wait for the person (the plan,
+     "Needs the person").
+
+   The rest of chorus: the user-level agent
    layer, built on the VMs: psm's space scope, then 03 harness layer, 04 workflow, 05 agent
    tooling moved in, 06 status, 07 next and note, 08 status line. ~~Decision 20, the base and the
    `chorus` stack~~ (done 2026-12-15, ahead of the rest: core cce5b7b, anfs 0.28.0, core/system
