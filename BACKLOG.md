@@ -1374,3 +1374,11 @@ Recent failures in the log (~/.local/state/anfs/anfs.log):
   real network apply (e.g. the vyos pair): apply exactly the confirmed plan, or confirm per member.
 - **cim: a host's fingerprint is its `hosts.yml` block alone** (same eval): a change to its roles,
   group_vars or cim's version never marks the host `changed`.
+
+- **cnfs: the tool-check fixes and a help polish** (`notes/cnfs-review.md`, 2026-12-15; after
+  machines/08 merges, which updates cnfs for `pcm bind`): the help test (cli/03's group form),
+  `package.yml` description, `CNFS_CD_FILE` declared, help width; then the help polish (one-line
+  summaries, sections with the app's steps, settings out to a topic, topics, examples, `next:`).
+  Done from anfs-dev's side; the agent that uses cnfs never changes it.
+- **cnfs later** (same review): an app's services as a pcm project file; secrets through vsm;
+  `--json`/detail views; cnfs in `anfs tool check`'s survey.
