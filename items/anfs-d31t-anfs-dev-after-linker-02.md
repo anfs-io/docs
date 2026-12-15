@@ -1,0 +1,16 @@
+---
+type: item
+id: anfs-d31t
+title: "anfs-dev after linker/02"
+kind: task
+state: draft
+unit: linker
+tags: [sources]
+created: 2026-10-22
+---
+
+# anfs-dev after linker/02
+
+**anfs-dev after linker/02:** `roundtrip-macos`'s bootstrap parse check lists the new `lib/anfs`
+files (`manifest.sh`, `files.sh`, `platform.sh`); `move.sh` still uses stow and `PPM_GROUP_ID`
+(goes with `linker/05-move`).
