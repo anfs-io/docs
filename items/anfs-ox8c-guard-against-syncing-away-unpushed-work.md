@@ -39,3 +39,39 @@ one machine silently missing from the others is the multi-machine failure mode
 **Acceptance:** a test where a source's branch has a local commit and its upstream moved:
 `anfs src update` keeps the commit (rebases it or stops), never drops it; the agents' rules name
 the guard.
+
+## Log
+
+### 2026-12-16
+
+Points 1 and 3 done, 2 in part; 4 (the bus) is later. core@63af426 (anfs 0.32.0), stack@30e9d88
+(chorus 0.8.2), both merged on this Mac, not pushed.
+
+- **`anfs src update` never drops a commit** (`anfs_repo_update`, core's lib/anfs/repo.sh): fetch,
+  then fast-forward; a branch with commits of its own whose upstream moved is rebased only when
+  that is clean (`Rebased core: 2 commits of yours onto origin/main (not pushed yet)`), else the
+  rebase is aborted, nothing changes, and it stops for that source (exit 1), naming the commits
+  and how to keep them: `rebase them by hand, then push: git -C <dir> rebase origin/main; anfs src
+  push core`, `or keep them on a branch: git -C <dir> branch unpushed-<sha> <sha>`. The automatic
+  update (stale sources) only fast-forwards: nothing rewritten unasked. No `--force`: nothing
+  needed one. Nothing in core resets a source (`git pull` was the only sync; anfs move's `reset
+  --keep` only undoes its own replay).
+- **Unpushed work said**: `src update` ends with `core: 3 unpushed` per source (or `branch wip
+  tracks no upstream`), then `Push them: anfs src push <sources>`. `anfs src ls` has AHEAD;
+  `wsm repo ls` says `unpushed` in STATUS (the count only in `--json`'s `ahead`).
+- **The rule** in core/AGENTS.md ("Syncing a source: never drop a commit", and Development) and the
+  chorus skill.
+- Tests: core's `packages/anfs/tests/src-update.bats` (new: the real anfs in a temp HOME, bare
+  remotes; clean fast-forward, clean rebase, conflict left as it was with the message, ahead only,
+  no upstream, the automatic update, no reset in the code), 7/7; `repo.bats`, `sources.bats`,
+  `src-show.bats`, `registry.bats` green.
+
+What is left:
+- `chorus brief`'s "N unpushed" for the project's repos (and its source): not done, not a small
+  change. A `git rev-list --count @{u}..HEAD` per repo costs about 15 ms each on this Mac (five
+  repos: about the whole 60 ms budget brief.bats holds it to). Cheap form: read HEAD and the
+  upstream's ref from the files (loose or packed-refs, the branch's upstream from the config) with
+  no fork, and run rev-list only for a repo whose two differ.
+- The same view for clones that are not sources (the docs, runtime: `chorus project status` or
+  `anfs src ls --all`).
+- Point 4, with the one bus (anfs-l00k).
