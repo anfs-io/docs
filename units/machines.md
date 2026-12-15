@@ -1,6 +1,6 @@
 ---
 objective: A machine is defined in a file anywhere (a project's pmm.yml, found as Vagrant finds a Vagrantfile), started, shown and provisioned by pmm from the command line, on qemu or tart, with a screen when wanted
-status: decided 2026-12-12 with the person; the pmm plans (2026-12-15): 06 and 07 built, 08-10 decided
+status: decided 2026-12-12 with the person; the pmm plans (2026-12-15): 06, 07 and 08 built, 09-10 decided
 ---
 
 # machines
@@ -47,8 +47,10 @@ reboot test (remote-agents/01) in a macOS VM.
 7. `07-machine-file` (2026-12-15) — `pmm.yml` in Compose's terms; networks as Compose's (project's own,
    `external: true`), out of sources; pcm's project files (`compose.yml` found upward, `pcm init`,
    `-a`, `<project>/<name>`). Built (core 43d1cad, pmm 0.5.0, pcm 0.10.0): log.md.
-8. `08-commands` (draft) — `pmm logs`, pcm `provision` → `bind`/`unbind` (and the hook), `pmm init`
-   on the new file; space.yml's unused features dropped, `machines:`/`containers:` stanzas.
+8. `08-commands` (2026-12-15) — `pmm logs`, pcm `provision` → `bind`/`unbind` (and the hooks, no
+   alias); space.yml's unused features dropped (`depends:`, `files:`, `ref:`, directory and
+   platform links; a stack's `spaces:`), `machines:`/`containers:` as references, never started.
+   Built (core, pcm 0.11.0, pmm 0.6.0, wsm 0.17.0, anfs 0.25.0; stack; cnfs rails 0.1.7): log.md.
 9. `09-cloud-init` (draft) — `user_data:`: a NoCloud seed for qemu guests, a subset over ssh for
    macOS; plain images; agents driving machines.
 10. `10-retire-ppm-vm` (draft) — anfs-dev's round trips on a `pmm.yml` and a `compose.yml`;

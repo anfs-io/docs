@@ -12,6 +12,16 @@ gets a unit.
   `pmm run --profile`. Keep it out, or take it under another name (`x-` or a renamed size key)?
   Deferred; nothing reads it today (an unknown key, a validate error).
 
+- **space.yml's `skills:` map form: still used, so kept by machines/08** (2026-12-15): the plan
+  listed it among the features to drop, but decision 3 drops only what the search shows unused,
+  and three spaces still use `{repo, skills}` (all `mattpocock/skills`; wsm-spaces review R6:
+  migrate them to addresses, then deprecate the form). Those spaces are the person's to edit.
+
+- **cnfs: `cnfs.bats` 1 fails on main** (2026-12-15, seen by machines/08 at cnfs dc565d2, the file
+  alone under `env -i`, a temp HOME, `ANFS_TEST_LIB` at core's lib): "help lists the commands"
+  expects `template <list|apply>` in the help (line 58). The same on the branch; not looked into.
+  (Without `ANFS_TEST_LIB` every cnfs test skips: the runner must pass it.)
+
 - **pcm projects: what 07 left** (2026-12-15, machines/07): a project's snapshots and `reset` are
   refused (its data is podman's named volumes, which `snapshot create` does not copy); a project is
   only reachable from its directory (or `-f`): `pcm ps -a` elsewhere shows its containers as

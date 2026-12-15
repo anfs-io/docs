@@ -1,5 +1,5 @@
 ---
-status: in progress (decided 2026-12-15 with the person; after 07)
+status: done (decided 2026-12-15 with the person; built 2026-12-15: log.md)
 objective: The commands decided in 04 — `pmm logs`, pcm's `provision` renamed `bind`/`unbind`, `pmm init` on the new file — and space.yml's unused features dropped, with its `machines:`/`containers:` reference stanzas
 ---
 
