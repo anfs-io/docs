@@ -594,6 +594,12 @@ gets a unit.
   - ~~**Sources are this machine's governed repos and the docs**~~ **Done** (chorus 0.6.0): a
     project file's `report: {repos: [...]}`, read-only; project anfs reads cnfs and events.
     runtime is still not cloned here (a source `missing`).
+  - **Stale plan statuses mislead direction** (2026-12-15, the first direction report): secrets/02,
+    secrets/03 and machines/01 say "branch ... not merged", but no such branch is left in stack;
+    the report repeated it ("still on unmerged branches"). Bring those statuses up to date; a
+    check that a status's "not merged" branch exists would catch it.
+  - **direction's unit matching takes plain words**: M8's "without prompts" names the prompts
+    unit. Harmless (3 commits); a milestone's units could be listed in DELIVERABLE.md if it grows.
   - **cli.sh has no nested groups** (`report timer install` dispatches `cmd_report_timer`), so the
     timer is `chorus timer`; when the workflow package exists it is that package's.
   - ~~**chorus's older multi-line command summaries lose their details**~~ **Done** (chorus

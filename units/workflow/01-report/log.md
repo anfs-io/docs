@@ -63,3 +63,34 @@ remove`).
 ## Left (BACKLOG, "chorus report")
 
 See BACKLOG.md's chorus section.
+
+## Second round (2026-12-15, stack ed166f4, chorus 0.5.0 → 0.6.0)
+
+The plan's "Second round". Built on branch `report-2` in `~/work/report-2/stack`, rebased on main
+(vsm 0.8.1 and 0.9.0 from `live-fixes`, merged meanwhile), merged `--ff-only` (exit 0); worktree
+and branch removed; nothing pushed.
+
+- **direction's facts**: for 2026-12-08 → 15 Dec, 605 KB → 39 KB (`report facts direction -n`:
+  412 commits counted, 0 versions, 129 documents, 20 waits). Units named by M8's row: prompts
+  (a false hit: "without prompts") and tsm; ppm's 27 commits fall outside every milestone (M4
+  names `ppm vm` only in backticks). 121 commits have no unit.
+- **The marker**: `**Needs the person:**`; four BACKLOG entries carry it (one already did:
+  "no one command brings a machine up"; added: the daily timer, `ppm upgrade stack/chorus`,
+  space ids for user and rws). The chorus skill and method.md say how.
+- **report.repos**: the project file key, not a setting (per project, as `repos:`). Project
+  anfs: cnfs (7 commits in the period) and events (1); `chorus check` there: allowed.
+- **Help**: eight commands' details restored; `help.bats` checks every summary.
+- Tests: `bats packages/chorus/tests </dev/null`: 131, all pass but check.bats' timing test,
+  which failed at 48-59 ms on a machine at load 15; main's check measured the same (50-52 ms in
+  the same minutes; 30 runs each, main and the branch alternately: 55-57 ms both). The hot path
+  is unchanged (report.repos is read only by report and project show). `anfs tool check`: ok.
+
+## The first direction report
+
+`reports/2026-12-15T1632-direction.md`, `--since "2026-12-08 00:00 +08"`, the default
+narrative: one run, one retry (the first draft had 1 finding), 0 findings left; `report check`
+again: none. Read by hand: every milestone, no internals, each says what moved since 8 Dec. One
+weakness the checks cannot see: it says secrets and machine-file work is "still on unmerged
+branches", which is what secrets/02, secrets/03 and machines/01's plan statuses say ("branch ...
+not merged"); those branches are no longer in stack, so the statuses are likely stale (BACKLOG).
+
