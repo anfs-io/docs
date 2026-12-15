@@ -3,9 +3,10 @@ type: item
 id: anfs-zwoc
 title: "On Linux (rootless pasta) the ui container cannot reach the bus on 127.0.0.1"
 kind: bug
-state: draft
+state: done
 unit: pcm
 created: 2026-12-16
+closed: 2026-12-16
 generated: {by: claude-code, at: "2026-12-16T05:38:48+08:00"}
 ---
 
@@ -37,6 +38,7 @@ the ui's bus status is connected after `anfs install chorus`.
 
 ### 2026-12-16
 
+- state: draft → done (claude-code): core 5de32be: core/podman links (Linux) containers.conf.d/50-anfs.conf, host_containers_internal_ip 169.254.1.3 + pasta --map-host-loopback; fresh guest: the ui's Overview says Bus connected
 - (claude-code) Not fixed: it needs trying on a Linux guest, and the fresh `vm-bugs/bugs` guest
   stopped when mbp2's disk filled (anfs-f73n). The fix proposed, unverified: core/podman links
   (Linux only, `links: [{path: .config/containers/containers.conf.d/50-anfs.conf, platforms:
