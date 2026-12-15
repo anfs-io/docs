@@ -170,9 +170,19 @@ Kept: 1 (projects never depend on chorus), 2 (now the workflow's concern; source
       appear only once the chorus stack (or core/anfsd) is installed; on the base `anfs bus` is an
       unknown command and `anfs --help` names none. The bus's library moved with them:
       `lib/anfs/bus.sh` is core/nats's `~/.local/lib/anfs.d/nats/bus.sh`. Left in the base, as
-      optional paths: `anfs events validate` (it runs anfsd's validator: 69 naming `anfs install
-      chorus` without it), `anfs report`'s render-unless-anfsd. Not the ui: it depends on the bus
+      optional paths: `anfs events validate` (it runs anfsd's validator: 69 without it, `next:
+      ppm install core/anfsd`), `anfs report`'s render-unless-anfsd. Not the ui: it depends on the bus
       (below).
+      - **`anfs events validate` stays in the base** (decided 2026-12-15, the small-1215 batch;
+        anfs 0.30.0): it checks the base's own files (every tool writes them, bus or not), by the
+        base's scopes and specs (events.sh, wsm), and needs anfsd's *binary*, not the bus; and a
+        package cannot add a verb to the base's `events` group (a declared command wins over
+        `anfs-<name>`), so moving it would split `events ls` from `validate` under a new name.
+        Its hint no longer says `anfs install chorus`: core's code names no stack of another
+        source (the chorus stack is the stack source's), so it names the package that ships the
+        validator, `ppm install core/anfsd`; core/anfsd's `anfs bus|agents|inbox` say `ppm
+        install -r core/nats` when bus.sh is missing. core's `system.bats` holds core's code to
+        no `anfs install chorus`. Revisit if a second validator command appears.
       Dispatch, the inbox and approvals move to stack/chorus with plan 05 (decision 16), not now.
     - **The dashboard depends on the bus** (the person, 2026-12-15, replacing "runs without the
       bus"): core/ui's `container.yml` declares `depends: [nats, anfsd]`, as a package declares

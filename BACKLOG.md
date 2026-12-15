@@ -56,7 +56,13 @@ gets a unit.
   output as they are; `snapshot remove` must not break a chain other snapshots stand on (rebase or
   refuse). Tests on Linux in a VM (the VM phase).
 
-- **vsm's Bitwarden providers need fnox ≥ 1.53.0** (the person's live test, 2026-12-15): a
+- ~~**vsm's Bitwarden providers need fnox ≥ 1.53.0**~~ **Done for stack/bitwarden** (stack
+  99e0485, bitwarden 0.4.0): package.yml's `meta.fnox.min: 1.53.0` (a reader: `ppm list --meta
+  fnox.min --json`); `bitwarden status` has a `fnox` key (the version on PATH) and, when older, the
+  note `older than 1.53.0: ppm upgrade fnox` and a warning naming it; the README has the mise
+  cache line. Left: **vsm's warning** (`vsm status`'s `providers` check could read `ppm list
+  --meta fnox.min --json` for the backends in use and compare `fnox --version`; not done:
+  another agent was changing stack/vsm on `live-fixes`). Was (the person's live test, 2026-12-15): a
   `bitwarden` provider with `collection` (decision 6's provider per vault) fails on fnox 1.52 with
   `unknown option '--collectionid'` (fnox passed it to `bw get`); fixed in fnox 1.53.0 (jdx/fnox#1376,
   released 2026-12-15). Declare the minimum in stack/bitwarden (or fnox's package), and have
@@ -129,8 +135,8 @@ gets a unit.
       Debian host.
     - **`pcm show`'s `packages` is as written**, not resolved or with each one's state; and `pcm
       list --json` has no `depends`. Add both if the ui wants to show them.
-    - **`anfs events validate`** still says "69 naming anfs install chorus": that is a base path
-      without anfsd, not the ui, so it stays (decision 20).
+    - ~~**`anfs events validate`** still says "69 naming anfs install chorus"~~: it stays in the
+      base, and names core/anfsd now (below; core b82721e).
   - **The dashboard cannot reach NATS on Linux** (the box, 2026-12-15: Debian 13, podman 5.4,
     pasta): `ANFS_UI_BUS_URL` is `nats://host.containers.internal:47222`, which resolves to
     169.254.1.2 (pasta's map to the host), and NATS listens on 127.0.0.1 only: "Connection
@@ -143,9 +149,12 @@ gets a unit.
     before agents/06c)") with the pinned release v0.4.0 (core/anfsd's pins.yml): the release may
     predate 06c, or the notifier writes nothing without a desktop session (the box had none).
     Check which, and pin a newer anfsd if it is the release.
-  - **`anfs events validate` stays in the base** as an optional path (69 naming `anfs install
-    chorus`): it needs only anfsd's binary as the validator, not the bus. Move it to anfsd's
-    package (`anfs-events`?) only if a second validator command appears.
+  - **`anfs events validate` stays in the base** as an optional path: it needs only anfsd's
+    binary as the validator, not the bus. Move it to anfsd's package (`anfs-events`?) only if a
+    second validator command appears. **Done** (core b82721e, anfs 0.30.0, anfsd 0.5.1; decided
+    in units/chorus.md decision 20's notes): it no longer names `anfs install chorus` (core's
+    code names no stack of another source) but `next: ppm install core/anfsd`; core/anfsd's `anfs
+    bus|agents|inbox` say `ppm install -r core/nats`; system.bats holds core's code to it.
   - **`anfs report wait` needs no bus path** (the person asked for "the bus when running, else
     polling"): it follows the log files, which on a host are never behind the bus, and the
     recorder writes what others publish into the same files (`.bus.jsonl`). A bus path would add a
@@ -164,11 +173,20 @@ gets a unit.
   commands, not `update`'s job nor a verb; a failure warns and exits 1). detail.sh has a number
   shape (`key#`). The rule "ask anfs's tools before your own commands; a gap goes here" is in
   core AGENTS.md ("What This Is") and the anfs-tool skill (section 0). Left:
-  - The list's `ahead`/`behind` are strings in `--json` (every list's values are, table.sh), the
-    show's numbers: a typed list key (`ahead#`) in table.sh would make them one.
+  - ~~The list's `ahead`/`behind` are strings in `--json`~~ **Done** (core b82721e, anfs 0.30.0):
+    table.sh's typed keys, `key#` a number and `key?` a boolean in `--json` only (the key's name
+    everywhere else; a value not of the type is 70); `src list` declares `ahead#`/`behind#`. The
+    shape is unchanged. Readers checked: vsm reads only `.list`/`.source`; the ui's Sources kind
+    shows neither (and `cell` is `to_s`); src-show.bats now checks the types.
   - core/ui's Sources kind shows neither branch, behind nor fetched (kinds.rb columns).
-  - `anfs tool check anfs` fails `errors` on `gitsrc_add`'s `echo "Error: ..."` lines
-    (sources.sh, before this change too) and `json` on `onboard -n` (below).
+  - ~~`anfs tool check anfs` fails `errors` and `json`~~ **Done** (core b82721e): it passes but
+    for its documented skips (claims; src show's and iso catalog show's detail rows in an empty
+    HOME).
+  - `anfs tool check core/anfsd` fails for `anfs-bus` and `anfs-inbox` (and likely `anfs-agents`):
+    in the check's empty HOME there is no core/nats, so the bare help and an unknown command exit
+    69 (`no ~/.local/lib/anfs.d/nats/bus.sh`) where 0 and 64 are wanted, and the help is 96-98
+    wide. Not this change's (the exit was 69 before; only its words changed): check for bus.sh
+    after `cli_wants_help`/the line is read, or let the check link core/nats beside core/anfsd.
 
 - **Done** (core 73fe8e0, anfs 0.26.0; anfs-dev e16c6c6, dev 0.1.24; `units/setup/07`):
   `install.sh --sources DIR` links the sources it would clone from `DIR/<alias>`; a source whose
@@ -184,8 +202,10 @@ gets a unit.
     which only core/nats makes: core/system `partial`, install.sh non-zero.
   - **The person's `~/scratch/vm-mac/install-anfs*.sh`** still pre-link `/src` and write `user.list`:
     `bash /src/core/install.sh --sources /src [--repo /src/rjayroach]` replaces that.
-  - `anfs src add <local path>` links the source only at the next `anfs src update` (`anfs src
-    install` then says "not cloned yet"); the round trips run both. Link at add?
+  - ~~`anfs src add <local path>` links the source only at the next `anfs src update`~~ **Done**
+    (core b82721e): it links at once (`gitsrc_link_local`; added again, linked again), lists a
+    relative path whole, and refuses one that is not a directory (1). A git URL is still cloned
+    by `src update` (the summary no longer says "and clone it").
   - pcm: two `pcm run` of one project at once collide (`pod_<project>` already exists, podman
     compose's traceback); `pcm remove` with no service named is a usage error in a project
     directory, though `up`/`down`/`validate` act on the project.
@@ -327,7 +347,8 @@ gets a unit.
   287, pins.bats 70-84, report.bats 781, skill.bats 181-213, ~~tool.bats 162-163~~ (done, core
   3fc21a7), login-shell.bats 105/139, wsm skills.bats 375 start a line with `! `. Each may hide a
   check that never held (tool.bats' did). **Done**: the rest in core 375a7ed; runner.bats passes
-  at 3fc21a7. upgrade.bats' were fixed there (`not`).
+  at 3fc21a7. upgrade.bats' were fixed there (`not`). Again 2026-12-15: system.bats 119 and pcm
+  packages.bats 84, 168 (`not`, core b82721e; each check holds).
 
 - **Done** (stack `990fac5`, cim 0.5.0; `notes/cim-eval.md` "Done"): **cim's detail views** (2026-12-14, cli/08 left it out by decision): stack cim's show, info and
   one-object status are not on `lib/anfs/detail.sh` (`Name:` first, lists as sections, `--json`
@@ -348,8 +369,10 @@ gets a unit.
 
 - **Actions that print their own lines under --json** (2026-12-15, cli/09): these print text on
   stdout where the JSON Lines should be.
-  - `anfs onboard -n` prints its plan as text. It is the one new fail of `anfs tool check`'s
-    `json` row; do it with the apply walk's rework above.
+  - ~~`anfs onboard -n` prints its plan as text~~ **Done** (core b82721e): log.sh's
+    `anfs_json_action` (a run of a command declared a list that only acts); the plan's lines are
+    `info`, each step an `item` (`would run`, `done`, `skipped`), then the summary. The applying
+    walk (no `-n`) still prints its `== step` lines as text before its table under `--json`.
   - ppm `install -n`'s link plan; `remove`'s `Warning: pre_remove failed` / `Aborted` echo
     lines; installer's `WARNING! stowing`.
   - `anfs remove <stack>` lets its children's stdout through, where `install` sends it to stderr.
@@ -379,8 +402,8 @@ gets a unit.
     (`TSM_CACHE`, `TSM_CONFIG`), ventoy (`VENTOY_REL`), remotefs (`REMOTEFS_CONFIG`), rpi-imager.
     Each one: a setting line, or a `# NAME: why` line under its `.env`'s `# --- Internal ---`
     heading.
-  - *E1*: core `lib/anfs/sources.sh` has five `echo "Error: ..."` (gitsrc_add, gitsrc_remove,
-    gitsrc_add_own); tests read the words of one (sources.bats 'local' is reserved).
+  - ~~*E1*: core `lib/anfs/sources.sh` has five `echo "Error: ..."`~~ (done, core b82721e: and
+    resolve.sh's two; `_gitsrc_fail`/`_gitsrc_err`, anfs_fail when log.sh is loaded).
   - *help width (H2)*: `--help` of ~~opm 89~~ (done, stack 2f0d62b, 1password 0.7.3), pikvm 94, remotefs 106, gem-local 95: their epilogue or
     settings paragraph, not wrapped at 80.
   - *command help (H1)*: `pmm run -h` 27 lines (25); ~~`cim device define --help` 62 (60)~~ (done, cim 0.5.0).
