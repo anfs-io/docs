@@ -24,6 +24,7 @@ nothing else: it never picks the destination and never calls `gh` itself. Plan 0
 - [anfs-0l2b](../items/anfs-0l2b-anfs-report-s-file-backend-writes-an.md) idea, draft: anfs report's file backend writes an item (kind bug), not a BACKLOG.md entry
 - [anfs-530r](../items/anfs-530r-anfs-report-files-to-github-with-the-bug.md) idea, draft: anfs report files to GitHub with the bug form's headings
 - [anfs-t8fn](../items/anfs-t8fn-the-report-s-github-facts-parse-issues.md) idea, draft: The report's GitHub facts parse issues by the forms' headings, deduped by issue:
+- [anfs-oqlu](../items/anfs-oqlu-publishing-and-news-project-agnostic.md) idea, draft: Publishing and news, project-agnostic: anfs, cnfs and lgat as the first three
 - [anfs-z8v5](../items/anfs-z8v5-anfs-io-s-features-from-the-reports.md) idea, draft: anfs.io's features from the reports, published by an agent
 - [anfs-7ez6](../items/anfs-7ez6-anfs-report.md) plan, done: `anfs report`: an issue with its diagnostics, filed where the machine says
 - [anfs-40k7](../items/anfs-40k7-wsm-repo-push-accept-a-space-spec-cnfs.md) bug, done: wsm repo push: accept a space spec (cnfs/) like repo list; hint for a bare id with no repositories
