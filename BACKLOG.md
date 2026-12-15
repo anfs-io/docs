@@ -4,6 +4,10 @@ Ideas captured on 2026-10-13, not yet units. Each has the note that came with it
 touches. `ROADMAP.md` holds the master checklist (what is next, in order); an item moves there when it
 gets a unit.
 
+- **pmm show lists fewer snapshots than `pmm snapshot ls`** (2026-12-15, found in the VM phase):
+  for vm-mac/mac after its adoption under the new project name, `pmm show` lists `anfs-plain` only;
+  `pmm snapshot ls` and tart both have `anfs-plain` and `clean`. Find which record `show` reads.
+
 ## Toolkit
 
 - **The base and the `chorus` stack: what is left** (chorus decision 20, built 2026-12-15:
