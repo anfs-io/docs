@@ -49,3 +49,8 @@ and whether it's one shared feed or per-person interests.
   to the source for the full story. "Only what I have installed" as a filter.
 - Same pipeline as the podcasts: gathered and summarized once centrally, published to the news
   repo (and anfs.io), the ui plugin pulls it.
+
+**Decided (the person, 2026-12-16): the packages' feeds first, the podcasts second.** The first
+cut is the wrapped tools' news: `meta.news` in package.yml, the gatherer over `ppm list --all
+--meta news`, categorized entries in the news repo, the ui's tiles. Podcasts come after: they need
+more than a declaration (transcripts or speech-to-text, longer summaries, rights).
