@@ -3,9 +3,10 @@ type: item
 id: anfs-p81v
 title: "pcm up says 'started' when the build failed and no container exists"
 kind: bug
-state: draft
+state: done
 unit: pcm
 created: 2026-12-16
+closed: 2026-12-16
 generated: {by: claude-code, at: "2026-12-16T05:32:29+08:00"}
 ---
 
@@ -36,3 +37,9 @@ Fix: after `up`, pcm checks the service's containers exist and run (podman's lab
 
 `anfs install chorus -y` itself exits 0 after `Installed 14 of 15 resources` (a resource failed):
 a stack install with a failed resource should exit non-zero, so a provision step stops.
+
+## Log
+
+### 2026-12-16
+
+- state: draft → done (claude-code): core f9a1a16, 294202d: pcm up checks its containers exist and one runs (failed, the build's tail, exit 1); a stack install with a failed resource exits 1 (seen on the fresh guest: the step exited 1)
