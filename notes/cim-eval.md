@@ -106,7 +106,7 @@ on the lookup library, deploy/metal/ctm, the node and cluster plays.
   `left#`, `index#`). Ansible's and OpenTofu's own output goes to stderr under `--json`.
 - **anfs tool check**: description quoted; every internal `CIM_*` under cim.env's Internal
   heading; `device define --help` within 60 lines; `platforms: [linux]`; the committed `.pyc`
-  removed and `__pycache__/` ignored. Every row ok but `claims` (below).
+  removed and `__pycache__/` ignored. Every row ok but `claims` (below; core 3fc21a7 makes it a `skip`: cim takes only the lock).
 - **Lock**: one run at a time changes a site, `$SITE_STATE/run.lock` through record.sh
   (`anfs_record_lock`; 10 s of tries, then 75 naming the holder's pid; a dead holder's is taken;
   a child of the holder passes). Every command that writes (plan, apply, verify, destroy, host
@@ -115,8 +115,8 @@ on the lookup library, deploy/metal/ctm, the node and cluster plays.
 - **Events** (events.sh, `ANFS_EVENTS=off` for none): `io.anfs.site.applied` (an entry's apply
   passed; `fingerprint`), `site.failed` (`step: apply`), `site.blocked` (the gate's refusal;
   `below`, `blocked_by`), subject `<site>/<layer>[/<entry>]`, data `site layer entry version`;
-  into the space around the site's directory, else the host's log. Not yet in
-  `events/REGISTRY.md` (BACKLOG).
+  into the space around the site's directory, else the host's log. Registered in
+  `events/REGISTRY.md` since (anfs-io/events 52d7319, v1.2.0, untagged).
 - **fnox**: `meta.fnox.wrap.cim: [CIM_PROXMOX_API_TOKEN, CIM_SSH_PRIVATE_KEY]`.
 - **The apply bug** (BACKLOG): an entry of several members now applies exactly the confirmed
   plan. Chosen over confirming per member, because it keeps the one-member-at-a-time rollout

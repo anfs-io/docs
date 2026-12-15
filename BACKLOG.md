@@ -6,7 +6,14 @@ gets a unit.
 
 ## Toolkit
 
-- **Compose's `profiles:` in pmm.yml: the person's question** (2026-12-15, machines/07): pmm.yml
+- **Done** (core 3fc21a7, pmm 0.7.0; stack 2f0d62b; the person's decision 2026-12-15: rename the
+  size key; `units/machines.md`): `profile:` is `size:`, `pmm run --profile` is `--size`,
+  `machines/profiles.yml` is `machines/sizes.yml` (a source's and `$PMM_MACHINES_HOME`'s),
+  `machine.profile` in an image is `machine.size`; the old names are validate errors naming the
+  new (a run machine's record from before 0.7 keeps `profile:`, still read). `profiles:` stays
+  free for Compose's meaning, not built. The person's `~/scratch/vm-mac/pmm.yml` (`profile:
+  medium`) must be edited by hand to `size: medium`. Was:
+  ~~**Compose's `profiles:` in pmm.yml: the person's question**~~ (2026-12-15, machines/07): pmm.yml
   takes Compose's machine keys but not `profiles:` (Compose's: a service started only when its
   profile is asked for), which would clash with pmm's `profile:` (a size: small, medium...) and
   `pmm run --profile`. Keep it out, or take it under another name (`x-` or a renamed size key)?
@@ -40,7 +47,24 @@ gets a unit.
   looked into (manifest 8/9, provision 3, run 11 are not in this file before: they fail on main,
   the same with 07's changes).
 
-- **psm and iso onto the one lookup library** (2026-12-15, machines/06-lookup): both already
+- **Partly done** (core 3fc21a7, anfs 0.25.3): psm is on the library: `lib/anfs/skill.sh`'s
+  `_anfs_skill_by_name` and `_anfs_skill_in_source` are `anfs_find skills` with
+  `ANFS_RESOLVE_MARKER=SKILL.md ANFS_NAME_NEST=false` set per call (`_anfs_skill_find`), so wsm's
+  process-wide `space.yml` marker no longer matters (skill.sh already saves and restores the
+  loaded kind around its calls). **iso is not moved; what blocks it, precisely:**
+  1. its lookup is of entries (`id:`) inside one file per origin (`isos/isos.yml`, the local
+     `~/.config/anfs/isos.yml`), with the first file holding the id winning
+     (`_anfs_iso_catalog_of`, `_anfs_iso_sources`' `ANFS_ISO_ID_SOURCE`): `anfs_find` matches
+     directories (`<kdir>/<name>/<marker>`). The library would need an entries mode (a file name
+     per kind and a yq key), or iso keeps its entry lookup and moves only the origin list;
+  2. the origin list would map (`anfs_sources isos local "$ANFS_CONFIG_HOME"`: each KDIR's
+     `isos.yml` is exactly the catalog files, local first), but iso.sh runs inside pmm (image
+     validate and build, machine media) and ventoy, whose loaded kind is their own (one kind per
+     process): iso would have to save and restore `ANFS_SRC_*` around each call, as skill.sh's
+     `_anfs_skill_keep_sources` does, or take the library's state per call;
+  3. the local file's move to `~/.config/iso/` (decided 2026-12-15, not built) changes the local
+     origin's directory: do both together.
+  Was: **psm and iso onto the one lookup library** (2026-12-15, machines/06-lookup): both already
   follow the rule (local first where there is one, the first origin with the name wins) but in
   their own code. psm's `_anfs_skill_by_name` (lib/anfs/skill.sh) loops over `anfs_sources
   skills` itself; moving it to `anfs_find`/`anfs_id` needs the marker passed per call, since
@@ -116,8 +140,9 @@ gets a unit.
   <have> <have>` would show the version (stack, herdr's install.sh).
 
 - **runner.bats' bare `!` check fails on main** (2026-12-14, seen in ppm/02-software): log.bats
-  287, pins.bats 70-84, report.bats 781, skill.bats 181-213, tool.bats 162-163, login-shell.bats
-  105/139, wsm skills.bats 375 start a line with `! `. upgrade.bats' were fixed there (`not`).
+  287, pins.bats 70-84, report.bats 781, skill.bats 181-213, ~~tool.bats 162-163~~ (done, core
+  3fc21a7), login-shell.bats 105/139, wsm skills.bats 375 start a line with `! `. Each may hide a
+  check that never held (tool.bats' did). upgrade.bats' were fixed there (`not`).
 
 - **Done** (stack `990fac5`, cim 0.5.0; `notes/cim-eval.md` "Done"): **cim's detail views** (2026-12-14, cli/08 left it out by decision): stack cim's show, info and
   one-object status are not on `lib/anfs/detail.sh` (`Name:` first, lists as sections, `--json`
@@ -171,18 +196,25 @@ gets a unit.
     heading.
   - *E1*: core `lib/anfs/sources.sh` has five `echo "Error: ..."` (gitsrc_add, gitsrc_remove,
     gitsrc_add_own); tests read the words of one (sources.bats 'local' is reserved).
-  - *help width (H2)*: `--help` of opm 89, pikvm 94, remotefs 106, gem-local 95: their epilogue or
+  - *help width (H2)*: `--help` of ~~opm 89~~ (done, stack 2f0d62b, 1password 0.7.3), pikvm 94, remotefs 106, gem-local 95: their epilogue or
     settings paragraph, not wrapped at 80.
   - *command help (H1)*: `pmm run -h` 27 lines (25); ~~`cim device define --help` 62 (60)~~ (done, cim 0.5.0).
   - *not cli.sh tools*: stack firstmate, rpi-imager (also no tests), ruby's bip39. Port them, or
     name them in `package.yml`'s `meta.scripts: [name]` (the check then skips them).
 
-- **Three core tests fail on main in a temp HOME/XDG run of `tests/all`** (2026-12-14, found by
+- **Partly done** (core 3fc21a7): pmm-runtime.bats 6: the test sourced pmm's libraries but not
+  `project.sh`, where 07 put `mach_flat` (the Host line was `Host ` and an error); it sources it
+  now. runner.bats (7 by name: "no test line starts with a bare !") is not pmm's: tool.bats' two
+  lines are `not` now (and one was a check that always passed: the generated plain tool's tests do
+  say "installed", in a comment; it looks for an install test now); log, pins, report, skill,
+  ppm login-shell and wsm skills.bats' are left (below). exit-trap.bats not looked into. Was:
+  **Three core tests fail on main in a temp HOME/XDG run of `tests/all`** (2026-12-14, found by
   cli/07, core 55262f2 and after): runner.bats 7 (bare `!` test lines in log.bats 287, pins.bats
   70-84, wsm skills.bats 375), pmm-runtime.bats 6 (`ssh_config_write`: no `Host web1`), ppm
   exit-trap.bats 1 (a 60 s timeout; passes run alone with the person's HOME). Not looked into.
 
-- **pmm `image-validate.bats` 2 fails on main** (2026-12-14, found by cli/03 phase 3): "iso: an
+- **Done** (core 3fc21a7: the test's three expected messages brought to what validate says now;
+  nothing in pmm was wrong): ~~**pmm `image-validate.bats` 2 fails on main**~~ (2026-12-14, found by cli/03 phase 3): "iso: an
   id per declared arch..." expects `iso.arm64: the catalog entry 'loose' pins no sha256` and pmm
   validate no longer says it. Not looked into.
 
@@ -1389,14 +1421,17 @@ Recent failures in the log (~/.local/state/anfs/anfs.log):
   group_vars or cim's version never marks the host `changed`.
 
 - **cim: what 0.5.0 left** (2026-12-15, `notes/cim-eval.md` "Done"):
-  - register `io.anfs.site.applied`, `site.failed`, `site.blocked` (data `site layer entry
-    version`, plus `fingerprint` / `step` / `below blocked_by`) in `events/REGISTRY.md`;
-  - `anfs tool check`'s `claims` row fails cim: it takes any tool that sources record.sh as one
-    that records who asked, and cim uses it only for `anfs_record_lock`. The check should look for
-    `anfs_record_claim`/`--by`-style use (core: not changed here; not filed: `anfs report` goes to
-    GitHub and asks);
-  - `record.sh` needs files.sh (`anfs_lock`) but does not source it: a tool that sources only
-    record.sh gets `anfs_lock: command not found` at its first lock (cim sources both);
+  - ~~register `io.anfs.site.applied`, `site.failed`, `site.blocked` in `events/REGISTRY.md`~~
+    (done, anfs-io/events 52d7319, v1.2.0, untagged: a Sites section, three examples, the
+    manifest, SPEC.md's version, CHANGELOG; `tools/check --no-schema` passes, the schema half not
+    run: check-jsonschema is not on this Mac. Not pushed. core vendors 1.0.0 in
+    `packages/anfs/tests/fixtures/events-spec/`: copy the newer examples once the person tags);
+  - ~~`anfs tool check`'s `claims` row fails cim~~ (done, core 3fc21a7, anfs 0.25.3: the row
+    looks at the use of claims in the tool's own code: record.sh's `by:` functions or its
+    claim-word check, `CLI_OPT[by]`, a declared `--by`; sourcing record.sh for the lock is `skip`.
+    tool.bats has the lock-only case. Not rerun on cim itself: no cim on macOS);
+  - ~~`record.sh` needs files.sh but does not source it~~ (done, core 3fc21a7: it sources
+    files.sh when `anfs_lock` is not defined; record.bats has the record.sh-alone case);
   - cim still prints its `$ cmd` lines and the toolchain line itself (not `anfs_run`);
   - drift in `verify` (`tofu plan -detailed-exitcode`) and the eval's other risks (status renders
     run directories as a side effect) are untouched;

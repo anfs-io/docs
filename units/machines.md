@@ -63,8 +63,19 @@ logs`, pcm `provision` → `bind`/`unbind`, `pmm init`), with space.yml's unused
 and its `machines:`/`containers:` stanzas; (4) cloud-init; (5) `ppm vm`/`ppm container` retired;
 then `setup/07`.
 
-Later, from 02 and the resources review: profiles as pmm's YAML settings (`profiles.yml` shipped,
-`profiles.local.yml` beside it); the machine file's format (Compose's key names, `extends:`,
+**Decided 2026-12-15 (the person): pmm's machine-size key is `size:`, not `profile:`**, so
+Compose's `profiles:` (a service started only when its profile is asked for) keeps its meaning in
+a `pmm.yml` (not built; an unknown key until then). Built in core 3fc21a7 (pmm 0.7.0): `size:` in
+a machine definition or `pmm.yml` entry, `machine.size` in an image, `pmm run --size`, the files
+`machines/sizes.yml` in a source and `$PMM_MACHINES_HOME/sizes.yml` (the local origin), `pmm show`'s
+`Size` (`size` in `--json`). A clean break, as 07's: `profile:` and `machine.profile` are validate
+errors naming the new key, a `profiles.yml` is not read (a size only it defines fails validate
+saying to rename it). One exception: a run machine's record (`state.yml` `settings:`, which pmm
+wrote) from before 0.7 keeps its `profile:` and is still read. stack's file is
+`machines/sizes.yml` (stack 2f0d62b).
+
+Later, from 02 and the resources review: sizes as pmm's YAML settings (`sizes.yml` shipped,
+`sizes.local.yml` beside it; named `profiles.yml`/`profiles.local.yml` before the rename); the machine file's format (Compose's key names, `extends:`,
 project networks); cloud-init; agents driving machines; `space.yml` `containers:`/`machines:`;
 `ppm vm`/`ppm container` retired.
 
