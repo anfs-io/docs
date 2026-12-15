@@ -1,6 +1,6 @@
 ---
 objective: the workflow package's report writes what was done over a stated period, for three readers (the person, a project or product manager, the CEO), from facts gathered without AI, run by hand or daily
-status: built 2026-12-15 (stack 95f45f6, chorus 0.5.0, as chorus report until the workflow package exists); open points settled below; first real reports written (reports/2026-12-15T1502-tech.md, -summary.md); the daily timer not loaded (the person: chorus timer install); see log.md. Was chorus/09-report (chorus decision 20)
+status: built 2026-12-15 (stack 95f45f6, chorus 0.5.0, as chorus report until the workflow package exists); open points settled below; first real reports written (reports/2026-12-15T1502-tech.md, -summary.md); second round built 2026-12-15 (chorus 0.6.0: direction's facts, the waits marker, report.repos, help) and the first direction report written; the daily timer not loaded (the person: chorus timer install); see log.md. Was chorus/09-report (chorus decision 20)
 ---
 
 # Plan 01: the report (was chorus/09-report)
@@ -99,3 +99,41 @@ directory. The package's README ("Reports") is the reference; `chorus help repor
 The period's start, from STATE (`$XDG_STATE_HOME/chorus/reports.jsonl`), and the file name
 (`reports/<YYYY-MM-DD>THHMM-<kind>.md`) are as above. `-n`, `--json`, `report list`, `report
 facts`, `-f` (the same end again is 73), 64 for the first report with no `--since`.
+
+## Second round (2026-12-15, chorus 0.6.0)
+
+The leftovers of the first build (BACKLOG, "chorus report: what is left"), asked by the lead:
+
+1. **direction's facts, trimmed** (`chorus report facts direction`): what direction needs and
+   nothing else. Per milestone, the units and plans its row names (a plan by `unit/NN`, a range
+   `unit/NN-MM` as each; a unit by a plan of it, by its name in the milestone's name, or by its
+   name anywhere in the row outside backticks), each with its status at the end (a plan's log
+   too), their status changes in the period, and the commits counted by unit or plan, never
+   their subjects. A unit's commits go to the milestones that name it most closely (a plan of it,
+   else its name in the milestone's name, else anywhere), a plan's to those naming the plan; a
+   commit with no plan counts for the unit its package is named after. Also: commits counted
+   outside every milestone and with no unit; ROADMAP ticks; the person's decisions ("(the
+   person" in the decision's heading); DELIVERABLE.md added, changed (its lines) or unchanged;
+   what waits on the person; the identifiers the no-internals check refuses. No commit list,
+   version, branch, event item or document list. The kind's spec (`report/direction.md`) says
+   what each key is. Then one real run, 2026-12-08 00:00 +08 → now.
+2. **What waits on the person, by a marker**: the label `**Needs the person:**` (exact; bold or
+   not), on an entry's line or a line under it, in BACKLOG, ROADMAP or a plan, is a wait
+   (`marked: true`, listed first). The phrases stay as the fallback (`marked: false`), with "by
+   hand, before/when/after" added; text in quotes or backticks is not read for either (a document
+   that names the convention), and `**Done:` ends an entry as `**Done**` does. Written in the
+   chorus skill (SKILL.md, "Working") and its method.md ("What waits on the person"). The few
+   BACKLOG entries that wait on the person today carry it; the rest are not rewritten.
+3. **Extra repos for the reports**: a key in the project file, `report: {repos: [<dir>, ...]}`
+   (default none), not a setting: it is per project, as `repos:` is. Read-only and never governed
+   (`check` allows their default branch); read only by `report` and `project show` (one yq), so
+   the hot path (check, brief) never reads it. Each is a source with `governed: false`; one not
+   there is `missing`; a value that is not a list is a warning and none is read. Project anfs:
+   `~/.local/share/anfs/sources/cnfs` and `~/spaces/anfs-dev/events`.
+4. **The older commands' help**: a blank line after each multi-line summary's first line (check,
+   brief, project list/show/add, skip new/list, hooks status), and the first lines under 72
+   characters (list, show, hooks status); `help.bats` holds both rules for every command.
+
+Tests: `report-direction.bats`, `report-waits.bats`, `report-repos.bats`, `help.bats` (temp HOME
+with every XDG variable, the stub narrative: no model).
+

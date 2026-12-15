@@ -4,6 +4,31 @@ Ideas captured on 2026-10-13, not yet units. Each has the note that came with it
 touches. `ROADMAP.md` holds the master checklist (what is next, in order); an item moves there when it
 gets a unit.
 
+- **machines/09's macOS half: user_data on tart machines** (the Linux half done 2026-12-15, core
+  7d9953c; `units/machines/09-cloud-init/log.md`). Today `user_data:` on a tart machine is a
+  validate error ("not applied on a tart (macOS) machine yet"). Left:
+  - pmm applies a documented subset over ssh after a tart machine's first boot (decision 3: users,
+    `ssh_authorized_keys`, `write_files`, `runcmd`; `packages` through brew), once per instance
+    (the same instance-id rule: create and a reset onto the build, not a snapshot's reset), and
+    says which keys it skipped. Open: who supplies the first admin password (tart's vanilla
+    `admin/admin`).
+  - anfs-dev's `anfs-test-macos` made plain: its users, `/src` and "vanilla on purpose" move to
+    the test machine's `user_data` and volumes (anfs-dev's machine file).
+  - The macOS 27 base image: the person's step, by hand, first (decision 4).
+- **pmm, after machines/09** (2026-12-15):
+  - a writable share for an agent's logs out of a machine (09's scope, not built: volumes are 9p
+    and writable unless `:ro`, so it may be only documentation);
+  - `pmm run --user-data <file>` (only pmm.yml/machine.yml take it now);
+  - `pmm show` has no seed field (instance-id, seed path): left out while live-fixes changed
+    show;
+  - the ISO catalog cannot read SHA512SUMS, so Debian's cloud image sums are pinned by hand (and
+    `iso catalog update debian-13-generic` finds releases but no sums);
+  - snapshot.sh does not copy a machine's seed: `mach_seed` writes it again from the recorded
+    instance-id at the next up (works; a snapshot could keep it instead);
+  - the plain `tests/e2e debian` now runs on the cloud image; `debian-13-netinst`/`fedora-44-netinst`
+    have no real-boot run of their own since the rename (same definitions as before);
+  - amd64 cloud images not booted (no amd64 host).
+
 - ~~**pmm show lists fewer snapshots than `pmm snapshot ls`**~~ **Done, not reproduced** (2026-12-15,
   found in the VM phase): for vm-mac/mac after its adoption under the new project name, `pmm show`
   listed `anfs-plain` only; `pmm snapshot ls` and tart both had `anfs-plain` and `clean`. Both read
@@ -551,30 +576,28 @@ gets a unit.
 ## chorus
 
 - **chorus report: what is left** (workflow/01-report, built 2026-12-15: stack 95f45f6, chorus
-  0.5.0; its log.md):
+  0.5.0; its log.md; the second round: chorus 0.6.0, below):
   - **The daily timer waits for the person**: `chorus timer install` (18:00, tech and summary).
     Untested: Claude Code's login from a launchd agent (`claude -p` with no terminal); the first
     timed run's `~/.local/state/chorus/timer.log` will say.
+    **Needs the person:** `chorus timer install`.
   - **`ppm upgrade stack/chorus`** (or `ppm install stack/chorus`): ppm still records 0.2.2 and has
     not linked `~/.config/chorus/chorus.env` (the code runs through the package's links already).
-  - **direction's facts are too large for a week** (2026-12-08 → 15 Dec: 391 commits, 324 version
-    bumps, 214 events): give direction the milestones, their units' commit subjects and plan
-    changes, without bodies, files or events, before its first run.
+    **Needs the person:** `ppm upgrade stack/chorus` (agents do not run ppm on the live machine).
+  - ~~**direction's facts are too large for a week**~~ **Done** (chorus 0.6.0, workflow/01-report
+    "Second round"): trimmed to the milestones (600 KB → 40 KB for 2026-12-08 → 15 Dec).
   - **Claims are checked mechanically only** (commits, versions, plans, internals): the first real
     summary overstated one cause ("failed on most Macs"). A judge pass (a second, cheap model run
     over facts and report) is the next step, if wanted.
-  - **What waits on the person is phrase-matched** ("waits for the person", "the person's step",
-    "needs you", ...) in BACKLOG, ROADMAP and open or changed plans: it misses a step written in
-    other words (the sample's "Tag events v1.2.0"). A convention (a `waits: person` marker) would
-    make it exact.
-  - **Sources are this machine's governed repos and the docs**: cnfs and events (the sample's)
-    are not governed by project anfs, so not in the facts; runtime is not cloned here. A
-    project's extra report-only repos would be a `report:` key in the project file, if wanted.
+  - ~~**What waits on the person is phrase-matched**~~ **Done** (chorus 0.6.0): the marker
+    `**Needs the person:**` (the chorus skill, method.md), the phrases as a fallback.
+  - ~~**Sources are this machine's governed repos and the docs**~~ **Done** (chorus 0.6.0): a
+    project file's `report: {repos: [...]}`, read-only; project anfs reads cnfs and events.
+    runtime is still not cloned here (a source `missing`).
   - **cli.sh has no nested groups** (`report timer install` dispatches `cmd_report_timer`), so the
     timer is `chorus timer`; when the workflow package exists it is that package's.
-  - **chorus's older multi-line command summaries lose their details in `-h`/`--help`** (no blank
-    line after the first line: `skip new`, `check`, `brief`, `project add`, `hooks status`, ...):
-    cli.sh takes the details from after a blank line. Before 0.5.0 too.
+  - ~~**chorus's older multi-line command summaries lose their details**~~ **Done** (chorus
+    0.6.0): a blank line after each first line; `help.bats` holds the rule.
 - **An agent's `chorus skip`: refused for now, open** (2026-12-11, chorus 0.1.1). `skip new`
   refuses with 77 when `CHORUS_AGENT` is set (the adapters set it). Open: whether that is the
   rule for good, or an agent may ask through the person's inbox (agents/04's approvals) instead
@@ -1519,6 +1542,7 @@ Recent failures in the log (~/.local/state/anfs/anfs.log):
 - Space ids (agents/01): only anfs-dev has one. To do by hand: `wsm id --new` for anfs-admin,
   lgat/*, roteoh, rws, user/evals (each commits in its own source repo; user and rws are the
   person's); cnfs/* asked of the cnfs session.
+  **Needs the person:** `wsm id --new` in user and rws (their own sources).
 
 - If beads + firstmate + herdr are adopted (a big if, 2026-10-23): compare and contrast them with
   the agents unit (beads vs work items/records, firstmate vs dispatch/supervision/approvals,
