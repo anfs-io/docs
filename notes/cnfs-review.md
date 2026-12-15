@@ -94,3 +94,12 @@ First case: machines/08 renames `pcm provision|deprovision` to `bind|unbind` wit
 - **Tests**: 65 of 65 pass (`ANFS_TEST_LIB` at `~/.local/lib/anfs`, a temp HOME): test 1 on the
   sections; new tests for the top help (summary line, ≤ 80 lines and columns, no settings prose),
   the topics, a command's full `--help` vs `-h`, and the hints.
+- **Sync with origin (cnfs `7c35fd9`, rails 0.1.9)**: origin/main had 0022e25 (every list
+  declares its `--table` and calls `anfs_table` bare, so the list flags; `engine check` and `ci`
+  take patterns; STATUS tones; `--version` from package.yml), 25138fc (ruby-ci `CI=true`, taken
+  as is) and its own 0.1.5. Merged, not rebased, in one resolution: this polish's structure with
+  0022e25's tables, patterns, tones and list-flag examples folded in; `CLI_HELP_STYLE` dropped
+  (today's cli.sh has only sections); smoke's `--login`/`--host` help short, so its `--help`
+  fits tool check's 60 lines. cnfs.bats 67 of 67 (the colour test forces colour with
+  `CLICOLOR_FORCE=1`); tool check no fail. Not pushed: origin/main..main is the four local
+  commits and the merge.
