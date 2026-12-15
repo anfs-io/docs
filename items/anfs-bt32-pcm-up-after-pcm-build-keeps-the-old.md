@@ -3,9 +3,10 @@ type: item
 id: anfs-bt32
 title: "pcm up after pcm build keeps the old container on the old image"
 kind: bug
-state: ready
+state: done
 unit: pcm
 created: 2026-12-16
+closed: 2026-12-16
 generated: {by: claude-code, at: "2026-12-16T04:59:41+08:00"}
 ---
 
@@ -26,3 +27,9 @@ Expected: `pcm up` after `pcm build` recreates a service whose container runs an
 its tag's now (compose's `--force-recreate` for that service, or compare `podman inspect` image ids);
 `pcm down` leaves nothing that pins the image (or a documented `pcm rebuild <svc>`: build, recreate).
 Fix the ui README's rebuild line with it.
+
+## Log
+
+### 2026-12-16
+
+- state: ready → done (claude-code): core f9a1a16: pcm up recreates a container whose image id is not its tag's (--force-recreate); pcm down removes what compose left; the ui README's line is pcm build ui && pcm up ui
