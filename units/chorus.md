@@ -115,7 +115,17 @@ anfs-dev uses is a second, separate thing. And the agent tooling anfs built in O
       `dispatch:`); the inbox and approvals (`anfs inbox`, `land:`, `approvals:`) and their
       notifications (`notify:`); the coordinator (agents/06: the role leases, `wsm listen`, the
       Claude hooks, the prompt hook showing pending items); `anfs interaction` and its skill;
-      `anfs work`'s general half (with the workflow or a later orchestrator, decision 8).
+      `anfs work`'s general half: **jobs move to the workflow package** (decided 2026-12-15).
+    - **Jobs** (the person, 2026-12-15): a job (several repos' worktrees on one branch, a
+      directory per job, status across them, a remove that refuses unmerged work) is a way of
+      working, so it is the workflow's, for any space that installs it. Its repos come from the
+      space (`repositories:` in `space.yml`, all or some), not anfs source aliases. A space adds
+      its own environment and setup to a job by a hook: anfs-dev's supplies today's isolation
+      (pmm's socket directory, an ssh port range, TMPDIR) and `ANFS_WORK`; core's hand-over
+      (`lib/anfs/work.sh`, a job's copy of an installed tool) stays anfs's, as the way anfs's
+      own tools are developed. Jobs and the gate are one idea: a job's worktrees are where the
+      rule "off the default branch" sends the work. Today: `anfs work` in anfs-dev's `dev`
+      package; moves with plan 04.
     - **How:** anfsd stays one daemon; its dispatcher, inbox and notifier are off unless chorus
       is installed (agents/02d's per-space "dispatcher off" becomes the default). chorus ships
       `anfs-agents` and `anfs-inbox` (anfs already runs a package's `anfs-<name>`), so without
@@ -155,7 +165,7 @@ their adapters the dispatcher (decision 13). The rest, revised 2026-12-15:
 3. `03-harness-layer` — chorus as the harnesses' manager: the dispatcher's two roles (gate,
    report), `io.anfs.agent.*` events, the drop-ins folded in from `units/harnesses.md`.
 4. `04-workflow` — the workflow package (decision 14): its skills, its rules as data, the gate
-   enforcing them per scope. Needs psm's space scope first (decision 15, a resources plan).
+   enforcing them per scope, and jobs (decision 16, from anfs-dev's `anfs work`). Needs psm's space scope first (decision 15, a resources plan).
 5. `05-agent-tooling` — dispatch, the inbox and approvals, the coordinator and `anfs
    interaction` move from core and anfsd into chorus (decision 16); wsm stops writing harness
    settings.
@@ -180,6 +190,9 @@ Later, not planned (decision 17): orchestrators, other sources, jobs of worktree
 5. **The events chorus publishes**: which harness events, how much of each (a prompt? a file's
    path, never its content), and the privacy rule for them.
 6. **The workflow's name.** The person's to choose.
+7. **Jobs and the harnesses' own worktrees** (Claude Code's worktree isolation for a session or a
+   subagent, herdr's workspaces): the workflow's jobs should be the multi-repo layer those sit
+   in, not a third mechanism beside them. For plan 04.
 
 ## Completion Criteria
 
