@@ -168,3 +168,14 @@ notifier was stopped. That was fixed with a background child, `wait` and a TERM 
 - This Mac's runtime clone does not have agents/04a, 06b or 06c (notify, inbox, lander), although
   core already uses them. They are probably on the other Mac, unpushed (BACKLOG).
 - The live test on two Macs over the tailnet waits for the person (the plan, "Needs the person").
+- 2026-12-15, the live test: the first two-Mac link is up, over the LAN: hub mbp2 (172.31.3.10),
+  leaf sapphire. The hub's ANFS stream sources sapphire's (231 → 750 messages, 0 behind); the hub's
+  anfsd is the v0.5.0 release. The snags, in order: Sapphire lacked stack/1password, and its fnox
+  import list predated vsm's providers file (both anfs-1whd). Then the leaf failed with
+  `dial tcp ...: connect: no route to host` while `nc` to the port worked: **macOS Local Network
+  privacy** blocks the launchd nats-server from LAN addresses until the person allows it (a dialog
+  on Sapphire). The tailnet avoids it (100.x is not "local network") and stays the documented
+  default; the LAN path needs the permission in the one-bus docs and in `anfs bus status`'s link hint
+  (`no route to host` on a Mac: Local Network). Sapphire's anfsd is still a dev build (an old
+  `ANFSD_BIN`): remove it. The leaf password appeared in a pasted server.conf: the person rotates
+  it. Next: the report test; the tailnet on 2026-12-16.
