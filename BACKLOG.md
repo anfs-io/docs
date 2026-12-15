@@ -1429,3 +1429,7 @@ Recent failures in the log (~/.local/state/anfs/anfs.log):
   docs and cnfs are far ahead of their remotes. cnfs 0.1.9 calls `pcm bind` (core's pcm 0.11), so
   core, stack and cnfs go together; the other machine then runs `anfs src update`. Waits for the
   person (an unlocked ssh agent, and their go).
+
+- **Push credentials: options to discuss** (`notes/push-credentials.md`, 2026-12-15, not
+  decided): 1Password's agent loosened, a token, a token through fnox, or a machine user with a
+  key per machine (keychain, Secret Service, a file or the TPM on headless Linux).
