@@ -3,9 +3,10 @@ type: item
 id: anfs-5if9
 title: "anfs install says 'stack.yml is not a map' when yq is not on PATH"
 kind: bug
-state: draft
+state: done
 unit: cli
 created: 2026-12-16
+closed: 2026-12-16
 generated: {by: claude-code, at: "2026-12-16T05:31:04+08:00"}
 ---
 
@@ -25,3 +26,9 @@ the shape check's `yq ... -e` failed and the failure was read as "not a map". A 
 say so (`anfs: yq not found`, exit 69), as the standard's missing-dependency message does, not
 blame the file. Worth a look at every `yq -e` shape check in lib/anfs (and pcm/pmm's) for the same
 reading of "yq failed" as "the YAML is wrong".
+
+## Log
+
+### 2026-12-16
+
+- state: draft → done (claude-code): core 661692d: yq missing is 'yq is required (not on PATH ...)', exit 69, in a stack's load and pmm's validates

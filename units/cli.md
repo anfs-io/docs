@@ -104,7 +104,6 @@ Order now: records (resources/05) lands; `03-help-and-color` (ppm first); `06-ux
 - [anfs-o6te](../items/anfs-o6te-help-rows-one-column-too-wide.md) idea, draft: Help rows one column too wide
 - [anfs-nbk1](../items/anfs-nbk1-actions-that-print-their-own-lines-under.md) idea, draft: Actions that print their own lines under --json
 - [anfs-wkrn](../items/anfs-wkrn-anfs-ui-s-rpc-spec-not-run-for-cli-09.md) idea, draft: anfs-ui's rpc_spec not run for cli/09
-- [anfs-5if9](../items/anfs-5if9-anfs-install-says-stack-yml-is-not-a-map.md) bug, draft: anfs install says 'stack.yml is not a map' when yq is not on PATH
 - [anfs-gizn](../items/anfs-gizn-one-shape.md) plan, done: One shape: the same groups, and every list alike
 - [anfs-y84e](../items/anfs-y84e-ppm-status.md) plan, done: Log — cli/02-ppm-status
 - [anfs-ys52](../items/anfs-ys52-help-and-color.md) plan, done: Help, colour and output
@@ -115,4 +114,5 @@ Order now: records (resources/05) lands; `03-help-and-color` (ppm first); `06-ux
 - [anfs-m0ga](../items/anfs-m0ga-cim-s-detail-views.md) task, done: cim's detail views
 - [anfs-mrw5](../items/anfs-mrw5-failing-on-main-found-during-cli-09.md) bug, done: Failing on main, found during cli/09
 - [anfs-o4z0](../items/anfs-o4z0-pcm-8-13-fail-on-main.md) task, done: pcm `edges.bats` 8-13 fail on main
+- [anfs-5if9](../items/anfs-5if9-anfs-install-says-stack-yml-is-not-a-map.md) bug, done: anfs install says 'stack.yml is not a map' when yq is not on PATH
 <!-- /chorus:items -->
