@@ -61,7 +61,9 @@ read-only shared toolchains, and its network allowlist for agents.
 3. **Credentials carried, not copied**, before any mainnet work: devnet/test keypairs may live in
    the guest; **mainnet keys never enter it**, above all with an agent inside (devvm's proxy model).
 
-### 2026-12-16 (step 0, the VM bugs)
+## Log
+
+### 2026-12-16
 
 - (claude-code) Done in core and stack main: anfs-p81v, anfs-bt32, anfs-2y2l, anfs-5if9,
   anfs-njkz, anfs-l64j, anfs-x8pq; anfs-fn05 fixed, not yet seen on a guest; anfs-zwoc open. The
