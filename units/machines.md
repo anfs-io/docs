@@ -100,6 +100,7 @@ project networks); cloud-init; agents driving machines; `space.yml` `containers:
 - [anfs-qcky](../items/anfs-qcky-cloud-init.md) plan, ready: cloud-init
 - [anfs-hps9](../items/anfs-hps9-retire-ppm-vm.md) plan, ready: Retire ppm vm and ppm container
 - [anfs-is1v](../items/anfs-is1v-pmm-hides-tart-list-s-failure-snapshots.md) bug, ready: pmm hides tart list's failure: snapshots vanish while a tart machine runs
+- [anfs-zf0q](../items/anfs-zf0q-pmm-snapshot-list-doesn-t-see-a-project.md) bug, ready: pmm snapshot list doesn't see a project tart machine's snapshots
 - [anfs-49dn](../items/anfs-49dn-pcm-projects-what-07-left.md) idea, draft: pcm projects: what 07 left
 - [anfs-iu9f](../items/anfs-iu9f-space-yml-s-map-form-still-used-so-kept.md) idea, draft: space.yml's `skills:` map form: still used, so kept by machines/08
 - [anfs-p53b](../items/anfs-p53b-pmm-after-machines-09.md) task, draft: pmm, after machines/09
