@@ -219,3 +219,10 @@ Not (b) alone: wayfinder's value is the method, which (c) gets without owning th
 
 **Needs the person:** run the searches in 2 on the MacBook Air (or say which host has the docs),
 and choose: (c) with the one-off import, or another option.
+
+**Decided:** (the person, 2026-12-16) option (c): install wayfinder unchanged (with its siblings in
+lgat's spikes `space.yml`) and give it **chorus as its tracker** through its setup skill's "Other"
+option (a tracker doc shipped with the chorus skill; `chorus list --frontier`), taking the ideas
+listed above into FORMAT.md; the one-off import of the MacBook Air's docs when that Mac is on.
+The vault note holding a seed phrase stays (unused wallet, the person's call), now with a warning
+callout; no import ever reads it.
