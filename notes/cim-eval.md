@@ -88,3 +88,77 @@ definitions outside `resolve.sh` (one `CIM_SITES_DIR`), kinds only from the pack
    (`tofu plan -detailed-exitcode`).
 3. The node and cluster plays (or `status` saying plainly the cluster is built by hand).
 4. ctm's contract with cim (a tenant layer, outputs per kind, a ctm-scoped token), then ctm.
+
+## Done: cim to anfs's conventions, the apply bug, fingerprints (2026-12-15, stack 990fac5, cim 0.5.0)
+
+Scope: what stays true whatever is decided about cim / ctm / deploy / metal (the person,
+2026-12-15). Out of it, waiting for the person: the tenant layer, kinds' output contracts, sites
+on the lookup library, deploy/metal/ctm, the node and cluster plays.
+
+- **Shows on detail.sh**: site, device, host, cluster, network and service show declare
+  `--detail` (Name first, sections, JSON-only keys); `status` takes `--detail text` and its
+  `--json` is one object built with yq (empty values null, booleans and numbers typed), not
+  strings. `site show`'s outputs are one block per layer, shown only when an entry publishes.
+- **--json**: actions are JSON Lines through log.sh's helpers (an item per entry or host:
+  applied, failed, verified, destroyed, defined, enrolled...; `next`); plan `--json` is an item
+  per entry (`create`, `change`, `destroy`) and a summary with the counts (it was an array that
+  cli/09's `{"warning":...}` line broke). `anfs_result` keys typed (`authorized?`, `keys#`,
+  `left#`, `index#`). Ansible's and OpenTofu's own output goes to stderr under `--json`.
+- **anfs tool check**: description quoted; every internal `CIM_*` under cim.env's Internal
+  heading; `device define --help` within 60 lines; `platforms: [linux]`; the committed `.pyc`
+  removed and `__pycache__/` ignored. Every row ok but `claims` (below).
+- **Lock**: one run at a time changes a site, `$SITE_STATE/run.lock` through record.sh
+  (`anfs_record_lock`; 10 s of tries, then 75 naming the holder's pid; a dead holder's is taken;
+  a child of the holder passes). Every command that writes (plan, apply, verify, destroy, host
+  update, device discover/define/prepare/enroll/remove, media add/rm/apply) takes it; status,
+  lists and shows take none.
+- **Events** (events.sh, `ANFS_EVENTS=off` for none): `io.anfs.site.applied` (an entry's apply
+  passed; `fingerprint`), `site.failed` (`step: apply`), `site.blocked` (the gate's refusal;
+  `below`, `blocked_by`), subject `<site>/<layer>[/<entry>]`, data `site layer entry version`;
+  into the space around the site's directory, else the host's log. Not yet in
+  `events/REGISTRY.md` (BACKLOG).
+- **fnox**: `meta.fnox.wrap.cim: [CIM_PROXMOX_API_TOKEN, CIM_SSH_PRIVATE_KEY]`.
+- **The apply bug** (BACKLOG): an entry of several members now applies exactly the confirmed
+  plan. Chosen over confirming per member, because it keeps the one-member-at-a-time rollout
+  (the backup first, ssh waited for between members) with one confirmation, and never applies
+  anything nobody saw:
+  1. the person confirms the entry's whole saved plan (`tfplan`), as before; its changes are read
+     with `tofu show -json` (`cim_tofu_changes`: `<actions> <address>` per resource change);
+  2. per member, in `members:` order, a plan `-target`ed at that member is saved
+     (`tfplan.step`) and its changes compared with what is left of the confirmed plan's; one it
+     holds that the confirmed plan did not (the state moved since: a destroy, a replace) stops
+     the apply there, nothing of that step applied, the plans removed, the entry `failed`, and
+     the message names the changes and `cim network plan <entry>`;
+  3. otherwise that saved step is applied (never `-auto-approve`), its changes taken off what is
+     left, and the member's address waited for on ssh before the next;
+  4. last, the rest (whatever no member holds), held to the same rule.
+  The members before a refused step stay applied: that is what the rollout already did when a
+  member failed. Confirming per member was ruled out: N prompts for one change, and with `-y`
+  or no terminal it is the same as no confirmation.
+- **Fingerprints** (BACKLOG): a host's is its hosts.yml entry, the group_vars of `all`, its
+  role, its os (and `storage_network` for a node or nas), as `<name>.yml`, `.yaml` or a
+  directory, its host_vars, cim's version and a hash of cim's plays and roles. Upgrading cim
+  therefore marks every host `changed` once (its NEXT `cim host plan`). The cluster's stays its
+  members' entries (`cim_host_entry_fp`), so existing cluster records stay ok.
+- **Also fixed**: `device define` on a hosts.yml that starts with comments (the skeleton's)
+  failed both in the baseline and after: yq 4.52's `line` counts from after a file's leading
+  comment block, so the line it edited was off by the comment's length; now corrected from where
+  `all:` really is (`cim_hosts_line_offset`). `device define` exited 141 (an awk `exit` under
+  pipefail).
+- **Tests**: `tests/linux/` is a pcm project (`compose.yml` with `name: cim-tests`, a
+  `Containerfile`: Debian trixie, bats, yq 4.52.4 and OpenTofu 1.13.9 pinned by sha256; the
+  stack checkout and core's sources mounted read-only; `run` = bats then each kind's `tofu test`,
+  `run check` = anfs tool check). New tests: the members' refusal, the lock, events, the host
+  fingerprint (role group_vars, all.yml, another group's, cim's version). The tofu stand-in now
+  saves plans (`-out`, `-target`), `show -json`s them and applies saved files.
+  - Baseline (main 5aa601f, Linux container): 115 tests, 98 ok (3 skipped: no cim venv), 17
+    failed (22 25 26 28 38 39 40 41 44 46 57 59 63 69 70 87 94: cli/09's `result` shape, the
+    hosts.yml line bug, SIGPIPE, plan --json); kinds' tofu test 2/2, 5/5.
+  - After: 118 tests, 118 ok (the same 3 skipped); tofu test 2/2, 5/5. `podman compose run --rm
+    cim` on the same file runs it too.
+
+Behaviour changes for cim's users: show output is `Name: value` (no padding), lists as sections;
+`--json` of shows is the declared object, of actions JSON Lines, of plan items and a summary;
+`site key --json`/`site agent --json` are `{"result":...}` with typed values; a second
+concurrent run is 75; the first run after upgrading cim (or editing group_vars) marks hosts
+`changed`; a multi-member apply that meets an unconfirmed change stops and fails the entry.

@@ -118,7 +118,7 @@ gets a unit.
   287, pins.bats 70-84, report.bats 781, skill.bats 181-213, tool.bats 162-163, login-shell.bats
   105/139, wsm skills.bats 375 start a line with `! `. upgrade.bats' were fixed there (`not`).
 
-- **cim's detail views** (2026-12-14, cli/08 left it out by decision): stack cim's show, info and
+- **Done** (stack `990fac5`, cim 0.5.0; `notes/cim-eval.md` "Done"): **cim's detail views** (2026-12-14, cli/08 left it out by decision): stack cim's show, info and
   one-object status are not on `lib/anfs/detail.sh` (`Name:` first, lists as sections, `--json`
   from the same calls; AGENTS.md "Detail views and --json"). Move them when cim is next worked on;
   its tests leak ssh-agents (below), so run only the files it changes, with care.
@@ -128,7 +128,7 @@ gets a unit.
   machine definition in the temp HOME) would let the rows run; until then the registry test and
   each tool's own show tests hold the rule.
 
-- **cim's --json after cli/09** (2026-12-15, cli/09): cim was left out of the conversion (the
+- **Done** (stack `990fac5`, cim 0.5.0): **cim's --json after cli/09** (2026-12-15, cli/09): cim was left out of the conversion (the
   person's decision), but it calls core's `anfs_result`. So `cim site show --json`, `status`,
   `device ...` and `site key` now print `{"result":{...}}` lines with untyped values, and an
   empty value is null. cim's tests that read `.site`, `.device` and so on will fail until cim
@@ -160,11 +160,11 @@ gets a unit.
   `config list`'s flexible column, core/anfs's description, core's settings via the Internal
   heading). What is left, by rule:
   - *description not quoted* (now a SHOULD, a `warn`): core anfsd, pcm, pmm, wsm; stack
-    cloud-infrastructure-manager, firstmate, obsidian, pikvm, remotefs, rpi-imager, ruby,
+    ~~cloud-infrastructure-manager~~ (done, cim 0.5.0), firstmate, obsidian, pikvm, remotefs, rpi-imager, ruby,
     tailscale, ventoy. Quote each when next touched. (*calls*, ppm, git, ssh, vsm: done in
     setup/06, 2026-12-14.)
   - *settings*: anfs-agents (`ANFS_AGENTS_GRACE`, no .env), anfs-work (`ANFS_WORK_TMP`, no .env);
-    stack chorus (`CHORUS_AGENT`, `CHORUS_NOW`, no chorus.env), cim (17 internal `CIM_*`), tsm
+    stack chorus (`CHORUS_AGENT`, `CHORUS_NOW`, no chorus.env), ~~cim (17 internal `CIM_*`)~~ (done, cim 0.5.0), tsm
     (`TSM_CACHE`, `TSM_CONFIG`), ventoy (`VENTOY_REL`), remotefs (`REMOTEFS_CONFIG`), rpi-imager.
     Each one: a setting line, or a `# NAME: why` line under its `.env`'s `# --- Internal ---`
     heading.
@@ -172,7 +172,7 @@ gets a unit.
     gitsrc_add_own); tests read the words of one (sources.bats 'local' is reserved).
   - *help width (H2)*: `--help` of opm 89, pikvm 94, remotefs 106, gem-local 95: their epilogue or
     settings paragraph, not wrapped at 80.
-  - *command help (H1)*: `pmm run -h` 27 lines (25); `cim device define --help` 62 (60).
+  - *command help (H1)*: `pmm run -h` 27 lines (25); ~~`cim device define --help` 62 (60)~~ (done, cim 0.5.0).
   - *not cli.sh tools*: stack firstmate, rpi-imager (also no tests), ruby's bip39. Port them, or
     name them in `package.yml`'s `meta.scripts: [name]` (the check then skips them).
 
@@ -1377,13 +1377,43 @@ Recent failures in the log (~/.local/state/anfs/anfs.log):
   (pmm, ventoy and cim use its store), the local catalog in `~/.config/iso/`. Revisit whether ISOs
   should be a kind after all (a lifecycle: pull, prune, claims by image), and where `iso` belongs.
 
-- **cim: a multi-member apply runs other than the confirmed plan** (found 2026-12-15,
+- **Done** (stack `990fac5`, cim 0.5.0: each member's own saved `-target` plan, applied as saved,
+  refused when it holds what the confirmed plan did not; `notes/cim-eval.md` "Done"): **cim: a multi-member apply runs other than the confirmed plan** (found 2026-12-15,
   `notes/cim-eval.md`): `sh/cmd/layered.sh:247-262` runs `-target` applies with `-auto-approve`,
   then a full apply with `-auto-approve`, not the saved `tfplan`, so a destroy can pass that the
   person never saw. Not yet hit (no network/services entry applied for real); fix before the first
   real network apply (e.g. the vyos pair): apply exactly the confirmed plan, or confirm per member.
-- **cim: a host's fingerprint is its `hosts.yml` block alone** (same eval): a change to its roles,
+- **Done** (stack `990fac5`, cim 0.5.0: entry, group_vars of all/role/os, host_vars, cim's version
+  and plays): **cim: a host's fingerprint is its `hosts.yml` block alone** (same eval): a change to its roles,
   group_vars or cim's version never marks the host `changed`.
+
+- **cim: what 0.5.0 left** (2026-12-15, `notes/cim-eval.md` "Done"):
+  - register `io.anfs.site.applied`, `site.failed`, `site.blocked` (data `site layer entry
+    version`, plus `fingerprint` / `step` / `below blocked_by`) in `events/REGISTRY.md`;
+  - `anfs tool check`'s `claims` row fails cim: it takes any tool that sources record.sh as one
+    that records who asked, and cim uses it only for `anfs_record_lock`. The check should look for
+    `anfs_record_claim`/`--by`-style use (core: not changed here; not filed: `anfs report` goes to
+    GitHub and asks);
+  - `record.sh` needs files.sh (`anfs_lock`) but does not source it: a tool that sources only
+    record.sh gets `anfs_lock: command not found` at its first lock (cim sources both);
+  - cim still prints its `$ cmd` lines and the toolchain line itself (not `anfs_run`);
+  - drift in `verify` (`tofu plan -detailed-exitcode`) and the eval's other risks (status renders
+    run directories as a side effect) are untouched;
+  - the out-of-scope items wait for the person: tenant layer, kinds' output contracts, sites on
+    the lookup library, deploy/metal/ctm, the node and cluster plays.
+
+- **pcm, found running cim's tests as a project** (2026-12-15, pcm 0.10.0 then 0.11.0, macOS,
+  podman-compose 1.5.0; not filed: `anfs report` goes to GitHub and asks):
+  - `pcm validate` passes a volume source with a nested default (`${A:-${HOME}/x}`) that
+    podman-compose cannot parse; `pcm run` then prints podman-compose's Python traceback
+    ("volume [...] not defined in top level");
+  - `pcm run` streams the whole image build (podman build) at default verbosity;
+  - `pcm run` of a command that exits non-zero adds `Error: executing .../podman-compose -p ...
+    run ...: exit status 1` (the whole command line) to a normal failure; the exit is passed on;
+  - no `pcm build`: a project's `build:` is built only by `run`/`up`;
+  - `pcm rm -y <project>/<service>` says it removes "the ones compose built" but leaves the image
+    built from `build:` when the service also names `image:` (`localhost/cim-tests:latest`); once
+    it exited 77 with `-y` (seen in pcm's log), not reproduced.
 
 - **cnfs: the tool-check fixes and a help polish** (`notes/cnfs-review.md`, 2026-12-15; after
   machines/08 merges, which updates cnfs for `pcm bind`): the help test (cli/03's group form),

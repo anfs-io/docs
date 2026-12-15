@@ -43,6 +43,9 @@ move to VMs for the final development and test of onboarding and tailscale on an
 8. **cim and ctm** (`notes/cim-eval.md`, 2026-12-15): settle the cim / ctm / deploy / metal
    boundary (after reading backplane's cim docs), cim to anfs's conventions with its apply bug and
    fingerprints, the node and cluster plays, then ctm's contract and ctm.
+   Progress: cim to anfs's conventions, the apply bug and the fingerprints done 2026-12-15
+   (stack 990fac5, cim 0.5.0; `notes/cim-eval.md` "Done"); the boundary, the plays and ctm wait
+   for the person.
 
 - [ ] `chorus` (`units/chorus.md`, from `dev-process/README.md` Thread 1): chorus becomes an
       agent-first project manager in `stack/chorus`, outside the projects it manages
