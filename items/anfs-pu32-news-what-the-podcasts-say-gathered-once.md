@@ -34,3 +34,18 @@ Shape, as discussed:
 
 Open: rights (summaries and links only, never full transcripts), which feeds, cost per episode,
 and whether it's one shared feed or per-person interests.
+
+**Addendum (the person, 2026-12-16): the wrapped tools too, categorized, shown as tiles.**
+- **Sources beyond podcasts:** the projects anfs wraps (tailscale, 1Password, Bitwarden, Rails,
+  Solana, podman, NATS, mise, Claude Code...): their blogs, release notes and changelogs (RSS/Atom
+  where offered, GitHub releases otherwise). The list comes from the record, not by hand: each
+  package can name its upstream's feeds (`meta: {news: [<url>...]}`, beside `url:`/`upstream:`),
+  so `ppm list --all --meta news` is the watch list and a new package brings its feeds.
+- **Categorized:** each entry gets a category (security, release, breaking change, deprecation,
+  practice, tool to try) and the packages it concerns; a breaking change or a security notice for
+  an installed package is the one kind that's also worth an inbox line or a notification.
+- **In the ui:** a page of tiles, newest first, grouped or filtered by category (in the style of
+  theregister.com's front page): a headline, a one-line summary, the source and date, and a link
+  to the source for the full story. "Only what I have installed" as a filter.
+- Same pipeline as the podcasts: gathered and summarized once centrally, published to the news
+  repo (and anfs.io), the ui plugin pulls it.
