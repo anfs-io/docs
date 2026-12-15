@@ -306,3 +306,26 @@ standard agents know best. No Node: the `tailwindcss-ruby` gem's standalone bina
 process beside Puma (the edit-reload loop stays), `@source` scanning the mounted plugins, the CSS
 built once in the release image. The existing CSS migrates gradually. (Before, the accordion had
 adapted ruby_ui's pattern only, to avoid a build step.)
+- Tailwind and ruby_ui adopted in core@cd5727b (core/ui 0.7.0): `tailwindcss-ruby` 4.3 (no
+  Node), `ruby_ui` 1.6 with `tailwind_merge`; app.css kept in the lowest cascade layer, ruby_ui's
+  colour names mapped onto its variables, no preflight. `bin/serve` builds the CSS over the ui,
+  the gem and every mounted plugin before Puma, in both image targets (a release builds again at
+  start because plugins mount at run time; its image-build CSS is the fallback); development also
+  watches, and a page rebuilds it when a source is newer (the podman machine's watcher misses
+  host edits on macOS). The person rebuilds the ui's image once (the Gemfile changed):
+  `pcm down ui && podman rmi localhost/anfs-ui:dev && pcm up ui`.
+- The filter bar in stack@db6ad73 (chorus 0.12.0): chips (field, is/is not, values, ×), Add
+  filter (F; ruby_ui's Combobox with counts per choice), search over id and title (/), Clear;
+  filtered in the plugin over its one cached `chorus list` read, whitelisted by declared filters;
+  the URL is the view (`?state=ready&state=draft&unit=chorus&not=unit&q=rpc&group=unit`), Board
+  takes the same.
+- **The ui review** (the person: replace hand-rolled pieces with ruby_ui, polish), in slices:
+  core@8a1a354 (core/ui 0.8.0: a sticky nav with ThemeToggle, dark mode chosen or the system's;
+  Overview's tiles as Cards with Skeletons; one Badge for every status, its variant from the
+  tone), core@93a538a (core/ui 0.9.0: kind pages' Input, Buttons, Alerts, Skeleton; Events and
+  Activity page heads, the bus line's dot, an empty-state Card), stack@1942679 (chorus 0.13.0:
+  Items on the same Badge, tabs, NativeSelect, ShortcutKeys, the item as a card).
+  **Decided, kept the ui's own:** sorting (ruby_ui's Table has none), the per-source accordion on
+  `tbody` (ruby_ui's Accordion is div-based and needs `motion`), the help popovers (the browser's
+  `popover`, works without JS), the one body tooltip (survives morph), the phone card layout, and
+  the ⌘K palette (ruby_ui's Command needs fuse.js; ours is a dozen commands).
