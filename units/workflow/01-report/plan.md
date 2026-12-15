@@ -137,3 +137,12 @@ The leftovers of the first build (BACKLOG, "chorus report: what is left"), asked
 Tests: `report-direction.bats`, `report-waits.bats`, `report-repos.bats`, `help.bats` (temp HOME
 with every XDG variable, the stub narrative: no model).
 
+## Next (the person, 2026-12-15)
+
+- **GitHub issues and other stats in the facts**: open and closed issues and PRs on the project's
+  repos (through `gh`, when logged in; skipped with a note when not), `anfs report` reports filed and
+  closed (file and GitHub), test suite counts if cheap. "Needs you" lists open reports.
+- **Generic, per project**: nothing in the report is anfs's. It works for any project chorus
+  manages whose docs follow chorus's format (units, BACKLOG, ROADMAP; DELIVERABLE.md for
+  `direction`), e.g. cnfs or LGAT once registered (`chorus project add`). Check the specs (tech.md,
+  summary.md, direction.md) for anfs wording, and test with a second fixture project.

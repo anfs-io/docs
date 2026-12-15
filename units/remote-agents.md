@@ -72,3 +72,6 @@ To write after tsm/01. Likely:
 3. The end-to-end check: from a fresh tailnet, the phone sees an agent on a Mac and on a Linux host.
    `tsm doctor` and herdr's own checks cover each step.
 4. Later: the tailnet policy, narrowing SSH.
+
+- `03-one-bus` (draft 2026-12-15, the person asked): two Macs, one bus; a report filed on one notifies
+  the other. M8's thin first slice, ahead of the rest of chorus.
