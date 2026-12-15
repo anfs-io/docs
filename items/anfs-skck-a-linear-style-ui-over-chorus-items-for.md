@@ -37,7 +37,7 @@ First cut (the Items plugin, on the plugin seam shared with anfs-zj4i and anfs-p
 - board: draft, ready, active (derived, read-only), done;
 - item page: the sections, tasks progress, blocked-by and blocks, a timeline from git (commits,
   branches, state changes) and the Log, agent entries marked as an agent;
-- **Waiting on you:** `needs: person` items plus agents waiting in the inbox (the most useful page);
+- a "Waiting on you" page: `needs: person` items plus agents waiting in the inbox (the most useful page);
 - keyboard: J/K, Enter, /, ?, S, P, A, C, ⌘K, ⌘., ⌘⇧. (a branch name that makes progress derive);
 - writes only through chorus commands via `anfs rpc` (never editing files); the body edited in an
   editor, not the browser. Left out: cycles, estimates, charts, drag ordering, live agent chat.
