@@ -22,7 +22,7 @@ Its feedback on chorus 0.14.0, to fix:
    and `.progress.md` (step 6), errors until those exist. Reorder, or say lint is expected red
    until step 6.
 3. `[lint: link]` errors on a backticked path into another project's repo (e.g. anfs-dev's
-   `units/agents/01-events/plan.md`): no way to mark a path foreign (a `<repo id>:path` form, or
+   units/agents/01-events/plan.md, here not backticked): no way to mark a path foreign (a `<repo id>:path` form, or
    skip backticked paths that don't resolve in the docs repo when they name another repo).
 4. `chorus units` with no subcommand prints help, though its help says flags with no command go to
    `units list`.
