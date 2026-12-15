@@ -73,3 +73,9 @@ read-only shared toolchains, and its network allowlist for agents.
   1. It went no further: mbp2's disk filled (311 MiB free) and qemu paused the guest
   (anfs-f73n); the guest was removed. Step 0's end-to-end check is still to do, on a host with
   room (~6 GiB for the guest).
+- (claude-code) Step 0's end-to-end check passed after the disk was freed: a fresh `vm-bugs/bugs`
+  (core/debian-13, `sources: host`, lingering, then `su -l pmm -c 'anfs install chorus -y'`, no
+  other workaround) installed all 15 resources, exit 0: no `._` files, the tools and yq on a
+  non-interactive login's PATH, the bus and anfsd running (`anfs bus status` all ok), the user's
+  D-Bus started by core/podman (cgroup manager systemd), the ui built and running, its Overview
+  "Bus connected" (anfs-zwoc, core 5de32be). The guest was removed.
