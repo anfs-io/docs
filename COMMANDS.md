@@ -70,7 +70,7 @@ anfs install chorus       # the stack/chorus stack; anfs remove chorus takes it 
 anfs bus status
 ```
 
-Without it nothing is lost: every tool writes its events to the log files (`anfs events ls`), and anfsd ships their history when it first starts. `pcm up ui` runs the dashboard without the bus ("Bus off").
+Without it nothing is lost: every tool writes its events to the log files (`anfs events ls`), and anfsd ships their history when it first starts. The dashboard depends on the bus: `pcm up ui` installs core/nats and core/anfsd with it.
 
 **What you should see:** `anfs onboard --check` lists each step and exits 0 when nothing is left to do. `anfs src list` shows one row per source: alias, status (`clean`, `dirty`, `unpushed`), URL, list (`user` or `system`) and what it provides (`packages containers machines skills spaces stacks`). `anfs bus status` shows every row `ok`.
 

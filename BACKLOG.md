@@ -27,10 +27,31 @@ gets a unit.
     until `anfs remove`: stacks.sh lets go only of containers and machines a manifest no longer
     declares (`_stack_let_go_dropped`, core/system's core/ui). For packages it would mean `ppm
     remove --by` at install time; decide whether an install may remove.
-  - Checked, no action: the dashboard started on the base (`pcm up ui`, no reader file), then
-    `anfs install chorus`: anfs applies `status: running` again and the container is recreated
-    with the reader mounted (the box, 2026-12-15). Recorded `before: true` (the person started
-    it), so `anfs remove chorus` keeps it.
+  - ~~Checked, no action: the dashboard started on the base with no reader file~~ Superseded
+    (core 45d2316, below): the ui no longer starts without the bus.
+  - **Done: core/ui depends on the bus** (core 45d2316: pcm 0.14.0, ui 0.5.0, core/system 0.2.1;
+    the person 2026-12-15): `container.yml` `depends:` is new in pcm (packages, as package.yml's
+    `depends:`; the dependency rule; `lib/pcm/packages.sh`). `pcm up`/`install`/`run` have ppm
+    install them first with the claim `container:<id>` (before validate, so core/nats's reader
+    file is there to mount); `pcm remove` and `pcm implode` let go. core/ui `depends: [nats,
+    anfsd]`; its reader mount is a plain required volume again, and pcm 0.13's optional
+    `x-pcm.mounts` `source:` is removed (only the ui used it). The ui's states: "Bus broken"
+    (password missing or unreadable: `ppm install -r core/nats`) and unreachable ("is it running?
+    anfs bus status"); neither names chorus. Checked in a throwaway Debian container (base from
+    `install.sh --sources`, then `pcm up ui` alone): core/nats and core/anfsd installed, claimed
+    `container:core/ui`, the reader file made, the ui started, `pcm show ui` lists them; a second
+    up runs no ppm install; `pcm remove -y ui` removed both. Left:
+    - **`ppm install` / `anfs install` of the ui alone** do not exist as routes: ppm installs
+      packages and anfs stacks, so a container is installed by `pcm up|install` or a stack's
+      `containers:` (both covered). A one-container stack is the way to `anfs install` it.
+    - **The ui's container was gone by `pcm remove`** in the box ("containers none" right after
+      `pcm up ui` said started): likely it exited at once in the nested box (the Linux NATS reach
+      below, or rootless podman in the box). Not looked into; check with `pcm logs ui` on a real
+      Debian host.
+    - **`pcm show`'s `packages` is as written**, not resolved or with each one's state; and `pcm
+      list --json` has no `depends`. Add both if the ui wants to show them.
+    - **`anfs events validate`** still says "69 naming anfs install chorus": that is a base path
+      without anfsd, not the ui, so it stays (decision 20).
   - **The dashboard cannot reach NATS on Linux** (the box, 2026-12-15: Debian 13, podman 5.4,
     pasta): `ANFS_UI_BUS_URL` is `nats://host.containers.internal:47222`, which resolves to
     169.254.1.2 (pasta's map to the host), and NATS listens on 127.0.0.1 only: "Connection
@@ -77,7 +98,8 @@ gets a unit.
   - ~~**core/ui fails on a fresh install**~~ **Done** (cce5b7b, anfs 0.28.0, core/system 0.2.0,
     pcm 0.13.0, ui 0.4.0; stack af71f22; chorus decision 20): core/system no longer has core/ui
     (the base runs no background process; the `chorus` stack runs it), and the ui's reader mount
-    is optional (pcm's `x-pcm.mounts` `source:`), so it starts without core/nats ("Bus off").
+    was made optional (pcm 0.13's `x-pcm.mounts` `source:`, "Bus off"; replaced by core 45d2316:
+    the ui depends on the bus).
     A fresh Debian install in a container ends `complete`, core/system `installed`. Was:
     core/system started core/ui, whose compose.yml mounted `${HOME}/.local/state/nats/users/reader`,
     which only core/nats makes: core/system `partial`, install.sh non-zero.

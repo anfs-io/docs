@@ -171,11 +171,20 @@ Kept: 1 (projects never depend on chorus), 2 (now the workflow's concern; source
       unknown command and `anfs --help` names none. The bus's library moved with them:
       `lib/anfs/bus.sh` is core/nats's `~/.local/lib/anfs.d/nats/bus.sh`. Left in the base, as
       optional paths: `anfs events validate` (it runs anfsd's validator: 69 naming `anfs install
-      chorus` without it), `anfs report`'s render-unless-anfsd, the ui's bus (below).
+      chorus` without it), `anfs report`'s render-unless-anfsd. Not the ui: it depends on the bus
+      (below).
       Dispatch, the inbox and approvals move to stack/chorus with plan 05 (decision 16), not now.
-    - **The dashboard runs without the bus**: its reader-password mount is optional (pcm 0.13's
-      `x-pcm.mounts` `source:`, mounted only when the file exists) and the ui says "Bus off",
-      re-reading its lists; `pcm up ui` runs it on the base.
+    - **The dashboard depends on the bus** (the person, 2026-12-15, replacing "runs without the
+      bus"): core/ui's `container.yml` declares `depends: [nats, anfsd]`, as a package declares
+      `depends:`, and pcm (0.14) has ppm install them before the ui starts (`ppm install
+      --if-missing --by container:core/ui`), so installing the ui by any route (`pcm up ui`, `pcm
+      install`, the chorus stack) brings the bus, and `pcm remove ui` lets go of it. The ui never
+      tells anyone to install something: its reader-password mount is required again (pcm 0.13's
+      optional `x-pcm.mounts` `source:` is gone: only the ui used it, and a mount that silently
+      disappears hides a broken dependency); a missing or unreadable password is "Bus broken"
+      (core/nats is broken or half-installed: `ppm install -r core/nats`), and an unreachable bus
+      is an ordinary error ("cannot connect to <url> (is it running? anfs bus status)"). The base
+      still runs nothing: the ui is not in it, and `pcm up ui` there is scaling up by hand.
     - **Reports need no bus**: they belong to the workflow package (decision 14), not to chorus's
       agent layer; the plan moved from `chorus/09-report` to `units/workflow.md`'s `01-report`.
     - **Later:** onboarding may ask whether to scale up (BACKLOG).
