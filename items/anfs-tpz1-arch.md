@@ -17,7 +17,7 @@ created: 2026-10-10
 
 - `lib/platform.sh` — adapters as extended for Fedora in plan 01
 - `install.sh` — `platform()` and prerequisite bootstrap
-- `units/distros/01-fedora/log.md` — package name mapping and service issues found for Fedora
+- [the Fedora plan](anfs-vg71-fedora.md) — package name mapping and service issues found for Fedora
 - https://docs.brew.sh/Homebrew-on-Linux — Arch prerequisites
 
 ## Overview

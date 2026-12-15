@@ -192,7 +192,7 @@ Checked against Claude Code's docs (cli-reference, headless, settings, authentic
   `ANTHROPIC_API_KEY` or an `apiKeyHelper` work. The person's runs use the subscription login
   (02b's by-hand step 3), so `--bare` alone would fail every run at its first request.
 
-**Decision:**
+**Decided:**
 
 - claude always gets `--setting-sources local --strict-mcp-config`. A job's cwd has no
   `.claude/settings.local.json`, so in effect that means none (an empty list is not documented;
@@ -227,7 +227,7 @@ Golden files: `claude.golden` (argv: the two flags; `claude.json`: `claudeMdExcl
 
 ## 4. Backpressure: delay, with bounds (F5)
 
-**Decision:** `queue` and `rate` **hold** a run by default instead of rejecting it. A rule's
+**Decided:** `queue` and `rate` **hold** a run by default instead of rejecting it. A rule's
 `overflow:` can ask for `reject`, and a rule's `hold:` caps how many runs may be held. `stale` and
 `loop` stay terminal. A rejection for `queue` or `rate` does not count as handling the event.
 
@@ -542,34 +542,34 @@ No migration code:
    per token). Another alternative, a separate `CLAUDE_CONFIG_DIR` for dispatched runs with a
    `claude setup-token` token, was considered and not taken: a second login to keep alive, and a
    long-lived token in the service's environment.
-   **Decided 2026-10-24:** as recommended.
+   **Decided:** (2026-10-24) as recommended.
 2. **A forged actor: keep and mark (`actorclaimed`), or reject the line?** **Recommended:** keep
    and mark. Honest tools with their own actor logic would otherwise lose work, and the stamp is
    the identity either way.
-   **Decided 2026-10-24:** keep and mark.
+   **Decided:** (2026-10-24) keep and mark.
 3. **`run.delayed` or `run.submitted` with `held`?** **Recommended:** `submitted` with `held`, which
    stays inside A2A's states (`input-required` and `auth-required` are 04's, and those are the
    only additions planned).
-   **Decided 2026-10-24:** `run.submitted` with `held` (and `detail`) in its data.
+   **Decided:** (2026-10-24) `run.submitted` with `held` (and `detail`) in its data.
 4. **`dispatcher: none` or `dispatch: off`?** **Recommended:** `dispatcher:`, a single-typed key
    that becomes the slot later.
-   **Decided 2026-10-24:** `dispatcher:`.
+   **Decided:** (2026-10-24) `dispatcher:`.
 5. **May a run emit into another space's scope?** The stamp says who did it. **Recommended:** yes
    until `accepts:` (cross-space is open, AGENT-NATIVE "Decided"). `run.*` is the only type
    refused.
-   **Decided 2026-10-24:** yes, until `accepts:`.
+   **Decided:** (2026-10-24) yes, until `accepts:`.
 6. **Defaults: `hold: 20`, `ANFSD_RUN_EVENTS_MAX=1000`.** **Recommended** as written. A burst of 30
    reports in an hour is an incident the person should see (`run.rejected ... hold full`), not a
    backlog that grows quietly.
-   **Decided 2026-10-24:** as written.
+   **Decided:** (2026-10-24) as written.
 7. **A role `env:` key** (more names passed through, e.g. `GOFLAGS`). **Recommended:** not now. The
    job's variables come from `anfs work env`, and nothing needs it yet. Add it when a rule does,
    with the credential names refused.
-   **Decided 2026-10-24:** not now.
+   **Decided:** (2026-10-24) not now.
 8. **Network for claude's sandbox** (`sandbox.network.allowedDomains`, e.g. `proxy.golang.org`).
    **Recommended:** none in 02d. "No network" is what makes push impossible; a per-space
    `network:` list (never `github.com`) is a later plan when a fix needs downloads.
-   **Decided 2026-10-24:** none in 02d.
+   **Decided:** (2026-10-24) none in 02d.
 
 ## Out of scope (later)
 

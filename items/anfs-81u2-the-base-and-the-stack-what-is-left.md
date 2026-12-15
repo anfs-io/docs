@@ -34,7 +34,7 @@ cce5b7b, af71f22; `../units/chorus.md`):
   remove --by` at install time; decide whether an install may remove.
 - Checked, no action: the dashboard started on the base with no reader file (done) Superseded
   (core 45d2316, below): the ui no longer starts without the bus.
-- **Done: core/ui depends on the bus** (core 45d2316: pcm 0.14.0, ui 0.5.0, core/system 0.2.1;
+- Done: **core/ui depends on the bus** (core 45d2316: pcm 0.14.0, ui 0.5.0, core/system 0.2.1;
   the person 2026-12-15): `container.yml` `depends:` is new in pcm (packages, as package.yml's
   `depends:`; the dependency rule; `lib/pcm/packages.sh`). `pcm up`/`install`/`run` have ppm
   install them first with the claim `container:<id>` (before validate, so core/nats's reader

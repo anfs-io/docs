@@ -299,7 +299,7 @@ environment was not read.
 
 **The person's decision (relayed by the coordinator, 2026-12-12): remove op's onboarding entirely,
 port nothing.** Secrets setup is vsm's (`vsm init`, `vsm vault add`, `vsm item add`); onboarding is
-being redesigned (anfs-dev `units/onboarding.md`, the coordinator's). The plan's writer (values
+being redesigned (anfs-dev units/onboarding.md, the coordinator's). The plan's writer (values
 file, `provider = <default account>`, vsm's source resolution) was not built, and no vsm command
 was added for it. A second decision: **op is plumbing, not person-facing.** Its README and AGENTS
 open with that: what it installs, and what other tools use (vsm's plugin, the ssh agent config,

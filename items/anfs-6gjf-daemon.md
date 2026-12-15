@@ -254,7 +254,7 @@ backlog shipped; 02b: install, the rule live, the grep-watching session ended; 0
 started shows as an event). Old reports in BACKLOG.md are not migrated (no migration code): they
 stay as text, and are closed by hand.
 
-**Decided (the person, 2026-10-23, at 02a's start; each the recommendation):**
+**Decided:** (the person, 2026-10-23, at 02a's start; each the recommendation)
 
 1. `events ls` (wsm and anfs) keeps reading the files, `-f` included, even when NATS is up.
 2. Before 04, the dispatched maintainer fixes with tests and commits in its job (not triage only).

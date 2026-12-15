@@ -41,9 +41,9 @@ Cross-cutting, settled in the first section that needs them:
 
 ## The checklist
 
-### 1. Apps: `pxm` and the `apps/` resource (`units/apps.md`, to write)
+### 1. Apps: `pxm` and the `apps/` resource (units/apps.md, to write)
 
-- [ ] `units/apps.md`: two kinds, as `pmm` has images and machines
+- [ ] units/apps.md: two kinds, as `pmm` has images and machines
   - **Templates** — `apps/<name>/` in a source: a manifest and a generator; any source adds them
   - **Apps** — what `pxm new` makes: a repository in a space with its own `app.yml`,
     Containerfile and AGENTS.md. Once made it belongs to itself; pxm tracks it and runs its
@@ -76,7 +76,7 @@ start again.
 
 ### 3. CNFS: templates and the component menu
 
-- [ ] `units/cnfs-apps.md`: the cnfs source's `apps/` templates; the engines as components a
+- [ ] units/cnfs-apps.md: the cnfs source's `apps/` templates; the engines as components a
       template declares (`engines: [tenanted, iam, telemetry]`)
 - [ ] The component menu: choose engines when making an app, at the terminal (`pxm new
       cnfs/rails --with tenanted,iam`) and in the dashboard's "New app" form
@@ -93,8 +93,8 @@ start again.
 
 | Decision | Where | Before |
 | --- | --- | --- |
-| Template contract: manifest keys, how a generator is run, what it may touch | `units/apps.md` | section 1 |
-| Where pxm's registry of apps lives, and an app whose repository moved or was deleted | `units/apps.md` | section 1 |
+| Template contract: manifest keys, how a generator is run, what it may touch | units/apps.md | section 1 |
+| Where pxm's registry of apps lives, and an app whose repository moved or was deleted | units/apps.md | section 1 |
 | The agent runner: tool or `anfs` command; which agents; grant | its own unit | an agent is in a wizard |
 | Approval: the exit status and API answer; who may approve | `units/toolkit-api.md` | section 2 |
 | pim's first providers and their order | `units/deploy.md` | section 2 |

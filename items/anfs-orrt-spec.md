@@ -681,29 +681,29 @@ the end.
 1. The repo: `anfs-io/events` (recommended) or `anfs-io/spec` (room for the inbox and work-item
    specs later)? **Public from the start** (recommended: cnfs and lgat vendor it, and nothing in it
    is private).
-   **Decided 2026-10-24:** `anfs-io/events`, public from the start.
+   **Decided:** (2026-10-24) `anfs-io/events`, public from the start.
 2. Namespaces `io.anfs`, `io.cnfs`, `io.lgat` read as reverse DNS: **keep them** whether or not we
    own those domains (recommended: CloudEvents only says SHOULD, `REGISTRY.md` is what makes them
    unique, and renaming later is a new type for every event).
-   **Decided 2026-10-24:** keep them.
-3. ~~`data` flat strings or any JSON?~~ **Answered (F2):** `data` is any JSON object within 4096
+   **Decided:** (2026-10-24) keep them.
+3. `data` flat strings or any JSON? **Answered (F2):** `data` is any JSON object within 4096
    bytes; flat strings stay anfs's convention for `io.anfs.*`, held by its catalog (2.1).
 4. Derived UUIDv7 ids (hash bits instead of random) for re-derived events: **accept**
    (recommended: they keep "id is a UUIDv7 ordered by time" and make re-indexing idempotent; the
    RFC's randomness is a SHOULD, and 74 hash bits do not collide in practice).
-   **Decided 2026-10-24:** accept, and tightened: a re-derived event's id MUST be derived from a
+   **Decided:** (2026-10-24) accept, and tightened: a re-derived event's id MUST be derived from a
    stable source key as 2.9 specifies; storing an id is fine only for a stored event re-sent (the
    outbox: stored with its record, never regenerated) or as a cache of the derived value, never a
    fresh id standing in for the derivation.
 5. The 4096-byte limit on the bus too, in production: **yes** (recommended), now enforced on the
    dev stream for direct publishes (gap 14); a larger payload is a reference in data.
-   **Decided 2026-10-24:** yes.
+   **Decided:** (2026-10-24) yes.
 6. (Review §11 q1) Subjects for other layers: **one stream, `anfs.<scope>.<short type>`**, i.e.
    `anfs.<scope>.<layer>.<noun>.<verb>` with anfs's own token left out (recommended, 2.5: dedup by
    id holds across layers only within one stream; a space stays one filter and one grant,
    `anfs.<id>.>`; a layer's publish permission is one subject; nothing existing changes), or a
    root and stream per layer.
-   **Decided 2026-10-24:** one stream, but **one subject shape for every layer, anfs included:
+   **Decided:** (2026-10-24) one stream, but **one subject shape for every layer, anfs included:
    `anfs.<scope>.<layer>.<noun>.<verb>`** (`anfs.<id>.anfs.report.filed`,
    `anfs.host.anfs.container.started`): the subject is `anfs.<scope>.` plus the type without
    `io.`. Mixed shapes are ambiguous with multi-segment types, and the dev stream can be
@@ -714,14 +714,14 @@ the end.
    the spec itself (a namespace, an extension) by a PR to `REGISTRY.md`, a minor version
    (recommended: the envelope is ANFS's, every layer consumes it, and a committee is premature
    with one person). Revisit if a layer outside the person's spaces adopts it.
-   **Decided 2026-10-24:** as recommended.
+   **Decided:** (2026-10-24) as recommended.
 8. (Review §11 q4) Space id vs production tenant id: **converge on the rule, not the key**
    (recommended): every id in `source`, `actorspace` and subjects follows 2.3 (10 characters,
    random, never changed), so a production tenant that is a space gets one, generated once and
    stored beside its own primary key, which stays the app's (a UUID, an integer). Mapping the
    app's key into events instead would leak integers that collide across apps into subjects, or
    UUIDs that make every subject and filter 36 characters, and two id grammars into every reader.
-   **Decided 2026-10-24:** converge on the rule, not the key.
+   **Decided:** (2026-10-24) converge on the rule, not the key.
 
 ## Sources checked (2026-10-23, read-only; re-checked 2026-10-24)
 

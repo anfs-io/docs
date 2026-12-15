@@ -12,7 +12,7 @@ closed: 2026-12-15
 
 # `install.sh --sources DIR` links the sources it would clone from `DIR/<alias>`; a source whose…
 
-**Done** (core 73fe8e0, anfs 0.26.0; anfs-dev e16c6c6, dev 0.1.24; `units/setup/07`):
+**Done** (core 73fe8e0, anfs 0.26.0; anfs-dev e16c6c6, dev 0.1.24; [setup/07](anfs-reya-install-sources.md)):
 `install.sh --sources DIR` links the sources it would clone from `DIR/<alias>`; a source whose
 directory is a link is never cloned or pulled (`gitsrc_linked`), so a local `--repo` is not pulled
 either; the round trips and `ppm container|vm install` run it, nothing pre-linked. Left:

@@ -163,7 +163,7 @@ No backend, no network.
   - the `remote` rule and `-f`;
   - `-n` changes nothing;
   - the stamp passed to the plugin.
-- **status:** each check's ok, warn and fail, including the private-vault hit and an uncommitted
+- **`status`:** each check's ok, warn and fail, including the private-vault hit and an uncommitted
   file; the exit code.
 - **Providers:** the drop-in's content from two accounts. stack/fnox imports it (the real fnox:
   `fnox config-files` lists it).
