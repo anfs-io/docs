@@ -3,9 +3,10 @@ type: item
 id: anfs-daqw
 title: "A chorus project is defined in its docs repo, not a hand-written file per machine"
 kind: plan
-state: ready
+state: done
 unit: chorus
 created: 2026-12-16
+closed: 2026-12-16
 generated: {by: claude-code, at: "2026-12-16T03:41:16+08:00"}
 ---
 
@@ -46,3 +47,9 @@ governs, across sources and space repos; not every project is software). Only it
 Acceptance: with no `~/.config/chorus/projects/`, on a fresh host with the spaces installed,
 `chorus brief`, the guard, `chorus report` and the Items plugin all find the anfs project; a repo
 named by an id that doesn't resolve is a lint error naming it.
+
+## Log
+
+### 2026-12-16
+
+- state: ready → done (claude-code): chorus 0.11.0 (stack@8c05412): projects found from the docs repo's chorus.yml; anfs's chorus.yml committed (docs@f27bacd); the person removes ~/.config/chorus/projects/anfs.yml with chorus project import anfs -y
