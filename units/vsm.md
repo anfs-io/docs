@@ -205,6 +205,7 @@ from secrets/03).
 - [anfs-zp6a](../items/anfs-zp6a-trace.md) plan, draft: vsm secret trace
 - [anfs-xx79](../items/anfs-xx79-upstream-fnox-the-bitwarden-session-in.md) idea, draft: Upstream (fnox): the Bitwarden session in bw's argv
 - [anfs-zq6a](../items/anfs-zq6a-vsm-05-s-leftovers-bitwarden.md) idea, draft: vsm/05's leftovers (Bitwarden)
+- [anfs-oju4](../items/anfs-oju4-op-ssh-hook-bats-4-tests-fail-ssh-zsh.md) bug, done: op/ssh-hook.bats: 4 tests fail, ssh.zsh calls zcomp which zsh -f lacks
 - [anfs-yp0x](../items/anfs-yp0x-core.md) plan, done: vsm's core, user scope, against a stub plugin
 - [anfs-51nf](../items/anfs-51nf-1password.md) plan, done: the 1Password plugin, in stack/op
 - [anfs-d2h7](../items/anfs-d2h7-item.md) plan, done: vsm item, and 01/02's open questions

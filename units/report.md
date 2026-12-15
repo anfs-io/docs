@@ -30,4 +30,5 @@ nothing else: it never picks the destination and never calls `gh` itself. Plan 0
 - [anfs-om60](../items/anfs-om60-pcm-remove-podman-no-container-no-such.md) bug, done: pcm remove: podman 'no container / no such pod' Error lines when the service has no containers
 - [anfs-se21](../items/anfs-se21-pcm-remove-error-image-name-or-id-must.md) bug, done: pcm remove: 'Error: image name or ID must be specified' for a definition with no built images
 - [anfs-zceo](../items/anfs-zceo-pcm-logs-no-public-command-podman.md) bug, done: pcm logs: no public command; 'podman compose --pcm logs' is a zsh function only
+- [anfs-f9no](../items/anfs-f9no-anfs-bug-report-skill-documents-anfs.md) bug, done: anfs-bug-report skill documents 'anfs report wait --interval', which the tool rejects
 <!-- /chorus:items -->

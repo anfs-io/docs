@@ -96,6 +96,7 @@ project networks); cloud-init; agents driving machines; `space.yml` `containers:
 - [anfs-ydvw](../items/anfs-ydvw-review.md) plan, ready: review pmm
 - [anfs-dk9y](../items/anfs-dk9y-cli-open.md) plan, ready: The open commands
 - [anfs-zbtf](../items/anfs-zbtf-push.md) plan, ready: Push: exploration
+- [anfs-6p3i](../items/anfs-6p3i-pmm-anfs-provisioner-sources-host-writes.md) bug, ready: pmm anfs provisioner (sources: host) writes user.list as a file; a source's anfs layer shipping…
 - [anfs-qcky](../items/anfs-qcky-cloud-init.md) plan, ready: cloud-init
 - [anfs-hps9](../items/anfs-hps9-retire-ppm-vm.md) plan, ready: Retire ppm vm and ppm container
 - [anfs-49dn](../items/anfs-49dn-pcm-projects-what-07-left.md) idea, draft: pcm projects: what 07 left

@@ -57,6 +57,8 @@ and 04. 01 only writes the log and reads it, in the format 02 ships as is.
 - [anfs-yaem](../items/anfs-yaem-inbox.md) plan, ready: the inbox: approvals as events, `anfs inbox`, per-space `approvals:`
 - [anfs-orrt](../items/anfs-orrt-spec.md) plan, ready: the spec: our CloudEvents 1.0 profile, standalone, with conformance
 - [anfs-604g](../items/anfs-604g-coordinator.md) plan, ready: a coordinator per space: `wsm lease`, `wsm listen`, Claude hooks, notifications
+- [anfs-5nld](../items/anfs-5nld-are-os-notifications-worth-it.md) idea, draft: Are OS notifications worth it?
+- [anfs-ug6j](../items/anfs-ug6j-verify-under-load.md) bug, draft: verify: under load
 - [anfs-wh85](../items/anfs-wh85-runs-file-reports-by-event.md) idea, draft: Runs file reports by event
 - [anfs-shvh](../items/anfs-shvh-asks-between-spaces-then-decision.md) plan, draft: Asks between spaces, then decision dialogues
 - [anfs-jn9z](../items/anfs-jn9z-core-anfsd-inbox-bats-the-toolkit-api.md) bug, draft: core anfsd inbox.bats: the toolkit API test fails on main
@@ -66,6 +68,8 @@ and 04. 01 only writes the log and reads it, in the format 02 ships as is.
 - [anfs-ahq1](../items/anfs-ahq1-dispatch.md) plan, done: dispatch, supervision, `access:`, and the report as a view
 - [anfs-eunu](../items/anfs-eunu-podman.md) plan, done: `podman events` into the bus
 - [anfs-ghqz](../items/anfs-ghqz-ui.md) plan, done: anfs-ui on the bus
+- [anfs-5yyp](../items/anfs-5yyp-anfs-agents-show-prints-yq-default.md) bug, done: anfs agents show prints yq 'default output is now auto' warnings
+- [anfs-83wb](../items/anfs-83wb-bare-anfs-inbox-prints-nothing-and-exits.md) bug, done: bare 'anfs inbox' prints nothing and exits 0
 - [anfs-g47v](../items/anfs-g47v-safe.md) plan, done: safe to turn on dispatch
 - [anfs-08pp](../items/anfs-08pp-global.md) plan, done: the coordinator's hooks in the user's Claude settings
 - [anfs-dxxz](../items/anfs-dxxz-every-run-s-outcome-is-handled-and-the.md) plan, done: Every run's outcome is handled, and the person is not the bottleneck
