@@ -1,0 +1,46 @@
+# ANFS 1.0: the deliverable
+
+**Status: draft for the person's review (2026-12-15).** What "done" means for ANFS, in
+milestones with checkable criteria, so a direction report (`chorus report --for direction`) can say
+how far along we are. Drawn from README.md, ROADMAP.md, AGENT-NATIVE*.md and the decisions of
+2026-12-15. Status as of 2026-12-15.
+
+## What ANFS 1.0 delivers
+
+**A person, or an organization, makes any Mac or Linux machine theirs from git repositories they
+control, in one command; and the AI agents working on it have the same footing as the people: one
+consistent toolkit to use, an identity, a record of what they did, and a way of working they
+follow, across every harness and every machine.**
+
+The organizations and products built on it (Roteoh, RWS, LGAT, cnfs) consume it as sources and
+spaces of their own.
+
+## Milestones
+
+| # | Milestone | Done when (checkable) | Status |
+|---|---|---|---|
+| M1 | **One toolkit contract** | every core and stack tool passes `anfs tool check`; one CLI grammar, `--json` for lists, details and actions, the same exit codes and help; a new tool generated to the standard | **Nearly done.** cli/03-09 built; core's tests green; stragglers in BACKLOG (cnfs and other sources outside the survey) |
+| M2 | **A machine from your repos** | packages, dotfiles, stacks and sources with layering; `install.sh` on a fresh Mac and Linux machine ends `complete`, with `--repo` and `--sources` | **Built, not proven clean.** setup/07 done; a fresh install ends "partial" (core/ui, BACKLOG); the VM round trips not yet run |
+| M3 | **A newcomer's onboarding** | someone with no repos and one password manager (1Password or Bitwarden) answers a guided flow and gets a working machine, tested on a clean VM | **Prototype.** The flow and both backends built; apply step, wording and the VM test open (setup/06) |
+| M4 | **Containers and machines, locally** | pcm and pmm: project files (`compose.yml`, `pmm.yml`) anywhere, build, run, bind services, push images to a registry; cloud-init; `ppm vm` retired | **Mostly built.** machines/06-08 done; 09 (cloud-init) and 10 (retire `ppm vm`) need the VM phase; push (05) decided, not built |
+| M5 | **Secrets** | vsm over fnox with two backends, unlock-once sessions, no secret on disk in plain text; slimmed by the wheel audit | **Built.** vsm/05 done; the person's live test and the audit (secrets/04) open |
+| M6 | **Agents' foundation** | every tool's events on a durable log and the bus; a published event spec; identity per space | **Done** (agents/01-06, events v1.2.0) |
+| M7 | **The agent layer (chorus)** | every session in every harness visible on the bus; a scope's workflow enforced by the gate; dispatch, inbox and approvals opt-in through chorus; the workflow package (jobs, status that cannot drift) | **Designed** (chorus decisions 12-19); 01-02 built; the rest at the end of the roadmap |
+| M8 | **Several machines and remote** | machines on one tailnet; agents seen and driven from a phone (herdr); one bus across machines; pushing without prompts; the rule against diverged checkouts | **Started.** Tailscale proven by hand (the demo); tsm, herdr mobile and push credentials open |
+
+**Not in 1.0** (the layers above, or later): cim and ctm (the cloud and its tenants: RWS's),
+deploy, metal, orchestrators (Firstmate, beads), other work sources (GitHub issues, Jira).
+
+## How the direction report uses this
+
+Per milestone: its status in words (done / built, not proven / prototype / designed / not
+started), what moved it since the last report, and what blocks it. No percentages: a milestone is
+measured by its criteria. Direction changes (a milestone added, dropped or reordered) are called
+out. The report reads its facts from the units and plans each milestone names, and this file is
+updated when the person changes the deliverable.
+
+## For the person
+
+1. Is the one-sentence deliverable right?
+2. The milestones: anything missing, merged or to split? Is M8 in 1.0?
+3. cim and ctm outside 1.0 (they are RWS's): agreed?
