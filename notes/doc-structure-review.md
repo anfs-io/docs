@@ -384,6 +384,43 @@ Not recommended: moving the backlog to beads or GitHub Issues now (decision 17 s
 the mapping cheap), adopting spec-kit's or Kiro's file names (churn for no gain), committing
 generated indexes.
 
+### 0. Flatten: one record per file, plans and backlog items one kind (the person, 2026-12-15)
+
+Added after the review, with the person. The unit directories (`units/<unit>/NN-name/plan.md`)
+were a requirement of an old tool no longer used. Portability comes from ids and typed
+references, not from where files sit; once each record carries its id and names its parent in a
+field, nesting is only convenience, and a flat layout maps one-to-one onto a tracker such as
+Linear (unit = Project, item = Issue, log = comments/activity, decisions = project documents,
+ROADMAP/DELIVERABLE = initiatives/milestones). In Linear a plan and a backlog item are the same
+record at different stages; here they are two kinds only by history, and promoting one moves and
+renames it (the source of renumbering and stale references).
+
+```
+units/<unit>.md          one per unit: objective, decisions (### D<n>.), a generated list of its items
+items/<id>-<slug>.md     every piece of work: kind: plan | bug | idea | task; unit:; state:;
+                         after: [<id>]; needs: person; the body is the spec; "## Log" with dated
+                         entries, or a sibling <id>-<slug>.log.md when long
+notes/ adr/ reports/     as today
+```
+
+A unit's work is a query (`unit: machines`), not a folder; promoting an idea to a plan changes
+`kind:`, never the file or its id. This replaces recommendation 2's `backlog/` with `items/` (one
+directory for plans and backlog items). Export to Linear, Jira or GitHub Issues becomes a
+mechanical mapping, and fits chorus's planned work-source backends. Cost: one scripted `git mv`
+of ~120 plans and the backlog's entries (history kept, links rewritten by id); `chorus list`,
+`show` and the report's facts read front matter instead of paths (needed for v2 anyway). Browsing
+in a file tree gets flatter: `chorus list --unit <u>`, the ui, and the unit's generated list
+replace the folder.
+
+## Decided (the person, 2026-12-15)
+
+Recommendation 0 and v2's rules adopted, to be built tonight. With the lead's recommendations on
+section 8: backlog ids random (`b-7k3q`-style, one id space for all items); OKF: borrow `type`,
+`generated`, `verified`, not full conformance; reports mark claims from unverified documents rather
+than wait for verification; agents keep committing docs to main, one file per item; commit
+trailers provisional (`Chorus-Item:`), renamed with the workflow package's name (chorus open
+question 6). LGAT's placement stays open.
+
 ## 6. Chorus format v2 (proposed spec)
 
 Normative words: MUST, SHOULD, MAY. Every rule marked **[lint]** is checked by `chorus lint`.
