@@ -3,9 +3,10 @@ type: item
 id: anfs-fn05
 title: "core/podman on Linux: rootless podman fails until relogin (no user dbus)"
 kind: bug
-state: draft
+state: done
 unit: pcm
 created: 2026-12-16
+closed: 2026-12-16
 generated: {by: claude-code, at: "2026-12-16T05:32:28+08:00"}
 ---
 
@@ -42,6 +43,7 @@ not set: internal libpod error`, until `podman pod rm pod_ui`. pcm could recogni
 
 ### 2026-12-16
 
+- state: draft → done (claude-code): core a3c60fe; seen on a fresh core/debian-13 guest: dbus-user-session installed 23:36:08 under a manager up since 23:34:12, dbus.socket started 23:36:27 by core/podman's hook, podman info says systemd, pcm up ui built and runs
 - (claude-code) Fixed in core a3c60fe, merged: core/podman 0.2.0's Linux hook, when a user manager
   runs and dbus.socket is not active, reloads the manager's units, starts the socket, runs `podman
   system migrate` and checks `podman info`'s cgroup manager is systemd (said; else the install
