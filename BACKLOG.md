@@ -1366,3 +1366,11 @@ Recent failures in the log (~/.local/state/anfs/anfs.log):
   `units/resources.md` decided 3 keeps the ISO catalog as data in sources, `iso` in core/anfs
   (pmm, ventoy and cim use its store), the local catalog in `~/.config/iso/`. Revisit whether ISOs
   should be a kind after all (a lifecycle: pull, prune, claims by image), and where `iso` belongs.
+
+- **cim: a multi-member apply runs other than the confirmed plan** (found 2026-12-15,
+  `notes/cim-eval.md`): `sh/cmd/layered.sh:247-262` runs `-target` applies with `-auto-approve`,
+  then a full apply with `-auto-approve`, not the saved `tfplan`, so a destroy can pass that the
+  person never saw. Not yet hit (no network/services entry applied for real); fix before the first
+  real network apply (e.g. the vyos pair): apply exactly the confirmed plan, or confirm per member.
+- **cim: a host's fingerprint is its `hosts.yml` block alone** (same eval): a change to its roles,
+  group_vars or cim's version never marks the host `changed`.

@@ -40,6 +40,9 @@ move to VMs for the final development and test of onboarding and tailscale on an
 7. **chorus**, as revised 2026-12-15 (`units/chorus.md` decisions 12-19): the user-level agent
    layer, built on the VMs: psm's space scope, then 03 harness layer, 04 workflow, 05 agent
    tooling moved in, 06 status, 07 next and note, 08 status line.
+8. **cim and ctm** (`notes/cim-eval.md`, 2026-12-15): settle the cim / ctm / deploy / metal
+   boundary (after reading backplane's cim docs), cim to anfs's conventions with its apply bug and
+   fingerprints, the node and cluster plays, then ctm's contract and ctm.
 
 - [ ] `chorus` (`units/chorus.md`, from `dev-process/README.md` Thread 1): chorus becomes an
       agent-first project manager in `stack/chorus`, outside the projects it manages
