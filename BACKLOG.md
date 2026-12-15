@@ -1424,3 +1424,8 @@ Recent failures in the log (~/.local/state/anfs/anfs.log):
   Done from anfs-dev's side; the agent that uses cnfs never changes it.
 - **cnfs later** (same review): an app's services as a pcm project file; secrets through vsm;
   `--json`/detail views; cnfs in `anfs tool check`'s survey.
+
+- **Push the sources and docs** (2026-12-15, `notes/multi-machine.md`): core, stack, anfs-dev,
+  docs and cnfs are far ahead of their remotes. cnfs 0.1.9 calls `pcm bind` (core's pcm 0.11), so
+  core, stack and cnfs go together; the other machine then runs `anfs src update`. Waits for the
+  person (an unlocked ssh agent, and their go).

@@ -193,6 +193,11 @@ Later, not planned (decision 17): orchestrators, other sources, jobs of worktree
 7. **Jobs and the harnesses' own worktrees** (Claude Code's worktree isolation for a session or a
    subagent, herdr's workspaces): the workflow's jobs should be the multi-repo layer those sit
    in, not a third mechanism beside them. For plan 04.
+8. **Several machines** (`notes/multi-machine.md`, 2026-12-15): jobs as branches pushed to the
+   remote with a claim every machine sees; the bus across machines (NATS leaf nodes over the
+   tailnet, tsm's network); claims as JetStream key-value leases (today's `wsm lease` is one
+   machine's files); herdr the cockpit (seeing and driving), chorus the coordinator behind it.
+   For plans 03-05.
 
 ## Completion Criteria
 
