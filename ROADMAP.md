@@ -16,6 +16,11 @@ table below it says what each unit is; the plans say how.
 
 **Order (with the person, 2026-12-15; replaces 2026-12-14's):** finish the main tools first, then
 move to VMs for the final development and test of onboarding and tailscale on an isolated machine.
+**Top (the person, 2026-12-16): the queue in the ui.** `items/anfs-skck-a-linear-style-ui-over-chorus-items-for.md`:
+chorus format fixes and its write path, then a first cut of the ui's plugin seam with the Items
+plugin (a Linear-style view of the queue: list, board, item page, waiting on you). Before the
+order below.
+
 1. ~~**cli/09**: actions' `--json` (JSON Lines) and the tool kit catching up~~ (done 2026-12-15: core 34a03cd, stack f9705dd; log.md).
 2. ~~**vsm: Bitwarden** (`vsm/05`): the vsm plugin and the real `bw` integration~~ (done
    2026-12-15: stack 12c839b 5aa601f, vsm 0.8.0, bitwarden 0.3.0; log.md). Live login/unlock
