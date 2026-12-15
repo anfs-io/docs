@@ -56,3 +56,73 @@ Shape to build (with the gaps above):
   wants it as a state.
 - **Rank** stays the one new field to decide (OKF has none): `rank:` per item, or the order of the
   feature catalog's rows (the catalog *is* the order: no new key at all). Prefer the latter.
+
+**Decided:** (the person, 2026-12-16) cnfs comes into line with anfs: a separate docs repo (like
+anfs-dev/docs; cnfs-io/docs, which already holds its ADRs, is the natural one), so its catalogs and
+roadmaps move into that docs repo. Catalogs beside the code in the code repos, and a docs root
+inside a code repo, are not taken (the design below records them).
+
+## Design: docs inside a code repo
+
+What chorus assumes today (stack 8c23fe7): `chorus.yml` at a repo's root makes that repo a
+project's source, found among `anfs src ls` and `wsm repo list`; `items/` and `units/` sit at that
+root; progress is read from trailers on the governed code repos (never from the source, so the
+commit writing an item is not its progress); docs are committed on the source's main, which the
+guard leaves alone unless `repos:` names the source.
+
+cnfs's layout (appwork's answer, forwarded 2026-12-16): code repos (appwork, partitia, testbed)
+with docs beside the code (README, ARCHITECTURE, ROADMAP.md, per-gem progress.md,
+`<engine>/FEATURES.md`, the latter only on survey branches, each in its own worktree under
+`~/work/<topic>-survey/`), plus one docs repo (cnfs-io/docs: `adrs/NNNN-title.md`, notes,
+archive). appwork wanted catalogs and roadmaps to stay beside the code (the code change and its
+row in one commit, gems extracted with their catalog).
+
+Options considered:
+
+1. **A docs root inside a code repo** (`chorus.yml` with `docs: docs/`, or the directory holding
+   `chorus.yml` is the root): the source is a subdirectory; progress would have to exclude that
+   subtree's commits but count the rest of the same repo, and the guard would block docs edits on
+   the code repo's main. Not taken: the person chose a separate docs repo.
+2. **Catalogs declared in chorus.yml, living in the code repos** (`catalogs:
+   [appwork:crm/FEATURES.md]`, OKF `type: catalog`), read from the default branch as the record,
+   a worktree's copy when chorus runs in it: needs a rule for which checkout is the truth, and
+   docs only on unpushed branches are invisible to every other host. Not taken (the person's
+   decision above).
+3. **One docs repo per project, catalogs in its units** (anfs's shape): `chorus.yml` in
+   cnfs-io/docs, a unit per engine, its catalog `units/<engine>.features.md` (or its `##
+   Features`), rows addressed by slug and promoted to item files only when needed, ADRs kept
+   under their published names. **Taken** (recommended, and the person's decision): nothing in
+   chorus changes for where the docs are; what cnfs needed is format additions, built below.
+
+Branch-only docs (a survey in a worktree) are a draft until merged, as any docs branch is: lint
+runs in the worktree (`chorus lint <dir>`), main is the record.
+
+Built (stack 0.14.0, the friction appwork listed, point by point):
+- one record per file vs ~400 rows: feature catalogs, a row is the record until promoted
+  (FORMAT.md 2.7); `chorus promote <unit>#<slug>` keeps the slug in `aka`;
+- priority is product priority, not urgency: `priorities:` in chorus.yml says what each means;
+  build order is the rows' order; status out of the P column: `✓` and `Deferred` are read there,
+  and a promoted row's item carries `state` (lint keeps them in step);
+- a "Where" naming a repo that does not exist yet: `planned:` in chorus.yml;
+- ids before an item file exists: the row slug `<unit>#<slug>` is a valid `Chorus-Item:` value;
+  branch names are not read for slugs (topic branches carry several rows);
+- provenance and areas: `ref/`, `area/` tags, a `Ref` and an `Area` column; `deferred` a tag on a
+  draft;
+- ADRs under their published names: `adr: {dir, pattern}` in chorus.yml;
+- `verified` rarely set: `chorus verify <id>` (the person's; refused for an agent);
+- ROADMAP migration (history into item logs and unit decisions) and FEATURES.md into unit
+  catalogs: stack/packages/chorus/CONVERTING.md. No importer: the tables paste in unchanged and
+  the rest needs reading (the guide says why).
+- Not built: markers stay items' and units' only (§4: catalogs are units' attachments or
+  sections, out of the marker rule's scope as appwork asked); one project `cnfs` with engines as
+  units is the guide's recommendation (a prefix per engine is not needed: rows have slugs).
+
+## Log
+
+### 2026-12-16
+
+- Built in stack@a91d390 (chorus 0.14.0): feature catalogs (FORMAT.md 2.7) with `chorus
+  features`, `show <unit>#<slug>`, `promote <unit>#<slug>`, slugs as trailers; tags with a meaning
+  (2.8); chorus.yml's `planned`, `priorities`, `adr`; `chorus verify`; lint rules `features`,
+  `tags`, `adr`; the ui's catalog page and group-by-area; CONVERTING.md. Tests:
+  `tests/features.bats` (9), the ui's specs (30), the package's other suites unchanged.
