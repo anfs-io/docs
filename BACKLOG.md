@@ -6,6 +6,22 @@ gets a unit.
 
 ## Toolkit
 
+- **Done** (core 33e3f28, anfs 0.27.0; the lead's request 2026-12-15, after a lead agent wrote
+  `git fetch; git rev-list --count origin/main..main` per repo because `anfs src ls` could not
+  answer): `anfs src show <source>` (detail.sh: list, URL, path and link target, branch, upstream,
+  ahead, behind, last fetch, changes, last commit, provides, counts per kind; `--json` typed);
+  `anfs src ls` is `SOURCE STATUS BRANCH AHEAD BEHIND FETCHED` in 80 columns (url, list,
+  provides, upstream, fetched, path in `--json`/`--columns`; no key removed), `next: anfs src
+  show`; `--fetch` on both (git fetch of every clone at once, nothing pulled: a flag of the read
+  commands, not `update`'s job nor a verb; a failure warns and exits 1). detail.sh has a number
+  shape (`key#`). The rule "ask anfs's tools before your own commands; a gap goes here" is in
+  core AGENTS.md ("What This Is") and the anfs-tool skill (section 0). Left:
+  - The list's `ahead`/`behind` are strings in `--json` (every list's values are, table.sh), the
+    show's numbers: a typed list key (`ahead#`) in table.sh would make them one.
+  - core/ui's Sources kind shows neither branch, behind nor fetched (kinds.rb columns).
+  - `anfs tool check anfs` fails `errors` on `gitsrc_add`'s `echo "Error: ..."` lines
+    (sources.sh, before this change too) and `json` on `onboard -n` (below).
+
 - **Done** (core 73fe8e0, anfs 0.26.0; anfs-dev e16c6c6, dev 0.1.24; `units/setup/07`):
   `install.sh --sources DIR` links the sources it would clone from `DIR/<alias>`; a source whose
   directory is a link is never cloned or pulled (`gitsrc_linked`), so a local `--repo` is not pulled
