@@ -43,7 +43,7 @@ This repository holds the planning and design docs for [anfs](https://github.com
 ### Directories
 
 - [units/](units/): one file per unit of work (`units/<unit>.md`: objective, state, decisions, and a generated list of its items). Good entry points: [agents](units/agents.md) (the bus, dispatch, inbox, coordinator), [stacks](units/stacks.md), [wsm-spaces](units/wsm-spaces.md), [report](units/report.md), [tutorial](units/tutorial.md).
-- [notes/](notes/): evaluations and one-off investigations: [orchestrators](notes/orchestrators-eval.md), [ONCE and ingress](notes/once-eval.md), [shell snippet order](notes/shell-sort.md), [package debug mode](notes/dev-debug.md), [herdr and the bus](notes/herdr-eval.md), [old names](notes/old-names.md).
+- [notes/](notes/): evaluations and one-off investigations: [orchestrators](notes/orchestrators-eval.md), [ONCE and ingress](notes/once-eval.md), [shell snippet order](notes/shell-sort.md), [package debug mode](notes/dev-debug.md), [herdr and the bus](notes/herdr-eval.md), [old names](notes/old-names.md), [what will make development go faster](notes/dev-speed.md).
 - [adr/](adr/): architecture decision records, named `<package>-NNN-<title>.md`: [op-001 remote credential forwarding](adr/op-001-remote-credential-forwarding.md).
 - [dev-process/](dev-process/README.md): how anfs itself is developed: chorus, the dev loop, the handoff between sessions.
 - [reviews/](reviews/): reviews of the environment the toolkit runs in: [Claude Code settings](reviews/claude-settings.md).

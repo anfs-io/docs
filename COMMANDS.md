@@ -148,7 +148,7 @@ wsm id                    # the space's id, which the event log is filed under
 
 **Create one:** `wsm new <source>/<path>` makes a space in a source. `wsm add <file>` moves a file you created in the spaces tree into the source and links it back, so it is committed with the space.
 
-**Push your work:** `wsm repo push <spec>` pushes the clones under a space that are ahead (`--all` for every one). Clones are never pulled or deleted by wsm: what is checked out is yours.
+**Push your work:** `wsm repo push <spec>` pushes the clones under a space that are ahead (`--all` for every one). When anfs-dev's pre-push hook bumps versions and refuses with `bumped: push again`, it pushes once more by itself and the row says `pushed N (after version bump)`. Clones are never pulled or deleted by wsm: what is checked out is yours.
 
 **What you should see:** `wsm ls` shows `ok` for a healthy space. `partial` comes with a NOTE that counts what is `missing`, `wrong`, `in the way` or `leftover`, or says `coordinator outdated` (run `wsm install <space>` again). `no id` means the space has no `id:` yet: `wsm id --new <space>` writes one for you to commit.
 
@@ -198,11 +198,29 @@ The report goes where `ANFS_REPORT_TO` says: a GitHub issue on the owning repo, 
 
 Run `anfs report wait` in the background: it waits on events (`report.closed`, `source.updated`), not a timer. If the fix is merged but not here, `anfs src update` brings it.
 
-Whoever merges the fix closes it: `anfs report close <id> --commit <sha>`. Under a dispatch rule with `land:`, anfsd closes it after you approve the landing.
+Whoever merges the fix closes it: `anfs report close <id> --commit <sha>`. Under a dispatch rule with `land:`, anfsd closes it after you approve the landing, or by itself when the agent says it was already fixed or is not a bug. `anfs report close <id> --reason TEXT` closes one with no fix (status `closed`); `anfs report reopen <id>` opens a wrong close again.
+
+After each merge into core's main, anfsd runs core's full suite on main in the background (a space's `post_merge:`; anfs-dev's names core). A failure files a report against the first failing file's package, which the space's dispatch rule picks up; the same tests failing again on a later commit add a note to that report (`anfs report note <id> --body-file -`) rather than filing another. `anfs bus status` shows the last result per source (`post-merge core`), and `~/.local/state/anfsd/post-merge/core/<commit>/output.log` the whole run.
 
 `anfs report ls [--open]` (coming): list the reports, or only the open ones.
 
 **What you should see:** `anfs report` prints the id (`r-20261024-1`, or `owner/repo#42`). `anfs report status` exits 0 only for `available`. `anfs report show <id>` prints the report.
+
+## Note an interaction between layers
+
+**When:** an agent (or you) meets a case where a structured exchange between agents or layers would have paid for its tokens: a workaround for what another layer should offer, a design question that crosses layers, you relaying messages between sessions or tools, a report that is really a design question, a contract that changed underneath, a guess at another layer's intent. Agents do this through the `anfs-interactions` skill; the contract between layers is shaped later from these cases.
+
+```bash
+anfs interaction note --kind relay --layers anfs,claude-desktop \
+  --what "the bus design went through me between anfs-dev and Claude Desktop" \
+  --cost "6 relays over 2 days" --rot high --link docs/notes/agents/bus.md
+anfs interaction ls                         # AT SPACE KIND LAYERS ROT WHAT, then N candidates
+anfs interaction ls --since 7d --layer cnfs
+```
+
+`--kind` is `ask`, `dialogue`, `relay`, `workaround` or `other`; `--rot` is `high`, `medium` or `low`. The space and role it is run from and the Claude Code session are recorded with it. Each note is one line in `~/.local/state/anfs/interactions/<YYYY-MM>.jsonl`. In a dispatched run the note is printed, not written.
+
+**What you should see:** `note` prints `noted <id> in ~/.local/state/anfs/interactions/<month>.jsonl`. `ls` ends with the count, `N candidates`.
 
 ## Approve what agents did (inbox)
 
@@ -218,7 +236,9 @@ anfs inbox refuse --reason "wrong fix" <id>
 
 `approve --through install` also gives the run's later steps now. A policy change, a push whose policy is `person`, and `--through push` are typed back at the terminal, never taken with `-y`.
 
-**Unhandled work** (STEP `dispatch`): `anfs inbox redispatch <id>` runs the event after all; `anfs inbox dismiss <id>` records that nobody will.
+**Unhandled work** (STEP `dispatch`): an event a rule turned away, a run whose check (`verify:`) failed again after anfsd's one automatic retry (status `failed`), or a run whose agent asks you to decide (status `decide`; `show` has its question). `anfs inbox redispatch <id>` runs the event after all (`--note "keep the flag"` tells the new run what you decided; it continues in the same job); `anfs inbox dismiss <id>` records that nobody will.
+
+**What does not wait on you:** a check that fails the first time is retried once by anfsd with the failure in the prompt; a report the agent finds already fixed or not a bug is closed with its reason. Each leaves a notice (`run.resolved`): an OS notification and a line for the space's coordinator session.
 
 **Work you did by hand:** `anfs inbox request --job <job> merge` asks for a merge (or `install`, `push`) of a job you worked in yourself, so it lands the same way.
 
@@ -231,7 +251,7 @@ anfs inbox refuse --reason "wrong fix" <id>
 Every tool appends events to a log per space (`~/.local/state/anfs/events/`). anfsd ships them to NATS JetStream for programs to consume. The files are the complete record; the commands below read them whether NATS is up or not.
 
 ```bash
-anfs bus status                            # nats, jetstream, anfsd, shipper, recorder, dispatch, harnesses, podman, notify, inbox
+anfs bus status                            # nats, jetstream, anfsd, shipper, recorder, dispatch, harnesses, podman, notify, inbox, post-merge
 wsm events ls                              # the space you are in
 anfs events ls -f                          # every space, as it happens
 anfs events ls --type 'package.*' --since 1h
@@ -311,7 +331,7 @@ One line per command. Options are on each command's `--help`.
 | `anfs src add [--top] <url> [alias]` | Add a source to your list, and clone it |
 | `anfs src remove <source>` | Take a source off your list |
 | `anfs src update [source...]` | Clone missing sources and pull the others |
-| `anfs src push [--all] [source...]` | Push each source's current branch to its upstream |
+| `anfs src push [--all] [source...]` | Push each source's current branch to its upstream (once more by itself after the pre-push hook's `bumped: push again`) |
 | `anfs src ssh [source]` | Switch GitHub HTTPS sources to SSH |
 | `anfs src install <source>...` | Install everything a source holds |
 | `anfs list` | Every stack in every source: STACK STATUS VERSION |
@@ -326,11 +346,16 @@ One line per command. Options are on each command's `--help`.
 | `anfs report [new] ...` | File a bug report in an anfs tool, and print its id |
 | `anfs report check` | Can this machine file a report |
 | `anfs report diag` | Print the diagnostics block only |
-| `anfs report status <id>` | open, fixed or available |
+| `anfs report status <id>` | open, closed, fixed or available |
 | `anfs report show <id>` | Print a report |
 | `anfs report wait <id>` | Wait until the fix is available here |
 | `anfs report close --commit <sha> <id>` | Record the fixing commit and close |
+| `anfs report close --reason TEXT <id>` | Close with no fix (not a bug) |
+| `anfs report reopen [--reason TEXT] <id>` | Open a closed report again |
+| `anfs report note --body-file F <id>` | Add a note to a report (`-` reads stdin) |
 | `anfs report ls [--open]` | List reports (coming) |
+| `anfs interaction note --kind K --layers A,B --what T` | Note a candidate for a structured exchange between layers |
+| `anfs interaction ls [--since WHEN] [--kind K] [--layer L]` | The candidates noted, newest last |
 | `anfs config <list\|get\|set\|unset>` | Settings in `~/.config/anfs` |
 | `anfs log [-f] [tool]` | Print the log every tool writes |
 | `anfs callbacks [tool]` | Who listens to which tool's events |
@@ -359,7 +384,7 @@ One line per command. Options are on each command's `--help`.
 | `anfs agents stop [run]` | Stop a run |
 | `anfs agents rules [spec]` | The installed spaces' dispatch rules |
 | `anfs agents match ...` | What each rule would do with an event; starts nothing |
-| `anfs agents redispatch [--again] <event> [rule]` | A run for an event after all |
+| `anfs agents redispatch [--again] [--note TEXT] <event> [rule]` | A run for an event after all |
 
 ### anfs inbox
 
@@ -370,7 +395,7 @@ One line per command. Options are on each command's `--help`.
 | `anfs inbox approve [--through STEP] <id>...` | Approve; anfsd performs each step |
 | `anfs inbox refuse [--reason TEXT] <id>` | Refuse; the run ends canceled, its job stays |
 | `anfs inbox request [--job JOB] [--repo REPO] <step>` | Ask for a merge, install or push of a job worked by hand |
-| `anfs inbox redispatch <id>...` | Unhandled work: run it after all |
+| `anfs inbox redispatch [--note TEXT] <id>...` | Unhandled work: run it after all, the note in its prompt |
 | `anfs inbox dismiss [--reason TEXT] <id>...` | Unhandled work: nobody will handle it |
 
 ### anfs work
@@ -391,7 +416,7 @@ One line per command. Options are on each command's `--help`.
 
 | Command | Purpose |
 | --- | --- |
-| `anfs hooks status [source...]` | Which repos have the version-bump git hooks |
+| `anfs hooks status [source...]` | Which repos have the git hooks (pre-commit: the manifests; pre-push: the version bumps) |
 | `anfs hooks install [source...]` | Point each repo's `core.hooksPath` at them |
 | `anfs hooks uninstall [source...]` | Unset it again |
 

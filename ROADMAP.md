@@ -250,6 +250,8 @@ Moved ahead of the rest of stacks and setup (2026-10-21).
     interface, one app definition across footprints, pcm-style commands, secrets from the space
     via fnox, wildcard DNS/TLS for tenant subdomains, per-tenant migration and backup in releases)
 - [ ] `metal` — plans to write
+- [ ] **pcm: every web service behind the proxy** (decided 2026-10-27, after the ui stopped answering when the Mac's IP changed): stack/traefik already exists (`x-pcm.provides: proxy`, `x-pcm.ingress`, `pcm up` starts it first, routes from labels over the podman socket), but no service in core uses it and the ui, Grafana and authentik publish their own ports on 0.0.0.0. The work: the ui (core/containers/ui) and the stack web services declare `ingress:` and publish nothing; the proxy is the only listener, with hosts, IPs and networks (CIDR, e.g. 172.31.3.0/24) in one place; TLS there (a local CA such as mkcert/step-ca, or Tailscale certs; ACME on servers); the ui's own host check accepts what the proxy forwards. Limits to say in the plan: behind podman's port forwarder the proxy does not see the client's address either, so "which machines may connect" stays a host firewall's job; TCP services (postgres, valkey) are not HTTP (Traefik TCP routers, or loopback only); a core service depending on stack/traefik needs layering checked (core may not depend on stack: pcm's `provides: proxy` is the indirection). Plan to write
+- [ ] **CI/CD, pending a private GitLab** (decided 2026-10-24; the GitHub repos are public, but the person plans a private GitLab and CI goes there): the full suite with `slow` and without `timing` on Linux and macOS, runtime's `go test -race`, the runs' history kept as an artifact. Also where pmm's and pcm's suites run (see Last). Until then the full suite runs on this Mac after each merge (`notes/dev-speed/post-merge.md`)
 
 ### Last
 
@@ -306,8 +308,7 @@ Moved ahead of the rest of stacks and setup (2026-10-21).
 
 ### Done
 
-- [x] Testing cut down (2026-10-19): `packages/anfs/tests/all` runs every bats file in parallel;
-      pmm's and pcm's suites are off (core 1066363), so the full run is about 30 s
+- [x] Testing cut down (2026-10-19): `packages/anfs/tests/all` runs every bats file in parallel; pmm's and pcm's suites are off (core 1066363), so the full run was about 30 s then (about 2 minutes by 2026-10-24, measured: see "For an agent running this list")
 
 - [x] `machine-images`: tested (the walk, the tart build, the Debian box, the amd64 PC: most
       checks run, all passed), merged into main in core, stack and docs, pushed (2026-10-19)
@@ -366,15 +367,12 @@ Moved ahead of the rest of stacks and setup (2026-10-21).
   at a real home, writes under the real `~` or kills by pattern. Anything run by hand gets its
   `*_HOME` variables pointed at a temp dir. The ISO store (`~/.cache/anfs/isos`) is shared and
   read-only. No broad `pkill`; kill only the pids you started.
-- **One plan per agent, in the checklist's order.** Read the unit file and the plan first. Commit on
-  the branch as you go; do not push. Write `log.md` beside the plan when it is done.
+- **One plan per agent, in the checklist's order.** Read the unit file and the plan first. Commit on the branch as you go; do not push. Write its log when it is done: the item's `## Log`, or its `<id>-<slug>.log.md` when it is long (FORMAT.md 2.5).
 - **pmm's and pcm's tests are off until further notice** (2026-10-19). Their helpers skip
   every test and `tests/all` leaves them out. Do not set `ANFS_TESTS_PMM_PCM`; a plan that
   changes pmm or pcm says in its log that their suites were not run. See "Last".
 - **Tests while working: only the file you touch** (`bats <file> -f <name>` for one test).
-- **The full run, once, at the end of a plan**: `anfs work run <job> core --
-  packages/anfs/tests/all` (every bats file but pmm's and pcm's, several at once: about 30 s). A reviewer reads the code and runs only what it needs to check a finding; it
-  does not run the full set.
+- **The full run, once, at the end of a plan**: `anfs work run <job> core -- packages/anfs/tests/all` (every bats file but pmm's and pcm's, several at once: about 2 minutes, measured 2026-10-24, most of it `wsm/tests/listen.bats`'s fixed sleeps; it starts the files that took longest last time first, and each test has 120 s). A reviewer reads the code and runs only what it needs to check a finding; it does not run the full set.
 - **Nothing that boots a VM or a test box runs** (pmm's e2e, the round trips, the harness, tart):
   those are deferred to the end of the list, after the testing review there. The log names each
   deferred item.
