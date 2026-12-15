@@ -3,9 +3,10 @@ type: item
 id: anfs-ay5g
 title: "chorus list --json is invalid JSON, and a docs commit counts as merged progress"
 kind: bug
-state: ready
+state: done
 unit: workflow
 created: 2026-12-16
+closed: 2026-12-16
 generated: {by: claude-code, at: "2026-12-16T03:02:25+08:00"}
 ---
 
@@ -25,3 +26,9 @@ governed code repos (`repos:`, or every repo but the project's docs source).
 
 Acceptance: `chorus list --json | jq .` parses with arrays; a fresh draft idea shows progress `-`;
 tests in chorus's suite for both.
+
+## Log
+
+### 2026-12-16
+
+- state: ready → done (claude-code): stack@ab1548d (chorus 0.9.0): list --json lists are arrays; progress from code repos only (repos:, else governed repos but the source); tests in chorus.bats
