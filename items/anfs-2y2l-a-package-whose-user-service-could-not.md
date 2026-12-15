@@ -3,9 +3,10 @@ type: item
 id: anfs-2y2l
 title: "A package whose user service could not be loaded is recorded installed, and re-installs skip it"
 kind: bug
-state: draft
+state: done
 unit: ppm
 created: 2026-12-16
+closed: 2026-12-16
 generated: {by: claude-code, at: "2026-12-16T05:34:55+08:00"}
 ---
 
@@ -30,3 +31,9 @@ left the bus and anfsd disabled and dead. `ppm install -r core/nats core/anfsd` 
 Fix: a service that could not be loaded is a failed (or `degraded`) install the stack's summary
 counts and that the next `anfs install`/`ppm install` retries (or `anfs doctor` reports: the
 package installed, its service not loaded), and the warning reaches the terminal.
+
+## Log
+
+### 2026-12-16
+
+- state: draft → done (claude-code): core 782c109, 8866639: a Linux unit that cannot start fails the hook; ppm records failed: and installs it again; paths.sh sets XDG_RUNTIME_DIR from /run/user/<uid> (found on the fresh guest)
