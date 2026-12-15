@@ -9,6 +9,41 @@ date: 2026-12-15
 Built 2026-12-15 on branch `one-bus` in each repo (worktrees `~/work/one-bus/<repo>`), merged
 fast-forward into local main, not pushed. Commits and versions are in the plan's status.
 
+## 2026-12-15: runtime v0.5.0 prepared (not tagged, not pushed)
+
+- **Rebased** runtime's three local commits onto GitHub's main (98479ee: agents/04a, 06b, 06c,
+  sink-commit, inbox-feedback, outcomes, post-merge, the CI fix and the v0.4.0 re-tag 0cef342), on
+  the branch `anfsd-050`, worktree `~/work/anfsd-050/runtime`. GitHub fetched over https into
+  `refs/remotes/gh/main`; origin unchanged.
+  - 391ec66 applied clean (runtime@2911c97).
+  - b70d6b7 (runtime@4da53f1) conflicted in four files, all both-sides keeps:
+    `go/cmd/anfsd/main.go` (the one dispatcher, with `Loaded`, `SourceUpdated` and `Host`),
+    `dispatch.go` (the struct's fields; the foreign guard before `SourceUpdated`, so a leaf's
+    source.updated runs no post-merge suite on the hub), `sink.go` (`Host` beside `Git`; the
+    guard before the render and its commit), AGENTS.md.
+  - 6d2b098 applied clean (runtime@59de6ec). Both one-bus commits now carry
+    `Chorus-Item: anfs-l00k`.
+- **The notify guard** (runtime@0a760b4): anfsd's notify sink acks and skips another host's
+  events, as dispatch and the report sink do. `TestForeignHostNotNotified` fails without it.
+- **Decided:** one notifier per event type. anfsd's notify sink: `approval.requested`,
+  `run.resolved` and a space's `notify:` types, its own host's only (the inbox to answer them is
+  there). chorus-notify: `report.filed`, `report.closed`, `site.failed`, every host's, this one's
+  included. A type is in `notify:` or in `CHORUS_NOTIFY_EVENTS`, never both. In runtime's README,
+  "Several hosts, one bus". Other hosts' approvals reaching the hub: [anfs-9i7j](anfs-9i7j-chorus-notify-other-hosts-approval.md).
+- **Tests:** go 1.27.5 from stack/go (installed with ppm), nats-server v2.15.1 from core/nats
+  (installed with ppm; its service now runs on this Mac). `gofmt -l` clean, `go vet ./...` clean,
+  `go test -race ./...` all 16 packages ok, `bats go/test/e2e.bats` 7/7.
+- **Release notes:** runtime's new `CHANGELOG.md`, section v0.5.0 (runtime@f7b360b). The version is
+  the tag: nothing in the tree carried v0.4.0.
+- **Not merged into the clone's main:** `git merge --ff-only anfsd-050` exits 128, since a rebase
+  never fast-forwards the old main. The worktree and branch stay;
+  [anfs-dj40](anfs-dj40-runtime-clone-main-cannot-fast-forward.md) has the steps (and the stale
+  local v0.4.0 tag).
+- **core:** branch `anfsd-050` (worktree `~/work/anfsd-050/core`), core@c357bec: pins.yml
+  `version: v0.5.0`, `sha256: {}`, anfsd.bats for v0.5.0; core/anfsd stays 0.6.0, unpushed. Not
+  merged: the sums come from `packages/anfsd/tests/pins --print` after the release. anfsd's bats:
+  48 of 49; the toolkit API test fails on main too ([anfs-jn9z](anfs-jn9z-core-anfsd-inbox-bats-the-toolkit-api.md)).
+
 ## What was built
 
 - **The host extension** (anfs-io/events 1.3.0): `host`, not `anfshost`. The spec's §10 says

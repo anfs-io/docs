@@ -58,6 +58,7 @@ and 04. 01 only writes the log and reads it, in the format 02 ships as is.
 - [anfs-orrt](../items/anfs-orrt-spec.md) plan, ready: the spec: our CloudEvents 1.0 profile, standalone, with conformance
 - [anfs-604g](../items/anfs-604g-coordinator.md) plan, ready: a coordinator per space: `wsm lease`, `wsm listen`, Claude hooks, notifications
 - [anfs-wh85](../items/anfs-wh85-runs-file-reports-by-event.md) idea, draft: Runs file reports by event
+- [anfs-jn9z](../items/anfs-jn9z-core-anfsd-inbox-bats-the-toolkit-api.md) bug, draft: core anfsd inbox.bats: the toolkit API test fails on main
 - [anfs-0xhf](../items/anfs-0xhf-stack-go.md) plan, done: Log: agents/00-stack-go
 - [anfs-fg1v](../items/anfs-fg1v-events.md) plan, done: events: space ids, the log, `events ls`, and the report's events
 - [anfs-syxu](../items/anfs-syxu-bus.md) plan, done: the bus: core/nats, the shipper, `anfs bus`
