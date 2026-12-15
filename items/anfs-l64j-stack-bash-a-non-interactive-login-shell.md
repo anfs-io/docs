@@ -3,9 +3,10 @@ type: item
 id: anfs-l64j
 title: "stack/bash: a non-interactive login shell loses ~/.local/bin"
 kind: bug
-state: draft
+state: done
 unit: shell-frameworks
 created: 2026-12-16
+closed: 2026-12-16
 generated: {by: claude-code, at: "2026-12-16T05:30:25+08:00"}
 ---
 
@@ -33,3 +34,9 @@ before (Debian's `.profile`). Nor brew's PATH (`/home/linuxbrew/.linuxbrew/bin`:
 Fix: the login half (PATH and the XDG/ppm variables, the `00-env` band) for every login shell, the
 interactive rest behind the `$-` check: e.g. `.bash_profile` loads `~/.profile` or the env band
 before `.bashrc`'s interactive guard. A bats test: `bash -l -c 'command -v anfs'` finds it.
+
+## Log
+
+### 2026-12-16
+
+- state: draft → done (claude-code): stack f69a6c3: .bashrc's environment half (XDG, brew, ~/.local/bin, 00-env) runs for every shell, the rest interactive only (su -l -c anfs found the tool on the fresh guest)

@@ -51,8 +51,8 @@ in the doing is the input to chorus's plans 03 and 04.
 - [anfs-ugcc](../items/anfs-ugcc-stack-zsh-sets-path-only-in-zshrc-a.md) bug, ready: stack/zsh sets PATH only in .zshrc: a login non-interactive zsh finds no anfs
 - [anfs-lwx6](../items/anfs-lwx6-bash-from-shell-frameworks-03-s-log.md) idea, draft: bash, from shell-frameworks/03's log
 - [anfs-ncdo](../items/anfs-ncdo-stack-zsh-s-aliases-for-bash.md) idea, draft: stack/zsh's `30-ui` aliases for bash
-- [anfs-l64j](../items/anfs-l64j-stack-bash-a-non-interactive-login-shell.md) bug, draft: stack/bash: a non-interactive login shell loses ~/.local/bin
 - [anfs-08jy](../items/anfs-08jy-oh-my-zsh.md) plan, done: plain zsh stands alone; oh-my-zsh and p10k become stack/oh-my-zsh
 - [anfs-jg01](../items/anfs-jg01-portable.md) plan, done: portable by default: one file per package in `sh/`, per-shell files only where they must be
+- [anfs-l64j](../items/anfs-l64j-stack-bash-a-non-interactive-login-shell.md) bug, done: stack/bash: a non-interactive login shell loses ~/.local/bin
 - [anfs-lp0r](../items/anfs-lp0r-oh-my-bash.md) plan, done: stack/oh-my-bash, an enhancement on a bash that already stands alone
 <!-- /chorus:items -->
