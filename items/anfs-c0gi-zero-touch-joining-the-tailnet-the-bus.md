@@ -41,3 +41,23 @@ need a home (a list in vsm's README or FORMAT-like spec), so other packages foll
 
 Open: the hub's discovery (tag vs setting); whether chorus's step is the chorus package's or
 core/nats's; the default of 3 (ask or flag); keys with an expiry (tailscale auth keys) vs OAuth.
+
+## The ui on the tailnet (the person, 2026-12-16)
+
+Joining the tailnet should also make the host's ui reachable from the person's devices (the phone),
+as one automated step, not commands the person types:
+- `tailscale serve --bg <ANFS_UI_PORT>`: the ui stays on loopback, tailnet-only HTTPS with
+  Tailscale's certificate. The first use on a tailnet needs Serve enabled once in the admin console
+  (`tailscale serve` prints the link and waits: automation must detect that, say it, and not hang).
+- the ui's `ANFS_UI_HOSTS` gets the host's MagicDNS name (`tailscale status --json` `.Self.DNSName`),
+  written by the command that turns this on (a declared setting: pcm's `local.env` for ui), then
+  `pcm up ui`.
+- Serve's traffic reaches the ui from loopback, so the ui cannot tell the phone from this Mac: a
+  tailnet browser gets full actions. Fine on a tailnet of the person's own devices; the automation
+  says so, and a shared tailnet needs a login first (anfs-n9lr).
+- **Automated is safer than by hand**: a person following a how-to can type `tailscale funnel`
+  (the public internet) for `serve`, or bind the ui to 0.0.0.0 (the LAN). The automation only ever
+  uses `serve`, never funnel, and keeps `ANFS_UI_BIND` on loopback; `anfs doctor`/the join check
+  warns when a funnel or a non-loopback bind publishes the ui.
+- Undo: `tailscale serve reset` (only the ui's entry) and the setting removed.
+- Done by hand on mbp2 on 2026-12-16 (the first trial); the phone-wide multi-host view is anfs-n9lr.
