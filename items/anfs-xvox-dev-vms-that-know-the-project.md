@@ -60,3 +60,14 @@ read-only shared toolchains, and its network allowlist for agents.
    anfs-c0gi option B, for the phone).
 3. **Credentials carried, not copied**, before any mainnet work: devnet/test keypairs may live in
    the guest; **mainnet keys never enter it**, above all with an agent inside (devvm's proxy model).
+
+### 2026-12-16 (step 0, the VM bugs)
+
+- (claude-code) Done in core and stack main: anfs-p81v, anfs-bt32, anfs-2y2l, anfs-5if9,
+  anfs-njkz, anfs-l64j, anfs-x8pq; anfs-fn05 fixed, not yet seen on a guest; anfs-zwoc open. The
+  fresh-guest run (`~/scratch/vm-bugs`, no workarounds) got through the toolkit (no `._` files,
+  `su -l -c anfs` found the tools, yq found) and then failed loudly and truthfully: core/nats and
+  core/anfsd `failed` (no XDG_RUNTIME_DIR under su -l: fixed since in core 8866639), the step exit
+  1. It went no further: mbp2's disk filled (311 MiB free) and qemu paused the guest
+  (anfs-f73n); the guest was removed. Step 0's end-to-end check is still to do, on a host with
+  room (~6 GiB for the guest).

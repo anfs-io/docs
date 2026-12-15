@@ -32,3 +32,16 @@ Fix (to decide): pasta's `--map-host-loopback 169.254.1.2` for the ui (compose `
 pasta:--map-host-loopback,169.254.1.2`, or containers.conf's `pasta_options`, which core/podman
 could write), rather than binding NATS beyond loopback. A test on a Linux machine (pmm's debian-13):
 the ui's bus status is connected after `anfs install chorus`.
+
+## Log
+
+### 2026-12-16
+
+- (claude-code) Not fixed: it needs trying on a Linux guest, and the fresh `vm-bugs/bugs` guest
+  stopped when mbp2's disk filled (anfs-f73n). The fix proposed, unverified: core/podman links
+  (Linux only, `links: [{path: .config/containers/containers.conf.d/50-anfs.conf, platforms:
+  [linux]}]`) `[containers] host_containers_internal_ip = "169.254.1.3"` and `[network]
+  pasta_options = ["--map-host-loopback", "169.254.1.3"]`, so `host.containers.internal` reaches the
+  host's loopback as gvproxy gives it on macOS (the ui's bus and the toolkit API alike), with
+  podman's own `--map-guest-addr 169.254.1.2` left as it is. To check in the guest first: `podman
+  run --rm alpine nc -z host.containers.internal 47222` before and after; then the ui's Overview.

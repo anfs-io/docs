@@ -37,3 +37,15 @@ running and `dbus.socket` is not active, `systemctl --user start dbus.socket` (a
 After a reboot (the bus there), what the fallback made stays broken: the pod `pod_ui` made under
 cgroupfs (`CgroupParent: /libpod_parent`) fails every later `pcm up ui` with `pod ... cgroup is
 not set: internal libpod error`, until `podman pod rm pod_ui`. pcm could recognise and remake it.
+
+## Log
+
+### 2026-12-16
+
+- (claude-code) Fixed in core a3c60fe, merged: core/podman 0.2.0's Linux hook, when a user manager
+  runs and dbus.socket is not active, reloads the manager's units, starts the socket, runs `podman
+  system migrate` and checks `podman info`'s cgroup manager is systemd (said; else the install
+  fails saying what to do); pcm up removes a pod none of whose containers is left before compose
+  makes it again. Tested with stubs (packages/podman/tests/podman.bats, pcm's up.bats). **Left:**
+  the end-to-end check on a fresh core/debian-13 guest (`pcm up ui` builds; `podman info` says
+  systemd) did not get that far: the host's disk filled and qemu paused the guest (anfs-f73n).
