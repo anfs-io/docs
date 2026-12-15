@@ -8,6 +8,15 @@ gets a unit.
   for vm-mac/mac after its adoption under the new project name, `pmm show` lists `anfs-plain` only;
   `pmm snapshot ls` and tart both have `anfs-plain` and `clean`. Find which record `show` reads.
 
+- **pmm snapshots on qemu as cheap as on tart** (the person, 2026-12-15: parity between macOS and
+  Linux): on tart a snapshot is a `tart clone` (APFS copy-on-write: instant, stores only changes);
+  on qemu it is a full copy of `disk.qcow2` (slow, the disk's full size each). Use qcow2's own
+  copy-on-write: a snapshot freezes the current disk as a backing file and the machine continues on
+  a new overlay (`qemu-img create -f qcow2 -b <frozen> -F qcow2`), reset makes a fresh overlay on the
+  snapshot's file; or internal snapshots (`qemu-img snapshot -c/-a`). Keep the commands and their
+  output as they are; `snapshot remove` must not break a chain other snapshots stand on (rebase or
+  refuse). Tests on Linux in a VM (the VM phase).
+
 ## Toolkit
 
 - **The base and the `chorus` stack: what is left** (chorus decision 20, built 2026-12-15:
