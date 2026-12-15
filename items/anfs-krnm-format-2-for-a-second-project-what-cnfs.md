@@ -39,3 +39,20 @@ second project adopts it:
    FEATURES.md as the unit's spec and making rows items when they're scheduled.
 Prerequisite: anfs-daqw (a project defined in its docs repo, with its id prefix).
 Noticed too: appwork had 26 + 16 unpushed commits on that Mac (anfs-ox8c's concern).
+
+**Decided:** (the person, 2026-12-16) anfs and cnfs adopt the same approach. A feature catalog
+(cnfs's FEATURES.md) is kept only as a way format 2 supports for every project, optional, not a
+cnfs-only shape. And stay OKF-compliant: use OKF's own fields where they fit, `tags` above all.
+
+Shape to build (with the gaps above):
+- **A unit MAY carry a feature catalog**: a `## Features` section in `units/<unit>.md` (or a sibling
+  `units/<unit>.features.md`, OKF `type: note`), one table row per feature: priority, feature,
+  what, and an item link once it's scheduled. Rows become items when work is planned; lint checks
+  each linked item exists and that a done item's row says so. anfs's units may use it too.
+- **Product areas and provenance as OKF `tags`** (format 2 already takes OKF's `tags` on every
+  document): `tags: [area/records, ref/twenty]`, a namespace convention (`area/`, `ref/`, ...)
+  documented in FORMAT.md, so no new keys; a unit may list its areas (`tags` on the unit) for
+  lint and the ui to group by. "Deferred" likewise as a tag on a `draft` item, unless the person
+  wants it as a state.
+- **Rank** stays the one new field to decide (OKF has none): `rank:` per item, or the order of the
+  feature catalog's rows (the catalog *is* the order: no new key at all). Prefer the latter.
