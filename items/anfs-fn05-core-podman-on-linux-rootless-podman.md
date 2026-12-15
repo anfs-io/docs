@@ -1,0 +1,39 @@
+---
+type: item
+id: anfs-fn05
+title: "core/podman on Linux: rootless podman fails until relogin (no user dbus)"
+kind: bug
+state: draft
+unit: pcm
+created: 2026-12-16
+generated: {by: claude-code, at: "2026-12-16T05:32:28+08:00"}
+---
+
+# core/podman on Linux: rootless podman fails until relogin (no user dbus)
+
+## Spec
+
+Found 2026-12-16 trying anfs-c0gi's option B (a fresh core/debian-13 machine; the toolkit by pmm's
+`anfs` provisioner, then `anfs install chorus -y`).
+
+core/podman declares `dbus-user-session` (debian), and apt installs it while the user's systemd
+manager is already running (in the trial: `user@1000` up at 21:29:10, the package at 21:29:33).
+That manager never gets `dbus.socket`, so there is no `/run/user/<uid>/bus`, and every rootless
+podman call warns "The cgroupv2 manager is set to systemd but there is no systemd user session
+available" and falls back; a build's `RUN` then fails:
+
+```
+error running container: ... crun creating container ...: sd-bus call: Interactive authentication required.: Permission denied
+```
+
+So the chorus stack's `core/ui` failed (`pcm up ui` builds anfs-ui:dev), and nothing works until
+the person logs out of every session (lingering keeps the manager: a reboot, really) or runs
+`systemctl --user start dbus.socket`.
+
+Fix: core/podman's Linux install (or post_install), after the packages: when the user manager is
+running and `dbus.socket` is not active, `systemctl --user start dbus.socket` (and say so); a
+`podman info` check that the cgroup manager is systemd. `anfs doctor` could check the same.
+
+After a reboot (the bus there), what the fallback made stays broken: the pod `pod_ui` made under
+cgroupfs (`CgroupParent: /libpod_parent`) fails every later `pcm up ui` with `pod ... cgroup is
+not set: internal libpod error`, until `podman pod rm pod_ui`. pcm could recognise and remake it.

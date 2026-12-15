@@ -1,0 +1,27 @@
+---
+type: item
+id: anfs-5if9
+title: "anfs install says 'stack.yml is not a map' when yq is not on PATH"
+kind: bug
+state: draft
+unit: cli
+created: 2026-12-16
+generated: {by: claude-code, at: "2026-12-16T05:31:04+08:00"}
+---
+
+# anfs install says 'stack.yml is not a map' when yq is not on PATH
+
+## Spec
+
+Found 2026-12-16 trying anfs-c0gi's option B: in a Debian guest, run from a shell without brew's
+PATH (anfs-l64j), `anfs install chorus -y` stopped with
+
+```
+anfs: stack stack/chorus: stack.yml is not a map
+```
+
+The file was fine; `yq` was not on PATH (it is brew's, `/home/linuxbrew/.linuxbrew/bin/yq`), so
+the shape check's `yq ... -e` failed and the failure was read as "not a map". A missing yq should
+say so (`anfs: yq not found`, exit 69), as the standard's missing-dependency message does, not
+blame the file. Worth a look at every `yq -e` shape check in lib/anfs (and pcm/pmm's) for the same
+reading of "yq failed" as "the YAML is wrong".

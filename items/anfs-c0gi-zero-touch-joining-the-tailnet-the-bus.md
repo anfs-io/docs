@@ -74,3 +74,47 @@ A VM can join too, and its ui be seen from the phone. Two ways:
   <port>`). No new device, no key. Tried on mbp2 2026-12-16 (see Log).
 - **A macOS VM cannot run the ui**: containers need hardware virtualization, which a Mac guest lacks
   (`pcm machine supported` is 69). Linux VMs (pmm's debian-13) only.
+
+## Log
+
+### 2026-12-16
+
+Option B (the host publishes a VM's ui) tried on mbp2. It works: the VM's ui is on the tailnet at
+`https://roberts-macbook-pro.beardie-kardashev.ts.net:8443/` (200 over Tailscale's certificate;
+its Overview is the guest's: 2 sources, 1 container running, pmm not installed), beside the Mac's
+own ui on 443, untouched.
+
+- **The wiring.** A pmm project, `~/scratch/vm-ui/pmm.yml`: machine `vm-ui/ui` on core/debian-13
+  (4 cpus, 4G, 40G; the image was `stale` and rebuilt in 56 s), `ports: ["19292:9292"]` (the
+  guest's 9292 on the host's 127.0.0.1:19292), and two provision steps: `anfs: {sources: host}`
+  (the toolkit from mbp2's clones) and `sh: provision/ui.sh` (the ui's `local.env`, then `anfs
+  install chorus -y` as the user). In the guest, `~/.config/pcm/containers/ui/local.env` has
+  `ANFS_UI_BIND=0.0.0.0` (the forward must reach it; the guest's only exposure is pmm's forward on
+  the host's loopback) and `ANFS_UI_HOSTS=roberts-macbook-pro.beardie-kardashev.ts.net`. On the
+  Mac: `tailscale serve --bg --https=8443 http://127.0.0.1:19292` (tailnet only). Serve was already
+  enabled on the tailnet, so no admin-console step.
+- **The Host check ignores the port**: the request's Host is `...ts.net:8443` and the name alone in
+  `ANFS_UI_HOSTS` answers (Roda's host_authorization compares the host without its port).
+- **Undo**: `tailscale serve --https=8443 off`; `pmm down ui` / `pmm remove vm-ui/ui` (in
+  `~/scratch/vm-ui`). The VM is left running.
+- **It took five bugs to get there** (each filed; none worked around in code):
+  - anfs-njkz: pmm's push from macOS copies AppleDouble `._*` files (bsdtar), and `sources: host`
+    then fails in stow. Run with `COPYFILE_DISABLE=1 pmm provision ui` after removing the copies.
+  - anfs-l64j: stack/bash's `.bash_profile` gives a non-interactive login shell no PATH (Debian's
+    `.profile` no longer read), so `su -l user -c 'anfs ...'` and `pmm exec m -- anfs` find no
+    tool; anfs-5if9: `anfs install` then blames `stack.yml is not a map` for a missing yq. The
+    step runs `bash -i -c` instead.
+  - anfs-fn05: core/podman installs `dbus-user-session` under a running user manager, so rootless
+    podman has no user bus and the ui's build fails (`sd-bus call: Interactive authentication
+    required`) until a reboot (`pmm down`/`up`), and the pod made meanwhile must be removed.
+  - anfs-p81v: `pcm up ui` says `started` (exit 0) with the build failed and no container;
+    `anfs install chorus` exits 0 after `14 of 15`.
+  - anfs-2y2l: the bus and anfsd's user services could not be loaded in the first (no-session)
+    install, were recorded installed anyway, and a re-install skipped them: `ppm install -r
+    core/nats core/anfsd`.
+  - anfs-zwoc: on Linux (rootless pasta) the ui container cannot reach the bus on the guest's
+    127.0.0.1 (`host.containers.internal` is not the host's loopback), so the VM's ui shows "Bus
+    unreachable"; the lists and pages work. Open.
+- **For the automation**: a provision step for the guest needs a real login session (pmm exec's
+  ssh as the user, not `su -l` from root) for anything that touches systemd user units; option B
+  needs no key and no new device, but each VM needs its own Serve port and a forward chosen free.
