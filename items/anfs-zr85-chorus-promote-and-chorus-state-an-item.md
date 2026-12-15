@@ -3,9 +3,10 @@ type: item
 id: anfs-zr85
 title: "chorus promote and chorus state: an item's lifecycle in one command"
 kind: idea
-state: draft
+state: done
 unit: workflow
 created: 2026-12-16
+closed: 2026-12-16
 generated: {by: claude-code, at: "2026-12-16T02:49:56+08:00"}
 ---
 
@@ -26,3 +27,9 @@ today a hand edit of `kind` and the body).
   sync` when the unit's list changes, so `chorus lint` stays clean in one step.
 - Lifecycle gates later (anfs-8qa9 idea 3: declared transitions, e.g. no `ready` with open
   critical review findings).
+
+## Log
+
+### 2026-12-16
+
+- state: draft → done (claude-code): stack@ab1548d (chorus 0.9.0): chorus state, promote, set (one commit each, Chorus-Item, units synced, --project, --json result); tests in write.bats
