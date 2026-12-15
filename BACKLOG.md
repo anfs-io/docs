@@ -142,7 +142,8 @@ gets a unit.
 - **runner.bats' bare `!` check fails on main** (2026-12-14, seen in ppm/02-software): log.bats
   287, pins.bats 70-84, report.bats 781, skill.bats 181-213, ~~tool.bats 162-163~~ (done, core
   3fc21a7), login-shell.bats 105/139, wsm skills.bats 375 start a line with `! `. Each may hide a
-  check that never held (tool.bats' did). upgrade.bats' were fixed there (`not`).
+  check that never held (tool.bats' did). **Done**: the rest in core 375a7ed; runner.bats passes
+  at 3fc21a7. upgrade.bats' were fixed there (`not`).
 
 - **Done** (stack `990fac5`, cim 0.5.0; `notes/cim-eval.md` "Done"): **cim's detail views** (2026-12-14, cli/08 left it out by decision): stack cim's show, info and
   one-object status are not on `lib/anfs/detail.sh` (`Name:` first, lists as sections, `--json`
@@ -206,8 +207,8 @@ gets a unit.
   `project.sh`, where 07 put `mach_flat` (the Host line was `Host ` and an error); it sources it
   now. runner.bats (7 by name: "no test line starts with a bare !") is not pmm's: tool.bats' two
   lines are `not` now (and one was a check that always passed: the generated plain tool's tests do
-  say "installed", in a comment; it looks for an install test now); log, pins, report, skill,
-  ppm login-shell and wsm skills.bats' are left (below). exit-trap.bats not looked into. Was:
+  say "installed", in a comment; it looks for an install test now); the others' were made `not`
+  by core 375a7ed, and runner.bats passes at 3fc21a7. exit-trap.bats not looked into. Was:
   **Three core tests fail on main in a temp HOME/XDG run of `tests/all`** (2026-12-14, found by
   cli/07, core 55262f2 and after): runner.bats 7 (bare `!` test lines in log.bats 287, pins.bats
   70-84, wsm skills.bats 375), pmm-runtime.bats 6 (`ssh_config_write`: no `Host web1`), ppm
@@ -1419,6 +1420,22 @@ Recent failures in the log (~/.local/state/anfs/anfs.log):
 - **Done** (stack `990fac5`, cim 0.5.0: entry, group_vars of all/role/os, host_vars, cim's version
   and plays): **cim: a host's fingerprint is its `hosts.yml` block alone** (same eval): a change to its roles,
   group_vars or cim's version never marks the host `changed`.
+
+- **What the 2026-12-15 cleanup (core 3fc21a7, stack 2f0d62b, anfs-dev d76ad41, events
+  52d7319) left**:
+  - pmm `image-build.bats` 9 never ran (bats: "Executed 10 instead of expected 11", the same on
+    main): a bare `cmd_image_build` in the test's own shell ended bats' run of it, unreported; under
+    `run` it showed prune asks now (`-y`). Fixed in the test. Other tests that call a command bare
+    (not under `run`) may hide the same; not surveyed.
+  - `pmm run -h` is still 27 lines (H1's 25): `--size` replaced `--profile`, no line added.
+  - anfs-io/events' REGISTRY.md says "The types are core's `ANFS_EVENT_TYPES`
+    (`lib/anfs/events.sh`)": core has no such list now (anfs_publish takes any short type). Fix
+    the sentence with the next registry change.
+  - anfs `settings.bats` 3 fails at main (pcm reads `PCM_FILE`, pcm.env does not document it; from
+    machines/07): pcm's.
+  - The person: `~/scratch/vm-mac/pmm.yml`'s `profile: medium` is now a validate error: make it
+    `size: medium`. A `~/.config/pmm/machines/profiles.yml` of their own would be `sizes.yml` (none
+    exists on this Mac).
 
 - **cim: what 0.5.0 left** (2026-12-15, `notes/cim-eval.md` "Done"):
   - ~~register `io.anfs.site.applied`, `site.failed`, `site.blocked` in `events/REGISTRY.md`~~
