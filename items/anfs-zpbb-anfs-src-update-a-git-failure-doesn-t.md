@@ -1,0 +1,16 @@
+---
+type: item
+id: anfs-zpbb
+title: "anfs src update: a git failure doesn't name its source"
+kind: bug
+state: ready
+unit: cli
+created: 2026-12-16
+generated: {by: claude-code, at: "2026-12-16T07:58:24+08:00"}
+---
+
+# anfs src update: a git failure doesn't name its source
+
+## Spec
+
+Seen on Sapphire 2026-12-16: `anfs src update` printed two git errors (`sign_and_send_pubkey: signing failed ... communication with agent failed`, `Permission denied (publickey)`: the 1Password ssh agent dropping a request) without naming which source failed; afterwards every source was level with origin, so it was transient, but the person can't tell what to retry. Expected: each failure on a line naming the source (`<alias>: fetch failed: <git's last line>`), counted in the summary, exit 1.
