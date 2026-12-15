@@ -1,6 +1,6 @@
 ---
 objective: Chorus is anfs's opt-in agent layer: at the user scope it manages every installed harness's hooks and tooling, sees every agent session and puts it on the bus, gates changes by the rules of whatever workflow a scope installed, and carries the agent tooling anfs used to ship (dispatch, the inbox and approvals, the coordinator)
-status: 01 and 02 merged 2026-12-11; revised 2026-12-15 with the person (decisions 12-19: chorus the agent layer, the workflow a separate package, anfs's agent tooling moves in); waits at the end of the roadmap
+status: 01 and 02 merged 2026-12-11; revised 2026-12-15 with the person (decisions 12-19: chorus the agent layer, the workflow a separate package, anfs's agent tooling moves in; decision 20: the base and the chorus stack, built 2026-12-15); waits at the end of the roadmap
 ---
 
 # chorus
@@ -144,6 +144,42 @@ anfs-dev uses is a second, separate thing. And the agent tooling anfs built in O
 Kept: 1 (projects never depend on chorus), 2 (now the workflow's concern; sources deferred), 3-5,
 7, 9, 11. Changed: 6 by 13; 8 by 16; 10 by 12.
 
+## Decision 20 (the person, 2026-12-15): the base, and the `chorus` stack for scaling up
+
+20. **The install is a base with no background process, and a `chorus` stack for scaling up.**
+    - **The base is `core/system`**: the toolkit (anfs, ppm, pcm, psm, wsm, podman, node,
+      varlock, the skills) and nothing that keeps running. `core/ui` left it (core/system 0.2.0);
+      `install.sh` installs only the base. This removes the cause of setup/07's "partial" fresh
+      install (core/ui mounting a file only core/nats makes).
+    - **The `chorus` stack**, `stack/stacks/chorus` (core can name nothing of the stack source):
+      `stacks: [core/system]`, core/nats and core/anfsd (the bus, user services), core/ui running,
+      and stack/chorus. It is **scaling up**: several machines, agents orchestrated for you; its
+      description is written for a person deciding that.
+    - **Names:** the chorus *package* (stack/chorus: the tool, the guard, the brief, the
+      adapters) and the workflow package (decision 14, open question 6) install light, with no
+      bus. The chorus *stack* is the bus. "Install chorus" means the stack.
+    - **Nothing in the base needs the bus.** Every tool writes its events to the per-space log
+      files; installed later, anfsd ships the history already on disk (verified 2026-12-15: a
+      month file with no cursor is read from its start, runtime `internal/spool`). `anfs report
+      wait` follows the files, as before; it needs no bus path, since on a host the files are
+      never behind the bus and the recorder writes what others publish into them.
+    - **The bus's commands are not in the base** (the person, 2026-12-15, replacing "exit 69
+      checks"): `anfs bus`, `anfs agents`, `anfs inbox` are core/anfsd's `anfs-<name>`
+      executables (anfs's existing package-command mechanism: anfs execs `~/.local/bin/anfs-<name>`
+      for a name it does not declare, and its help lists them under "From packages"), so they
+      appear only once the chorus stack (or core/anfsd) is installed; on the base `anfs bus` is an
+      unknown command and `anfs --help` names none. The bus's library moved with them:
+      `lib/anfs/bus.sh` is core/nats's `~/.local/lib/anfs.d/nats/bus.sh`. Left in the base, as
+      optional paths: `anfs events validate` (it runs anfsd's validator: 69 naming `anfs install
+      chorus` without it), `anfs report`'s render-unless-anfsd, the ui's bus (below).
+      Dispatch, the inbox and approvals move to stack/chorus with plan 05 (decision 16), not now.
+    - **The dashboard runs without the bus**: its reader-password mount is optional (pcm 0.13's
+      `x-pcm.mounts` `source:`, mounted only when the file exists) and the ui says "Bus off",
+      re-reading its lists; `pcm up ui` runs it on the base.
+    - **Reports need no bus**: they belong to the workflow package (decision 14), not to chorus's
+      agent layer; the plan moved from `chorus/09-report` to `units/workflow.md`'s `01-report`.
+    - **Later:** onboarding may ask whether to scale up (BACKLOG).
+
 ## The review's six questions, as they stand
 
 | # | Question | Answer |
@@ -175,8 +211,8 @@ their adapters the dispatcher (decision 13). The rest, revised 2026-12-15:
 8. `08-statusline` — the active plan on the person's screen, per harness (herdr's sidebar too,
    `notes/herdr-eval.md`).
 
-9. `09-report` (draft 2026-12-15) — `chorus report`: what was done over a stated period, for the
-   person, a manager and the CEO (DELIVERABLE.md); can come before 03-08.
+9. ~~`09-report`~~ moved 2026-12-15 (decision 20) to the workflow package: `units/workflow.md`,
+   plan `01-report`. Reports read git, the docs and the event log files, run by a timer; no bus.
 
 Later, not planned (decision 17): orchestrators, other sources.
 
@@ -192,7 +228,7 @@ Later, not planned (decision 17): orchestrators, other sources.
    does not know.
 5. **The events chorus publishes**: which harness events, how much of each (a prompt? a file's
    path, never its content), and the privacy rule for them.
-6. **The workflow's name.** The person's to choose.
+6. **The workflow's name.** The person's to choose. Its unit is `units/workflow.md` until then.
 7. **Jobs and the harnesses' own worktrees** (Claude Code's worktree isolation for a session or a
    subagent, herdr's workspaces): the workflow's jobs should be the multi-repo layer those sit
    in, not a third mechanism beside them. For plan 04.

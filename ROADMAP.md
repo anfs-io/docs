@@ -47,9 +47,12 @@ move to VMs for the final development and test of onboarding and tailscale on an
    that only renames. First candidates: vsm (fnox and the OS keychain; `secrets/04-simplify`), pmm
    (against Lima and tart, more so after cloud-init), ppm's dotfiles half (against chezmoi, stow,
    home-manager). Likely to pass: pcm, psm, cim. And what 1-5 taught.
-7. **chorus**, as revised 2026-12-15 (`units/chorus.md` decisions 12-19): the user-level agent
+7. **chorus**, as revised 2026-12-15 (`units/chorus.md` decisions 12-20): the user-level agent
    layer, built on the VMs: psm's space scope, then 03 harness layer, 04 workflow, 05 agent
-   tooling moved in, 06 status, 07 next and note, 08 status line.
+   tooling moved in, 06 status, 07 next and note, 08 status line. ~~Decision 20, the base and the
+   `chorus` stack~~ (done 2026-12-15, ahead of the rest: core cce5b7b, anfs 0.28.0, core/system
+   0.2.0, pcm 0.13.0, ui 0.4.0; stack af71f22): the base runs no background process, `anfs
+   install chorus` scales up; the report plan moved to the workflow package (`units/workflow.md`).
 8. **cim and ctm** (`notes/cim-eval.md`, 2026-12-15): settle the cim / ctm / deploy / metal
    boundary (after reading backplane's cim docs), cim to anfs's conventions with its apply bug and
    fingerprints, the node and cluster plays, then ctm's contract and ctm.
@@ -62,6 +65,8 @@ move to VMs for the final development and test of onboarding and tailscale on an
   - [x] `chorus/01-guard` — merged and installed 2026-12-11 (see `log.md`): projects, `chorus check`/`brief`/`skip`, the Claude
         Code adapter, the skill, chorus out of obsidian (git hooks: 03)
   - [x] `chorus/02-harnesses` — merged and installed 2026-12-11 (with 02b, see `log.md`): the OpenCode and Pi adapters
+  - [x] decision 20 (2026-12-15): the base (`core/system`, no background process) and the
+        `chorus` stack (`stack/stacks/chorus`: the bus, the dashboard, chorus); see `units/chorus.md`
   - [ ] revised 2026-12-15 (the agent layer; the workflow apart; anfs's agent tooling moves in):
         psm's space scope, then `03-harness-layer`, `04-workflow`, `05-agent-tooling`,
         `06-status`, `07-next-and-note`, `08-statusline`

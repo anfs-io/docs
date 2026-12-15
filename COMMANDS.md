@@ -19,7 +19,7 @@ Every command and option here is from the tools' own `--help`. When in doubt, as
 | `anfs inbox` | | What waits on you: approvals and unhandled work |
 | `anfs work` | | Jobs: git worktrees on a branch, where agents (and you) work in isolation |
 
-`anfs bus`, `anfs agents` and `anfs inbox` come with the `core/anfsd` package. `anfs work` and `anfs hooks` come with the `dev` package of the `anfs-dev` source (tooling for working on anfs itself). `anfs` lists the ones installed under "From packages".
+`anfs bus`, `anfs agents` and `anfs inbox` come with the `core/anfsd` package, which the `chorus` stack installs (`anfs install chorus`): the base install has none of them. `anfs work` and `anfs hooks` come with the `dev` package of the `anfs-dev` source (tooling for working on anfs itself). `anfs` lists the ones installed under "From packages".
 
 ### Options every tool takes
 
@@ -52,7 +52,7 @@ anfs src list             # the sources, in priority order, and what each provid
 anfs ls                   # the stacks every source offers, and which are installed
 ```
 
-On Debian use `wget -qO- <url> | bash`. The installer puts `anfs` and `ppm` on your PATH and installs the `system` stack (`pcm`, `psm`, `wsm` and what they run on).
+On Debian use `wget -qO- <url> | bash`. The installer puts `anfs` and `ppm` on your PATH and installs the base, the `system` stack (`pcm`, `psm`, `wsm` and what they run on): nothing that runs in the background.
 
 **Add an organization's source** and install what it holds:
 
@@ -63,12 +63,14 @@ anfs src install lgat     # its packages, containers, machines, skills and space
 anfs install lgat/rails   # or one stack: the resources its stack.yml declares
 ```
 
-**Turn on the bus** (events on NATS, agent dispatch, the inbox):
+**Scale up** (several machines, agents run for you): the `chorus` stack adds the bus (NATS and anfsd, as your services: events on NATS, agent dispatch, the inbox), the dashboard running at http://localhost:9292, and chorus:
 
 ```bash
-ppm install core/nats core/anfsd
+anfs install chorus       # the stack/chorus stack; anfs remove chorus takes it away again
 anfs bus status
 ```
+
+Without it nothing is lost: every tool writes its events to the log files (`anfs events ls`), and anfsd ships their history when it first starts. `pcm up ui` runs the dashboard without the bus ("Bus off").
 
 **What you should see:** `anfs onboard --check` lists each step and exits 0 when nothing is left to do. `anfs src list` shows one row per source: alias, status (`clean`, `dirty`, `unpushed`), URL, list (`user` or `system`) and what it provides (`packages containers machines skills spaces stacks`). `anfs bus status` shows every row `ok`.
 

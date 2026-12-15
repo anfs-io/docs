@@ -99,6 +99,13 @@ machine with no browser, and is what the dashboard's forms are made from.
    person finds today's onboarding not well implemented. Its plan has what changed since 01–05
    were written.
 
+## Later: scaling up (chorus decision 20, 2026-12-15)
+
+The install is now a base (`core/system`, no background process) and a `chorus` stack for scaling
+up (the bus, anfsd, the dashboard, chorus). Onboarding may ask about it ("more than one machine, or
+agents working for you?" → `anfs install chorus`); not designed yet (BACKLOG, "The base and the
+chorus stack").
+
 ## Input to the space-setup rewrite
 
 - r-20261022-4 (BACKLOG.md, from partitia/cnfs, 2026-10-22): a space's setup gives it a

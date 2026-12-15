@@ -1,7 +1,7 @@
 # ANFS 1.0: the deliverable
 
 **Status: agreed with the person (2026-12-15).** What "done" means for ANFS, in
-milestones with checkable criteria, so a direction report (`chorus report --for direction`) can say
+milestones with checkable criteria, so a direction report (the workflow package's report, `units/workflow/01-report`) can say
 how far along we are. Drawn from README.md, ROADMAP.md, AGENT-NATIVE*.md and the decisions of
 2026-12-15. Status as of 2026-12-15.
 
@@ -20,12 +20,12 @@ spaces of their own.
 | # | Milestone | Done when (checkable) | Status |
 |---|---|---|---|
 | M1 | **One toolkit contract** | every core and stack tool passes `anfs tool check`; one CLI grammar, `--json` for lists, details and actions, the same exit codes and help; a new tool generated to the standard | **Nearly done.** cli/03-09 built; core's tests green; stragglers in BACKLOG (cnfs and other sources outside the survey) |
-| M2 | **A machine from your repos** | packages, dotfiles, stacks and sources with layering; `install.sh` on a fresh Mac and Linux machine ends `complete`, with `--repo` and `--sources` | **Built, not proven clean.** setup/07 done; a fresh install ends "partial" (core/ui, BACKLOG); the VM round trips not yet run |
+| M2 | **A machine from your repos** | packages, dotfiles, stacks and sources with layering; `install.sh` on a fresh Mac and Linux machine ends `complete`, with `--repo` and `--sources` | **Built; clean in a container, not yet on VMs.** setup/07 done; the base (`core/system`) no longer starts the dashboard (chorus decision 20), so the "partial" fresh install's cause is gone: a fresh Debian install ends `complete`, core/system `installed` (2026-12-15, a throwaway container); the VM round trips not yet run |
 | M3 | **A newcomer's onboarding** | someone with no repos and one password manager (1Password or Bitwarden) answers a guided flow and gets a working machine, tested on a clean VM | **Prototype.** The flow and both backends built; apply step, wording and the VM test open (setup/06) |
 | M4 | **Containers and machines, locally** | pcm and pmm: project files (`compose.yml`, `pmm.yml`) anywhere, build, run, bind services, push images to a registry; cloud-init; `ppm vm` retired | **Mostly built.** machines/06-08 done; 09 (cloud-init) and 10 (retire `ppm vm`) need the VM phase; push (05) decided, not built |
 | M5 | **Secrets** | vsm over fnox with two backends, unlock-once sessions, no secret on disk in plain text; slimmed by the wheel audit | **Built.** vsm/05 done; the person's live test and the audit (secrets/04) open |
 | M6 | **Agents' foundation** | every tool's events on a durable log and the bus; a published event spec; identity per space | **Done** (agents/01-06, events v1.2.0) |
-| M7 | **The agent layer (chorus)** | every session in every harness visible on the bus; a scope's workflow enforced by the gate; dispatch, inbox and approvals opt-in through chorus; the workflow package (jobs, status that cannot drift) | **Designed** (chorus decisions 12-19); 01-02 built; the rest at the end of the roadmap |
+| M7 | **The agent layer (chorus)** | the `chorus` stack scales a machine up (the bus, anfsd, the dashboard, chorus) and the base runs without it; every session in every harness visible on the bus; a scope's workflow enforced by the gate; dispatch, inbox and approvals opt-in through chorus; the workflow package (jobs, status that cannot drift, reports) | **Designed** (chorus decisions 12-20); 01-02 built; the base / `chorus` stack split built 2026-12-15 (decision 20); the rest at the end of the roadmap |
 | M8 | **Several machines and remote** | machines on one tailnet; agents seen and driven from a phone (herdr); one bus across machines; pushing without prompts; the rule against diverged checkouts | **Started.** Tailscale proven by hand (the demo); tsm, herdr mobile and push credentials open |
 
 **ANFS 1.1** (the person, 2026-12-15): cim and ctm, the cloud and its tenants (RWS builds on

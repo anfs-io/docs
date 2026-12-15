@@ -1,9 +1,16 @@
 ---
-objective: chorus report writes what was done over a stated period, for three readers (the person, a project or product manager, the CEO), from facts gathered without AI, run by hand or daily
-status: draft 2026-12-15 (asked by the person); spec = the samples in reports/ and DELIVERABLE.md; not tied to the chorus revision's order: it works on today's docs and git
+objective: the workflow package's report writes what was done over a stated period, for three readers (the person, a project or product manager, the CEO), from facts gathered without AI, run by hand or daily
+status: draft 2026-12-15 (asked by the person); spec = the samples in reports/ and DELIVERABLE.md; not tied to the chorus revision's order: it works on today's docs and git. Moved 2026-12-15 from chorus/09-report (chorus decision 20): a report is the workflow's, and needs no bus
 ---
 
-# Plan 09: chorus report
+# Plan 01: the report (was chorus/09-report)
+
+**The workflow package's** (chorus decision 14; its name is chorus open question 6, so the command
+is written `report` below, `chorus report` until then). **No bus, no daemon** (chorus decision 20):
+it reads git (the project's repos), the docs (units, plans, ROADMAP, BACKLOG) and the event log
+files (`~/.local/state/anfs/events/`, `anfs events ls`), and runs by hand or from a user timer
+(launchd, systemd). It installs with the workflow package on the base; the chorus stack is not
+needed.
 
 The person, 2026-12-15: "we do a lot every day and I don't have a summary at the end": a report
 run by hand or daily, technical for them, plain for a project or product manager, and one for the
@@ -40,8 +47,8 @@ first run asks (or `--since`); `--since`/`--until` for any range. The file name 
 3. **Checks**: the summary and direction reports name no tool, host, address or path (a "no
    internals" check over the text, against the facts' identifiers); every claim traces to a fact.
 4. **Delivery**: the files in the docs' `reports/`; an OS notification; optionally the summary
-   published as a shareable page. Daily by a user timer (launchd, systemd) until chorus's dispatch
-   takes it over.
+   published as a shareable page. Daily by a user timer (launchd, systemd), never a daemon; with
+   the chorus stack, dispatch may run it instead (optional).
 
 ## Open
 
