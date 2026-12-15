@@ -129,7 +129,7 @@ Run in order on the Mac. Each step: what you should see.
 3. `bitwarden login you@example.com` — bw asks the master password and 2FA; then "Logged in and
    unlocked you@example.com until HH:MM". `bitwarden status`: `State: unlocked`, `Until`, `Left:
    12h` (or 11h59m).
-4. `ps -A -o args | grep -c 'bw .*--session'` while nothing runs: 0. `env | grep -c BW_SESSION`:
+4. `ps -A -o args | grep -c '[b]w .*--session'` while nothing runs: 0 (the brackets keep grep from counting its own command line). `env | grep -c BW_SESSION`:
    0 (no shell has it). `cat ~/.local/state/bitwarden/session`: profile, since, until and boot
    lines only, no key.
 5. In the web vault, make an organization if there is none (Free: up to two collections). Then
