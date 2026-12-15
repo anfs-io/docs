@@ -28,6 +28,9 @@ move to VMs for the final development and test of onboarding and tailscale on an
    in Compose's terms, cloud-init, agents driving machines, `space.yml` stanzas, `ppm vm` retired;
    then `setup/07` (`install.sh --sources`). Before it starts, the decisions its plans rest on:
    machines/04, resources 3/4/6 (the one lookup library), the wsm-spaces review's (space.yml).
+   Plans `machines/06`-`10` in order: ~~06 the one lookup library~~ (done 2026-12-15: core
+   6ca4f4b; log.md); 07 the machine file, networks and pcm's project files, 08 the commands and
+   space.yml, 09 cloud-init, 10 `ppm vm` retired (drafts, each with open points for the person).
 5. **On VMs, near the end:** onboarding (`setup/06`'s open items: apply wording, `--help` length,
    the Bitwarden secret at apply, answers files in the user repo, the old `setup:` runner, the VM
    test of `--answers`), then a tailscale onboarding profile and **tsm** (`tsm/01`,

@@ -6,6 +6,21 @@ gets a unit.
 
 ## Toolkit
 
+- **psm and iso onto the one lookup library** (2026-12-15, machines/06-lookup): both already
+  follow the rule (local first where there is one, the first origin with the name wins) but in
+  their own code. psm's `_anfs_skill_by_name` (lib/anfs/skill.sh) loops over `anfs_sources
+  skills` itself; moving it to `anfs_find`/`anfs_id` needs the marker passed per call, since
+  wsm (which calls skill.sh) sets `ANFS_RESOLVE_MARKER=space.yml` globally. iso's catalog is
+  entries in one `isos/isos.yml` per source plus `~/.config/anfs/isos.yml`, not directories: a
+  file-entry lookup the library does not have (and the local file moves to `~/.config/iso/`,
+  decided 2026-12-15). Also: pcm's `validate.bats`/`sources.bats` were changed by 06 and not run
+  (pcm's suites off): run them when the suites come back.
+
+- **wsm `skills.bats` 5 fails on main** (2026-12-15, found by machines/06-lookup at core 41b7ff0,
+  the file alone under `env -i` with a temp HOME/XDG): "no npx: a warning, not a failure; a space
+  without skills never asks for it" (line 99, `[ "$status" -eq 0 ]`). Not looked into; perhaps the
+  test's PATH still finds an npx (mise's).
+
 - **Upstream (fnox): the Bitwarden session in bw's argv** (2026-12-15, vsm/05): fnox 1.52's
   `bitwarden` provider runs `bw get … --session <key>`, so the session key is in bw's argv
   (visible in `ps` to the user's processes) for the call's length, though it also passes it as
