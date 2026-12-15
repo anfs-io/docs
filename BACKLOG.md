@@ -4,11 +4,25 @@ Ideas captured on 2026-10-13, not yet units. Each has the note that came with it
 touches. `ROADMAP.md` holds the master checklist (what is next, in order); an item moves there when it
 gets a unit.
 
-- **pmm show lists fewer snapshots than `pmm snapshot ls`** (2026-12-15, found in the VM phase):
-  for vm-mac/mac after its adoption under the new project name, `pmm show` lists `anfs-plain` only;
-  `pmm snapshot ls` and tart both have `anfs-plain` and `clean`. Find which record `show` reads.
+- ~~**pmm show lists fewer snapshots than `pmm snapshot ls`**~~ **Done, not reproduced** (2026-12-15,
+  found in the VM phase): for vm-mac/mac after its adoption under the new project name, `pmm show`
+  listed `anfs-plain` only; `pmm snapshot ls` and tart both had `anfs-plain` and `clean`. Both read
+  one function (`mach_snapshots`: tart's VM list for a tart machine), no record; after the fix
+  `pmm show vm-mac/mac` lists all three (anfs-base, anfs-plain, clean), the record is intact, no
+  repair needed. The log has the 15:19:45 show and the 15:20:02 `snapshot ls` with nothing between
+  them; neither is in the person's shell history (an agent's, read with a cut-off?). What could
+  leave a snapshot behind is fixed: `mach_rename` (the adoption) renames the tart VM and its
+  snapshots all or none, putting back what it moved when one fails (pmm 0.8.0; project.bats tests
+  show and snapshot ls agree after adoption, and the failed rename).
 
-- **pmm snapshots on qemu as cheap as on tart** (the person, 2026-12-15: parity between macOS and
+- ~~**pmm snapshots on qemu as cheap as on tart**~~ **Done** (pmm 0.8.0; core AGENTS.md "Snapshots
+  cost nothing on either backend", snapshot.sh's header): qcow2 layers, not internal snapshots
+  (those live in the disk a reset onto a newer build replaces). Create moves the disk to a frozen
+  layer and goes on over a new overlay; reset to one is a new overlay; remove drops a layer only
+  when nothing stands on it (no rebase, no broken chain); full-copy snapshots become layers by a
+  move. Tested on real qcow2 disks (`tests/snapshot-qcow2.bats`, qemu-img and qemu-io); not booted
+  yet: the next VM-phase run on Linux should snapshot, reset and remove on a running machine.
+  The ask was (the person, 2026-12-15: parity between macOS and
   Linux): on tart a snapshot is a `tart clone` (APFS copy-on-write: instant, stores only changes);
   on qemu it is a full copy of `disk.qcow2` (slow, the disk's full size each). Use qcow2's own
   copy-on-write: a snapshot freezes the current disk as a backing file and the machine continues on
@@ -23,6 +37,26 @@ gets a unit.
   released 2026-12-15). Declare the minimum in stack/bitwarden (or fnox's package), and have
   `vsm status`/`bitwarden status` warn on an older fnox. mise's cached version list hid 1.53 for a
   while (`MISE_FETCH_REMOTE_VERSIONS_CACHE=0 mise upgrade fnox`).
+
+- **Done: vsm init's default-account question** (the person's live test 2026-12-15: "Default account
+  (personal bitwarden)" read as naming the new account; the default moved to Bitwarden): vsm 0.9.0
+  says why it asks, then a pick through core's `anfs_choose` (gum's picker, else a numbered list
+  taking the number, the name or its start), each account with its type and address, the first an
+  account there before; the name question says it names the new account and which are taken; the
+  plan's `DEFAULT account <name>: used when a command names none (was <name>)`. anfs 0.29.0: gum's
+  picker narrows as you type past 5 choices (`CLI_GUM_CHOOSE_MAX`), for every tool.
+  - **rpi-imager's profile choice** is its own numbered list (`read -r -p "Choose [1-N]"`): to
+    `anfs_choose` when rpi-imager moves onto cli.sh (stack AGENTS.md: "Not yet"). No other stack
+    tool asks to choose among fixed options by typed text (opm's questions are free-text names).
+
+- **No one command brings a machine up to its sources** (the person, 2026-12-15, the other Mac
+  after `anfs src update`: "the shell is broken"). `ppm upgrade` updates the software packages
+  brought in, not packages whose source moved; `ppm list` shows those as `outdated`, and each needs
+  `ppm install -r`, core/anfs first; stacks need `anfs install <stack>` again; moved libraries
+  (core/nats's bus.sh) need their package reinstalled. Wanted: one command (e.g. `ppm upgrade`
+  also re-installing `outdated` packages in dependency order, or `anfs update` = src update + that +
+  the installed stacks), and `anfs src update` saying "N packages outdated: <command>" at its end.
+  **Needs the person:** the command's name and whether `src update` runs it itself.
 
 ## Toolkit
 
