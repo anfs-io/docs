@@ -1,0 +1,41 @@
+---
+type: item
+id: anfs-ox8c
+title: "Guard against syncing away unpushed work"
+kind: task
+state: ready
+unit: remote-agents
+created: 2026-12-15
+generated: {by: claude-code, at: "2026-12-15T20:04:08+08:00"}
+---
+
+# Guard against syncing away unpushed work
+
+## Spec
+
+**Why (2026-12-15, the person asked for this item):** on the other Mac, core's fix for r-20261215-2
+(b9e6f3f, rebased to 159e43e) was thrown away by `git reset --hard origin/main` after a pull; it
+survived only in the reflog and was recovered by hand. The same day, that Mac's docs (50 commits)
+and runtime (22 commits, agents/04a-06c, never released) turned out unpushed for weeks. Work on
+one machine silently missing from the others is the multi-machine failure mode
+(`notes/multi-machine.md`, "the rule now": push before you sync).
+
+**What:**
+1. **anfs's own sync never drops commits.** `anfs src update` (and anything that resets or
+   rebases a source) refuses to move a branch that has commits not on its upstream, naming them
+   and the commands (push, or `git branch <name> <sha>` to keep them), unless `--force` is given.
+   It never runs `reset --hard`.
+2. **Unpushed work is visible.** `anfs src ls`/`show` already show ahead/behind; extend the same
+   view to the clones that aren't sources but hold work (the project's docs and runtime: chorus's
+   project repos and `report: repos:`), e.g. `chorus project status` or `anfs src ls --all`,
+   and say "N unpushed" at the end of `anfs src update` and in `chorus brief` at a session's
+   start.
+3. **Agents are told:** the chorus skill and core/AGENTS.md: never `git reset --hard` or
+   `reset --keep` onto an upstream with unpushed commits; push (or branch) first; a sync that
+   would drop commits stops and asks the person.
+4. **Later, with the one bus (anfs-l00k):** a host announces unpushed work on the bus, so the
+   other host sees "mbp2 has 3 unpushed commits in core" before it pulls.
+
+**Acceptance:** a test where a source's branch has a local commit and its upstream moved:
+`anfs src update` keeps the commit (rebases it or stops), never drops it; the agents' rules name
+the guard.
