@@ -63,7 +63,6 @@ and 04. 01 only writes the log and reads it, in the format 02 ships as is.
 - [anfs-wh85](../items/anfs-wh85-runs-file-reports-by-event.md) idea, draft: Runs file reports by event
 - [anfs-shvh](../items/anfs-shvh-asks-between-spaces-then-decision.md) plan, draft: Asks between spaces, then decision dialogues
 - [anfs-jn9z](../items/anfs-jn9z-core-anfsd-inbox-bats-the-toolkit-api.md) bug, draft: core anfsd inbox.bats: the toolkit API test fails on main
-- [anfs-3cvx](../items/anfs-3cvx-survey-off-the-shelf-agent-message-bus.md) plan, draft: Survey: off-the-shelf agent message-bus frameworks; adopt, or lift best practices
 - [anfs-lfmr](../items/anfs-lfmr-stale-bats-on-core-main-anfsd-bats-pins.md) bug, draft: Stale bats on core main: anfsd.bats pins v0.5.0, settings.bats undocumented settings
 - [anfs-xfuc](../items/anfs-xfuc-always-on-agents-per-host-a-resident.md) plan, draft: Always-on agents per host: a resident daemon wakes headless runs; a lead reaches hosts over the bus
 - [anfs-0xhf](../items/anfs-0xhf-stack-go.md) plan, done: Log: agents/00-stack-go
@@ -82,4 +81,5 @@ and 04. 01 only writes the log and reads it, in the format 02 ships as is.
 - [anfs-4tt7](../items/anfs-4tt7-anfs-enabled-none-per-space-one-default.md) plan, done: `anfs: enabled|none` per space, one default for the machine
 - [anfs-jlep](../items/anfs-jlep-local-lib-tool-d-where-packages-extend-a.md) plan, done: `~/.local/lib/<tool>.d/`, where packages extend a tool
 - [anfs-hqzm](../items/anfs-hqzm-the-claude-code-adapter-to-wsm-d-claude.md) plan, done: The Claude Code adapter to `wsm.d/claude`, `ANFS_ENABLED` to wsm as `WSM_ANFS`
+- [anfs-3cvx](../items/anfs-3cvx-survey-off-the-shelf-agent-message-bus.md) plan, done: Survey: off-the-shelf agent message-bus frameworks; adopt, or lift best practices
 <!-- /chorus:items -->

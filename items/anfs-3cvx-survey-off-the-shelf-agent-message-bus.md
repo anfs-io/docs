@@ -3,10 +3,10 @@ type: item
 id: anfs-3cvx
 title: "Survey: off-the-shelf agent message-bus frameworks; adopt, or lift best practices"
 kind: plan
-state: draft
+state: done
 unit: agents
-needs: person
 created: 2026-12-16
+closed: 2026-12-16
 generated: {by: claude-code, at: "2026-12-16T23:04:18+08:00"}
 ---
 
@@ -106,7 +106,7 @@ telemetry, and lift a handful of proven practices into the items already planned
   under `--user`, whether GlitchTip's MCP tools cover what triage needs: each is checked when its
   item starts.
 
-**Needs the person:**
+**Decided:** (the person, 2026-12-16: yes to all eight recommendations)
 1. **Interop with Synadia's Agent Protocol**: a) keep `agents.>` and the `agents` service name free
    now (anfs-ceeb's cross-owner subjects take another prefix, e.g. `xo.from.<o>.<to|all>.…`), an
    adapter later if wanted; b) ignore it. **Rec: a**: one word changed in a draft, the option kept.
@@ -138,8 +138,16 @@ telemetry, and lift a handful of proven practices into the items already planned
 
 ### 2026-12-16
 
+- state: draft → done (claude-code)
 - Surveyed agent protocols and meshes, durable execution engines, operations agents, telemetry
   and specs, and supervision patterns (primary sources, 2026-12-16); wrote the research
   attachment and the recommendation above. Read first: core AGENTS.md (Events, Leases, The bus,
   Dispatch), anfs-xfuc, anfs-ytez, units/operations.md, anfs-ceeb, anfs-basy, anfs-m2a6 and its
   critique, anfs-6gjf, anfs-orrt.
+- 2026-12-16, **Decided:** (the person) yes to all eight: keep `agents.>` free and rename
+  anfs-ceeb's cross-owner prefix; align with A2A's task and state names, no binding yet;
+  AGENT-NATIVE.md's production engines are Temporal or Hatchet (Solid Queue when no durable wait);
+  runs on Linux as transient systemd units; the lab telemetry stack (Collector + Victoria* +
+  Grafana + Alertmanager + GlitchTip; `grafana/otel-lgtm` for a first try); OTel on for dispatched
+  runs once a host runs a Collector, content off; budgets in anfsd only (LiteLLM only when more
+  than one person's keys run on a host); the practices fold into their items as each starts.
