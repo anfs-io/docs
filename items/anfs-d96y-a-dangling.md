@@ -4,6 +4,7 @@ id: anfs-d96y
 title: "A dangling `~/.agents/skills/hello`"
 kind: idea
 state: draft
+unit: harnesses
 tags: [toolkit]
 created: 2026-12-14
 ---
