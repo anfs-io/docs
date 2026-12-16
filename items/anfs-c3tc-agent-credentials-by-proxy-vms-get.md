@@ -5,9 +5,9 @@ title: "Agent credentials by proxy: VMs get placeholders, the host injects the r
 kind: plan
 state: draft
 unit: secrets
-needs: person
 created: 2026-12-16
 generated: {by: claude-code, at: "2026-12-16T15:51:56+08:00"}
+tags: [deferred]
 ---
 
 # Agent credentials by proxy: VMs get placeholders, the host injects the real values
@@ -105,7 +105,7 @@ Core runs on a branch:
    and measure the latency.
 6. Then design (pmm's setting, the secret catalog, the engine) as a plan of its own.
 
-**Needs the person:**
+Question:
 1. Claude Code in organization VMs: use a setup token (1 year, no claude.ai connectors or Remote
    Control) held in 1Password, or devvm's full subscription login with host-side refresh?
    *Recommended: the setup token.*
@@ -123,3 +123,7 @@ Core runs on a branch:
 6. Mainnet keys: the proxy can't protect a signing key. Confirm the rule that mainnet signing
    happens on the host only, and make that an item of its own. *Recommended: yes.*
 
+
+**Decided:** (the person, 2026-12-16) written up and **deferred**: the evaluation stands (the
+research attachment, the recommendation, the pilot plan, the six questions with recommendations);
+picked up after anfs-j9p7's VMs land and are tested. The questions are asked then.
