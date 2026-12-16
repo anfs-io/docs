@@ -102,7 +102,7 @@ its own `ANFS` (unchanged). On the hub:
 | `rws` | `anfsd-rws`, `admin-rws` | `ANFS` (sources bp1, bp2), `INBOX` | bp1, bp2 |
 | `lgat` | `anfsd-lgat`, `admin-lgat` | `ANFS` (sources lgat-solana, lgat-rails), `INBOX` | its VMs |
 | `cnfs` | `anfsd-cnfs`, `admin-cnfs` | `ANFS` (sources cnfs-rails), `INBOX` | its VMs |
-| `agents` | `anfsd-agents`, `admin-agents` | `AGENTS` (`agents.from.>`: every cross-owner message, the record) | none |
+| `agents` | `anfsd-agents`, `admin-agents` | `AGENTS` (`anfs.agents.from.>`: every cross-owner message, the record) | none |
 | `SYS` | `sys` (the person) | none | none (never shared over a leaf) |
 
 Exports and imports, on the hub only (`<o>` each owner):
@@ -110,19 +110,19 @@ Exports and imports, on the hub only (`<o>` each owner):
 ```
 # agents: a publish path per owner, attested by the export's accounts list; delivery per owner
 agents.exports:
-  {service: "agents.from.<o>.>",     accounts: [<o>]}          # <o> may publish only as itself
-  {stream:  "agents.from.*.<o>.>",   accounts: [<o>]}          # to <o>
-  {stream:  "agents.from.*.all.>",   accounts: [rjayroach, rws, lgat, cnfs]}   # to everyone
+  {service: "anfs.agents.from.<o>.>",     accounts: [<o>]}          # <o> may publish only as itself
+  {stream:  "anfs.agents.from.*.<o>.>",   accounts: [<o>]}          # to <o>
+  {stream:  "anfs.agents.from.*.all.>",   accounts: [rjayroach, rws, lgat, cnfs]}   # to everyone
 <o>.imports:
-  {service: {account: agents, subject: "agents.from.<o>.>"}}                # publish, PubAck back
-  {stream:  {account: agents, subject: "agents.from.*.<o>.>"},  prefix: in}  # into INBOX
-  {stream:  {account: agents, subject: "agents.from.*.all.>"},  prefix: in}
+  {service: {account: agents, subject: "anfs.agents.from.<o>.>"}}                # publish, PubAck back
+  {stream:  {account: agents, subject: "anfs.agents.from.*.<o>.>"},  prefix: in}  # into INBOX
+  {stream:  {account: agents, subject: "anfs.agents.from.*.all.>"},  prefix: in}
 ```
 
 - **Subjects**: a cross-owner message (anfs-basy's `message.sent`, or an event meant for all) is
-  published as `agents.from.<from owner>.<to owner|all>.<scope>.anfs.message.sent`, the same
+  published as `anfs.agents.from.<from owner>.<to owner|all>.<scope>.anfs.message.sent`, the same
   CloudEvent as the body. The sender's owner token is enforced by the hub (only `<o>` imports
-  `agents.from.<o>.>`): the bus's first attested identity, which anfs-m2a6's critique (H6) found
+  `anfs.agents.from.<o>.>`): the bus's first attested identity, which anfs-m2a6's critique (H6) found
   missing. A JetStream publish: the ack comes back from `AGENTS` through the service import.
   Messages within one owner stay on `anfs.<scope>.anfs.message.sent` (anfs-basy, unchanged).
 - **Delivery**: `AGENTS` stores it; the stream export copies it into each recipient account as
@@ -174,7 +174,7 @@ JWT (`nats auth`/nsc, an operator, a resolver) when an owner gets its own admin 
   the event into `.bus.jsonl` and noting the attested sender owner (the subject's `<from>` token)
   beside the envelope's claims.
 - The shipper or `anfs msg send` (anfs-basy step 1): a message whose `to` is another owner's host
-  is published on `agents.from.<me>.<owner>.…` (owner of a host: from the hub's leaf list, which
+  is published on `anfs.agents.from.<me>.<owner>.…` (owner of a host: from the hub's leaf list, which
   `link.env` carries); `anfs msg ls` shows `delivered` when the ack came from `AGENTS`.
 - `anfs bus status`: rows per account (`ANFS`, `INBOX`, `AGENTS`).
 
@@ -224,7 +224,7 @@ is not on the tailnet), stopped and deleted after. The live bus (47222, 7422) is
 | F1 | A leaf bound to account `rws` is isolated | mbp2 scratch hub: accounts `rjayroach`, `rws`; leaf user `s1` with `account: rws`. Sapphire scratch leaf (`$G`, domain `s1`). Sapphire: `nats pub anfs.x hi`; mbp2: `nats sub '>'` as a `rjayroach` user and as an `rws` user | `rjayroach` sees it, or `rws` does not |
 | F2 | Per-account domain sourcing | mbp2: as `anfsd-rws`, `stream add ANFS --source` with external API `$JS.s1.API`; Sapphire: publish 100 into its own `ANFS` | the hub's `rws` `ANFS` does not reach 100; or the same from a `rjayroach` user succeeds |
 | F3 | `$G`'s store moves to a named account | scratch: stream with 1000 msgs and a durable in `$G`; stop; add accounts; `mv jetstream/\$G jetstream/rjayroach`; start | stream, messages or the durable's ack floor are not there |
-| F4 | A JetStream publish across a service import returns its ack, over the leaf | hub: `agents` exports service `agents.from.rws.>` to `rws`, `AGENTS` stream; Sapphire leaf (bound to `rws`): `nats req agents.from.rws.lgat.x '{}'` | no PubAck (no responders, timeout) |
+| F4 | A JetStream publish across a service import returns its ack, over the leaf | hub: `agents` exports service `anfs.agents.from.rws.>` to `rws`, `AGENTS` stream; Sapphire leaf (bound to `rws`): `nats req agents.from.rws.lgat.x '{}'` | no PubAck (no responders, timeout) |
 | F5 | Only the owner may publish as itself | same: `nats req agents.from.lgat.rws.x '{}'` from the `rws` leaf | it is stored in `AGENTS` |
 | F6 | Delivery copies into the recipient's `INBOX` and nobody else's | after F4: `stream info INBOX` in `lgat` (1), in `rjayroach` (0); an `all` message: 1 in each | counts differ |
 | F7 | A leaf cannot reach another account's JetStream | Sapphire leaf (`rws`): `nats --js-domain mbp2s stream info ANFS` lists `rws`'s, never `rjayroach`'s; `$SYS` requests denied | it sees `rjayroach`'s stream or `$SYS` |
@@ -275,3 +275,5 @@ account design is wrong.
   leaf link is on the LAN (172.31.3.10), Sapphire is not in the tailnet, no node is tagged
   although rjayroach's config.yml says `tag:server`. Once the hub has a second account, `$G` loses
   JetStream, so the hub's own stream must move (F3). No code, no config, no tailnet change.
+- 2026-12-16: the cross-owner prefix is now `anfs.agents.from.>` (was `agents.from.>`), keeping
+  `agents.>` free for Synadia's NATS Agent Protocol (anfs-3cvx, decided).
