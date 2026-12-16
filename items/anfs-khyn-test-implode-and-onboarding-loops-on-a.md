@@ -160,3 +160,10 @@ Was needed from the person: the go to push anfs-dev main (bf0addb) and to run th
 - 2026-12-16, **Decided:** (the person) there is no magic `user` alias. A user source's alias is its
   name (e.g. `rjayroach`), at onboarding and going forward, so a second source in user.yml stays
   unique. An upgrade from the old shape renames `user` to the source's name by itself.
+- 2026-12-16, **the decision implemented** (anfs-xyil; core c9f94a5, stack 6f34edd, anfs-dev
+  9c57050, not pushed): no `user` alias anywhere; install.sh --repo (and `--as`) and `anfs src
+  update` rename an old host's `user` source to its name through `anfs src rename`, one line,
+  unattended. That clears run 6's orphaned user/* (user/anfs's anfs.conf and user.list, user/hello:
+  install.sh's reinstall of lcuser/anfs drops the stale links). stack/op and the pre-psm skill dirs
+  are still open (anfs-xyil's log says what would clean each). Rerun:
+  `packages/dev/tests/lifecycle --local upgrade` (sources unpushed).
