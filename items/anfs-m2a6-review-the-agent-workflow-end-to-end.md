@@ -155,6 +155,13 @@ can run beside S3.
 
 **Decided:** (the person, 2026-12-16) 1: P0 now: S0-S4 go ahead of pmm and the VMs; chorus at the
 top of the roadmap.
+**Decided:** (the person, 2026-12-16, in discussion) one first mate per space; a session leads at
+most one space. The gate is on **writes** in a space (reading any space is always fine). Crew
+acting for a first mate (its subagents; another host's session asked over the bus) may write. A
+session asked to work in another space restarts there (or hands the work to that space's first
+mate), rather than cd-ing mid-session.
+**Decided:** (the person, 2026-12-16) chorus starts **strict** (refuses another space's writes);
+loosen only where real friction shows, as the Touch-ID pushes showed today.
 The one queue (2, 3), who owns what (4, 5) and roles (8, 9) are to be **discussed** back and forth
 with the person, not answered as options.
 
