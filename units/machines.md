@@ -109,6 +109,8 @@ project networks); cloud-init; agents driving machines; `space.yml` `containers:
 - [anfs-f73n](../items/anfs-f73n-pmm-a-guest-paused-on-io-error-host-disk.md) bug, draft: pmm: a guest paused on io-error (host disk full) hangs provision and ssh silently
 - [anfs-j9p7](../items/anfs-j9p7-a-vm-per-organization-stack-ships-images.md) plan, draft: A VM per organization: stack ships images, an organization's source ships machines
 - [anfs-pib0](../items/anfs-pib0-an-image-per-stack-the-anfs-step-s-build.md) idea, draft: an image per stack: the anfs step's build key follows its packages, not every source's commit
+- [anfs-rqum](../items/anfs-rqum-anfs-dev-anfs-hooks-read-the-sources-via.md) task, draft: anfs-dev anfs-hooks: read the sources via anfs src list --json, not the .list files
+- [anfs-t01n](../items/anfs-t01n-stack-git-onboard-publish-set-the-user.md) task, draft: stack/git onboard publish: set the user entry's url in user.yml, not awk on user.list
 - [anfs-xe2c](../items/anfs-xe2c-sources-as-yaml-every-source-cloned-only.md) plan, draft: Sources as YAML: every source cloned, only the active ones installed
 - [anfs-xvox](../items/anfs-xvox-dev-vms-that-know-the-project.md) idea, draft: Dev VMs that know the project: credentials carried in, tooling detected
 - [anfs-kwfi](../items/anfs-kwfi-machine-files.md) plan, done: machine files
