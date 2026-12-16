@@ -27,6 +27,7 @@ upgrade` themselves; `ppm upgrade` now brings it up to date.
 - [anfs-46ip](../items/anfs-46ip-herdr-s-upgrade-check-could-say-it-is.md) idea, draft: herdr's upgrade_check could say it is current
 - [anfs-pwpn](../items/anfs-pwpn-anfs-ui-a-software-kind.md) idea, draft: anfs-ui: a Software kind
 - [anfs-xbm2](../items/anfs-xbm2-runner-bats-bare-check-fails-on-main.md) bug, draft: runner.bats' bare `!` check fails on main
+- [anfs-3p0x](../items/anfs-3p0x-anfs-src-rename-renaming-a-source-leaves.md) idea, draft: anfs src rename: renaming a source leaves its packages' links and ppm records behind
 - [anfs-5s1n](../items/anfs-5s1n-evaluate-chezmoi-as-the-dotfile-engine.md) plan, draft: Evaluate chezmoi as the dotfile engine ppm wraps
 - [anfs-pf70](../items/anfs-pf70-ppm-upgrade-wants-json-for-anfsd.md) task, done: ppm upgrade wants --json for anfsd
 - [anfs-imju](../items/anfs-imju-upgrade.md) plan, done: ppm upgrade
