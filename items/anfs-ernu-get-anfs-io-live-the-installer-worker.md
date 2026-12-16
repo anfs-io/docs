@@ -8,6 +8,7 @@ unit: website
 after: [anfs-yctw]
 created: 2026-12-16
 generated: {by: claude-code, at: "2026-12-16T08:21:48+08:00"}
+needs: person
 ---
 
 # get.anfs.io live: the installer Worker deployed, a released version by default

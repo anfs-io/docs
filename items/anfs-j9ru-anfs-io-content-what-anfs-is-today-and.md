@@ -7,6 +7,7 @@ state: ready
 unit: website
 created: 2026-12-16
 generated: {by: claude-code, at: "2026-12-16T08:21:50+08:00"}
+needs: person
 ---
 
 # anfs.io content: what anfs is today, and how to install it

@@ -8,6 +8,7 @@ unit: website
 after: [anfs-yctw]
 created: 2026-12-16
 generated: {by: claude-code, at: "2026-12-16T08:21:49+08:00"}
+needs: person
 ---
 
 # Host anfs.io: the Astro site on Cloudflare, deployed on merge
