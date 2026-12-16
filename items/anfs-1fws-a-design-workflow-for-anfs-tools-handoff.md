@@ -3,9 +3,8 @@ type: item
 id: anfs-1fws
 title: "A design workflow for ANFS: tools, handoff and chorus"
 kind: idea
-state: draft
+state: ready
 unit: design
-needs: person
 created: 2026-12-16
 tags: [design]
 generated: {by: claude-code, at: "2026-12-16T09:33:21+08:00"}
@@ -174,7 +173,21 @@ tokens, kit, attachments and checks stay.
 4. **Spread**: the same workflow for cnfs's appwork (Rails, ruby_ui) and anfs.io (Astro); the brand
    (anfs-jkim) sets tokens through the same files.
 
-## Needs the person
+## Decisions
+
+**Decided:** (the person, 2026-12-16) 1: commit to the handoff layer; tools are replaceable.
+**Decided:** (the person, 2026-12-16) 2 and 4: **Penpot first**, not Stitch: the self-hosted open
+canvas is the tool the person learns now, so the pilot runs through it (phase 3's Penpot container
+moves ahead of the pilot); Stitch and Claude Design stay optional for quick exploration. 3 (Stitch's
+MCP key) is moot for now.
+**Decided:** (the person, 2026-12-16) 6: mockups committed, as recommended.
+**Decided:** (the person, 2026-12-16) 11: the references as suggested (Linear, Plane, GitHub
+Projects, Vercel's dashboard); the person does not assess them further.
+The others (5, 7, 8, 9, 10, 12) stand as recommended, per this item's rule. Note for 10: anfs-6vcb
+was built meanwhile (sortable table, optional grouping, breadcrumbs), so the pilot takes the
+Items list as it is now, its look open.
+
+## Needs the person (answered 2026-12-16)
 
 Reply with the numbers you change; the rest stand as recommended.
 
