@@ -180,8 +180,53 @@ delegation idea. cnfs and lgat are trees and fit as they are.
 its own lead, sharing one backlog: a useful case.
 **Decided:** (the person, 2026-12-16) the stanza names its docs by **wsm repository id**
 (`docs: anfs-dev/docs`), never a relative path.
+**Decided:** (the person, 2026-12-16) work is tied to **repos**, never to a space or an agent: a
+unit names the repos it concerns by identity (the remote URL, resolved by wsm to wherever it is
+cloned), items inherit their unit's; the lead of a piece of work is **derived** (the repo's space
+now, then the nearest stanza). A stanza names its docs the same way (by URL, not a wsm id, which
+moves with the space). "Worth testing, not yet solid": names, even remote URLs, can change.
 The one queue (2, 3), who owns what (4, 5) and roles (8, 9) are to be **discussed** back and forth
 with the person, not answered as options.
+
+## The design as discussed (2026-12-16)
+
+The person's discussion replaced parts of section 4. As it stands, to be tested:
+
+1. **Spaces only.** One concept: a directory with a `space.yml`, at any depth. Organizations
+   (ANFS, CNFS, LGAT), projects and products are what a person calls a space. chorus's
+   "project" becomes "a space's backlog" in its terms (a rename).
+2. **chorus at the user scope; a space opts in** with a `chorus:` stanza in its `space.yml`:
+   `strict` and `docs` (the backlog repo, by remote URL). No stanza anywhere above: unmanaged,
+   left alone.
+3. **Leads.** The nearest `chorus:` stanza up the tree decides: a stanza's space has a lead, which
+   leads its subtree; a space below with its own stanza carves out its subtree. anfs keeps two
+   roots (anfs-dev, anfs-admin), each with its lead, sharing one backlog.
+4. **One lead per space group; a session holds at most one lead lease.** At start the lead works
+   out (through wsm, one place) the spaces it covers and records itself on the bus: a JetStream
+   key-value entry per space (space → lead: host, harness, session), claimed only-if-empty (so
+   exclusive across hosts), kept by the lease's heartbeat, expiring with it; recomputed when
+   spaces change.
+5. **Strict mode first** (the default): the gate is on **writes** in a managed space; only its
+   lead and the lead's crew may write (its subagents; another host's session acting on the
+   lead's message). Work for another space: restart there, or hand it to that space's lead over
+   the bus. Reading any space is always fine. Loosen where real friction shows.
+6. **Work is tied to repos.** A unit names its repos by remote URL; items inherit; the lead of an
+   item is derived (repo → its space now → nearest stanza). Moving a repo between spaces moves
+   its work to the new lead with no docs edit. Units with no repo belong to the lead of the
+   docs repo's space.
+7. **The bus is how agents talk**: messages to a space reach its lead wherever it runs (anfs-basy,
+   amended: addressed to a space); a bug another space's agent hits is one message to the
+   owning space's lead, which triages. Remote Control is a fallback.
+8. **What needs the person:** development decisions (now: in chat with the lead, recorded as
+   `**Decided:**` lines; the items are the backend, chat, the ui and the terminal are views) and,
+   later, an operations lane (alerts from events). The lead keeps crew traffic apart from the
+   person's decisions.
+9. **Harnesses: every harness package in stack** (claude, opencode, pi, antigravity, hermes), each
+   through an adapter to one contract (brief, write gate, report to the bus, lease), in
+   capability levels: hooks; no hooks (git pre-commit and the brief); driven from outside (herdr).
+
+Still open: who owns what between chorus and anfsd (4, 5); the operations lane; approvals and
+credentials (pushes, Touch ID; parked); the ui's map.
 
 ## 6. Questions for the person
 
