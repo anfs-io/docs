@@ -249,3 +249,14 @@ S7 anfs-n9lr, re-pointed), with `after:` in that order; amend decisions 12, 13, 
     in the space (reads always fine); crew acting for a first mate (subagents; another host's
     session asked over the bus) may write; a restart rather than a cd (the harness loads its
     instructions at start); cross-space cleanup like this session's on anfs-admin/website.
+  - **Naming** (the person): not "first mate" (Firstmate's term, borrowed; a collision). Candidates:
+    owner, foreman (workers), the current coordinator. Weighed: **lead** (plain, no collision;
+    the recommendation), foreman (the Ruby gem `foreman`, Red Hat's Foreman), owner (a person,
+    CODEOWNERS), conductor (the Conductor app for parallel Claude Code agents). "First mate" in the
+    notes and decisions above means whatever the person picks.
+  - **Harnesses: open-ended** (the person): not Claude Code, OpenCode and Pi only; Antigravity
+    (agy) soon, and others. Any harness through an adapter package (`meta.agent`), one contract
+    chorus defines (brief, write gate, report to the bus, wake, lease), in capability levels:
+    hooks (refuse before a write), no hooks (git's pre-commit and the brief), driven from outside
+    (herdr as the cockpit, carrying the lease and the bus link for any harness). Touch ID and the
+    push approvals: not critical now; chorus and the bus first.
