@@ -4,6 +4,7 @@ id: anfs-z2pw
 title: "ppm's order for a layered name both named and depended on"
 kind: idea
 state: draft
+unit: ppm
 tags: [toolkit]
 created: 2026-12-13
 ---
