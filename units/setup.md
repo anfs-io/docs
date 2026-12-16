@@ -128,4 +128,5 @@ chorus stack").
 - [anfs-reya](../items/anfs-reya-install-sources.md) plan, done: install.sh --sources
 - [anfs-7otf](../items/anfs-7otf-links-the-sources-it-would-clone-from-a.md) task, done: `install.sh --sources DIR` links the sources it would clone from `DIR/<alias>`; a source whose…
 - [anfs-mzgt](../items/anfs-mzgt-pcm-anfs-tests-failing-on-main-before.md) bug, done: pcm/anfs tests failing on main before machines/03
+- [anfs-d29d](../items/anfs-d29d-no-sudo-anfs-install-system-exit-69.md) bug, done: no-sudo anfs install system: exit 69, misleading; exit 77 and the sudo ask must reach install.sh
 <!-- /chorus:items -->
