@@ -226,3 +226,11 @@ option (a tracker doc shipped with the chorus skill; `chorus list --frontier`), 
 listed above into FORMAT.md; the one-off import of the MacBook Air's docs when that Mac is on.
 The vault note holding a seed phrase stays (unused wallet, the person's call), now with a warning
 callout; no import ever reads it.
+
+**Log:** 2026-12-16, the person: the LGAT Wayfinder run is on the MacBook Air, most likely the
+current form (`.scratch/<effort>/map.md` plus `.scratch/<effort>/issues/NN-<slug>.md`). Plan:
+when the person is at the Air (a Remote Control session there), a read-only search, then commit
+and push it with the LGAT docs and pull into the LGAT VM (anfs-j9p7) to continue there. Before
+continuing: install wayfinder's siblings (grilling, domain-modeling, research, prototype) in
+lgat/spikes; check `.scratch/` is not gitignored; never commit the iCloud vault note holding a
+seed phrase. The person reviews the LGAT docs manually first.
