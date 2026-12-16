@@ -157,3 +157,6 @@ Was needed from the person: the go to push anfs-dev main (bf0addb) and to run th
   (rename the old alias, clear gone records whose files nobody else owns, move pre-psm skill
   dirs), or keep them as the person's manual steps that the test performs (recommended:
   automatic, since bp1-style upgrades run unattended). anfs-lc-upgrade kept, stopped.
+- 2026-12-16, **Decided:** (the person) there is no magic `user` alias. A user source's alias is its
+  name (e.g. `rjayroach`), at onboarding and going forward, so a second source in user.yml stays
+  unique. An upgrade from the old shape renames `user` to the source's name by itself.
