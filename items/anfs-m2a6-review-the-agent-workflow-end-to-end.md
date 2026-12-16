@@ -228,6 +228,28 @@ The person's discussion replaced parts of section 4. As it stands, to be tested:
 Still open: who owns what between chorus and anfsd (4, 5); the operations lane; approvals and
 credentials (pushes, Touch ID; parked); the ui's map.
 
+## After the critique (2026-12-16): build now, later
+
+The adversarial critique (attachment `.critique.md`) found the ambitious parts fragile: a write
+gate that sees few real writes (hooks see editor tools, not shell or git), exclusivity across
+hosts that the hub/leaf bus cannot give, leads derived from repo URLs that hosts disagree on,
+strict contradicting a shared backlog, crew that can only be claimed. The person's read: the
+design grew faster than the need ("we're trying to write some code"); the bus is still the
+long-term bet (agents reacting to events, backplanes), made sturdy by carrying real traffic, not
+by design up front; no Jenga tower of assumptions. Proposed (the person to confirm when fresh):
+
+**Build now**, small pieces each useful alone, aimed at the four pains:
+1. Push approvals and Touch ID (the policy per space; the credentials fix).
+2. One "waiting on you" view (items needing the person, approvals, from every host).
+3. A lead per space by the nearest `chorus:` stanza, with today's per-host lease; the hub
+   shows who leads what and flags two holders (no cross-host claim).
+4. Bug reports between spaces as plain bus messages (an id and a title) to a space's lead.
+
+**Later**, written down, built when a real problem asks: the strict gate (first warn-and-log,
+at git rather than edit hooks; backlog repos never gated); exclusivity across hosts; work tied
+to repos and derived leads (meanwhile a unit may name its `lead:` space); the "project" →
+space rename; crew verification.
+
 ## 6. Questions for the person
 
 1. **P0 now, on the two Macs?** a) yes, S0-S4 ahead of pmm and the VMs; b) after the main tools.
