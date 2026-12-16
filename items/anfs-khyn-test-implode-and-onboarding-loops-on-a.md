@@ -113,3 +113,17 @@ Was needed from the person: the go to push anfs-dev main (bf0addb) and to run th
   and its parent, which fails because `systemctl --user enable` made `default.target.wants`/
   `sockets.target.wants` inside it and disable leaves them empty; rmdir the wants dir first.
   The anfs.env layering and pcm validation checks stay (another session's).
+- 2026-12-16, **run 4's core findings fixed** (core main 1b2dae6, not pushed). anfs.env with
+  no link after a fresh onboard (anfs-ymo3, ppm 0.13.4, 884e3c9): reproduced off-VM with the real
+  install.sh --repo + anfs install system; the root cause was ppm's shared skip list when the
+  system stack installs core/anfs before lcuser/anfs in one run (core/podman's bare `anfs` adds
+  the higher layer after): the lower layer's skip of lcuser's link made lcuser skip its own file,
+  its tracker lost it and the stale-link cleanup removed it. Upgrade's pcm validation of core/ui
+  before core/nats (anfs-cs1r, pcm 0.16.2, 7c70278): a missing allowed mount is a warning while a
+  package of depends: is not installed. Empty `~/.config/systemd/user/*.target.wants` left after
+  implode (anfs 0.39.2, 3576381): unit removal prunes empty .wants/.requires dirs, then the unit
+  dir (anfs_unit_dir_prune; listener.bats, service.bats). Linger's line (anfs-bfq9, 1e0730f,
+  1b2dae6). Tests: install-repo-layer.bats (new), layered-deps, backup, manifest, move, plan,
+  check, records, dirs, install-sources, pcm packages/validate/up, listener, service, messages,
+  upgrade, nats. Pre-existing on main, not touched: settings.bats (ANFS_LOCK_WHY, PMM_REMOTE_*
+  undocumented), anfsd.bats 1-6 on this Mac.
