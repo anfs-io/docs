@@ -3,10 +3,10 @@ type: item
 id: anfs-5s1n
 title: "Evaluate chezmoi as the dotfile engine ppm wraps"
 kind: plan
-state: draft
+state: done
 unit: ppm
-needs: person
 created: 2026-12-16
+closed: 2026-12-16
 generated: {by: claude-code, at: "2026-12-16T16:37:10+08:00"}
 ---
 
@@ -67,7 +67,7 @@ and removing a layer then re-applying leaves no stale link. Expected to fail on 
 `~/.local/lib/anfs/` unless emitted as `symlink_`, which is the finding that chezmoi then adds
 nothing over link.sh. About an hour; nothing on the host.
 
-**Needs the person:**
+Questions (answered below):
 
 1. The verdict: don't adopt chezmoi as the engine, keep link.sh? Recommendation: yes, and close
    this item (`state: done`), with lens 3 of units/audit.md answered for ppm's dotfiles.
@@ -79,3 +79,14 @@ nothing over link.sh. About an hour; nothing on the host.
 4. Is there a file today that must differ per host and that `platforms:`, `<tool>.local.env`, the
    `90-local` band or an org's source cannot express? Recommendation: no until one is named; then
    `templates:` in ppm, its renderer chosen then.
+
+**Decided:** (the person, 2026-12-16) all four recommendations: chezmoi is not adopted as ppm's
+engine, link.sh stays (lens 3 of units/audit.md answered for ppm's dotfiles); no spike; ideas 1
+and 2 opened as anfs-d7ro and anfs-f1sx; per-host templates only when a file needs one, its renderer chosen
+then.
+
+## Log
+
+### 2026-12-16
+
+- state: draft → done (claude-code)
