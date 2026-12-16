@@ -189,3 +189,8 @@ Was needed from the person: the go to push anfs-dev main (bf0addb) and to run th
   ~/.local/state/mise/tracked-configs/<hash>: mise's own state, now an info row (lc_dangling,
   anfs-dev d4aa6e6, dev 0.2.1, lifecycle.bats 26/26). Rerun:
   `packages/dev/tests/lifecycle --local onboard upgrade`.
+- 2026-12-17, **run 9** (sapphire-main, core d589071, dev 0.2.1): 112 pass, **1 fail**, 14 info, ~11 min.
+  onboard, reinstall, remote **PASS**; upgrade: every anfs check passes, the rename too. The one
+  fail was the script's: its backup (`cp -a ~/.config/anfs`) kept the old links, which the
+  upgrade left dangling. Fixed: `cp -aL` (anfs-dev 0c6aee6, dev 0.2.2). Next: run 10 should be
+  the first fully green one.
