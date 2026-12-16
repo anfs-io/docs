@@ -162,6 +162,16 @@ session asked to work in another space restarts there (or hands the work to that
 mate), rather than cd-ing mid-session.
 **Decided:** (the person, 2026-12-16) chorus starts **strict** (refuses another space's writes);
 loosen only where real friction shows, as the Touch-ID pushes showed today.
+**Decided:** (the person, 2026-12-16) the role is called **lead** (not first mate: Firstmate's
+term; not coordinator). "First mate" in the notes below means lead.
+**Decided:** (the person, 2026-12-16) the harnesses chorus supports are **every harness package in
+stack** (today: claude, opencode, pi, antigravity, hermes), not a fixed list: a new one is its
+package and adapter.
+**Decided:** (the person, 2026-12-16) chorus is installed at the user scope; **a space opts in**,
+which gives it a lead and the rest. Where the opt-in is written is open (proposed: a `chorus:`
+stanza in `space.yml` saying managed, strict and which backlog; `chorus.yml` stays in the docs
+repo describing the backlog; spaces and backlogs are not one-to-one, e.g. anfs-admin's work in
+anfs-dev/docs).
 The one queue (2, 3), who owns what (4, 5) and roles (8, 9) are to be **discussed** back and forth
 with the person, not answered as options.
 
