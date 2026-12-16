@@ -151,6 +151,13 @@ talking to a session directly, and as a fallback when a host has no bus link.
 S1 and S2 are the person's daily experience; S3 removes Remote Control from the normal path. S4
 can run beside S3.
 
+## Decisions
+
+**Decided:** (the person, 2026-12-16) 1: P0 now: S0-S4 go ahead of pmm and the VMs; chorus at the
+top of the roadmap.
+The one queue (2, 3), who owns what (4, 5) and roles (8, 9) are to be **discussed** back and forth
+with the person, not answered as options.
+
 ## 6. Questions for the person
 
 1. **P0 now, on the two Macs?** a) yes, S0-S4 ahead of pmm and the VMs; b) after the main tools.
