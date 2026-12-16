@@ -3,9 +3,10 @@ type: item
 id: anfs-i1rk
 title: "anfs-ui: pagination with pagy"
 kind: plan
-state: ready
+state: done
 unit: toolkit-api
 created: 2026-12-16
+closed: 2026-12-16
 generated: {by: claude-code, at: "2026-12-16T08:43:56+08:00"}
 ---
 
@@ -26,6 +27,7 @@ generated: {by: claude-code, at: "2026-12-16T08:43:56+08:00"}
 
 ### 2026-12-16
 
+- state: ready → done (claude-code)
 - Built (claude-code), in one slice per repo:
   - core 0f79d46, core/ui 0.11.0: pagy 43.8.9 (`Pagy::Method` on a module, `pagy(:offset, rows, request: {base_url:, path:, params:}, limit: 50, client_limit: 200, page_key: "page", limit_key: "per", querify:)`; the series through `data_hash(data_keys: [:series])`, links through `page_url`), `Anfs::Pager` and `Views::Pager` on ruby_ui's Pagination. Paged: every kind's page, Events (the in-memory log now keeps 500), Commands (200). A kind's filter and Show all became the server's (applied before the paging: each word in a row's text or its tokens); typing hides the page's rows at once and fetches the page again after 300 ms (a Turbo morph, the field keeps the focus); the count and Show all are the server's. The event stream renders the page it was opened with (the layout puts `q all page per` on its address; its id names the query so a morph reconnects it), and a row's action answers with its page (`back=`). Sorting by a header sorts the page shown.
   - stack 2d0d4c5, chorus 0.17.0 (after main's 0.16.0): the Items list paged as the spec says; `per` kept by the filters' links and the bar's form; the history (done this week, the link to all) after the last page.
