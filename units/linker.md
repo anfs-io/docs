@@ -255,6 +255,7 @@ So:
 - [anfs-vyne](../items/anfs-vyne-owned-files.md) plan, ready: `anfs owner`, `anfs mv`, `anfs status`
 - [anfs-0a2f](../items/anfs-0a2f-our-own-linker-instead-of-gnu-stow-per.md) task, draft: Our own linker instead of GNU stow; per-platform files under `stow:`; `anfs mv`
 - [anfs-d31t](../items/anfs-d31t-anfs-dev-after-linker-02.md) task, draft: anfs-dev after linker/02
+- [anfs-e5o4](../items/anfs-e5o4-partly-done.md) idea, draft: Partly done
 - [anfs-r88t](../items/anfs-r88t-link-library.md) plan, done: `lib/anfs/link.sh`, and stow out of ppm, wsm and the bootstrap
 - [anfs-iy80](../items/anfs-iy80-links-and-files.md) plan, done: `links:`, `files:` and `platforms:`: one vocabulary in `package.yml` and `space.yml`
 - [anfs-mxxo](../items/anfs-mxxo-move.md) plan, done: `move`: a resource to another source, with its history
