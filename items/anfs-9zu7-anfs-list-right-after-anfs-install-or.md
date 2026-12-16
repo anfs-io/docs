@@ -3,9 +3,10 @@ type: item
 id: anfs-9zu7
 title: "anfs list right after anfs install or implode misses a source's rows until later"
 kind: bug
-state: ready
+state: dropped
 unit: stacks
 created: 2026-12-16
+closed: 2026-12-16
 generated: {by: claude-code, at: "2026-12-16T20:14:43+08:00"}
 ---
 
@@ -21,6 +22,7 @@ registry cache that install and implode do not invalidate.
 
 ### 2026-12-16
 
+- state: ready → dropped (claude-code)
 Not fixed: no such cache in core (f84ad45..3b39a7d). `anfs list` (stack_list) reads the lists,
 each source's `stacks/` and the records under `~/.local/state/anfs/stacks` fresh on every run;
 the only list cache, `~/.cache/anfs/lists/<tool>/<command>.tsv`, is completion's: `anfs list`
@@ -31,3 +33,10 @@ still running when the check ran, or user.yml did not list lcuser (with anfs-ymo
 Off-VM in a temp HOME the list shows lcuser at once. **Needs:** the run's own output of that step
 (the check's `anfs list`, and the `anfs install lc-base` step's end time and exit) from Sapphire's
 `$out`, then a cause.
+
+### 2026-12-16 (run 4)
+
+Cause found: not anfs's. The lifecycle check ran `anfs list | grep -Eq "^lcuser/lc-base…"` under
+the guest PREAMBLE's `set -o pipefail`; grep -q exits at the match, `anfs list` dies of SIGPIPE
+(141), and the pipeline fails though the row was there. Fixed in the script (anfs-dev 7d5c16e,
+dev 0.1.31: capture, then grep the string; anfs-khyn). Dropped.
