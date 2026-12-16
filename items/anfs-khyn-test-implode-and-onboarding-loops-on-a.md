@@ -167,3 +167,14 @@ Was needed from the person: the go to push anfs-dev main (bf0addb) and to run th
   install.sh's reinstall of lcuser/anfs drops the stale links). stack/op and the pre-psm skill dirs
   are still open (anfs-xyil's log says what would clean each). Rerun:
   `packages/dev/tests/lifecycle --local upgrade` (sources unpushed).
+- 2026-12-17, **run 7** (onboard and reinstall PASS; the `user` alias rename works on upgrade):
+  what was left of it fixed, not rerun, not pushed. The old host's leftovers (anfs-k1hm, core
+  7cc425a): `ppm upgrade` and install.sh's rerun clear a gone package's links into its old path
+  and its tracker (stack/op), and link a pre-psm skill dir that is a copy of a source's skill
+  (any version in its history), naming one that is not. The remote loop's person step: apt-get
+  install exit 100, the guest's unattended-upgrades held the dpkg lock; every root apt-get step of
+  the script is `LC_APT_GET` (`apt-get -o DPkg::Lock::Timeout=600`; the script has no other apt or
+  dpkg call but a read-only dpkg-query), lifecycle.bats 25/25 with a test that none is left
+  (anfs-dev 90cb50a, dev 0.1.34). **For core:** ppm's own apt-get (platform.sh's system
+  packages, upgrade.sh's --system) does not wait for the lock either: a fresh Debian host running
+  install.sh meets the same exit 100. Rerun: `packages/dev/tests/lifecycle --local upgrade remote`.
