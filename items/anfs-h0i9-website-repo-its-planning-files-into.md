@@ -3,9 +3,10 @@ type: item
 id: anfs-h0i9
 title: "website repo: its planning files into chorus"
 kind: plan
-state: ready
+state: done
 unit: website
 created: 2026-12-16
+closed: 2026-12-16
 generated: {by: claude-code, at: "2026-12-16T08:21:50+08:00"}
 ---
 
@@ -18,6 +19,10 @@ anfs-io/website keeps its own plans (`docs/foundation/plan-01..04`, `docs/state.
 Done when website has no planning files and `chorus list --unit website` is the whole picture.
 
 ## Log
+
+### 2026-12-16
+
+- state: ready → done (claude-code)
 
 - 2026-12-16: the foundation plans, state, log and backlog moved to units/website.foundation-log.md; the backlog's live entries are ideas in unit website.
 - 2026-12-16: website@ce86cfa removes docs/ and points AGENTS.md (CLAUDE.md: @AGENTS.md) at unit website. Done.
