@@ -178,3 +178,14 @@ Was needed from the person: the go to push anfs-dev main (bf0addb) and to run th
   (anfs-dev 90cb50a, dev 0.1.34). **For core:** ppm's own apt-get (platform.sh's system
   packages, upgrade.sh's --system) does not wait for the lock either: a fresh Debian host running
   install.sh meets the same exit 100. Rerun: `packages/dev/tests/lifecycle --local upgrade remote`.
+- 2026-12-17, **run 8 fixed** (core 7cc425a, dev 0.1.34; reinstall and remote PASS, the rename and
+  k1hm's cleanups work), not rerun, not pushed. (1) onboard's install.sh exit 69 "psm is still not
+  installed": no regression of k1hm, ppm's batched apt-get met a fresh guest's dpkg lock and failed
+  the whole run; anfs-hwm1 (core ec145fe: ppm waits 600 s for the lock, anfs names the failed
+  package). (2) upgrade's "lc-base installed" exit 1: no pipe race (nothing early-exits on a pipe),
+  lcuser/lc-base partial: its record kept stack/op, which k1hm's tidy now clears; a package a
+  stack dropped leaves the record once not installed (core d589071, anfs 0.41.2, stacks.bats
+  46/46); the check prints anfs list's exit and lc-base's row. (3) "no dangling link" flagged
+  ~/.local/state/mise/tracked-configs/<hash>: mise's own state, now an info row (lc_dangling,
+  anfs-dev d4aa6e6, dev 0.2.1, lifecycle.bats 26/26). Rerun:
+  `packages/dev/tests/lifecycle --local onboard upgrade`.
