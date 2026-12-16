@@ -1,7 +1,7 @@
 ---
 type: item
 id: anfs-e5o4
-title: "Partly done"
+title: "iso's catalog lookup onto the source library (blocked: anfs_find matches directories, iso needs entries)"
 kind: idea
 state: draft
 unit: linker
