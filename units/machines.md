@@ -106,6 +106,7 @@ project networks); cloud-init; agents driving machines; `space.yml` `containers:
 - [anfs-p53b](../items/anfs-p53b-pmm-after-machines-09.md) task, draft: pmm, after machines/09
 - [anfs-v6r5](../items/anfs-v6r5-machines-09-s-macos-half-user-data-on.md) idea, draft: machines/09's macOS half: user_data on tart machines
 - [anfs-f73n](../items/anfs-f73n-pmm-a-guest-paused-on-io-error-host-disk.md) bug, draft: pmm: a guest paused on io-error (host disk full) hangs provision and ssh silently
+- [anfs-pib0](../items/anfs-pib0-an-image-per-stack-the-anfs-step-s-build.md) idea, draft: an image per stack: the anfs step's build key follows its packages, not every source's commit
 - [anfs-xvox](../items/anfs-xvox-dev-vms-that-know-the-project.md) idea, draft: Dev VMs that know the project: credentials carried in, tooling detected
 - [anfs-kwfi](../items/anfs-kwfi-machine-files.md) plan, done: machine files
 - [anfs-sx8k](../items/anfs-sx8k-cli-parity.md) plan, done: pcm and pmm: the commands they share
