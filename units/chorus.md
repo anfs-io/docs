@@ -289,6 +289,7 @@ Later, not planned (decision 17): orchestrators, other sources.
 - [anfs-j0ud](../items/anfs-j0ud-chorus-report-what-is-left.md) task, draft: chorus report: what is left
 - [anfs-ng2d](../items/anfs-ng2d-core-agents-md-s-development-section.md) task, draft: core AGENTS.md's Development section still describes chorus format 1 (plan.md, log.md)
 - [anfs-z66h](../items/anfs-z66h-chorus-import-gh-issue-an-issue-filed.md) idea, draft: chorus import gh <issue>: an issue filed with the forms becomes an item (issue:)
+- [anfs-01el](../items/anfs-01el-chorus-list-an-updated-date-the-item.md) idea, draft: chorus list: an updated date (the item file's last commit), for the ui's Updated column
 - [anfs-8qa9](../items/anfs-8qa9-what-to-take-from-swamp-club-evaluated.md) idea, draft: What to take from swamp-club (evaluated 2026-12-16)
 - [anfs-kk68](../items/anfs-kk68-wayfinder-matt-pocock-s-skills-and.md) idea, draft: Wayfinder (Matt Pocock's skills) and chorus: integrate, take inspiration, import
 - [anfs-ko1r](../items/anfs-ko1r-guard.md) plan, done: the guard: chorus knows its projects, and an agent is told before it changes one
