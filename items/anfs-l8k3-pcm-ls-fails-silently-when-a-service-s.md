@@ -3,9 +3,10 @@ type: item
 id: anfs-l8k3
 title: "pcm ls fails silently when a service's definition is in an inactive source"
 kind: bug
-state: ready
+state: done
 unit: config
 created: 2026-12-16
+closed: 2026-12-16
 generated: {by: claude-code, at: "2026-12-16T16:22:58+08:00"}
 ---
 
@@ -24,4 +25,5 @@ pmm (a skill or machine installed from a source that became inactive).
 
 ### 2026-12-16
 
+- state: ready → done (claude-code)
 - core@e15ad74 (pcm 0.16.0, anfs 0.36.1): cause: list's per-row bare-name lookup (canon) failed under errexit for lgat/twenty. list takes each name's winner from effective_ids once; a definition no bare name reaches is `inactive`; what the host has (volumes/, io.pcm.id containers) that no source defines is `undefined`. canon falls back, bare names only, to an inactive source's definition of a service the host already has (svc_inactive), so show/up/down/rm/logs by name work on it; new services stay unreachable by a bare name (xe2c). "not found" carries anfs_inactive_hint. psm records full addresses and pmm reaches machines by machine name (<source>-<name>): no change needed. Test in pcm/tests/sources.bats. Verified on mbp2: `pcm ls` exits 0, lists `lgat/twenty inactive`; `pcm path twenty` resolves.
