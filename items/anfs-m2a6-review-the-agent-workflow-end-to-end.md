@@ -1,0 +1,201 @@
+---
+type: item
+id: anfs-m2a6
+title: "Review: the agent workflow end to end (chorus and the bus)"
+kind: plan
+state: draft
+unit: chorus
+needs: person
+created: 2026-12-16
+generated: {by: claude-code, at: "2026-12-16T11:46:24+08:00"}
+---
+# Review: the agent workflow end to end (chorus and the bus)
+
+**Needs the person:** decide the numbered questions at the end (reply with the numbers you
+change; the rest go as recommended). Then the proposed items are created in the order below and
+chorus is the top of the roadmap.
+
+## Why
+
+The person, 2026-12-16: "Now that we have made so many enhancements we should review the entire
+shebang along with the chorus items we have put in the backlog: things like the wsm state configs
+that indicate a coordinator. Sapphire's agent told me I have a message in my `anfs inbox`, which
+means I have two places to monitor. Review the entire workflow soon; chorus should move back to
+the top of the backlog." Chorus at P0.
+
+What changed since the 2026-12-15 revision (decisions 12-20): the bus spans two Macs (mbp2 hub,
+Sapphire leaf); sessions on both talk over Claude Code's Remote Control (no receipts, Claude
+only; sapphire-main does all git network on Sapphire); a short message protocol (pointers,
+one-line milestone reports, no acks); the ui on the phone over the tailnet is the person's main
+window, and its Waiting on you is chorus's `needs: person`; `anfs inbox` holds anfsd's approvals
+and unhandled dispatch work apart from it; answers are recorded by agents as `**Decided:**` lines;
+chorus 0.18 (projects found from `chorus.yml`, format 2, cnfs converted).
+
+## 1. The flows as they are
+
+The walk-throughs, with the state read on mbp2 today, are in the attachment
+[anfs-m2a6-review-the-agent-workflow-end-to-end.flows.md](anfs-m2a6-review-the-agent-workflow-end-to-end.flows.md). In short:
+
+| Step | What exists | What the person sees | Friction |
+| --- | --- | --- | --- |
+| Work arrives | reports and events on the bus (every host's at the hub); asks in chat; Remote Control between sessions | chorus-notify for reports; the ui's Events; the chat | a report is not an item; an ask lives in a transcript; Remote Control leaves no trace |
+| An agent picks it up | the coordinator lease (Claude only, per host, at a space's root); dispatch rules; sessions the person starts (brief + gate in three harnesses) | the status line's role | **no lease held, and dispatch dead on the hub** (both rules invalid: `anfs work` not installed); the coordinator's policy is `space.yml` + two STATE records + `WSM_ANFS`, stale until `wsm install` |
+| It needs the person | items (`needs: person`), `anfs inbox` (per host), the chat, two OS notifiers split by type, the inbox line in Claude prompts | Waiting on you (items, then this host's inbox read-only; the count is items only) | **five places**, two of them per host; a session waiting on an answer is seen only in its terminal |
+| The person answers | ui (phone): item state; terminal: `anfs inbox approve`; chat: `**Decided:**` | | the phone cannot answer a question or an approval; it can write anything else because the proxy looks local (anfs-4ojg) |
+| It lands | anfsd's land steps (fixed argv, ff-only) for dispatched work; by hand, or `anfs inbox request merge`, for the rest; pushes by hand, on Sapphire through sapphire-main | | the safe path is the unused one |
+| Another host or harness | one bus; everything else (leases, inbox, policy, notify, ui) per host; OpenCode/Pi have gate and brief only | | two coordinators of one space can exist, unaware; Remote Control is Claude-only |
+
+**Where the built does not match the design** (details in the attachment): decision 13's one
+dispatcher is two hook owners on Claude Code (stack/claude's coordinator hook and stack/chorus's
+gate hook), and its report role does not exist (no `io.anfs.agent.*` type); decision 16's moves
+went elsewhere (`anfs agents|inbox` to core/anfsd by decision 20, the coordinator adapter to
+stack/claude); decision 12's drop-ins are not built; the chorus package carries `chorus notify`,
+which needs the bus (decision 20 says the package is light); `chorus report` still lives in
+stack/chorus (decision 14). agents/06's framing (the coordinator a companion; reliability from
+dispatch and the inbox) is inverted in practice: dispatch is off, and what the person relies on is
+items and the ui.
+
+## 2. Decisions 12-20 re-checked
+
+| # | Verdict | Why |
+| --- | --- | --- |
+| 12 chorus wraps the harnesses, user scope | **Keep, amend** | Still right: every session in every harness is chorus's to see. Amend: the harness's package keeps the settings merge (harnesses decision 1, as built in stack/claude); chorus is the only agent-layer contributor to it, one entry per event |
+| 13 one dispatcher per harness, gate + report | **Keep, amend** | Fold stack/claude's `wsm.d/claude/hook` (coordinator, inbox line, status line) into chorus's hook: one owner per harness, any harness can hold a role. Add a third role, *wait*: a session waiting on the person is published (it feeds the queue) |
+| 14 the workflow a separate package | **Keep, defer** | Not what hurts now; plan 04 after the queue and the roles |
+| 15 psm stays the skills manager, space scope | **Keep** | Unchanged by today |
+| 16 agent tooling moves into chorus | **Amend** | Move what is policy and person-facing: the queue, roles and their settings, dispatch rules, notifications, messages. Keep in anfs what is mechanism: leases, `wsm listen`, anfsd's landing (fixed argv, terminal-only push/policy) and its approval records; `anfs inbox` stays the verb for approvals, no longer a place to watch (question 4) |
+| 17 no orchestrators, no other sources | **Keep** | Nothing today needs them |
+| 18 chorus is anfs's agent layer, a tenant of the bus | **Keep, extend** | Plus: the bus is the one channel between sessions and hosts, and chorus owns its agent verbs (messages, the queue) |
+| 19 built at the end of the roadmap, on the VMs | **Drop** | The person: P0. The slices below run on the two Macs; only Linux checks wait for VMs |
+| 20 the base, and the `chorus` stack | **Keep, amend** | The split works (built and installed). Amend: whatever needs the bus (chorus-notify, the cross-host queue) is the stack's side of chorus, not the light package's |
+
+## 3. The scattered pieces, placed
+
+| Piece | Today | Place in the sequence |
+| --- | --- | --- |
+| Coordinator, leases, `coordinator:`/`anfs:` and their STATE records (anfs-604g) | stack/claude hook, wsm keys, per host | S1 (the hook into chorus), S5 (one stanza, read at run time; roles per host) |
+| Dispatch (anfs-6gjf, 02b) | anfsd; rules invalid on the hub | S6 |
+| Inbox and approvals (anfs-yaem) | core/anfsd, per host | S2 (a source of the queue), S4 (answered from the ui) |
+| Messages (anfs-basy) | spec only | S3 |
+| Notifications (anfs-5nld, anfs-9i7j) | two notifiers | S2 (one notifier, queue entries only) |
+| The ui's Waiting on you (anfs-skck, anfs-xhlj) | items + local inbox | S2 (the queue's view) |
+| Who may write from the phone (anfs-4ojg), answering questions (anfs-0cdi) | parked | S4 |
+| One bus loose ends (anfs-wliw, anfs-dj40) | open | before S2 (the queue reads the hub's stream) |
+| Unified ui (anfs-n9lr) | deferred, ssh aggregation | S7, re-based on the bus (question 11) |
+| Asks between spaces (anfs-shvh) | parked | absorbed by S3: an ask is a message of kind `ask` with a default |
+
+### One "waiting on you" queue
+
+Everything that waits on the person is one list, in one place, fed by every source:
+
+| Source | Entry | Answered by |
+| --- | --- | --- |
+| An item with `needs: person` (any project, any host's pushed docs) | the `**Needs the person:**` paragraph | chat, or the ui (`chorus decide`, S4) |
+| An approval (`approval.requested`, any host) | step, what, host | `anfs inbox approve` on that host, or the ui (merge, install); push and policy at a terminal |
+| Unhandled dispatch work (`run.resolved outcome=inbox`) | rule, why | redispatch or dismiss |
+| A message to `person` (`message.sent`, S3) | the line and its ref | a reply |
+| A session waiting on the person (`agent.waiting`, S1) | host, harness, space, item, one line | that session (terminal, herdr, Remote Control) |
+
+- **Built from the bus at the hub** (every host's events are there), plus the items of the
+  projects found on the hub; each entry names its host and how to answer.
+- **Three views of one list**: the ui's Waiting on you (its count is the queue's), the line in
+  every agent's prompt (replacing the inbox line), and `chorus waiting` in a terminal.
+- **One notifier**, chorus-notify, and only for a new queue entry (batched, at most one a
+  minute); anfsd's notify off by default. Reports and other events stop notifying.
+- `anfs inbox` stays as the approval verb on each host; nobody has to watch it.
+
+### The bus as the one channel
+
+Sessions and hosts talk through events: `message.sent` with receipts (anfs-basy), addressed to a
+role (`<host>:<space>/<role>`), woken by `wsm listen`. Remote Control remains for the person
+talking to a session directly, and as a fallback when a host has no bus link.
+
+## 4. The target design
+
+- **Roles.** A role is held per *host and space* by one session of any harness, through chorus's
+  dispatcher and core's lease: `coordinator` per space (a candidate only at the space's root, as
+  now), and host roles (`<host>:host/git`: the session that does git network on a host, what
+  sapphire-main is by convention). Leases stay host-local files; their events give every host's
+  holders at the hub. A role unique across hosts (a JetStream KV lease) waits for a case that
+  needs it. Dispatched runs are tasks, never holders (as now). Which roles a space has is one
+  harness-neutral stanza in `space.yml`, read when a session starts (no recorded STATE copy).
+- **The person** holds one queue (above), seen in the ui (phone or Mac), a terminal, and every
+  agent's prompt; one notifier; answers from the ui for items, messages, merge and install, at a
+  terminal for push and policy.
+- **Channels.** The bus for everything between sessions and hosts (events, messages, receipts);
+  the ui for the person; Remote Control as a fallback; OS notifications only as the queue's
+  doorbell.
+- **Per harness, one dispatcher** (chorus's, in each harness's own extension point): *gate* (the
+  workflow's rules, answered at once), *report* (a small, path-only set of `io.anfs.agent.*`
+  events), *wait* (published when the session waits on the person), and *role* (claim, wake,
+  release through `wsm lease`/`wsm listen`). Claude Code first, then OpenCode and Pi.
+- **Mechanism stays anfs's**: events, the bus, leases and listen, anfsd's landing and approval
+  records, the spec. Chorus is the tenant that turns them into a workflow for agents and the person.
+
+## 5. The proposed sequence (not created yet)
+
+| # | Item | Delivers | Was |
+| --- | --- | --- | --- |
+| S0 | One bus: finish | anfs-wliw's and anfs-dj40's leftovers; the post-merge failure on core | open items |
+| S1 | One dispatcher per harness | chorus's hook takes stack/claude's coordinator, inbox and status line entries; the report and wait roles; `io.anfs.agent.session.started`, `.ended`, `agent.waiting`, `agent.gate.blocked` (spec minor); OpenCode and Pi hold roles; pi's tested range | plan 03 |
+| S2 | The one queue | `chorus waiting` from the hub's stream and the items; the ui's Waiting on you and its count; the prompt line; chorus-notify the one notifier (anfs-5nld, anfs-9i7j closed) | new; parts of 05 |
+| S3 | Messages over the bus | anfs-basy's five steps, as chorus's verb; asks (anfs-shvh's 07a) as `kind: ask`; Remote Control a fallback; the skill | anfs-basy |
+| S4 | Answering from the phone | write policy per tailnet identity (anfs-4ojg); questions as a checklist, open and decided, `chorus decide` (anfs-0cdi); approvals answered in the ui (merge, install) | new |
+| S5 | Roles and their settings | the `space.yml` stanza replacing `coordinator:`/`anfs:`; the STATE `.policy` records removed; host roles (`host/git`); holders of every host in the ui | plan 05 (coordinator part) |
+| S6 | Dispatch under chorus | rules read by chorus's config; the invalid rules fixed or disabled; jobs no longer anfs-dev's `anfs work` | plan 05 (dispatch part) |
+| S7 | One ui across hosts on the bus | anfs-n9lr re-based on the hub's stream | anfs-n9lr |
+| later | 04 workflow, 06 status, 07 next/note, 08 statusline | as written in the unit | plans 04, 06-08 |
+
+S1 and S2 are the person's daily experience; S3 removes Remote Control from the normal path. S4
+can run beside S3.
+
+## 6. Questions for the person
+
+1. **P0 now, on the two Macs?** a) yes, S0-S4 ahead of pmm and the VMs; b) after the main tools.
+   **Rec: a**, and ROADMAP's chorus entry moves to the top.
+2. **One queue** (section 3), fed by items, approvals, unhandled runs, messages and waiting
+   sessions? a) yes; b) keep items and `anfs inbox` apart. **Rec: a.**
+3. **Where the queue is built:** a) the hub, from the bus; b) each host its own. **Rec: a**; a
+   leaf shows the hub's when linked, its own otherwise.
+4. **Decision 16 amended** (section 2): anfsd keeps landing and approval records; chorus owns the
+   queue, roles, dispatch rules, notifications, messages. a) as amended; b) move everything as
+   written. **Rec: a.**
+5. **One hook per harness:** fold stack/claude's `wsm.d/claude` into chorus's. a) yes; b) keep
+   two owners. **Rec: a.**
+6. **Notifications:** a) one notifier, queue entries only, anfsd's off by default; b) both, split
+   by type, as now; c) none (the ui only). **Rec: a.**
+7. **Messages (anfs-basy's three):** command `chorus msg` (not `anfs msg`: agent verbs are
+   chorus's); address by role `<host>:<space>/<role>`; a 512-byte cap. a) all three; b) say
+   which. **Rec: a.**
+8. **Roles across hosts** (open question 8): a) per host and space, local leases, the hub shows
+   all; b) one coordinator per space across hosts (KV lease). **Rec: a**; plus host roles
+   (`sapphire:host/git` for sapphire-main).
+9. **Where a space's roles are set** (open question 3): a) one harness-neutral `space.yml`
+   stanza, read at session start, replacing `coordinator:`, `anfs:` and the STATE records;
+   b) chorus's own config by space id. **Rec: a.** And the default: a) a space has no coordinator
+   unless it says so; b) every space does (now). **Rec: a.**
+10. **Phone writes** (anfs-4ojg): a) per tailnet identity, push and policy still terminal-only;
+    b) read-only from the tailnet; c) one switch. **Rec: a.**
+11. **The unified ui** (anfs-n9lr): a) from the hub's bus (amends its decision 2); b) ssh
+    aggregation as decided. **Rec: a.**
+12. **The events chorus publishes** (open question 5): a) session started/ended, waiting, gate
+    blocked; paths and ids, never prompts or file contents; b) more (each tool call). **Rec: a.**
+13. **Dispatch on the hub now** (both rules invalid): a) disable them (`enabled: false`) until
+    S6, so `bus status` is honest; b) install anfs-dev/dev so they load. **Rec: a.**
+14. **The unit's other open questions:** 2 (where chorus's tracking lives) answered by 0.18's
+    `chorus.yml`: close it; 4 (rules vocabulary), 6 (the workflow's name) and 7 (jobs and
+    harness worktrees) wait for plan 04. **Rec: as stated.**
+
+## Plan
+
+When the questions are decided: create S0-S7 as items (`--unit chorus`, S3 stays anfs-basy and
+S7 anfs-n9lr, re-pointed), with `after:` in that order; amend decisions 12, 13, 16, 18-20 in
+`units/chorus.md`; move chorus to the top of ROADMAP.md.
+
+## Log
+
+### 2026-12-16
+
+- Written from the unit, the agents, remote-agents, workflow, harnesses and wsm-spaces units, the
+  items named above, core AGENTS.md, stack/claude's and stack/chorus's READMEs, and the state
+  read on mbp2 (the attachment). Nothing changed outside the docs.
