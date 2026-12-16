@@ -225,3 +225,11 @@ S7 anfs-n9lr, re-pointed), with `after:` in that order; amend decisions 12, 13, 
   - A space is its own universe (anfs-admin: the website and infra): an agent per space feels
     right. The coordinator may date from before subagents, but its one-holder-per-space
     exclusivity still matters.
+  - **Spaces only** (the person): ANFS, CNFS, LGAT are organizations, not projects; there is one
+    concept, the space (a `space.yml`, at any depth), and a space may be what a person calls a
+    project. A first mate works in a space. Proposed from it (to confirm): a space may declare a
+    first mate; a space without one is served by the nearest enclosing space that has one (wsm's
+    nearest-space rule); one first mate per space, held by a lease (the exclusivity the
+    coordinator gave); messages are addressed to a space, delivered to its first mate on whatever
+    host. Consequence: chorus's "project" (chorus.yml, `chorus project ...`) becomes the space's
+    backlog source in the terminology: a rename for the sequence.
