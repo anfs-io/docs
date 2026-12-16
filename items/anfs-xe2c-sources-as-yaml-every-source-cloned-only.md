@@ -5,7 +5,6 @@ title: "Sources as YAML: every source cloned, only the active ones installed"
 kind: plan
 state: draft
 unit: machines
-needs: person
 created: 2026-12-16
 generated: {by: claude-code, at: "2026-12-16T15:47:33+08:00"}
 ---
@@ -40,7 +39,7 @@ anfs provisioner, which writes user.list today).
 
 Then anfs-j9p7.
 
-**Needs the person:** convert each host's lists by hand (below), then `state: done`.
+Was needed from the person: convert each host's lists by hand (below), then `state: done`.
 
 ## Log
 
@@ -78,3 +77,5 @@ delete it first if it was protected), then in the own source write
 `git rm` the `user.list`, commit, `ppm install -f <alias>/anfs`. rjayroach and rws ship a user.list
 (rws's names itself twice); lgat and cnfs ship none. Outside core: anfs-t01n (stack/git's publish
 step), anfs-rqum (anfs-dev's anfs-hooks).
+
+- 2026-12-16: both Macs converted. mbp2 by hand (rjayroach the one active user source; rws's user.yml too); Sapphire by sapphire-main, its `user` clone renamed to rjayroach with `anfs src rename` (anfs-3p0x). The two Raspberry Pis: anfs-jw4h. Follow-ups: anfs-l8k3 (done), anfs-d7ro, anfs-t01n, anfs-rqum.
