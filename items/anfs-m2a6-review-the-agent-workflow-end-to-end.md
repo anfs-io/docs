@@ -9,6 +9,7 @@ needs: person
 created: 2026-12-16
 generated: {by: claude-code, at: "2026-12-16T11:46:24+08:00"}
 ---
+
 # Review: the agent workflow end to end (chorus and the bus)
 
 **Needs the person:** decide the numbered questions at the end (reply with the numbers you
