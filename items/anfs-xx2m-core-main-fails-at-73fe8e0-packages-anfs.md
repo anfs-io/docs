@@ -3,10 +3,11 @@ type: item
 id: anfs-xx2m
 title: "core main fails at 73fe8e0: packages/anfs/tests/shell-lib.bats (14 tests)"
 kind: bug
-state: ready
+state: done
 unit: cli
 report: r-20261215-1
 created: 2026-12-15
+closed: 2026-12-17
 generated: {by: claude-code, at: "2026-12-15T19:56:44+08:00"}
 ---
 
@@ -170,7 +171,13 @@ The output: `/Users/roberto/.local/state/anfsd/post-merge/core/159e43eef15c5358f
 
 ## Log
 
+### 2026-12-17
+
+- state: ready → done (claude-code)
+
 ### 2026-12-15
 
 One of the 14 failing tests, inbox.bats's toolkit API test, is [anfs-jn9z](anfs-jn9z-core-anfsd-inbox-bats-the-toolkit-api.md),
 found on this Mac the same day.
+
+- 2026-12-17: Stale: shell-lib.bats and shell-events.bats pass on core main (c9f94a5, temp HOME); nothing left.
