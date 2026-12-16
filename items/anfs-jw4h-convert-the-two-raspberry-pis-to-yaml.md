@@ -62,3 +62,21 @@ Over ssh from a Mac (the Pis are RWS's: no rjayroach source on them). Log each P
   service-account or Connect token**, fnox 1.48.0 (config.toml only), no vsm: 1Password access not
   set up as far as the files show (an `op vault list` ran before a correction arrived: no vaults
   printed, so not signed in). No tailscale. The user source is already aliased `rws` (no rename).
+- 2026-12-16, **bp1 upgraded, unattended** (Rws-sg-main; the person AFK). Not an implode (it would
+  remove Claude Code, which the agent runs on): git pull of the sources, then core's install.sh
+  `--skip-deps --no-shell --repo <rws>` over the top, then `ppm upgrade` one package at a time.
+  Now anfs 0.37.0, ppm 0.12.2; lists YAML (system.yml → core, user.yml and anfs.env → rws);
+  ACTIVE rws, stack, core; 19 packages upgraded; stack/1password 0.7.3 and stack/vsm 0.9.0
+  installed (no sudo text printed); nats and anfsd restarted and active; authorized_keys and
+  ~/.ssh/config identical to the backup; GitHub ssh ok. Backups: ~/anfs-upgrade-backup on bp1.
+  Snags, each filed or logged: pre-psm skill dirs in ~/.claude/skills in the way (moved to the
+  backup; anfs-9q1t); the backplane record's `before:` naming stack/op (edited to stack/1password;
+  anfs-9q1t); a rerun of install.sh conflicting on rws's anfs.env (link moved aside; anfs-d7ro);
+  `install.sh` and `ppm install -f core/anfs` relinking anfs.env to core (then `ppm install -f
+  rws/anfs`); install.sh's warnings "rws-anfs's anfs package lists no source for the repo itself"
+  and "user.yml stays a plain file" were both wrong (rws's user.yml lists rws; it is a link).
+  Left for the person: stack/claude at 0.1.2 (0.1.7 available; not upgraded under the running
+  session), linger off (`loginctl enable-linger rws`), Tailscale, the 1Password service account
+  (forwarded from a Mac; to test then). Gone, kept: stack/cim, cluster-host-manager,
+  cluster-manager, stack/op. Same as mbp2: anfsd package 0.7.1 runs binary v0.6.1; dispatch's 2
+  invalid rules. Next: the other Pi, after the person checks bp1.
