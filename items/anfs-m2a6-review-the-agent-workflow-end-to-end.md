@@ -172,6 +172,14 @@ which gives it a lead and the rest. Where the opt-in is written is open (propose
 stanza in `space.yml` saying managed, strict and which backlog; `chorus.yml` stays in the docs
 repo describing the backlog; spaces and backlogs are not one-to-one, e.g. anfs-admin's work in
 anfs-dev/docs).
+**Decided:** (the person, 2026-12-16) **who leads is the nearest `chorus:` stanza up the tree**: a
+stanza makes that space's lead the lead of its subtree; a space below with its own stanza carves
+out its subtree (wsm's nearest-space rule, as .gitignore). Replaces the explicit `lead:`
+delegation idea. cnfs and lgat are trees and fit as they are.
+**Decided:** (the person, 2026-12-16) anfs keeps its shape: two roots (anfs-dev, anfs-admin), each
+its own lead, sharing one backlog: a useful case.
+**Decided:** (the person, 2026-12-16) the stanza names its docs by **wsm repository id**
+(`docs: anfs-dev/docs`), never a relative path.
 The one queue (2, 3), who owns what (4, 5) and roles (8, 9) are to be **discussed** back and forth
 with the person, not answered as options.
 
@@ -283,3 +291,13 @@ S7 anfs-n9lr, re-pointed), with `after:` in that order; amend decisions 12, 13, 
     member started in that space (its AGENTS.md and skills load there); messages to a delegated
     space reach its lead. Open: delegation across organizations (sources): proposed same source
     only by default.
+  - **A lead announces itself** (the person's idea; evaluated, helpful): at start the lead works out
+    the spaces it covers (its own and every space below without a stanza) and declares on the bus
+    "lead of these spaces, on this host, this harness"; anyone wanting a space asks the bus and
+    messages its lead. Refinements: computed by wsm/chorus (one place: the lead, the ui and the
+    gate agree), recomputed when spaces change (source.updated); a JetStream key-value record (space
+    → lead, kept by the lease's heartbeat, expiring with it) rather than only an event, so a late
+    reader sees it; claimed only-if-empty, which gives exclusivity **across hosts** (today's lease
+    is per host). Gives the ui its "who leads what" map and the gate its check.
+  - Open: shared docs need items tied to a lead's spaces (proposed: a unit names its space,
+    `website` → anfs-admin), so two leads on one backlog don't take each other's items.
