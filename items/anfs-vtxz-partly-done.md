@@ -3,10 +3,11 @@ type: item
 id: anfs-vtxz
 title: "Partly done"
 kind: idea
-state: draft
+state: dropped
 unit: stacks
 tags: [toolkit]
 created: 2026-12-14
+closed: 2026-12-17
 ---
 
 # Partly done
@@ -25,3 +26,11 @@ fix has three parts:
 
 Test selection's per-suite platform and limit would have made either hang a quick skip or a named
 failure.
+
+- 2026-12-17: Moot: stack no longer has the cim package, so its suite cannot hang.
+
+## Log
+
+### 2026-12-17
+
+- state: draft → dropped (claude-code)
