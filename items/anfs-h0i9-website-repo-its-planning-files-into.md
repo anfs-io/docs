@@ -20,3 +20,4 @@ Done when website has no planning files and `chorus list --unit website` is the 
 ## Log
 
 - 2026-12-16: the foundation plans, state, log and backlog moved to units/website.foundation-log.md; the backlog's live entries are ideas in unit website.
+- 2026-12-16: website@ce86cfa removes docs/ and points AGENTS.md (CLAUDE.md: @AGENTS.md) at unit website. Done.
