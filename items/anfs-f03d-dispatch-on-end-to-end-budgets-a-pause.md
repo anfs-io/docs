@@ -140,6 +140,11 @@ the answer `ok`, `run.completed` with `spent_usd`). Then remove the rule.
 
 ### 2026-12-17
 
+`anfs work` is core/anfs's now (anfs-7834: core@a2ec2cb, anfs-dev@ef0175b): a host with core/anfs
+0.41.0 has `anfs-work` on anfsd's PATH, so the anfs-dev rules are `ok` with no anfs-dev/dev
+(checked with `anfsd rules` in a temp HOME). Step (1) of the person's needs no longer needs
+anfs-dev/dev for dispatch. anfsd's reason text still names it: anfs-7vre.
+
 Slice 1 landed (fast-forward, not pushed): runtime@46a7ae4 (anfsd v0.7.0 in CHANGELOG, untagged),
 core@01a3d13 (core/anfsd 0.9.0; live on mbp2 through the linked source, but the installed anfsd is
 still v0.6.1, so `anfs bus status` keeps saying `2 invalid` until anfsd is rebuilt).

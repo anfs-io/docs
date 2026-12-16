@@ -66,6 +66,7 @@ and 04. 01 only writes the log and reads it, in the format 02 ships as is.
 - [anfs-jn9z](../items/anfs-jn9z-core-anfsd-inbox-bats-the-toolkit-api.md) bug, draft: core anfsd inbox.bats: the toolkit API test fails on main
 - [anfs-lfmr](../items/anfs-lfmr-stale-bats-on-core-main-anfsd-bats-pins.md) bug, draft: Stale bats on core main: anfsd.bats pins v0.5.0, settings.bats undocumented settings
 - [anfs-xfuc](../items/anfs-xfuc-always-on-agents-per-host-a-resident.md) plan, draft: Always-on agents per host: a resident daemon wakes headless runs; a lead reaches hosts over the bus
+- [anfs-7vre](../items/anfs-7vre-anfsd-s-unavailable-reason-for-job-still.md) bug, draft: anfsd's unavailable reason for job: still names anfs-dev/dev
 - [anfs-0xhf](../items/anfs-0xhf-stack-go.md) plan, done: Log: agents/00-stack-go
 - [anfs-fg1v](../items/anfs-fg1v-events.md) plan, done: events: space ids, the log, `events ls`, and the report's events
 - [anfs-syxu](../items/anfs-syxu-bus.md) plan, done: the bus: core/nats, the shipper, `anfs bus`
