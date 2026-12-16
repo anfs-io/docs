@@ -3,10 +3,10 @@ type: item
 id: anfs-a36l
 title: "Evaluation: Base44 vs anfs today and on the roadmap (a sanity check, not a product plan)"
 kind: plan
-state: draft
+state: done
 unit: platform
-needs: person
 created: 2026-12-17
+closed: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T01:09:09+08:00"}
 ---
 
@@ -94,7 +94,7 @@ between RWS and its first tenant.
 
 ## Questions
 
-**Needs the person:** four decisions, each with a recommendation (answer by number).
+**Decided:** (the person, 2026-12-17: yes to all four recommendations below)
 
 1. Make ANFS 1.1's done-criterion one end-to-end test: a cnfs app from a recipe, live at a public
    URL on an RWS tenant, with telemetry and the operations pilot triaging its errors?
@@ -110,3 +110,15 @@ between RWS and its first tenant.
    scope, with the Partitia D6.5 recipe builder as the furthest anfs goes toward generation?
    Recommendation: yes; a recipe builder run as a dispatched agent that ends in a preview URL is
    the developer's version of Base44's loop, and costs little once gaps 1, 3 and 5 are closed.
+- 2026-12-17, **Decided:** (the person) yes to all four: ANFS 1.1's done-criterion is one
+  end-to-end test (a cnfs app from a recipe, live on an RWS tenant, with telemetry and error
+  triage); the cim/ctm/deploy boundary settles as cim-eval.md recommends (deploy becomes ctm's
+  deployments); file ctm's contract with cim as an item, and the LLM service for apps and agents
+  as an idea until anfs-f03d's budgets are proven; the non-developer surface stays out of scope
+  (Partitia's recipe builder is the furthest toward generation).
+
+## Log
+
+### 2026-12-17
+
+- state: draft → done (claude-code)
