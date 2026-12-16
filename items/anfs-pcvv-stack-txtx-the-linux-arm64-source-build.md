@@ -1,0 +1,18 @@
+---
+type: item
+id: anfs-pcvv
+title: "stack/txtx: the linux-arm64 source build fails on the supervisor_ui feature"
+kind: bug
+state: ready
+unit: stacks
+created: 2026-12-16
+generated: {by: claude-code, at: "2026-12-16T13:13:39+08:00"}
+---
+
+# stack/txtx: the linux-arm64 source build fails on the supervisor_ui feature
+
+Reported by solana-spike (2026-12-16; lgat-solana on solana-dev, stack a3a856f): `cargo install`
+of txtx-cli panics at crates/txtx-supervisor-ui/build.rs:40:18 (NotFound): the default feature
+`supervisor_ui` runs npm in ../../../txtx-supervisor-ui, which is not in the repo. Fix: build with
+`--no-default-features --features cli` (runbooks run `--unsupervised`); verify the feature names
+against the pinned tag's Cargo.toml. Log: the VM's ~/.local/state/pmm/logs/machine-lgat-solana/provision.log.
