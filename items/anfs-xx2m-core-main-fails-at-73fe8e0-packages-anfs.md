@@ -4,6 +4,7 @@ id: anfs-xx2m
 title: "core main fails at 73fe8e0: packages/anfs/tests/shell-lib.bats (14 tests)"
 kind: bug
 state: ready
+unit: cli
 report: r-20261215-1
 created: 2026-12-15
 generated: {by: claude-code, at: "2026-12-15T19:56:44+08:00"}
