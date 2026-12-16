@@ -3,11 +3,12 @@ type: item
 id: anfs-xhlj
 title: "anfs-ui UX review: critique and questions for the person"
 kind: plan
-state: ready
+state: done
 unit: toolkit-api
 priority: 1
 repos: [core, stack]
 created: 2026-12-16
+closed: 2026-12-16
 generated: {by: claude-code, at: "2026-12-16T07:49:59+08:00"}
 ---
 
@@ -174,12 +175,18 @@ Spec …
 
 - [x] T001 Screenshots of every page, desktop and phone, light and dark; the critique (the attachment)
 - [x] T002 The person's answers and choices
-- [ ] T003 [P] The fixes no answer changes (Plan 2)
-- [ ] T004 The structural slices (Plan 3), after T002
+- [x] T003 [P] The fixes no answer changes (Plan 2)
+- [x] T004 The structural slices (Plan 3), after T002
 
 ## Log
 
 ### 2026-12-16
 
+- state: ready → done (claude-code)
 - state: draft → ready (claude-code)
 - The review, from screenshots of the running ui (core/ui 0.9.2, stack/chorus plugin from the stack checkout) and the views. Restarted the ui once (`pcm down ui && pcm up ui`) because every Items page answered 500; no code changed. This page itself was checked on Waiting on you at 390 px, light and dark (the attachment's last section).
+- Built, all recommendations as decided, in two slices (claude-code):
+  - core e9141b8, core/ui 0.10.0: four places (Home, Work, System, Activity; a tab bar on the phone), Home is what needs you (the plugins' `attention`, Broken, Behind, then the counts), the kind matrix moved to System; GFM Markdown (kramdown-parser-gfm) with tables in their own scroll box; a plugin's lib/ reloads in development and a failing plugin page names the restart or rebuild; plugin reads served stale while read again (a cold /items 4.6 s, then about 20 ms); contrast at 4.5:1 or more, an accent colour, 16 px inputs and 44 px targets on touch, a web-app manifest, icons and theme-color; absent rows hidden behind Show all; a status is quiet text unless it needs attention.
+  - stack 4c6ba59, chorus 0.15.0: Items is one line per item grouped Active, Ready, Draft, done left out (this week's folded, all a link away); the board Active first, one column at a time on the phone; the item page body left and properties right, the whole ask once, commits folded; Waiting on you every project's, the longest waiting first, the whole ask, one at a time on the phone; writes only for a viewer who may act; needs_line is the whole needs paragraph.
+  - Tests: ui rspec 169 examples, 0 failures, RuboCop clean, node 19 passing; the plugin's specs 34 examples, 0 failures, RuboCop clean, its node tests passing; chorus's bats all passing.
+  - Live: `ppm upgrade stack/chorus` (0.15.0), `pcm build ui && pcm up ui`; every page answers 200 on :9292 and over the tailnet.
