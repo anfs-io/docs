@@ -154,3 +154,12 @@ still v0.6.1, so `anfs bus status` keeps saying `2 invalid` until anfsd is rebui
 - Decisions: an unknown cost counts as the run's whole allowance; the ceiling reserves working
   runs' allowances; the breaker counts exit, timeout, spawn and job failures host-wide and pauses
   (no half-open); units are opt-in until run on a Linux host; no new event types (slice 3).
+- 2026-12-17, **the first real dispatched run: pass** (mbp2, the person approved). anfsd built from
+  runtime 46a7ae4 (`ANFSD_BIN=~/.local/share/anfsd/dev/anfsd`, until v0.7.0 is tagged and pinned),
+  paused first, `ANFSD_DAILY_USD=1` for the run; a scratch space rjayroach/smoke with one rule
+  (`smoke.requested` → probe, claude, `job: none`, 0.50 USD). Run db010bb4: started 9 ms after the
+  event, completed in 3.3 s, exit 0, answer `ok`, claude-opus-5-5, **$0.093**. Then the space
+  removed, the ceiling back to the default, **dispatch left paused**. Seen: `anfs agents ls` shows
+  `-` for spend (slice 2); claude warns its permission mode is forced to default because
+  `CLAUDE_CODE_SUBPROCESS_ENV_SCRUB` is set (declare `allowedTools` per action level: the survey's
+  "level = the tools a run gets").
