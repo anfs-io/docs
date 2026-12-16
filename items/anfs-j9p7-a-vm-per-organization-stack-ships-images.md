@@ -3,11 +3,12 @@ type: item
 id: anfs-j9p7
 title: "A VM per organization: stack ships images, an organization's source ships machines"
 kind: plan
-state: draft
+state: done
 needs: person
 unit: machines
 after: [anfs-xe2c]
 created: 2026-12-16
+closed: 2026-12-16
 generated: {by: claude-code, at: "2026-12-16T15:47:34+08:00"}
 ---
 
@@ -174,6 +175,7 @@ j9p7org, no host identity or key; step 4 refused. Then lgat moves `lgat-solana` 
 
 ### 2026-12-16
 
+- state: draft → done (claude-code)
 - (claude-code) **Landed, unpushed** (core@dbd11b2, core@269d77c, stack@0b70961,
   anfs-dev@ce43863; on top of anfs-xe2c's core@0dd745a). Not built, no VM booted.
   - **Images in stack**: `machines/images/solana-dev` (from debian-13, `sources: pushed`,

@@ -107,7 +107,6 @@ project networks); cloud-init; agents driving machines; `space.yml` `containers:
 - [anfs-p53b](../items/anfs-p53b-pmm-after-machines-09.md) task, draft: pmm, after machines/09
 - [anfs-v6r5](../items/anfs-v6r5-machines-09-s-macos-half-user-data-on.md) idea, draft: machines/09's macOS half: user_data on tart machines
 - [anfs-f73n](../items/anfs-f73n-pmm-a-guest-paused-on-io-error-host-disk.md) bug, draft: pmm: a guest paused on io-error (host disk full) hangs provision and ssh silently
-- [anfs-j9p7](../items/anfs-j9p7-a-vm-per-organization-stack-ships-images.md) plan, draft: A VM per organization: stack ships images, an organization's source ships machines
 - [anfs-pib0](../items/anfs-pib0-an-image-per-stack-the-anfs-step-s-build.md) idea, draft: an image per stack: the anfs step's build key follows its packages, not every source's commit
 - [anfs-xvox](../items/anfs-xvox-dev-vms-that-know-the-project.md) idea, draft: Dev VMs that know the project: credentials carried in, tooling detected
 - [anfs-kwfi](../items/anfs-kwfi-machine-files.md) plan, done: machine files
@@ -121,6 +120,7 @@ project networks); cloud-init; agents driving machines; `space.yml` `containers:
 - [anfs-6733](../items/anfs-6733-pmm-image-push-pull-share-a-build.md) plan, done: pmm image push/pull: share a build between hosts over the tailnet
 - [anfs-bc22](../items/anfs-bc22-a-from-image-ignores-build-disk.md) bug, done: a from: image ignores build.disk
 - [anfs-i7hy](../items/anfs-i7hy-pmm-volumes-guest-user-can-t-write-a-9p.md) bug, done: pmm volumes: guest user can't write a 9p share (uid mismatch)
+- [anfs-j9p7](../items/anfs-j9p7-a-vm-per-organization-stack-ships-images.md) plan, done: A VM per organization: stack ships images, an organization's source ships machines
 - [anfs-l80q](../items/anfs-l80q-stack-solana-on-arm64-linux-cargo-build.md) task, done: stack/solana on arm64 Linux: cargo-build-sbf, anchor via avm on a source-built Agave, txtx
 - [anfs-njkz](../items/anfs-njkz-pmm-push-from-macos-copies-appledouble.md) bug, done: pmm push from macOS copies AppleDouble ._ files into the guest
 - [anfs-rqum](../items/anfs-rqum-anfs-dev-anfs-hooks-read-the-sources-via.md) task, done: anfs-dev anfs-hooks: read the sources via anfs src list --json, not the .list files
