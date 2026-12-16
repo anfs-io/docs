@@ -155,12 +155,14 @@ Plans: `../items/anfs-tz42-rpc.md`, `02-socket`; then anfs-ui's client (plan 04,
 - [anfs-lm04](../items/anfs-lm04-ui-plugins-in-a-shipped-image-versions.md) task, draft: ui plugins in a shipped image: versions, styles, remote hosts
 - [anfs-pu32](../items/anfs-pu32-news-what-the-podcasts-say-gathered-once.md) idea, draft: News: what the podcasts say, gathered once, shown in the ui
 - [anfs-q196](../items/anfs-q196-chorus-list-page-server-side-limit.md) idea, draft: chorus list: page server-side (--limit/--offset) with git's progress read only for the rows returned
+- [anfs-xfws](../items/anfs-xfws-anfs-ui-detail-pages-for-a-package-a.md) idea, draft: anfs-ui: detail pages for a package, a container, a machine, an event (with breadcrumbs)
 - [anfs-zj4i](../items/anfs-zj4i-reports-and-hosts-in-the-ui-the-first.md) idea, draft: Reports and hosts in the ui: the first operational views
 - [anfs-l9ep](../items/anfs-l9ep-ui-in-core.md) plan, done: ui-in-core — log
 - [anfs-tz42](../items/anfs-tz42-rpc.md) plan, done: `anfs rpc`: the toolkit's API as a filter
 - [anfs-smnb](../items/anfs-smnb-socket.md) plan, done: The socket: `anfs rpc` reachable from containers, and pcm's grant
 - [anfs-sj57](../items/anfs-sj57-anfs-ui-client.md) plan, done: anfs-ui talks to the toolkit API (reduced)
 - [anfs-7mfd](../items/anfs-7mfd-watch-loop.md) plan, done: Log: toolkit-api/06-watch-loop
+- [anfs-6vcb](../items/anfs-6vcb-anfs-ui-items-no-default-grouping-a.md) plan, done: anfs-ui Items: no default grouping, a sortable table, breadcrumbs
 - [anfs-i1rk](../items/anfs-i1rk-anfs-ui-pagination-with-pagy.md) plan, done: anfs-ui: pagination with pagy
 - [anfs-skck](../items/anfs-skck-a-linear-style-ui-over-chorus-items-for.md) plan, done: A Linear-style ui over chorus items, for people who don't work in chat
 - [anfs-xhlj](../items/anfs-xhlj-anfs-ui-ux-review-critique-and-questions.md) plan, done: anfs-ui UX review: critique and questions for the person

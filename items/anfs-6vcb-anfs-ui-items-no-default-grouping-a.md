@@ -3,9 +3,10 @@ type: item
 id: anfs-6vcb
 title: "anfs-ui Items: no default grouping, a sortable table, breadcrumbs"
 kind: plan
-state: ready
+state: done
 unit: toolkit-api
 created: 2026-12-16
+closed: 2026-12-16
 generated: {by: claude-code, at: "2026-12-16T09:20:18+08:00"}
 ---
 
@@ -31,6 +32,7 @@ generated: {by: claude-code, at: "2026-12-16T09:20:18+08:00"}
 
 ### 2026-12-16
 
+- state: ready → done (claude-code)
 - Built (claude-code), one slice per repo, merged:
   - core fe70902, core/ui 0.12.0: `Anfs::Sort` (lib/anfs/sort.rb: declared columns, `?sort=&dir=`, types number, version, time, text natural and caseless, blanks last either way, ties in the list's order, a time's first click the newest), `Views::SortHead` (ruby_ui's `TableHead` with a link: `aria-sort` and an arrow on the sorted column, a faint ⇅ on the others), `Views::SortSelect` (the phone's two selects, the `sort-form` controller, a Sort button without JS), `Views::Crumbs` (ruby_ui's `Breadcrumb`, one line, the middle truncated) and `Anfs::Back` (a `?back=` path of this site only). A kind's page, Events and Commands sort on the server before paging, replacing their per-page client sort; a grouped kind within its groups; the order rides with the pager, the filter's fetch, the event stream and an action's back. A command's page: Activity › Commands › the command. System's small tables keep the browser's sort.
   - stack d8833af, chorus 0.18.0: the List is a `RubyUI::Table` (ID, Title, State, Kind, Priority, Unit, Waiting on, Updated), each header sorting the whole filtered list before pagy pages it; default Priority (most urgent first), ties the latest changed, then id. Group is the bar's choice (none, the default, state, unit, area), in the URL; with a group the sort is within each. On a phone two-line rows and a Sort select. Every item link carries `?back=` (list, board, Waiting on you, a unit's catalog, as they were); an item and a catalog have Work › Items › … crumbs, Esc goes back there too.
