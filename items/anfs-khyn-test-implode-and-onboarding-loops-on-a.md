@@ -78,3 +78,14 @@ Was needed from the person: the go to push anfs-dev main (bf0addb) and to run th
   core f84ad45 (core/anfs 0.38.4; tests install-brew.bats 3/3, sources.bats 41/41), anfs-dev cec0045
   (dev 0.1.29; lifecycle.bats 20/20). Neither pushed: the default run installs GitHub's main, so
   until core is pushed run with `--local` to test 0.38.4 (remote then needs no second prefix round).
+- 2026-12-16, **run 3's findings fixed** (core f84ad45, anfs-dev cec0045 on Sapphire; not rerun).
+  stack (local main, not pushed): stack/ssh 0.3.1 takes back the `Include config.d/*.conf` line
+  and the `~/.ssh/config` it created (anfs-dlnu, 4cb6b0c); stack/fnox 0.4.8 removes what it wrote
+  in `~/.local/state/fnox` (anfs-eobx, 34b6797); found on the way: core's `remove_from_file` breaks
+  on a `/` under GNU sed (anfs-2tjw). anfs-dev 81efdb9 (dev 0.1.30, lifecycle.bats 21/21):
+  apt-listchanges's timer link gone is `review (gone)`, `session-N.scope` and curl are ignored,
+  catatonit, dbus-daemon, netavark's units and podman's apt deps' user units (dbus, gpg-agent,
+  keyboxd, dirmngr, podman-*) are `review`, Homebrew's trust.json.lock `kept`; the old fixture
+  lists lcuser as `user` (`user/anfs`, `user/hello`), as old core's install.sh registers `--repo`,
+  so the rerun finds `user/anfs`. Core's own findings (anfs.env layering, list cache, exit 77,
+  podman.socket, empty dirs) are another session's; the loops still check them.
