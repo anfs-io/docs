@@ -50,3 +50,5 @@ pushed and pulled (`anfs src update core`):
 
 Then `ppm remove -y`, `ppm install -f` and stacks see `rjayroach/*` only; `state: done` when it
 checks out there.
+
+- 2026-12-16, Sapphire (sapphire-main): `anfs src rename user rjayroach` ok 0, 13 s, 6 changes, nothing removed (7 trackers merged, 1 by: rewritten, ~/spaces/user moved, 14 links relinked, the temporary link gone). Checks pass: no `user` in `src ls`, ppm or the state dirs; rjayroach/anfs carries the dep:core/... claims; secrets.toml, ~/.claude/CLAUDE.md and authorized_keys resolve into sources/rjayroach; ssh to GitHub works.
