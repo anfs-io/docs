@@ -110,6 +110,7 @@ Later: the `stack` source is renamed, so `stack/...` and `stacks/` do not read a
 - [anfs-1uv3](../items/anfs-1uv3-tests-failing-on-main-2026-10-22.md) bug, draft: Tests failing on main (2026-10-22)
 - [anfs-hoy9](../items/anfs-hoy9-stack-obsidian-sync-test-failed-once-in.md) bug, draft: stack obsidian `init.bats`' sync test failed once in a full ovm-02 run (passed alone and in two…
 - [anfs-vtxz](../items/anfs-vtxz-partly-done.md) idea, draft: Partly done
+- [anfs-zxqi](../items/anfs-zxqi-stack-op-is-stack-1password.md) idea, draft: stack/op is stack/1password
 - [anfs-x74c](../items/anfs-x74c-stacks.md) plan, done: Stacks: the manifest and anfs's commands on the host
 - [anfs-ohgz](../items/anfs-ohgz-system.md) plan, done: `system`: the toolkit is a stack
 - [anfs-cg77](../items/anfs-cg77-container-manifest.md) plan, done: `container.yml`, the hook for every resource, pcm's memory

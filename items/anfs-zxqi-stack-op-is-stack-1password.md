@@ -4,6 +4,7 @@ id: anfs-zxqi
 title: "stack/op is stack/1password"
 kind: idea
 state: draft
+unit: stacks
 tags: [toolkit]
 created: 2026-12-14
 ---
