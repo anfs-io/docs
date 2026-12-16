@@ -5,6 +5,7 @@ title: "Review: the agent workflow end to end (chorus and the bus)"
 kind: plan
 state: draft
 unit: chorus
+priority: 0
 needs: person
 created: 2026-12-16
 generated: {by: claude-code, at: "2026-12-16T11:46:24+08:00"}
