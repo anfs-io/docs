@@ -3,9 +3,10 @@ type: item
 id: anfs-hsj3
 title: "anfs report status/close only look in reports/host, not an older scope's records"
 kind: bug
-state: ready
+state: done
 unit: report
 created: 2026-12-16
+closed: 2026-12-16
 generated: {by: claude-code, at: "2026-12-16T08:16:43+08:00"}
 ---
 
@@ -23,3 +24,15 @@ date and number), or the move to `host` migrates old scope directories once, say
 Also tracked here: r-20261025-1 (core/psm: `psm install` without `-y` says only "failed" when it
 can't prompt; should exit 77 with the command, as the toolkit API's needs-a-terminal rule) is open
 with no fix: fix with this or file it as its own bug.
+
+## Log
+
+### 2026-12-16
+
+- state: ready → done (claude-code)
+- Built (claude-code): core 6d7f8eb, core/anfs 0.38.2. status, close, reopen and note find the
+  record in this scope's directory, else in any other scope's under `reports/` (moved into this
+  one, once, saying so), else a section of the file written before the records (made its record,
+  once, saying so; `Status: open` added when it had none). show reads records only (a section may
+  be another host's). report.bats: 50 pass, two new (older scope; text-only section closed).
+- r-20261025-1 (psm install without -y) filed as its own bug: anfs-avjd.
