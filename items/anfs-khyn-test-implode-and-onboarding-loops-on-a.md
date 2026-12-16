@@ -147,3 +147,13 @@ Was needed from the person: the go to push anfs-dev main (bf0addb) and to run th
   formulas on a fresh arm64 guest. lc_run now notes `quiet for its last Ns` when a step's log was
   silent for its last minute (`LC_QUIET_MIN`), so the next run tells a wait from work. Rerun:
   `packages/dev/tests/lifecycle --local upgrade reinstall` (core unpushed).
+- 2026-12-16, **run 6** (sapphire-main, core 58cbeec, dev 0.1.32): 100 pass, 5 fail, 13 info, ~11 min.
+  onboard, reinstall, remote **PASS**; implode leaves nothing. upgrade: every old and upgrade step
+  passes; the 5 fails are post-upgrade checks on the old shape left behind: the source still
+  aliased `user` (old install.sh) so `user/*` records are orphaned (`ppm check`: 8 gone, incl.
+  user/anfs's anfs.conf and user.list, user/hello), stack/op gone with dangling zsh links and
+  opm.env, pre-psm skill dirs (~/.claude/skills/{pcm-containers,pmm-images,chorus-hello}).
+  Same as Sapphire's anfs-xe2c/3p0x. **Needs the person:** migrate automatically on upgrade
+  (rename the old alias, clear gone records whose files nobody else owns, move pre-psm skill
+  dirs), or keep them as the person's manual steps that the test performs (recommended:
+  automatic, since bp1-style upgrades run unattended). anfs-lc-upgrade kept, stopped.
