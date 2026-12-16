@@ -4,6 +4,7 @@ id: anfs-1ez1
 title: "`anfs-admin` (`anfs-io/admin-anfs`, private)"
 kind: idea
 state: draft
+unit: foundation
 tags: [sources]
 created: 2026-10-13
 ---
