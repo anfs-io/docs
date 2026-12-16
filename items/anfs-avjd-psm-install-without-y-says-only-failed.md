@@ -1,0 +1,20 @@
+---
+type: item
+id: anfs-avjd
+title: "psm install without -y says only failed when it cannot prompt (r-20261025-1)"
+kind: bug
+state: ready
+unit: cli
+created: 2026-12-16
+generated: {by: claude-code, at: "2026-12-16T18:07:21+08:00"}
+---
+
+# psm install without -y says only failed when it cannot prompt (r-20261025-1)
+
+## Spec
+
+Split from anfs-hsj3 (2026-12-16), which tracked it: report r-20261025-1 (core/psm). `psm install`
+without `-y`, where it cannot prompt (no terminal), says only "failed". Expected, by the toolkit
+API's needs-a-terminal rule (units/cli.md, units/toolkit-api.md): exit 77 with the command to run
+in a terminal (or with `-y`). Close r-20261025-1 with the fix (`anfs report close r-20261025-1
+--commit <sha>` on Sapphire, where the record is: anfs-hsj3 makes it reachable).
