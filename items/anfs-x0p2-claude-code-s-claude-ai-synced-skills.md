@@ -4,6 +4,7 @@ id: anfs-x0p2
 title: "Claude Code's claude.ai-synced skills land in the shared `~/.agents/skills`"
 kind: idea
 state: draft
+unit: harnesses
 tags: [toolkit]
 created: 2026-12-14
 ---
