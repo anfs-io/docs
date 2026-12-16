@@ -4,6 +4,7 @@ id: anfs-vgm0
 title: "No one command brings a machine up to its sources"
 kind: idea
 state: draft
+unit: setup
 needs: person
 created: 2026-12-15
 ---
