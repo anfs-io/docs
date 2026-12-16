@@ -63,6 +63,7 @@ and 04. 01 only writes the log and reads it, in the format 02 ships as is.
 - [anfs-wh85](../items/anfs-wh85-runs-file-reports-by-event.md) idea, draft: Runs file reports by event
 - [anfs-shvh](../items/anfs-shvh-asks-between-spaces-then-decision.md) plan, draft: Asks between spaces, then decision dialogues
 - [anfs-jn9z](../items/anfs-jn9z-core-anfsd-inbox-bats-the-toolkit-api.md) bug, draft: core anfsd inbox.bats: the toolkit API test fails on main
+- [anfs-xfuc](../items/anfs-xfuc-always-on-agents-per-host-a-resident.md) plan, draft: Always-on agents per host: a resident daemon wakes headless runs; a lead reaches hosts over the bus
 - [anfs-0xhf](../items/anfs-0xhf-stack-go.md) plan, done: Log: agents/00-stack-go
 - [anfs-fg1v](../items/anfs-fg1v-events.md) plan, done: events: space ids, the log, `events ls`, and the report's events
 - [anfs-syxu](../items/anfs-syxu-bus.md) plan, done: the bus: core/nats, the shipper, `anfs bus`
