@@ -1,0 +1,16 @@
+---
+type: item
+id: anfs-rztt
+title: "pmm shell -- with quoted words: hint at pmm exec"
+kind: idea
+state: ready
+unit: machines
+created: 2026-12-16
+generated: {by: claude-code, at: "2026-12-16T11:28:08+08:00"}
+---
+
+# pmm shell -- with quoted words: hint at pmm exec
+
+## Spec
+
+r-20261216-2 (solana-spike, Sapphire, pmm 0.10.1): `pmm shell M -- bash -c 'x=1; echo "x=$x"'` prints `x=`: by design (shell joins its words into one line the guest parses, as ssh does; `pmm exec` passes argv quoted), and its help says so, but agents keep reaching for `shell`. When `shell` gets more than one word after `--` and any holds whitespace or a quote, print one line on stderr: `pmm: shell joins words into one line (as ssh); for exact argv: pmm exec %s -- ...`. Tests in pmm's exec/shell bats.
