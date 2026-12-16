@@ -3,9 +3,10 @@ type: item
 id: anfs-bfq9
 title: "Enable systemd linger during install, not by hand (polkit, then sudo -n, else print)"
 kind: task
-state: ready
+state: done
 unit: config
 created: 2026-12-16
+closed: 2026-12-16
 generated: {by: claude-code, at: "2026-12-16T21:50:22+08:00"}
 ---
 
@@ -23,3 +24,36 @@ print the one-line command as today, never failing the install or prompting. Opt
 `ANFS_LINGER=false` in anfs.env. Docs (AGENTS.md, nats README) and bats (bus.bats stubs loginctl).
 Maybe also lets the `su -l` "no user manager" case (anfs-2y2l) recover on a retry. Test on bp1
 afterwards (sudo needs a password there: the polkit path).
+
+## Log
+
+### 2026-12-16
+
+- state: ready → done (claude-code)
+- core@2d393ad core/anfs 0.39.0, anfsd 0.8.0: `anfs_service_linger` (lib/anfs/service.sh), run after
+  a Linux unit is enabled and started: `loginctl --no-ask-password enable-linger $USER`, then
+  `sudo -n` the same, else `sudo loginctl enable-linger $USER` through ppm's `user_message` (the
+  install's output, not only the run log); never a prompt or a failure. `ANFS_LINGER=false`
+  (anfs.env, documented) opts out. Outcome in `~/.local/state/anfs/linger`
+  (`enabled|refused|optout TAB epoch TAB how-or-why`); a refusal under a minute old is not retried,
+  so nats's and anfsd's hooks say it once. `anfs bus status`'s linger row: `ok`, or `off` with
+  `sudo loginctl enable-linger <user>` and `(install tried <when>: loginctl: <why>; sudo -n: <why>)`,
+  `(install turned it on <when> through <how>; it is off now)`, `(install has not tried: ...)`;
+  soft `off` for `ANFS_LINGER=false`. Bats: packages/anfs/tests/service.bats (new, 8), bus.bats,
+  nats.bats (loginctl and sudo stubbed everywhere a Linux load runs; anfsd.bats too).
+- anfs-2y2l (`su -l`, no user manager): now handled in the same install, not only on retry: when
+  `daemon-reload` fails, the load tries linger first and, if it turned on, waits up to 10s for the
+  user manager it starts (XDG_RUNTIME_DIR=/run/user/<uid> when unset), then enables and starts.
+  It helps only where `sudo -n` works (pmm guests with NOPASSWD sudo): polkit refuses `su -l`,
+  which is not an active session. Otherwise it fails as before, naming `sudo loginctl enable-linger`.
+- Test on bp1 (sudo needs a password there, so the polkit path), after the push:
+  `anfs src update core && ppm upgrade`, then from bp1's own login (ssh, not `su -l`):
+  `sudo loginctl disable-linger $USER` (to test from off), `ppm install -r core/nats`. Expect the
+  install to say `linger on for <user> (loginctl): the bus runs without a login`;
+  `loginctl show-user $USER -p Linger` → `Linger=yes`; `cat ~/.local/state/anfs/linger` →
+  `enabled <epoch> loginctl`; `anfs bus status` → `linger ok the bus runs without a login`. If polkit
+  refuses there, the install prints `linger is off ... sudo loginctl enable-linger <user> (tried:
+  loginctl: ...; sudo -n: ...)`, exit 0, and `anfs bus status` shows `linger off ... (install tried
+  <when>: loginctl: <why>; sudo -n: <why>)`.
+- Found, not fixed (pre-existing on main): anfsd.bats 1-6 fail (it expects v0.5.0, pins.yml is
+  v0.6.1); settings.bats: anfs.env lacks ANFS_LOCK_WHY, pmm.env PMM_REMOTE_PATH/PMM/RSYNC/SSH.
