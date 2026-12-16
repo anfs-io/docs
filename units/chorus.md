@@ -293,6 +293,7 @@ Later, not planned (decision 17): orchestrators, other sources.
 - [anfs-kk68](../items/anfs-kk68-wayfinder-matt-pocock-s-skills-and.md) idea, draft: Wayfinder (Matt Pocock's skills) and chorus: integrate, take inspiration, import
 - [anfs-ko1r](../items/anfs-ko1r-guard.md) plan, done: the guard: chorus knows its projects, and an agent is told before it changes one
 - [anfs-bl0i](../items/anfs-bl0i-harnesses.md) plan, done: OpenCode and Pi: the same guard and brief in two more harnesses
+- [anfs-aami](../items/anfs-aami-chorus-drop-project-import-and-the-0-10.md) plan, done: chorus: drop project import and the 0.10 projects/ warning
 - [anfs-daqw](../items/anfs-daqw-a-chorus-project-is-defined-in-its-docs.md) plan, done: A chorus project is defined in its docs repo, not a hand-written file per machine
 - [anfs-krnm](../items/anfs-krnm-format-2-for-a-second-project-what-cnfs.md) idea, done: Format 2 for a second project: what cnfs's feature lists need
 <!-- /chorus:items -->
