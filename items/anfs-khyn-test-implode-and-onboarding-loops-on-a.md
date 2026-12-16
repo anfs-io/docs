@@ -4,7 +4,6 @@ id: anfs-khyn
 title: "Test implode and onboarding loops on a VM: install, implode, reinstall, upgrade from old"
 kind: task
 state: ready
-needs: person
 unit: audit
 created: 2026-12-16
 generated: {by: claude-code, at: "2026-12-16T17:23:51+08:00"}
@@ -35,7 +34,7 @@ non-interactive end to end, scripted so they rerun:
 Report: a pass/fail table per loop, with times. Related: units/audit.md lenses 1, 2 and 7;
 anfs-dev's machines and roundtrip-macos.
 
-**Needs the person:** the go to push anfs-dev main (bf0addb) and to run the loops on Sapphire
+Was needed from the person: the go to push anfs-dev main (bf0addb) and to run the loops on Sapphire
 (commands in the Log below and in anfs-dev's `packages/dev/tests/LIFECYCLE.md`).
 
 ## Log
