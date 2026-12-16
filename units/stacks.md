@@ -106,6 +106,7 @@ Later: the `stack` source is renamed, so `stack/...` and `stacks/` do not read a
 - [anfs-bmyo](../items/anfs-bmyo-path-set-outside-the-env-band-bash-lc.md) bug, ready: PATH set outside the env band: bash -lc has no solana, cargo-build-sbf or local gems
 - [anfs-geo0](../items/anfs-geo0-stack-solana-source-build-no-agave.md) bug, ready: stack/solana source build: no agave-install config.yml, so agave-install list fails
 - [anfs-pcvv](../items/anfs-pcvv-stack-txtx-the-linux-arm64-source-build.md) bug, ready: stack/txtx: the linux-arm64 source build fails on the supervisor_ui feature
+- [anfs-6iad](../items/anfs-6iad-rename-the-source.md) idea, draft: Rename the `stack` source
 - [anfs-1uv3](../items/anfs-1uv3-tests-failing-on-main-2026-10-22.md) bug, draft: Tests failing on main (2026-10-22)
 - [anfs-x74c](../items/anfs-x74c-stacks.md) plan, done: Stacks: the manifest and anfs's commands on the host
 - [anfs-ohgz](../items/anfs-ohgz-system.md) plan, done: `system`: the toolkit is a stack

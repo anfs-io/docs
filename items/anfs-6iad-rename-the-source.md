@@ -4,6 +4,7 @@ id: anfs-6iad
 title: "Rename the `stack` source"
 kind: idea
 state: draft
+unit: stacks
 tags: [toolkit]
 created: 2026-10-20
 ---
