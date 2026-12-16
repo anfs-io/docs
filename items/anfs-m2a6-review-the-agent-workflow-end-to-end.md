@@ -270,3 +270,16 @@ S7 anfs-n9lr, re-pointed), with `after:` in that order; amend decisions 12, 13, 
     hooks (refuse before a write), no hooks (git's pre-commit and the brief), driven from outside
     (herdr as the cockpit, carrying the lease and the bus link for any harness). Touch ID and the
     push approvals: not critical now; chorus and the bus first.
+  - **Delegating the lead** (the person's idea; evaluated, recommended): `space.yml`'s `chorus:`
+    may name the space whose lead manages it (`chorus: {lead: anfs-dev}`); no `lead:` means the
+    space's own lead, in that space. Better than an implicit nearest-space rule: covers siblings
+    (anfs-admin is not inside anfs-dev), declarative and visible ("anfs-dev's lead manages
+    anfs-dev, anfs-admin"), names a space not a session, one line to split later; `backlog:`
+    defaults to the lead space's. Refinements proposed: one hop only (the target leads itself; no
+    chains or cycles, flagged invalid); one lead lease covers the space and every space
+    delegating to it (a session holds at most one lead lease); nested spaces without a stanza
+    inherit the enclosing managed space's setup, an explicit stanza wins; the lead's brief lists
+    the spaces it covers and their instructions, and work in a delegated space goes to a crew
+    member started in that space (its AGENTS.md and skills load there); messages to a delegated
+    space reach its lead. Open: delegation across organizations (sources): proposed same source
+    only by default.
