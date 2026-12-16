@@ -233,3 +233,12 @@ S7 anfs-n9lr, re-pointed), with `after:` in that order; amend decisions 12, 13, 
     coordinator gave); messages are addressed to a space, delivered to its first mate on whatever
     host. Consequence: chorus's "project" (chorus.yml, `chorus project ...`) becomes the space's
     backlog source in the terminology: a rename for the sequence.
+  - **The original impetus for chorus** (the person): an agent started in a random directory, then
+    asked to work on anfs. The hook, at the first work in a space: no first mate there, this
+    session assumes it; already the first mate of another space, refuse ("start someone in that
+    space"). A chorus setting **strict** (yes/no): strict refuses work for another space (quit and
+    restart there; or cd and make it home if the harness can). A space's work is done only by its
+    first mate (and its crew); none: one is created. To discuss: the trigger is the first *write*
+    in the space (reads always fine); crew acting for a first mate (subagents; another host's
+    session asked over the bus) may write; a restart rather than a cd (the harness loads its
+    instructions at start); cross-space cleanup like this session's on anfs-admin/website.
