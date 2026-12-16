@@ -3,9 +3,10 @@ type: item
 id: anfs-xe2c
 title: "Sources as YAML: every source cloned, only the active ones installed"
 kind: plan
-state: draft
+state: done
 unit: machines
 created: 2026-12-16
+closed: 2026-12-16
 generated: {by: claude-code, at: "2026-12-16T15:47:33+08:00"}
 ---
 
@@ -45,6 +46,7 @@ Was needed from the person: convert each host's lists by hand (below), then `sta
 
 ### 2026-12-16
 
+- state: draft → done (claude-code)
 Landed in core@0dd745a (anfs 0.36.0, ppm 0.12.2, pcm 0.15.2, wsm 0.17.1, pmm 0.10.2 docs only).
 `~/.config/anfs/user.yml` and `system.yml` (core/anfs ships `system.yml`: stack, core), `sources:
 {<alias>: {url: ..., active: false?}}`, the order the priority. `lib/anfs/sources.sh` reads them
