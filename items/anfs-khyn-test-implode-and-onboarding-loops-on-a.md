@@ -127,3 +127,23 @@ Was needed from the person: the go to push anfs-dev main (bf0addb) and to run th
   check, records, dirs, install-sources, pcm packages/validate/up, listener, service, messages,
   upgrade, nats. Pre-existing on main, not touched: settings.bats (ANFS_LOCK_WHY, PMM_REMOTE_*
   undocumented), anfsd.bats 1-6 on this Mac.
+- 2026-12-16, **run 5's findings fixed** (Sapphire: core 1b2dae6, anfs-dev 7d5c16e; onboard PASS,
+  75 pass, 3 fail; not rerun). core 58cbeec (anfs 0.39.3, podman 0.3.2; local main, not pushed):
+  the empty `~/.config/systemd/user` and `~/.config/systemd` after implode: anfs implode removes the
+  listener first, so its prune met a unit dir still holding nats's unit and podman.socket's wants
+  dir; podman's remove, last, pruned only the dirs ppm recorded it made, and anfs's listener had
+  made the unit dir before. `anfs_unit_dir_prune` now removes each empty parent up to, never,
+  `$XDG_CONFIG_HOME` (a unit dir outside it: only itself), and podman's `remove_linux` calls it
+  (service.bats 11/11, podman.bats 10/10, listener.bats 12/12). anfs-dev 91743d8 (dev 0.1.32;
+  lifecycle.bats 24/24, shellcheck clean): "old: install.sh --repo lcuser (again)" exit 1 was old
+  core's pcm 0.4.2 validating core/ui, whose allowed mount is core/nats's reader, with no core/nats
+  in old core's system stack: the upgrade loop now runs old install.sh until it passes, each known
+  old-core failure (`lc_old_core_known`: pcm-first, ui-reader) an info row and the person's
+  workaround (ui-reader: the bus's passwords made with old core's own `anfs_bus_nats_users`, as
+  core/nats's post_install would); another failure, or one twice, fails the loop. The first old
+  install.sh's 10:00 (exit 69, info) was **not** the script's timeout: lc_timeout always records
+  a `timeout` row (124), and T_INSTALL is 3600; no 600 s timer in old core's install path nor in
+  pmm exec. The step's log was not read (on Sapphire); likely Homebrew's install plus stack/cli's
+  formulas on a fresh arm64 guest. lc_run now notes `quiet for its last Ns` when a step's log was
+  silent for its last minute (`LC_QUIET_MIN`), so the next run tells a wait from work. Rerun:
+  `packages/dev/tests/lifecycle --local upgrade reinstall` (core unpushed).
