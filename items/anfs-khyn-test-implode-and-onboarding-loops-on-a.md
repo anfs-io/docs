@@ -65,3 +65,16 @@ Was needed from the person: the go to push anfs-dev main (bf0addb) and to run th
   ```
 
   Needs ~15 GB free per machine at once. Then each line of `$out/snags.txt` becomes an item.
+- 2026-12-16, **first run on Sapphire: all four failed; causes found and fixed** (not rerun).
+  onboard, reinstall (`anfs install lc-base`: stack not found): the loop's bug: `--repo` got the
+  bare repo's path, which anfs links as a local source with no files (it fell back to alias `user`,
+  no stacks/). The fixture and `--repo` now use `file:///var/tmp/anfs-lifecycle/lcuser.git`; core
+  now refuses a bare repo as a local source, naming its file:// URL. upgrade (old install.sh exit
+  69, pcm not installed): old core's own bug, fixed since (core 0f664be): the loop installs
+  core/pcm and reruns install.sh, an info row. remote (prefix asked every round): core's bug:
+  install.sh's `brew_prefix` wants `bin/brew`, so the prefix a person made never counted; on Linux
+  a writable empty prefix now counts, and the exit-77 message says what makes it done; with an older
+  install.sh the loop has the person run Homebrew's installer as agent and records a snag.
+  core f84ad45 (core/anfs 0.38.4; tests install-brew.bats 3/3, sources.bats 41/41), anfs-dev cec0045
+  (dev 0.1.29; lifecycle.bats 20/20). Neither pushed: the default run installs GitHub's main, so
+  until core is pushed run with `--local` to test 0.38.4 (remote then needs no second prefix round).
