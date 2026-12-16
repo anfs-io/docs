@@ -208,3 +208,20 @@ S7 anfs-n9lr, re-pointed), with `after:` in that order; amend decisions 12, 13, 
 - Written from the unit, the agents, remote-agents, workflow, harnesses and wsm-spaces units, the
   items named above, core AGENTS.md, stack/claude's and stack/chorus's READMEs, and the state
   read on mbp2 (the attachment). Nothing changed outside the docs.
+- 2026-12-16, discussion with the person (notes, not decisions yet):
+  - Two kinds of "needs you": development decisions (now, best in chat) and operational events
+    (later: a container failed on a host). Different lanes.
+  - The items are the backend; chat, the ui and the terminal are views onto it. Chat feeding the
+    items (Decided lines) is right and stays. The ui lacks a map (units, dependencies, what is
+    related to what): later, but it decides where the person works.
+  - The person is caught in the middle of low-value asks ("can I push?" after the work is done)
+    and Touch ID timeouts on every push: must be solved (approval policy, credentials).
+  - One agent to talk to, as Firstmate: the first mate runs the crew (subagents, other sessions,
+    other hosts) and brings the person only what needs them.
+  - Inter-agent traffic belongs on the bus: an LGAT agent that hits an anfs bug messages ANFS's
+    first mate on the bus (any host); the first mate triages. No docs ticket and push from LGAT.
+  - Today the first mate mixes the streams in chat (relays and backlog together), which muddies
+    it for the person.
+  - A space is its own universe (anfs-admin: the website and infra): an agent per space feels
+    right. The coordinator may date from before subagents, but its one-holder-per-space
+    exclusivity still matters.
