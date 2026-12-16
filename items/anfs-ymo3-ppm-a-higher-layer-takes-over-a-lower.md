@@ -3,10 +3,9 @@ type: item
 id: anfs-ymo3
 title: "ppm: a higher layer takes over a lower layer's link; a lower layer never drops a higher one's"
 kind: bug
-state: done
+state: ready
 unit: ppm
 created: 2026-12-16
-closed: 2026-12-16
 generated: {by: claude-code, at: "2026-12-16T20:14:46+08:00"}
 ---
 
@@ -26,6 +25,7 @@ link a higher installed layer provides.
 
 ### 2026-12-16
 
+- state: done → ready (claude-code)
 - state: ready → done (claude-code)
 Fixed in core@3b39a7d (ppm 0.13.3). `_pkg_layer_link`: an installed layer (it has a tracker) whose
 live link is in the way owns it, whether or not its tracker still holds the path, so a lower
