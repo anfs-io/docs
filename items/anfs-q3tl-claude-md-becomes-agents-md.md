@@ -4,6 +4,7 @@ id: anfs-q3tl
 title: "CLAUDE.md becomes AGENTS.md"
 kind: idea
 state: draft
+unit: harnesses
 tags: [toolkit]
 created: 2026-10-13
 ---
