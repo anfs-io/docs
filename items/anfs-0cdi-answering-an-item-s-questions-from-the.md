@@ -27,3 +27,10 @@ What it would take, when it does:
   anfs-4ojg decides whether the phone may), and `needs: person` clears when none is open.
 - **Mockups in the item page**: anfs-1fws's `.mockups/` attachment shown as a gallery (its phase 2),
   the first concrete case.
+
+## Notes
+
+- 2026-12-16, the person (on anfs-1fws): the Decided lines were easy to miss: a decision is a
+  UX question, not only a format one. Ideas to discuss: questions as a checklist (open `[ ]`,
+  decided `[x]` with the answer beside it), as Markdown task lists already render; the section
+  split into **Open** and **Decided**, open first; the item's header saying "3 of 12 open".
