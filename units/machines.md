@@ -110,7 +110,6 @@ project networks); cloud-init; agents driving machines; `space.yml` `containers:
 - [anfs-j9p7](../items/anfs-j9p7-a-vm-per-organization-stack-ships-images.md) plan, draft: A VM per organization: stack ships images, an organization's source ships machines
 - [anfs-pib0](../items/anfs-pib0-an-image-per-stack-the-anfs-step-s-build.md) idea, draft: an image per stack: the anfs step's build key follows its packages, not every source's commit
 - [anfs-rqum](../items/anfs-rqum-anfs-dev-anfs-hooks-read-the-sources-via.md) task, draft: anfs-dev anfs-hooks: read the sources via anfs src list --json, not the .list files
-- [anfs-t01n](../items/anfs-t01n-stack-git-onboard-publish-set-the-user.md) task, draft: stack/git onboard publish: set the user entry's url in user.yml, not awk on user.list
 - [anfs-xvox](../items/anfs-xvox-dev-vms-that-know-the-project.md) idea, draft: Dev VMs that know the project: credentials carried in, tooling detected
 - [anfs-kwfi](../items/anfs-kwfi-machine-files.md) plan, done: machine files
 - [anfs-sx8k](../items/anfs-sx8k-cli-parity.md) plan, done: pcm and pmm: the commands they share
@@ -124,5 +123,6 @@ project networks); cloud-init; agents driving machines; `space.yml` `containers:
 - [anfs-i7hy](../items/anfs-i7hy-pmm-volumes-guest-user-can-t-write-a-9p.md) bug, done: pmm volumes: guest user can't write a 9p share (uid mismatch)
 - [anfs-l80q](../items/anfs-l80q-stack-solana-on-arm64-linux-cargo-build.md) task, done: stack/solana on arm64 Linux: cargo-build-sbf, anchor via avm on a source-built Agave, txtx
 - [anfs-njkz](../items/anfs-njkz-pmm-push-from-macos-copies-appledouble.md) bug, done: pmm push from macOS copies AppleDouble ._ files into the guest
+- [anfs-t01n](../items/anfs-t01n-stack-git-onboard-publish-set-the-user.md) task, done: stack/git onboard publish: set the user entry's url in user.yml, not awk on user.list
 - [anfs-xe2c](../items/anfs-xe2c-sources-as-yaml-every-source-cloned-only.md) plan, done: Sources as YAML: every source cloned, only the active ones installed
 <!-- /chorus:items -->
