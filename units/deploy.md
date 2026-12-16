@@ -112,4 +112,5 @@ deployments/web/
 - [anfs-nrjj](../items/anfs-nrjj-targets.md) plan, ready: Targets, the tool, the provider contract
 - [anfs-cajq](../items/anfs-cajq-proxmox-publish.md) plan, ready: The proxmox provider
 - [anfs-2hxg](../items/anfs-2hxg-deployments.md) plan, ready: Deployments over OpenTofu
+- [anfs-4wig](../items/anfs-4wig-ctm-s-contract-with-cim-what-a-tenant.md) plan, draft: ctm's contract with cim: what a tenant operator gets from a site's cloud
 <!-- /chorus:items -->
