@@ -1,7 +1,7 @@
 ---
 type: item
 id: anfs-e5o4
-title: "iso's catalog lookup onto the source library (blocked: anfs_find matches directories, iso needs entries)"
+title: "iso's catalog lookup onto the source library (blocked: iso needs an entries mode)"
 kind: idea
 state: draft
 unit: linker
