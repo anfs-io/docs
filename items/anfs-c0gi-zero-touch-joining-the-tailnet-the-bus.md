@@ -79,6 +79,14 @@ A VM can join too, and its ui be seen from the phone. Two ways:
 
 ### 2026-12-16
 
+The URL step, for the automation (anfs-cy0m): after `tailscale serve --bg <ANFS_UI_PORT>`, the
+address is `tsm serve ls --json`'s row whose `port` is the ui's (stack/tailscale 0.4.0, a read of
+the toolkit API through its `meta.rpc`). The ui shows it on System with a QR code and the Home
+Screen steps, and warns when `ANFS_UI_HOSTS` lacks its host, so the join command's last step is to
+print that row's `url` (and write its `host` into the ui's `local.env`), and the person scans it.
+Not served, the ui points here.
+
+
 Option B (the host publishes a VM's ui) tried on mbp2. It works: the VM's ui is on the tailnet at
 `https://roberts-macbook-pro.beardie-kardashev.ts.net:8443/` (200 over Tailscale's certificate;
 its Overview is the guest's: 2 sources, 1 container running, pmm not installed), beside the Mac's
