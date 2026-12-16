@@ -104,6 +104,7 @@ Later: the `stack` source is renamed, so `stack/...` and `stacks/` do not read a
 - [anfs-9mr4](../items/anfs-9mr4-boxes.md) plan, ready: Boxes: a stack applied to a container or a VM
 - [anfs-xkgt](../items/anfs-xkgt-roundtrips.md) plan, ready: The round trips as "a stack onto a target"
 - [anfs-bmyo](../items/anfs-bmyo-path-set-outside-the-env-band-bash-lc.md) bug, ready: PATH set outside the env band: bash -lc has no solana, cargo-build-sbf or local gems
+- [anfs-geo0](../items/anfs-geo0-stack-solana-source-build-no-agave.md) bug, ready: stack/solana source build: no agave-install config.yml, so agave-install list fails
 - [anfs-x74c](../items/anfs-x74c-stacks.md) plan, done: Stacks: the manifest and anfs's commands on the host
 - [anfs-ohgz](../items/anfs-ohgz-system.md) plan, done: `system`: the toolkit is a stack
 - [anfs-cg77](../items/anfs-cg77-container-manifest.md) plan, done: `container.yml`, the hook for every resource, pcm's memory
