@@ -3,9 +3,10 @@ type: item
 id: anfs-2tjw
 title: "core/ppm: remove_from_file breaks on a / in the line under GNU sed"
 kind: bug
-state: ready
+state: done
 unit: ppm
 created: 2026-12-16
+closed: 2026-12-16
 generated: {by: claude-code, at: "2026-12-16T20:10:56+08:00"}
 ---
 
@@ -19,3 +20,13 @@ sed, which ends the address there, so a line with a `/` (`Include config.d/*.con
 removed on Linux (BSD sed on macOS takes it). From GNU sed's parsing, not reproduced here (no GNU
 sed on this Mac). stack/ssh no longer uses it. Fix: escape `/` as `\/` (or filter with
 `grep -vxF` into the file in place).
+
+## Log
+
+### 2026-12-16
+
+- state: ready → done (claude-code)
+Fixed in core@8422678 (ppm 0.13.1): `remove_from_file` uses no sed: `grep -vxF` into a temp file,
+written back with `cat >` (a link stays a link, the mode is kept). No gsed here: the new test runs
+the function with `os` stubbed to linux, the GNU code path, which failed before (BSD sed took the
+pattern as `-i`'s suffix) and passes now. Tests: ppm file-lines.bats 5/5.
