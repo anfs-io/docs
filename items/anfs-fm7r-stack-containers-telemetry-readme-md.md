@@ -4,6 +4,7 @@ id: anfs-fm7r
 title: "stack/containers/telemetry/README.md names `~/.config/pcm/registry.yml`"
 kind: idea
 state: draft
+unit: pcm
 tags: [toolkit]
 created: 2026-12-13
 ---
