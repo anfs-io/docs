@@ -4,6 +4,7 @@ id: anfs-42ka
 title: "The pre-commit hook and a pathspec commit"
 kind: idea
 state: draft
+unit: workflow
 tags: [toolkit]
 created: 2026-10-19
 ---
