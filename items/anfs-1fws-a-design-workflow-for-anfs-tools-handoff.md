@@ -183,7 +183,18 @@ MCP key) is moot for now.
 **Decided:** (the person, 2026-12-16) 6: mockups committed, as recommended.
 **Decided:** (the person, 2026-12-16) 11: the references as suggested (Linear, Plane, GitHub
 Projects, Vercel's dashboard); the person does not assess them further.
-The others (5, 7, 8, 9, 10, 12) stand as recommended, per this item's rule. Note for 10: anfs-6vcb
+**Decided:** (the person, 2026-12-16, asked in chat) 5: Penpot runs on **Sapphire** (32 GB, usually
+on), a pcm container served on the tailnet like the ui.
+**Decided:** (the person, 2026-12-16) 7: no new kind or state: the tag `design`, the mockups
+attachment, `needs: person` while choosing.
+**Decided:** (the person, 2026-12-16) 8: W3C (DTCG) tokens JSON is the source of truth; anything
+else is generated from it.
+**Decided:** (the person, 2026-12-16) 9: until the ui shows a gallery (anfs-0cdi), mockups are
+reviewed on the phone through **Penpot's share link** (on Sapphire, over the tailnet), posted in
+chat.
+**Decided:** (the person, 2026-12-16) 10: the pilot is the **Work › Items list**.
+**Decided:** (the person, 2026-12-16) 12: the brand (anfs-jkim) after the pilot.
+Every question is answered. Note for 10: anfs-6vcb
 was built meanwhile (sortable table, optional grouping, breadcrumbs), so the pilot takes the
 Items list as it is now, its look open.
 
