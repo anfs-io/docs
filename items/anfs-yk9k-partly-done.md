@@ -3,10 +3,11 @@ type: item
 id: anfs-yk9k
 title: "Partly done"
 kind: idea
-state: draft
+state: done
 unit: machines
 tags: [toolkit]
 created: 2026-12-15
+closed: 2026-12-17
 ---
 
 # Partly done
@@ -21,3 +22,11 @@ by core 375a7ed, and runner.bats passes at 3fc21a7. exit-trap.bats not looked in
 cli/07, core 55262f2 and after): runner.bats 7 (bare `!` test lines in log.bats 287, pins.bats
 70-84, wsm skills.bats 375), pmm-runtime.bats 6 (`ssh_config_write`: no `Host web1`), ppm
 exit-trap.bats 1 (a 60 s timeout; passes run alone with the person's HOME). Not looked into.
+
+- 2026-12-17: Finished: runner.bats 7 passes after core 5d4ddf7 (five new bare ! lines made not); pmm-runtime.bats (6/6) and ppm exit-trap.bats (3/3) pass.
+
+## Log
+
+### 2026-12-17
+
+- state: draft → done (claude-code)
