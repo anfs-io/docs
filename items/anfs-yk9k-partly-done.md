@@ -4,6 +4,7 @@ id: anfs-yk9k
 title: "Partly done"
 kind: idea
 state: draft
+unit: machines
 tags: [toolkit]
 created: 2026-12-15
 ---
