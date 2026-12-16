@@ -12,7 +12,7 @@ generated: {by: claude-code, at: "2026-12-16T09:33:21+08:00"}
 
 # A design workflow for ANFS: tools, handoff and chorus
 
-**Needs the person:** read the recommendation, then answer the 12 questions at the end (reply with
+Read the recommendation, then answer the 12 questions at the end (reply with
 the numbers you change; the rest stand as recommended).
 
 ## Summary
