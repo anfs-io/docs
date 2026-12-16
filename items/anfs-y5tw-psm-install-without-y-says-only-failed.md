@@ -3,13 +3,14 @@ type: item
 id: anfs-y5tw
 title: "psm install without -y says only 'failed' when it cannot prompt"
 kind: bug
-state: ready
+state: dropped
 report: r-20261025-1
 created: 2026-10-25
+closed: 2026-12-16
 generated: {by: claude-code, at: "2026-12-15T19:56:43+08:00"}
 ---
 
-Status: open
+Status: closed
 
 Package: `core/psm`
 
@@ -127,3 +128,11 @@ Recent failures in the log (~/.local/state/anfs/anfs.log):
 2026-10-24T22:25:56-0400 wsm[21183] start: 21183-1792895156 listen --hook --max 86340s --claim 01a16f6a-5cde-7b4b-876b-87249f12947b coordinator
 2026-10-24T23:20:03-0400 wsm[21183] end: 21183-1792895156 1
 ```
+
+**Log:** 2026-12-16: closed (solana-spike, relaying the person): does not reproduce at core f2dc1ab with skills 1.7.4; no pin wanted; inbox item 9d68e730 dismissed on Sapphire. A text-only report from before the records, so `anfs report close` cannot find it (anfs-hsj3).
+
+## Log
+
+### 2026-12-16
+
+- state: ready → dropped (claude-code)
