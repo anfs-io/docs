@@ -126,3 +126,11 @@ own ui on 443, untouched.
 - **For the automation**: a provision step for the guest needs a real login session (pmm exec's
   ssh as the user, not `su -l` from root) for anything that touches systemd user units; option B
   needs no key and no new device, but each VM needs its own Serve port and a forward chosen free.
+
+### 2026-12-16 — Penpot's Serve port (anfs-kc4b)
+
+For the automation: Penpot on Sapphire is served on the tailnet at HTTPS **8444**
+(`tailscale serve --bg --https=8444 http://127.0.0.1:9001`; 443 is the ui, 8443 mbp2's VM ui
+above), and its `PENPOT_PUBLIC_URI` (`~/.config/pcm/containers/penpot/local.env`) must be the same
+`https://<host>.<tailnet>.ts.net:8444`. A container that is served needs both written together: the
+Serve entry and the URL it builds links from. Today both are by hand (the person runs the serve).
