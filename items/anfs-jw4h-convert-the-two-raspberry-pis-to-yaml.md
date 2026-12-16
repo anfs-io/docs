@@ -47,3 +47,18 @@ Then `ppm upgrade` brings core >= anfs 0.36.1, ppm 0.12.2, pcm 0.16.0, pmm 0.12.
    status` exit 0; services the Pi runs still up (`pcm ps`); `ppm list --status=gone` empty.
 
 Over ssh from a Mac (the Pis are RWS's: no rjayroach source on them). Log each Pi's result here.
+
+## Log
+
+- 2026-12-16, survey of **bp1** (Rws-sg-main, read-only): aarch64, Debian 13, 193G free, 15Gi RAM.
+  Sources anfs-dev, core, rws, stack, all clean on origin/main but old: core 00c99a7 and stack
+  c5669d7 (2026-11-29), rws 76cd50f (2026-12-11), anfs-dev 9a41463 (2026-12-10); **anfs 0.2.19,
+  ppm 0.2.10** (current: 0.37.0, 0.12.2). `~/.config/anfs`: anfs.conf and user.list → rws;
+  anfs.env and system.list → core (links, not plain files). 29 packages: core 10 (anfsd recorded
+  0.3.3, running v0.4.0), stack 17 (incl. op 0.1.6, which later became stack/1password; cim,
+  cluster-host-manager, cluster-manager, cloud-infrastructure-manager), rws 2 (git, ssh); none
+  gone. No containers; user units anfs-nats, anfsd, anfs-rpc(-write).socket; JetStream 105 msgs,
+  last 2026-11-29. git identity set; GitHub ssh as rjayroach. op 2.42.0 installed, **no
+  service-account or Connect token**, fnox 1.48.0 (config.toml only), no vsm: 1Password access not
+  set up as far as the files show (an `op vault list` ran before a correction arrived: no vaults
+  printed, so not signed in). No tailscale. The user source is already aliased `rws` (no rename).
