@@ -57,3 +57,8 @@ afterwards (sudo needs a password there: the polkit path).
   <when>: loginctl: <why>; sudo -n: <why>)`.
 - Found, not fixed (pre-existing on main): anfsd.bats 1-6 fail (it expects v0.5.0, pins.yml is
   v0.6.1); settings.bats: anfs.env lacks ANFS_LOCK_WHY, pmm.env PMM_REMOTE_PATH/PMM/RSYNC/SSH.
+- 2026-12-16, **bp1: pass** (Rws-sg-main). Linger turned on **without sudo** during `ppm upgrade`
+  (the anfs/anfsd hook, before core/nats's): `Linger=yes`, `/var/lib/systemd/linger/rws` created,
+  `~/.local/state/anfs/linger` = `enabled … loginctl` (the polkit path: plain loginctl was
+  allowed), `anfs bus status`: `linger ok`. Follow-up: it was enabled silently; print one
+  "linger enabled (the bus runs without a login)" line in the install output. (anfsd's package 0.8.0 running binary v0.6.1 is the pin, as on mbp2.)
