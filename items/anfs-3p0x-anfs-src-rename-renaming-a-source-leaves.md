@@ -28,3 +28,25 @@ stack/vsm, 1password, tailscale, rjayroach/pjm; tailscale by rjayroach/tailscale
 is too risky (it could remove the tailscale cask and unlink ~/.ssh/authorized_keys). Sapphire
 runs through a temporary `sources/user → rjayroach` link until `anfs src rename` exists; it must
 rewrite ppm's records **and the claims** from `<old>/` to `<new>/`, relink, and remove nothing.
+
+**Log:** 2026-12-16, core@0040b54 (core/anfs 0.37.0): `anfs src rename [-n] <old> <new>`
+(lib/anfs/rename.sh). It moves the clone (or finishes one moved by hand: `sources/<old>` a link to
+`sources/<new>`), renames the user.yml key when it lists `<old>`, moves ppm's trackers to
+`installed/<new>/` (a tracker under both names is merged: by, files, links, resources and software
+the union) and rewrites `<old>/` to `<new>/` in every tracker's `by:` (dep:, stack:, container:,
+any --by label), claims.yml, the backup manifest, anfs's callbacks and stack records, psm's
+skills.yml and pmm's machine state; moves `~/spaces/<old>`; relinks every link into
+`sources/<old>/` relative into `sources/<new>/`; then removes the `sources/<old>` link. No install,
+no remove, no hook. Tests: packages/anfs/tests/src-rename.bats (5, pass). On Sapphire, once core is
+pushed and pulled (`anfs src update core`):
+
+    anfs src rename -n user rjayroach      # the plan: 7 trackers merged, 1 moved, the labels, the links
+    anfs src rename user rjayroach
+    anfs src ls                            # no user; rjayroach a clone
+    ppm list | grep '^user/'               # nothing
+    ppm show rjayroach/anfs                # by: dep:core/wsm, dep:core/pcm, ... (the claims followed)
+    grep -rlE '(^|[^A-Za-z0-9_.-])user/|sources/user' ~/.local/state/ppm ~/.local/state/anfs/stacks ~/.local/state/anfs/callbacks ~/.local/state/psm   # nothing
+    find ~/.claude ~/.config ~/.local/bin ~/.local/lib ~/.ssh -maxdepth 3 -type l -lname '*sources/user*'   # nothing
+
+Then `ppm remove -y`, `ppm install -f` and stacks see `rjayroach/*` only; `state: done` when it
+checks out there.
