@@ -62,3 +62,11 @@ afterwards (sudo needs a password there: the polkit path).
   `~/.local/state/anfs/linger` = `enabled … loginctl` (the polkit path: plain loginctl was
   allowed), `anfs bus status`: `linger ok`. Follow-up: it was enabled silently; print one
   "linger enabled (the bus runs without a login)" line in the install output. (anfsd's package 0.8.0 running binary v0.6.1 is the pin, as on mbp2.)
+- 2026-12-16, **the silent enable fixed** (core 1e0730f anfs 0.39.1 / ppm 0.13.5, 1b2dae6 ppm
+  0.13.6; not pushed). It was never the message: service.sh already said "linger on for ..."
+  through user_message, but bp1's enable ran in `ppm upgrade`, whose reinstall runs cmd_install
+  inside anfs_run, so its flush printed the note into the run's log; and `anfs install` runs ppm
+  with `-q`, which drops every note (the refusal too). Now: the line is "linger enabled: the bus
+  runs without a login (<user>, <how>)", said with ppm's new `user_notice` (a note `-q` still
+  prints; the refusal too), and ppm upgrade leaves the reinstall's notes for its own flush, after
+  its summary. Tests: messages.bats, service.bats, upgrade.bats (new case failed before).
