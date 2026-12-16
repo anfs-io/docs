@@ -267,9 +267,10 @@ inbox with no human or session in the middle except where an approval is declare
   **NATS + JetStream** (subjects by space and type, durable consumers, accounts and permissions,
   leaf nodes for bridges), on the dev host as in production. The JSONL files are the spool (an
   emit never blocks or fails) and a greppable mirror; `anfsd` ships, dispatches and supervises,
-  and is not a broker. Production agent orchestration uses a durable workflow engine (Temporal,
-  Restate or Inngest) through a cnfs component; A2A's task states are the reference for work items
-  and inboxes (to be checked before 03). What stays ours: spaces as agent homes, identity and
+  and is not a broker. Production agent orchestration uses a durable workflow engine (Temporal
+  or Hatchet: MIT, Ruby SDKs; Solid Queue when no durable wait is needed; not Restate (BSL) or
+  Inngest (SSPL)) through a cnfs component; A2A 1.0's task and state names are used exactly for
+  work items and inboxes (decided 2026-12-16, anfs-3cvx). What stays ours: spaces as agent homes, identity and
   roles, approvals policy, the layering rule, the toolkit integration.
 
 ## Beyond the dev host: the bus in production
