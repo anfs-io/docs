@@ -100,7 +100,6 @@ project networks); cloud-init; agents driving machines; `space.yml` `containers:
 - [anfs-qcky](../items/anfs-qcky-cloud-init.md) plan, ready: cloud-init
 - [anfs-hps9](../items/anfs-hps9-retire-ppm-vm.md) plan, ready: Retire ppm vm and ppm container
 - [anfs-bc22](../items/anfs-bc22-a-from-image-ignores-build-disk.md) bug, ready: a from: image ignores build.disk
-- [anfs-i7hy](../items/anfs-i7hy-pmm-volumes-guest-user-can-t-write-a-9p.md) bug, ready: pmm volumes: guest user can't write a 9p share (uid mismatch)
 - [anfs-is1v](../items/anfs-is1v-pmm-hides-tart-list-s-failure-snapshots.md) bug, ready: pmm hides tart list's failure: snapshots vanish while a tart machine runs
 - [anfs-l80q](../items/anfs-l80q-stack-solana-on-arm64-linux-cargo-build.md) task, ready: stack/solana on arm64 Linux: cargo-build-sbf, anchor via avm on a source-built Agave, txtx
 - [anfs-zf0q](../items/anfs-zf0q-pmm-snapshot-list-doesn-t-see-a-project.md) bug, ready: pmm snapshot list doesn't see a project tart machine's snapshots
@@ -118,5 +117,6 @@ project networks); cloud-init; agents driving machines; `space.yml` `containers:
 - [anfs-1il8](../items/anfs-1il8-lookup.md) plan, done: One lookup library
 - [anfs-ghi1](../items/anfs-ghi1-machine-file.md) plan, done: The machine file in Compose's terms; pcm's project files
 - [anfs-arsm](../items/anfs-arsm-commands.md) plan, done: The commands, and space.yml's stanzas
+- [anfs-i7hy](../items/anfs-i7hy-pmm-volumes-guest-user-can-t-write-a-9p.md) bug, done: pmm volumes: guest user can't write a 9p share (uid mismatch)
 - [anfs-njkz](../items/anfs-njkz-pmm-push-from-macos-copies-appledouble.md) bug, done: pmm push from macOS copies AppleDouble ._ files into the guest
 <!-- /chorus:items -->
