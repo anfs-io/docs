@@ -5,7 +5,6 @@ title: "pmm image push/pull: share a build between hosts over the tailnet"
 kind: plan
 state: ready
 unit: machines
-after: [anfs-j9p7]
 created: 2026-12-16
 generated: {by: claude-code, at: "2026-12-16T17:42:26+08:00"}
 ---
