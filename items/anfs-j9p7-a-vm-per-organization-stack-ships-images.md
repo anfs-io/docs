@@ -30,8 +30,10 @@ onboarding test of its own.
 
 **Decided:** (the person, 2026-12-16) the person's own source goes in no VM. The Macs are the
 person's, the Raspberry Pis are RWS's; everyone else gets a VM of their own. An organization VM
-carries core, stack and its organization's source only; git identity and agent logins come from
-that source or are carried in from the host (anfs-xvox step 3), never the person's dotfiles.
+carries core, stack and its organization's source only.
+**Decided:** (the person, 2026-12-16) git identity and the like live in each organization's source
+(always the goal; the layering confused it); never taken from the host's dotfiles. Whether any of
+it is ever carried in from the host is deferred. Agent and API credentials: the proxy (after).
 **Decided:** (the person, 2026-12-16) a machine from a source is named `<source>-<name>`
 (`lgat-solana`, `cnfs-rails`) unless its machine.yml sets `name:` (pmm's "a name is one
 machine": the name is the disk, snapshots and state, so two sources' `rails` must not collide).
