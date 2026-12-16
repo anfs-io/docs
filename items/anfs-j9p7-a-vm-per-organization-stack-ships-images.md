@@ -205,3 +205,12 @@ j9p7org, no host identity or key; step 4 refused. Then lgat moves `lgat-solana` 
     overrides, own refused, pushed, image).
   - **Next**: the push (core, stack, anfs-dev) and the end-to-end test above, with the person's
     go; lgat's and cnfs's sessions take the handover.
+- 2026-12-16, **end-to-end test on Sapphire passed** (sapphire-main): rails-dev built and tested in
+  3m50s (ruby, Rails 8.1.4.1, pg, psql 17.12, node 26.15); solana-dev in 21m35s (anchor via avm,
+  agave 4.1.2). A scratch inactive source `j9p7org`: `pmm up rails` refused (inactive, full name
+  only); `pmm up j9p7org/rails` ok in 27s. Inside: sources core, stack and j9p7org only, user.yml
+  written by pmm; not inside: rjayroach, lgat, cnfs, rws, anfs-dev, anfs-admin, git identity, the
+  host's ssh key. Naming the person's source refused ("it goes in no VM"). Images kept on Sapphire
+  (for `pmm image pull`, anfs-6733, once the Macs reach each other). Snags: step 5's `anfs src
+  remove` needs `-y` without a terminal; the add/remove round trip re-quoted rjayroach's user.yml
+  (filed); a yq "default output is now auto" warning in the provision log (filed with it).
