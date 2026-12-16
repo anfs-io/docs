@@ -4,6 +4,7 @@ id: anfs-yvxl
 title: "`anfs config list --all`"
 kind: idea
 state: draft
+unit: config
 tags: [sources]
 created: 2026-10-22
 ---
