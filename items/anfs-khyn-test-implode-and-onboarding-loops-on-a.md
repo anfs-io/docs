@@ -99,3 +99,17 @@ Was needed from the person: the go to push anfs-dev main (bf0addb) and to run th
   remove disables podman.socket. anfs-2tjw (ppm 0.13.1): remove_from_file without sed. anfs-9zu7
   (`anfs list` missing lcuser rows) open: core has no cache `anfs list` reads; needs that step's
   output from the run.
+- 2026-12-16, **run 4's findings in the script fixed** (anfs-dev 7d5c16e, dev 0.1.31, local main,
+  not pushed; lifecycle.bats 22/22, shellcheck clean; not rerun). anfs-9zu7 was the script's: under
+  the guest PREAMBLE's `set -o pipefail`, `anfs list | grep -Eq '^lcuser/lc-base…'` exits 141 (grep
+  -q quits at the match, anfs list gets SIGPIPE), so the check failed on a match. Every early-exit
+  reader fed by a pipe (`| grep -q`, `| head`, four guest scripts, three host functions) now reads
+  a captured string; a bats test asserts none is left. Leftovers: the system's
+  `default.target.wants` and `firewalld.service.wants` (netavark's) are `review`; Homebrew's
+  `~/.config/homebrew/trust.json` is `kept`; remote's "claude is gone after implode" is info, not a
+  snag (implode removes stack/claude). **For core:** the empty `~/.config/systemd/user/*.target.wants`
+  stay `left`, they are anfs's to prune: `anfs_service_remove` (service.sh, `WantedBy=default.target`)
+  and `anfs_rpc_listener_remove` (listener.sh, `sockets.target`) disable, then `rmdir` the unit dir
+  and its parent, which fails because `systemctl --user enable` made `default.target.wants`/
+  `sockets.target.wants` inside it and disable leaves them empty; rmdir the wants dir first.
+  The anfs.env layering and pcm validation checks stay (another session's).
