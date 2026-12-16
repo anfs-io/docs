@@ -306,4 +306,5 @@ None left: the draft's seven were answered on 2026-10-21 (decisions 8–14).
 - [anfs-l8k3](../items/anfs-l8k3-pcm-ls-fails-silently-when-a-service-s.md) bug, done: pcm ls fails silently when a service's definition is in an inactive source
 - [anfs-lb8u](../items/anfs-lb8u-anfs-src-set-url-alias-url-one-write.md) task, done: anfs src set-url <alias> <url>: one write through sources.sh; stack/git onboard publish uses it
 - [anfs-lssr](../items/anfs-lssr-anfs-src-add-remove-rewrites-user-yml-s.md) bug, done: anfs src add/remove rewrites user.yml's formatting, dirtying the user's source repo
+- [anfs-xyil](../items/anfs-xyil-no-magic-user-alias-a-user-source-takes.md) task, done: No magic user alias: a user source takes its name; upgrade renames an old 'user' source
 <!-- /chorus:items -->
