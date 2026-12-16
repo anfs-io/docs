@@ -56,3 +56,12 @@ cut is the wrapped tools' news: `meta.news` in package.yml, the gatherer over `p
 more than a declaration (transcripts or speech-to-text, longer summaries, rights).
 
 **Agnostic (the person, 2026-12-16):** for anfs, cnfs and lgat alike: see anfs-oqlu.
+
+**The person, 2026-12-16 (later):** each user rates each news item's relevance, over time; the
+app stores the ratings and a decision model ("Jev or similar", as the person said; to identify:
+likely a learning-to-rank or bandit/preference model) refines the feed per user. To design with
+it: the rating's shape (thumbs, 1-5, or relevant/not plus why), where ratings live (per user,
+private by default; the shared summaries stay the same for everyone), the model (start simple:
+per-tag weights from ratings with decay, then a contextual bandit or a small ranker once there is
+data), cold start (tags from the user's spaces and installed packages), and explaining a rank
+("shown because you rated X tools up").
