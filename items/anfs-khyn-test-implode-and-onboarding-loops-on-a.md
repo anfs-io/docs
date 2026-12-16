@@ -89,3 +89,13 @@ Was needed from the person: the go to push anfs-dev main (bf0addb) and to run th
   lists lcuser as `user` (`user/anfs`, `user/hello`), as old core's install.sh registers `--repo`,
   so the rerun finds `user/anfs`. Core's own findings (anfs.env layering, list cache, exit 77,
   podman.socket, empty dirs) are another session's; the loops still check them.
+- 2026-12-16, **run 3's core findings: four fixed, one open** (core main 3b39a7d, 4 ahead of
+  origin, not pushed). anfs-ymo3 (ppm 0.13.3): an installed higher layer's live link is never
+  dropped by a lower layer's install, though its tracker lost it, and goes back into that tracker
+  (the takeover half was right; how the run's tracker lost anfs.env not reproduced off-VM).
+  anfs-d29d (anfs 0.38.5): ppm's 77 stops `anfs install` with 77 and the sudo ask, install.sh
+  passes it on (no more "psm is still not installed"). anfs-ii85 (ppm 0.13.2, podman 0.3.1):
+  remove and implode prune the empty dirs ppm made (recorded in `$PPM_STATE_HOME/dirs`), podman's
+  remove disables podman.socket. anfs-2tjw (ppm 0.13.1): remove_from_file without sed. anfs-9zu7
+  (`anfs list` missing lcuser rows) open: core has no cache `anfs list` reads; needs that step's
+  output from the run.
