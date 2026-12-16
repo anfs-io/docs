@@ -3,7 +3,8 @@ type: item
 id: anfs-ymo3
 title: "ppm: a higher layer takes over a lower layer's link; a lower layer never drops a higher one's"
 kind: bug
-state: ready
+state: done
+closed: 2026-12-16
 unit: ppm
 created: 2026-12-16
 generated: {by: claude-code, at: "2026-12-16T20:14:46+08:00"}
@@ -39,3 +40,23 @@ anfs.env was not reproduced here (no VM); the next run shows whether another pat
 Tests (temp HOME): layered-deps.bats 21/21 (new: core again keeps the higher layer's link its
 tracker lost, listed or not, and records it), install-sources.bats 13/13 (new: install.sh rerun
 over such a link), plan, backup, check, records.
+
+### 2026-12-16 (reopened: anfs-khyn's run 4)
+
+- 0.13.3 did not take: run 4's fresh guests still had no anfs.env link. Reproduced for real in a
+  temp HOME (install.sh --sources core,stack --repo file:// clone of the lifecycle fixture
+  --skip-deps --no-shell, brew/mise/launchctl stubbed): after install_repo the link and
+  lcuser's tracker were right; `anfs install system` dropped both. **Root cause**: the system
+  stack names `core/anfs`; core/podman's bare `anfs` adds `lcuser/anfs` after it, so the lower
+  layer ran first in the same run. Its skip of lcuser's live anfs.env (the "higher" rule) went
+  into the shared skip list; lcuser/anfs then skipped its own file, its tracker was rewritten
+  without it, and meta_cleanup_stale removed the link. Not install.sh's stow_base and not the
+  reinstall. Fix core@884e3c9 (ppm 0.13.4): the skip list records whose each entry is
+  (`PPM_SKIP_BY`); before a layer plans, its own and lower layers' entries come off
+  (`_skip_release`), so it keeps its link, or replaces a lower one's and drops it from that
+  tracker. Tests: new install-repo-layer.bats 3/3 (the real install.sh --repo + anfs install
+  system; the plan order core then lcuser; a lower layer's link taken over), failing before the
+  fix; layered-deps 21, backup 22 (its two-layer test now sets each layer's
+  PPM_CURRENT_PACKAGE, as installs do), manifest, move, plan, check, records, dirs,
+  install-sources all pass.
+- state: ready → done
