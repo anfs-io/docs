@@ -103,3 +103,15 @@ is built.
   `cim device enroll node2`; `cim host apply node2 pve1 pve2 pve3`; cluster.yml `name: rws-lab`
   (members pve1-3, links [storage, compute]); `cim cluster plan` (no change), `apply`,
   `cim cluster verify`, `cim host verify`.
+
+## Log: rws-lab adopted by cim 0.6.0 on node2 (2026-12-17)
+
+node2's session (core 9a924c3, stack 6384579), the person approving the sudo use on node2: discover (sudo nmap
+by path, 3 known + the libvirt bridge), node2 defined as the backplane, `device enroll node2 -y`
+(no terminal: 77 without `-y`, as designed; asserted the address, changed=0), `host apply node2
+pve1 pve2 pve3` (pve1-3 changed=0; node2 changed=1: `/etc/sysctl.d/90-cim.conf`
+`net.ipv4.ip_unprivileged_port_start=53`, live), cluster.yml `name: rws-lab`, links storage
+(10.41.0.0/24, link0) and compute (10.40.0.0/24, link1). **`cim cluster plan`: no changes**
+(adopts it); apply changed=0, "rws-lab quorate, 3 member(s), link(s) storage, compute up";
+cluster verify and host verify pass (node2's play skipped: no boot media declared). Snapshots on
+pve1-3: clean, pre-cim, pre-adopt. Findings filed: the backplane's sysctl, yq's output warning.

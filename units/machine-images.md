@@ -91,8 +91,10 @@ image directory; 02 does the layout, 03 the dispatch.
 - [anfs-3tqo](../items/anfs-3tqo-stack-stacks-cim-lab-the-lab-host-s.md) task, ready: stack: stacks/cim-lab, the lab host's software (G9)
 - [anfs-470l](../items/anfs-470l-app-host-a-debian-13-child-with-docker.md) task, ready: app-host: a debian-13 child with Docker Engine for Kamal
 - [anfs-74nh](../items/anfs-74nh-pmm-a-project-s-snapshot-snapshot-create.md) plan, ready: pmm: a project's snapshot (snapshot create --all, reset --all) (G4)
+- [anfs-dre3](../items/anfs-dre3-cim-yq-prints-default-output-is-now-auto.md) task, ready: cim: yq prints 'default output is now auto' 4x per run; pass -oy
 - [anfs-fv7k](../items/anfs-fv7k-stack-router-a-pmm-image-from-debian-13.md) task, ready: stack/router: a pmm image from debian-13 (nftables, keepalived, FRR), exported qcow2
 - [anfs-iar5](../items/anfs-iar5-cim-lab-create-restore-up-down-reset.md) plan, ready: cim lab: create, restore, up, down, reset, verify, status; lab.yml (G1)
+- [anfs-irvx](../items/anfs-irvx-cim-backplane-no-host-wide-unprivileged.md) task, ready: cim backplane: no host-wide unprivileged_port_start=53; give the service its ports
 - [anfs-j0v8](../items/anfs-j0v8-recreate-node2-s-proxmox-lab-from-a-bare.md) plan, ready: cim lab: a lab is a cim site on virtual metal, restored from its git repo on a bare amd64 box
 - [anfs-o02v](../items/anfs-o02v-cim-the-metal-provider-seam-metal-pmm.md) plan, ready: cim: the metal provider seam, metal/pmm its first provider (G2)
 - [anfs-q58r](../items/anfs-q58r-cim-site-benchmark-fio-for-disks-and.md) plan, ready: cim site benchmark: fio for disks and pools, iperf3 between nodes on each network, one report
