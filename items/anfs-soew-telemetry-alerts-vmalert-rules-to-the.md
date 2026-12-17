@@ -5,6 +5,7 @@ title: "telemetry alerts: vmalert rules to the bus for the operations agent (def
 kind: plan
 state: draft
 unit: operations
+tags: [deferred]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T22:17:26+08:00"}
 ---
