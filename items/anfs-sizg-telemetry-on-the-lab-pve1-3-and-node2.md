@@ -5,6 +5,7 @@ title: "telemetry on the lab: pve1-3 and node2 into node2's telemetry, proven"
 kind: task
 state: ready
 unit: deploy
+after: [anfs-wesi, anfs-gw0g]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T22:17:27+08:00"}
 ---
