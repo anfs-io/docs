@@ -119,3 +119,5 @@ answers are there.
   - node2: `anfs src update stack`; `cim cluster plan` (+ matcher cim-events-all, metric server a
     note), `cim cluster apply`, then the services layer, then `cim cluster apply` again for the
     metric server, `cim cluster verify`.
+
+- 2026-12-18, node2 (cim 0.8.4): proven on rws-lab. Hosts: site DNS, node_exporter and journal-upload on node2 and pve1-3. Cluster: replication */5 and HA healthy, metric server cim-otlp, webhook cim-events plus matcher cim-events-all. Telemetry verify: proxmox_node_* from pve1-3, node_* and logs from all four. NAS (TrueNAS 27.0.1): pool tank mirror, NFS on the storage net, Proxmox storages nas-backups and nas-iso active on pve1-3. Snapshot `storage-telemetry` taken.

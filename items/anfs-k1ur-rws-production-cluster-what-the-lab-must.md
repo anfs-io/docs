@@ -130,3 +130,5 @@ reboot, quorum checked, next); the lab rehearses them first.
     `memory: 5G` in `~/lab/pve/pmm.yml`, each node down and up in turn. Then cluster.yml
     `replication: {schedule: "*/5"}`, `ha: true`; services.yml's `nas` (kinds/truenas/README.md);
     `cim cluster plan`, `apply`, `verify`; `cim service plan nas`, `apply nas`, `verify nas`.
+
+- 2026-12-18, node2 (cim 0.8.4): proven on rws-lab. Hosts: site DNS, node_exporter and journal-upload on node2 and pve1-3. Cluster: replication */5 and HA healthy, metric server cim-otlp, webhook cim-events plus matcher cim-events-all. Telemetry verify: proxmox_node_* from pve1-3, node_* and logs from all four. NAS (TrueNAS 27.0.1): pool tank mirror, NFS on the storage net, Proxmox storages nas-backups and nas-iso active on pve1-3. Snapshot `storage-telemetry` taken.
