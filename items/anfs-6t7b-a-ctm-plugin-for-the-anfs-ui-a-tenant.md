@@ -28,6 +28,7 @@ network, quotas, deployments) read from ctm's `--json` lists, and its actions ct
 
 - cim's plugin first (the person's order, 2026-12-17): [anfs-bb2n](anfs-bb2n-a-cim-plugin-for-the-anfs-ui-the-first.md)
 - ctm's contract with cim, then ctm itself: [anfs-4wig](anfs-4wig-ctm-s-contract-with-cim-what-a-tenant.md)
+- ctm itself, its commands, `meta.rpc` and the ui's identity (proposal): [anfs-8om8](anfs-8om8-ctm-the-anfs-tenant-manager-tenants-on-a.md)
 - ui plugins as they are (anfs-skck, done); plugins in a shipped image: [anfs-lm04](anfs-lm04-ui-plugins-in-a-shipped-image-versions.md)
 
 ## Open questions
