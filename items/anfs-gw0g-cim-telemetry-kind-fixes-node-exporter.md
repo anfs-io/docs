@@ -68,3 +68,33 @@ answers are there.
   - Gaps filed: anfs-xuaax (pcm cannot print PCM_VOLUMES_HOME), anfs-ro9hp (the Debian router as
     a network entry gets no agents), anfs-9zcl5 (pcm for the automation user on a site host that
     is not the backplane). Alerts stay deferred (anfs-9rxb's answers).
+
+### 2026-12-18
+
+- cim 0.8.1, stack@fa5d09b (on main, not pushed): two bugs from node2's run. pve1-3's resolv.conf
+  named only 10.41.0.1 (the isolated storage network's dnsmasq, from a lease on the ring NIC), so
+  apt resolved nothing, and the agents' `apt-get update` had `failed_when: false`.
+  - **roles/resolvers**, a `Resolvers` play (debian:proxmox) before the agents, verify in
+    host-verify.yml: lan_dns and site_domain set the way the host's network expects. Proxmox:
+    `pvesh set /nodes/<node>/dns --search --dns1..3`, after a dhclient enter hook
+    (`make_resolv_conf() { :; }`) and dhcpcd's `nohook resolv.conf` (when there) keep leases off
+    the file. Debian: dhcpcd's `static domain_name_servers` / `domain_search` and `dhcpcd --rebind`
+    (debian-13-netinst: DHCP on every NIC); systemd-resolved's drop-in with `Domains=~.`
+    (debian-13's cloud image, the router: resolv.conf is resolved's stub, checked in
+    /run/systemd/resolve/resolv.conf); the file itself when nothing manages it. Left, and said: the
+    backplane (its network is its own; node2 is 10.40.0.1 itself) and a host that is a site
+    resolver. A check run says "would set" (a changed task); `cim host plan` lines now name the
+    tasks that would change. verify: the resolvers named are the site's (alone, but for
+    resolved) and `getent ahosts deb.debian.org` succeeds.
+  - **roles/apt_refresh** (telemetry_agents, bootstrap): fails "apt update failed: <first E:/W:
+    Failed to fetch/Err: line>", enterprise.proxmox.com aside, and when /var/lib/apt/lists has no
+    Packages files.
+  - Tests: tests/cim.bats 161/161 in cim's Linux bench (11 skip: no venv there); the new real-play
+    tests (Proxmox through fake pvesh, dhcpcd through a fake dhcpcd, the file, the skips,
+    apt_refresh through a fake apt-get) and the parse test pass on macOS with ansible-core 2.22.
+    Unverified on a real node: which DHCP client PVE 9's ifupdown2 runs (both handled).
+  - node2's steps (after the person pushes stack): `anfs src update stack`; `cim host plan pve1
+    pve2 pve3` (resolvers would set), `cim host apply pve1 pve2 pve3`, `cim host verify`; then
+    this item's telemetry steps.
+  - Filed anfs-yqaf1 (machine-images): pmm's isolated networks should not advertise DNS or a
+    gateway (`<dns enable='no'/>`); not done here.
