@@ -17,6 +17,9 @@ answers are there; this is one of its slices. Layering: ctm depends on cim, neve
 
 The NAS's S3 server (a TrueNAS app: Garage, SeaweedFS or MinIO's community edition, checked first:
 maintained, licence, free), declared in cim's cluster.yml `storage:` and applied by `cim cluster
-apply` through TrueNAS's API; the operator's buckets (cim's and ctm's OpenTofu state, OpenTofu's
+apply` through TrueNAS's API; (superseded: tofu state is in Postgres) the operator's buckets (OpenTofu's
 s3 backend with `use_lockfile`), the keys into the secrets store (the OpenBao evaluation) or vsm
 meanwhile. Not Postgres (the person: too big a dependency). The lab first (anfs-xd44's site).
+
+Deferred by the person, 2026-12-17: no S3 until tenants need buckets (cim and ctm need none:
+tofu state is in Postgres; backups go to an NFS dataset on the NAS).

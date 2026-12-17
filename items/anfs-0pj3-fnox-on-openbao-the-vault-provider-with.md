@@ -1,0 +1,15 @@
+---
+type: item
+id: anfs-0pj3
+title: "fnox on OpenBao: the vault provider with bao, AppRole login, cim's Proxmox token moved in"
+kind: plan
+state: ready
+unit: secrets
+created: 2026-12-17
+generated: {by: claude-code, at: "2026-12-17T21:21:07+08:00"}
+---
+
+# fnox on OpenBao: the vault provider with bao, AppRole login, cim's Proxmox token moved in
+
+From anfs-avta (OpenBao as anfs's machine-secrets store), accepted by the person 2026-12-17
+(yes to all but S3 keys, deferred); one of its slices (recommendation 12). Design there.

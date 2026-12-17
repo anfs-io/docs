@@ -3,9 +3,8 @@ type: item
 id: anfs-avta
 title: "Evaluate: OpenBao (and alternatives) as anfs's machine-secrets store (incorporate)"
 kind: plan
-state: draft
+state: ready
 unit: secrets
-needs: person
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T20:48:44+08:00"}
 ---
@@ -85,7 +84,7 @@ the site host. Fnox's `vault` provider shells out to a binary named `vault` (BSL
 upgrade and back up. Raft on NFS is untested (*unsure*), so data goes on local disk and
 snapshots go to the NAS.
 
-**Needs the person:**
+Was needed from the person (2026-12-17: yes to all but 10, below):
 
 1. **The pick.** OpenBao for machine secrets; 1Password/Bitwarden stay the person's, under vsm.
    Or keep machine secrets in 1Password service accounts (no new service, no audit or minting of
@@ -155,3 +154,10 @@ docs and `fnox provider add --help` (1.52.0), Vault's and the Vault provider's L
 Infisical's LICENSE and pricing, Bitwarden's Secrets Manager self-hosting docs (from a search
 summary), and searches for Proxmox and MinIO plugins. GitHub API figures (stars, contributor
 totals) couldn't be fetched (rate-limited). Activity comes from a clone.
+
+## The person's answers (2026-12-17)
+
+Yes to all, except **10 (S3 keys): deferred**. cim and ctm need no buckets of their own (tofu
+state is in Postgres, anfs-8om8 point 6 revised), so S3 waits until tenants need buckets
+(anfs-sk5k). Point 2's daily Raft snapshot goes to an NFS dataset on the NAS, not a bucket, as
+Postgres's backup does (anfs-k85i).
