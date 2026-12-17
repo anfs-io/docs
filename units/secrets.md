@@ -133,6 +133,7 @@ After the merge, the person: a new shell, then `pi` and `opencode` against Anthr
 - [anfs-dzje](../items/anfs-dzje-one-gh-token-helper-that-follows-fnox-s.md) bug, ready: One gh-token helper that follows fnox's prefix rule (GH__GH_TOKEN)
 - [anfs-1sw5](../items/anfs-1sw5-simplify.md) plan, draft: simplify, or keep flexible (a review)
 - [anfs-c3tc](../items/anfs-c3tc-agent-credentials-by-proxy-vms-get.md) plan, draft: Agent credentials by proxy: VMs get placeholders, the host injects the real values
+- [anfs-avta](../items/anfs-avta-evaluate-openbao-and-alternatives-as.md) plan, draft: Evaluate: OpenBao (and alternatives) as anfs's machine-secrets store (incorporate)
 - [anfs-ebue](../items/anfs-ebue-contract.md) plan, done: fnox's precedence, written down, and `fnox_wrap` with a per-command prefix
 - [anfs-rut0](../items/anfs-rut0-declared.md) plan, done: declared wraps
 - [anfs-u8k0](../items/anfs-u8k0-values.md) plan, done: one values file per source
