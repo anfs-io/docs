@@ -98,6 +98,7 @@ image directory; 02 does the layout, 03 the dispatch.
 - [anfs-7rg7](../items/anfs-7rg7-lab-stage-2-ceph-on-the-three-proxmox.md) plan, draft: Lab stage 2: Ceph on the three Proxmox nodes (mons, OSDs, a pool, HA test)
 - [anfs-8wr6](../items/anfs-8wr6-zero-to-hero-3-answer-server-per-node.md) task, draft: Zero to hero 3: answer server, per-node installer answers by MAC
 - [anfs-a5mu](../items/anfs-a5mu-pmm-installers-the-generic-steps-kind.md) plan, draft: pmm installers: the generic steps kind (QMP keys, OCR and serial waits), then record
+- [anfs-j0v8](../items/anfs-j0v8-recreate-node2-s-proxmox-lab-from-a-bare.md) plan, draft: cim lab: a lab is a cim site on virtual metal, restored from its git repo on a bare amd64 box
 - [anfs-k1ur](../items/anfs-k1ur-rws-production-cluster-what-the-lab-must.md) task, draft: RWS production cluster: what the lab must reach (spec, with the person)
 - [anfs-k4dd](../items/anfs-k4dd-zero-to-hero-1-pmm-blank-machines-that.md) task, draft: Zero to hero 1: pmm blank machines that netboot (boot: network)
 - [anfs-p7hn](../items/anfs-p7hn-zero-to-hero-7-the-lab-as-a-cim-site.md) task, draft: Zero to hero 7: the lab as a cim site, discover to cluster apply (cim's e2e)
