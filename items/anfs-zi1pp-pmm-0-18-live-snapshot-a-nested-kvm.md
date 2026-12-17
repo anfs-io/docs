@@ -23,3 +23,27 @@ corosync/knet rejoin when pve1 returned. Evidence in node2's `~/lab/evidence/pve
 nested guest, then watch it. Fix candidates: `--stop` by default for a machine with `nested: true`
 until a running snapshot is proven safe there, or a guest-agent freeze/thaw and a clock resync
 (`guest-set-time`) after resume.
+
+## The cause (node2's analysis, 2026-12-17) and the stopgap
+
+Not a spin from the pause: **the running path corrupts the disk.** `snapshot.sh`'s live path
+moves `disk.qcow2` to the layer, `qemu-img create -u -b <layer>` at the old path, then
+blockdev-add and a blockdev-snapshot transaction. Afterwards the running qemu (pve3, never
+restarted) holds `disk.qcow2` open twice (rw and ro) and **no fd on the moved layer**: the old top
+node was reopened read-only by filename, which now names the new empty overlay. The guest then
+sees the disk as of the previous layer plus new writes; what was written between the previous
+layer and the snapshot is no longer in its view. pve2's ZFS spun on inconsistent blocks, and on
+reboot its `rpool` would not import ("Returning the pool to its state as of ... ~82 seconds of
+data must be discarded"). pve1 survived because it was restarted and booted from its layer.
+
+- **Stopgap, pmm 0.18.1** (core 1f01073): `snap_live_ok` is false unless `PMM_SNAPSHOT_LIVE=1`;
+  every snapshot stops the machine, as before 0.18.
+- **Recovery on node2**: `pmm reset --all pre-adopt` (layers from 0.17's stop-and-up path), the
+  bad `pre-storage` removed, a stopped one taken again.
+- **The fix to come**: never rename the open file. Either leave the active file where it is and
+  snapshot onto a new file (`blockdev-snapshot-sync` / `blockdev-add` of a new overlay at a new
+  path, the record pointing at that path), or reopen the old node by node-name, not filename; then
+  prove it on node2 with a nested guest (write a marker file, snapshot running, write another,
+  reboot, both there; ZFS scrub clean), not only on a plain qemu. The 0.18 agent's hand check
+  missed it: its guest wrote nothing between layers that was read back after.
+- Evidence: node2 `~/lab/evidence/pve2-spin/` (dmesg, QMP, `info registers -a`, fds, layers).
