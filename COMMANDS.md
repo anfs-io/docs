@@ -60,7 +60,7 @@ On Debian use `wget -qO- <url> | bash`. The installer puts `anfs` and `ppm` on y
 anfs src add git@github.com:lgat/lgat-anfs.git lgat
 anfs src update lgat
 anfs src install lgat     # its packages, containers, machines, skills and spaces, in that order
-anfs install lgat/rails   # or one stack: the resources its stack.yml declares
+anfs install lgat/rails   # or one stack: the definitions its stack.yml declares
 ```
 
 **Scale up** (several machines, agents run for you): the `chorus` stack adds the bus (NATS and anfsd, as your services: events on NATS, agent dispatch, the inbox), the dashboard running at http://localhost:9292, and chorus:
@@ -335,12 +335,12 @@ One line per command. Options are on each command's `--help`.
 | `anfs src ssh [source]` | Switch GitHub HTTPS sources to SSH |
 | `anfs src install <source>...` | Install everything a source holds |
 | `anfs list` | Every stack in every source: STACK STATUS VERSION |
-| `anfs show <stack>` | A stack's resources, in install order, with their status |
+| `anfs show <stack>` | A stack's definitions, in install order, with their status |
 | `anfs install [--build] <stack>...` | Install stacks, their dependencies first |
 | `anfs remove <stack>...` | Undo what a stack's install put here |
 | `anfs path <stack>` | Print a stack's directory |
 | `anfs onboard [--check] [step...]` | Make a fresh install yours, step by step |
-| `anfs iso <list\|show\|pull\|add\|remove\|path\|prune>` | Install ISOs: the catalogue, and the shared store |
+| `anfs iso <list\|show\|pull\|add\|remove\|path\|prune>` | Install ISOs: the entries in sources' `isos/isos.yml`, and the shared store |
 | `anfs events list` | The event log of every space and the host |
 | `anfs events validate` | Check the event log against the event spec |
 | `anfs report [new] ...` | File a bug report in an anfs tool, and print its id |

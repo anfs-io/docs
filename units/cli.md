@@ -6,14 +6,14 @@ state: idea
 v1_status: "pending; 03–05 added 2026-12-12 (help and colour, summary and next, -i), before setup/06"
 ---
 
-The tools grew one at a time, and their command lines show it. psm puts its main resource in a
+The tools grew one at a time, and their command lines show it. psm puts its main kind in a
 `skills` group where every other tool has it at the top. wsm lists repositories with an option
 (`list -r`) where psm has a `repo` group. Lists disagree on the first column (pcm's `NAME` and a
 separate `SOURCE`, ppm's `PACKAGE` as `source/name`) and on the word for state (`STATUS`,
 `STATE`, `NOTE`).
 
 After this unit, a person or an agent who knows one tool's lists can read every tool's, and
-`anfs <resource> list` (from `../items/anfs-rshe-work.md`) looks the same for every resource.
+`anfs <kind> list` (from `../items/anfs-rshe-work.md`) looks the same for every kind.
 
 Depends on: nothing. Runs as its own job beside `../items/anfs-ps91-move.md`, once `anfs work` exists.
 

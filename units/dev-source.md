@@ -6,7 +6,7 @@ state: idea
 v1_status: "pending"
 ---
 
-core is the first thing every user clones, and its resources are every user's: `pcm list` shows
+core is the first thing every user clones, and its definitions are every user's: `pcm list` shows
 two test boxes, `pmm list` a macOS test machine, `pmm image list` two test images. None of that
 is the toolkit. After this unit core's only container is the one it ships (anfs-ui, `toolkit-api`),
 its images are the base images, and the dev tooling is a source a contributor adds.
@@ -75,7 +75,7 @@ Parallel jobs each need their own checkout of every repo they touch, on one bran
 1. `01-move` (the package and the docs space moved by hand 2026-10-17; the rest runs second, as
    a job under `anfs work`) — the move, every path that named the old places, the docs space, the docs
 2. `02-work` (runs first, in `anfs-dev` and core) — commands from packages (`anfs <name>` runs `anfs-<name>`; anfs only), `anfs hooks`,
-   the tools as `anfs <resource>`, `~/work/<job>/`, `anfs work`, and what lets two jobs test at once
+   the tools as `anfs <kind>`, `~/work/<job>/`, `anfs work`, and what lets two jobs test at once
 3. `03-boxes` — `anfs work install|shell|reset` replace `ppm container`, `ppm vm` and `ppm user`
    (after `container-images/01`)
 

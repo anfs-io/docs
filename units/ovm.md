@@ -19,6 +19,10 @@ next to the Obsidian editor config it serves, and takes every vault-as-resource 
 Decided with the person, 2026-10-21: the name (`ovm`), the place (`stack/obsidian`), vaults are
 not resources, and ovm stays a compliant anfs tool.
 
+(Vocabulary of 2026-12-17, [anfs-vkaq](../items/anfs-vkaq-ansible-as-anfs-s-host-layer-a-shared.md):
+what this unit called a *resource* is a *definition* in the catalog, of a *kind*.) Vaults are still
+no kind.
+
 Depends on: nothing. Runs beside `linker` (see "linker" below).
 
 ## What pvm is today

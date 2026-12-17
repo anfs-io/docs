@@ -65,7 +65,7 @@ core/debian-13
 before you change an image and again after. `pmm image cd debian-13` takes you to the
 directory.
 
-The ISO is named by an id. The ids are in a catalogue:
+The ISO is named by an id. The ids are entries in a source's `isos/isos.yml` (data, not a kind of definition):
 
 ```
 $ pmm iso list

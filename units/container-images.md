@@ -46,6 +46,8 @@ media), it stays that tool's own.
 - **The layout is the same in both tools.** `machines/images/<name>/` and
   `containers/images/<name>/`: a tool owns one top-level directory of a source, and its images
   are under it (`machine-images` plan 01).
+  *For machine images, reversed 2026-12-17 by the person ([anfs-vkaq](../items/anfs-vkaq-ansible-as-anfs-s-host-layer-a-shared.md)): `images/` is a
+  top-level kind, built by pmm.*
 - **`pcm run <image>` is pcm's, not a bare `podman run`.** The container gets pcm's labels and a
   data directory under `$PCM_VOLUMES_HOME`, so `remove` and `implode` find what it made. It joins
   the shared network only when asked.

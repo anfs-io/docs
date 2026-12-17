@@ -1,22 +1,25 @@
 ---
 type: unit
 id: stacks
-objective: "anfs manages stacks — manifests of resources applied to a target — so every non-trivial install, the toolkit's own included, is declared, repeatable and reversible"
+objective: "anfs manages stacks — manifests of definitions from the catalog applied to a target — so every non-trivial install, the toolkit's own included, is declared, repeatable and reversible"
 state: active
 v1_status: "plans written"
 ---
 
-ANFS is the Agent Native Full Stack: what anfs manages is stacks of resources. Every other
-top-level directory of a source is one tool's resource (`packages/` ppm, `containers/` pcm,
-`machines/` pmm, `skills/` psm, `spaces/` wsm). This unit adds `stacks/`, anfs's
-own. (Vaults were a kind here until `ovm/01` took them out: pvm left core as stack's `ovm`, and a
-vault is not a resource; `units/ovm.md`.)
+ANFS is the Agent Native Full Stack: what anfs manages is stacks of definitions from the
+catalog. Every other top-level directory of a source is a kind, with its tool (`packages/` ppm,
+`containers/` pcm, `machines/` pmm, `skills/` psm, `spaces/` wsm). This unit adds `stacks/`,
+anfs's own kind. (Vaults were a kind here until `ovm/01` took them out: pvm left core as stack's
+`ovm`, and a vault is not a kind of definition; `units/ovm.md`.)
+
+(Vocabulary of 2026-12-17, [anfs-vkaq](../items/anfs-vkaq-ansible-as-anfs-s-host-layer-a-shared.md):
+what this unit called a *resource* is a *definition* in the catalog, of a *kind*.)
 
 Decided with the person, 2026-10-19.
 
 ## What a stack is
 
-A manifest that declares resources to install onto a target. It names no target: the same stack
+A manifest that declares definitions to install onto a target. It names no target: the same stack
 is applied to this host, a container or a VM.
 
 ```yaml
@@ -34,7 +37,7 @@ containers:
 
 - **A directory, `stacks/<name>/stack.yml`**, as packages, containers, machines and images are,
   so a stack can carry a README or a hook beside it.
-- **Keys are the resource directories, plural.** Each is installed by its tool. A key's value is
+- **Keys are the kinds, the source's directories, plural.** Each is installed by its tool. A key's value is
   a list of `source/name` (the same strings the tools' lists print); an entry may be a map with
   `status:`.
 - **`status:` is a string, per kind**, the same word the kind's list shows in its STATUS column:
@@ -45,16 +48,16 @@ containers:
 - **A stack may depend on stacks**: `stacks:` lists them, resolved with the same layering rule as
   package dependencies (same or lower-priority source). A cycle is an error.
 - **Use one for anything non-trivial**: an install that is repeated, or that spans more than one
-  resource. The first is `system`, the toolkit itself.
+  definition. The first is `system`, the toolkit itself.
 
 ## Commands
 
-The stack is anfs's main resource, so it is at anfs's top level (the shape every tool has since
+The stack is anfs's own kind, so it is at anfs's top level (the shape every tool has since
 `../items/anfs-gizn-one-shape.md`):
 
 ```
 anfs list                        STACK STATUS VERSION (source/name, installed|partial|-)
-anfs show <stack>                its resources, resolved through its stacks, each declared vs actual
+anfs show <stack>                its definitions, resolved through its stacks, each declared vs actual
 anfs install <stack>... [-t T]   apply; -t/--target: host (default), container:<name>, machine:<name>
 anfs remove <stack>... [-t T]    reverse it: what it installed and nothing else holds
 anfs path <stack>                its directory
@@ -67,9 +70,9 @@ anfs src install <source>...     what `anfs install <source>` does today
 ## Reversible
 
 ppm's trackers record what a package put down, not why it was installed. So anfs keeps its own
-record: `$ANFS_STATE_HOME/stacks/<source>/<name>.yml`, every resource the install touched, and
+record: `$ANFS_STATE_HOME/stacks/<source>/<name>.yml`, every definition the install touched, and
 for each whether it was already there. `anfs remove` removes what this stack installed and that
-nothing else holds: not another installed stack's resource, and not one that was there before.
+nothing else holds: not another installed stack's, and not one that was there before.
 `anfs remove system` is today's `anfs implode` (plus the bootstrap with `--all`).
 
 ## Targets
@@ -80,7 +83,7 @@ nothing else holds: not another installed stack's resource, and not one that was
   copied or mounted), as the round trips do by hand today.
 - In a Containerfile a stack is applied the native way: `RUN anfs install <stack> --build`, with
   the rest at start (the entrypoint or a compose command). A pmm image's `anfs` provision step names
-  a stack. Nothing in pcm or pmm re-declares resources; a stack is the one place.
+  a stack. Nothing in pcm or pmm re-declares definitions; a stack is the one place.
 
 ## Plans
 

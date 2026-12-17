@@ -19,8 +19,8 @@ terminal, an agent and the dashboard all do it the same way.
 | Use cases | Templates and wizards: "a multi-tenant app with IAM and telemetry, run here, online" |
 
 **Extension is through data, not UI code.** The dashboard stays closed: it knows the core kinds
-because core owns them. A source extends the platform by shipping resources (app templates,
-infrastructure definitions, stacks); the dashboard lists them from every source, as
+because core owns them. A source extends the platform by shipping definitions (app templates,
+infrastructure definitions, stacks: kinds in its catalog); the dashboard lists them from every source, as
 `pmm image list` does. UI plugins only if something cannot be said as a tool plus data.
 
 ## Before this roadmap starts
@@ -41,7 +41,7 @@ Cross-cutting, settled in the first section that needs them:
 
 ## The checklist
 
-### 1. Apps: `pxm` and the `apps/` resource (units/apps.md, to write)
+### 1. Apps: `pxm` and the `apps/` kind (units/apps.md, to write)
 
 - [ ] units/apps.md: two kinds, as `pmm` has images and machines
   - **Templates** — `apps/<name>/` in a source: a manifest and a generator; any source adds them

@@ -189,7 +189,7 @@ So:
 3. **`lib/anfs/move.sh`**:
    - `anfs_move_check <dir> <source/name> <to>`: both repositories clean (`-f` overrides, as
      today), the path free in the destination, the destination a source, and the dependents rule
-     over `resolve.sh` (moving *up* in priority hides the resource from lower sources' dependents);
+     over `resolve.sh` (moving *up* in priority hides the definition from lower sources' dependents);
      the same for packages, spaces and containers.
    - `anfs_move_tree <dir> <source/name> <to>`: the directory moves **with its history** in one
      step: `git -C <from> format-patch --root -o <tmp> -- <dir>/<name>`, then `git -C <to> am
@@ -228,7 +228,7 @@ So:
 4. `04-dry-run` — `-n` on every command that installs, adds, removes or purges, across the
    tools (`ppm install -n` itself is plan 01). Plan to write
 5. `05-move` — `lib/anfs/move.sh` (`anfs_move_check`, `anfs_move_tree`, `anfs_move_cli`): a
-   resource moves to another source with its history (format-patch/am, a one-commit copy when the
+   definition moves to another source with its history (format-patch/am, a one-commit copy when the
    replay fails); `ppm move` and `wsm move` on it; `ppm move` leaves anfs-dev. Independent of 03 and
    04. Plan written 2026-10-22
 6. `06-move-containers-machines-skills` — `pcm move`, `pmm move` (machines), psm: after pmm's and

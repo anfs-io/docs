@@ -16,6 +16,10 @@ Depends on: `machine-images` unit complete (`pmm image list --json`, `pmm image 
 
 ## The model
 
+(2026-12-17, [anfs-vkaq](../items/anfs-vkaq-ansible-as-anfs-s-host-layer-a-shared.md): things made outside this host by OpenTofu or Pulumi are the
+`resources/` kind; `targets/` and `deployments/` below are to be reconciled with it, in that
+item's slice for the kind and its tool.)
+
 | Noun | Is | Lives |
 | --- | --- | --- |
 | Target | A place, its type and how to authenticate. Data only | `targets/<name>/target.yml` in a source |

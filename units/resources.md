@@ -1,12 +1,18 @@
 ---
 type: unit
 id: resources
-objective: "A clear rule for what an anfs source inventories as a top-level resource kind, and where every tool's definitions come from, so no tool has a split brain (sources vs its own local dir vs an outside registry)"
+objective: "A clear rule for what an anfs source holds as a kind of definition in the catalog, and where every tool's definitions come from, so no tool has a split brain (sources vs its own local dir vs an outside registry)"
 state: active
 v1_status: "review, started 2026-12-13 with the person; before machines/03-06"
 ---
 
 # resources
+
+The catalog: what sources hold, and the words for it. Since 2026-12-17 (D1 below) *the catalog*
+is everything installable, merged across sources by priority; a *definition* is one item in it;
+a *kind* is a top-level directory of a source, each with its tool. Before that this unit said
+*resource* for both; the dated text below keeps the old word. The unit's name stays until it is
+renamed (anfs-vkaq asks the person).
 
 The person (2026-12-13): machines and machine profiles as first-class resources may be an overreach;
 tools differ in whether they have a top-level kind (skills, ISOs, containers, machines...); some
@@ -141,6 +147,29 @@ one resolution, and "where did this come from" is always a file to open.
 - **Networks** leave sources: a host's networks are its pmm config or `pmm network create`; a
   `pmm.yml`'s `networks:` follow Compose (the project's own, prefixed; `external: true` names a
   host network).
+
+## Decisions
+
+### D1. The catalog's vocabulary: sources, the catalog, definitions, kinds
+
+*Decided 2026-12-17 by the person.* Recorded and planned in [anfs-vkaq](../items/anfs-vkaq-ansible-as-anfs-s-host-layer-a-shared.md).
+
+| Word | Means | Example |
+| --- | --- | --- |
+| source | a git repo (or local dir) added with `anfs src`, with a priority | `core`, `stack`, `rjayroach` |
+| the catalog | everything installable, merged across sources by priority (`anfs_catalog` in `resolve.sh`) | the UI's Catalog page, later |
+| definition | one item in the catalog: what a source holds, not the thing itself | `stack/postgres`, `core/debian-13` |
+| kind | a definition's type: a top-level directory of a source, with its tool | `packages/` ppm |
+
+The kinds: packages (ppm), skills (psm), spaces (wsm), containers (pcm), machines (pmm),
+**images** (out of `machines/images/` to the top level; pmm builds them), **roles** (new: how a
+host is configured, the host-level twin of packages; Ansible first; applied by pmm at an image's
+build, cim on real hosts, cloud-init at first boot), **resources** (new: things made outside
+this host by OpenTofu/Terraform or Pulumi: Proxmox VMs, cloud, DNS), stacks (anfs).
+
+Not chosen: "provisioners" as a kind, a tool-named `ansible/`, renaming source to catalog,
+"infra". ISOs are not a kind: entries in a source's `isos/isos.yml`, owned by `iso`, as they are.
+After the rename "resource" means only the last kind; ppm's "declared resources" get a new name.
 
 ## Items
 

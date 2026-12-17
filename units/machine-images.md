@@ -35,6 +35,8 @@ installs that exist are this Mac and a few Debian hosts that can be rebuilt.
 - **One tool, one directory in a source.** Images and networks move under `machines/`
   (`machines/images/`, `machines/networks/`). It frees the name `images` at the top level, which
   containers need as much as machines do, and pcm gets the same layout (`containers/images/`).
+  *Reversed 2026-12-17 by the person ([anfs-vkaq](../items/anfs-vkaq-ansible-as-anfs-s-host-layer-a-shared.md)): images are a top-level kind again,
+  `images/`, still built by pmm; the move is a slice of that item's plan.*
 - **`export`, not `publish`.** Writing a build as one standalone qcow2 is `pmm image export`.
   "Publish" is the deploy tool's word for putting an image on a target (`deploy` unit).
 - **Packer is not used.** Evaluated and rejected for local builds: its qemu builder types a boot
