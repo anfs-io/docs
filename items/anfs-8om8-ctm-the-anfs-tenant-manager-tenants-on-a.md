@@ -153,3 +153,19 @@ tenant, backups per tenant (PBS namespaces, *unsure*), tenants' own logins, Kube
 For anfs-pu32: "follow Proxmox pool quotas: whether PVE gains per-pool CPU/memory limits (would
 move ctm's checks into Proxmox); follow PDM: whether it gains guest creation or tenancy".
 Proposed, not written there.
+
+## The person's proposal (2026-12-17): pvesh over ssh, wrapped like podman
+
+"Leverage ssh to run pvesh on the cluster and consider that a local tool that cim/ctm can wrap the
+same way pcm wraps podman or pmm qemu." Answered in the conversation, to be confirmed:
+
+- Yes to the shape: one adapter (`pve <get|create|set|delete> <path> [args]`, JSON out, pvesh's
+  own vocabulary, so Proxmox's API docs are its docs) that cim and ctm call, as pcm calls podman;
+  tofu stays for what is declared.
+- Two transports under it: **ssh + pvesh** (pvesh runs as root and bypasses the API's
+  permissions: right for cim, the operator, and for bootstrap, e.g. making ctm's own user and
+  tokens), and **https + token** (the same paths against `/api2/json` with ctm's
+  privilege-separated token: right for ctm, so a tenant's action is bounded by Proxmox's ACLs as
+  well as ctm's quota, and audited per token).
+- If ctm uses ssh too: a dedicated user whose authorized_keys has a forced command (a wrapper that
+  allowlists pvesh paths, via sudo), never a plain root key.
