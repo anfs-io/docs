@@ -5,7 +5,7 @@ title: "Lab: VyOS as the lab's router (an automated install, cim's vyos kind)"
 kind: plan
 state: ready
 unit: machine-images
-after: [anfs-7rg7, anfs-xd44]
+after: [anfs-xd44]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T19:54:54+08:00"}
 ---
