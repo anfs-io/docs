@@ -65,3 +65,5 @@ private by default; the shared summaries stay the same for everyone), the model 
 per-tag weights from ratings with decay, then a contextual bandit or a small ranker once there is
 data), cold start (tags from the user's spaces and installed packages), and explaining a rank
 ("shown because you rated X tools up").
+
+- 2026-12-17, the person: **follow goadesign/chorus** (Go, MIT, one main developer, 48 releases since late October 2026; close to our planned messages, anfs-basy; uses herdr): its releases belong in the news feed. Also re-read Chorus-AIDLC before anfs-basy's design is fixed (anfs-aq89).

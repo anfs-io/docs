@@ -5,7 +5,6 @@ title: "Survey: the Chorus-named agent projects (and close kin) vs anfs and chor
 kind: plan
 state: draft
 unit: agents
-needs: person
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T14:02:07+08:00"}
 ---
@@ -16,7 +15,7 @@ generated: {by: claude-code, at: "2026-12-17T14:02:07+08:00"}
 
 The person, 2026-12-17: the name check (anfs-j33t) found several agent projects named Chorus doing much of what we do. Evaluate them and compare with anfs and chorus, as anfs-3cvx did for A2A, Synadia and the meshes: what each does, how close it is, what to adopt, interoperate with or lift, and what it means for our direction and naming.
 
-**Needs the person:** decide the numbered questions at the end (reply with the numbers you
+**Decided:** (the person, 2026-12-17; see the log) decide the numbered questions at the end (reply with the numbers you
 change; the rest go as recommended).
 
 ## Plan
@@ -128,3 +127,7 @@ single-person by design.
   close kin (Claude Code's agent teams, agent view and cross-session messaging; Beads and Gas Town;
   Factory; Firstmate; one-machine runners) from primary sources; nothing installed or run. Wrote
   the research attachment and the recommendation above (claude-code).
+- 2026-12-17, **Decided:** (the person) the other Chorus projects are no concern: **we keep our
+  nomenclature** (chorus, section, voice, section leader, lead; anfs-yrz1). The ideas to lift are
+  packaged in one item (below); goadesign/chorus is followed in the news item (anfs-pu32); the
+  identity (agent, host, space) is adopted, with a chorus id above it, written up in CHORUS.md.
