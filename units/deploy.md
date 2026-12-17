@@ -132,6 +132,7 @@ deployments/web/
 - [anfs-vkl9](../items/anfs-vkl9-cim-network-leg-add-rm-list-router-legs.md) task, ready: cim network leg add|rm|list: router legs as cim's own interface (ctm calls it)
 - [anfs-xd44](../items/anfs-xd44-cim-on-node2-s-lab-the-lab-as-a-cim-site.md) plan, ready: cim on node2's lab: the lab as a cim site, the cluster layer adopting rws-lab
 - [anfs-xwuo](../items/anfs-xwuo-ctm-slice-3-a-tenant-on-the-cluster-pool.md) plan, ready: ctm slice 3: a tenant on the cluster (pool, user, token, ACLs, VNet, VMID block)
+- [anfs-2bqah](../items/anfs-2bqah-cim-s-local-storage-plan-line-is-in-hash.md) bug, ready: cim's local-storage plan line is in hash-seed order (Ansible's difference): its test flakes
 - [anfs-3n6zd](../items/anfs-3n6zd-snapshots-to-the-nas-from-the-site-host.md) task, ready: Snapshots to the NAS from the site host: a truenas share for it, the hosts layer's NFS mount
 - [anfs-fmeta](../items/anfs-fmeta-cim-pcm-service-kinds-a-new-definition.md) bug, ready: cim pcm service kinds: a new definition version (compose, files) plans no change, never recreated
 - [anfs-g30mt](../items/anfs-g30mt-cim-network-apply-say-the-telemetry.md) task, ready: cim network apply: say the telemetry needs re-applying when the LAN's node_exporter agents change

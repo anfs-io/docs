@@ -4,6 +4,7 @@ id: anfs-3n6zd
 title: "Snapshots to the NAS from the site host: a truenas share for it, the hosts layer's NFS mount"
 kind: task
 state: ready
+needs: person
 unit: deploy
 after: [anfs-dnae]
 created: 2026-12-18
@@ -38,3 +39,40 @@ cannot mount NFS. So the hosts layer mounts it and the container binds the mount
    collections already): `nfs4`, `_netdev,nofail,x-systemd.automount`; verify: mounted, writable.
 4. Then pcm-openbao's `snapshots:` may name the share (`nas/snapshots`) instead of a path, and its
    README's by-hand steps go.
+
+## Log
+
+### 2026-12-18
+
+stack@dda8160 (cim 0.12.0).
+
+- **truenas kind**: a share may be `storage: false` (no `pvesm add`, no `content`), open to its
+  `networks:`, with a writer, `mapall: {uid, gid, name}`: the group and the user made when missing
+  (`group.create`, `user.create`: no password, `/usr/sbin/nologin`), the dataset theirs
+  (`filesystem.setperm`, 0750, `stripacl`), the share's `mapall_user`/`mapall_group` (no
+  maproot). A name or id the NAS has otherwise is refused (cim renumbers nothing). Tested: node2's
+  by-hand share, user, group and dataset, declared the same way, plan no change.
+- **Decided: hosts.yml declares the mounts**, naming the share:
+  `nfs_mounts: {/mnt/nas/snapshots: nas/snapshots}` (or `<server>:/<export>`). cim resolves
+  `<entry>/<share>` from services.yml (`sh/mounts.sh`: `storage_address`, `/mnt/<pool>/<share>`),
+  passed to every play as `cim_nfs_shares` (`-e @nfs-shares.json`) and in the host's
+  fingerprint (the NAS's address moving marks the host changed). Not derived from pcm-openbao's
+  `snapshots:` (point 4): a service naming a mount the host layer makes is a dependency upward;
+  `snapshots:` stays a path.
+- **hosts layer** (`roles/nfs_mounts`, play "NFS mounts" after the agents): rpcbind.service and
+  .socket masked *before* nfs-common (it never starts), nfs-common, an fstab line (`nfs4`,
+  `_netdev,nofail,x-systemd.automount`), daemon-reload, `mount`, a file written as the host's
+  account. Verify: mounted (nfs4, its source), writable, rpcbind masked, nothing on :111 (`ss`).
+- Point 2 (the NFS service's address): node2 has a storage leg (10.41.0.1), so the share is open
+  to `10.41.0.1/32` and mounted from `storage_address`; nothing changed in the bind.
+- pcm-openbao: apply makes `snapshots:` (0700) when its parent is the NFS mount; verify still
+  requires NFS. README's by-hand steps replaced.
+- Tests (cim's Linux bench, a venv): 188/189; the one failing, "the cluster's local storage
+  tasks run", flakes on main too (anfs-2bqah).
+
+**Needs the person:** on node2: declare in `~/lab/cim/lab/services.yml` the NAS's `snapshots`
+share as it is (`storage: false, networks: [10.41.0.1/32], mapall: {uid: 1000, gid: 1000, name:
+node2-snap}`); `cim service plan nas` shows no change on it; node2's
+`nfs_mounts: {/mnt/nas/snapshots: nas/snapshots}` in hosts.yml (the hand-written fstab line
+removed first), `cim host plan node2`, `cim host apply node2` (nfs-common, rpcbind masked, the
+mount); then I4-I6 of the openbao run.
