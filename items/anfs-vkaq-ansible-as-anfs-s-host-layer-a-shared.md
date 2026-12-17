@@ -146,3 +146,15 @@ later slice is written in the new words):
 Found by the inventory: no package.yml in core, stack or anfs-dev uses a declared-resource key
 (the only handler is a test stub), so (b) changes no package; and anfs-dev's hooks define
 `meta_resources` in the umbrella sense, a name core's ppm uses for (2): (b) and (f) part them.
+
+**Decided:** the person, 2026-12-17 (answers to the open questions):
+- `roles/` and `resources/` have **no owning tool**: they are shared libraries of definitions that
+  several tools apply, as skills are linked by psm and wsm, and repos listed by wsm. Roles: pmm
+  (images, VMs) and cim (cluster hosts) both apply them, neither owns them. Resources: ctm
+  (tenant resources on a Proxmox cluster), a Cloudflare tool, others. Proposed shape (to confirm
+  in slice (d)/(e)): core's shared library finds, lists and validates them (`lib/anfs/`, `anfs
+  role|resource ls/show/validate`, as anfs owns `stacks/`), and each consumer applies them; the
+  "one tool, one top-level directory" rule gains this exception.
+- `iso catalog` is renamed `iso entry` (the old name an alias for one release).
+- Open still: ppm's declared-resource keys (explained to the person; rename or remove), and the
+  unit rename resources → catalog.
