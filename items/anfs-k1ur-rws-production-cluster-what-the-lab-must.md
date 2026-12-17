@@ -26,7 +26,7 @@ Proposed list to confirm, cut or extend:
 2. Storage: Ceph RBD for guest disks (replica 3), TrueNAS NFS/iSCSI for bulk and backups; which
    is primary?
 3. Backups: Proxmox Backup Server (a VM in the lab; on TrueNAS storage?), retention.
-4. Network: VyOS as edge router and firewall; VLANs (management, corosync, Ceph public and
+4. Network: the router (Debian 13, anfs-p6yf) as edge router and firewall; VLANs (management, corosync, Ceph public and
    cluster, guests, storage); NAT out; DNS; WireGuard or Tailscale for admin access.
 5. Corosync: two links (done in the lab: ring + mgmt).
 6. Access: no root passwords; keys only; the API with tokens; who/what (cim, ctm) holds them.

@@ -3,9 +3,8 @@ type: item
 id: anfs-p6yf
 title: "Router: a Debian 13 router kind in cim instead of VyOS (alternatives evaluated)"
 kind: plan
-state: draft
+state: ready
 unit: deploy
-needs: person
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T20:26:27+08:00"}
 ---
@@ -87,7 +86,7 @@ and anfs-k1ur's "router down" drill. Unattended upgrades flap a member: security
 members staggered. Failover drops open connections without conntrackd (as today). Unsure points are
 marked in the research (Stream's fix policy, OPNsense's window, package versions).
 
-**Needs the person:** the numbered recommendations. "Yes to all" is a valid answer.
+Was needed from the person: the numbered recommendations (2026-12-17: yes to all nine). "Yes to all" is a valid answer.
 
 1. **Production router.** Debian 13 (nftables, keepalived, FRR) as cim's router; or OPNsense CE;
    or a VyOS LTS subscription. Recommendation: Debian 13.

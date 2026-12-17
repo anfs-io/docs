@@ -4,7 +4,6 @@ id: anfs-jcqz
 title: "Lab: VyOS as the lab's router (an automated install, cim's vyos kind)"
 kind: plan
 state: ready
-needs: person
 unit: machine-images
 after: [anfs-xd44]
 created: 2026-12-17
@@ -74,3 +73,5 @@ rebuilt like any image; the qcow2 is what cim's vyos kind imports into Proxmox.
   or rolling for now. Build place: a pmm VM on node2 (root in the guest), unless the person says
   otherwise.
 - 2026-12-17, alternatives evaluated (Debian 13 router recommended for lab and production): [anfs-p6yf](anfs-p6yf-router-a-debian-13-router-kind-in-cim.md).
+
+Dropped 2026-12-17: superseded by anfs-p6yf (a Debian 13 router; the person's yes to all nine).

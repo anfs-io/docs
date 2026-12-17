@@ -1,0 +1,16 @@
+---
+type: item
+id: anfs-mwl6
+title: "EVPN zones with the router as the nodes' BGP peer (ctm's later EVPN)"
+kind: idea
+state: draft
+unit: deploy
+created: 2026-12-17
+generated: {by: claude-code, at: "2026-12-17T20:45:22+08:00"}
+---
+
+# EVPN zones with the router as the nodes' BGP peer (ctm's later EVPN)
+
+From anfs-p6yf (a Debian 13 router instead of VyOS), the person's yes to all nine
+recommendations, 2026-12-17: the design and research are there. Router legs come from
+`cim network leg` (anfs-vkl9), not from ctm.
