@@ -3,9 +3,8 @@ type: item
 id: anfs-9rxb
 title: "Telemetry for an RWS site: Proxmox, TrueNAS, router into pcm's telemetry (metrics, logs, alerts)"
 kind: plan
-state: draft
+state: ready
 unit: operations
-needs: person
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T21:52:23+08:00"}
 ---
@@ -94,7 +93,7 @@ operator now, tenant telemetry later as a ctm resource kind; v1's tenant view is
 - cim's kind: `deployment.environment` is hard-coded `"lab"`; its `syslog` output (514) has no
   listener; its cited `backplane/docs/cim-services.md` does not exist.
 
-**Needs the person:** answer each (yes to all is valid).
+Was needed from the person: answer each (answered 2026-12-17, below) (yes to all is valid).
 
 1. Grow `stack/containers/telemetry` into the site's operator telemetry (one definition, dev
    defaults kept, a site profile through `local.env` set by cim), rather than a second definition?
@@ -147,3 +146,16 @@ Footprints (estimates, nothing run); TrueNAS 27's syslog form and API method; Pr
 OTLP flag and VM's OTLP naming flag; VM's per-tenant limits being enterprise; journal-upload TLS
 to VictoriaLogs; the rrddata privilege for a pool-scoped token; the collector's many-token
 tenant mapping; FRR and keepalived exporters. No lab access was used.
+
+## The person's answers (2026-12-17)
+
+Yes to 1, 6, 7, 8, 9 and 11 (node3 after the lab); 5 and 10 noted.
+- **2 VictoriaMetrics: stands**, the person asking whether Prometheus apps change: they don't.
+  The Rails apps expose Prometheus's text format (OpenMetrics, an open standard), which
+  VictoriaMetrics scrapes as Prometheus does (Prometheus's scrape config is accepted); it also
+  takes Prometheus remote_write and Pushgateway's import format, and answers PromQL (MetricsQL is
+  a superset), so Grafana's Prometheus data source and existing dashboards work unchanged. If the
+  person prefers Prometheus itself after all, slice 1 swaps the store and nothing else changes.
+- **4 Alerts: deferred.** When built, **alerts go to agents first**, not email: the bus, where
+  an always-on operations agent (anfs-xfuc, anfs-ytez) receives them, so alerting exercises the
+  embedded-agents infrastructure. Email, the heartbeat and Alertmanager's other routes come later.
