@@ -115,26 +115,20 @@ Slices, each landable alone:
 - [x] T004 TRACEPARENT/TRACESTATE to the run
 - [x] T005 systemd units, opt-in (supervise/units.go, fakes, core's stop on a unit)
 - [x] T006 e2e: stub run through a temp bus, shown by core's anfs agents
-- [ ] T007 the person: the host fixed and the real smoke test (Needs below)
-- [ ] T008 slices 3 to 5
+- [x] T007 the person: the host fixed and the real smoke test (passed: run db010bb4, Log)
+- [x] T009 a run's tools declared (tools:, read-only default, other harnesses unavailable); SPENT
+  in `anfs agents ls/show`, the 24 h spend in `anfs bus status` (part of slice 3)
+- [ ] T010 the person: `tools:` in anfs-dev's space.yml, then anfsd v0.8.0 (Needs below)
+- [ ] T008 slices 3 (the rest: dispatch.paused/resumed, run.* with traceparent) to 5
 
-**Needs the person:** fix the host and approve one real run. (1) Activate the anfs-dev source and
-`ppm install anfs-dev/dev`; re-link core/ppm (`~/.local/bin/ppm` is missing). (2) Build anfsd from
-runtime main (`go build -o ~/.local/share/anfsd/dev/anfsd ./cmd/anfsd`, `ANFSD_BIN` in
-anfsd.local.env, `anfs bus restart anfsd`), or tag v0.7.0 and pin it; `anfs src update core`.
-(3) `anfs agents pause` before (1)'s install, so nothing starts; `anfs agents rules anfs-dev`
-(both ok), `anfs bus status`. (4) The smoke test, one run of at most 0.50 USD: `ANFSD_DAILY_USD=1`
-in anfsd.local.env; a scratch space with an id whose space.yml has `agents: {probe: {harness:
-claude, budget_usd: 0.5}}` and `dispatch: [{name: smoke, on: {type: smoke.requested}, as: probe,
-job: none, prompt: "Reply with the word ok."}]`; `anfs bus reload`, `anfs agents resume`, then the
-one line, from the scratch space's directory:
-
-```bash
-bash -c 'source ~/.local/lib/anfs/paths.sh; source "$ANFS_LIB_DIR/log.sh"; source "$ANFS_LIB_DIR/events.sh"; anfs_publish smoke.requested s-1'
-```
-
-and watch `anfs agents ls`, `anfs agents logs <run>` (claude's first line `[session ..., <model>]`,
-the answer `ok`, `run.completed` with `spent_usd`). Then remove the rule.
+**Needs the person:** give the anfs-dev rules their tools, then run anfsd v0.8.0. From v0.8.0 a
+rule with no `tools:` runs read-only (Read Grep Glob): fix-core-report and fix-stack-report could
+not edit, test or commit. (1) Add the proposed `tools:` (Log, 2026-12-17, slice 2) to the
+`maintainer` role in ~/spaces/anfs-dev/space.yml, or a narrower set. (2) Rebuild anfsd from runtime
+main (`go build -o ~/.local/share/anfsd/dev/anfsd ./cmd/anfsd` in runtime/go), `anfs bus restart
+anfsd`; `anfs agents rules anfs-dev` shows both `ok` with their TOOLS; `anfs bus status`'s dispatch
+row the 24 h spend against the ceiling. (3) `anfs agents resume` when you want dispatch on (it is
+paused since the smoke run).
 
 ## Log
 
@@ -168,3 +162,60 @@ still v0.6.1, so `anfs bus status` keeps saying `2 invalid` until anfsd is rebui
   `-` for spend (slice 2); claude warns its permission mode is forced to default because
   `CLAUDE_CODE_SUBPROCESS_ENV_SCRUB` is set (declare `allowedTools` per action level: the survey's
   "level = the tools a run gets").
+
+Slice 2, a run's tools (landed, not pushed): runtime@9423365 (anfsd v0.8.0 in CHANGELOG, untagged),
+core@102ebcd (core/anfsd 0.11.0). anfs-3cvx decision 3: the action level is the tool set.
+
+- **space.yml**: `tools:` and `disallowed_tools:` on a role or a rule, Claude Code's permission
+  rules (`Read`, `Edit`, `Bash(git commit:*)`); the rule's replace the role's whole; the file tools
+  (Read Grep Glob Edit Write NotebookEdit) bare, refused with a path (access: and the job give
+  theirs); `dangerously`/`bypassPermissions` refused. **Undeclared: `Read Grep Glob`**, no shell,
+  no edit. A run publishes nothing itself (no publish CLI exists; anfsd says `run.*`, and a run's
+  own events come from the anfs tools its Bash rules allow), so the default has no Bash.
+- **Flags** (claude 2.1.347): `--tools <names>` (only those exist for the run), `--allowedTools
+  <rules>` (one argument each; the file tools approved per path in the settings: Read on the read
+  paths, Edit/Write on the write paths, only when declared), `--disallowedTools`,
+  `--permission-mode manual --permission-prompts none` (nobody answers: what is not approved is
+  denied, never asked), anfsd's `harness.Denied` still in the settings' deny. Never
+  `--dangerously-skip-permissions`. opencode, pi and antigravity rules are `unavailable` ("cannot
+  be held to a tool set"): their `unenforced`/`partial` no longer happen.
+- **The warning's cause**: anfsd itself sets `CLAUDE_CODE_SUBPROCESS_ENV_SCRUB=1` in the run
+  (harness/claude.go, 02d: strips the credential from every subprocess). Claude Code 2.1.3xx treats
+  that as claude-code-action's `allowed_non_write_users` hardening: a *requested* permission mode
+  (`--permission-mode dontAsk`) is forced back to default with the warning, and the settings'
+  `defaultMode` is ignored silently. Checked against the binary with a dead API endpoint (no model
+  call): `--allowedTools` does **not** silence it; asking for no other mode does (manual, or none),
+  and under -p default/manual already denies what needs approval. So anfsd keeps the scrub and no
+  longer asks for dontAsk: the same refusal, no warning, `permissionMode: default` in the init
+  event, its `tools` list exactly the declared names.
+- **Spend**: anfsd writes `~/.local/state/anfsd/dispatch.json` (`day_usd`, `reserved_usd`,
+  `ceiling_usd`, `at`) at start, when a run starts and when one is charged. `anfs agents ls` has
+  SPENT (the record's `cost_usd`; `~` estimated, `<0.01`, `-`), `show` a spent field; `anfs bus
+  status`'s dispatch row ends `0.09 of 20.00 USD spent in 24 h[, N held by working runs]` (the
+  spend summed from the records, so current with anfsd down; the ceiling and held from
+  dispatch.json). `anfs agents rules` has TOOLS (`(default)` after the read-only set).
+- Tests (temp HOME, XDG inside; stub harness; no model): runtime `go test ./internal/...
+  ./cmd/...` ok (internal/land failed once under the full run, passed twice alone: flaky, not
+  touched here); `ANFS_CORE_LIB=<core> bats go/test/e2e.bats` 7/7; core `agents.bats` 19/19,
+  `bus.bats` 22/22, `inbox.bats` + `anfsd.bats` ok; shellcheck: nothing new.
+- Not done (outside the slice, core's root docs another agent was changing): core AGENTS.md still
+  lists `unenforced`/`partial` and `RULE STATUS SPACE ON AS HARNESS` for `anfs agents rules`.
+- **Proposed tools for fix-core-report and fix-stack-report** (on the `maintainer` role; the
+  person's to apply): what report-filed.md needs (read, edit in the job, `anfs report show`, tests
+  through `anfs work run`, commit on the job's branch), nothing that pushes, merges, installs or
+  touches outside the job:
+
+  ```yaml
+  maintainer: {harness: claude, concurrency: 1, budget_usd: 10,
+    tools: [Read, Grep, Glob, Edit, Write,
+            "Bash(anfs report show:*)", "Bash(anfs work run:*)",
+            "Bash(git status:*)", "Bash(git diff:*)", "Bash(git log:*)", "Bash(git show:*)",
+            "Bash(git add:*)", "Bash(git commit:*)"]}
+  ```
+
+  Edit/Write reach only the write paths (the job, its TMPDIR, access:'s); merge, install and close
+  stay anfsd's on an approval. Caveats: `anfs work run <job> <repo> -- <cmd>` runs any command in the
+  job, so its limit is the sandbox (writes in the job and TMPDIR, no network, no secrets), not the
+  rule; the git rules match `git commit ...` (and `cd core && git commit`), not `git -C core
+  commit`, which the prompt or the footer should then say; `git -C <repo> push` would slip past the
+  `Bash(git push:*)` deny (no network in the sandbox stops it): a follow-up for anfsd's Denied.
