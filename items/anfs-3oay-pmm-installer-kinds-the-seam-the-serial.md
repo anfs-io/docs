@@ -3,10 +3,11 @@ type: item
 id: anfs-3oay
 title: "pmm installer kinds: the seam, the serial console socket, validate"
 kind: plan
-state: ready
+state: done
 unit: machine-images
 priority: 1
 created: 2026-12-17
+closed: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T20:12:42+08:00"}
 ---
 
@@ -27,6 +28,7 @@ when known, the image dir, a work dir, the vars), in the build key through `fing
 
 ### 2026-12-17
 
+- state: ready → done (claude-code)
 - Built (claude-code), core@9a924c3 on main, not pushed; core/pmm 0.17.0. `lib/pmm/install.sh`:
   `installer: <kind>`, the kind at `$PMM_CONFIG_HOME/installers/<kind>` then pmm's own
   `installers/` (none shipped), verbs `check`, `fingerprint` (`installer <kind>` plus what it names
@@ -53,3 +55,8 @@ when known, the image dir, a work dir, the vars), in the build key through `fing
   table) say all of it. Checked by hand in a temp HOME: `pmm image validate` and `image show
   --json` of stack's truenas through the seam. `tests/installer.bats` (new) and the adjusted
   `machine.bats`/`media.bats` lines are unrun (pmm's suite is off); bash -n and shellcheck clean.
+- 2026-12-17, node2: PASS. `pmm image build -v --test truenas` (core 9a924c3 pmm 0.17.0, stack
+  dcb452c pmm-installers 0.1.0): the QMP hostfwd_add forward worked (8080 at 127.0.0.1:2822), API
+  up in 30 s, adopt/authenticate, install (vda, set_pmbr true under BIOS, DHCP) in 77 s, installed
+  in 109 s; test.sh on the host against the -snapshot boot: /api/versions after 50 s, /ui/ 200;
+  163 s in all. Image bfe53c216b1aa69b.qcow2, 4.4 G (not sparsified: a note). Password file 0600.
