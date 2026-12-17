@@ -180,11 +180,11 @@ After the rename "resource" means only the last kind; ppm's "declared resources"
 - [anfs-aw87](../items/anfs-aw87-git-terminal-prompt-0-on-source-clone.md) bug, ready: GIT_TERMINAL_PROMPT=0 on source clone and update
 - [anfs-8f6o](../items/anfs-8f6o-ppm-a-resource-handler-s-seed-counts-as.md) idea, draft: ppm: a resource handler's seed counts as installed
 - [anfs-zfmk](../items/anfs-zfmk-psm-s-npx-reads-an-unverified-key.md) idea, draft: psm's npx `version` reads an unverified key
-- [anfs-r353](../items/anfs-r353-catalog-vocabulary-a-core-and-stack.md) plan, draft: Catalog vocabulary (a): core and stack AGENTS.md say catalog, definition, kind
 - [anfs-vkaq](../items/anfs-vkaq-ansible-as-anfs-s-host-layer-a-shared.md) plan, draft: anfs's catalog: sources, definitions and kinds, once and for all
 - [anfs-3yf4](../items/anfs-3yf4-inventory.md) plan, done: inventory
 - [anfs-8hpd](../items/anfs-8hpd-cleanup.md) plan, done: Cleanup after the inventory
 - [anfs-6jk9](../items/anfs-6jk9-skills.md) plan, done: Skills: live source skills, npx for the rest
 - [anfs-h33f](../items/anfs-h33f-records.md) plan, done: Records: who asked, removal from the record, safe writes
 - [anfs-bamt](../items/anfs-bamt-core-s-test-29-fails-on-main.md) bug, done: core's `iso.bats` test 29 fails on main
+- [anfs-r353](../items/anfs-r353-catalog-vocabulary-a-core-and-stack.md) plan, done: Catalog vocabulary (a): core and stack AGENTS.md say catalog, definition, kind
 <!-- /chorus:items -->
