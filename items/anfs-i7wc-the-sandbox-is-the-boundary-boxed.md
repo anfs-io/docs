@@ -5,7 +5,7 @@ title: "The sandbox is the boundary: boxed dispatched runs for every harness"
 kind: plan
 state: draft
 unit: agents
-needs: person
+needs: 
 repos: [runtime, core, anfs-dev, stack]
 created: 2026-12-17
 generated: {by: claude-code/2.1.347, at: "2026-12-17T16:58:31+08:00"}
@@ -149,7 +149,7 @@ in slices 1-3; anfs-c3tc); macOS-guest boxes for Antigravity; gVisor and Firecra
 - [ ] T004 slice 1 container box for claude
 - [ ] T005 slices 2-5
 
-**Needs the person:** answer these (each with a recommendation):
+**Was needed from the person (decided below):** answer these (each with a recommendation):
 
 1. Model credential in a box: a `claude setup-token` held on the host (1Password via fnox) and
    injected by anfsd's proxy, or the token in the box's environment? *Recommended: the proxy;
@@ -170,3 +170,25 @@ in slices 1-3; anfs-c3tc); macOS-guest boxes for Antigravity; gVisor and Firecra
    box; `anfs work` grows a bundle mode), or a bind-mounted worktree. *Recommended: bundles.*
 8. One `anfs-agent` image with the four Linux harnesses, Antigravity staying host-only and
    `unavailable` for dispatch. *Recommended: yes.*
+
+**Decided:** the person, 2026-12-17: all eight recommendations accepted, with these notes.
+- Every provider's terms are respected: a subscription is used only where its provider allows
+  it for unattended runs (Anthropic's for unmodified Claude Code, the person's own runs); every
+  other case an API key. The person has only a Claude subscription today; others (Codex/ChatGPT,
+  Google for Antigravity) may be tried for a month later.
+- **The proxy is pluggable** (answers the person's "generic or how?"): anfsd's proxy is generic
+  (a per-run placeholder swapped for the real credential, forward only to an allow-list of
+  endpoints, spend counted); what differs per provider is a plugin the harness's package
+  declares (`stack/<harness>`, `meta:` beside `meta.agent`, found with `ppm list --meta`): the
+  base-URL variable the harness honours, the upstream and its allowed paths, the auth header,
+  token refresh (OAuth refresh for subscription logins), and which credential kinds the
+  provider's terms allow for unattended runs. Slice 1 ships the Anthropic plugin only.
+- Q7 (bundles) explained to the person and accepted: the box never sees the live repo's `.git`
+  (its hooks and config run code on the host later); anfsd hands in a bundle of the starting
+  commit and takes back only the job branch's new commits, checked, then fetched.
+- Q8: the box image is not `ppm install @ai` (herdr and the interactive extras are for a
+  person): it is the harness packages, git, the skills the space declares, and the job's own
+  toolchain (the space's packages: open question for slice 2: one image per toolchain, layered
+  with `from:`, or installed at box start).
+- Boxes are for dispatched (background) runs only; the person's interactive sessions in a space
+  are unchanged.
