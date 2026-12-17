@@ -6,7 +6,6 @@ kind: plan
 state: ready
 unit: machine-images
 priority: 1
-needs: person
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T19:37:55+08:00"}
 ---
@@ -97,7 +96,7 @@ may not start the service (*unsure*): use 25.10 or 27.0. OCR misreads small or s
 (regex on a distinctive word, timeouts that fail loudly, a screendump kept in the build log).
 tesseract and websocat are new host dependencies (brew/apt, in the stack package's `check`).
 
-**Needs the person:**
+**Was needed from the person** (decided 2026-12-17: yes to all six; 27.0.x for the lab):
 
 1. TrueNAS through its installer API, not through keys? Recommendation: yes; anfs-ug4q step 3
    becomes an image (`stack/truenas`) built by the `truenas` installer kind, on 25.10.x or 27.0.x.
