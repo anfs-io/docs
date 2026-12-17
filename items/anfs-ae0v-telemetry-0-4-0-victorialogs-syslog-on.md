@@ -3,10 +3,11 @@ type: item
 id: anfs-ae0v
 title: "telemetry 0.4.0: VictoriaLogs, syslog on 1514, the journald endpoint"
 kind: plan
-state: ready
+state: done
 unit: operations
 after: [anfs-wesi]
 created: 2026-12-17
+closed: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T22:17:25+08:00"}
 ---
 
@@ -19,6 +20,7 @@ answers are there.
 
 ### 2026-12-17
 
+- state: ready → done (claude-code)
 stack@0fafd29 (stack/telemetry 0.4.0; not pushed). `pcm validate telemetry` and the bind bats
 pass; nothing was started on the Mac. Left: node2's proof (`pcm up telemetry` healthy, a
 synthetic OTLP log and a syslog line read back: README's "Verifying ingest without an app"),
