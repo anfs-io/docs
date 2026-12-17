@@ -5,6 +5,7 @@ title: "Zero to hero 1: pmm blank machines that netboot (boot: network)"
 kind: task
 state: draft
 unit: machine-images
+after: [anfs-k1ur]
 tags: [deferred, zero-to-hero]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T19:54:54+08:00"}
