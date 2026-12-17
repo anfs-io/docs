@@ -63,3 +63,11 @@ through TrueNAS's API, not by an agent's calls.
   password ≥6} | null, wipe_disks[]?, post_install.network_interfaces[]?} with
   `installation_progress` notifications, power. Under BIOS set_pmbr is the "Legacy Boot" question.
   No answer file, no preseed, no env.
+- 2026-12-17, node2: installed through the API (a stdlib websocket client; adopt, authenticate,
+  install {disks [vda], set_pmbr false, truenas_admin, enp0s3 dhcp}) in 74.5 s; `reboot` rebooted
+  (a project machine has no -no-reboot), the disk booted before the CD; web UI and
+  `/api/versions` (v25.04.0..v27.0.0) at 10.40.0.2 ~60 s after boot. The admin password is
+  node2's `~/lab/truenas/admin-password` (0600, never printed). Snapshot `installed`. Notes: .2 is
+  pmm's lowest free reservation on pve_mgmt (pin `ipv4_address: 10.40.0.20` in pmm.yml when it
+  joins the lab's file); `pmm down` took 62 s (TrueNAS's shutdown); the web UI login itself not
+  yet tried. Step 3 done by hand; anfs-wvhe's `truenas` installer kind makes it an image.
