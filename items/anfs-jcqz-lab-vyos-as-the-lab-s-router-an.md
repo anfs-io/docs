@@ -73,3 +73,4 @@ rebuilt like any image; the qcow2 is what cim's vyos kind imports into Proxmox.
   (1.5, no fixes) and `rolling`. Asked the person: a subscription, the unmaintained snapshot,
   or rolling for now. Build place: a pmm VM on node2 (root in the guest), unless the person says
   otherwise.
+- 2026-12-17, alternatives evaluated (Debian 13 router recommended for lab and production): [anfs-p6yf](anfs-p6yf-router-a-debian-13-router-kind-in-cim.md).

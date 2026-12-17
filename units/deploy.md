@@ -123,4 +123,5 @@ deployments/web/
 - [anfs-8om8](../items/anfs-8om8-ctm-the-anfs-tenant-manager-tenants-on-a.md) plan, draft: ctm, the anfs tenant manager: tenants on a Proxmox cluster via OpenTofu (proposal)
 - [anfs-bb2n](../items/anfs-bb2n-a-cim-plugin-for-the-anfs-ui-the-first.md) idea, draft: A cim plugin for the anfs ui, the first operator ui: a site's cloud, metal to services
 - [anfs-mnbg](../items/anfs-mnbg-catalog-vocabulary-e-the-resources-kind.md) plan, draft: Catalog vocabulary (e): the resources/ kind and its tool (design only)
+- [anfs-p6yf](../items/anfs-p6yf-router-a-debian-13-router-kind-in-cim.md) plan, draft: Router: a Debian 13 router kind in cim instead of VyOS (alternatives evaluated)
 <!-- /chorus:items -->
