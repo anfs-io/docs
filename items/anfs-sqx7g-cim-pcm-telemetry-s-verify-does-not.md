@@ -3,9 +3,10 @@ type: item
 id: anfs-sqx7g
 title: "cim: pcm-telemetry's verify does not expect node_* from a router's members (lan_agents)"
 kind: idea
-state: draft
+state: done
 unit: deploy
 created: 2026-12-18
+closed: 2026-12-18
 generated: {by: claude-code, at: "2026-12-18T00:18:43+08:00"}
 ---
 
@@ -18,3 +19,14 @@ Its verify still checks `node_*` and journald logs only for `tel.agents` (the De
 hosts.yml): a router whose agents are down passes `cim service verify telemetry`. Add the
 lan_agents' names to the node_* and logs checks (the router's own `verify.sh` does not look at
 telemetry).
+
+## Log
+
+### 2026-12-18
+
+- state: draft → done (claude-code)
+stack@830511e (cim 0.9.5; on main, not pushed). pcm-telemetry's verify (and the plan's scrape
+line) take site.json's `lan_agents` names with the hosts for node_* and logs. Test: "a router's
+members (lan_agents) are scraped, and verify wants their node_* and logs" (a real play, macOS
+with ansible-core; skipped in the Linux bench: no venv); the telemetry tests 15/15 in the bench.
+
