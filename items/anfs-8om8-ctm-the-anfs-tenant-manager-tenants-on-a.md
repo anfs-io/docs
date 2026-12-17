@@ -5,7 +5,6 @@ title: "ctm, the anfs tenant manager: tenants on a Proxmox cluster via OpenTofu 
 kind: plan
 state: draft
 unit: deploy
-needs: person
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T20:04:09+08:00"}
 ---
@@ -169,3 +168,22 @@ same way pcm wraps podman or pmm qemu." Answered in the conversation, to be conf
   well as ctm's quota, and audited per token).
 - If ctm uses ssh too: a dedicated user whose authorized_keys has a forced command (a wrapper that
   allowlists pvesh paths, via sudo), never a plain root key.
+
+## The person's answers (2026-12-17)
+
+1. Agreed with the recommendation: the API with tokens (the pvesh-over-ssh shape stays a
+   possibility for cim, not ctm).
+2. The **latest** bpg/proxmox, not cim's current pin (move cim's pin with it, through a lab run).
+3. Agreed: per-tenant tokens. 4. Agreed. 5. Agreed.
+6. Agreed, but **not Postgres in production** (too big a dependency for this): tofu state in
+   **buckets on the NAS** (S3 on TrueNAS; OpenTofu's s3 backend with its native lockfile, no
+   DynamoDB). Which S3 server on TrueNAS is to be checked (its apps catalog: Garage, MinIO's
+   community status, SeaweedFS).
+7. **Tenants may span sites**: tenant declarations are never in a site's directory; ctm's own
+   tenants directory, a tenant's placements naming sites.
+8. The person asks for a more robust secrets solution (HashiCorp's: Vault); see the conversation's
+   answer and a follow-up evaluation.
+9. Keep it simple: the ctm ui plugin is a POC for now.
+10. **cim must not depend on ctm** (ctm depends on cim: the layering). Router legs therefore come
+    to cim through cim's own interface, which ctm calls: not cim reading ctm's list.
+11. Agreed. 12. Agreed: file the slices.
