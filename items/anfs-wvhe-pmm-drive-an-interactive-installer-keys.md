@@ -3,7 +3,7 @@ type: item
 id: anfs-wvhe
 title: "pmm: drive an interactive installer (keys plus screen/serial matching)"
 kind: plan
-state: draft
+state: ready
 unit: machine-images
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T19:37:55+08:00"}
@@ -34,3 +34,9 @@ hand-writing keystrokes, and propose how pmm takes it.
   than written, which is the real speed-up.
 
 First targets: TrueNAS SCALE (anfs-ug4q); then any appliance with an interactive installer.
+
+## Log
+
+### 2026-12-17
+
+- state: draft → ready (claude-code)

@@ -92,6 +92,7 @@ image directory; 02 does the layout, 03 the dispatch.
 - [anfs-7rg7](../items/anfs-7rg7-lab-stage-2-ceph-on-the-three-proxmox.md) plan, ready: Lab stage 2: Ceph on the three Proxmox nodes (mons, OSDs, a pool, HA test)
 - [anfs-jcqz](../items/anfs-jcqz-lab-vyos-as-the-lab-s-router-an.md) plan, ready: Lab: VyOS as the lab's router (an automated install, cim's vyos kind)
 - [anfs-ug4q](../items/anfs-ug4q-lab-a-truenas-scale-vm-as-the-lab-s-nas.md) plan, ready: Lab: a TrueNAS SCALE VM as the lab's NAS (shared storage for migration)
+- [anfs-wvhe](../items/anfs-wvhe-pmm-drive-an-interactive-installer-keys.md) plan, ready: pmm: drive an interactive installer (keys plus screen/serial matching)
 - [anfs-1o1r](../items/anfs-1o1r-zero-to-hero-2-backplane-vm-with-proxy.md) task, draft: Zero to hero 2: backplane VM with proxy DHCP and netboot.xyz
 - [anfs-3uoq](../items/anfs-3uoq-cim-in-the-virtual-lab-real-discovery-a.md) plan, draft: cim in the virtual lab: real discovery, a qemu out-of-band adapter, answers by MAC
 - [anfs-8wr6](../items/anfs-8wr6-zero-to-hero-3-answer-server-per-node.md) task, draft: Zero to hero 3: answer server, per-node installer answers by MAC
@@ -101,7 +102,6 @@ image directory; 02 does the layout, 03 the dispatch.
 - [anfs-th2b](../items/anfs-th2b-zero-to-hero-6-proxmox-ve-installed-over.md) task, draft: Zero to hero 6: Proxmox VE installed over PXE, unattended
 - [anfs-v7oe](../items/anfs-v7oe-zero-to-hero-4-cim-out-of-band-interface.md) task, draft: Zero to hero 4: cim out-of-band interface (pikvm first, no behaviour change)
 - [anfs-whxu](../items/anfs-whxu-survey-dev-service-vm-images-that-don-t.md) plan, draft: Survey: dev-service VM images that don't containerize well (exercise pmm images usefully)
-- [anfs-wvhe](../items/anfs-wvhe-pmm-drive-an-interactive-installer-keys.md) plan, draft: pmm: drive an interactive installer (keys plus screen/serial matching)
 - [anfs-yyys](../items/anfs-yyys-zero-to-hero-5-power-emulators-over-pmm.md) task, draft: Zero to hero 5: power emulators over pmm (Wake-on-LAN listener, Redfish)
 - [anfs-w6iv](../items/anfs-w6iv-fold-pim-into-pmm.md) plan, done: Fold pim into pmm
 - [anfs-je3g](../items/anfs-je3g-image-definition.md) plan, done: The image directory is complete
