@@ -98,3 +98,5 @@ answers are there.
     this item's telemetry steps.
   - Filed anfs-yqaf1 (machine-images): pmm's isolated networks should not advertise DNS or a
     gateway (`<dns enable='no'/>`); not done here.
+
+- 2026-12-18, node2: 0.8.1 failed on two things, fixed in 0.8.2 (stack c054257): resolvers' assert rendered `lnk_target` on a plain resolv.conf (ansible renders fail_msg even when the assert passes); host verify required journal-upload active, which it cannot be until the telemetry service (applied after hosts) listens off loopback: now a warning, the service's verify proves logs arrive.
