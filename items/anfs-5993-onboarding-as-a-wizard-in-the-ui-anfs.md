@@ -36,3 +36,9 @@ from the command's declarations, with `--check`'s state as where the walk starts
    for a machine already scaled up, or does install bring the ui up first to onboard in it?
 2. Onboarding asks for secrets (a password manager, keys): does the ui ever take one, or does that
    step hand back to a terminal?
+
+## Log
+
+### 2026-12-17
+
+**Decided:** one source, two renderings (the person: "the wizard mirrors the onboarding and gets its text from package.yml and all that. A wizard in the UI is the same experience, text-wise and field-wise, as on the terminal."). The terminal's prompts (`-i`) and the ui's forms render the same declared fields, their labels, help, defaults, choices and validation, from the package's or tool's declaration (`package.yml`, the command's `cli_*` declarations through `__describe`); the ui has no text of its own for a field, and a wording fixed once is fixed in both. This is units/setup.md's "the dashboard's forms are a command's declarations" made a rule for every form, onboarding's included.

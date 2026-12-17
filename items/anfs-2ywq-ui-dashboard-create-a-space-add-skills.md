@@ -40,8 +40,9 @@ coordinator's lease.
 
 - [ ] T001 Forms: `<tool> __describe <command> --json` and the ui's form from it (setup plan 05; shared with [anfs-5993](anfs-5993-onboarding-as-a-wizard-in-the-ui-anfs.md))
 - [ ] T002 New space on Spaces: `wsm new` as a form
-- [ ] T003 [P] Add skills: a picker over the skills there are, user or space scope
+- [ ] T003 [P] Add skills: a picker over the skills there are, user or space scope (its search over skills.sh's registry: [anfs-rrmp](anfs-rrmp-skills-search-in-the-ui-skills-sh-s.md))
 - [ ] T004 [P] Agents working: a view over leases, sessions and the inbox, on Spaces and Home
+- [ ] T005 Edit a space as a space: `space.yml` as fields, not raw text ([anfs-18cb](anfs-18cb-forms-for-the-person-s-config-files.md), its own plan; this page renders it)
 
 ## Depends on
 
@@ -55,3 +56,11 @@ coordinator's lease.
 1. "Agents working, etc": the coordinator's lease only, or every session (herdr's, a job's
    subagents), and across hosts now or after anfs-n9lr?
 2. Is the skills wizard psm's (the user's) or wsm's (a space's), or both with a scope choice?
+
+## Log
+
+### 2026-12-17
+
+**Decided:** one source, two renderings (the person: "the wizard mirrors the onboarding and gets its text from package.yml and all that. A wizard in the UI is the same experience, text-wise and field-wise, as on the terminal."). The terminal's prompts (`-i`) and the ui's forms render the same declared fields, their labels, help, defaults, choices and validation, from the package's or tool's declaration (`package.yml`, the command's `cli_*` declarations through `__describe`); the ui has no text of its own for a field, and a wording fixed once is fixed in both. units/setup.md's "the dashboard's forms are a command's declarations" made a rule for every form, onboarding's included.
+
+T005 added for the person's "We should be able to edit, e.g., a space.yml as a space: fields instead of raw text": a plan of its own, [anfs-18cb](anfs-18cb-forms-for-the-person-s-config-files.md) (its schema and the comment-keeping writer are wsm's work, not the ui's; this plan renders the form). T003's search is [anfs-rrmp](anfs-rrmp-skills-search-in-the-ui-skills-sh-s.md).
