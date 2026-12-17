@@ -5,7 +5,6 @@ title: "Identity provider evaluation and the console's auth (OIDC login, session
 kind: plan
 state: ready
 unit: deploy
-needs: person
 after: [anfs-hky9]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T21:26:07+08:00"}
@@ -143,7 +142,7 @@ registry, Pocket ID's and Keycloak's docs sites, and NVD for Logto and Casdoor.
   variables; on a dev host they are generated into pcm's `state.env` (as postgres's role
   passwords are) or set in `local.env`; on a site host cim sets them from the vault (fnox, OpenBao
   behind it, anfs-avta). The container names no vault.
-- 3, 5, 6: yes. 4: not answered yet.
+- 3, 5, 6: yes. 4: yes, nothing for operators for now (the person, 2026-12-17).
 - **7 MFA: yes for production, configurable.** A container setting gives the default (off in
   dev, required on a site); authentik decides MFA per flow (an authenticator-validation stage
   whose policy can bind to a group), so a tenant's own rule (stricter, or passkeys only) is
