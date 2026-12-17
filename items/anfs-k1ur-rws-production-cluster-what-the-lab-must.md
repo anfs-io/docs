@@ -38,3 +38,16 @@ Proposed list to confirm, cut or extend:
 
 Prior art: `~/spaces/core/docs/units/metal.md` and `units/deploy.md` (an older outline: pcs,
 pdm, a PVE host image, rehearsal in VMs).
+
+## The person's answers, round 1 (2026-12-17)
+
+- 1 Nodes: yes, 3 (Proxmox's minimum for quorum).
+- 2 Storage: wants the detail first: Ceph against TrueNAS, performance in the lab (nested) and
+  on metal. Explained in the session; still open.
+- 3 Backups: Proxmox Backup Server, no evaluation needed (Proxmox's own).
+- 4 Network: wants each bullet explained; still open.
+- 5, 6, 9: done or settled. 10: yes.
+- 7 Observability: yes, through pcm's telemetry; an agent evaluates what Proxmox publishes
+  against the telemetry container (traces only today) and what it should add.
+- 8 Updates: asked what is meant; explained (every layer: nodes, NAS, router, guests' images,
+  firmware); still open.
