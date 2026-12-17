@@ -5,6 +5,7 @@ title: "Zero to hero 7: the lab as a cim site, discover to cluster apply (cim's 
 kind: task
 state: draft
 unit: machine-images
+after: [anfs-th2b, anfs-yyys]
 tags: [deferred, zero-to-hero]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T19:54:57+08:00"}
