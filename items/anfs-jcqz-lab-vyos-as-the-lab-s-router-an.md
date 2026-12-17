@@ -5,7 +5,7 @@ title: "Lab: VyOS as the lab's router (an automated install, cim's vyos kind)"
 kind: plan
 state: ready
 unit: machine-images
-after: [anfs-7rg7]
+after: [anfs-7rg7, anfs-xd44]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T19:54:54+08:00"}
 ---
@@ -25,3 +25,10 @@ DNS forwarding. cim already has a `vyos` kind (stack/cloud-infrastructure-manage
   networks, the nodes' default route through it.
 - Done when: the nodes reach out only through VyOS, cim's vyos kind applies its config, and a
   reset from snapshot brings it back.
+
+**Through cim** (the person, 2026-12-17; anfs-xd44): network.yml's `vyos` entry. Note cim's design:
+VyOS runs as VMs on the cluster's members (`kinds/vyos/*.tf`, `image: {file_id:
+"local:import/vyos.qcow2"}`, members on nodes), not as a pmm machine beside them. So the work is:
+a VyOS qcow2 cim can import (built how: see the install note above; a pmm image exported is one
+route), cim's vyos kind applied on rws-lab (`cim network plan/apply/verify`), and the lab's
+networks routed through it. Revise "Where" above to match, or argue for the pmm machine.
