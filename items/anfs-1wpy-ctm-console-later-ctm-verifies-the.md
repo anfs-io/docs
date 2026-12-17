@@ -5,6 +5,7 @@ title: "ctm console later: ctm verifies the forwarded token, other sites over ss
 kind: idea
 state: draft
 unit: deploy
+after: [anfs-ru5z]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T21:26:08+08:00"}
 ---
