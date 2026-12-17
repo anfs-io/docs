@@ -5,6 +5,7 @@ title: "Zero to hero 5: power emulators over pmm (Wake-on-LAN listener, Redfish)
 kind: task
 state: draft
 unit: machine-images
+after: [anfs-v7oe, anfs-k4dd]
 tags: [deferred, zero-to-hero]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T19:54:56+08:00"}
