@@ -5,6 +5,7 @@ title: "ctm slice 3: a tenant on the cluster (pool, user, token, ACLs, VNet, VMI
 kind: plan
 state: ready
 unit: deploy
+after: [anfs-maim, anfs-xd44]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T20:43:00+08:00"}
 ---
