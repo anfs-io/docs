@@ -113,4 +113,5 @@ deployments/web/
 - [anfs-cajq](../items/anfs-cajq-proxmox-publish.md) plan, ready: The proxmox provider
 - [anfs-2hxg](../items/anfs-2hxg-deployments.md) plan, ready: Deployments over OpenTofu
 - [anfs-4wig](../items/anfs-4wig-ctm-s-contract-with-cim-what-a-tenant.md) plan, draft: ctm's contract with cim: what a tenant operator gets from a site's cloud
+- [anfs-6t7b](../items/anfs-6t7b-a-ctm-plugin-for-the-anfs-ui-a-tenant.md) idea, draft: A ctm plugin for the anfs ui: a tenant operator's pages
 <!-- /chorus:items -->
