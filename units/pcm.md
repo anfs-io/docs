@@ -19,6 +19,7 @@ there is none, since `podman run --rm` is the tool for a stock image (the person
 - [anfs-tlkz](../items/anfs-tlkz-port-clash-2026-10-22.md) idea, draft: Port clash (2026-10-22)
 - [anfs-fm7r](../items/anfs-fm7r-stack-containers-telemetry-readme-md.md) idea, draft: stack/containers/telemetry/README.md names `~/.config/pcm/registry.yml`
 - [anfs-gx0n](../items/anfs-gx0n-pcm-s-run-logs-and-provision-say-an.md) idea, draft: pcm's run, logs and provision say an unknown service is 64
+- [anfs-tt0e](../items/anfs-tt0e-a-gitlab-vm-image-in-stack-machines.md) idea, draft: GitLab as a pcm container in stack (containers/gitlab, GitLab's official image)
 - [anfs-9ozx](../items/anfs-9ozx-run.md) plan, done: `pcm run <service> [--] <cmd...>`: a one-off container from a service's definition
 - [anfs-x603](../items/anfs-x603-provision.md) plan, done: `pcm provision` / `pcm deprovision`: a service's hooks for a consumer outside pcm
 - [anfs-q9av](../items/anfs-q9av-unclean-exit.md) plan, done: Log: pcm/03-unclean-exit
