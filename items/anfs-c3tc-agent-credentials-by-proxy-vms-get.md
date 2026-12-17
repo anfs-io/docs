@@ -7,7 +7,7 @@ state: draft
 unit: secrets
 created: 2026-12-16
 generated: {by: claude-code, at: "2026-12-16T15:51:56+08:00"}
-tags: [deferred]
+after: [anfs-i7wc]
 ---
 
 # Agent credentials by proxy: VMs get placeholders, the host injects the real values
@@ -127,3 +127,16 @@ Question:
 **Decided:** (the person, 2026-12-16) written up and **deferred**: the evaluation stands (the
 research attachment, the recommendation, the pilot plan, the six questions with recommendations);
 picked up after anfs-j9p7's VMs land and are tested. The questions are asked then.
+
+## Log
+
+### 2026-12-17
+
+No longer deferred: it now waits on [anfs-i7wc](anfs-i7wc-the-sandbox-is-the-boundary-boxed.md).
+The person decided that a dispatched run's boundary is a box anfs controls, the same for every
+harness, and that agents should use the subscription rather than API keys. That makes this proxy
+the box's only way out: it holds the setup token and API keys on the host, and boxes get per-run
+placeholders. anfs-i7wc's recommendation narrows the first engine to a base-URL reverse proxy
+inside anfsd for the model APIs, with no CA; this item's mitmproxy/CA design is the fallback.
+The organization VMs (this item's pilot) reuse that proxy in its slice 5. Questions 1, 2 and 5 here
+are asked again in anfs-i7wc's terms.
