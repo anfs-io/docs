@@ -31,7 +31,6 @@ upgrade` themselves; `ppm upgrade` now brings it up to date.
 - [anfs-46ip](../items/anfs-46ip-herdr-s-upgrade-check-could-say-it-is.md) idea, draft: herdr's upgrade_check could say it is current
 - [anfs-pwpn](../items/anfs-pwpn-anfs-ui-a-software-kind.md) idea, draft: anfs-ui: a Software kind
 - [anfs-xbm2](../items/anfs-xbm2-runner-bats-bare-check-fails-on-main.md) bug, draft: runner.bats' bare `!` check fails on main
-- [anfs-d0jy](../items/anfs-d0jy-catalog-vocabulary-b-ppm-s-declared.md) plan, draft: Catalog vocabulary (b): ppm's declared resources renamed (code, tests, docs)
 - [anfs-pf70](../items/anfs-pf70-ppm-upgrade-wants-json-for-anfsd.md) task, done: ppm upgrade wants --json for anfsd
 - [anfs-imju](../items/anfs-imju-upgrade.md) plan, done: ppm upgrade
 - [anfs-lgd3](../items/anfs-lgd3-software.md) plan, done: ppm software list; ppm upgrade -n as lists
@@ -44,6 +43,7 @@ upgrade` themselves; `ppm upgrade` now brings it up to date.
 - [anfs-f1sx](../items/anfs-f1sx-ppm-check-pkg-json-a-host-wide-verify-of.md) task, done: ppm check [pkg...] [--json]: a host-wide verify of every link
 - [anfs-ii85](../items/anfs-ii85-ppm-remove-and-implode-leave-empty-dirs.md) bug, done: ppm remove and implode leave empty dirs linking made; core/podman leaves podman.socket enabled
 - [anfs-ymo3](../items/anfs-ymo3-ppm-a-higher-layer-takes-over-a-lower.md) bug, done: ppm: a higher layer takes over a lower layer's link; a lower layer never drops a higher one's
+- [anfs-d0jy](../items/anfs-d0jy-catalog-vocabulary-b-ppm-s-declared.md) plan, done: Catalog vocabulary (b): ppm's declared resources removed (code, tests, docs)
 - [anfs-hwm1](../items/anfs-hwm1-fresh-debian-install-fails-on-a-held.md) bug, done: Fresh Debian install fails on a held dpkg lock, said as psm not installed
 - [anfs-k1hm](../items/anfs-k1hm-upgrade-clears-an-old-host-s-leftovers.md) task, done: Upgrade clears an old host's leftovers: gone packages' links and trackers, pre-psm skill dirs
 - [anfs-ycgo](../items/anfs-ycgo-the-ppm-command-link-vanished-on-mbp2.md) bug, done: The ppm command link vanished on mbp2 while ppm stays recorded as installed
