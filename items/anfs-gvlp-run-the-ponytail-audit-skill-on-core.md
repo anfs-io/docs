@@ -92,10 +92,10 @@ per repo in minutes, and its "concrete case or no finding" rule kept the noise n
 value is in how deep the agent goes, so run it per package (wsm, psm, pmm, chorus) rather than
 per repo for what this pass did not read.
 
-**Needs the person:**
+**Was needed from the person (decided below):**
 1. Merge the branch `anfs-gvlp-ponytail-audit` of the anfs-dev source (417689b, the `skills:`
    line) into main, so the space declares what is installed; or drop it and `wsm skill remove`?
 2. Which of the seven proposed items to file (and at which priority)?
 3. Run it again per package on what was not read (wsm, psm, pmm, chorus lint, cim)?
 
-**Decided:** the person, 2026-12-17: merge the skills: branch; file all seven proposed items ( anfs-b142 anfs-x5mg anfs-aw87 anfs-7lsd anfs-g4nx anfs-dzje); re-run it package by package, core then stack (anfs-2ois).
+**Decided:** the person, 2026-12-17: merge the skills: branch; file all seven proposed items (anfs-b142 anfs-x5mg anfs-aw87 anfs-7lsd anfs-g4nx anfs-dzje anfs-aj0e); re-run it package by package, core then stack (anfs-2ois).
