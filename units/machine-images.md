@@ -91,6 +91,7 @@ image directory; 02 does the layout, 03 the dispatch.
 - [anfs-470l](../items/anfs-470l-app-host-a-debian-13-child-with-docker.md) task, ready: app-host: a debian-13 child with Docker Engine for Kamal
 - [anfs-ug4q](../items/anfs-ug4q-lab-a-truenas-scale-vm-as-the-lab-s-nas.md) plan, ready: Lab: a TrueNAS SCALE VM as the lab's NAS (shared storage for migration)
 - [anfs-yee9](../items/anfs-yee9-lab-a-truenas-scale-vm-as-the-lab-s-nas.md) plan, ready: Lab: a TrueNAS SCALE VM as the lab's NAS (shared storage, ZFS, ctm/cim's first target)
+- [anfs-3uoq](../items/anfs-3uoq-cim-in-the-virtual-lab-real-discovery-a.md) plan, draft: cim in the virtual lab: real discovery, a qemu out-of-band adapter, answers by MAC
 - [anfs-whxu](../items/anfs-whxu-survey-dev-service-vm-images-that-don-t.md) plan, draft: Survey: dev-service VM images that don't containerize well (exercise pmm images usefully)
 - [anfs-wvhe](../items/anfs-wvhe-pmm-drive-an-interactive-installer-keys.md) plan, draft: pmm: drive an interactive installer (keys plus screen/serial matching)
 - [anfs-w6iv](../items/anfs-w6iv-fold-pim-into-pmm.md) plan, done: Fold pim into pmm
