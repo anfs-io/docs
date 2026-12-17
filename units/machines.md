@@ -102,7 +102,6 @@ project networks); cloud-init; agents driving machines; `space.yml` `containers:
 - [anfs-is1v](../items/anfs-is1v-pmm-hides-tart-list-s-failure-snapshots.md) bug, ready: pmm hides tart list's failure: snapshots vanish while a tart machine runs
 - [anfs-rztt](../items/anfs-rztt-pmm-shell-with-quoted-words-hint-at-pmm.md) idea, ready: pmm shell -- with quoted words: hint at pmm exec
 - [anfs-zf0q](../items/anfs-zf0q-pmm-snapshot-list-doesn-t-see-a-project.md) bug, ready: pmm snapshot list doesn't see a project tart machine's snapshots
-- [anfs-6do3](../items/anfs-6do3-pmm-an-iso-image-whose-installer-reads.md) task, ready: pmm: an ISO image whose installer reads an answer file (Proxmox's auto-install)
 - [anfs-49dn](../items/anfs-49dn-pcm-projects-what-07-left.md) idea, draft: pcm projects: what 07 left
 - [anfs-iu9f](../items/anfs-iu9f-space-yml-s-map-form-still-used-so-kept.md) idea, draft: space.yml's `skills:` map form: still used, so kept by machines/08
 - [anfs-p53b](../items/anfs-p53b-pmm-after-machines-09.md) task, draft: pmm, after machines/09
@@ -131,5 +130,6 @@ project networks); cloud-init; agents driving machines; `space.yml` `containers:
 - [anfs-t01n](../items/anfs-t01n-stack-git-onboard-publish-set-the-user.md) task, done: stack/git onboard publish: set the user entry's url in user.yml, not awk on user.list
 - [anfs-xe2c](../items/anfs-xe2c-sources-as-yaml-every-source-cloned-only.md) plan, done: Sources as YAML: every source cloned, only the active ones installed
 - [anfs-0hby](../items/anfs-0hby-pmm-extra-disks-per-machine-for-ceph-and.md) task, done: pmm: extra disks per machine (for Ceph and ZFS in the Proxmox lab)
+- [anfs-6do3](../items/anfs-6do3-pmm-an-iso-image-whose-installer-reads.md) task, done: pmm: an ISO image whose installer reads an answer file (Proxmox's auto-install)
 - [anfs-mh3b](../items/anfs-mh3b-pmm-nested-virtualization-as-a-machine.md) task, done: pmm: nested virtualization as a machine setting (QEMU -cpu host, kvm nested)
 <!-- /chorus:items -->
