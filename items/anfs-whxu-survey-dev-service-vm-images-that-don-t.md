@@ -106,3 +106,15 @@ libvirt bridge, which is all corosync (kronosnet, unicast) needs.
   `from: debian-13`, Docker Engine from Docker's apt repo, `pmm` in `docker`; validated, not yet
   built (anfs-470l holds the build commands). The firewall, unattended-upgrades and the OTel
   collector of 4.1 are left out for now (reasons in anfs-470l).
+
+## Log: the Proxmox lab, stage 1 (2026-12-17, node2)
+
+Done on node2 (Ryzen, 16 cpus, 27G, kvm nested): the image (anfs-6do3), then the README's 3-node
+lab: `pmm up` (pve1, pve2, pve3 at 10.40.0.11-13 on pve_mgmt, ring on pve_ring), node.sh,
+`pvecm create rws-lab`, two joins: Quorate, 3 nodes, link0 on ring. `pmm snapshot create pveN
+clean` (instant), down and up again (49 s) and quorate. Fixes on the way: the system disk boots
+before `disks:` (core 62b67d9, pmm 0.16.4), a machine's sh step gets ANFS_MACHINE_* and its
+environment (b2836cb, 0.16.5), the README's joins (root keys, pve1's host key, a wait for pmxcfs;
+`pvecm add` can exit 0 having failed; stack 329e452) and the libvirt group in pmm's session
+(947d36b). Next: Ceph (stage 2), or TrueNAS (anfs-ug4q) in its place; then cim (anfs-3uoq).
+Memory: 26G available, the lab takes 21G.
