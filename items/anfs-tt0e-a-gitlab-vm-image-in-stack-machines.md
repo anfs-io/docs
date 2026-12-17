@@ -141,6 +141,16 @@ can say:
 
 ## Log
 
+### 2026-12-17 (evening): a `gitlab` role, PostgreSQL 18
+
+The person answered the first question waiting on them (the superuser): a role per database,
+for every dependent ([anfs-0e16](anfs-0e16-shared-postgres-a-role-per-database.md)). GitLab now
+connects as the `gitlab` role owning its database; `amcheck`'s functions are granted to it by
+bind. The shared postgres is 18 (GitLab 19.x: 17-18, supported). stack@16d7277; the README's
+`## Shared services` says so. Still waiting on the person: the ingress. In the Sapphire steps,
+`psql -U postgres` stays right (the superuser, for inspection); the shared postgres there needs
+`pcm reset -y postgres` (or its 17 `pgdata` moved aside) before the run, if it has a 17 cluster.
+
 ### 2026-12-17 (later): on the shared postgres and valkey
 
 The person: "why are we running both Postgres and Redis inside [the GitLab container] when we
@@ -162,10 +172,8 @@ GA as GitLab's Redis since 19.0 (min/recommended 7.2; shared is 9.1: newer than 
 untested). The rule went into core's pcm-containers skill and AGENTS.md (core@4db0536).
 Open question 2 is answered: the shared ones.
 
-**Needs the person:** whether GitLab should connect as the shared postgres's superuser (every
-dependent does today; GitLab's docs want a `gitlab` role owning its database: a change to
-postgres's bind for all dependents), and whether its ingress should be traefik (`x-pcm.ingress`,
-nginx off, traefik to Workhorse) rather than the host port.
+**Needs the person:** whether its ingress should be traefik (`x-pcm.ingress`, nginx off,
+traefik to Workhorse) rather than the host port.
 
 ### 2026-12-17
 
