@@ -4,6 +4,7 @@ id: anfs-jcqz
 title: "Lab: VyOS as the lab's router (an automated install, cim's vyos kind)"
 kind: plan
 state: ready
+needs: person
 unit: machine-images
 after: [anfs-xd44]
 created: 2026-12-17
@@ -44,3 +45,24 @@ treat it like a cloud image), and VyOS's trademark/redistribution terms for a se
 (private use in the lab is fine as far as known; RWS production use and any sharing need the
 terms read). As a pmm image definition (`stack/vyos`) if the build fits pmm's shape, so it is
 rebuilt like any image; the qcow2 is what cim's vyos kind imports into Proxmox.
+
+## Log
+
+- 2026-12-17, node2 probe (vyos-build rolling @ bf73ac8): only `rolling` is public and
+  maintained; LTS sources and packages are subscribers' ("Starting with VyOS 1.4, only source code
+  and Debian package repositories of the rolling release ... are publicly available");
+  sagitta/circinus exist only as `*-public-unmaintained`. One flavor ships (`generic`, ISO); a local
+  flavor with `image_format = ["iso","qcow2"]` builds raw then `qemu-img convert` (loop devices);
+  no cloud-init flavor. The container (vyos/vyos-build:rolling, 2.2 GB) needs `--privileged` and
+  **real root**: rootless podman fails at losetup, `mount -o loop` and mknod. Terms
+  (LICENSE.artwork): self-built images "can be freely distributed, but only if you replace the
+  branding with your own"; the rolling image's text: no right to the VyOS trademarks in derivative
+  works. Nothing built.
+
+**Needs the person:**
+1. Where to build (it needs root): (a) inside a pmm VM on node2 (a Debian machine, root in the
+   guest, rootful podman there; no root on the host, reproducible as a builder image: recommended);
+   (b) rootful podman on node2's host with sudo.
+2. Which VyOS for RWS production: rolling built ourselves (unbranded for anything shared), VyOS
+   Stream if its terms fit, or an LTS subscription. The lab can use rolling either way; this is
+   anfs-k1ur's network point.
