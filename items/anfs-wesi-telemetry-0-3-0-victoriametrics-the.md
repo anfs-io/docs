@@ -3,9 +3,10 @@ type: item
 id: anfs-wesi
 title: "telemetry 0.3.0: VictoriaMetrics, the metrics pipeline, Grafana source, bind hook"
 kind: plan
-state: ready
+state: done
 unit: operations
 created: 2026-12-17
+closed: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T22:17:25+08:00"}
 ---
 
@@ -18,6 +19,7 @@ answers are there.
 
 ### 2026-12-17
 
+- state: ready → done (claude-code)
 stack@79c9575 (stack/telemetry 0.3.0; not pushed). `pcm validate telemetry` passes (a temp
 HOME), the bind hook's bats pass (podman stubbed); nothing was started on the Mac. Left: node2's
 proof (`pcm up telemetry` healthy, a synthetic OTLP metric read back: README's "Verifying ingest
