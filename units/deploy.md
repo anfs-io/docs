@@ -138,6 +138,7 @@ deployments/web/
 - [anfs-6t7b](../items/anfs-6t7b-a-ctm-plugin-for-the-anfs-ui-a-tenant.md) idea, draft: A ctm plugin for the anfs ui: a tenant operator's pages
 - [anfs-7f58](../items/anfs-7f58-kubernetes-on-rws-s-proxmox-cluster-wrap.md) idea, draft: Kubernetes on RWS's Proxmox cluster: wrap it (as anfs does) or use Helm and kubectl as they are
 - [anfs-8om8](../items/anfs-8om8-ctm-the-anfs-tenant-manager-tenants-on-a.md) plan, draft: ctm, the anfs tenant manager: tenants on a Proxmox cluster via OpenTofu (proposal)
+- [anfs-9zcl5](../items/anfs-9zcl5-pcm-telemetry-on-a-site-host-that-is-not.md) task, draft: pcm-telemetry on a site host that is not the backplane: nothing installs pcm for its account
 - [anfs-bb2n](../items/anfs-bb2n-a-cim-plugin-for-the-anfs-ui-the-first.md) idea, draft: A cim plugin for the anfs ui, the first operator ui: a site's cloud, metal to services
 - [anfs-e4a89](../items/anfs-e4a89-cim-a-nas-adopted-as-a-service-truenas.md) task, draft: cim: a NAS adopted as a service (truenas) is an unknown device in cim device list
 - [anfs-en8v](../items/anfs-en8v-cim-the-nas-s-s3-service-and-the.md) plan, draft: cim: the NAS's S3 service and the operator's buckets (cim's and ctm's tofu state)
@@ -146,6 +147,7 @@ deployments/web/
 - [anfs-mnbg](../items/anfs-mnbg-catalog-vocabulary-e-the-resources-kind.md) plan, draft: Catalog vocabulary (e): the resources/ kind and its tool (design only)
 - [anfs-mwl6](../items/anfs-mwl6-evpn-zones-with-the-router-as-the-nodes.md) idea, draft: EVPN zones with the router as the nodes' BGP peer (ctm's later EVPN)
 - [anfs-omde1](../items/anfs-omde1-cim-anfs-tool-check-fails-on-site-new.md) bug, draft: cim: anfs tool check fails on site new and device define --help (too long, too wide)
+- [anfs-ro9hp](../items/anfs-ro9hp-the-debian-router-as-a-network-entry.md) task, draft: The Debian router as a network entry gets no node_exporter or journal-upload from cim
 - [anfs-sk5k](../items/anfs-sk5k-ctm-tenant-buckets-s3-on-the-nas-many.md) plan, draft: ctm: tenant buckets (S3 on the NAS: many per tenant, keys, within quota)
 - [anfs-trf70](../items/anfs-trf70-cim-the-vyos-kind-s-disks-default-to.md) bug, draft: cim: the vyos kind's disks default to local-lvm; a ZFS node has local-zfs, and replication needs ZFS
 - [anfs-ux9b](../items/anfs-ux9b-cim-remove-kinds-vyos-after-the-router.md) idea, draft: cim: remove kinds/vyos after the router kind's lab run

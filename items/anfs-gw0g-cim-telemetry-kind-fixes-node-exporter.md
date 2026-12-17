@@ -13,3 +13,58 @@ generated: {by: claude-code, at: "2026-12-17T22:17:26+08:00"}
 
 A slice of anfs-9rxb (telemetry for an RWS site), accepted by the person 2026-12-17; the design and
 answers are there.
+
+## Log
+
+### 2026-12-17
+
+- cim 0.8.0, stack@3bed642 (on main, not pushed). Tests: tests/cim.bats 155/155 in cim's Linux
+  bench (7 skip: no venv there, anfs-gmomz), the kinds' tofu tests 4/4 and 5/5; the four tests
+  that run the plays for real (syntax, pcm-telemetry's play, its refusals, the cluster's telemetry
+  tasks) pass on macOS with ansible-core 2.22 against a fake pcm, `tests/fake-pvesh.py` and
+  `tests/fake-telemetry.py`. Nothing reached a real host.
+  - **Decided: a new kind, `pcm-telemetry`** (a playbook), for pcm's telemetry on the site host:
+    `telemetry: {kind: pcm-telemetry, host: node2, listen: 10.40.0.1}` (listen defaults to the
+    host's target_ip; `retention: {traces: 168h, metrics: 90d, logs: 30d}` the defaults). It sets
+    local.env (TELEMETRY_LISTEN, GRAFANA_ANONYMOUS=false, the retentions, GRAFANA_ADMIN_PASSWORD
+    made once in the site's secrets, 0600), lingering, writes `scrape.d/cim-<site>.yml` (the file
+    the container documents, not `pcm bind`: a bind job cannot label each target `host=`), runs
+    `pcm up telemetry` as the account cim reaches node2 as (the backplane: cim's own), resets
+    Grafana's admin to cim's password. The existing **`telemetry` kind stays** (it was never a VM:
+    only Proxmox's metric server through the API, toward a collector at an address), fixed:
+    `deployment.environment` from site.yml's new `environment:` (none when unsaid), syslog 1514.
+    A site declares one; pcm-telemetry wins.
+  - **Every play gets the receiver** (`sh/telemetry.sh`, `-e @<state>/telemetry.json`); its
+    address is in the fingerprints of the Debian hosts and the cluster (moving it re-applies them;
+    retention does not).
+  - **Hosts**: role `telemetry_agents` on `debian:proxmox`: `prometheus-node-exporter` on
+    `<target_ip>:9100` only, `systemd-journal-upload` via `journal-upload.conf.d/cim.conf` to
+    `/insert/journald`; host-verify checks both.
+  - **Cluster**: through the first member, `pvesh create|set /cluster/metrics/server/cim-otlp`
+    (opentelemetry, http, 4318, gzip, `cim.site` + `deployment.environment`), and the PVE
+    notification webhook **to VictoriaLogs** (`/insert/jsonline`, one JSON line per notification,
+    stream `source=proxmox, fields.hostname`; not the collector: it has no plain-JSON receiver
+    and these are logs, not metrics), webhook `cim-events` + matcher `cim-events`. Plan lines from
+    `cluster/telemetry.json`; verify fails on any difference; taken away (- lines) when no
+    longer declared; a `cim-otlp` of another type is refused. Unverified: the API's base64 for the
+    webhook body and header, a rule-less matcher matching all.
+  - **TrueNAS**: the truenas kind adds Graphite exporter `cim` (prefix truenas, namespace the entry)
+    to the site host's 2003 through `reporting.exporters.*`. **Unverified API** (27.0's docs); a
+    NAS without it is a note, a problem for verify.
+  - **verify** (`cim service verify telemetry`): `proxmox_node_*` by `proxmox_node` from every
+    Proxmox host and `node_uname_info{job="cim-node"}` by `host` from every Debian host in the
+    last 5 min (VictoriaMetrics), logs by `_HOSTNAME` from every Debian host in the last 15
+    (VictoriaLogs).
+  - **node2's steps** (after the person pushes stack): `anfs src update stack`; site.yml
+    `environment: lab`; services.yml `telemetry: {kind: pcm-telemetry, host: node2, listen:
+    10.40.0.1}`; `cim host plan` then `cim host apply node2 pve1 pve2 pve3` (sudo for node2);
+    `cim cluster plan` (+ cim-otlp, + webhook, + matcher) then `cim cluster apply`; `cim service
+    plan telemetry` then `cim service apply telemetry`; after 5 minutes `cim host verify`, `cim
+    cluster verify`, `cim service verify telemetry`, which should say "node2 (10.40.0.1):
+    proxmox_node_* from pve1, pve2, pve3; node_* from node2, pve1, pve2, pve3; logs from node2,
+    pve1, pve2, pve3". The NAS's Graphite: `cim service apply nas` once anfs-ug4q's VM exists.
+    Watch: the victoriametrics container scraping node2's own 10.40.0.1:9100 through rootless
+    pasta (unproven; verify names node2 if it cannot).
+  - Gaps filed: anfs-xuaax (pcm cannot print PCM_VOLUMES_HOME), anfs-ro9hp (the Debian router as
+    a network entry gets no agents), anfs-9zcl5 (pcm for the automation user on a site host that
+    is not the backplane). Alerts stay deferred (anfs-9rxb's answers).

@@ -24,6 +24,7 @@ there is none, since `podman run --rm` is the tool for a stock image (the person
 - [anfs-fm7r](../items/anfs-fm7r-stack-containers-telemetry-readme-md.md) idea, draft: stack/containers/telemetry/README.md names `~/.config/pcm/registry.yml`
 - [anfs-gx0n](../items/anfs-gx0n-pcm-s-run-logs-and-provision-say-an.md) idea, draft: pcm's run, logs and provision say an unknown service is 64
 - [anfs-r1e2](../items/anfs-r1e2-pcm-bind-bats-bind-stopped-fails-on-main.md) bug, draft: pcm bind.bats 'bind, stopped' fails on main: its compose stub creates no container
+- [anfs-xuaax](../items/anfs-xuaax-pcm-cannot-say-where-a-service-s-data-is.md) idea, draft: pcm cannot say where a service's data is (PCM_VOLUMES_HOME): cim computes it from XDG
 - [anfs-9ozx](../items/anfs-9ozx-run.md) plan, done: `pcm run <service> [--] <cmd...>`: a one-off container from a service's definition
 - [anfs-x603](../items/anfs-x603-provision.md) plan, done: `pcm provision` / `pcm deprovision`: a service's hooks for a consumer outside pcm
 - [anfs-q9av](../items/anfs-q9av-unclean-exit.md) plan, done: Log: pcm/03-unclean-exit
