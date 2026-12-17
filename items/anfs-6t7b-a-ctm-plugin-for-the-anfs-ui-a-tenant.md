@@ -12,6 +12,8 @@ generated: {by: claude-code, at: "2026-12-17T10:26:13+08:00"}
 
 # A ctm plugin for the anfs ui: a tenant operator's pages
 
+Proposed to be reshaped (2026-12-17): the tenant-facing console as its own app, [anfs-vg36](anfs-vg36-ctm-s-tenant-console-its-own-app-not-an.md).
+
 The person, 2026-12-17: "CTM plugin for ANFS UI"
 
 ## What it means today
