@@ -97,3 +97,12 @@ libvirt bridge, which is all corosync (kronosnet, unicast) needs.
   disks land; (4) Docker Engine inside app-host; (5) VyOS: the free Stream release, pinned;
   (6) the pmm additions filed: anfs-mh3b (nested virtualization), anfs-0hby (extra disks), anfs-6do3 (ISO answer
   file); (7) ci-runner held until anfs-tt0e decides GitLab's role.
+
+## Log
+
+### 2026-12-17
+
+- app-host (#2, question 4) written as anfs-470l: stack@1bfe5f9 `machines/images/app-host/`,
+  `from: debian-13`, Docker Engine from Docker's apt repo, `pmm` in `docker`; validated, not yet
+  built (anfs-470l holds the build commands). The firewall, unattended-upgrades and the OTel
+  collector of 4.1 are left out for now (reasons in anfs-470l).
