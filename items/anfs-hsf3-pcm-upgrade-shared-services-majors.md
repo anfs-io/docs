@@ -3,60 +3,111 @@ type: item
 id: anfs-hsf3
 title: "pcm upgrade: shared services' majors, checked against dependents' ranges, with the data migration"
 kind: plan
-state: draft
+state: ready
 unit: pcm
-needs: person
 created: 2026-12-17
+repos: [core, stack]
 generated: {by: claude-code, at: "2026-12-17T16:51:58+08:00"}
+needs: person
 ---
 
 # pcm upgrade: shared services' majors, checked against dependents' ranges, with the data migration
 
 The person, 2026-12-17: shared-service upgrades are a deterministic pcm command, not a skill
-behaviour ("a skill is too non-deterministic once deployed"). Spec only; nothing built. Came
-out of [anfs-0e16](anfs-0e16-shared-postgres-a-role-per-database.md), whose 17 to 18 upgrade of the
-shared postgres was done by hand this once.
+behaviour ("a skill is too non-deterministic once deployed"). Came out of
+[anfs-0e16](anfs-0e16-shared-postgres-a-role-per-database.md), whose 17 to 18 upgrade of the
+shared postgres was done by hand this once. The design below is the person's (2026-12-17); the
+open questions of the first draft are answered in it.
 
 ## Spec
 
-pcm knows, for each catalog service with an image tag, whether a newer release is out, and
-upgrades a shared service across a major only when every dependent supports it, carrying the
-data over with a backup.
+**Container-independent.** pcm owns the generic flow; a definition says whether and how it
+upgrades through executable hooks beside its compose.yml, as with bind/unbind:
 
-- **Dependents declare what they support.** Proposed: container.yml `requires: {<service>:
-  "<range>"}` (`postgres: "17-18"`, `valkey: "7.2-"`, `postgres: "15-"`: an open end where the
-  upstream states none), checked by `pcm validate` (the service exists, the range parses). Until
-  pcm reads it, the ranges are in each dependent's README, `## Shared services` (the
-  pcm-containers skill's rule).
-- **`pcm outdated`, `pcm upgrade -n`**: one row per service whose pinned tag (from the schema's
-  `<X>_TAG`/compose's `image:`) has newer ones in its registry: `service`, `status` (`current`,
-  `minor`: a newer tag in the same major, `major`: a newer major, `blocked`: a newer major some
-  dependent's range forbids, `unknown`: the registry could not be asked), `pinned`, `latest`
-  (same major), `next` (the newest major), `dependents` (a list), `blocked_by` (the dependents
-  whose range excludes `next`, and their range). Read-only: registry tags only (`skopeo list-tags`
-  or the registry API), no pull, no lock. The shape is `ppm upgrade -n`'s (core AGENTS.md): the
-  same lists through `anfs_table`, `--json` the same rows.
-- **`pcm upgrade <service> [--to <major>]`**: refuses while a dependent's range forbids the
-  target (names it and its range); else snapshots the service (`pcm snapshot create`), bumps
-  the pin (the definition's schema default in its source, committed by the person; a local
-  source's `local.env` otherwise: to decide), migrates the data, starts it, re-runs each
-  running dependent's bind, and checks health. On failure: back to the snapshot.
-- **Data migration per service**, declared by the definition (a `migrate` hook beside
-  bind/unbind, run with the old and new image): postgres `pg_dumpall` from the old major,
-  restore into a fresh new-major cluster (roles and passwords included; or `pg_upgrade --link`
-  later), the old cluster kept aside until the person deletes it; valkey: none (RDB/AOF read by
-  a newer valkey). Dev data is throwaway: the hook may offer a fresh start instead, never
-  deletes a volume without the person's `-y`.
-- **When ...** a dependent of postgres declares `requires: {postgres: "17-18"}` and postgres 19
-  is out, **`pcm upgrade -n` shall** list postgres as `blocked`, naming that dependent.
+- `upgrade <old-tag> <new-tag>`: the data migration, run by pcm with the service stopped, its
+  volume backed up and the new tag already pinned. Env: pcm's hook env (`PCM_SERVICE`,
+  `PCM_PROJECT`, the definition's schema through varlock, `PCM_STATE_HOME`) plus
+  `PCM_UPGRADE_DATA` (the service's volume dir), `PCM_UPGRADE_BACKUP` (this run's backup dir,
+  where the hook may keep a dump), `PCM_UPGRADE_SOURCE` (`--from`'s dir; empty: the old data is
+  in the volume), `PCM_UPGRADE_FROM_IMAGE`, `PCM_UPGRADE_TO_IMAGE`. Output to the run's log; a
+  non-zero exit rolls the upgrade back.
+- `upgrade_check <old-tag> <new-tag>` (optional): read-only, a line per thing the hook would do;
+  `pcm upgrade -n` prints them. A non-zero exit means the upgrade cannot run as things are
+  (it says why).
+- Postgres ships both; valkey its own when its next major comes (RDB/AOF carry over: likely a
+  no-op); an app ships one only if it needs one (most migrate their own database on start;
+  GitLab's required upgrade stops would be its hook's precondition).
 
-## Open questions
+**Dependents declare what they support:** container.yml `requires: {<service>: "<range>"}`,
+a major range: `"17-18"`, `"15-"` (no upper bound stated), `"-18"`, `"7.2-"`, `"18"`; a bound
+compares at its own precision (`17-18` takes 18.4). `pcm validate` errors on a service no source
+has and a range that does not parse, and warns when the service is not in `x-pcm.depends_on`. A
+dependent without a range for it does not constrain it (the text output names it,
+"unstated"). The dependents' READMEs keep the ranges with their evidence (`## Shared services`).
 
-1. Where the bumped pin is written: the source's schema (a commit in a governed repo) or the
-   machine's `local.env`.
-2. Whether `requires:` belongs in container.yml or in `x-pcm.depends_on`'s map (beside
-   `database:`).
-3. Whether non-shared services (an app's image) are in `outdated` too, or only those with
-   dependents.
+**`pcm outdated [service...]`** and **`pcm upgrade -n <service>`**: read-only, a row per image tag
+variable (a compose `image:` whose tag is `${<X>_TAG}`), from the registry's tags (`podman search
+--list-tags`; no pull, no lock). Tags compare by their numeric prefix at the pin's precision and
+with its suffix (`18-alpine` against `19-alpine`; `18.4-alpine` against `18.7-alpine`). Keys:
+`service`, `status` (`current`; `minor`: a newer tag in the same major; `major`: a newer major
+every dependent allows; `blocked`: the newest major is excluded by a dependent's range;
+`unknown`: the registry could not be asked or the tag does not parse), `pinned` (what runs:
+local.env over the schema), `target` (what `pcm upgrade` installs: the newest tag every
+dependent allows; null: none), `next` (the newest major out), `source` (the schema's default:
+the source's own pin), `source_behind` (the source's pin is older than `pinned` or `target`: a
+note says to bump it for every host), `variable`, `image`, `latest` (the newest in the pinned
+major), `dependents`, `blocked_by` (`<dependent> <range>`), `steps` (`-n`: upgrade_check's
+lines). The table: SERVICE STATUS PINNED TARGET NEXT SOURCE.
 
-**Needs the person:** the `requires:` key and the open questions above, before it is planned.
+**`pcm upgrade [-n] [-y] [--to TAG] [--from DIR --from-tag TAG] <service>`**:
+
+1. find the target (`--to`, else the newest tag every dependent allows); refuse when a
+   dependent's range excludes it (naming it and its range), when it is a new major and the
+   definition has no `upgrade` hook, when the definition has more than one tag variable, and
+   while a dependent runs (`pcm down` it first);
+2. pull the new image; stop the service; back up its volume to
+   `$PCM_DATA_HOME/upgrades/<name>/<from>-<time>/` (`data/`, kept; the person deletes it);
+3. pin: `<X>_TAG=<target>` in `~/.config/pcm/containers/<name>/local.env` (an explicit command,
+   so writing CONFIG is allowed: core's XDG rule);
+4. run the hook (none: a minor or patch is the new image and a restart);
+5. start; wait healthy;
+6. on a failure after the stop: the failed data moved into the backup dir (`failed-data/`), the
+   backup copied back, the old pin restored, started again; exit 1.
+
+`--from DIR --from-tag TAG`: the old data is DIR, left aside by a version `TAG` (the volume does
+not hold it); the target defaults to the pin. pcm hands DIR to the hook and never changes it.
+
+**The source's pin:** `pcm upgrade` pins this host only; `outdated` and `-n` say when the
+source's `.env.schema` default is behind, so someone bumps it for every host.
+
+**Postgres's hooks.** Major: a temporary old-major container on a copy of the old cluster
+(`--network none`), `pg_dumpall` (kept in the backup dir), a new cluster initialised by the new
+image on the volume as compose mounts it, the dump restored ("already exists" errors aside), then
+bind's role and ownership step for each database (bind with `PCM_POSTGRES_CONTAINER`), and the old
+cluster, when it was in the volume, moved aside to `pgdata-<major>.old` (check-data would refuse
+it). Minor: nothing. upgrade_check: the old cluster found, its size, the new one's place, and a
+refusal when that place holds a cluster already.
+
+- **When** a dependent declares `requires: {postgres: "17-18"}` and postgres 19 is out, **`pcm
+  outdated` shall** list postgres as `blocked`, naming that dependent and its range.
+- **When** `pcm upgrade` targets a major and the definition has no `upgrade` hook, **it shall**
+  refuse and change nothing.
+- **When** the hook fails, **pcm shall** restore the backup and the old pin and start the old
+  version.
+
+## Plan
+
+Slice 1 (this item): pcm's flow (`lib/pcm/upgrade.sh`: `cmd_upgrade`, `cmd_outdated`,
+`requires:` in manifest.sh and validate), postgres's `upgrade` and `upgrade_check` (stack), the
+ranges encoded in the dependents' container.yml (not gitlab's: another session has it; its
+README says 17-18), core AGENTS.md's pcm section and the pcm-containers skill. Tests first: bats
+with podman stubbed (`packages/pcm/tests/upgrade.bats`); postgres's hook against throwaway
+containers (unique names, a temp dir, never pcm's volumes), bash 3.2 and 5
+(`containers/postgres/tests/upgrade.bats`). Then this Mac's old cluster
+(`~/.local/share/pcm/volumes/postgres/pgdata-17.old`, the shared postgres now 18): the command
+proposed to the person, run only with their go-ahead.
+
+Later: valkey's hook; several tag variables in one definition; dependents running during the
+upgrade (stopped and started again by it); the registry API where podman cannot be asked.
+
+**Needs the person:** the go-ahead for the real cluster (the command is in the log).
