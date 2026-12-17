@@ -53,3 +53,14 @@ here, and cnfs-kgf1 is done when this lands.
 - Loose end: `unbind` (unchanged, as asked) rejects unknown keys, so a pcm definition with
   `user:`/`group:`/`password:` in its `depends_on.authentik` map would fail `pcm remove`'s
   unbind; cnfs's unbind passes no users, so it is unaffected. (claude-code)
+
+## Log: proven against a live authentik on Sapphire (2026-12-17)
+
+sapphire-main, stack/authentik 0.7.1 (dev): `pcm bind authentik slug=kgf1-check redirect=...
+user=ada@kgf1.test,bo@kgf1.test group=kgf1-tenant`, twice. Run 1: users_created=2
+groups_created=1 members_added=2; run 2: users_unchanged=2, nothing created or added, blueprint
+unchanged. Auth code + PKCE as ada: `sub`, `email`, `preferred_username` = ada@kgf1.test,
+`groups=["kgf1-tenant"]`. The password in neither run's output. A seeded user signs in. Cleaned
+up (unbind removed the client; users and group deleted). `cnfs seed <app>` end to end not run: no
+app on Sapphire boots with a sign_in seed set (mygtd wants the retired partitia-telemetry; testbed
+fails on its credentials): cnfs-kgf1 stays open for that, on cnfs's side.
