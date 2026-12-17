@@ -64,3 +64,24 @@ recommendations, 2026-12-17: the design and research are there. Router legs come
     9.9.9.9` (src 10.40.0.13, reply to 10.40.0.40). The lab's topology: the uplink is vmbr0 on
     compute (10.40.0.0/24), gateway node2 (10.40.0.1, which NATs the lab out); there is no
     guests' side until a vnet exists (ctm, anfs-vkl9), hence the hairpin /32.
+- cim 0.9.1, stack@d10809e (on main, not pushed): cim's own Proxmox API token, made by the cluster
+  layer (anfs-j0v8: a credential cim makes is its own, recreated on a restore, as truenas's key).
+  Through the plan's via member (pveum, roles/cluster/tasks/token.yml, filter apitoken.py): user
+  `cim@pve`, role `cim` on `/` for the user and the token `cim@pve!cim` (privsep 1). The role,
+  derived from the router, vyos and telemetry kinds' resources (not exercised on a real cluster):
+  VM.Allocate VM.Audit VM.Config.{CDROM,CPU,Cloudinit,Disk,HWType,Memory,Network,Options}
+  VM.PowerMgmt, VM.GuestAgent.Audit (PVE 9; VM.Monitor on PVE 8, whichever Administrator knows),
+  Datastore.{AllocateSpace,AllocateTemplate,Audit}, SDN.{Use,Audit}, Sys.{Audit,Modify}
+  (download-url, the metric server). The secret goes from `token add --output-format json`
+  (no_log) to `~/.local/state/cim/sites/<site>/secrets/cluster/proxmox-api-token` (0600). A token
+  with no kept secret: a `-` line and a note in `cim cluster plan`, deleted and made again on
+  apply (which asks). tofu.sh: `CIM_PROXMOX_API_TOKEN` wins, else the file, else 69 naming `cim
+  cluster apply`. `cim cluster verify`: GET `/api2/json/version` with the token from the site
+  host (curl, the header on stdin; `-k` unless `proxmox.insecure: false`).
+  - Tests: `tests/cim.bats` in the Linux bench, 173 (13 skip: no venv), five new; the real-Ansible
+    ones (token tasks against the new `tests/fake-pveum.py`, the task-file parse, telemetry's) on
+    macOS with a scratch venv: pass. Not run against real hosts.
+  - node2, rws-lab: after the push and `anfs src update`, `cim cluster plan` (shows `+ api token
+    cim@pve!cim`), `cim cluster apply`, `cim cluster verify`; then the network layer needs no fnox
+    token.
+
