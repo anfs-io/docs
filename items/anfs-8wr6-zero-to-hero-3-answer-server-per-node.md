@@ -5,6 +5,7 @@ title: "Zero to hero 3: answer server, per-node installer answers by MAC"
 kind: task
 state: draft
 unit: machine-images
+after: [anfs-1o1r]
 tags: [deferred, zero-to-hero]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T19:54:55+08:00"}
