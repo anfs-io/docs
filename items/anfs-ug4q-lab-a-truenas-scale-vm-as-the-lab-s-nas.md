@@ -48,3 +48,18 @@ built like any other, and step 3's hand install goes away.
 **Step 4 is cim's** (the person, 2026-12-17; anfs-xd44): the pool, datasets and shares come from
 cim's cluster.yml `storage:` (what its header already plans), applied by `cim cluster apply`
 through TrueNAS's API, not by an agent's calls.
+
+## Log
+
+- 2026-12-17, node2 probe: TrueNAS 27.0.1 (SCALE is just "TrueNAS" since 26; last SCALE-named
+  25.10.9), https://download.truenas.com/TrueNAS-27/27.0.1/TrueNAS-27.0.1.iso, sha256
+  d12b027bd75e93bed0bd98b4f3d7baec2e23a5a7c1780430fe28c5dd58de4502. A blank pmm machine with it as
+  media boots (SeaBIOS; vda bootindex 0, the CD 1); GRUB on VGA and serial, a "115200 baud" entry,
+  15 s; the text installer on serial too. The installer API (anfs-wvhe): `python3 -m
+  truenas_installer --server`, aiohttp 0.0.0.0:8080 `/ws`, JSON-RPC 2.0, DHCP on every NIC (10.40.0.2
+  on pve_mgmt). Methods: is_adopted, adopt (returns a key; then authenticate(key) for all but
+  is_adopted/authenticate), system_info, list_disks (vda, vdb, vdc; serials only in lsblk),
+  list_network_interfaces, install {disks[], set_pmbr, authentication {username truenas_admin|root,
+  password ≥6} | null, wipe_disks[]?, post_install.network_interfaces[]?} with
+  `installation_progress` notifications, power. Under BIOS set_pmbr is the "Legacy Boot" question.
+  No answer file, no preseed, no env.
