@@ -123,6 +123,7 @@ chorus stack").
 - [anfs-ur4x](../items/anfs-ur4x-anfs-onboard-s-apply-walk-for-a-newcomer.md) idea, draft: anfs onboard's apply walk, for a newcomer
 - [anfs-vgm0](../items/anfs-vgm0-no-one-command-brings-a-machine-up-to.md) idea, draft: No one command brings a machine up to its sources
 - [anfs-c0gi](../items/anfs-c0gi-zero-touch-joining-the-tailnet-the-bus.md) idea, draft: Zero-touch joining: the tailnet, the bus, and onboarding at package install
+- [anfs-5993](../items/anfs-5993-onboarding-as-a-wizard-in-the-ui-anfs.md) idea, draft: Onboarding as a wizard in the ui: anfs onboard's steps as forms
 - [anfs-dkhj](../items/anfs-dkhj-interactive.md) plan, done: `-i, --interactive` on every command
 - [anfs-1ha4](../items/anfs-1ha4-git-account.md) plan, done: `git account` and `ssh-key`: the first onboarding step as commands
 - [anfs-eysi](../items/anfs-eysi-revisit.md) plan, done: onboarding, revisited
