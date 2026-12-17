@@ -5,6 +5,7 @@ title: "ctm console skeleton: FROM the base, pcm definition, theme, read-only pa
 kind: plan
 state: ready
 unit: deploy
+after: [anfs-772j, anfs-il4q]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T21:26:06+08:00"}
 ---
