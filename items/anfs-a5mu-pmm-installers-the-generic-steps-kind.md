@@ -5,6 +5,7 @@ title: "pmm installers: the generic steps kind (QMP keys, OCR and serial waits),
 kind: plan
 state: draft
 unit: machine-images
+after: [anfs-j00a]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T20:12:43+08:00"}
 ---
