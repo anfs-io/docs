@@ -6,6 +6,7 @@ kind: plan
 state: draft
 unit: machine-images
 after: [anfs-whxu]
+tags: [deferred, zero-to-hero]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T19:43:27+08:00"}
 ---
