@@ -5,6 +5,7 @@ title: "A ctm plugin for the anfs ui: a tenant operator's pages"
 kind: idea
 state: draft
 unit: deploy
+priority: 4
 after: [anfs-4wig, anfs-bb2n]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T10:26:13+08:00"}
