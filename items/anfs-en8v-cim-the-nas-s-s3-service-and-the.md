@@ -5,6 +5,7 @@ title: "cim: the NAS's S3 service and the operator's buckets (cim's and ctm's to
 kind: plan
 state: ready
 unit: deploy
+after: [anfs-xd44]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T20:43:03+08:00"}
 ---
