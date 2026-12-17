@@ -5,6 +5,7 @@ title: "OpenBao on node2: stack/openbao, the pcm container (Raft, static seal, s
 kind: plan
 state: ready
 unit: secrets
+priority: 1
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T21:21:07+08:00"}
 ---
