@@ -73,8 +73,26 @@ From anfs-g0fl's recommendation 2 and the person's answers (2026-12-17), and anf
   tailnet here), and node2 sessions take stack from GitHub after a push, which this task did not
   do. No cim service kind for authentik exists, so it is a `pcm up` proof. (claude-code)
 
-**The lab proof (node2):** stack ffcd8ee pushed; on node2 (`anfs src update`): put
-`AUTHENTIK_MFA=required` and `AUTHENTIK_WEB__BASE_URL=http://<node2's address>:9000` in
+- node2's proof of 0.8.0 (coordinator; Debian 13, rootless podman as ansible): up healthy on
+  2026.11.1, state.env 0600; bind failed: `mktemp ... blueprints/.pcm-proof.yaml.XXXXXX:
+  Permission denied`. `:U` gives the volume dirs to the container's uid 1000, 100999 on the host.
+  Sapphire never saw it with 0.7.x: it is a Mac, whose podman machine maps volumes to the user (as
+  this Mac's smoke run did). (claude-code)
+- stack@e0b4152 (authentik 0.8.1, on main, not pushed): bind and unbind reach the blueprints
+  through `volume.sh`, with the existing convention (postgres's `upgrade` `as_owner`, pcm's
+  `remove`): `podman unshare` on Linux, plain on macOS; the blueprint gets the directory's owner
+  and mode 0600 there (it holds a confidential secret). No pcm item: the convention exists.
+  `AUTHENTIK_LISTEN` (default 127.0.0.1, as `TELEMETRY_LISTEN`): the ports were on 0.0.0.0.
+  Tests: bats 20/20, a rootless-Linux case (the directory writable only inside the stubbed
+  namespace) that 0.8.0's bind fails; `volume.sh` run on cim's Debian 13 bench image (GNU `chown
+  --reference`: 1000:1000, 0600); no rootless podman on Linux here, so node2's rerun is the live
+  proof. `pcm validate` with every PCM_* unset, in a temp HOME; the real pcm directories
+  untouched (0.8.0's smoke run had leaked a volume dir into them through the shell's PCM_*
+  variables; removed then). (claude-code)
+
+**The lab proof (node2):** stack e0b4152 (0.8.1) pushed; on node2 (`anfs src update`): put
+`AUTHENTIK_MFA=required`, `AUTHENTIK_LISTEN=<node2's address>` (or leave 127.0.0.1 and use
+localhost) and `AUTHENTIK_WEB__BASE_URL=http://<node2's address>:9000` in
 `~/.config/pcm/containers/authentik/local.env`, `pcm up authentik`, `pcm bind authentik --as lab
 slug=proof redirect=http://<node2>:3000/cb client_type=confidential user=ada@proof.test` twice (the
 same CLIENT_SECRET), and through the API: `stages/authenticator/validate/?name=default-authentication-mfa-validation`
