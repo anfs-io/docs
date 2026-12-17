@@ -102,7 +102,7 @@ tenant, backups per tenant (PBS namespaces, *unsure*), tenants' own logins, Kube
 ([anfs-7f58](anfs-7f58-kubernetes-on-rws-s-proxmox-cluster-wrap.md)), the kinds moved to
 `resources/` ([anfs-mnbg](anfs-mnbg-catalog-vocabulary-e-the-resources-kind.md)).
 
-**Needs the person:** the numbered recommendations. "Yes to all" is a valid answer.
+Was needed from the person: the numbered recommendations (answered below, 2026-12-17). "Yes to all" is a valid answer.
 
 1. **The remote interface.** ctm uses only the Proxmox API with tokens: tofu for what is declared,
    a curl client for power actions. No ssh to nodes, no pvesh, no third-party CLI.
