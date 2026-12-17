@@ -5,7 +5,6 @@ title: "CHORUS.md: the structure of a chorus (chorus id, identity, several choru
 kind: task
 state: draft
 unit: chorus
-needs: person
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T14:16:28+08:00"}
 ---
@@ -26,7 +25,7 @@ Docs only. [CHORUS.md](../CHORUS.md): the words (anfs-yrz1), the chorus as the u
 mapped onto today's event fields, subjects and accounts, roles (section leader, lead, crew,
 dispatched runs), joining and leaving, three Mermaid diagrams (rendered with mermaid-cli).
 
-**Needs the person:** decide CHORUS.md's open questions (reply with the numbers you change; the
+**Decided:** (the person, 2026-12-17: yes to all six; see the log) decide CHORUS.md's open questions (reply with the numbers you change; the
 rest go as recommended):
 1. A voice is the named agent in a space on a section; a session or run is one sitting of it
    (anfs-yrz1's "one agent session" changes). Rec: yes.
@@ -49,3 +48,9 @@ anfs-xfuc starts; no new subsystem.
 - (claude-code) Wrote CHORUS.md from anfs-yrz1, anfs-s148, anfs-aq89, anfs-ceeb, anfs-m2a6,
   anfs-xfuc, anfs-f03d and core AGENTS.md (Events, The bus, Dispatch, Leases). Linked from
   anfs-yrz1 and anfs-s148 T001.
+- 2026-12-17, **Decided:** (the person: "That sounds perfect") yes to all six: (1) a voice is the
+  named agent (role in a space, on a section); each session or run is one sitting of it; (2) the
+  chorus id uses the space-id format (10 chars of a-z0-9) plus a name; (3) the hub mints it, leaves
+  learn it from the ANFS stream's metadata; (4) one chorus holds several owners (anfs-ceeb's
+  accounts inside it); (5) a chorus is one hub, bridged to another only when needed, with no
+  chorus field on every event; (6) a section belongs to one chorus at a time.

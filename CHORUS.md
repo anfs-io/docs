@@ -13,7 +13,7 @@ What exists is said plainly; what does not is marked **planned** with its item. 
 | **chorus** | every agent on every machine, working as one over the bus: one community | one hub and its leaves (core AGENTS.md, "The bus") |
 | **section** | a machine: its agents sit together on one host | a host: `host` on every event, its own JetStream domain |
 | **guest section** | a temporary host (a VM, a borrowed box) that joins and leaves | **planned** (anfs-j9p7, anfs-xfuc) |
-| **voice** | one agent in a space on a section; a session or run is it singing | `actorrole` + `host` + `actorspace` (below) |
+| **voice** | a named agent: a role in a space, on a section; each session or run is one *sitting* of it | `actorrole` + `host` + `actorspace` (below) |
 | **section leader** | a host's resident agent | anfsd; the always-on agent is **planned** (anfs-xfuc) |
 | **lead** | a space's lead: the one agent to talk to about that space | the nearest `chorus:` stanza (decided, anfs-m2a6; **planned**); the `coordinator` lease today |
 | **crew** | voices acting for a lead: its subagents, another host's session on its message | by convention (anfs-m2a6) |
@@ -190,9 +190,9 @@ sequenceDiagram
   Note over H: the lead sees the result, wherever it sits
 ```
 
-## Open questions for the person
+## Decisions
 
-Reply with the numbers you change; the rest go as recommended.
+Decided by the person on 2026-12-17 (anfs-wcj6): every recommendation below, option a in each.
 
 1. **What a voice is.** anfs-yrz1 says a voice is one agent session; the identity decided since
    ((agent, host, space), apart from the connection) makes it durable. a) the voice is the named

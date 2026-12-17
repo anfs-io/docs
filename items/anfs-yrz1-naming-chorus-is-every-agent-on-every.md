@@ -18,7 +18,7 @@ for anfs's agents across machines, used in docs, commands and the UI:
 |---|---|
 | **chorus** | every agent on every machine, working as one over the bus |
 | **section** | a machine: its agents sit together on one host (a temporary host is a guest section) |
-| **voice** | one agent session (a Claude, OpenCode or Pi run) |
+| **voice** | a named agent (a role in a space, on a section); each session or run is one *sitting* of it (anfs-wcj6) |
 | **section leader** | a host's resident agent (anfsd and the always-on agent, anfs-xfuc) |
 | **lead** | a space's lead (anfs-m2a6), unchanged |
 | score, part, tutti, rehearsal | only where they make something clearer: the backlog, an agent's work, a message to every host, a dry run |
