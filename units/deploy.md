@@ -116,12 +116,20 @@ deployments/web/
 - [anfs-nrjj](../items/anfs-nrjj-targets.md) plan, ready: Targets, the tool, the provider contract
 - [anfs-cajq](../items/anfs-cajq-proxmox-publish.md) plan, ready: The proxmox provider
 - [anfs-2hxg](../items/anfs-2hxg-deployments.md) plan, ready: Deployments over OpenTofu
+- [anfs-80xr](../items/anfs-80xr-ctm-slice-5-verify-and-drift-live-pool.md) plan, ready: ctm slice 5: verify and drift (live pool use against quota and declarations)
+- [anfs-en8v](../items/anfs-en8v-cim-the-nas-s-s3-service-and-the.md) plan, ready: cim: the NAS's S3 service and the operator's buckets (cim's and ctm's tofu state)
+- [anfs-maim](../items/anfs-maim-ctm-slice-2-the-skeleton-anfs-tool-new.md) plan, ready: ctm slice 2: the skeleton (anfs tool new ctm), tenants directory, site resolution
+- [anfs-sk5k](../items/anfs-sk5k-ctm-tenant-buckets-s3-on-the-nas-many.md) plan, ready: ctm: tenant buckets (S3 on the NAS: many per tenant, keys, within quota)
+- [anfs-ty6n](../items/anfs-ty6n-ctm-slice-4-vms-behind-the-quota-vm-new.md) plan, ready: ctm slice 4: VMs behind the quota (vm new/list/show/rm, plan/apply, power)
+- [anfs-vkl9](../items/anfs-vkl9-cim-network-leg-add-rm-list-router-legs.md) task, ready: cim network leg add|rm|list: router legs as cim's own interface (ctm calls it)
 - [anfs-xd44](../items/anfs-xd44-cim-on-node2-s-lab-the-lab-as-a-cim-site.md) plan, ready: cim on node2's lab: the lab as a cim site, the cluster layer adopting rws-lab
+- [anfs-xwuo](../items/anfs-xwuo-ctm-slice-3-a-tenant-on-the-cluster-pool.md) plan, ready: ctm slice 3: a tenant on the cluster (pool, user, token, ACLs, VNet, VMID block)
 - [anfs-4wig](../items/anfs-4wig-ctm-s-contract-with-cim-what-a-tenant.md) plan, draft: ctm's contract with cim: what a tenant operator gets from a site's cloud
 - [anfs-6t7b](../items/anfs-6t7b-a-ctm-plugin-for-the-anfs-ui-a-tenant.md) idea, draft: A ctm plugin for the anfs ui: a tenant operator's pages
 - [anfs-7f58](../items/anfs-7f58-kubernetes-on-rws-s-proxmox-cluster-wrap.md) idea, draft: Kubernetes on RWS's Proxmox cluster: wrap it (as anfs does) or use Helm and kubectl as they are
 - [anfs-8om8](../items/anfs-8om8-ctm-the-anfs-tenant-manager-tenants-on-a.md) plan, draft: ctm, the anfs tenant manager: tenants on a Proxmox cluster via OpenTofu (proposal)
 - [anfs-bb2n](../items/anfs-bb2n-a-cim-plugin-for-the-anfs-ui-the-first.md) idea, draft: A cim plugin for the anfs ui, the first operator ui: a site's cloud, metal to services
+- [anfs-i2m5](../items/anfs-i2m5-ctm-slice-6-the-ui-plugin-a-poc-meta-rpc.md) plan, draft: ctm slice 6: the ui plugin, a POC (meta.rpc, operator's ui, --tenant)
 - [anfs-mnbg](../items/anfs-mnbg-catalog-vocabulary-e-the-resources-kind.md) plan, draft: Catalog vocabulary (e): the resources/ kind and its tool (design only)
 - [anfs-p6yf](../items/anfs-p6yf-router-a-debian-13-router-kind-in-cim.md) plan, draft: Router: a Debian 13 router kind in cim instead of VyOS (alternatives evaluated)
 <!-- /chorus:items -->

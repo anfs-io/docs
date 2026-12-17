@@ -1,0 +1,21 @@
+---
+type: item
+id: anfs-en8v
+title: "cim: the NAS's S3 service and the operator's buckets (cim's and ctm's tofu state)"
+kind: plan
+state: ready
+unit: deploy
+created: 2026-12-17
+generated: {by: claude-code, at: "2026-12-17T20:43:03+08:00"}
+---
+
+# cim: the NAS's S3 service and the operator's buckets (cim's and ctm's tofu state)
+
+From anfs-8om8 (ctm), the person's answers 2-12 of 2026-12-17: the design, the research and the
+answers are there; this is one of its slices. Layering: ctm depends on cim, never the reverse.
+
+The NAS's S3 server (a TrueNAS app: Garage, SeaweedFS or MinIO's community edition, checked first:
+maintained, licence, free), declared in cim's cluster.yml `storage:` and applied by `cim cluster
+apply` through TrueNAS's API; the operator's buckets (cim's and ctm's OpenTofu state, OpenTofu's
+s3 backend with `use_lockfile`), the keys into the secrets store (the OpenBao evaluation) or vsm
+meanwhile. Not Postgres (the person: too big a dependency). The lab first (anfs-xd44's site).
