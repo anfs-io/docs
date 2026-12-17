@@ -121,7 +121,6 @@ deployments/web/
 - [anfs-k85i](../items/anfs-k85i-pcm-postgres-in-production-backups-to.md) plan, ready: pcm postgres in production: backups to the NAS (schedule, restore drill, what cim declares)
 - [anfs-maim](../items/anfs-maim-ctm-slice-2-the-skeleton-anfs-tool-new.md) plan, ready: ctm slice 2: the skeleton (anfs tool new ctm), tenants directory, site resolution
 - [anfs-p6yf](../items/anfs-p6yf-router-a-debian-13-router-kind-in-cim.md) plan, ready: Router: a Debian 13 router kind in cim instead of VyOS (alternatives evaluated)
-- [anfs-sk5k](../items/anfs-sk5k-ctm-tenant-buckets-s3-on-the-nas-many.md) plan, ready: ctm: tenant buckets (S3 on the NAS: many per tenant, keys, within quota)
 - [anfs-ty6n](../items/anfs-ty6n-ctm-slice-4-vms-behind-the-quota-vm-new.md) plan, ready: ctm slice 4: VMs behind the quota (vm new/list/show/rm, plan/apply, power)
 - [anfs-vkl9](../items/anfs-vkl9-cim-network-leg-add-rm-list-router-legs.md) task, ready: cim network leg add|rm|list: router legs as cim's own interface (ctm calls it)
 - [anfs-xd44](../items/anfs-xd44-cim-on-node2-s-lab-the-lab-as-a-cim-site.md) plan, ready: cim on node2's lab: the lab as a cim site, the cluster layer adopting rws-lab
@@ -136,6 +135,7 @@ deployments/web/
 - [anfs-llj7](../items/anfs-llj7-cim-router-kind-wireguard-and-dnsmasq.md) task, draft: cim router kind: WireGuard and dnsmasq inputs
 - [anfs-mnbg](../items/anfs-mnbg-catalog-vocabulary-e-the-resources-kind.md) plan, draft: Catalog vocabulary (e): the resources/ kind and its tool (design only)
 - [anfs-mwl6](../items/anfs-mwl6-evpn-zones-with-the-router-as-the-nodes.md) idea, draft: EVPN zones with the router as the nodes' BGP peer (ctm's later EVPN)
+- [anfs-sk5k](../items/anfs-sk5k-ctm-tenant-buckets-s3-on-the-nas-many.md) plan, draft: ctm: tenant buckets (S3 on the NAS: many per tenant, keys, within quota)
 - [anfs-ux9b](../items/anfs-ux9b-cim-remove-kinds-vyos-after-the-router.md) idea, draft: cim: remove kinds/vyos after the router kind's lab run
 - [anfs-vg36](../items/anfs-vg36-ctm-s-tenant-console-its-own-app-not-an.md) plan, draft: ctm's tenant console: its own app, not an anfs ui plugin; a shared Roda base (proposal)
 <!-- /chorus:items -->

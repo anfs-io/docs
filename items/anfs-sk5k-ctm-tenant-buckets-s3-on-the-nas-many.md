@@ -3,7 +3,7 @@ type: item
 id: anfs-sk5k
 title: "ctm: tenant buckets (S3 on the NAS: many per tenant, keys, within quota)"
 kind: plan
-state: ready
+state: draft
 unit: deploy
 after: [anfs-xwuo, anfs-en8v]
 created: 2026-12-17
@@ -22,3 +22,9 @@ item). Through ctm only; tenants never get the S3 server's admin.
 
 Deferred by the person, 2026-12-17: no S3 until tenants need buckets (cim and ctm need none:
 tofu state is in Postgres; backups go to an NFS dataset on the NAS).
+
+## Log
+
+### 2026-12-17
+
+- state: ready → draft (claude-code)
