@@ -3,7 +3,8 @@ type: item
 id: anfs-ro9hp
 title: "The Debian router as a network entry gets no node_exporter or journal-upload from cim"
 kind: task
-state: draft
+state: done
+closed: 2026-12-18
 unit: deploy
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T23:26:47+08:00"}
@@ -21,3 +22,11 @@ Fix, either: the router kind's cloud-init / provisioning installs the two packag
 `journal-upload.conf.d/cim.conf` (from `cim_telemetry`, which the kind's site.json can carry), and
 the pcm-telemetry scrape file takes a network entry's `lan_hosts`; or the router's members join
 the hosts layer as hosts once made. Its listen address must be the LAN leg alone (never the uplink).
+
+## Log
+
+### 2026-12-18
+
+- Done in anfs-ak26 (cim 0.9.0, stack@c02ced0): the router kind installs the two agents at first
+  boot when the site has telemetry, node_exporter on the member's LAN address; its lan_hosts
+  carry the port and pcm-telemetry's scrape takes them. Its verify's gap: anfs-sqx7g.
