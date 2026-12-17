@@ -133,3 +133,18 @@ toward 1.0 and TOTP; follow Logto's self-hosted licence". Proposed, not written 
 All in the research file's "Sources", read 2026-12-17: each candidate's repo (LICENSE,
 SECURITY.md, docs from shallow clones), GitHub's API for releases and advisories, the OpenTofu
 registry, Pocket ID's and Keycloak's docs sites, and NVD for Logto and Casdoor.
+
+## The person's answers (2026-12-17)
+
+- 1: asked what Keycloak is (explained: the fallback only); authentik stands.
+- **2 Production-ready authentik: yes, but OpenBao must not become a dependency of the
+  container.** CNFS and LGAT run authentik for testing with no OpenBao. Where a secret comes from
+  is the host's setting, not the definition's: the `.env.schema` declares the `@sensitive`
+  variables; on a dev host they are generated into pcm's `state.env` (as postgres's role
+  passwords are) or set in `local.env`; on a site host cim sets them from the vault (fnox, OpenBao
+  behind it, anfs-avta). The container names no vault.
+- 3, 5, 6: yes. 4: not answered yet.
+- **7 MFA: yes for production, configurable.** A container setting gives the default (off in
+  dev, required on a site); authentik decides MFA per flow (an authenticator-validation stage
+  whose policy can bind to a group), so a tenant's own rule (stricter, or passkeys only) is
+  possible later through ctm, as a group policy.
