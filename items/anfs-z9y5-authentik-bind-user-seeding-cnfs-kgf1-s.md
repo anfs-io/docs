@@ -3,9 +3,10 @@ type: item
 id: anfs-z9y5
 title: "authentik bind: user= seeding (cnfs-kgf1's spec) and group= for tenants"
 kind: task
-state: ready
+state: done
 unit: catalog
 created: 2026-12-17
+closed: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T21:31:28+08:00"}
 ---
 
@@ -33,6 +34,7 @@ here, and cnfs-kgf1 is done when this lands.
 
 ### 2026-12-17
 
+- state: ready → done (claude-code)
 - stack@c249b7f (authentik 0.7.0, on main, not pushed): `bind` takes `user=<email>[,...]`
   (repeatable), `password=` (default: the worker's `AUTHENTIK_BOOTSTRAP_PASSWORD`; sent on
   stdin, never printed) and `group=<name>` (repeatable, never split on commas). The header line

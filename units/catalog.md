@@ -179,7 +179,6 @@ After the rename "resource" means only the last kind; ppm's "declared resources"
 - [anfs-8uxg](../items/anfs-8uxg-install-state.md) plan, ready: Install state: ppm's trackers, psm's record, and who asked
 - [anfs-aw87](../items/anfs-aw87-git-terminal-prompt-0-on-source-clone.md) bug, ready: GIT_TERMINAL_PROMPT=0 on source clone and update
 - [anfs-qalpi](../items/anfs-qalpi-authentik-production-ready-2026-11-base.md) plan, ready: authentik production-ready: 2026.11, Base URL, confidential clients, MFA setting
-- [anfs-z9y5](../items/anfs-z9y5-authentik-bind-user-seeding-cnfs-kgf1-s.md) task, ready: authentik bind: user= seeding (cnfs-kgf1's spec) and group= for tenants
 - [anfs-zfmk](../items/anfs-zfmk-psm-s-npx-reads-an-unverified-key.md) idea, draft: psm's npx `version` reads an unverified key
 - [anfs-vkaq](../items/anfs-vkaq-ansible-as-anfs-s-host-layer-a-shared.md) plan, draft: anfs's catalog: sources, definitions and kinds, once and for all
 - [anfs-y5g4](../items/anfs-y5g4-contracts-and-consumers-what-a.md) plan, draft: Contracts and consumers: what a definition publishes, who uses it (a catalog 'used by')
@@ -189,5 +188,6 @@ After the rename "resource" means only the last kind; ppm's "declared resources"
 - [anfs-h33f](../items/anfs-h33f-records.md) plan, done: Records: who asked, removal from the record, safe writes
 - [anfs-bamt](../items/anfs-bamt-core-s-test-29-fails-on-main.md) bug, done: core's `iso.bats` test 29 fails on main
 - [anfs-r353](../items/anfs-r353-catalog-vocabulary-a-core-and-stack.md) plan, done: Catalog vocabulary (a): core and stack AGENTS.md say catalog, definition, kind
+- [anfs-z9y5](../items/anfs-z9y5-authentik-bind-user-seeding-cnfs-kgf1-s.md) task, done: authentik bind: user= seeding (cnfs-kgf1's spec) and group= for tenants
 - [anfs-8f6o](../items/anfs-8f6o-ppm-a-resource-handler-s-seed-counts-as.md) idea, dropped: ppm: a resource handler's seed counts as installed
 <!-- /chorus:items -->
