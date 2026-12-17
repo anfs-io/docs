@@ -8,7 +8,7 @@ unit: pcm
 created: 2026-12-17
 repos: [core, stack]
 generated: {by: claude-code, at: "2026-12-17T16:51:58+08:00"}
-needs: person
+needs: 
 ---
 
 # pcm upgrade: shared services' majors, checked against dependents' ranges, with the data migration
@@ -110,7 +110,7 @@ proposed to the person, run only with their go-ahead.
 Later: valkey's hook; several tag variables in one definition; dependents running during the
 upgrade (stopped and started again by it); the registry API where podman cannot be asked.
 
-**Needs the person:** the go-ahead for the real cluster: the command in the log's 2026-12-17
+**Was needed from the person:** the go-ahead for the real cluster: the command in the log's 2026-12-17
 entry. Nothing has touched `~/.local/share/pcm/volumes/postgres` yet.
 
 ## Log
@@ -155,3 +155,5 @@ their next `pcm up`. The command, waiting for the person:
 ```sh
 pcm upgrade -y postgres --from ~/.local/share/pcm/volumes/postgres/pgdata-17.old --from-tag 17-alpine
 ```
+
+**Done:** 2026-12-17, the person's go: `pcm upgrade -y postgres --from .../pgdata-17.old --from-tag 17-alpine` ran in 52 s (backup, hook, 18.7 healthy); glitchtip (65 MB) and twenty (15 MB) came across, each owned by its own role; `pcm up glitchtip` ran on it as role glitchtip. The backup and pgdata-17.old deleted at the person's word.
