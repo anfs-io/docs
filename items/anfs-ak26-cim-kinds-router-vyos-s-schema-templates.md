@@ -85,3 +85,5 @@ recommendations, 2026-12-17: the design and research are there. Router legs come
     cim@pve!cim`), `cim cluster apply`, `cim cluster verify`; then the network layer needs no fnox
     token.
 
+
+- 2026-12-18, node2 (cim 0.9.3): proven on rws-lab. VM 1041 (router1) on pve1 from the router image; verify 8/8 (cloud-init, ruleset, nat, forwarding, .41 and .40 answer); replicated to pve2 and pve3 every */5 and under HA; pve3 reached 9.9.9.9 through it, source-NATed to .40 (conntrack). The role cim sufficed after +Datastore.Allocate. Fixes on the way: 0.9.1 token, 0.9.2 Datastore.Allocate, 0.9.3 node addresses, 0.9.4 cloud-init wait and node_exporter boot race. Snapshot `router` taken.
