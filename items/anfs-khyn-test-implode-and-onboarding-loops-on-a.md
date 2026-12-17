@@ -3,9 +3,10 @@ type: item
 id: anfs-khyn
 title: "Test implode and onboarding loops on a VM: install, implode, reinstall, upgrade from old"
 kind: task
-state: ready
+state: done
 unit: audit
 created: 2026-12-16
+closed: 2026-12-17
 generated: {by: claude-code, at: "2026-12-16T17:23:51+08:00"}
 ---
 
@@ -38,6 +39,10 @@ Was needed from the person: the go to push anfs-dev main (bf0addb) and to run th
 (commands in the Log below and in anfs-dev's `packages/dev/tests/LIFECYCLE.md`).
 
 ## Log
+
+### 2026-12-17
+
+- state: ready → done (claude-code)
 
 - 2026-12-16, **the loops written, statically checked, not run** (no VM booted, no image built:
   this Mac is short on disk, Sapphire busy). anfs-dev bf0addb (dev 0.1.26, local main, not
@@ -194,3 +199,11 @@ Was needed from the person: the go to push anfs-dev main (bf0addb) and to run th
   fail was the script's: its backup (`cp -a ~/.config/anfs`) kept the old links, which the
   upgrade left dangling. Fixed: `cp -aL` (anfs-dev 0c6aee6, dev 0.2.2). Next: run 10 should be
   the first fully green one.
+- 2026-12-17, **run 10: fully green** (sapphire-main, core ceecac1, anfs-dev 0c6aee6, ppm 0.15.2,
+  dev 0.2.2): 113 pass, 0 fail, 14 info, 0 snags, ~10 min. onboard 3:04, reinstall 0:47, upgrade
+  3:34, remote 2:54, all PASS; no step over 5 min; the `user` → `lcuser` rename still runs. All
+  four machines removed. From run 1 (8 fails) to green in ten runs: the bugs found were core's and
+  stack's (anfs.env layering, implode leftovers, exit 77, the dpkg lock, gone packages, the magic
+  `user` alias, a stack record's stale entries, ppm's link deleted through BIN_DIR) and the
+  script's own (pipefail races, classifications, the backup copying links).
+- state: done (the loops pass; rerun them before a release)
