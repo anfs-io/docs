@@ -5,6 +5,7 @@ title: "Zero to hero 2: backplane VM with proxy DHCP and netboot.xyz"
 kind: task
 state: draft
 unit: machine-images
+after: [anfs-k4dd]
 tags: [deferred, zero-to-hero]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T19:54:55+08:00"}
