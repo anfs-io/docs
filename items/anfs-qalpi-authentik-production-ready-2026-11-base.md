@@ -98,3 +98,11 @@ slug=proof redirect=http://<node2>:3000/cb client_type=confidential user=ada@pro
 same CLIENT_SECRET), and through the API: `stages/authenticator/validate/?name=default-authentication-mfa-validation`
 says `configure`; `flows/executor/pcm-enrollment/` without an invitation is denied. A host still
 on 2026.5.x (Sapphire) steps through the lines first (README, "Upgrades").
+
+- node2 proved 0.8.1 (coordinator): the same secret twice, the blueprint 0600 in the namespace,
+  MFA `configure`, enrollment denied without an invitation, ports only on `AUTHENTIK_LISTEN`. Two
+  follow-ups found there. (claude-code)
+- stack@3655e63 (authentik 0.8.2, on main, not pushed): without `host=`, bind's ISSUER is
+  `AUTHENTIK_WEB__BASE_URL`'s (node2's said localhost under `http://10.40.0.1:9000`); `unbind`
+  keeps the seeded users and groups (site data) and says so, `user <email> kept`; README too.
+  bats 22/22 with every PCM_* unset. (claude-code)
