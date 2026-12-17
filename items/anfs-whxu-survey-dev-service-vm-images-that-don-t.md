@@ -19,49 +19,61 @@ The person, 2026-12-17: given the ambitions (LGAT, CNFS with Partitia, a self-ho
 ## Findings
 
 The research, with sources: [the research](anfs-whxu-dev-service-vm-candidates.research.md)
-(pmm's capabilities and gaps, every candidate with why-a-VM, projects served, arch, resources,
-licence and what it exercises in pmm).
+(pmm's capabilities and gaps; every candidate with why-a-VM, projects served, arch, resources,
+licence and what it exercises in pmm; section 4.2 is the Proxmox cluster in full).
 
 The ranked shortlist:
 
 | # | Image | Verdict | Why a VM, and for whom |
 |---|---|---|---|
-| 1 | **app-host** (`from: debian-13`: Docker Engine, deploy user, nftables, OTel collector) | build first | Kamal's footprint is a host over ssh with dockerd, systemd, firewall, reboots: a production stand-in. cnfs D7 and anfs-40le, anfs-ytez's staging host, the first image anfs-cajq publishes. arm64 and amd64, 2-4 GB. No pmm changes |
-| 2 | **pve-node** (Proxmox VE 9, `from: debian-13` via PVE's apt route) | build first | A hypervisor: nothing else stands in. A real PVE for anfs-cajq, a three-node pmm project for cim's cluster, network and services layers (stand-ins only today), the metal unit's rehearsal. amd64 on a Debian KVM host (PVE 9.2 has arm64, unproven in a VM); 4-8 GB a node |
-| 3 | **vyos-router** | build first (third) | A router OS with several legs, VRRP, NAT: cim's chosen `vyos` kind, never applied for real. Free rolling/Stream images; LTS needs a subscription or a self-build |
-| 4 | ci-runner (GitLab or Forgejo runner, ephemeral) | next, after anfs-tt0e | Container- and VM-building jobs need privileged dind or KVM; GitLab's own advice is ephemeral VMs. Value depends on the forge decision |
+| 1 | **pve-cluster**: a `pve-9` image from Proxmox's ISO (`answer.toml`, `proxmox-auto-install-assistant`) and a three-node `pmm.yml` (`pvecm`, ZFS replication or NFS, then Ceph; HA; live migration) | build first: the person's pick | A hypervisor: nothing else stands in. A real PVE for anfs-cajq's provider, a real cluster for cim's cluster/network/services layers (stand-ins only today), the metal unit's rehearsal, anfs-7f58's Kubernetes later. amd64, one 32 GB SSD host with nested KVM: about 7 GB a node with Ceph |
+| 2 | **app-host** (`from: debian-13`: Docker Engine, deploy user, nftables, OTel collector) | build first (alongside) | Kamal's footprint is a host over ssh with dockerd, systemd, firewall, reboots. cnfs D7 and anfs-40le, anfs-ytez's staging host, the first template published into the lab. arm64 and amd64, 2-4 GB. No pmm changes |
+| 3 | **vyos-router** | build third | A router OS with several legs, VRRP, NAT: cim's `vyos` kind, never applied for real; the lab's edge. Free rolling/Stream images; LTS needs a subscription or a self-build |
+| 4 | ci-runner (GitLab or Forgejo runner, ephemeral) | next, after anfs-tt0e | Container- and VM-building jobs need privileged dind or KVM; GitLab's own advice is ephemeral VMs |
 | 5 | macos-xcode (tart) | later | Only if LGAT's mobile app builds for iOS |
-| 6 | k8s-node (k3s, Talos) | later | anfs-7f58; k3d and Talos-in-Docker suffice until node-level work |
-| 7 | Ceph/ZFS disks | later | Part of pve-node once pmm has extra disks |
+| 6 | k8s-node (k3s, Talos) | later | anfs-7f58; guests of the PVE lab |
+| 7 | Ceph/ZFS disks | later | pve-cluster's stage 2, once pmm has extra disks |
 | 8 | PXE client | later | metal unit; a machine with no image |
 | - | Windows, Android emulator, OPNsense, FreeIPA/Samba AD, a real MTA, an eBPF image, a tuned DB | no | No project needs it, or a container does it (Mailpit, Authentik, Postgres) |
 | - | clean-room | exists | anfs-dev, anfs-test-macos, the -netinst images |
 
-**Recommendation:** build app-host, then pve-node, then vyos-router, all in stack's
-`machines/images/`. One path: a production footprint locally (useful the day it lands), its real
-destination (anfs-cajq publishes app-host's build to a pve-node), and cim's network in front: a
-small RWS on one host, to rehearse the first tenant before hardware. Each meets one pmm gap when it
-pays for itself: app-host none; pve-node nested virtualization (none on arm64 today; QEMU >= 11.1
-and M3+ on a Mac), no reboot between steps (the kernel swap), and L2 networks (Linux hosts only);
-vyos-router a new `distro:`. File those as pmm items when the image that needs them is planned.
+**Recommendation:** pve-cluster first, with app-host beside it (no pmm work, and it is what the
+lab is for: anfs-cajq publishes it, cim makes VMs of it, Kamal deploys to them), then
+vyos-router. Images in stack's `machines/images/` (`pve-9`, `app-host`, `vyos`); the lab's
+`pmm.yml` in rws's source. One host of about 32 GB with an SSD and nested KVM runs three nodes
+with Ceph (about 21 GB) and a router; a second host only later, for host-failure tests, on the same
+switch (a `bridged` network; never across the tailnet). Not on the Macs (and this one, an M1 Pro,
+has no hvf nested virtualization; M3+ only) nor the Pis (no PVE, no nested virtualization).
+
+**What pmm lacks, proposed as items** (none filed; the person decides):
+
+- **P1** (machines): nested virtualization as a machine setting, checked on the host
+  (`kvm_intel|kvm_amd nested`; arm64 `virtualization=on`, QEMU >= 11.1, M3+).
+- **P2** (machines): extra disks per machine, for Ceph OSDs and ZFS pools.
+- **P3** (machine-images): an ISO root whose installer reads its answer from the ISO (Proxmox's
+  `prepare-iso`, a derived ISO cached by the answer's hash, booted as a CD), `distro: proxmox`.
+- **P4** (machines, later): networks on macOS. Not needed for the lab.
+- **P5** (machine-images, later): a reboot between provision steps (the `from: debian-13` PVE
+  fallback; any kernel swap).
+
+Multi-machine projects, shared L2 networks with fixed addresses (Linux) and per-machine
+`provision:` steps exist already: three pmm machines on one `isolated` or `nat` network share a
+libvirt bridge, which is all corosync (kronosnet, unicast) needs.
 
 **Needs the person:**
 
-1. Which host runs the PVE and VyOS lab: a Debian amd64 host with VT-x/AMD-V, nested KVM and
-   about 32 GB (three nodes plus a router)? Recommend: Sapphire or the backplane if either fits;
-   the Macs only for app-host and an arm64 pve-node experiment.
-2. app-host's runtime: Docker Engine (what Kamal drives; the one place anfs would ship Docker) or
-   podman (anfs's, but Kamal does not support it remotely)? Recommend Docker Engine, inside the VM
-   only.
-3. pve-node's build: a `debian-13` child with PVE's apt repo (no pmm code) or PVE's own ISO with
-   an `answer.toml` (a new answer-file kind, what the metal unit will want)? Recommend the child
-   now, the ISO route with the metal unit.
-4. VyOS images: free rolling/Stream pinned in the ISO catalog, a self-built LTS from the stable
-   branch, or a subscription? Recommend Stream (quarterly, LTS preview), pinned and mirrored.
-5. ci-runner: wait for anfs-tt0e's question 1 (what GitLab is for), or build it for anfs's own
-   Linux tests now? Recommend wait.
-6. Where they live: stack (beside rails-dev, cim being stack's) or rws's source (RWS's infra)?
-   Recommend stack for all three; RWS's machines (the lab's `pmm.yml`) in rws's source, as
-   anfs-j9p7 split images and machines.
-
-- 2026-12-17: the person: Proxmox runs on their amd64 machines (about 32 GB RAM, SSDs), which can temporarily join the agent network; not on the Macs.
+1. The lab host: which amd64 machine (about 32 GB, SSD, Debian 13), and may it run nested KVM
+   (`/sys/module/kvm_intel/parameters/nested` = Y) and libvirt (core/pmm-network) while it is on
+   the agent network? Recommend one host for now, a second later on the same switch.
+2. pve-9's build: Proxmox's ISO with `answer.toml` (needs P3: the vendor's route and the one
+   real nodes take) or the `from: debian-13` apt route (no pmm code, needs P5 or a workaround)?
+   Recommend the ISO route, P3 first.
+3. Storage, in order: stage 1 ZFS replication (or an NFS machine) with no new pmm features, then
+   Ceph once P2 lands? Recommend yes, in that order.
+4. app-host's runtime: Docker Engine (what Kamal drives; the one place anfs would ship Docker),
+   inside the VM only? Recommend yes.
+5. VyOS images: Stream (quarterly, free, pinned and mirrored), a self-built LTS, or a subscription?
+   Recommend Stream.
+6. File P1-P3 as items now (P4, P5 as ideas)? Recommend yes: P1 and P3 under the plan that builds
+   pve-9, P2 before Ceph.
+7. ci-runner: wait for anfs-tt0e's question 1 (what GitLab is for)? Recommend wait.
