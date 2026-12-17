@@ -51,3 +51,5 @@ stack@3813e0f (stack/telemetry 0.5.0; on main, not pushed). Left: node2's proof 
   file is where cim runs): six dashboards, provisioned, no FAIL; Site overview, Proxmox VE all
   with data; TrueNAS with data once the NAS exports; an `empty` in ours is a name to fix here.
 
+
+- 2026-12-18, node2: proven on rws-lab after `pcm up telemetry` (the plan missed the new definition: anfs-fmeta). 6 dashboards provisioned; dashboards/check 0 failed panels. Site overview 17/17 and Proxmox VE 17/17 with data; TrueNAS 3/3 (Graphite flowing); Node Exporter Full 112 with data, 12 empty (collectors off by default or hardware VMs lack: zswap, processes, interrupts, tcpstat, fans, ECC, PSU, throttling); VictoriaLogs 65/2 and VictoriaMetrics 72/3 empty (zero or absent counters in a quiet lab). Verify names router1 for node_* and logs.
