@@ -4,7 +4,6 @@ id: anfs-whxu
 title: "Survey: dev-service VM images that don't containerize well (exercise pmm images usefully)"
 kind: plan
 state: draft
-needs: person
 unit: machine-images
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T11:11:49+08:00"}
@@ -92,3 +91,9 @@ libvirt bridge, which is all corosync (kronosnet, unicast) needs.
   Configuration). If `nested` is 0: `echo 'options kvm_amd nested=1' | sudo tee
   /etc/modprobe.d/kvm.conf`, then reboot (or reload kvm_amd with no VMs running). The Proxmox VMs
   also need the host CPU passed through (QEMU `-cpu host`): proposed pmm addition P1.
+- 2026-12-17, **Decided:** (the person) yes to all seven: (1) one Ryzen 7 amd64 host (about 32 GB,
+  SSDs), chosen when the lab starts, after the nested-KVM checks above; (2) pve-9 from Proxmox's
+  ISO with its answer file (pmm support first); (3) ZFS replication or NFS first, Ceph once extra
+  disks land; (4) Docker Engine inside app-host; (5) VyOS: the free Stream release, pinned;
+  (6) the pmm additions filed: anfs-mh3b (nested virtualization), anfs-0hby (extra disks), anfs-6do3 (ISO answer
+  file); (7) ci-runner held until anfs-tt0e decides GitLab's role.
