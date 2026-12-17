@@ -120,6 +120,7 @@ image directory; 02 does the layout, 03 the dispatch.
 - [anfs-3oay](../items/anfs-3oay-pmm-installer-kinds-the-seam-the-serial.md) plan, done: pmm installer kinds: the seam, the serial console socket, validate
 - [anfs-3tqo](../items/anfs-3tqo-stack-stacks-cim-lab-the-lab-host-s.md) task, done: stack: stacks/cim-lab, the lab host's software (G9)
 - [anfs-74nh](../items/anfs-74nh-pmm-a-project-s-snapshot-snapshot-create.md) plan, done: pmm: a project's snapshot (snapshot create --all, reset --all) (G4)
+- [anfs-7j2wl](../items/anfs-7j2wl-pmm-a-made-machine-s-interfaces-follow.md) task, done: pmm: a made machine's interfaces follow its networks: at up (added, removed, address moved)
 - [anfs-fv7k](../items/anfs-fv7k-stack-router-a-pmm-image-from-debian-13.md) task, done: stack/router: a pmm image from debian-13 (nftables, keepalived, FRR), exported qcow2
 - [anfs-fxou](../items/anfs-fxou-catalog-vocabulary-c-images-promoted-to.md) plan, done: Catalog vocabulary (c): images promoted to a top-level images/ kind
 - [anfs-j00a](../items/anfs-j00a-stack-pmm-installers-with-the-truenas.md) task, done: stack/pmm-installers with the truenas kind; stack/truenas image (27.0.x)
