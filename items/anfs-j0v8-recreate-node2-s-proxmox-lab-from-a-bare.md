@@ -3,9 +3,8 @@ type: item
 id: anfs-j0v8
 title: "cim lab: a lab is a cim site on virtual metal, restored from its git repo on a bare amd64 box"
 kind: plan
-state: draft
+state: ready
 unit: machine-images
-needs: person
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T21:09:03+08:00"}
 ---
@@ -19,7 +18,7 @@ output that is a site and tenants." Going through the lab with cim yields every 
 site (hosts.yml and the rest), and that site is a portable git repo: on a plain amd64 box, clone
 it, run `cim lab restore`, and everything comes up.
 
-**Needs the person:** recommendations 1-9 below (the shape, the site repo, the secrets rule).
+Was needed from the person: recommendations 1-9 (answered 2026-12-17, below) below (the shape, the site repo, the secrets rule).
 
 ## Spec
 
@@ -199,3 +198,23 @@ flags and hand edits, the "lab bootstrap" key append, `pvecm create/add` and roo
 - [ ] T006 [P] pmm: project snapshots (G4)
 - [ ] T007 cim: secrets (G7), sites (G8)
 - [ ] T008 node2: convert the lab (recommendation 8), rehearse in place, then a second box
+
+## The person's answers (2026-12-17)
+
+Yes to 1, 4 (for now: see how it works in practice), 5, 6, 7, 8 and 9 (node3 is the spare box
+for the restore from step 0). **2 and 3 changed: one repo for the organization, not one per site.**
+RWS runs several sites (sg, roc, lab1) and its tenants span them, so declared state is one repo,
+the rws space's existing `rws-infra` (git@github.com:rjayroach/rws-infra):
+
+```
+rws-infra/
+  sites/sg/  sites/roc/  sites/lab1/     # each a cim site (CIM_SITES_DIR=<repo>/sites)
+  tenants/prod/  tenants/lab/            # ctm's tenants, by environment (CTM_TENANTS_DIR=<repo>/tenants/<env>)
+```
+
+A tenant names the sites it runs on (prod: sg, roc; lab: lab1). cim reads only `sites/`, ctm
+reads `tenants/` and asks cim for a site (cim never depends on ctm: one repo, two directories).
+`cim lab restore <repo> --site lab1` clones the repo and brings up that one site; the rest of
+the repo is declarations it leaves alone. Separate repos (per-site access, blast radius) can come
+later through branch protection or CODEOWNERS on paths, if outside operators push. Observed
+state stays out of the repo, as 3 says.
