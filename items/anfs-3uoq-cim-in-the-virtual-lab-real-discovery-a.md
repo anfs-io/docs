@@ -5,7 +5,7 @@ title: "cim in the virtual lab: real discovery, a qemu out-of-band adapter, answ
 kind: plan
 state: draft
 unit: machine-images
-after: [anfs-whxu]
+after: [anfs-k1ur]
 tags: [deferred, zero-to-hero]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T19:43:27+08:00"}
