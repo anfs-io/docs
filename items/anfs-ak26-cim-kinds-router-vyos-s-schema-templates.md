@@ -5,6 +5,7 @@ title: "cim kinds/router: vyos's schema, templates, firewall, tests; a lab run o
 kind: task
 state: ready
 unit: deploy
+after: [anfs-fv7k, anfs-xd44, anfs-vkl9]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T20:45:21+08:00"}
 ---
