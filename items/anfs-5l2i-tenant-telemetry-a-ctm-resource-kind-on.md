@@ -5,6 +5,7 @@ title: "tenant telemetry: a ctm resource kind on its own instance"
 kind: idea
 state: draft
 unit: deploy
+tags: [deferred]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T22:17:28+08:00"}
 ---
