@@ -4,7 +4,6 @@ id: anfs-tt0e
 title: "GitLab as a pcm container in stack (containers/gitlab, GitLab's official image)"
 kind: idea
 state: ready
-needs: person
 unit: pcm
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T10:26:16+08:00"}
@@ -39,10 +38,9 @@ its own item; this one no longer waits on it.
   registry. Three volumes, as the image documents: `/etc/gitlab`, `/var/log/gitlab`,
   `/var/opt/gitlab` under `${PCM_VOLUMES_HOME}/gitlab/`. `shm_size: 256m` (Prometheus' and
   Puma's shared memory).
-- **Ports**: web (container 80, host `${GITLAB_PORT}`, a high port: rootless podman binds no port
-  below 1024 without a sysctl), SSH for git (container 22, host e.g. 2222, with
+- **Ports** (as decided, the Log's night entry: the web through traefik, no host port): SSH for git (container 22, host e.g. 2222, with
   `gitlab_rails['gitlab_shell_ssh_port']` set to it so clone URLs are right), and `external_url`
-  matching the host port. HTTPS through traefik (stack's), not the omnibus' own Let's Encrypt.
+  the proxy's URL. HTTPS through traefik (stack's), not the omnibus' own Let's Encrypt.
 - **Its own container registry**: off by default in omnibus; on with `registry_external_url`
   and one more port (5050 by convention). Off in the first version, a setting to turn on.
 - **First boot**: several minutes (reconfigure); the healthcheck is `/-/readiness` (or
@@ -54,19 +52,20 @@ its own item; this one no longer waits on it.
   and chowns its data dirs, which rootless podman maps; whether `:U` or `:Z` is right for each
   volume, and that the arm64 image is the one pulled on Apple silicon.
 
-## Built (stack@084dd93, remade stack@2a15f81), not yet run
+## Built (stack@084dd93, remade stack@2a15f81, ingress stack@94f9840), not yet run
 
 `stack/containers/gitlab/` (stack/gitlab 0.1.0): `docker.io/gitlab/gitlab-ce:19.6.4-ce.0` (Docker
-Hub lists amd64 and arm64 for it, checked 2026-12-17), `memory: 3g`, ports 8929:80 and 2222:22,
+Hub lists amd64 and arm64 for it, checked 2026-12-17), `memory: 3g`, port 2222:22 (SSH; the web through traefik),
 volumes `config`, `logs`, `data` under `${PCM_VOLUMES_HOME}/gitlab/` (no `:U`: omnibus chowns its
 own trees), `x-pcm.depends_on` the shared postgres (`database: gitlab`, `extensions:
 pg_trgm,btree_gist,amcheck`) and valkey, the omnibus' PostgreSQL and Redis off. The healthcheck is
 the image's `gitlab-healthcheck` and omnibus' db-migrate record for the image's revision, 600s
-start_period. No `bind` (nothing depends on it), no `x-pcm.ingress` (it would make traefik a
-dependency). `GITLAB_OMNIBUS_CONFIG` in compose.yml is GitLab's memory-constrained guide line for
+start_period. No `bind` (nothing depends on it). `x-pcm.ingress` on nginx's 80 at `GITLAB_HOSTS`
+(gitlab.localhost), so traefik is an implicit dependency. `GITLAB_OMNIBUS_CONFIG` in compose.yml is GitLab's memory-constrained guide line for
 line (Puma single mode, Sidekiq 10, Prometheus, exporters and KAS off, Gitaly capped,
 MALLOC_CONF), its external-database and external-Redis settings from the `PCM_*` bindings,
-`external_url` from `GITLAB_EXTERNAL_URL`, nginx on 80 plain HTTP, `gitlab_shell_ssh_port` from
+`external_url` from `GITLAB_EXTERNAL_URL` (default `PCM_INGRESS_URL`), nginx on 80 plain HTTP
+behind the proxy (trusted_proxies, real_ip), `gitlab_shell_ssh_port` from
 `GITLAB_SSH_PORT`. `pcm validate gitlab` passes; the rendered omnibus config passes `ruby -c`. Not
 started on this Mac (4 GiB podman machine).
 
@@ -78,14 +77,16 @@ plus headroom for a limit with no swap; a guess until the run below measures it.
 
 ## Trying it on Sapphire
 
-(Rewritten for stack@2a15f81: GitLab on the shared postgres and valkey.)
+(Rewritten for stack@94f9840: GitLab on the shared postgres and valkey, its web through
+traefik.)
 
 1. `anfs src update` (or pull stack through sapphire-main), then `pcm validate gitlab postgres
    valkey`.
 2. Optional: `~/.config/pcm/containers/gitlab/local.env` (or fnox) with a real
-   `GITLAB_ROOT_PASSWORD` and `GITLAB_EXTERNAL_URL=http://sapphire:8929` (the name other
-   machines reach it by).
-3. `pcm up gitlab`: starts postgres and valkey if they are not running, binds (the `gitlab`
+   `GITLAB_ROOT_PASSWORD`. For other machines: `GITLAB_HOSTS=<a name they resolve>` there and
+   `PROXY_BIND=0.0.0.0` in `~/.config/pcm/containers/traefik/local.env`; on Sapphire alone the
+   defaults (gitlab.localhost) do.
+3. `pcm up gitlab`: starts traefik, postgres and valkey if they are not running, binds (the `gitlab`
    database with pg_trgm, btree_gist, amcheck; a valkey db), then waits for healthy (up to 10
    minutes on the first boot). Then check:
    - `pcm ps`: `gitlab` `(healthy)`; `podman inspect` the image's `Architecture` is the host's.
@@ -105,10 +106,16 @@ plus headroom for a limit with no swap; a guess until the run below measures it.
    - `podman stats --no-stream`: gitlab's memory once idle (10 minutes after healthy) and while
      step 5 runs; under 3g with margin, no OOM kill (`podman inspect` `OOMKilled`, `dmesg`).
      Note postgres's and valkey's growth too (no limit of their own).
-4. `curl -s http://localhost:8929/-/readiness?all=1`, then the UI from another machine at
-   `GITLAB_EXTERNAL_URL`; sign in as root with `GITLAB_ROOT_PASSWORD`.
-5. Create a project, add an SSH key, `git clone ssh://git@sapphire:2222/root/<p>.git`, push,
-   clone over HTTP; the UI's clone URLs show port 2222 and the external URL. Run one CI-less
+4. `pcm exec gitlab -- curl -s http://localhost/-/readiness?all=1`; `pcm show gitlab`: the
+   ingress, no HTTP host port; `curl -sI http://gitlab.localhost:8088/users/sign_in`: 200
+   through traefik (traefik's dashboard, traefik.localhost:8088: the `pcm-gitlab` service
+   healthy). Then the UI at `GITLAB_EXTERNAL_URL` (from another machine if step 2 set it); sign
+   in as root with `GITLAB_ROOT_PASSWORD`. Admin > Monitoring > Logs or
+   `pcm logs gitlab`'s nginx access lines: the client's address, not traefik's (real_ip).
+5. Create a project, add an SSH key, `git clone ssh://git@gitlab.localhost:2222/root/<p>.git`
+   (`GITLAB_HOSTS`'s name from another machine), push, clone over HTTP
+   (`http://gitlab.localhost:8088/root/<p>.git`); the UI's clone URLs show the ingress host,
+   port 2222 for SSH and the proxy's URL for HTTP. Run one CI-less
    merge request (Sidekiq jobs through valkey).
 6. `pcm down gitlab && pcm up gitlab`: comes back healthy with the data (and quicker);
    postgres and valkey keep running.
@@ -136,10 +143,32 @@ can say:
 - The healthcheck's migration marker is where compose.yml looks in 19.6.4.
 - First boot within the 600s start_period on Sapphire's disk.
 - `GITLAB_ROOT_PASSWORD`'s default passes GitLab's password rules.
-- SSH on 2222 and clone URLs; restart keeps the data; `gitlab-backup create` works with the
+- The web through traefik: routed, its health check (`/users/sign_in`) passing, links and
+  redirects on `http://gitlab.localhost:8088`, real_ip seeing the client.
+- SSH on 2222 and clone URLs on the ingress host; restart keeps the data; `gitlab-backup create` works with the
   shared database.
 
 ## Log
+
+### 2026-12-17 (night): the web through traefik, SSH a host port
+
+**Decided** (the person, 2026-12-17): option B, the web through traefik (`x-pcm.ingress`, the
+standard pcm pattern), git over SSH a host port (2222). Not chosen: host ports only (A), a
+traefik TCP entrypoint for SSH (C), no SSH (D). Remote access (a Cloudflare tunnel, tailscale
+serve) is later.
+
+Done (stack@94f9840): `x-pcm.ingress` on GitLab's nginx (port 80, `hosts: ${GITLAB_HOSTS}`,
+gitlab.localhost by default), the HTTP host port and `GITLAB_HTTP_PORT` gone,
+`GITLAB_EXTERNAL_URL` defaults to `PCM_INGRESS_URL` (fallback `http://gitlab.localhost:8088`),
+SSH 2222 published with `gitlab_shell_ssh_port` as before. Behind the proxy (GitLab's nginx
+docs): `trusted_proxies` and `nginx['real_ip_*']` from the private ranges (the shared network's
+subnet is podman's), `X-Forwarded-Proto`/`-Ssl` from external_url's scheme. The proxy's health
+check is `/users/sign_in`: `/-/health` and `/-/readiness` answer only GitLab's
+monitoring_whitelist (localhost). macOS resolves `*.localhost` for ssh and git
+(`getaddrinfo`: `::1`, `127.0.0.1`), so no dnsmasq; README says Linux's case (systemd-resolved,
+nss-myhostname, else `/etc/hosts`). `pcm validate gitlab` passes; the rendered omnibus config
+passes `ruby -c`. Not started here. Traefik routes its `web` entrypoint only: https at the proxy
+is a later change of its labels hook, not GitLab's.
 
 ### 2026-12-17 (evening): a `gitlab` role, PostgreSQL 18
 
@@ -172,8 +201,7 @@ GA as GitLab's Redis since 19.0 (min/recommended 7.2; shared is 9.1: newer than 
 untested). The rule went into core's pcm-containers skill and AGENTS.md (core@4db0536).
 Open question 2 is answered: the shared ones.
 
-**Needs the person:** whether its ingress should be traefik (`x-pcm.ingress`, nginx off,
-traefik to Workhorse) rather than the host port.
+Answered (the night's entry above): traefik for the web, SSH a host port.
 
 ### 2026-12-17
 
