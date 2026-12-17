@@ -13,7 +13,7 @@ generated: {by: claude-code, at: "2026-12-17T21:31:28+08:00"}
 
 The person, 2026-12-17: the lab seeds test tenants and users into authentik through the same
 mechanism cnfs's `cnfs seed` already calls. cnfs planned it as cnfs-kgf1 (cnfs's docs, 9c7100f:
-`items/cnfs-kgf1-authentik-bind-hook-take-users-seeded.md`); the hook is stack's, so it is written
+its item `cnfs-kgf1-authentik-bind-hook-take-users-seeded.md`); the hook is stack's, so it is written
 here, and cnfs-kgf1 is done when this lands.
 
 - `bind` takes `user=<email>[,<email>...]` (repeatable): create or update each user (never
