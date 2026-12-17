@@ -5,6 +5,7 @@ title: "EVPN zones with the router as the nodes' BGP peer (ctm's later EVPN)"
 kind: idea
 state: draft
 unit: deploy
+after: [anfs-ak26]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T20:45:22+08:00"}
 ---
