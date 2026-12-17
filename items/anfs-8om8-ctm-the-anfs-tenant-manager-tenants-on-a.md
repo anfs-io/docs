@@ -196,3 +196,10 @@ Follow-up answers (2026-12-17):
   for cim's and ctm's own tofu state). **Tenants make their own buckets, many, as on AWS**,
   through ctm: a `bucket` resource kind (create, list, delete, keys per bucket or per tenant,
   inside the tenant's quota), not one bucket per tenant.
+- 6, revised by the person (2026-12-17): **Postgres in production** after all, since authentik
+  (the identity provider, anfs-vg36) needs it anyway: the shared pcm `postgres` promoted to
+  production, backed up to the NAS. Three databases, each with its own role (pcm's
+  `x-pcm.depends_on: {postgres: {database: ...}}`): `authentik`, `cim` (cim's tofu state), `ctm`
+  (ctm's tofu state, one schema per tenant; OpenTofu's `pg` backend, advisory locks, state
+  encryption on). The NAS keeps tenants' buckets (anfs-sk5k) and the backups. OpenBao does
+  **not** use Postgres (its own Raft store: secrets apart from what they unlock).

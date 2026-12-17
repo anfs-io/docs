@@ -119,6 +119,7 @@ deployments/web/
 - [anfs-80xr](../items/anfs-80xr-ctm-slice-5-verify-and-drift-live-pool.md) plan, ready: ctm slice 5: verify and drift (live pool use against quota and declarations)
 - [anfs-ak26](../items/anfs-ak26-cim-kinds-router-vyos-s-schema-templates.md) task, ready: cim kinds/router: vyos's schema, templates, firewall, tests; a lab run on rws-lab
 - [anfs-en8v](../items/anfs-en8v-cim-the-nas-s-s3-service-and-the.md) plan, ready: cim: the NAS's S3 service and the operator's buckets (cim's and ctm's tofu state)
+- [anfs-k85i](../items/anfs-k85i-pcm-postgres-in-production-backups-to.md) plan, ready: pcm postgres in production: backups to the NAS (schedule, restore drill, what cim declares)
 - [anfs-maim](../items/anfs-maim-ctm-slice-2-the-skeleton-anfs-tool-new.md) plan, ready: ctm slice 2: the skeleton (anfs tool new ctm), tenants directory, site resolution
 - [anfs-p6yf](../items/anfs-p6yf-router-a-debian-13-router-kind-in-cim.md) plan, ready: Router: a Debian 13 router kind in cim instead of VyOS (alternatives evaluated)
 - [anfs-sk5k](../items/anfs-sk5k-ctm-tenant-buckets-s3-on-the-nas-many.md) plan, ready: ctm: tenant buckets (S3 on the NAS: many per tenant, keys, within quota)
