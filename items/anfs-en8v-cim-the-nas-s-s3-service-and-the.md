@@ -3,7 +3,7 @@ type: item
 id: anfs-en8v
 title: "cim: the NAS's S3 service and the operator's buckets (cim's and ctm's tofu state)"
 kind: plan
-state: ready
+state: draft
 unit: deploy
 after: [anfs-xd44]
 created: 2026-12-17
@@ -23,3 +23,9 @@ meanwhile. Not Postgres (the person: too big a dependency). The lab first (anfs-
 
 Deferred by the person, 2026-12-17: no S3 until tenants need buckets (cim and ctm need none:
 tofu state is in Postgres; backups go to an NFS dataset on the NAS).
+
+## Log
+
+### 2026-12-17
+
+- state: ready → draft (claude-code)

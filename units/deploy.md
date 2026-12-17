@@ -118,7 +118,6 @@ deployments/web/
 - [anfs-2hxg](../items/anfs-2hxg-deployments.md) plan, ready: Deployments over OpenTofu
 - [anfs-80xr](../items/anfs-80xr-ctm-slice-5-verify-and-drift-live-pool.md) plan, ready: ctm slice 5: verify and drift (live pool use against quota and declarations)
 - [anfs-ak26](../items/anfs-ak26-cim-kinds-router-vyos-s-schema-templates.md) task, ready: cim kinds/router: vyos's schema, templates, firewall, tests; a lab run on rws-lab
-- [anfs-en8v](../items/anfs-en8v-cim-the-nas-s-s3-service-and-the.md) plan, ready: cim: the NAS's S3 service and the operator's buckets (cim's and ctm's tofu state)
 - [anfs-k85i](../items/anfs-k85i-pcm-postgres-in-production-backups-to.md) plan, ready: pcm postgres in production: backups to the NAS (schedule, restore drill, what cim declares)
 - [anfs-maim](../items/anfs-maim-ctm-slice-2-the-skeleton-anfs-tool-new.md) plan, ready: ctm slice 2: the skeleton (anfs tool new ctm), tenants directory, site resolution
 - [anfs-p6yf](../items/anfs-p6yf-router-a-debian-13-router-kind-in-cim.md) plan, ready: Router: a Debian 13 router kind in cim instead of VyOS (alternatives evaluated)
@@ -132,6 +131,7 @@ deployments/web/
 - [anfs-7f58](../items/anfs-7f58-kubernetes-on-rws-s-proxmox-cluster-wrap.md) idea, draft: Kubernetes on RWS's Proxmox cluster: wrap it (as anfs does) or use Helm and kubectl as they are
 - [anfs-8om8](../items/anfs-8om8-ctm-the-anfs-tenant-manager-tenants-on-a.md) plan, draft: ctm, the anfs tenant manager: tenants on a Proxmox cluster via OpenTofu (proposal)
 - [anfs-bb2n](../items/anfs-bb2n-a-cim-plugin-for-the-anfs-ui-the-first.md) idea, draft: A cim plugin for the anfs ui, the first operator ui: a site's cloud, metal to services
+- [anfs-en8v](../items/anfs-en8v-cim-the-nas-s-s3-service-and-the.md) plan, draft: cim: the NAS's S3 service and the operator's buckets (cim's and ctm's tofu state)
 - [anfs-i2m5](../items/anfs-i2m5-ctm-slice-6-the-ui-plugin-a-poc-meta-rpc.md) plan, draft: ctm slice 6: the ui plugin, a POC (meta.rpc, operator's ui, --tenant)
 - [anfs-llj7](../items/anfs-llj7-cim-router-kind-wireguard-and-dnsmasq.md) task, draft: cim router kind: WireGuard and dnsmasq inputs
 - [anfs-mnbg](../items/anfs-mnbg-catalog-vocabulary-e-the-resources-kind.md) plan, draft: Catalog vocabulary (e): the resources/ kind and its tool (design only)
