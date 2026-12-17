@@ -5,7 +5,7 @@ title: "A ctm plugin for the anfs ui: a tenant operator's pages"
 kind: idea
 state: draft
 unit: deploy
-after: [anfs-4wig]
+after: [anfs-4wig, anfs-bb2n]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T10:26:13+08:00"}
 ---
@@ -26,12 +26,17 @@ network, quotas, deployments) read from ctm's `--json` lists, and its actions ct
 
 ## Depends on
 
+- cim's plugin first (the person's order, 2026-12-17): [anfs-bb2n](anfs-bb2n-a-cim-plugin-for-the-anfs-ui-the-first.md)
 - ctm's contract with cim, then ctm itself: [anfs-4wig](anfs-4wig-ctm-s-contract-with-cim-what-a-tenant.md)
 - ui plugins as they are (anfs-skck, done); plugins in a shipped image: [anfs-lm04](anfs-lm04-ui-plugins-in-a-shipped-image-versions.md)
 
 ## Open questions
 
-1. Does cim get a plugin too (a site's devices, networks, hosts), with ctm's beside it, or one
-   operator plugin for both?
-2. A tenant operator is often not on the site's host: is this the tailnet ui of
+1. A tenant operator is often not on the site's host: is this the tailnet ui of
    [anfs-n9lr](anfs-n9lr-tailnet-ui.md), and who may act from it ([anfs-4ojg](anfs-4ojg-anfs-ui-who-may-write-from-the-tailnet.md))?
+
+## Log
+
+### 2026-12-17
+
+**Decided:** cim gets a ui first, then ctm (the person: "CIM should be the first to get a UI."): cim's plugin is [anfs-bb2n](anfs-bb2n-a-cim-plugin-for-the-anfs-ui-the-first.md), and this item is `after:` it. That answers the old question 1 (two plugins, cim's first); ctm's reuses its patterns.
