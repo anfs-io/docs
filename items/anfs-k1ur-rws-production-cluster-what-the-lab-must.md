@@ -51,3 +51,44 @@ pdm, a PVE host image, rehearsal in VMs).
   against the telemetry container (traces only today) and what it should add.
 - 8 Updates: asked what is meant; explained (every layer: nodes, NAS, router, guests' images,
   firmware); still open.
+
+## The person's answers, round 2 (2026-12-17)
+
+**2 Storage: the simplest way forward in the lab; production decided when we get there.**
+- Lab: **local ZFS on each node plus Proxmox storage replication** (every 1-15 min, over the
+  storage network); HA restarts a guest from its last replica (minutes of writes can be lost).
+  TrueNAS holds backups (PBS's datastore), ISOs, bulk and later tenant buckets. Lab numbers
+  prove function (failover, migration, replication, NAS loss), never performance: every disk is
+  a file on node2's one drive.
+- Why not Ceph now: replica 3 on every write over the network; wants 10 GbE minimum (25
+  recommended), PLP SSD/NVMe, ~1 core and 4-5 GB RAM per OSD, and 4+ nodes to self-heal (3
+  can't re-replicate with one down). **Singapore's storage network is 2.5 GbE**: too slow for
+  Ceph; it fits local ZFS + replication.
+- Why not TrueNAS for guest disks: one box (down or updating: every guest stalls; HA is paid
+  Enterprise); NFS sync writes need a PLP SLOG.
+- Ceph when there are 4+ nodes and 25 GbE, or a tenant can't lose minutes (anfs-7rg7, deferred).
+- **Measure, don't guess: `cim site benchmark`** (fio for disks and pools, iperf3 between nodes
+  on each network), cim's own command with its own report (filed).
+
+**4 Network: two NICs per host, no VLANs.**
+- Each host has two interfaces: **compute** (management, the uplink, the guests' VXLAN underlay)
+  and **storage** (storage, replication, corosync). The lab's two networks are these (mgmt =
+  compute, ring = storage).
+- **Corosync: link0 on storage, link1 on compute** (knet fails over; a storage burst can't take
+  quorum away alone). What the lab runs today.
+- **No VLANs**: RWS is a tenant in a colo and does not control the switch. Proxmox needs none:
+  one bridge per NIC; guests are isolated by **SDN VXLAN zones** over the compute network (UDP
+  4789 between nodes, no switch config; guest MTU 1450, or 1500 if the compute network carries
+  1550). VXLAN is not encrypted: the nodes' firewall limits management ports to admin sources
+  and VXLAN to the nodes.
+- **DNS: a flat network per tenant, like a VPC with one subnet**: one VXLAN vnet per tenant,
+  Proxmox SDN's DHCP (dnsmasq) and names `<vm>.<tenant>.internal`. No subnets for now.
+- **Admin access: yes**: Tailscale for people, WireGuard between sites (sg <-> roc, PBS sync).
+- **Router redundancy: a pair of the Debian 13 routers (anfs-p6yf)** sharing a virtual address
+  with **VRRP** (the open standard for what Cisco calls HSRP), keepalived, already in the image;
+  the two on different nodes. In a colo the provider must allow the virtual address's failover
+  on the uplink (keepalived's unicast peers avoid multicast); to confirm per site.
+- The switch: the colo's; nothing asked of it beyond two ports per host.
+
+**8 Updates: yes**, every layer, cim running the rolling node updates (guests off, update,
+reboot, quorum checked, next); the lab rehearses them first.

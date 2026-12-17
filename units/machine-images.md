@@ -95,6 +95,7 @@ image directory; 02 does the layout, 03 the dispatch.
 - [anfs-iar5](../items/anfs-iar5-cim-lab-create-restore-up-down-reset.md) plan, ready: cim lab: create, restore, up, down, reset, verify, status; lab.yml (G1)
 - [anfs-j0v8](../items/anfs-j0v8-recreate-node2-s-proxmox-lab-from-a-bare.md) plan, ready: cim lab: a lab is a cim site on virtual metal, restored from its git repo on a bare amd64 box
 - [anfs-o02v](../items/anfs-o02v-cim-the-metal-provider-seam-metal-pmm.md) plan, ready: cim: the metal provider seam, metal/pmm its first provider (G2)
+- [anfs-q58r](../items/anfs-q58r-cim-site-benchmark-fio-for-disks-and.md) plan, ready: cim site benchmark: fio for disks and pools, iperf3 between nodes on each network, one report
 - [anfs-ug4q](../items/anfs-ug4q-lab-a-truenas-scale-vm-as-the-lab-s-nas.md) plan, ready: Lab: a TrueNAS SCALE VM as the lab's NAS (shared storage for migration)
 - [anfs-wvhe](../items/anfs-wvhe-pmm-drive-an-interactive-installer-keys.md) plan, ready: pmm: drive an interactive installer (keys plus screen/serial matching)
 - [anfs-xawn](../items/anfs-xawn-cim-node-names-in-the-hosts-layer.md) plan, ready: cim: node names in the hosts layer (hostname, /etc/hosts, pvecm updatecerts) (G5)
