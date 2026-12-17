@@ -6,6 +6,7 @@ kind: plan
 state: ready
 unit: machine-images
 after: [anfs-ug4q, anfs-xd44]
+tags: [deferred]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T19:54:53+08:00"}
 ---
