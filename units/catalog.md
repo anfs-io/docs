@@ -181,6 +181,7 @@ After the rename "resource" means only the last kind; ppm's "declared resources"
 - [anfs-z9y5](../items/anfs-z9y5-authentik-bind-user-seeding-cnfs-kgf1-s.md) task, ready: authentik bind: user= seeding (cnfs-kgf1's spec) and group= for tenants
 - [anfs-zfmk](../items/anfs-zfmk-psm-s-npx-reads-an-unverified-key.md) idea, draft: psm's npx `version` reads an unverified key
 - [anfs-vkaq](../items/anfs-vkaq-ansible-as-anfs-s-host-layer-a-shared.md) plan, draft: anfs's catalog: sources, definitions and kinds, once and for all
+- [anfs-y5g4](../items/anfs-y5g4-contracts-and-consumers-what-a.md) plan, draft: Contracts and consumers: what a definition publishes, who uses it (a catalog 'used by')
 - [anfs-3yf4](../items/anfs-3yf4-inventory.md) plan, done: inventory
 - [anfs-8hpd](../items/anfs-8hpd-cleanup.md) plan, done: Cleanup after the inventory
 - [anfs-6jk9](../items/anfs-6jk9-skills.md) plan, done: Skills: live source skills, npx for the rest
