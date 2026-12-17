@@ -3,9 +3,8 @@ type: item
 id: anfs-vg36
 title: "ctm's tenant console: its own app, not an anfs ui plugin; a shared Roda base (proposal)"
 kind: plan
-state: draft
+state: ready
 unit: deploy
-needs: person
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T20:49:22+08:00"}
 ---
@@ -100,7 +99,7 @@ with `dev` FROM it. `compose.yml` stays as it is. Acceptance: the ui's suite and
 - *Unsure*: rodauth-omniauth's and Rack::Attack's current state, podman-compose's handling of a
   build `ARG` in `FROM`. To check in the slices, not from memory.
 
-**Needs the person:** the numbered recommendations. "Yes to all" is a valid answer.
+Was needed from the person: the numbered recommendations (answered 2026-12-17, below). "Yes to all" is a valid answer.
 
 1. **Separate app.** The tenant console is its own Roda app and container, not an anfs-ui plugin.
    It has no toolkit grant, no host bus and no host socket but ctm's tenant one. Recommendation:
@@ -158,3 +157,15 @@ with `dev` FROM it. `compose.yml` stays as it is. Acceptance: the ui's suite and
 - idea, container-images: `pcm image build` orders a definition's build after the base image it
   names (a build `ARG BASE`).
 - idea, pcm: rate limits as an `x-pcm.ingress` field, through the proxy's labels hook.
+
+## The person's answers (2026-12-17)
+
+Yes to all, with two notes:
+- **5 (identity): evaluate first.** The person had not heard of the options; an evaluation of
+  authentik, Kanidm, Pocket ID, Zitadel and others before committing (a follow-up item).
+  authentik's Postgres is acceptable (Postgres is promoted to production, anfs-8om8 point 6).
+- **3 (the gem): no publishing for now.** The gem travels inside the base image (Bundler `path:`),
+  never through a gem server; the base image is built locally from core's checkout
+  (`localhost/anfs-web:<version>`, the console `FROM` it). Later, a GitHub Action pushes it to
+  ghcr.io on tag (anfs's own workflow: no dependency on CNFS's). Gemstash only when something
+  outside an image needs the gem, as a hosted service with an owner; not in this phase.

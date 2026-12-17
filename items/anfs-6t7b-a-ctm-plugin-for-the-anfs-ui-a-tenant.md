@@ -43,3 +43,7 @@ network, quotas, deployments) read from ctm's `--json` lists, and its actions ct
 ### 2026-12-17
 
 **Decided:** cim gets a ui first, then ctm (the person: "CIM should be the first to get a UI."): cim's plugin is [anfs-bb2n](anfs-bb2n-a-cim-plugin-for-the-anfs-ui-the-first.md), and this item is `after:` it. That answers the old question 1 (two plugins, cim's first); ctm's reuses its patterns.
+
+Reshaped 2026-12-17 (anfs-vg36 point 8, the person's yes): the operator's ctm pages in anfs-ui
+(all tenants, quotas, drift: host-facing, like cim's anfs-bb2n); low priority. Tenants' pages are
+the console's (anfs-hky9).

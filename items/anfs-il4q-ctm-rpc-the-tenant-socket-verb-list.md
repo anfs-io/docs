@@ -1,0 +1,16 @@
+---
+type: item
+id: anfs-il4q
+title: "ctm rpc: the tenant socket, verb list, tenant/actor checks, audit events"
+kind: plan
+state: ready
+unit: deploy
+created: 2026-12-17
+generated: {by: claude-code, at: "2026-12-17T21:26:06+08:00"}
+---
+
+# ctm rpc: the tenant socket, verb list, tenant/actor checks, audit events
+
+From anfs-vg36 (ctm's tenant console, its own app; a shared Roda base), accepted by the person
+2026-12-17; one of its slices. The design and answers are there (the gem inside the image, built
+locally: no gem server).
