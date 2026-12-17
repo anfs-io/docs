@@ -3,10 +3,11 @@ type: item
 id: anfs-i2m5
 title: "ctm slice 6: the ui plugin, a POC (meta.rpc, operator's ui, --tenant)"
 kind: plan
-state: draft
+state: dropped
 unit: deploy
 after: [anfs-80xr]
 created: 2026-12-17
+closed: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T20:43:01+08:00"}
 ---
 
@@ -16,3 +17,9 @@ From anfs-8om8 (ctm), the person's answers 2-12 of 2026-12-17: the design, the r
 answers are there; this is one of its slices. Layering: ctm depends on cim, never the reverse.
 
 Dropped 2026-12-17: superseded by anfs-vg36's slices (anfs-il4q-anfs-ru5z), the person's yes.
+
+## Log
+
+### 2026-12-17
+
+- state: draft → dropped (claude-code)
