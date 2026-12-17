@@ -5,7 +5,7 @@ title: "Lab stage 2: Ceph on the three Proxmox nodes (mons, OSDs, a pool, HA tes
 kind: plan
 state: ready
 unit: machine-images
-after: [anfs-ug4q]
+after: [anfs-ug4q, anfs-xd44]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T19:54:53+08:00"}
 ---
@@ -20,3 +20,9 @@ back elsewhere; the pool degraded and healed. Snapshot `ceph` on each node. Memo
 may be tight with Ceph's daemons; measure and say. Fix the README with what the run teaches, as
 stage 1 did. After TrueNAS (anfs-ug4q) in the person's order; RWS's spec (anfs-k1ur) may change
 the pool layout.
+
+**Through cim** (the person, 2026-12-17; anfs-xd44): not by hand on the nodes. The work is a `ceph:`
+in cim's cluster.yml (mons, managers, OSDs by device id, pools, the networks) and its tasks in
+cim's cluster play (Ansible; check for a maintained Proxmox/Ceph collection or role before
+writing tasks), with cim's tests; then `cim cluster plan/apply/verify` on the lab, and the HA
+drill. The steps above are what that play must do.
