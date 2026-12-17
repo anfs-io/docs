@@ -66,3 +66,10 @@ rebuilt like any image; the qcow2 is what cim's vyos kind imports into Proxmox.
 2. Which VyOS for RWS production: rolling built ourselves (unbranded for anything shared), VyOS
    Stream if its terms fit, or an LTS subscription. The lab can use rolling either way; this is
    anfs-k1ur's network point.
+- 2026-12-17, the person: the current LTS line; cloud-init yes; `stack/vyos` yes; the qcow2 route
+  left to us: a local build flavor with `image_format = ["iso", "qcow2"]` and cloud-init's
+  packages and NoCloud datasource (one build, no ISO-to-qcow2 conversion step). Open: the LTS
+  line's sources are subscribers' (the probe's quote); public are only `circinus-public-unmaintained`
+  (1.5, no fixes) and `rolling`. Asked the person: a subscription, the unmaintained snapshot,
+  or rolling for now. Build place: a pmm VM on node2 (root in the guest), unless the person says
+  otherwise.
