@@ -5,6 +5,7 @@ title: "stack/pmm-installers with the truenas kind; stack/truenas image (27.0.x)
 kind: task
 state: ready
 unit: machine-images
+after: [anfs-3oay]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T20:12:42+08:00"}
 ---
