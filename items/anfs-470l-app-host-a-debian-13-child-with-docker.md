@@ -5,7 +5,7 @@ title: "app-host: a debian-13 child with Docker Engine for Kamal"
 kind: task
 state: ready
 unit: machine-images
-needs: person
+needs: 
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T15:09:49+08:00"}
 ---
@@ -50,3 +50,10 @@ line is `ok`, take `needs` off and set `state: done`; a failure is a bug here (l
   drop fights Docker's own rules; the cloud image has no firewall, so 22/80/443 are open),
   unattended-upgrades, an OTel collector (wants a per-machine endpoint: `user_data:`). Kamal's ssh
   user defaults to root: the README says to set `ssh: {user: pmm}`.
+
+**Decided:** the person, 2026-12-17: Docker Engine stays, inside the app-host VM only (option 1).
+Kamal hard-depends on Docker (no official Podman support; the `docker` alias breaks on
+kamal-proxy's startup), and app-host mirrors a stock Kamal production host. Docker never goes on
+an anfs host: Podman stays the rule there. Not chosen: kamal_podman (a lagging WIP fork), or
+replacing Kamal with rootless Podman + kamal-proxy + Quadlets (that belongs to the deploy design,
+anfs-nrjj, if ever).
