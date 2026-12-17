@@ -5,6 +5,7 @@ title: "OpenBao in production: the key from 1Password, recovery keys, restore dr
 kind: plan
 state: draft
 unit: secrets
+after: [anfs-2ee4]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T21:21:09+08:00"}
 ---
