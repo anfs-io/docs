@@ -5,6 +5,7 @@ title: "ctm: tenant buckets (S3 on the NAS: many per tenant, keys, within quota)
 kind: plan
 state: ready
 unit: deploy
+after: [anfs-xwuo, anfs-en8v]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T20:43:02+08:00"}
 ---
