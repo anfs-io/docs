@@ -5,6 +5,7 @@ title: "ctm slice 4: VMs behind the quota (vm new/list/show/rm, plan/apply, powe
 kind: plan
 state: ready
 unit: deploy
+after: [anfs-xwuo]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T20:43:00+08:00"}
 ---
