@@ -71,3 +71,35 @@ is built.
      create; `links` unused and unchecked; no quorum or link checks; no cluster name.
   i. the backplane (node2, 10.40.0.1) is not modelled: an unknown device, `--from` loses its MAC.
   j. layered.sh:153's empty layer name in "is blocked: , below it"; yq key placement.
+- 2026-12-17, the gaps in cim (stack/cloud-infrastructure-manager 0.6.0, stack 74f5f1f..6384579,
+  one commit each; not pushed). Tests: tests/cim.bats in cim's Linux bench, 132/132 (4 need the
+  venv: run again with ansible-core 2.22 in the bench, 4/4: every play and role file parses, the
+  cluster play and host-verify.yml run for real against the bench itself).
+  a. discovery: nmap by its full path (`command -v nmap`) under sudo; a failed scan (its exit, or
+     no "Nmap done") leaves discovered.yml as it was; `--from` keeps the local MAC.
+  f. `CIM_SITES_DIR` defaults to `~/.config/cim/sites` (CONFIG: a site is declared, as pmm's
+     machines/); the site key stays DATA.
+  e. `cim site new --ip-blocks node=10-19,...` (`role=` drops a block), checked for overlaps and
+     the DHCP pool; all.yml's ip_blocks says to edit it before devices are defined.
+  b, c. `cim device adopt <node>...` (a verb: what it does is not prepare's): the node at its
+     target takes the site key as root (no erase, no password route), then enroll; no
+     install_disk for it. A node without the key: the key and how to put it there (by hand; in
+     the lab `pmm exec <vm> -- sudo sh -c "echo '<key>' >> /root/.ssh/authorized_keys"`), 75.
+  h. the cluster layer: cluster.yml `name:`, `links` checked and used; the play reads
+     corosync.conf and `pvecm status`: as declared is no change (adopted), a difference is a `~`
+     line apply refuses (never re-created); create (`pvecm create --linkN`) and join (`pvecm add
+     --use_ssh`, serial) are written, idempotent by `creates:`; verify checks quorum, the
+     members and each link (`corosync-cfgtool -s`).
+  g. host-verify.yml checks each node: the declared os, pve-cluster/pvedaemon/pveproxy/pvestatd
+     active, the API on :8006 answering.
+  i. the backplane: discovery marks this machine, device ls offers it as one (`--role backplane
+     --os debian|raspios`); a Debian backplane keeps its address.
+  j. "is blocked: , below it" names the layer; site.yml's `proxmox:` is a key (yq edits land in
+     it; `insecure: false` now reaches tofu).
+  d is pmm's (core: the system disk has no serial), untouched. Not run against real hosts:
+  create and join need a fresh lab (a pmm snapshot from before the cluster). node2, from site
+  `lab` with pve1-3 enrolled, after `anfs src update` and cim 0.6.0: `cim device discover`;
+  `cim device define 10.40.0.1 node2 --role backplane --os debian --target-ip 10.40.0.1 -y`;
+  `cim device enroll node2`; `cim host apply node2 pve1 pve2 pve3`; cluster.yml `name: rws-lab`
+  (members pve1-3, links [storage, compute]); `cim cluster plan` (no change), `apply`,
+  `cim cluster verify`, `cim host verify`.
