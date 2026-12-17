@@ -28,3 +28,7 @@ separate choirs in different lofts singing one piece together, answering across 
 hub and its leaves. Apply when each item next touches its wording: anfs-m2a6, anfs-xfuc,
 anfs-ceeb, anfs-2ywq (the agents-working view shows sections and voices), commands
 (`chorus sections`). No mass renaming.
+
+The structure (the chorus id, sections, voices, identity, several choruses on a tailnet) is
+[CHORUS.md](../CHORUS.md) (anfs-wcj6); its question 1 proposes a voice be the named agent, a
+session one sitting of it.
