@@ -5,6 +5,7 @@ title: "Identity provider evaluation and the console's auth (OIDC login, session
 kind: plan
 state: ready
 unit: deploy
+after: [anfs-hky9]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T21:26:07+08:00"}
 ---
