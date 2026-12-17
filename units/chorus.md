@@ -294,6 +294,7 @@ Later, not planned (decision 17): orchestrators, other sources.
 - [anfs-8qa9](../items/anfs-8qa9-what-to-take-from-swamp-club-evaluated.md) idea, draft: What to take from swamp-club (evaluated 2026-12-16)
 - [anfs-kk68](../items/anfs-kk68-wayfinder-matt-pocock-s-skills-and.md) idea, draft: Wayfinder (Matt Pocock's skills) and chorus: integrate, take inspiration, import
 - [anfs-m2a6](../items/anfs-m2a6-review-the-agent-workflow-end-to-end.md) plan, draft: Review: the agent workflow end to end (chorus and the bus)
+- [anfs-mwz3](../items/anfs-mwz3-evaluate-orca-orca-dev-vs-anfs-gaps-lift.md) plan, draft: Evaluate: Orca (orca.dev) vs anfs (gaps, lift, incorporate)
 - [anfs-s148](../items/anfs-s148-ideas-lifted-from-the-chorus-projects.md) plan, draft: Ideas lifted from the Chorus projects survey (identity, sessions, wakes, messages, verdicts, waits)
 - [anfs-wcj6](../items/anfs-wcj6-chorus-md-the-structure-of-a-chorus.md) task, draft: CHORUS.md: the structure of a chorus (chorus id, identity, several choruses on a tailnet)
 - [anfs-ko1r](../items/anfs-ko1r-guard.md) plan, done: the guard: chorus knows its projects, and an agent is told before it changes one
