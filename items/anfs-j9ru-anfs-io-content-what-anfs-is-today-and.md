@@ -25,3 +25,5 @@ The site (last commit 2026-03-04) still tells the early story: "ANS", primitives
 **Needs the person:** the one-sentence pitch and whether the layer stack is public. Draft both for review.
 
 Done when every page describes something that exists, and a reviewer can install from the landing page alone.
+
+- 2026-12-17, the person, for the site's message: "Agent Native Full Stack: it provides and facilitates a chorus of machines singing in unison to GSD." (the chorus vocabulary: anfs-yrz1)
