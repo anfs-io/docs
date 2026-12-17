@@ -5,6 +5,7 @@ title: "cim router kind: WireGuard and dnsmasq inputs"
 kind: task
 state: draft
 unit: deploy
+after: [anfs-ak26]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T20:45:21+08:00"}
 ---
