@@ -158,6 +158,7 @@ Plans: `../items/anfs-tz42-rpc.md`, `02-socket`; then anfs-ui's client (plan 04,
 - [anfs-xfws](../items/anfs-xfws-anfs-ui-detail-pages-for-a-package-a.md) idea, draft: anfs-ui: detail pages for a package, a container, a machine, an event (with breadcrumbs)
 - [anfs-zj4i](../items/anfs-zj4i-reports-and-hosts-in-the-ui-the-first.md) idea, draft: Reports and hosts in the ui: the first operational views
 - [anfs-2ywq](../items/anfs-2ywq-ui-dashboard-create-a-space-add-skills.md) plan, draft: ui dashboard: create a space, add skills, see the agents working
+- [anfs-rrmp](../items/anfs-rrmp-skills-search-in-the-ui-skills-sh-s.md) idea, draft: Skills search in the ui: skills.sh's registry as a searchable list, installed through psm
 - [anfs-l9ep](../items/anfs-l9ep-ui-in-core.md) plan, done: ui-in-core — log
 - [anfs-tz42](../items/anfs-tz42-rpc.md) plan, done: `anfs rpc`: the toolkit's API as a filter
 - [anfs-smnb](../items/anfs-smnb-socket.md) plan, done: The socket: `anfs rpc` reachable from containers, and pcm's grant
