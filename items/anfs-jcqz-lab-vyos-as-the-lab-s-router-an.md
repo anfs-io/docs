@@ -3,10 +3,11 @@ type: item
 id: anfs-jcqz
 title: "Lab: VyOS as the lab's router (an automated install, cim's vyos kind)"
 kind: plan
-state: ready
+state: dropped
 unit: machine-images
 after: [anfs-xd44]
 created: 2026-12-17
+closed: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T19:54:54+08:00"}
 ---
 
@@ -46,6 +47,10 @@ terms read). As a pmm image definition (`stack/vyos`) if the build fits pmm's sh
 rebuilt like any image; the qcow2 is what cim's vyos kind imports into Proxmox.
 
 ## Log
+
+### 2026-12-17
+
+- state: ready → dropped (claude-code)
 
 - 2026-12-17, node2 probe (vyos-build rolling @ bf73ac8): only `rolling` is public and
   maintained; LTS sources and packages are subscribers' ("Starting with VyOS 1.4, only source code

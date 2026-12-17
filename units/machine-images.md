@@ -90,7 +90,6 @@ image directory; 02 does the layout, 03 the dispatch.
 - [anfs-cbec](../items/anfs-cbec-pmm-optional.md) plan, ready: pmm is not part of the default install
 - [anfs-470l](../items/anfs-470l-app-host-a-debian-13-child-with-docker.md) task, ready: app-host: a debian-13 child with Docker Engine for Kamal
 - [anfs-fv7k](../items/anfs-fv7k-stack-router-a-pmm-image-from-debian-13.md) task, ready: stack/router: a pmm image from debian-13 (nftables, keepalived, FRR), exported qcow2
-- [anfs-jcqz](../items/anfs-jcqz-lab-vyos-as-the-lab-s-router-an.md) plan, ready: Lab: VyOS as the lab's router (an automated install, cim's vyos kind)
 - [anfs-ug4q](../items/anfs-ug4q-lab-a-truenas-scale-vm-as-the-lab-s-nas.md) plan, ready: Lab: a TrueNAS SCALE VM as the lab's NAS (shared storage for migration)
 - [anfs-wvhe](../items/anfs-wvhe-pmm-drive-an-interactive-installer-keys.md) plan, ready: pmm: drive an interactive installer (keys plus screen/serial matching)
 - [anfs-067x](../items/anfs-067x-pmm-image-export-push-of-an-installer.md) idea, draft: pmm image export/push of an installer image: its install state and the ssh key
@@ -114,4 +113,5 @@ image directory; 02 does the layout, 03 the dispatch.
 - [anfs-fxou](../items/anfs-fxou-catalog-vocabulary-c-images-promoted-to.md) plan, done: Catalog vocabulary (c): images promoted to a top-level images/ kind
 - [anfs-j00a](../items/anfs-j00a-stack-pmm-installers-with-the-truenas.md) task, done: stack/pmm-installers with the truenas kind; stack/truenas image (27.0.x)
 - [anfs-f2jt](../items/anfs-f2jt-pmm-out-of-the-default-install-pcm-stays.md) task, dropped: pmm out of the default install (pcm stays, for the dashboard)
+- [anfs-jcqz](../items/anfs-jcqz-lab-vyos-as-the-lab-s-router-an.md) plan, dropped: Lab: VyOS as the lab's router (an automated install, cim's vyos kind)
 <!-- /chorus:items -->
