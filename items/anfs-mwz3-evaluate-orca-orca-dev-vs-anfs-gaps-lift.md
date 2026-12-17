@@ -5,14 +5,14 @@ title: "Evaluate: Orca (orca.dev) vs anfs (gaps, lift, incorporate)"
 kind: plan
 state: draft
 unit: chorus
-needs: person
+needs: 
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T17:52:38+08:00"}
 ---
 
 # Evaluate: Orca (orca.dev) vs anfs (gaps, lift, incorporate)
 
-**Needs the person:** 
+**Was needed from the person (decided below):** 
 ## Spec
 
 The person, 2026-12-17: review orca.dev and compare it to anfs: the gaps, what we can lift, and
@@ -87,7 +87,7 @@ subscriptions and OAuth usage polling (*unsure*); telemetry and Full access on b
 paired phone gets files and terminal input on every host it reaches; churn (22.7k commits a
 quarter, commands retired within months); one startup behind the cloud parts.
 
-**Needs the person:**
+**Was needed from the person (decided below):**
 
 1. **Position**: Orca is a front end anfs can host, like Firstmate (orchestrators-eval), not a
    part of anfs; nothing of it is adopted into core. Recommendation: yes.
@@ -120,3 +120,5 @@ needs Orca Cloud; re-read before anfs-m2a6 S2 and anfs-xfuc are designed."
 Read 2026-12-17; the research's list in full: https://orca.dev,
 https://github.com/stablyai/orca (README, LICENSE, `cloud/`, docs sources under
 `docs/site/content/docs/`), GitHub's API for `stablyai/orca`.
+
+**Decided:** the person, 2026-12-17: all six recommendations accepted.
