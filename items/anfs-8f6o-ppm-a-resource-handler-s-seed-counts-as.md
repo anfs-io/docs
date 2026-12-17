@@ -4,7 +4,7 @@ id: anfs-8f6o
 title: "ppm: a resource handler's seed counts as installed"
 kind: idea
 state: draft
-unit: resources
+unit: catalog
 tags: [toolkit]
 created: 2026-12-14
 ---

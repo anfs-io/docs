@@ -20,7 +20,7 @@ The third of the pmm plans (`../units/machines.md`, decided 2026-12-15). Draft; 
 - `anfs-dk9y-cli-open.md`, "Decided (the person, 2026-12-15)".
 - `anfs-g85i-review.md`, §4 ("unused features") and decision 5 (drop them before
   pmm adds a stanza).
-- `../units/resources.md`, the scope rule (2026-12-14): `space.yml` and `stack.yml` reference, never
+- `../units/catalog.md`, the scope rule (2026-12-14): `space.yml` and `stack.yml` reference, never
   define.
 - core `lib/pcm/provision.sh`, `deps.sh` (the hook), `lib/pmm/project.sh` (`pmm init`), wsm's bin.
 

@@ -4,7 +4,7 @@ id: anfs-6jk9
 title: "Skills: live source skills, npx for the rest"
 kind: plan
 state: done
-unit: resources
+unit: catalog
 aka: [resources/03]
 created: 2026-12-14
 objective: "One model for skills: a source's skills are live links, everything else is npx, and whoever asks for a skill sets its scope; psm records every install"
@@ -13,7 +13,7 @@ v1_status: "done"
 
 # 03 — Skills: live source skills, npx for the rest
 
-Decided with the person on 2026-12-14 (`../units/resources.md`, "Decided"). Today's behaviour is in
+Decided with the person on 2026-12-14 (`../units/catalog.md`, "Decided"). Today's behaviour is in
 `anfs-3yf4-inventory.inventory.md` §4 and §5.
 
 ## The model
@@ -83,7 +83,7 @@ install and links it: the one step from "use it" to "change it".
 
 ## Settled for this plan (2026-12-14, by the scope rule; the person may override)
 
-- **The person's list is a stack's `skills:`** (user scope is a stack's: `../units/resources.md`,
+- **The person's list is a stack's `skills:`** (user scope is a stack's: `../units/catalog.md`,
   "the scope rule"); no new file. `psm add` by hand is this host's, recorded only in psm's record.
 - **A space's skill links are ignored through `.git/info/exclude`**, which changes no tracked file.
 - **Package-attached skills are not built here** (step 5 waits for the person); `psm install

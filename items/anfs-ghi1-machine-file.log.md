@@ -37,7 +37,7 @@ networks on libvirt have run only against the stubs.
   one (`mach_rename`: directories, tart VM and its snapshots, libvirt reservations, record) and
   refuses a running one with `pmm down <old>` as next. A moved project's `up` takes its machines
   back (rewrites the record's `file:`).
-- **Networks out of sources** (units/resources.md, decided 2026-12-15): `machines/networks/` and
+- **Networks out of sources** (units/catalog.md, decided 2026-12-15): `machines/networks/` and
   `load_networks` are gone; a host's networks are `~/.config/pmm/networks.yml`
   (`PMM_NETWORKS_FILE`, listed as `local/<name>`) or `pmm network create`; `pmm network install
   source/` is refused with why. A `pmm.yml`'s `networks:` are the project's own, made as

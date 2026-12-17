@@ -21,7 +21,7 @@ open points; the full spec is written when 06 is done.
 - `anfs-ydvw-review.md`, questions 2, 3 and 8 (a Compose-shaped `pmm.yml`; shares at guest
   paths; catalog vs file, `extends:` later).
 - `anfs-dk9y-cli-open.md`, "Decided": `init` for both, pcm's project files, `-a`.
-- `../units/resources.md`, "Decided (2026-12-15)": networks leave sources; a `pmm.yml`'s `networks:`
+- `../units/catalog.md`, "Decided (2026-12-15)": networks leave sources; a `pmm.yml`'s `networks:`
   follow Compose.
 - core AGENTS.md, pmm's "Projects: a pmm.yml" and "Networks (Linux)"; `lib/pmm/project.sh`,
   `lib/pmm/network.sh`; pcm's `lib/pcm/sources.sh`, `compose.sh`.

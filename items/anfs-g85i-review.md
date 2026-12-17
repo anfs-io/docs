@@ -19,7 +19,7 @@ were meant to work beyond `space.yml` being a link from the source. Skills now l
 meant to link a `fnox.toml` into a space for credentials, and they're unsure whether that causes git
 conflicts.
 
-Read for this review: the unit and plans 01–05, `units/resources.md` (the scope rule),
+Read for this review: the unit and plans 01–05, `units/catalog.md` (the scope rule),
 `items/anfs-6jk9-skills.md{plan,log}.md`, `units/vsm.md`, `units/secrets.md`, inventory §5, core
 `packages/wsm` (wsm 3,625 lines, at core `7d58e0c`), core AGENTS.md "wsm: spaces", stack/fnox's
 AGENTS.md, and stack/vsm. On this Mac, read-only: `wsm list --json`, `~/spaces/*`, the sources'

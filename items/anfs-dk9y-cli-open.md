@@ -35,4 +35,4 @@ From `03-cli-parity`'s review with the person (2026-12-14). Each needs a decisio
   works on it; the project's name is its directory's (Compose's); instances `<project>/<name>`;
   `pcm init` writes a starter; `-a` widens `list`/`ps` to everything, as pmm's. Sources'
   containers stay the catalog. Any Compose project is a pcm project.
-- `network`: pmm only (networks: `units/resources.md`, decided 2026-12-15).
+- `network`: pmm only (networks: `units/catalog.md`, decided 2026-12-15).

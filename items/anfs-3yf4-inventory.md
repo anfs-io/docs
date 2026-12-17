@@ -4,10 +4,10 @@ id: anfs-3yf4
 title: "inventory"
 kind: plan
 state: done
-unit: resources
+unit: catalog
 aka: [resources/01]
 created: 2026-12-13
-objective: "The facts, per tool, of where its definitions come from and how they resolve, to decide units/resources.md's test and rule against"
+objective: "The facts, per tool, of where its definitions come from and how they resolve, to decide units/catalog.md's test and rule against"
 v1_status: "done 2026-12-13"
 ---
 
@@ -25,5 +25,5 @@ definitions or catalogs: vsm, ovm, cim, chorus, tsm, ventoy, and any other found
   - what it records as installed (state) and where; what is the person's settings (config);
   - whether anything names it from elsewhere (depends, stacks, from:, extends:, other tools);
   - whether layering across sources is implemented and used.
-- the four-part test from units/resources.md applied as facts (yes/no with the evidence).
+- the four-part test from units/catalog.md applied as facts (yes/no with the evidence).
 - where the same idea is done differently in two tools (lists, local sources, remote origins).

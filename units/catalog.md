@@ -1,12 +1,14 @@
 ---
 type: unit
-id: resources
+id: catalog
 objective: "A clear rule for what an anfs source holds as a kind of definition in the catalog, and where every tool's definitions come from, so no tool has a split brain (sources vs its own local dir vs an outside registry)"
 state: active
 v1_status: "review, started 2026-12-13 with the person; before machines/03-06"
 ---
 
-# resources
+# catalog
+
+(This unit was `resources` until 2026-12-17: renamed by the person, since `resources` now names the Terraform/Pulumi kind.)
 
 The catalog: what sources hold, and the words for it. Since 2026-12-17 (D1 below) *the catalog*
 is everything installable, merged across sources by priority; a *definition* is one item in it;

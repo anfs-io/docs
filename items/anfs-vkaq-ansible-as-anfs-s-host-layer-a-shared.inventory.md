@@ -12,12 +12,12 @@ item's docs commits (what is left is history or quotes code). Code: read only, `
 | definition(s) | 24 (5) | 67 (16) | 56 (24) | 200 (56) | 20 (5) | 0 (0) | 1 (1) | 1 (1) | 0 (0) | 7 (1) |
 | kind(s) (prose; `kind:` front matter excluded) | 22 (7) | 73 (17) | 114 (46) | 303 (85) | 45 (11) | 0 (0) | 0 (0) | 2 (2) | 3 (2) | 3 (1) |
 | source(s) | 105 (9) | 367 (37) | 674 (124) | 2132 (246) | 122 (20) | 7 (1) | 4 (1) | 23 (4) | 19 (4) | 37 (1) |
-| units/resources.md / plan resources/NN | 0 (0) | 4 (3) | 7 (6) | 16 (9) | 0 (0) | 0 (0) | 0 (0) | 0 (0) | 0 (0) | 17 (1) |
+| units/catalog.md / plan resources/NN | 0 (0) | 4 (3) | 7 (6) | 16 (9) | 0 (0) | 0 (0) | 0 (0) | 0 (0) | 0 (0) | 17 (1) |
 | machines/images | 1 (1) | 25 (6) | 13 (10) | 45 (13) | 0 (0) | 0 (0) | 0 (0) | 0 (0) | 0 (0) | 0 (0) |
 
 **Renamed** (commit 818760b): 30 lines rewritten in 10 files, 13 files touched with the notes: `units/stacks.md` (11: objective, intro,
 "Keys are the kinds", the stack as anfs's own kind, the record), `units/cli.md` (2: `anfs <kind>`),
-`units/dev-source.md` (2), `units/linker.md` (2), `units/profiles.md` (1), `units/resources.md`
+`units/dev-source.md` (2), `units/linker.md` (2), `units/profiles.md` (1), `units/catalog.md`
 (objective, intro, D1), `COMMANDS.md` (3, the ISO line now "entries"), `ROADMAP-apps.md` (2),
 `units/machine-images.readme.md` (1, ISO entries). **Notes added** where the old word or an old
 decision matters: `units/stacks.md`, `units/ovm.md`, `units/machine-images.md` (images under
@@ -28,11 +28,11 @@ decision matters: `units/stacks.md`, `units/ovm.md`, `units/machine-images.md` (
 
 - Done and dropped items, their logs, `MIGRATION.md`, `reports/`, `notes/` (ppm's meaning (2) in
   `notes/dev-debug.md`; anfs-dev's hooks' "resource" in `notes/dev-speed/*`).
-- Dated decisions and plan tables: `units/resources.md`'s "Decided (2026-12-13/14/15)" and its
+- Dated decisions and plan tables: `units/catalog.md`'s "Decided (2026-12-13/14/15)" and its
   recommendations, `units/stacks.md`'s plan 03 row, `units/ovm.md` ("vault-as-resource"),
   `units/wsm-spaces.md:19`, ROADMAP.md's done lines (130, 204, 339-341).
 - Quotes of core AGENTS.md: ROADMAP.md:300 ("first column the resource"), changed with slice (a).
-- "the resources review", "a resources plan", `units/resources.md`: the unit's name (12 files
+- "the resources review", "a resources plan", `units/catalog.md`: the unit's name (12 files
   link it), until the unit is renamed (Needs the person 4).
 - Open items (25 files, 51 matches): specs in flight, left to their owners; ppm's meaning (2) in
   anfs-8uxg, anfs-8f6o (slice (b) renames them); umbrella in anfs-6iad, anfs-xkgt, anfs-ys52,

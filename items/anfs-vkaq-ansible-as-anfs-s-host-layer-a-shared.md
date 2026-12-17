@@ -2,10 +2,10 @@
 type: item
 id: anfs-vkaq
 title: "anfs's catalog: sources, definitions and kinds, once and for all"
-needs: person
+needs: 
 kind: plan
 state: draft
-unit: resources
+unit: catalog
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T17:17:45+08:00"}
 ---
@@ -39,7 +39,7 @@ roles over stack's); testing roles (molecule? pmm boxes); what stays a shell ste
 ### 2026-12-17: the catalog's vocabulary (decided by the person)
 
 **Decided:** sources hold definitions of kinds; merged across sources they are the catalog.
-Recorded as the unit's [D1](../units/resources.md#d1-the-catalogs-vocabulary-sources-the-catalog-definitions-kinds).
+Recorded as the unit's [D1](../units/catalog.md#d1-the-catalogs-vocabulary-sources-the-catalog-definitions-kinds).
 
 | Word | Means | Example | Replaces |
 | --- | --- | --- | --- |
@@ -120,7 +120,7 @@ later slice is written in the new words):
   shell step.
 - anfs-6iad (rename the `stack` source, "`stack/` and `stacks/` read alike") is unchanged.
 
-**Needs the person:**
+**Was needed from the person (decided below):**
 
 1. **ppm's name for a declared resource.** Recommend **extension keys**: a package.yml key that
    an extension (a package's `~/.local/lib/ppm.d/<package>/`, already called its extension
@@ -134,7 +134,7 @@ later slice is written in the new words):
    `pdm` a placeholder), its `targets/` and `deployments/` folded into `resources/` in (e); cim's
    tofu moves to it later. Until then the kind is a placeholder, and no source has one.
 4. **Rename the unit `resources` to `catalog`.** chorus has no unit rename. Recommend yes, by hand
-   in one commit (`git mv units/resources.md units/catalog.md`, `chorus set <id> unit catalog` on
+   in one commit (`git mv units/catalog.md units/catalog.md`, `chorus set <id> unit catalog` on
    its 11 items, the 12 files that link it), after (a): `resources` will name a kind. Or an idea for
    `chorus units mv` first, if renames will recur.
 5. **The ISO catalog's name.** `iso catalog ls|show|add|rm|update` and `anfs_iso_catalog*`
@@ -158,3 +158,12 @@ Found by the inventory: no package.yml in core, stack or anfs-dev uses a declare
 - `iso catalog` is renamed `iso entry` (the old name an alias for one release).
 - Open still: ppm's declared-resource keys (explained to the person; rename or remove), and the
   unit rename resources → catalog.
+
+**Decided:** the person, 2026-12-17 (the last open questions):
+- ppm's declared-resource keys are **removed**, not renamed: no package uses the pattern any more
+  (anfs-d0jy becomes the removal; `meta:` stays for metadata other tools read).
+- **No top-level `anfs role` / `anfs resource` commands**: roles and resources are handled as
+  sub-commands of the tools that apply them (pmm, cim for roles; ctm, a Cloudflare tool for
+  resources), as `wsm skill install` and `wsm repo ls` are wsm's; how the shared lookup is
+  factored (a `lib/anfs/` library) is slice (d)/(e)'s design.
+- The unit `resources` is renamed **catalog** (done: units/catalog.md, its items' `unit:`).

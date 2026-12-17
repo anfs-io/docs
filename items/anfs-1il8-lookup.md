@@ -14,7 +14,7 @@ v1_status: "done"
 # 06 — One lookup library
 
 The first of the pmm plans (`../units/machines.md`, decided 2026-12-15); the resources review's
-recommendation 4, decided the same day (`../units/resources.md`).
+recommendation 4, decided the same day (`../units/catalog.md`).
 
 ## Context — read these first
 

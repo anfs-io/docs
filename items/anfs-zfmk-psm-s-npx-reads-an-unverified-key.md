@@ -4,7 +4,7 @@ id: anfs-zfmk
 title: "psm's npx `version` reads an unverified key"
 kind: idea
 state: draft
-unit: resources
+unit: catalog
 tags: [toolkit]
 created: 2026-12-14
 ---

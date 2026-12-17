@@ -4,7 +4,7 @@ id: anfs-aw87
 title: "GIT_TERMINAL_PROMPT=0 on source clone and update"
 kind: bug
 state: ready
-unit: resources
+unit: catalog
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T16:49:50+08:00"}
 ---
