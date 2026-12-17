@@ -44,3 +44,7 @@ cim, ctm and VM migrations.
 
 When the installer can be driven (anfs-wvhe), the machine becomes an image (`stack/truenas`)
 built like any other, and step 3's hand install goes away.
+
+**Step 4 is cim's** (the person, 2026-12-17; anfs-xd44): the pool, datasets and shares come from
+cim's cluster.yml `storage:` (what its header already plans), applied by `cim cluster apply`
+through TrueNAS's API, not by an agent's calls.
