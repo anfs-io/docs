@@ -77,4 +77,5 @@ rjayroach/claude onto it), `02-opencode-pi`. Then chorus/07 is a drop-in file.
 - [anfs-d96y](../items/anfs-d96y-a-dangling.md) idea, draft: A dangling `~/.agents/skills/hello`
 - [anfs-x0p2](../items/anfs-x0p2-claude-code-s-claude-ai-synced-skills.md) idea, draft: Claude Code's claude.ai-synced skills land in the shared `~/.agents/skills`
 - [anfs-xbpk](../items/anfs-xbpk-ux-ui-skills-for-agents-ux-design-and.md) task, done: UX/UI skills for agents: ux-design and ruby-ui in stack
+- [anfs-mwjl](../items/anfs-mwjl-a-project-eval-skill-review-a-project-x.md) task, done: A project-eval skill: review a project X and compare it to ours, one consistent shape
 <!-- /chorus:items -->
