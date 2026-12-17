@@ -32,3 +32,15 @@ VyOS runs as VMs on the cluster's members (`kinds/vyos/*.tf`, `image: {file_id:
 a VyOS qcow2 cim can import (built how: see the install note above; a pmm image exported is one
 route), cim's vyos kind applied on rws-lab (`cim network plan/apply/verify`), and the lab's
 networks routed through it. Revise "Where" above to match, or argue for the pmm machine.
+
+**The image (the person, 2026-12-17):** VyOS's source is open (GPL, github.com/vyos), but the
+stable LTS images are for subscribers; the free downloads are the rolling nightlies and VyOS
+Stream. So the lab builds its own from source: `vyos-build` (its own build container,
+privileged: loop devices, chroot), `build-vyos-image` with a flavor that gives a qcow2 if one
+does (else the ISO to a qcow2 through a pmm image or vyos-vm-images). Built on node2 (amd64,
+Linux, where the lab's images are built), after TrueNAS. To check before building: the branch
+(the current LTS line vs current/rolling), the qcow2 route, cloud-init support (so pmm and cim
+treat it like a cloud image), and VyOS's trademark/redistribution terms for a self-built image
+(private use in the lab is fine as far as known; RWS production use and any sharing need the
+terms read). As a pmm image definition (`stack/vyos`) if the build fits pmm's shape, so it is
+rebuilt like any image; the qcow2 is what cim's vyos kind imports into Proxmox.
