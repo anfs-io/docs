@@ -59,7 +59,7 @@ Multi-machine projects, shared L2 networks with fixed addresses (Linux) and per-
 `provision:` steps exist already: three pmm machines on one `isolated` or `nat` network share a
 libvirt bridge, which is all corosync (kronosnet, unicast) needs.
 
-**Needs the person:**
+**Decided:** (the person, 2026-12-17: yes to all seven; see the log)
 
 1. The lab host: which amd64 machine (about 32 GB, SSD, Debian 13), and may it run nested KVM
    (`/sys/module/kvm_intel/parameters/nested` = Y) and libvirt (core/pmm-network) while it is on
