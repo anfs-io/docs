@@ -5,6 +5,7 @@ title: "Zero to hero 6: Proxmox VE installed over PXE, unattended"
 kind: task
 state: draft
 unit: machine-images
+after: [anfs-8wr6]
 tags: [deferred, zero-to-hero]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T19:54:57+08:00"}
