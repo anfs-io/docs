@@ -3,11 +3,12 @@ type: item
 id: anfs-j00a
 title: "stack/pmm-installers with the truenas kind; stack/truenas image (27.0.x)"
 kind: task
-state: ready
+state: done
 unit: machine-images
 priority: 1
 after: [anfs-3oay]
 created: 2026-12-17
+closed: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T20:12:42+08:00"}
 ---
 
@@ -29,6 +30,7 @@ declared dependency. An ISO entry for TrueNAS 27.0.1 (sha256 in anfs-ug4q's log)
 
 ### 2026-12-17
 
+- state: ready → done (claude-code)
 - Built (claude-code), stack@dcb452c on main, not pushed. `packages/pmm-installers` 0.1.0
   (`depends: [pmm, python]`): `~/.config/pmm/installers/truenas` (bash: check, fingerprint = itself
   and the client, run) and `~/.local/lib/pmm.d/pmm-installers/truenas.py`, python3's standard
@@ -50,3 +52,8 @@ declared dependency. An ISO entry for TrueNAS 27.0.1 (sha256 in anfs-ug4q's log)
 - Differs from node2's hand install: set_pmbr is true under SeaBIOS (node2 used false; both should
   boot). DHCP is configured on the build's interface names: a machine whose nics come up under
   other names may need its network set (README).
+- 2026-12-17, node2: PASS. `pmm image build -v --test truenas` (core 9a924c3 pmm 0.17.0, stack
+  dcb452c pmm-installers 0.1.0): the QMP hostfwd_add forward worked (8080 at 127.0.0.1:2822), API
+  up in 30 s, adopt/authenticate, install (vda, set_pmbr true under BIOS, DHCP) in 77 s, installed
+  in 109 s; test.sh on the host against the -snapshot boot: /api/versions after 50 s, /ui/ 200;
+  163 s in all. Image bfe53c216b1aa69b.qcow2, 4.4 G (not sparsified: a note). Password file 0600.
