@@ -3,9 +3,10 @@ type: item
 id: anfs-fv7k
 title: "stack/router: a pmm image from debian-13 (nftables, keepalived, FRR), exported qcow2"
 kind: task
-state: ready
+state: done
 unit: machine-images
 created: 2026-12-17
+closed: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T20:45:20+08:00"}
 ---
 
@@ -19,6 +20,7 @@ recommendations, 2026-12-17: the design and research are there. Router legs come
 
 ### 2026-12-17
 
+- state: ready → done (claude-code)
 stack@1500802: `images/router` (`from: debian-13`), the static part. `pmm image validate router`
 passes (0 errors, 0 warnings); not built or booted here: node2 builds it (`pmm image build --test
 router`, then `pmm image export -c router`).

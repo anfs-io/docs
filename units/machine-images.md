@@ -92,7 +92,6 @@ image directory; 02 does the layout, 03 the dispatch.
 - [anfs-470l](../items/anfs-470l-app-host-a-debian-13-child-with-docker.md) task, ready: app-host: a debian-13 child with Docker Engine for Kamal
 - [anfs-74nh](../items/anfs-74nh-pmm-a-project-s-snapshot-snapshot-create.md) plan, ready: pmm: a project's snapshot (snapshot create --all, reset --all) (G4)
 - [anfs-dre3](../items/anfs-dre3-cim-yq-prints-default-output-is-now-auto.md) task, ready: cim: yq prints 'default output is now auto' 4x per run; pass -oy
-- [anfs-fv7k](../items/anfs-fv7k-stack-router-a-pmm-image-from-debian-13.md) task, ready: stack/router: a pmm image from debian-13 (nftables, keepalived, FRR), exported qcow2
 - [anfs-iar5](../items/anfs-iar5-cim-lab-create-restore-up-down-reset.md) plan, ready: cim lab: create, restore, up, down, reset, verify, status; lab.yml (G1)
 - [anfs-irvx](../items/anfs-irvx-cim-backplane-no-host-wide-unprivileged.md) task, ready: cim backplane: no host-wide unprivileged_port_start=53; give the service its ports
 - [anfs-j0v8](../items/anfs-j0v8-recreate-node2-s-proxmox-lab-from-a-bare.md) plan, ready: cim lab: a lab is a cim site on virtual metal, restored from its git repo on a bare amd64 box
@@ -119,6 +118,7 @@ image directory; 02 does the layout, 03 the dispatch.
 - [anfs-ygzm](../items/anfs-ygzm-provisioners.md) plan, done: Provisioners
 - [anfs-j98f](../items/anfs-j98f-iso-commands.md) plan, done: One `iso` command group
 - [anfs-3oay](../items/anfs-3oay-pmm-installer-kinds-the-seam-the-serial.md) plan, done: pmm installer kinds: the seam, the serial console socket, validate
+- [anfs-fv7k](../items/anfs-fv7k-stack-router-a-pmm-image-from-debian-13.md) task, done: stack/router: a pmm image from debian-13 (nftables, keepalived, FRR), exported qcow2
 - [anfs-fxou](../items/anfs-fxou-catalog-vocabulary-c-images-promoted-to.md) plan, done: Catalog vocabulary (c): images promoted to a top-level images/ kind
 - [anfs-j00a](../items/anfs-j00a-stack-pmm-installers-with-the-truenas.md) task, done: stack/pmm-installers with the truenas kind; stack/truenas image (27.0.x)
 - [anfs-f2jt](../items/anfs-f2jt-pmm-out-of-the-default-install-pcm-stays.md) task, dropped: pmm out of the default install (pcm stays, for the dashboard)
