@@ -5,6 +5,7 @@ title: "ctm slice 6: the ui plugin, a POC (meta.rpc, operator's ui, --tenant)"
 kind: plan
 state: draft
 unit: deploy
+after: [anfs-80xr]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T20:43:01+08:00"}
 ---
