@@ -92,3 +92,41 @@ pdm, a PVE host image, rehearsal in VMs).
 
 **8 Updates: yes**, every layer, cim running the rolling node updates (guests off, update,
 reboot, quorum checked, next); the lab rehearses them first.
+
+## Log
+
+### 2026-12-17
+
+- Round 2's storage in cim 0.7.0 (stack@484a0cb, stack@10b1132; on main, not pushed). Tests:
+  tests/cim.bats in cim's Linux bench 142/142 (4 skip: no venv there, anfs-gmomz); the plays'
+  syntax and an end-to-end run against fake pvesh/pvesm and a fake TrueNAS by hand with
+  ansible-core 2.22. Not yet run on node2.
+  - **Replication and HA** are the cluster layer's: cluster.yml `replication: {schedule: "*/5",
+    rate: <MB/s>, guests: [tag:cim, tag:ctm]}` and `ha: true`. **Decided:** a guest is marked by
+    its tags: by default every guest cim or ctm makes (cim tags each VM `cim`), `all`, VM IDs or
+    names too; a guest tagged `cim-local` never is. Each is replicated to every other member (one
+    pvesr job per target), HA for every replicated guest (ha needs replication: local ZFS). No HA
+    group (PVE 9 replaced groups with rules). Only what carries the comment `cim` is changed or
+    removed. Shown in `cim cluster plan`, checked by `cim cluster verify` (jobs not failing, HA
+    quorate, a manager active).
+  - **TrueNAS is a service**, services.yml `kind: truenas` (not cluster.yml `storage:` as anfs-ug4q
+    step 4 said): adopt by address and `admin.password_file`, then an API key in the site's state
+    (0600, the certificate pinned), the storage port, pool, datasets and NFS shares `backups` and
+    `iso` (storage network only), NFS bound to the storage address, and the shares as Proxmox NFS
+    storage `nas-backups` (backup) and `nas-iso` (iso). JSON-RPC over `wss://<address>/api/current`
+    (27.0's documented methods; stdlib Python). A kind may now be a playbook (`playbook.yml`).
+    The services stand on the cluster when network.yml declares nothing.
+  - **Memory:** pve1-3 at 7G each (21G) plus TrueNAS's 8G is 29G on node2's 27G: lower each pve
+    node to 5G (15G + 8G = 23G), or stop something while the NAS runs. The person's call; nothing
+    in code decides it.
+  - Gaps filed: anfs-trf70 (vyos's disks default to local-lvm), anfs-vmjje (a guest made above the
+    cluster is replicated at the next cluster apply), anfs-e4a89 (the NAS an unknown device),
+    anfs-omde1 (tool check, pre-existing), anfs-gmomz (the bench has no venv).
+  - node2's steps: in `~/lab/truenas/pmm.yml`, the NAS on the lab's networks instead of the
+    user-mode one: `networks: {mgmt: {ipv4_address: 10.40.0.20}, ring: {ipv4_address:
+    10.41.0.20}}` on the machine and `networks: {mgmt: {external: true, name: pve_mgmt}, ring:
+    {external: true, name: pve_ring}}` at the top (the pve project's, `pmm network list`), its
+    pool disks `disks: [{name: tank1, size: 64G}, {name: tank2, size: 64G}]`, memory 8G; pve1-3
+    `memory: 5G` in `~/lab/pve/pmm.yml`, each node down and up in turn. Then cluster.yml
+    `replication: {schedule: "*/5"}`, `ha: true`; services.yml's `nas` (kinds/truenas/README.md);
+    `cim cluster plan`, `apply`, `verify`; `cim service plan nas`, `apply nas`, `verify nas`.
