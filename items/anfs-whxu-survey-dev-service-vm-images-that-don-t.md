@@ -77,3 +77,18 @@ libvirt bridge, which is all corosync (kronosnet, unicast) needs.
 6. File P1-P3 as items now (P4, P5 as ideas)? Recommend yes: P1 and P3 under the plan that builds
    pve-9, P2 before Ceph.
 7. ci-runner: wait for anfs-tt0e's question 1 (what GitLab is for)? Recommend wait.
+- 2026-12-17: **the lab hosts are Ryzen 7 boxes** (the person; not reachable yet). Every Ryzen has
+  AMD-V (SVM) and KVM's nested virtualization for AMD is on by default; the usual catch is SVM
+  disabled in the BIOS. **Before building the lab, run on the chosen box:**
+
+  ```bash
+  lscpu | grep -i virtualization                  # want: AMD-V
+  grep -c svm /proc/cpuinfo                       # want: > 0 (0 = SVM off in the BIOS)
+  cat /sys/module/kvm_amd/parameters/nested       # want: 1 or Y
+  ls -l /dev/kvm                                  # want: present
+  ```
+
+  If the `svm` count is 0: enable **SVM Mode** in the BIOS (usually Advanced → CPU
+  Configuration). If `nested` is 0: `echo 'options kvm_amd nested=1' | sudo tee
+  /etc/modprobe.d/kvm.conf`, then reboot (or reload kvm_amd with no VMs running). The Proxmox VMs
+  also need the host CPU passed through (QEMU `-cpu host`): proposed pmm addition P1.
