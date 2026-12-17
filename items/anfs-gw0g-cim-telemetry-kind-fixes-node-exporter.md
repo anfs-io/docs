@@ -100,3 +100,22 @@ answers are there.
     gateway (`<dns enable='no'/>`); not done here.
 
 - 2026-12-18, node2: 0.8.1 failed on two things, fixed in 0.8.2 (stack c054257): resolvers' assert rendered `lnk_target` on a plain resolv.conf (ansible renders fail_msg even when the assert passes); host verify required journal-upload active, which it cannot be until the telemetry service (applied after hosts) listens off loopback: now a warning, the service's verify proves logs arrive.
+
+- 2026-12-18, cim 0.8.4, stack@23fdd73 (on main, not pushed): three bugs from node2's PVE 9 run.
+  - The matcher is `cim-events-all` (PVE keeps endpoints and matchers in one namespace: 400 on
+    `cim-events`), still to the `cim-events` webhook; node2's leftover webhook with no matcher
+    plans as one `+` line, the matcher alone.
+  - The metric server's create failed PVE's connection test (rc 111) before the services layer
+    starts the collector. Checked in pve-manager: `PVE/Status/OpenTelemetry.pm` overrides
+    `test_connection` without `Plugin.pm`'s `return if $cfg->{disable}`, and the API calls it on
+    create and set, so `--disable 1` does not skip it. Instead: `wait_for` from the node (3 s),
+    and while the collector does not answer the server is neither made nor set, a note (not a
+    problem; verify passes), and the next `cim cluster apply` makes it.
+  - verify.yml's replication/HA `when:` is `(… | default(false)) is truthy` on both (replication
+    is a dict); guests_verify.yml's uses are fine.
+  - Tests: tests/cim.bats 163/163 in cim's Linux bench (12 skip: no venv there); the real-play
+    tests (fake pvesh now has PVE's shared namespace and connection test) and the verify
+    conditional pass on macOS with ansible-core 2.22.
+  - node2: `anfs src update stack`; `cim cluster plan` (+ matcher cim-events-all, metric server a
+    note), `cim cluster apply`, then the services layer, then `cim cluster apply` again for the
+    metric server, `cim cluster verify`.
