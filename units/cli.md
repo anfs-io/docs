@@ -99,6 +99,7 @@ Order now: records (resources/05) lands; `03-help-and-color` (ppm first); `06-ux
 - [anfs-p295](../items/anfs-p295-ux-review.md) plan, ready: Review — cli/06: what a person sees
 - [anfs-avjd](../items/anfs-avjd-psm-install-without-y-says-only-failed.md) bug, ready: psm install without -y says only failed when it cannot prompt (r-20261025-1)
 - [anfs-zpbb](../items/anfs-zpbb-anfs-src-update-a-git-failure-doesn-t.md) bug, ready: anfs src update: a git failure doesn't name its source
+- [anfs-x5mg](../items/anfs-x5mg-anfs-work-new-takes-the-shared-anfs-lock.md) bug, ready: anfs work new takes the shared anfs_lock, not its own
 - [anfs-o1xj](../items/anfs-o1xj-the-tools-command-lines-alike-psm-groups.md) task, draft: The tools' command lines alike (psm groups, `wsm repo`, one list shape)
 - [anfs-05xr](../items/anfs-05xr-anfs-tool-check-s-detail-json-and-detail.md) idea, draft: anfs tool check's detail-json and detail-text always skip
 - [anfs-a173](../items/anfs-a173-stack-ventoy-bats-3-and-4-fail-on-main.md) idea, draft: stack ventoy.bats 3 and 4 fail on main

@@ -106,6 +106,7 @@ Later: the `stack` source is renamed, so `stack/...` and `stacks/` do not read a
 - [anfs-bmyo](../items/anfs-bmyo-path-set-outside-the-env-band-bash-lc.md) bug, ready: PATH set outside the env band: bash -lc has no solana, cargo-build-sbf or local gems
 - [anfs-geo0](../items/anfs-geo0-stack-solana-source-build-no-agave.md) bug, ready: stack/solana source build: no agave-install config.yml, so agave-install list fails
 - [anfs-pcvv](../items/anfs-pcvv-stack-txtx-the-linux-arm64-source-build.md) bug, ready: stack/txtx: the linux-arm64 source build fails on the supervisor_ui feature
+- [anfs-b142](../items/anfs-b142-anfs-implode-refuses-while-a-source.md) bug, ready: anfs implode refuses while a source clone is dirty or ahead
 - [anfs-6iad](../items/anfs-6iad-rename-the-source.md) idea, draft: Rename the `stack` source
 - [anfs-hoy9](../items/anfs-hoy9-stack-obsidian-sync-test-failed-once-in.md) bug, draft: stack obsidian `init.bats`' sync test failed once in a full ovm-02 run (passed alone and in two…
 - [anfs-zxqi](../items/anfs-zxqi-stack-op-is-stack-1password.md) idea, draft: stack/op is stack/1password

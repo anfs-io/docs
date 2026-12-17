@@ -4,7 +4,7 @@ id: anfs-gvlp
 title: "Run the ponytail-audit skill on core, then stack, from the anfs-dev space"
 kind: task
 state: draft
-needs: person
+needs: 
 repos: [anfs-dev]
 unit: audit
 created: 2026-12-17
@@ -97,3 +97,5 @@ per repo for what this pass did not read.
    line) into main, so the space declares what is installed; or drop it and `wsm skill remove`?
 2. Which of the seven proposed items to file (and at which priority)?
 3. Run it again per package on what was not read (wsm, psm, pmm, chorus lint, cim)?
+
+**Decided:** the person, 2026-12-17: merge the skills: branch; file all seven proposed items ( anfs-b142 anfs-x5mg anfs-aw87 anfs-7lsd anfs-g4nx anfs-dzje); re-run it package by package, core then stack (anfs-2ois).
