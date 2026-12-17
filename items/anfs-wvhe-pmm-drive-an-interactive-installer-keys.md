@@ -5,6 +5,7 @@ title: "pmm: drive an interactive installer (keys plus screen/serial matching)"
 kind: plan
 state: ready
 unit: machine-images
+priority: 1
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T19:37:55+08:00"}
 ---
