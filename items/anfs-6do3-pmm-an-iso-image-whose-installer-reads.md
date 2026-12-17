@@ -3,8 +3,8 @@ type: item
 id: anfs-6do3
 title: "pmm: an ISO image whose installer reads an answer file (Proxmox's auto-install)"
 kind: task
-state: ready
-needs: person
+state: done
+closed: 2026-12-17
 unit: machines
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T14:05:18+08:00"}
@@ -14,9 +14,19 @@ generated: {by: claude-code, at: "2026-12-17T14:05:18+08:00"}
 
 From anfs-whxu (the Proxmox lab, decided 2026-12-17): proposed pmm addition, see that item's research file for the detail.
 
-**Needs the person:** build and test it on the Ryzen box (the steps below), and report the points listed under "To check on the first real build".
+Was needed from the person: a build and test on the Ryzen box (node2). Done 2026-12-17, below.
 
 ## Log
+
+- 2026-12-17: first real build on node2 (Ryzen, Debian 13, kvm nested), four runs, four fixes:
+  prepare-iso wrote its temp files beside the read-only ISO (`--tmp`, core ec7a7db, pmm 0.16.1);
+  its output was captured as the ISO's path (to stderr, c58d266, 0.16.2); ssh sent the host's
+  locale and perl's warnings leaked into test.sh (LANG/LC_* unset, db7551b, 0.16.3); the guest
+  agent cannot run on a build or test boot (no channel: test.sh checks enabled, stack 3e9aec3).
+  Then PASS: build 33e76569bfe09f40, installed in 130 s, built in 251 s, test.sh 14/14, no locale
+  lines. Checked: DISK=vda, the locked root password (`!`), nested /dev/kvm in the guest, local
+  and local-zfs. Not covered by bats yet: the four fixes (a follow-up). Next: the 3-node lab
+  (anfs-whxu).
 
 ### 2026-12-17
 
