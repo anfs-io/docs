@@ -37,3 +37,12 @@ router`, then `pmm image export -c router`).
   only at the next boot (or name NICs in cloud-init's network-config by MAC); the members'
   `apt-daily-upgrade.timer` stagger is the kind's drop-in; the kind's nftables.conf replaces the
   image's whole, so it must keep ssh from the LAN.
+
+## Log: built and tested on node2 (2026-12-17)
+
+core 9a924c3, stack 6384579. `pmm image validate stack/router`: 0 errors, 0 warnings. `pmm image
+build stack/router --test`: 104 s wall (debian-13's base 62 s, the router 27 s); test 31 ok, 0
+failed (nftables 1.1.3, keepalived 2.3.3, FRR 10.3, dnsmasq 2.91 not enabled, wireguard-tools,
+conntrack; the sysctls; input and forward policy drop, ssh accepted; unattended-upgrades security
+only, no auto reboot). Exported: `router-amd64-171ab4a72356b26d.qcow2`, 1.6 GB, with its manifest,
+for cim's router kind (anfs-ak26). Memory stayed well under the limit (8 GB in use on node2).
