@@ -3,7 +3,7 @@ type: item
 id: anfs-7rg7
 title: "Lab stage 2: Ceph on the three Proxmox nodes (mons, OSDs, a pool, HA test)"
 kind: plan
-state: ready
+state: draft
 unit: machine-images
 after: [anfs-ug4q, anfs-xd44]
 tags: [deferred]
@@ -32,3 +32,9 @@ Parked by the person, 2026-12-17: "ceph" in the order (TrueNAS, then Ceph, then 
 corosync, the cluster's quorum layer, which rws-lab already runs on two links and cim's cluster
 layer takes over (anfs-xd44: links, qdevice). Ceph waits for RWS's spec (anfs-k1ur: Ceph or the
 NAS as guest storage).
+
+## Log
+
+### 2026-12-17
+
+- state: ready → draft (claude-code)
