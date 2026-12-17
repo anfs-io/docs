@@ -4,7 +4,7 @@ id: anfs-vkaq
 title: "Ansible as anfs's host layer: a shared collection, a pmm provisioner, cim on top"
 kind: plan
 state: draft
-unit: machines
+unit: resources
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T17:17:45+08:00"}
 ---

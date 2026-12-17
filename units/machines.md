@@ -111,7 +111,6 @@ project networks); cloud-init; agents driving machines; `space.yml` `containers:
 - [anfs-pib0](../items/anfs-pib0-an-image-per-stack-the-anfs-step-s-build.md) idea, draft: an image per stack: the anfs step's build key follows its packages, not every source's commit
 - [anfs-xvox](../items/anfs-xvox-dev-vms-that-know-the-project.md) idea, draft: Dev VMs that know the project: credentials carried in, tooling detected
 - [anfs-tm7e](../items/anfs-tm7e-a-pmm-machines-skill-define-and-run-vms.md) idea, draft: A pmm-machines skill: define and run VMs (pmm.yml), beside pmm-images
-- [anfs-vkaq](../items/anfs-vkaq-ansible-as-anfs-s-host-layer-a-shared.md) plan, draft: Ansible as anfs's host layer: a shared collection, a pmm provisioner, cim on top
 - [anfs-kwfi](../items/anfs-kwfi-machine-files.md) plan, done: machine files
 - [anfs-sx8k](../items/anfs-sx8k-cli-parity.md) plan, done: pcm and pmm: the commands they share
 - [anfs-6p3i](../items/anfs-6p3i-pmm-anfs-provisioner-sources-host-writes.md) bug, done: pmm anfs provisioner (sources: host) writes user.list as a file; a source's anfs layer shipping…
