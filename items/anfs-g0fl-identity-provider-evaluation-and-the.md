@@ -88,7 +88,7 @@ two-minor support window.
 - *Unsure*: how narrow authentik's RBAC can make ctm's token, the issuer under 2026.11's Base URL,
   TrueNAS's OIDC support, Proxmox's group mapping (research, "Not verified").
 
-**Needs the person:** the numbered recommendations. "Yes to all" is a valid answer.
+Was needed from the person: the numbered recommendations (answered 2026-12-17). "Yes to all" is a valid answer.
 
 1. **The tenant IdP.** (a) authentik; (b) Keycloak; (c) Zitadel. Recommendation: (a), with
    Keycloak as the fallback if authentik's upgrade cadence proves too much.
