@@ -5,6 +5,7 @@ title: "pmm installer kinds: the seam, the serial console socket, validate"
 kind: plan
 state: ready
 unit: machine-images
+priority: 1
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T20:12:42+08:00"}
 ---
