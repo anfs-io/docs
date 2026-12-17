@@ -37,3 +37,14 @@ then `state: done`.
 - `VL_RETENTION` (1d; a site 30d), `VL_MEMORY_ALLOWED=128MiB`, memory: 1536m (estimate).
 - **bind** adds `OTLP_LOGS`, `SYSLOG`, `JOURNALD`.
 - cim's telemetry kind still outputs syslog on UDP 514 (anfs-9rxb slice 4 fixes it to 1514).
+
+## Log: proven on node2 (2026-12-17)
+
+telemetry 0.4.1 (stack a912f9a; pcm 0.17.1's allowed-mount fix, core 1f94bdb, and 0.4.1's
+victorialogs without a healthcheck were needed first: its image is scratch). `pcm up telemetry`
+on node2: grafana and victoriametrics healthy; tempo, otel-collector, victorialogs running
+(victorialogs' /health 200 from the host). Memory unchanged (8 GB used of 27). An OTLP metric read
+back from VictoriaMetrics (`smoke_test` 42), an OTLP log and a syslog line (rfc5424, port 1514)
+read back from VictoriaLogs, a trace from Tempo. `pcm bind telemetry` printed its eight keys and
+the warning that telemetry is not on the shared network (anfs-38x8q). pve1-3 pushing to it is
+anfs-gw0g's (node2's address, `TELEMETRY_LISTEN` off loopback).
