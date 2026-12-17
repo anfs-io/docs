@@ -27,3 +27,8 @@ in cim's cluster.yml (mons, managers, OSDs by device id, pools, the networks) an
 cim's cluster play (Ansible; check for a maintained Proxmox/Ceph collection or role before
 writing tasks), with cim's tests; then `cim cluster plan/apply/verify` on the lab, and the HA
 drill. The steps above are what that play must do.
+
+Parked by the person, 2026-12-17: "ceph" in the order (TrueNAS, then Ceph, then VyOS) was meant as
+corosync, the cluster's quorum layer, which rws-lab already runs on two links and cim's cluster
+layer takes over (anfs-xd44: links, qdevice). Ceph waits for RWS's spec (anfs-k1ur: Ceph or the
+NAS as guest storage).
