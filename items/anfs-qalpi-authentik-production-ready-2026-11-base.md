@@ -5,7 +5,6 @@ title: "authentik production-ready: 2026.11, Base URL, confidential clients, MFA
 kind: plan
 state: ready
 unit: catalog
-needs: person
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T22:19:39+08:00"}
 ---
@@ -74,7 +73,7 @@ From anfs-g0fl's recommendation 2 and the person's answers (2026-12-17), and anf
   tailnet here), and node2 sessions take stack from GitHub after a push, which this task did not
   do. No cim service kind for authentik exists, so it is a `pcm up` proof. (claude-code)
 
-**Needs the person:** push stack (ffcd8ee), then on node2 (`anfs src update`): put
+**The lab proof (node2):** stack ffcd8ee pushed; on node2 (`anfs src update`): put
 `AUTHENTIK_MFA=required` and `AUTHENTIK_WEB__BASE_URL=http://<node2's address>:9000` in
 `~/.config/pcm/containers/authentik/local.env`, `pcm up authentik`, `pcm bind authentik --as lab
 slug=proof redirect=http://<node2>:3000/cb client_type=confidential user=ada@proof.test` twice (the
