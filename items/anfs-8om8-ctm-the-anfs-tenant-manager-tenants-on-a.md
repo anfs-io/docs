@@ -187,3 +187,12 @@ same way pcm wraps podman or pmm qemu." Answered in the conversation, to be conf
 10. **cim must not depend on ctm** (ctm depends on cim: the layering). Router legs therefore come
     to cim through cim's own interface, which ctm calls: not cim reading ctm's list.
 11. Agreed. 12. Agreed: file the slices.
+
+Follow-up answers (2026-12-17):
+- 8: an evaluation of OpenBao (and alternatives) as the machine-secrets store started.
+- 10: **yes**: cim gets `cim network leg add|rm|list <router> <name> <subnet>` (its own interface,
+  its own records); ctm calls it when a tenant's network is made or removed. cim never reads ctm.
+- Buckets: the S3 service on the NAS is cim's (the operator's: cim provisions it, and the buckets
+  for cim's and ctm's own tofu state). **Tenants make their own buckets, many, as on AWS**,
+  through ctm: a `bucket` resource kind (create, list, delete, keys per bucket or per tenant,
+  inside the tenant's quota), not one bucket per tenant.
