@@ -110,4 +110,48 @@ proposed to the person, run only with their go-ahead.
 Later: valkey's hook; several tag variables in one definition; dependents running during the
 upgrade (stopped and started again by it); the registry API where podman cannot be asked.
 
-**Needs the person:** the go-ahead for the real cluster (the command is in the log).
+**Needs the person:** the go-ahead for the real cluster: the command in the log's 2026-12-17
+entry. Nothing has touched `~/.local/share/pcm/volumes/postgres` yet.
+
+## Log
+
+### 2026-12-17
+
+Slice 1 built and landed: core@b68600c (core/pcm 0.17.0: `lib/pcm/upgrade.sh`, `pcm outdated`,
+`pcm upgrade`, `requires:` in manifest.sh and validate, the dependencies help topic, AGENTS.md's
+pcm section and "Lists and --json", the pcm-containers skill's `upgrade` hook and `requires:`) and
+stack@1a83035 (stack/postgres 0.4.0: `upgrade`, `upgrade_check`, bind's `PCM_POSTGRES_CONTAINER`,
+check-data's message naming `pcm upgrade --from`, the README's "Upgrading"; `requires:` in
+authentik 14-18, glitchtip postgres 14- and valkey 7-, n8n 17-18, penpot 15-).
+
+- Tests: core `packages/pcm/tests/upgrade.bats` (22, podman stubbed: ranges, validate, outdated,
+  -n, every refusal, the flow, the rollback, `--from`), with validate.bats, manifest.bats green;
+  stack `containers/postgres/tests/upgrade.bats` (4, throwaway 17 and 18 containers in a temp dir:
+  the legacy `pgdata/` cluster in the volume under bash 5 and macOS's 3.2, a moved-aside one left
+  untouched, the refusals). End to end once through pcm itself on a throwaway local definition
+  (`pgupe2e`, its own volumes under `~/work`, port 55432, removed): `--from` a moved-aside 17
+  cluster with two databases, 37s, the roles owning their databases and tables after.
+- Deviations from the first draft: no `pcm snapshot` for the backup (a plain copy of the volume
+  in `$PCM_DATA_HOME/upgrades/`, so rollback is a copy back, not an image switch); the hook is
+  `upgrade` (the person's name), not `migrate`; dependents running are refused, not stopped and
+  started (later); one tag variable per definition.
+- Not done here: gitlab's `requires: {postgres: "17-18", valkey: "7.2-"}` (another session has
+  stack/containers/gitlab; its README states the range). With it absent, n8n and authentik
+  already block postgres 19, which `pcm outdated` shows (`blocked`, 19-alpine is out).
+- Found: [anfs-r1e2](anfs-r1e2-pcm-bind-bats-bind-stopped-fails-on-main.md), bind.bats's "bind,
+  stopped" fails on main (its stub predates `_pcm_compose_up`'s container check).
+
+**The real cluster** (this Mac: the shared postgres pinned 18, its 17 cluster moved aside to
+`~/.local/share/pcm/volumes/postgres/pgdata-17.old`, 145M; postgres and valkey stopped). Proposed:
+`--from` (not putting it back: compose's 17 would read `data/` under an anonymous volume, not
+`pgdata/`). `pcm upgrade -n` with it (read-only) says: dump the 17 cluster from a 17-alpine
+container on a copy, initialise 18 at `volumes/postgres/18/docker`, restore, bind per database,
+leave `pgdata-17.old` as it is. The run backs the whole volume (pgdata-17.old included) up to
+`~/.local/share/pcm/upgrades/postgres/17-alpine-<time>/` first, writes no pin (18-alpine is the
+pin already), generates the roles' passwords into `~/.local/state/pcm/containers/postgres/state.env`
+(none there yet), and leaves postgres running on 18; penpot and glitchtip pick their roles up at
+their next `pcm up`. The command, waiting for the person:
+
+```sh
+pcm upgrade -y postgres --from ~/.local/share/pcm/volumes/postgres/pgdata-17.old --from-tag 17-alpine
+```
