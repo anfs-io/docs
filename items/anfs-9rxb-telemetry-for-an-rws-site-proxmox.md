@@ -159,3 +159,5 @@ Yes to 1, 6, 7, 8, 9 and 11 (node3 after the lab); 5 and 10 noted.
 - **4 Alerts: deferred.** When built, **alerts go to agents first**, not email: the bus, where
   an always-on operations agent (anfs-xfuc, anfs-ytez) receives them, so alerting exercises the
   embedded-agents infrastructure. Email, the heartbeat and Alertmanager's other routes come later.
+
+- Confirmed (2026-12-17): the recommendations stand (VictoriaMetrics, VictoriaLogs); the person has no preference for Prometheus or Loki, only that it works.
