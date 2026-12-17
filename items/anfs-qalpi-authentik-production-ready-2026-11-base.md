@@ -3,7 +3,7 @@ type: item
 id: anfs-qalpi
 title: "authentik production-ready: 2026.11, Base URL, confidential clients, MFA setting"
 kind: plan
-state: ready
+state: done
 unit: catalog
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T22:19:39+08:00"}
@@ -106,3 +106,5 @@ on 2026.5.x (Sapphire) steps through the lines first (README, "Upgrades").
   `AUTHENTIK_WEB__BASE_URL`'s (node2's said localhost under `http://10.40.0.1:9000`); `unbind`
   keeps the seeded users and groups (site data) and says so, `user <email> kept`; README too.
   bats 22/22 with every PCM_* unset. (claude-code)
+
+- 2026-12-18, node2 (rootless podman, Debian 13): proven with 0.8.2. Up on 2026.11.1 with MFA required, listening on 10.40.0.1 only; host secrets 0600 (no vault); confidential client bound twice with the same secret; blueprint 0600 in the volume (podman unshare); issuer from the Base URL, matching OIDC discovery; MFA validation `configure`; enrollment denied without an invite; unbind removes the client and keeps seeded users. Sapphire (2026.5.3) must step through the release lines before 0.8.x (README, Upgrades): cnfs's to schedule.
