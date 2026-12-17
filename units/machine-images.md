@@ -98,6 +98,7 @@ image directory; 02 does the layout, 03 the dispatch.
 - [anfs-ug4q](../items/anfs-ug4q-lab-a-truenas-scale-vm-as-the-lab-s-nas.md) plan, ready: Lab: a TrueNAS SCALE VM as the lab's NAS (shared storage for migration)
 - [anfs-wvhe](../items/anfs-wvhe-pmm-drive-an-interactive-installer-keys.md) plan, ready: pmm: drive an interactive installer (keys plus screen/serial matching)
 - [anfs-xawn](../items/anfs-xawn-cim-node-names-in-the-hosts-layer.md) plan, ready: cim: node names in the hosts layer (hostname, /etc/hosts, pvecm updatecerts) (G5)
+- [anfs-zi1pp](../items/anfs-zi1pp-pmm-0-18-live-snapshot-a-nested-kvm.md) task, ready: pmm 0.18 live snapshot: a nested-KVM guest (pve2) spun at 520% CPU after it
 - [anfs-067x](../items/anfs-067x-pmm-image-export-push-of-an-installer.md) idea, draft: pmm image export/push of an installer image: its install state and the ssh key
 - [anfs-1o1r](../items/anfs-1o1r-zero-to-hero-2-backplane-vm-with-proxy.md) task, draft: Zero to hero 2: backplane VM with proxy DHCP and netboot.xyz
 - [anfs-3uoq](../items/anfs-3uoq-cim-in-the-virtual-lab-real-discovery-a.md) plan, draft: cim in the virtual lab: real discovery, a qemu out-of-band adapter, answers by MAC
