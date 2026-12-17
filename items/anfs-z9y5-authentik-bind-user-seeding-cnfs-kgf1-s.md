@@ -28,3 +28,28 @@ here, and cnfs-kgf1 is done when this lands.
 - Through authentik blueprints, as `bind` registers clients today (`ak apply_blueprint`), not
   hand API calls, if blueprints cover users, passwords and groups; else its API.
 - `unbind` unchanged (users are never deleted by a hook).
+
+## Log
+
+### 2026-12-17
+
+- stack@c249b7f (authentik 0.7.0, on main, not pushed): `bind` takes `user=<email>[,...]`
+  (repeatable), `password=` (default: the worker's `AUTHENTIK_BOOTSTRAP_PASSWORD`; sent on
+  stdin, never printed) and `group=<name>` (repeatable, never split on commas). The header line
+  `#   user=<email>[,<email>...]` matches cnfs's `_seed_authentik_users` grep. (claude-code)
+- **Decided:** users, passwords and memberships go through `ak shell` (Django models), not the
+  blueprint: a blueprint's `groups`/`users` replace the whole membership and its `password`
+  re-hashes on every apply (neither additive nor a no-op). The provider (`sub_mode: user_email`)
+  stays in the client's blueprint. (claude-code)
+- **Decided:** a bind with `user=`/`group=` and no redirect is directory-only (cnfs's
+  `slug=<slug> user=<emails>`, after its client bind): it seeds users and groups, leaves the
+  client's redirects alone, adds `sub_mode: user_email` to the existing `pcm-<slug>.yaml` and
+  applies it; with no client bound it only seeds. It prints no keys. sub_mode is sticky: a later
+  client bind without `user=` keeps it when the blueprint has it. (claude-code)
+- Groups claim: authentik 2026.5.3's own `profile` scope mapping already returns
+  `groups: [g.name for g in request.user.groups.all()]`; no extra mapping. (claude-code)
+- Tests: `containers/authentik/tests/bind.bats`, podman stubbed, 13/13 (bash 5 and 3.2). Not
+  run against a live authentik. (claude-code)
+- Loose end: `unbind` (unchanged, as asked) rejects unknown keys, so a pcm definition with
+  `user:`/`group:`/`password:` in its `depends_on.authentik` map would fail `pcm remove`'s
+  unbind; cnfs's unbind passes no users, so it is unaffected. (claude-code)
