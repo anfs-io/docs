@@ -3,8 +3,9 @@ type: item
 id: anfs-dh36x
 title: "pmm: a network's DNS off (libvirt's dnsmasq DHCP only), so the site's DNS can hold the gateway's :53"
 kind: task
-state: draft
+state: ready
 unit: machines
+needs: person
 created: 2026-12-18
 generated: {by: claude-code, at: "2026-12-18T10:00:11+08:00"}
 ---
@@ -35,3 +36,16 @@ Linux-only already. pmm 0.20.0.
 
 **Done when:** a second `pmm up` changes nothing; on node2, pmm-pve_mgmt has `<dns enable='no'/>`,
 nothing of libvirt's holds 10.40.0.1:53, and leases name 10.40.0.1 as DNS.
+
+## Log
+
+### 2026-12-18
+
+Built in core@223079c (pmm 0.20.0): `dns: false` and `dns_servers:` as planned; validate, show
+(`dns`, `dns_servers`), `pmm help networks`, AGENTS.md. Tests: network.bats 18/18 (3 new) and
+project.bats's init test, on macOS with the virsh stub; nothing run against a real libvirt.
+**Needs the person:** on node2, `dns: false` on the pve project's `mgmt` network (`name:
+pve_mgmt`) in `~/lab/pve/pmm.yml`; `pmm down` every machine on pve_mgmt (pve1-3, and the truenas
+project's NAS), then `pmm up` (the first up restarts pmm-pve_mgmt); check `virsh net-dumpxml
+pmm-pve_mgmt` has `<dns enable='no'/>` and `ss -lunp 'sport = 53'` shows nothing of libvirt's on
+10.40.0.1.
