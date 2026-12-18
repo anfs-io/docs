@@ -34,4 +34,8 @@ type's verb (`package.failed`, `run.failed`, `tests.failed`, `approval.failed`).
    domain), each a link to that filtered list; the noisy `container` domain collapsed or off by
    default if that reads better.
 
+4. **Activity opens on events** (the person, same day): today the Activity tab opens on commands
+   (jobs) and events are a second tab. Activity's first view is all events with the filters;
+   commands are a filter (or the second tab), not the landing page. Same on phone and desktop.
+
 **Done when:** on the phone, one tap shows today's errors, and another narrows them to packages.
