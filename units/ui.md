@@ -22,7 +22,6 @@ reached on localhost and the tailnet only; never outside-facing. Its conventions
 - [anfs-adru2](../items/anfs-adru2-deferred-a-sqlite-index-for-the-ui-s.md) idea, draft: Deferred: a SQLite index for the ui's lists (filter, order, counts); the files stay the truth
 - [anfs-ewljy](../items/anfs-ewljy-ui-the-skills-page-in-the-filter-sidebar.md) task, draft: ui: the Skills page in the filter-sidebar layout, a rail icon, a skill's show page
 - [anfs-iaonu](../items/anfs-iaonu-ui-the-spaces-page-in-the-filter-sidebar.md) task, draft: ui: the Spaces page in the filter-sidebar layout, a rail icon, a space's show page with its skills
-- [anfs-pl69r](../items/anfs-pl69r-ui-drop-commands-rail-icons-always-shown.md) task, draft: ui: drop Commands, rail icons always shown, tooltips beside the icons
 - [anfs-1kqgu](../items/anfs-1kqgu-core-ui-s-kinds-row-actions-to-the-roda.md) task, done: core ui's kinds' row actions to the Roda conventions: the verb on the resource, the CSRF token
 - [anfs-1nui0](../items/anfs-1nui0-chorus-ui-item-pages-404-for-5-character.md) bug, done: chorus UI: item pages 404 for 5-character ids (the id route allows 4 only)
 - [anfs-37q5x](../items/anfs-37q5x-anfs-ui-and-the-tenant-console.md) idea, done: anfs-ui and the tenant console: OpenTelemetry to pcm's telemetry stack (evaluation)
@@ -32,3 +31,4 @@ reached on localhost and the tailnet only; never outside-facing. Its conventions
 - [anfs-n5llj](../items/anfs-n5llj-chorus-ui-routes-to-the-roda-conventions.md) task, done: chorus ui routes to the Roda conventions: /units/:unit a show page, matchers, path, PATCH
 - [anfs-oyg9s](../items/anfs-oyg9s-activity-sidebar-checkboxes-and-rail.md) bug, done: Activity sidebar: checkboxes and rail toggle do nothing; fold arrow; shared sidebar for Work's items
 - [anfs-wcnh2](../items/anfs-wcnh2-activity-on-desktop-a-filter-sidebar.md) task, done: Activity on desktop: a filter sidebar beside the table; an icon rail for the areas (a trial)
+- [anfs-pl69r](../items/anfs-pl69r-ui-drop-commands-rail-icons-always-shown.md) task, done: ui: drop Commands, rail icons always shown, tooltips beside the icons
