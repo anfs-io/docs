@@ -162,7 +162,6 @@ Plans: `../items/anfs-tz42-rpc.md`, `02-socket`; then anfs-ui's client (plan 04,
 - [anfs-2ywq](../items/anfs-2ywq-ui-dashboard-create-a-space-add-skills.md) plan, draft: ui dashboard: create a space, add skills, see the agents working
 - [anfs-amrf](../items/anfs-amrf-evaluate-a-terminal-on-the-host-from-the.md) plan, draft: Evaluate: a terminal on the host from the web UI
 - [anfs-rrmp](../items/anfs-rrmp-skills-search-in-the-ui-skills-sh-s.md) idea, draft: Skills search in the ui: skills.sh's registry as a searchable list, installed through psm
-- [anfs-37q5x](../items/anfs-37q5x-anfs-ui-and-the-tenant-console.md) idea, draft: anfs-ui and the tenant console: OpenTelemetry to pcm's telemetry stack (evaluation)
 - [anfs-l9ep](../items/anfs-l9ep-ui-in-core.md) plan, done: ui-in-core — log
 - [anfs-tz42](../items/anfs-tz42-rpc.md) plan, done: `anfs rpc`: the toolkit's API as a filter
 - [anfs-smnb](../items/anfs-smnb-socket.md) plan, done: The socket: `anfs rpc` reachable from containers, and pcm's grant
@@ -174,4 +173,5 @@ Plans: `../items/anfs-tz42-rpc.md`, `02-socket`; then anfs-ui's client (plan 04,
 - [anfs-i1rk](../items/anfs-i1rk-anfs-ui-pagination-with-pagy.md) plan, done: anfs-ui: pagination with pagy
 - [anfs-skck](../items/anfs-skck-a-linear-style-ui-over-chorus-items-for.md) plan, done: A Linear-style ui over chorus items, for people who don't work in chat
 - [anfs-xhlj](../items/anfs-xhlj-anfs-ui-ux-review-critique-and-questions.md) plan, done: anfs-ui UX review: critique and questions for the person
+- [anfs-37q5x](../items/anfs-37q5x-anfs-ui-and-the-tenant-console.md) idea, done: anfs-ui and the tenant console: OpenTelemetry to pcm's telemetry stack (evaluation)
 <!-- /chorus:items -->
