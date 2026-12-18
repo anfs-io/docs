@@ -16,8 +16,12 @@ reached on localhost and the tailnet only; never outside-facing. Its conventions
 - [anfs-7gf9c](../items/anfs-7gf9c-cim-and-ctm-as-anfs-ui-plugins-the.md) plan, draft: cim and ctm as anfs UI plugins: the single operator's console (infrastructure, one tenant)
 - [anfs-hcn1g](../items/anfs-hcn1g-ui-dev-reload-an-edit-to-views-events-rb.md) bug, draft: ui dev reload: an edit to views/events.rb breaks pages until a restart (no Views::FilterSidebar)
 - [anfs-mt33x](../items/anfs-mt33x-ui-questions-from-anfs-kygen-the-pager.md) task, draft: UI questions from anfs-kygen: the pager, the header's counts, Commands' place, chorus's 'Activity'
+- [anfs-1fouv](../items/anfs-1fouv-ui-a-skill-for-building-a-ui-page-with.md) task, draft: ui: a skill for building a ui page with the shared list-page components
 - [anfs-3u87v](../items/anfs-3u87v-ui-auth-tailscale-identity-passkeys.md) idea, draft: ui auth (Tailscale identity, passkeys later) and a browser CLI for agents (chrome-devtools-axi)
 - [anfs-8fdma](../items/anfs-8fdma-ui-one-list-page-component-filters-model.md) idea, draft: ui: one list-page component (filters model, table, pager), a SQLite index, a page skill
+- [anfs-adru2](../items/anfs-adru2-deferred-a-sqlite-index-for-the-ui-s.md) idea, draft: Deferred: a SQLite index for the ui's lists (filter, order, counts); the files stay the truth
+- [anfs-ewljy](../items/anfs-ewljy-ui-the-skills-page-in-the-filter-sidebar.md) task, draft: ui: the Skills page in the filter-sidebar layout, a rail icon, a skill's show page
+- [anfs-iaonu](../items/anfs-iaonu-ui-the-spaces-page-in-the-filter-sidebar.md) task, draft: ui: the Spaces page in the filter-sidebar layout, a rail icon, a space's show page with its skills
 - [anfs-pl69r](../items/anfs-pl69r-ui-drop-commands-rail-icons-always-shown.md) task, draft: ui: drop Commands, rail icons always shown, tooltips beside the icons
 - [anfs-1kqgu](../items/anfs-1kqgu-core-ui-s-kinds-row-actions-to-the-roda.md) task, done: core ui's kinds' row actions to the Roda conventions: the verb on the resource, the CSRF token
 - [anfs-1nui0](../items/anfs-1nui0-chorus-ui-item-pages-404-for-5-character.md) bug, done: chorus UI: item pages 404 for 5-character ids (the id route allows 4 only)
