@@ -16,7 +16,6 @@ reached on localhost and the tailnet only; never outside-facing. Its conventions
 - [anfs-7gf9c](../items/anfs-7gf9c-cim-and-ctm-as-anfs-ui-plugins-the.md) plan, draft: cim and ctm as anfs UI plugins: the single operator's console (infrastructure, one tenant)
 - [anfs-hcn1g](../items/anfs-hcn1g-ui-dev-reload-an-edit-to-views-events-rb.md) bug, draft: ui dev reload: an edit to views/events.rb breaks pages until a restart (no Views::FilterSidebar)
 - [anfs-mt33x](../items/anfs-mt33x-ui-questions-from-anfs-kygen-the-pager.md) task, draft: UI questions from anfs-kygen: the pager, the header's counts, Commands' place, chorus's 'Activity'
-- [anfs-1fouv](../items/anfs-1fouv-ui-a-skill-for-building-a-ui-page-with.md) task, draft: ui: a skill for building a ui page with the shared list-page components
 - [anfs-3u87v](../items/anfs-3u87v-ui-auth-tailscale-identity-passkeys.md) idea, draft: ui auth (Tailscale identity, passkeys later) and a browser CLI for agents (chrome-devtools-axi)
 - [anfs-adru2](../items/anfs-adru2-deferred-a-sqlite-index-for-the-ui-s.md) idea, draft: Deferred: a SQLite index for the ui's lists (filter, order, counts); the files stay the truth
 - [anfs-ewljy](../items/anfs-ewljy-ui-the-skills-page-in-the-filter-sidebar.md) task, draft: ui: the Skills page in the filter-sidebar layout, a rail icon, a skill's show page
@@ -32,6 +31,7 @@ reached on localhost and the tailnet only; never outside-facing. Its conventions
 - [anfs-n5llj](../items/anfs-n5llj-chorus-ui-routes-to-the-roda-conventions.md) task, done: chorus ui routes to the Roda conventions: /units/:unit a show page, matchers, path, PATCH
 - [anfs-oyg9s](../items/anfs-oyg9s-activity-sidebar-checkboxes-and-rail.md) bug, done: Activity sidebar: checkboxes and rail toggle do nothing; fold arrow; shared sidebar for Work's items
 - [anfs-wcnh2](../items/anfs-wcnh2-activity-on-desktop-a-filter-sidebar.md) task, done: Activity on desktop: a filter sidebar beside the table; an icon rail for the areas (a trial)
+- [anfs-1fouv](../items/anfs-1fouv-ui-a-skill-for-building-a-ui-page-with.md) task, done: ui: a skill for building a ui page with the shared list-page components
 - [anfs-8fdma](../items/anfs-8fdma-ui-one-list-page-component-filters-model.md) idea, done: ui: one list-page component (filters model, table, pager), a SQLite index, a page skill
 - [anfs-f9uf9](../items/anfs-f9uf9-home-notice-one-state-driven-line-a.md) task, done: Home notice: one state-driven line, a button, a session dismiss; plugins add theirs
 - [anfs-fwwy9](../items/anfs-fwwy9-ui-the-installed-desktop-app-gets-back.md) task, done: ui: the installed desktop app gets back and reload in its title bar (minimal-ui)

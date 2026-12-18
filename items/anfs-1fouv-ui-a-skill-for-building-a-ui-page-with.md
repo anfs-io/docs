@@ -3,10 +3,11 @@ type: item
 id: anfs-1fouv
 title: "ui: a skill for building a ui page with the shared list-page components"
 kind: task
-state: draft
+state: done
 unit: ui
 after: [anfs-8fdma]
 created: 2026-12-19
+closed: 2026-12-19
 generated: {by: claude-code, at: "2026-12-19T06:30:42+08:00"}
 ---
 
@@ -22,6 +23,7 @@ other anfs skills are.
 
 ### 2026-12-19
 
+- state: draft → done (claude-code)
 - (claude-code) Done: core 6358f37 (`skills/anfs-ui-page/SKILL.md`; the skill lists in README,
   AGENTS.md, docs/reference), stack 33292f9 (stacks/chorus 0.4.0 links it: `skills: [stack/chorus,
   core/anfs-ui-page]`, its README). Where: core's `skills/`, beside the tools' own; no package or
