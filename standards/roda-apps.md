@@ -74,8 +74,8 @@ there are. A branch inside a branch takes a namespace: `hash_branch("/items", "b
 and `r.hash_branches` within `hash_branch("items")`.
 
 In anfs-ui, a plugin's `routes { |r| ... }` block already runs under its own prefix
-(`/<name>`): treat it as that resource's branch, and give another resource a plugin route of its
-own rather than nesting it.
+(`/<name>`): treat it as that resource's branch, and give another resource a top-level path of its
+own (`branch("units") { |r| ... }`) rather than nesting it.
 
 ## Ids and names: `symbol_matchers`, `class_matchers`
 
@@ -92,6 +92,22 @@ r.get("units", :unit) { |unit| ... }
 
 A route never writes its own regexp for an id. When one pattern is shared, a change to the id's
 shape (four characters to five) is one line, and every route takes it.
+
+In anfs-ui a plugin declares its matchers in its `define` block, and the ui registers them as
+Roda's (`symbol_matcher` on the app, before it is frozen); a name Roda has (`d`, `w`, `rest`) or
+another plugin has is refused at load:
+
+```ruby
+Anfs::Plugin.define("items", label: "Items") do
+  matcher :item_id, /(#{ChorusUi::ID_PATTERN})/
+  matcher :unit, /(#{ChorusUi::UNIT_PATTERN})/
+  routes { |r| r.is(:item_id) { |id| ... } }
+end
+```
+
+Keep the pattern itself a string constant (`ID_PATTERN`) when something other than a route needs
+it too (an action's check, a file name's regexp): the matcher is built from it, so there is still
+one definition.
 
 When a match should become an object, `class_matchers` converts it; a block that returns `nil`
 or `false` is no match (a 404):
@@ -115,6 +131,15 @@ path(Item) { |item| "/items/#{item.id}" } # path(item)
 ```
 
 The path and the matcher are the two halves of one route: change them together.
+
+Roda's path methods are the app's instance methods, so a view reaches them through the app. In
+anfs-ui every component a route returns is rendered with the app as its Phlex context
+(`view.call(context: { app: self })`), and a view calls `context[:app].item_path(id)` (chorus's
+views: `paths.item_path(id)`, `def paths = context.fetch(:app)`). A plugin declares its paths in
+its `define` block (`path(:item) { |id| "/items/#{id}" }`, registered as Roda's), and what it
+builds outside a request (Home's lines) uses the same blocks as `paths.item_path(id)` on the plugin.
+A path that takes a query takes it as keywords: `path(:items) { |**query| ... }`,
+`items_path(unit: "ui")`.
 
 ## Views: Phlex components as partials
 
@@ -148,7 +173,7 @@ ids = typecast_params.array!(:nonempty_str, "ids")
 ```
 
 A missing or malformed required parameter raises `Roda::RodaPlugins::TypecastParams::Error`;
-answer it with a 400 in `error_handler`. A value with a closed set of choices (a state, a
+answer it with a 400 in `error_handler` (anfs-ui does, before its failure page). A value with a closed set of choices (a state, a
 priority) is still checked against that set.
 
 ## Writes: `all_verbs`, and forms
@@ -157,15 +182,40 @@ priority) is still checked against that set.
 `DELETE` on the resource, never a `GET` and never a separate `/action` path.
 
 An HTML form sends only `GET` and `POST`. A page sends `PATCH` and `DELETE` from script (`fetch`,
-Turbo) with the real method. A form that must work without script posts a `_method` field
+Turbo) with the real method. With Turbo (8) that is only the form's own attribute:
+`<form method="patch" action="/items/anfs-7k3q">` is sent by Turbo as a real `PATCH`, with the
+page's `<meta name="csrf-token">` as `X-CSRF-Token`; without script the browser would send it as
+a `GET` (harmless: a show page). A form that must work without script posts a `_method` field
 through `Rack::MethodOverride`; Roda's `route_csrf` documentation warns that method override
 weakens CSRF protection, so when it is used, the CSRF check reads the overridden method
-(`route_csrf`'s `csrf_request_method`).
+(`route_csrf`'s `csrf_request_method`). anfs-ui does not use method override.
 
 In anfs-ui a write runs a tool's command as a job (the Activity page lists it), through the
 toolkit API. The route maps the verb on the resource onto that job: `PATCH /items/:id` with
 `state=done` runs `chorus state <id> done`. The argv is built from typed, checked parameters,
 never from a string.
+
+```ruby
+# a plugin's routes
+r.is :item_id do |id|
+  r.get { ... }                                                             # the show page
+  r.patch { plugin_act(WRITES.find { typecast_params.nonempty_str(it) }, id) } # state=, priority=
+end
+
+# what each write runs: the action's block gets the params with subject (the id); nil is a 422
+action("state") { |params| ["chorus", "state", params["subject"], params["state"]] if ... }
+```
+
+The plugin's `action` blocks stay the mechanism, and `plugin_act(verb, subject)` (core/ui) is
+what a route calls: it checks the viewer (below), runs the action's argv as a job and answers with
+a Turbo Stream. Keeping the action as a named, checked argv builder separate from the route keeps
+one place that says what a write may run, and lets a second route (a `DELETE`, a bulk write) reuse
+it. The old `POST /<plugin>/action` with `verb=` is gone (core/ui 0.16): a write is always the verb
+on the resource.
+
+A list page whose menus write to the selected row has one form per menu, not one per row: the
+script sets the form's `action` from the row (`data-write`, which the server built with
+`item_path`), so the URL still comes from the path plugin, not from string building in script.
 
 ## CSRF: `route_csrf`
 
@@ -179,8 +229,24 @@ end
 ```
 
 A form carries `csrf_tag(path, method)`; script sends the token from `csrf_token(path, method)`.
-anfs-ui today checks the `Origin` header on its action requests (same origin only) and runs
-actions only for a viewer on the same machine, unless `ANFS_UI_REMOTE_ACTIONS=1`.
+
+`route_csrf` needs a session (`plugin :sessions, secret:` of 64 bytes or more), and two of its
+defaults matter to script:
+
+- It reads the token only from the `_csrf` parameter unless `check_header: true`; then it reads
+  `X-CSRF-Token` (Turbo's header) as well.
+- Tokens are request-specific by default (bound to one path and method). A page whose one form
+  writes to whichever row is selected cannot know the path when it renders: use
+  `require_request_specific_tokens: false` and one token per session in
+  `<meta name="csrf-token">` (`csrf_token` with no path), or render a token per row.
+
+anfs-ui: `plugin :route_csrf, require_request_specific_tokens: false, check_header: true,
+csrf_failure: :empty_403`, its session secret random per process (a page open across a restart
+gets 403 on its next write; a reload mends it), and `check_csrf!` in `plugin_act`, after the other
+two checks it always made: the `Origin` header (same origin only), and a viewer on the same machine
+unless `ANFS_UI_REMOTE_ACTIONS=1`. A request without the token, or with another session's, is a
+403. The ui's own kinds' row actions (`POST /<kind>/action`) predate this and do not check the
+token yet.
 
 ## JSON: `type_routing`, `json`
 

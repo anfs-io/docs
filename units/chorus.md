@@ -297,6 +297,7 @@ Later, not planned (decision 17): orchestrators, other sources.
 - [anfs-mwz3](../items/anfs-mwz3-evaluate-orca-orca-dev-vs-anfs-gaps-lift.md) plan, draft: Evaluate: Orca (orca.dev) vs anfs (gaps, lift, incorporate)
 - [anfs-s148](../items/anfs-s148-ideas-lifted-from-the-chorus-projects.md) plan, draft: Ideas lifted from the Chorus projects survey (identity, sessions, wakes, messages, verdicts, waits)
 - [anfs-dlj3o](../items/anfs-dlj3o-check-bats-the-cache-found-again-fails.md) bug, draft: check.bats: 'the cache: found again' fails on main (no #w user.list line)
+- [anfs-km1rx](../items/anfs-km1rx-chorus-docs-still-name-chorusui-paths.md) task, draft: chorus docs still name ChorusUi::Paths and ROUTE_* (gone, anfs-n5llj); ui needs core/ui 0.16
 - [anfs-ko1r](../items/anfs-ko1r-guard.md) plan, done: the guard: chorus knows its projects, and an agent is told before it changes one
 - [anfs-bl0i](../items/anfs-bl0i-harnesses.md) plan, done: OpenCode and Pi: the same guard and brief in two more harnesses
 - [anfs-aami](../items/anfs-aami-chorus-drop-project-import-and-the-0-10.md) plan, done: chorus: drop project import and the 0.10 projects/ warning

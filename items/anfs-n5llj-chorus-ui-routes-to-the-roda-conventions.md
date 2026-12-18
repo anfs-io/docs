@@ -3,7 +3,7 @@ type: item
 id: anfs-n5llj
 title: "chorus ui routes to the Roda conventions: /units/:unit a show page, matchers, path, PATCH"
 kind: task
-state: draft
+state: done
 unit: ui
 created: 2026-12-18
 repos: [stack, core]
@@ -53,3 +53,20 @@ Not to be implemented with anfs-6uzof (the person, 2026-12-18): filed for later.
   id pattern in one place (`ChorusUi::ID_PATTERN`: ID, ROUTE_ID, ITEM_FILE). Left: Roda's own
   `symbol_matchers` and `path` plugins in core (the routes match constants, not named symbols), and
   the writes as `PATCH /items/:id` with `all_verbs` (still `POST /items/action`, `verb=`).
+- (claude-code) Done: the rest. core/ui 0.16 (core 2132776) loads Roda's `all_verbs`,
+  `symbol_matchers`, `path`, `typecast_params` (a wrong shape: 400), `sessions` and `route_csrf`;
+  a plugin declares `matcher` and `path` in its `define` block and `Anfs::Plugins#mount` registers
+  them on the app as Roda's, so routes match by name and call `item_path`; views reach the same
+  through their Phlex context (`context[:app]`), an attention's lines through `plugin.paths`. Writes:
+  a plugin route of its own calls `plugin_act(verb, subject)` (same origin, the session's CSRF token,
+  `may_act?` as before: `ANFS_UI_REMOTE_ACTIONS` unchanged), the action blocks kept as the
+  mechanism (what a write may run); `POST /<plugin>/action` removed. chorus 0.20.1 (stack 6a213d2):
+  matchers `:item_id`, `:unit`, `:doc_path` and its six paths in plugin.rb (`ChorusUi::Paths`,
+  `ROUTE_*` gone), `PATCH /items/:id` with `state=` or `priority=`, the S/P/⌘K menus a `method="patch"`
+  form whose action is the selected row's `data-write` (Turbo sends the meta token). Specs: core
+  236 examples, chorus 67, JS 3, RuboCop clean; the running ui answers 200 on /items,
+  /items/anfs-m8dwu, /units/ui, /docs; PATCH without or with a bad token or from another origin
+  403, with the page's token and a bogus state 422 (no job), `POST /items/action` 404. The standard
+  says what this taught (route_csrf's `check_header`, a session-wide token for a list's one form,
+  Turbo's `method="patch"`, the action as the mechanism). Left: anfs-1kqgu (core's kinds' row
+  actions, still `POST /<kind>/action`), anfs-km1rx (chorus docs outside ui/ naming the old names).
