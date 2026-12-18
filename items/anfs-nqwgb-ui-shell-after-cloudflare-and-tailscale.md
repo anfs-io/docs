@@ -72,3 +72,28 @@ Points 1 and 2 done: core@58827c1 (ui 0.25.0), stack@13e7998 (chorus 0.23.0, nee
 Verified in headless Chrome, 1440x900 and 390x844, light and dark, live data: hover after the
 delay, overlay, grace, Tab, Esc, the chevrons, the current page, the phone unchanged, no page errors.
 Open: points 5 and 6.
+
+Point 6 done: core@d884629 (ui 0.26.0).
+
+- **The Resource hub** is the rail's foot (pinned at the lower left; the profile, point 5, goes
+  beside it): `/resources` is core's `docs/README.md` (the contents) and every document by section,
+  `/resources/<path>` one document (`guides/chorus`; a directory's README is the directory's:
+  `reference`), rendered with `Views::Markdown` (new `ids:`, GitHub's heading ids under `doc-`, and
+  `links:`, a block each link goes through). Mermaid shows as its source: the ui draws none.
+- **How it reads them**: compose.yml mounts `~/.local/share/anfs/sources/core/docs` read-only at
+  `ANFS_UI_DOCS_DIR` (`/core/docs`), an `x-pcm.allow_mounts` as the bus's and the event log's are
+  (pcm refuses `..` from the definition, and the anfs-sources mount set would mount every source);
+  so it is offline and the installed version. On the host, the checkout's own `docs/`.
+- **Links**: between documents, the hub's pages; out of `docs/` (a package's README) and each
+  page's **On GitHub**, the file at core's origin from the Sources row (`anfs src list`: url and
+  branch), no URL written in code. A slug is word segments only and the file must be a regular file
+  under `docs/`'s real path (`Anfs::Resources`).
+- **Phone**: a section of System (the System tab, lit there); 640-767 px the System menu's last
+  entry.
+- **The rail scrolls on its own** (the person's addition): the body scrolls inside the rail,
+  overscroll contained, the foot pinned; at 1440x600 a wheel over it scrolled the rail 160 px and
+  the page 0.
+
+Verified in headless Chrome, 1440x900, 1440x600 and 390x844, light and dark, live data: the entry,
+the index, a guide, an internal link, the GitHub link (200), no page errors.
+Open: point 5.
