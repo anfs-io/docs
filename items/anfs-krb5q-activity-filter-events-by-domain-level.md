@@ -30,9 +30,13 @@ type's verb (`package.failed`, `run.failed`, `tests.failed`, `approval.failed`).
    (last hour, day, week). Counts per facet beside each filter, as the items list's filter bar
    does; the filter in the URL (REST, the standard `standards/roda-apps.md`), so a filtered view is
    a link.
-3. **At a glance:** the page opens with a summary (errors and warnings in the last day, per
-   domain), each a link to that filtered list; the noisy `container` domain collapsed or off by
-   default if that reads better.
+3. **A proper event log** (the person): a table, not tiles: columns time, severity, domain, type,
+   subject, source/host, space, actor; every column sortable and filterable, like the items list.
+   Nothing hidden by default: all events show, and the person filters. A row opens the event's
+   page (`/events/<id>`): every attribute and its `data`, and links to what it names (the item,
+   the run, the job, the package) where the ui has a page for it. Paged, as the items list is.
+   The summary of errors and warnings in the last day, each a link to that filtered list, may sit
+   above the table.
 
 4. **Activity opens on events** (the person, same day): today the Activity tab opens on commands
    (jobs) and events are a second tab. Activity's first view is all events with the filters;
