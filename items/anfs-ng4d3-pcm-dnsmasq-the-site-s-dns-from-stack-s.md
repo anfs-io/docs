@@ -39,3 +39,26 @@ instance for HA (two hosts, both in `lan_dns`).
 
 **Done when:** on node2's lab, `cim service apply dnsmasq`, then `lan_dns` pointed at it and
 `cim host apply`: every host resolves every other by its FQDN, and outside names still resolve.
+
+## Log
+
+### 2026-12-18
+
+Built: stack@1879db5, cim 0.13.0. `kinds/pcm-dnsmasq` (a playbook, modelled on pcm-openbao):
+`{kind: pcm-dnsmasq, host, listen, upstream?, port?, lookup?}` writes `dnsmasq.d/cim.conf` (bound
+to `listen` alone, `no-resolv`, `server=` per upstream, `domain=`, `local=/<site_domain>/`, a
+`host-record` per inventory host, per VM network entries put on the LAN, per router at its shared
+address, per service's `listen`/`address` under its entry name and `names:`). `upstream` defaults
+to `lan_dns` as it is (the plan's "new `upstream_dns`" became the entry's `upstream:`); `listen`
+itself as an upstream is refused. play.sh gives this kind alone `entries.json` (in its fingerprint).
+The sysctl is the hosts layer's new `roles/unprivileged_ports` (drop-in, `sysctl -p`), included by
+the kind's apply. `containers/dnsmasq` 0.3.0: `restart: always`. pcm down then up on a changed config.
+
+Deviation (node2's lab facts): libvirt's dnsmasq holds 10.40.0.1:53 and 10.41.0.1:53, so the kind
+refuses, naming the holder, a `listen` whose port another process holds (plan, apply, verify; from
+/proc/net, no root). The README's two ways out: another address of node2's on the LAN, or
+`<dns enable='no'/>` on the pmm network (a pmm change in core, not made: a follow-up).
+
+Tests in cim's bench (`-f pcm-dnsmasq`): 3 pass, the 2 real-play tests skip (no cim venv in the
+bench, as pcm-openbao's); the playbook itself is unproven until node2 runs them
+(`CIM_TEST_VENV`) or applies it on the lab. Done-when still waits on node2.
