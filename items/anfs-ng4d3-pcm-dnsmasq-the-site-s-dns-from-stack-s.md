@@ -68,3 +68,7 @@ bench, as pcm-openbao's); the playbook itself is unproven until node2 runs them
   (tenants' VMs and services on the router's legs) is another service with other consumers: the
   router's dnsmasq today, a later item. Never serve the site's DNS from a VM on the cluster (a cold
   start would need itself). In the lab libvirt's dnsmasq blurs the two; a real site has no libvirt.
+- 2026-12-18, the lab's plan (the person: match a real site): libvirt's DNS off on pmm-pve_mgmt
+  (a pmm option, in progress), pcm-dnsmasq on 10.40.0.1 with `upstream: [172.31.1.1]`, node2's
+  own resolver (its uplink gateway on enp2s0; static resolv.conf, `search sg.rws.internal`), as
+  a real site forwards to its ISP's or public resolvers.
