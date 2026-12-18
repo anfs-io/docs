@@ -4,7 +4,7 @@ title: "Roda apps: conventions"
 unit: ui
 status: stable
 description: "How anfs builds its web apps: Roda with Phlex, REST paths per resource, matchers and path helpers defined once"
-items: [anfs-n5llj, anfs-1kqgu]
+items: [anfs-n5llj, anfs-1kqgu, anfs-8fdma, anfs-nqwgb, anfs-1fouv]
 ---
 
 # Roda apps: conventions
@@ -159,6 +159,34 @@ end
 
 The ui renders a returned component itself (`custom_block_results` with
 `handle_block_result(Phlex::SGML, &:call)`), so a route returns the component.
+
+## A list page: the shared parts, never hand-rolled
+
+A filtered list in the ui (core's or a plugin's) is built from core/ui's shared parts, so every
+list behaves the same; a page does not write its own query parsing, sidebar, toolbar or table
+shell. The parts and their options are documented in core/ui's README ("One list page"); the
+skill `anfs-ui-page` (core's `skills/`) is the how-to.
+
+| Part | Is |
+| --- | --- |
+| `Anfs::Facets` (`lib/anfs/facets.rb`) | the model: a subclass declares `facet`s and `sorts`; `parse(query_string, rows)`; every choice in the GET query, so a view is a link |
+| `Views::FilterSidebar` (`views/filter_sidebar.rb`) | the filters: a subclass's `sections` are a `search` and a `facet_list` per facet, its `hidden_fields` `not_fields` and `order_fields` |
+| `Views::ListTable` (`views/list_page.rb`) | the list: declared `Column`s (a sortable one a `SortHead`) and the subclass's `row`; paging, the phone's Sort, the fold, nothing-matches |
+| `Views::ListPage` (`views/list_page.rb`) | the page: the header (title, count, Clear; Filters on a phone), then the sidebar beside the list |
+
+The rules it keeps: on a desktop the list and the filters are panes that each scroll on their own
+in a fixed page; the filters fold away; the header holds the title, the count and Clear. A list's
+extras are the parts' hooks (`text`, `admitted?`, `records`, `before`, `summary:`), not a
+copy. `spec/list_page_spec.rb` is the worked example; Events and chorus's Items are the real ones.
+
+## The rail: sections and a plugin's `nav`
+
+The rail's sections are Home, Work, Toolkit, a plugin's own, Observe (`Views::Rail`). A core
+page's entry is the rail's (a kind's from `lib/anfs/kinds.rb`, in Toolkit); a plugin's is its
+`nav label, path, section:, icon:, count:` (`Anfs::PluginNavs`): `section:` is `:work`,
+`:toolkit`, `:observe` or a name of its own, `icon:` a `Views::Rail::ICONS` key or SVG path data,
+a `nav` in its block a child (any depth), `children: -> { [...] }` a tree read per page. The
+entry lit is the deepest whose path the page is at or under.
 
 ## Input: `typecast_params`
 
@@ -339,3 +367,11 @@ anfs-ui has no login: it answers only its own host names (`host_authorization`),
 | `host_authorization` | answer only the app's own host names (DNS rebinding) |
 | `content_security_policy`, `default_headers` | the security headers |
 | `public` | the static files |
+
+## Tests
+
+A page has specs of its route's HTML, not only of its model (core/ui's `spec/`, a plugin's
+`spec/` through `spec/plugin_helper.rb` with recorded `--json` fixtures), run in the ui's dev
+image with RuboCop clean (core/ui's README, "Test"). Specs do not see layout: a page that is new
+or changed in layout is also checked in headless Chrome at a desktop and a phone size, light and
+dark, with no page errors, and the item's Log says what was checked.
