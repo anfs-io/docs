@@ -4,7 +4,6 @@ id: anfs-l9vlw
 title: "anfsd validate checks the severity extension (event spec 1.4.0); anfsd's emitters set it"
 kind: task
 state: draft
-needs: person
 unit: agents
 created: 2026-12-18
 repos: [runtime, core]
@@ -36,3 +35,4 @@ Acceptance: `anfs events validate` on a line with `"severity":"critical"` names 
 the Activity summary shows died containers as warnings.
 
 **Needs the person:** tag anfs-io/events v1.4.0 after reading b162c70.
+- 2026-12-18: anfs-io/events tagged v1.4.0 (b162c70) by the person's go; no longer waits on the person.
