@@ -59,6 +59,7 @@ and 04. 01 only writes the log and reads it, in the format 02 ships as is.
 - [anfs-604g](../items/anfs-604g-coordinator.md) plan, ready: a coordinator per space: `wsm lease`, `wsm listen`, Claude hooks, notifications
 - [anfs-ho9n](../items/anfs-ho9n-core-ui-s-default-host-port-9292-clashes.md) bug, ready: core/ui's default host port 9292 clashes with gemstash
 - [anfs-f03d](../items/anfs-f03d-dispatch-on-end-to-end-budgets-a-pause.md) plan, ready: dispatch on, end to end: budgets, a pause flag, a breaker, TRACEPARENT, systemd units
+- [anfs-9gzap](../items/anfs-9gzap-cc-remembers-its-claude-code-session-per.md) task, ready: cc remembers its Claude Code session per shell: cc-resume with no argument resumes it
 - [anfs-5nld](../items/anfs-5nld-are-os-notifications-worth-it.md) idea, draft: Are OS notifications worth it?
 - [anfs-ug6j](../items/anfs-ug6j-verify-under-load.md) bug, draft: verify: under load
 - [anfs-wh85](../items/anfs-wh85-runs-file-reports-by-event.md) idea, draft: Runs file reports by event
