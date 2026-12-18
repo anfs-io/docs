@@ -1,0 +1,42 @@
+---
+type: item
+id: anfs-wcnh2
+title: "Activity on desktop: a filter sidebar beside the table; an icon rail for the areas (a trial)"
+kind: task
+state: draft
+unit: ui
+after: [anfs-krb5q]
+created: 2026-12-18
+generated: {by: claude-code, at: "2026-12-18T14:53:19+08:00"}
+---
+
+# Activity on desktop: a filter sidebar beside the table; an icon rail for the areas (a trial)
+
+The person (2026-12-18), after anfs-krb5q: Activity reads much better; now the desktop layout of a
+good network controller's event log (their reference: a screenshot of UniFi's; the pattern, not its
+look).
+
+**Do (desktop):**
+1. **A filter sidebar** left of the events table, replacing the filter bar above it:
+   - search over the events (type, subject, data);
+   - time presets as a segmented control (1D, 3D, 1W, 2W, 1M) plus a custom range;
+   - severity as four toggle buttons, each a short coloured bar (info, notice/warn, error…; the
+     scale the table's severity column draws), several at once;
+   - domains as checkboxes with counts (container, package, pod, source, report, run…);
+   - an "Events" section: event types as a searchable checkbox list with counts;
+   - a "group similar" toggle: repeated events (same type and subject) folded into one row with a
+     count and the time range;
+   - collapsible (a button folds the sidebar away), the state kept per browser.
+   Every choice stays in the URL, as now (REST; standards/roda-apps.md).
+2. **The table:** columns domain, event (the type in words), description (a one-line summary from
+   the type and data: "ppm installed core/anfs 0.44.0", "container ui died (exit 1)"), severity as
+   the bar glyph, and time ("Today at 14:15", older as dates); host, space and actor remain as
+   optional columns. A row opens the event's page, as now.
+3. **An icon rail, as a trial:** the areas (today the bar across the top) as icons down the far
+   left, with tooltips, behind a setting or a per-browser toggle, so the person can compare; the
+   top bar stays.
+4. **Phone:** unchanged in spirit: the sidebar becomes a filter sheet opened from a button; the
+   rail never shows.
+
+**Done when:** on the desktop the person filters from the sidebar as on the reference, folds
+repeats, and can switch the rail on and off.
