@@ -1,3 +1,8 @@
+---
+type: guide
+title: "Agent native: overview"
+---
+
 # Agent native: overview
 
 A one-page map of the agents work, written 2026-10-24. It summarizes [AGENT-NATIVE.md](AGENT-NATIVE.md), [AGENT-NATIVE-REVIEW.md](AGENT-NATIVE-REVIEW.md) and the plans under [units/agents](units/agents.md). It decides nothing; where it and those differ, they win.

@@ -1,3 +1,9 @@
+---
+type: research
+title: "cim and ctm: an evaluation (2026-12-15)"
+date: 2026-12-15
+---
+
 # cim and ctm: an evaluation (2026-12-15)
 
 Asked by the person, for after the roadmap's current order. Read from stack/cloud-infrastructure-manager

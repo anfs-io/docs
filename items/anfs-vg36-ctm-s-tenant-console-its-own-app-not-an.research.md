@@ -1,3 +1,8 @@
+---
+type: research
+date: 2026-12-17
+---
+
 # anfs-vg36 research: ctm's tenant console, and what it shares with anfs-ui
 
 For [anfs-vg36](anfs-vg36-ctm-s-tenant-console-its-own-app-not-an.md). Written 2026-12-17.

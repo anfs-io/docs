@@ -1,3 +1,9 @@
+---
+type: review
+title: "Agent native: review and recommendations"
+date: 2026-10-24
+---
+
 # Agent native: review and recommendations
 
 Companion to `AGENT-NATIVE.md`. Written 2026-10-24 from a review session (Claude, claude.ai) of the

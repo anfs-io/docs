@@ -1,3 +1,8 @@
+---
+type: research
+date: 2026-12-17
+---
+
 # anfs-p6yf: the router, alternatives to VyOS (research)
 
 Item: [anfs-p6yf](anfs-p6yf-router-a-debian-13-router-kind-in-cim.md). Written 2026-12-17.

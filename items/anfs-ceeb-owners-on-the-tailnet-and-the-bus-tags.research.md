@@ -1,3 +1,8 @@
+---
+type: research
+date: 2026-12-16
+---
+
 # anfs-ceeb research: Tailscale and NATS for owners
 
 Attachment of [anfs-ceeb](anfs-ceeb-owners-on-the-tailnet-and-the-bus-tags.md). Written

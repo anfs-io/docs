@@ -1,3 +1,9 @@
+---
+type: research
+title: "Making new anfs tools cheaper to build"
+date: 2026-12-11
+---
+
 # Making new anfs tools cheaper to build
 
 ## Purpose

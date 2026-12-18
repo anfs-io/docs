@@ -1,6 +1,7 @@
 ---
-status: review
-objective: Where pushing images lives and which repositories it reaches, from the facts (researched 2026-12-14)
+type: findings
+date: 2026-12-14
+description: Where pushing images lives and which repositories it reaches, from the facts (researched 2026-12-14)
 ---
 
 # 05 — Push: findings

@@ -1,3 +1,8 @@
+---
+type: findings
+date: 2026-12-13
+---
+
 # Pre-anfs residue on this machine
 
 Inspected 2026-12-13 (`ls -la`, `readlink`, `find -L … -type l` for dangling links; core and stack

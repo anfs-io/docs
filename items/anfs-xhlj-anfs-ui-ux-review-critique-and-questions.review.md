@@ -1,3 +1,8 @@
+---
+type: review
+date: 2026-12-16
+---
+
 # anfs-ui UX review: the critique (anfs-xhlj)
 
 The item (`anfs-xhlj-anfs-ui-ux-review-critique-and-questions.md`) has the top findings, the questions and the structural options. This is the whole critique.

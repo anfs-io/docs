@@ -1,3 +1,8 @@
+---
+type: research
+date: 2026-12-16
+---
+
 # anfs-5s1n research: chezmoi as the dotfile engine ppm wraps (2026-12-16)
 
 The evaluation behind [anfs-5s1n](anfs-5s1n-evaluate-chezmoi-as-the-dotfile-engine.md). Research

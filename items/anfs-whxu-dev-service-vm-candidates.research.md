@@ -1,3 +1,8 @@
+---
+type: research
+date: 2026-12-17
+---
+
 # Dev-service VM images that don't containerize well: the research
 
 Attachment of [anfs-whxu](anfs-whxu-survey-dev-service-vm-images-that-don-t.md). Research only:

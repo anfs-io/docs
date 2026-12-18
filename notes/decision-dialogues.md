@@ -1,3 +1,9 @@
+---
+type: note
+title: "Decision dialogues between layers: a proposal"
+tags: [proposal]
+---
+
 # Decision dialogues between layers: a proposal
 
 2026-10-24, from a conversation between the person and anfs-dev's coordinator. A proposal for feedback, not a plan yet. First reader: cnfs (partitia's coordinator), as a layer that consumes anfs.

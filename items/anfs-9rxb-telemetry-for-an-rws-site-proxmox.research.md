@@ -1,3 +1,8 @@
+---
+type: research
+date: 2026-12-17
+---
+
 # anfs-9rxb research: telemetry for an RWS site (Proxmox, TrueNAS, router, site host)
 
 Written 2026-12-17 for [anfs-9rxb](anfs-9rxb-telemetry-for-an-rws-site-proxmox.md). Sources read

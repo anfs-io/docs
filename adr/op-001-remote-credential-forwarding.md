@@ -1,3 +1,11 @@
+---
+type: adr
+title: "ADR-001: Remote Credential Forwarding via 1Password Service Accounts"
+date: 2026-02-09
+status: accepted
+decision-makers: ["Roberto"]
+---
+
 # ADR-001: Remote Credential Forwarding via 1Password Service Accounts
 
 **Status:** Accepted  

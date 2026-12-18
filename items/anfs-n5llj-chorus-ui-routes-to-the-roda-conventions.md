@@ -16,7 +16,7 @@ generated: {by: claude-code, at: "2026-12-18T11:46:10+08:00"}
 ## Spec
 
 Bring chorus's ui plugin (stack `packages/chorus/ui/plugin.rb`, `ui/lib/chorus_ui.rb`) in line
-with the [Roda apps conventions](../notes/roda-apps.md),
+with the [Roda apps conventions](../standards/roda-apps.md),
 with what core/ui needs for it (`containers/ui/app.rb`, `plugin_routes.rb`, `lib/anfs/plugin.rb`).
 
 - **`/units/:unit` is a real show page**, replacing `/items/units/:unit` (which shows only the

@@ -1,3 +1,9 @@
+---
+type: note
+title: "Project: bring every anfs tool up to the conventions"
+tags: [proposal]
+---
+
 # Project: bring every anfs tool up to the conventions
 
 A project brief for a Claude Code session. **It depends on `anfs-tool-dev-efficiency.md`:** start only once `ppm tool validate` (P2) and the `anfs-tools` skill (P3) exist. Without the validator, every audit means reading all the conventions again, and different sessions would judge "compliant" differently.

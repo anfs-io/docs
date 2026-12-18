@@ -1,3 +1,12 @@
+---
+type: standard
+title: "Roda apps: conventions"
+unit: toolkit-api
+status: stable
+description: "How anfs builds its web apps: Roda with Phlex, REST paths per resource, matchers and path helpers defined once"
+items: [anfs-n5llj]
+---
+
 # Roda apps: conventions
 
 For builders of anfs: how anfs's web apps are written. (Consumers' documentation is core's

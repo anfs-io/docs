@@ -1,3 +1,9 @@
+---
+type: review
+title: "cnfs: a review against anfs today (2026-12-15)"
+date: 2026-12-15
+---
+
 # cnfs: a review against anfs today (2026-12-15)
 
 Asked by the person. `cnfs` is cnfs's tool for the Rails apps and engines built on Partitia:

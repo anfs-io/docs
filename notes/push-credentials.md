@@ -1,3 +1,9 @@
+---
+type: research
+title: "Pushing without approving 1Password every time: options (2026-12-15)"
+date: 2026-12-15
+---
+
 # Pushing without approving 1Password every time: options (2026-12-15)
 
 **Status: options, not decided.** The person, 2026-12-15: "write this up as options but not yet

@@ -1,3 +1,8 @@
+---
+type: research
+date: 2026-12-17
+---
+
 # anfs-mwz3 research: Orca (orca.dev) against anfs
 
 Attachment of [anfs-mwz3](anfs-mwz3-evaluate-orca-orca-dev-vs-anfs-gaps-lift.md). Written

@@ -1,3 +1,8 @@
+---
+type: research
+date: 2026-12-16
+---
+
 # anfs-c3tc research: agent credentials by proxy (2026-12-16)
 
 The evaluation behind [anfs-c3tc](anfs-c3tc-agent-credentials-by-proxy-vms-get.md), step 1. Research

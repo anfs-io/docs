@@ -1,3 +1,8 @@
+---
+type: research
+date: 2026-12-17
+---
+
 # anfs-g0fl research: self-hosted identity providers for the tenant console and the operator
 
 For [anfs-g0fl](anfs-g0fl-identity-provider-evaluation-and-the.md), the evaluation half. Written

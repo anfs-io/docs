@@ -11,15 +11,15 @@ generated: {by: claude-code, at: "2026-12-18T12:20:04+08:00"}
 
 # Chorus documents: one typed class beside work (ADRs, standards, reviews, research), a format 2.1
 
-**Needs the person:** decide the recommendations below. Reply with the numbers you change; the
-rest go as recommended. The open questions (Q1-Q6) each carry a recommendation too.
+Decided: the person accepted every recommendation below and answered Q1-Q6 as recommended
+(2026-12-18, "Accepted" at the end).
 
 ## Spec
 
 The person, 2026-12-18 (summarized): format 2 models work well. Units contain items, each with
 front matter, an id, a log and attachments. But a source also collects documents that are not
 work: evaluations, reviews, proposals, working notes, ADRs, and now standards and conventions
-(the living rules builders follow, like [notes/roda-apps.md](../notes/roda-apps.md)). Today they
+(the living rules builders follow, like [standards/roda-apps.md](../standards/roda-apps.md)). Today they
 sit in ad-hoc directories, and FORMAT.md §1 lists `notes/ adr/ reviews/ reports/` "as they are".
 The person suspects one class, **documents**, typed by front matter and related to units and items
 the way an item belongs to a unit. Then the ui could show "all reviews, when they happened, what

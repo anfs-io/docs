@@ -1,3 +1,8 @@
+---
+type: findings
+date: 2026-12-17
+---
+
 # anfs-vkaq: inventory of the vocabulary (2026-12-17)
 
 Counts of the words the decision changes, before the code's rename. Docs: counted after this

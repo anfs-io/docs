@@ -1,3 +1,9 @@
+---
+type: research
+title: "anfs implode: evaluation, and a proposed `ppm doctor`"
+date: 2026-12-11
+---
+
 # anfs implode: evaluation, and a proposed `ppm doctor`
 
 Date: 2026-12-11. Context: after large package changes (ADR anfs-001), other machines need to be

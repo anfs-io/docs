@@ -1,3 +1,8 @@
+---
+type: roadmap
+title: "Roadmap: images, one API, deployment"
+---
+
 # Roadmap: images, one API, deployment
 
 Written 2026-10-13, after the pim audit. The order to take the units in, what each step needs

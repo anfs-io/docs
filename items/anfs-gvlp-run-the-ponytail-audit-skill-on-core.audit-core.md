@@ -1,3 +1,8 @@
+---
+type: review
+date: 2026-12-17
+---
+
 # ponytail-audit: core (c737635)
 
 The report ponytail-audit asks for (its SKILL.md, DietrichGebert/ponytail c018488), written here

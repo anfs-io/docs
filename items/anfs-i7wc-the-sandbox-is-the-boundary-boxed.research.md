@@ -1,3 +1,8 @@
+---
+type: research
+date: 2026-12-17
+---
+
 # anfs-i7wc research: today's isolation, the subscription, two box shapes
 
 Written 2026-12-17 against runtime main `9423365` (anfsd v0.8.0), core main `dfefad2`

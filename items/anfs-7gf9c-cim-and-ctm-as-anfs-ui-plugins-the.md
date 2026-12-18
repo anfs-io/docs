@@ -21,7 +21,7 @@ Decided by the person (2026-12-18), replacing anfs-vg36's separate tenant consol
   will call through ctm's interface (anfs-y5g4).
 - **Reach, not auth:** localhost and the tailnet only; actions from the tailnet only with
   `ANFS_UI_REMOTE_ACTIONS=1` (the tailnet identity is then the auth). Never outside-facing.
-- **Conventions:** `notes/roda-apps.md` (REST paths, matchers defined once, path helpers, Phlex
+- **Conventions:** `standards/roda-apps.md` (REST paths, matchers defined once, path helpers, Phlex
   components); telemetry as the ui has it (anfs-37q5x).
 
 *Unsure:* what ctm's single-tenant deploy needs from ctm that it doesn't offer yet; vg36's Spec and

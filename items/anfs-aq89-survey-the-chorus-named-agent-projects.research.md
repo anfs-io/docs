@@ -1,3 +1,8 @@
+---
+type: research
+date: 2026-12-17
+---
+
 # anfs-aq89 research: the Chorus-named agent projects, their close kin, and anfs
 
 Attachment of [anfs-aq89](anfs-aq89-survey-the-chorus-named-agent-projects.md). Written

@@ -1,3 +1,8 @@
+---
+type: research
+date: 2026-12-17
+---
+
 # anfs-avta research: a machine-secrets store for anfs (OpenBao first)
 
 Read 2026-12-17. The item is [anfs-avta](anfs-avta-evaluate-openbao-and-alternatives-as.md).

@@ -1,3 +1,8 @@
+---
+type: research
+date: 2026-12-18
+---
+
 # anfs-37q5x research: anfs-ui (and the tenant console) to pcm's telemetry stack, off the shelf
 
 For [anfs-37q5x](anfs-37q5x-anfs-ui-and-the-tenant-console.md). Written 2026-12-18. An evaluation:

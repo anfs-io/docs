@@ -1,3 +1,8 @@
+---
+type: note
+title: "Old names"
+---
+
 # Old names
 
 Docs written before the repos merged use the old names. Unfinished units have been updated; finished ones are left as they were written.

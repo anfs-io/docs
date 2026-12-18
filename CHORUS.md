@@ -1,3 +1,8 @@
+---
+type: guide
+title: "The chorus"
+---
+
 # The chorus
 
 Every agent on every machine, working as one over the bus. This page is its structure: the words,

@@ -1,6 +1,9 @@
 ---
-objective: Shell snippet load order is declared and enforced, and provenance is queryable
-status: proposed
+type: note
+title: "Shell Snippet Load Order & Namespacing"
+status: deprecated
+description: Shell snippet load order is declared and enforced, and provenance is queryable
+tags: [proposal]
 ---
 
 > **Historical design note** (pre-anfs, ppm era): names such as `ppm/system`, `.installed` and

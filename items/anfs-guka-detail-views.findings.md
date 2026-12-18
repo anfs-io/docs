@@ -1,6 +1,7 @@
 ---
-status: review
-objective: How every tool's detail views print today, who reads them, whether a standard (and --json) is worth it, and what it would cost (surveyed 2026-12-14)
+type: findings
+date: 2026-12-14
+description: How every tool's detail views print today, who reads them, whether a standard (and --json) is worth it, and what it would cost (surveyed 2026-12-14)
 ---
 
 # 08 — Detail views: findings

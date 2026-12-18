@@ -1,3 +1,8 @@
+---
+type: research
+date: 2026-12-17
+---
+
 # anfs-8om8 research: ctm, the tenant manager, against Proxmox VE and its tools
 
 For [anfs-8om8](anfs-8om8-ctm-the-anfs-tenant-manager-tenants-on-a.md). Written 2026-12-17. No

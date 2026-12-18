@@ -1,3 +1,8 @@
+---
+type: guide
+title: "Images: a first walk"
+---
+
 # Images: a first walk
 
 You have installed anfs and `pmm` (`ppm install core/pmm`). This walk takes about fifteen

@@ -1,3 +1,8 @@
+---
+type: research
+date: 2026-12-16
+---
+
 # The agent workflow as it runs (2026-12-16): the walk-throughs
 
 Attachment of [anfs-m2a6](anfs-m2a6-review-the-agent-workflow-end-to-end.md). Read on mbp2 (the

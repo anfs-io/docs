@@ -1,3 +1,9 @@
+---
+type: review
+title: "Claude Code settings on this Mac: a review"
+date: 2026-10-23
+---
+
 # Claude Code settings on this Mac: a review
 
 2026-10-23, for the person, before dispatch (agents/02b) is turned on. What is there, where it

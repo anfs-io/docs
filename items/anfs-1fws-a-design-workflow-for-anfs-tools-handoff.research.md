@@ -1,3 +1,8 @@
+---
+type: research
+date: 2026-12-16
+---
+
 # anfs-1fws research: design tools, the handoff layer, and how teams work (2026-12-16)
 
 The research behind [anfs-1fws](anfs-1fws-a-design-workflow-for-anfs-tools-handoff.md). Web search and

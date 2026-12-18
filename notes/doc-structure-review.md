@@ -1,3 +1,9 @@
+---
+type: review
+title: "The chorus document format: a review, and chorus format v2 (2026-12-15)"
+date: 2026-12-15
+---
+
 # The chorus document format: a review, and chorus format v2 (2026-12-15)
 
 Asked by the person: the format (units, plans, logs, ROADMAP, BACKLOG) "was conceived about a

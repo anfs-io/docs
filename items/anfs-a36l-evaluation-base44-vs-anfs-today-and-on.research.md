@@ -1,3 +1,8 @@
+---
+type: research
+date: 2026-12-17
+---
+
 # Base44 vs anfs, today and on the roadmap: the research
 
 Attachment of [anfs-a36l](anfs-a36l-evaluation-base44-vs-anfs-today-and-on.md). An evaluation, not a

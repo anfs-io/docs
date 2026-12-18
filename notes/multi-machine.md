@@ -1,3 +1,8 @@
+---
+type: note
+title: "Several machines, several agents, the same projects (2026-12-15)"
+---
+
 # Several machines, several agents, the same projects (2026-12-15)
 
 Asked by the person after cnfs's histories split: this Mac's checkout had four commits on `main`,

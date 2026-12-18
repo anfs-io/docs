@@ -1,6 +1,8 @@
 ---
-objective: Choose how agent orchestrators plug into ANFS as interchangeable front ends
-status: proposed
+type: research
+title: "Orchestrator Evaluation: Firstmate and Paperclip"
+description: Choose how agent orchestrators plug into ANFS as interchangeable front ends
+date: 2026-10-10
 ---
 
 # Orchestrator Evaluation: Firstmate and Paperclip

@@ -1,3 +1,9 @@
+---
+type: note
+title: "Agent native: what the A in ANFS means"
+tags: [proposal]
+---
+
 # Agent native: what the A in ANFS means
 
 Draft for discussion, 2026-10-23. Nothing here is decided until the person says so. It came out

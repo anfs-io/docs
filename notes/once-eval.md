@@ -1,6 +1,8 @@
 ---
-objective: Decide what anfs/pcm takes from 37signals ONCE; design pluggable pcm ingress (proxy + edge) and plan step 1
-status: in progress (steps 1–2 done, step 3 built)
+type: research
+title: "ONCE Evaluation and pcm Ingress Design"
+description: Decide what anfs/pcm takes from 37signals ONCE; design pluggable pcm ingress (proxy + edge) and plan step 1
+date: 2026-10-10
 ---
 
 # ONCE Evaluation and pcm Ingress Design

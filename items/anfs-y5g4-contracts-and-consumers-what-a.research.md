@@ -1,3 +1,8 @@
+---
+type: research
+date: 2026-12-17
+---
+
 # anfs-y5g4 research: contracts and consumers (2026-12-17)
 
 The research behind [anfs-y5g4](anfs-y5g4-contracts-and-consumers-what-a.md). Read on this host

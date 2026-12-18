@@ -1,3 +1,8 @@
+---
+type: review
+date: 2026-12-16
+---
+
 # The design as discussed (2026-12-16): an adversarial critique
 
 Attachment of [anfs-m2a6](anfs-m2a6-review-the-agent-workflow-end-to-end.md). Attacks "The design

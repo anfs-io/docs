@@ -1,6 +1,7 @@
 ---
-status: review
-objective: The design for one anfs view of every host on the phone over the tailnet. Each UI stays on localhost, and one aggregating host gathers the others with `ssh host anfs connect` over Tailscale SSH, tagged hosts listed by tag. Also what tsm must provide, and the plans in order
+type: review
+date: 2026-12-14
+description: The design for one anfs view of every host on the phone over the tailnet. Each UI stays on localhost, and one aggregating host gathers the others with `ssh host anfs connect` over Tailscale SSH, tagged hosts listed by tag. Also what tsm must provide, and the plans in order
 ---
 
 # Review: 02-tailnet-ui, one anfs UI across the tailnet

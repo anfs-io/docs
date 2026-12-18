@@ -1,3 +1,8 @@
+---
+type: note
+title: "What will make development go faster"
+---
+
 # What will make development go faster
 
 2026-10-24, for the person: "what will make development go faster", and the time from a ticket filed to it being implemented. Three read-only audits ran in parallel; their full findings, with file:line evidence and measurements, are in [dev-speed/tests.md](dev-speed/tests.md), [dev-speed/pipeline.md](dev-speed/pipeline.md) and [dev-speed/code.md](dev-speed/code.md). This page is the synthesis and a proposed order of work.

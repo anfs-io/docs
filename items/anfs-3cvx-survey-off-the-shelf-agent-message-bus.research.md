@@ -1,3 +1,8 @@
+---
+type: research
+date: 2026-12-16
+---
+
 # anfs-3cvx research: off-the-shelf message buses for agents, and what to lift
 
 Attachment of [anfs-3cvx](anfs-3cvx-survey-off-the-shelf-agent-message-bus.md). Written

@@ -1,3 +1,8 @@
+---
+type: research
+date: 2026-12-17
+---
+
 # anfs-wvhe research: driving an installer with no answer file (2026-12-17)
 
 The evaluation behind [anfs-wvhe](anfs-wvhe-pmm-drive-an-interactive-installer-keys.md). Reading

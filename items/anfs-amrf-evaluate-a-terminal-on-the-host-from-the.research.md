@@ -1,3 +1,8 @@
+---
+type: research
+date: 2026-12-17
+---
+
 # anfs-amrf research: a terminal on the host from the web UI
 
 For [anfs-amrf](anfs-amrf-evaluate-a-terminal-on-the-host-from-the.md). Read 2026-12-17: core

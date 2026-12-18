@@ -1,3 +1,8 @@
+---
+type: roadmap
+title: "Roadmap: apps, infrastructure, components"
+---
+
 # Roadmap: apps, infrastructure, components
 
 Started 2026-10-19. The second roadmap: what comes after the toolkit's foundations in

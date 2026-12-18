@@ -1,3 +1,8 @@
+---
+type: guide
+title: "dev-process: how anfs gets developed"
+---
+
 # dev-process: how anfs gets developed
 
 Started 2026-12-11. A handoff for the next agent, and the home for this work until it has a unit

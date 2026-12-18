@@ -84,7 +84,7 @@ Still to write:
 - [ ] T010 the README's opening, once docs-cleanup's last plan states what anfs is (the unit's
   decision 2): the README then points at `docs/architecture/overview.md` for the rest.
 
-Written for builders instead, here: `notes/roda-apps.md`, the Roda conventions (REST per
+Written for builders instead, here: `standards/roda-apps.md`, the Roda conventions (REST per
 resource, hash_branches, symbol/class matchers, path, Phlex partials, typecast_params, all_verbs
 and forms, route_csrf, type_routing/json, error handling, telemetry, auth), checked against Roda
 3.111's docs. Proposed: a `standards/` directory here for builders' conventions (this page, the
@@ -111,7 +111,7 @@ anfs-3fgrt (a cim site's own README, generated: a different document).
   `docs/` (ff8c4d0), taken out.
 - stack@4b351b0: AGENTS.md's "Documentation" pointer.
 - The person's correction: core/docs is for consumers, builders' material is here.
-  core@518534e: the Roda page out of core (to `notes/roda-apps.md` here), AGENTS.md's split as
+  core@518534e: the Roda page out of core (to `standards/roda-apps.md` here), AGENTS.md's split as
   consumers and builders, a builder-level line out of the overview; stack@68f2cb2 the same
   wording; this source's README says the mirror.
 - Found while writing: core AGENTS.md says a running qemu machine is snapshotted running (pmm

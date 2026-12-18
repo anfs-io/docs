@@ -1,3 +1,9 @@
+---
+type: research
+title: "herdr: what it offers, and what it means for the anfs bus and chorus"
+date: 2026-12-11
+---
+
 # herdr: what it offers, and what it means for the anfs bus and chorus
 
 Written 2026-12-11, ahead of moving from tmux to herdr. From herdr's and herdr-core's own READMEs,

@@ -1,3 +1,8 @@
+---
+type: deliverable
+title: "ANFS 1.0: the deliverable"
+---
+
 # ANFS 1.0: the deliverable
 
 **Status: agreed with the person (2026-12-15).** What "done" means for ANFS, in

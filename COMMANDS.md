@@ -1,3 +1,8 @@
+---
+type: guide
+title: "Commands: what to run, and when"
+---
+
 # Commands: what to run, and when
 
 A task-oriented guide to the anfs command line. Each section starts from something you want to do, says when to reach for it, gives the few commands that do it, and says what you should see. The [reference](#reference) at the end lists every command, tool by tool.

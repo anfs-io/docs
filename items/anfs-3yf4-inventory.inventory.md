@@ -1,6 +1,7 @@
 ---
-plan: 01-inventory
-gathered: 2026-12-13 (an agent, read-only)
+type: findings
+date: 2026-12-13
+generated: agent
 ---
 
 # Inventory: where every tool's definitions come from

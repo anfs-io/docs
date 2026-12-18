@@ -1,3 +1,8 @@
+---
+type: review
+date: 2026-12-17
+---
+
 # ponytail-audit: stack (6f34edd)
 
 The report ponytail-audit asks for, written here instead of in stack: the audit was read-only,
