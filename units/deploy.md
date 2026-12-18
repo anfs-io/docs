@@ -128,7 +128,6 @@ deployments/web/
 - [anfs-ru5z](../items/anfs-ru5z-ctm-console-writes-plan-confirm-apply.md) plan, ready: ctm console writes: plan, confirm, apply, quota shown; two tenants and isolation drills
 - [anfs-sizg](../items/anfs-sizg-telemetry-on-the-lab-pve1-3-and-node2.md) task, ready: telemetry on the lab: pve1-3 and node2 into node2's telemetry, proven
 - [anfs-ty6n](../items/anfs-ty6n-ctm-slice-4-vms-behind-the-quota-vm-new.md) plan, ready: ctm slice 4: VMs behind the quota (vm new/list/show/rm, plan/apply, power)
-- [anfs-vg36](../items/anfs-vg36-ctm-s-tenant-console-its-own-app-not-an.md) plan, ready: ctm's tenant console: its own app, not an anfs ui plugin; a shared Roda base (proposal)
 - [anfs-vkl9](../items/anfs-vkl9-cim-network-leg-add-rm-list-router-legs.md) task, ready: cim network leg add|rm|list: router legs as cim's own interface (ctm calls it)
 - [anfs-xd44](../items/anfs-xd44-cim-on-node2-s-lab-the-lab-as-a-cim-site.md) plan, ready: cim on node2's lab: the lab as a cim site, the cluster layer adopting rws-lab
 - [anfs-xwuo](../items/anfs-xwuo-ctm-slice-3-a-tenant-on-the-cluster-pool.md) plan, ready: ctm slice 3: a tenant on the cluster (pool, user, token, ACLs, VNet, VMID block)
@@ -158,6 +157,7 @@ deployments/web/
 - [anfs-ux9b](../items/anfs-ux9b-cim-remove-kinds-vyos-after-the-router.md) idea, draft: cim: remove kinds/vyos after the router kind's lab run
 - [anfs-vmjje](../items/anfs-vmjje-cim-a-guest-a-network-or-service-apply.md) idea, draft: cim: a guest a network or service apply makes is replicated only at the next cim cluster apply
 - [anfs-3fgrt](../items/anfs-3fgrt-cim-writes-a-site-s-readme-md-what-is.md) idea, draft: cim writes a site's README.md: what is deployed, in prose and Mermaid, from the site's assets
+- [anfs-7gf9c](../items/anfs-7gf9c-cim-and-ctm-as-anfs-ui-plugins-the.md) plan, draft: cim and ctm as anfs UI plugins: the single operator's console (infrastructure, one tenant)
 - [anfs-c7p4c](../items/anfs-c7p4c-cim-writes-ip-unprivileged-port-start-in.md) bug, draft: cim writes ip_unprivileged_port_start in two sysctl files: one owner
 - [anfs-gdchr](../items/anfs-gdchr-cim-no-layer-gives-storage-local-the.md) task, draft: cim: no layer gives storage local the snippets and import content the kinds need
 - [anfs-hor0l](../items/anfs-hor0l-authentik-as-a-cim-service-pcm-authentik.md) task, draft: authentik as a cim service (pcm-authentik), so cim manages it and the site's DNS names it
@@ -168,4 +168,5 @@ deployments/web/
 - [anfs-ng4d3](../items/anfs-ng4d3-pcm-dnsmasq-the-site-s-dns-from-stack-s.md) plan, done: pcm-dnsmasq: the site's DNS from stack's dnsmasq container, names from the inventory
 - [anfs-sqx7g](../items/anfs-sqx7g-cim-pcm-telemetry-s-verify-does-not.md) idea, done: cim: pcm-telemetry's verify does not expect node_* from a router's members (lan_agents)
 - [anfs-i2m5](../items/anfs-i2m5-ctm-slice-6-the-ui-plugin-a-poc-meta-rpc.md) plan, dropped: ctm slice 6: the ui plugin, a POC (meta.rpc, operator's ui, --tenant)
+- [anfs-vg36](../items/anfs-vg36-ctm-s-tenant-console-its-own-app-not-an.md) plan, dropped: ctm's tenant console: its own app, not an anfs ui plugin; a shared Roda base (proposal)
 <!-- /chorus:items -->

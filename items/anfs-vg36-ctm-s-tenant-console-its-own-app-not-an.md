@@ -3,7 +3,7 @@ type: item
 id: anfs-vg36
 title: "ctm's tenant console: its own app, not an anfs ui plugin; a shared Roda base (proposal)"
 kind: plan
-state: ready
+state: dropped
 unit: deploy
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T20:49:22+08:00"}
@@ -169,3 +169,13 @@ Yes to all, with two notes:
   (`localhost/anfs-web:<version>`, the console `FROM` it). Later, a GitHub Action pushes it to
   ghcr.io on tag (anfs's own workflow: no dependency on CNFS's). Gemstash only when something
   outside an image needs the gem, as a hosted service with an owner; not in this phase.
+
+## Superseded (the person, 2026-12-18)
+
+Reversed: there is one anfs app, the anfs ui; cim and ctm ship plugins to it (as chorus does), for
+the single operator: the infrastructure's state, and deploying as the one tenant. It is never
+outside-facing (localhost and the tailnet; remote actions only with `ANFS_UI_REMOTE_ACTIONS=1`), so
+it needs no auth of its own; telemetry yes. Customers get RWS's own app, built on cnfs (Rails,
+Partitia), filed under RWS. Both drive the same engine (the tofu in `resources/`, through ctm and
+cim); RWS's app never shells into tofu: it calls ctm through a defined interface (anfs-y5g4). No
+shared Roda base or workbench. Continued in anfs-7gf9c.
