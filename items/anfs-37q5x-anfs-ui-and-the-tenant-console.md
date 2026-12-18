@@ -3,7 +3,7 @@ type: item
 id: anfs-37q5x
 title: "anfs-ui and the tenant console: OpenTelemetry to pcm's telemetry stack (evaluation)"
 kind: idea
-state: draft
+state: done
 unit: toolkit-api
 created: 2026-12-18
 generated: {by: claude-code, at: "2026-12-18T11:33:04+08:00"}
@@ -87,3 +87,4 @@ anfs-u7vhm; 5 is anfs-soew's; 3 (logs) not taken yet; 6 with anfs-vg36.
 - Proved against the real stack (`pcm up telemetry`, then down): a 200, a 404 and a forced 500
   landed in Tempo, the 500 with status error and its `exception` event.
 - 3 (logs) not taken. 4 filed as anfs-u7vhm (stacks); 5 is anfs-soew's. 6 waits for anfs-vg36.
+- 2026-12-18: done (the person). Traces built (core 267f40b, ui 0.14.0); request logs left for later; the tenant-console part moot (anfs-7gf9c).
