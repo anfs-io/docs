@@ -16,6 +16,8 @@ reached on localhost and the tailnet only; never outside-facing. Its conventions
 - [anfs-7gf9c](../items/anfs-7gf9c-cim-and-ctm-as-anfs-ui-plugins-the.md) plan, draft: cim and ctm as anfs UI plugins: the single operator's console (infrastructure, one tenant)
 - [anfs-hcn1g](../items/anfs-hcn1g-ui-dev-reload-an-edit-to-views-events-rb.md) bug, draft: ui dev reload: an edit to views/events.rb breaks pages until a restart (no Views::FilterSidebar)
 - [anfs-mt33x](../items/anfs-mt33x-ui-questions-from-anfs-kygen-the-pager.md) task, draft: UI questions from anfs-kygen: the pager, the header's counts, Commands' place, chorus's 'Activity'
+- [anfs-8fdma](../items/anfs-8fdma-ui-one-list-page-component-filters-model.md) idea, draft: ui: one list-page component (filters model, table, pager), a SQLite index, a page skill
+- [anfs-pl69r](../items/anfs-pl69r-ui-drop-commands-rail-icons-always-shown.md) task, draft: ui: drop Commands, rail icons always shown, tooltips beside the icons
 - [anfs-1kqgu](../items/anfs-1kqgu-core-ui-s-kinds-row-actions-to-the-roda.md) task, done: core ui's kinds' row actions to the Roda conventions: the verb on the resource, the CSRF token
 - [anfs-1nui0](../items/anfs-1nui0-chorus-ui-item-pages-404-for-5-character.md) bug, done: chorus UI: item pages 404 for 5-character ids (the id route allows 4 only)
 - [anfs-37q5x](../items/anfs-37q5x-anfs-ui-and-the-tenant-console.md) idea, done: anfs-ui and the tenant console: OpenTelemetry to pcm's telemetry stack (evaluation)
