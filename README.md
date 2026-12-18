@@ -23,7 +23,7 @@ flowchart LR
 
 Each layer serves the ones above it: ANFS is the foundation, and the organizations and products built on it (Roteoh, RWS, LGAT, cnfs) consume it as spaces and sources of their own.
 
-This repository holds the planning and design docs for [anfs](https://github.com/anfs-io/system) and [stack](https://github.com/anfs-io/stack). The code repos keep only what has to travel with a clone: READMEs and agent instructions (`AGENTS.md`).
+This repository is for **builders**, the people who build or extend [anfs](https://github.com/anfs-io/system) and [stack](https://github.com/anfs-io/stack): their conventions and standards, internals, and how anfs got here: what is being done now, plans, findings, decisions and why. **Consumers**, who use the toolkit, read core's [docs/](https://github.com/anfs-io/system/tree/main/docs): how it works now and how to get it working, kept current with the code; a change to how something works updates it there.
 
 ## Contents
 
@@ -44,7 +44,7 @@ This repository holds the planning and design docs for [anfs](https://github.com
 ### Directories
 
 - [units/](units/): one file per unit of work (`units/<unit>.md`: objective, state, decisions, and a generated list of its items). Good entry points: [agents](units/agents.md) (the bus, dispatch, inbox, coordinator), [stacks](units/stacks.md), [wsm-spaces](units/wsm-spaces.md), [report](units/report.md), [tutorial](units/tutorial.md).
-- [notes/](notes/): evaluations and one-off investigations: [orchestrators](notes/orchestrators-eval.md), [ONCE and ingress](notes/once-eval.md), [shell snippet order](notes/shell-sort.md), [package debug mode](notes/dev-debug.md), [herdr and the bus](notes/herdr-eval.md), [old names](notes/old-names.md), [what will make development go faster](notes/dev-speed.md).
+- [notes/](notes/): evaluations and one-off investigations: [orchestrators](notes/orchestrators-eval.md), [ONCE and ingress](notes/once-eval.md), [shell snippet order](notes/shell-sort.md), [package debug mode](notes/dev-debug.md), [herdr and the bus](notes/herdr-eval.md), [old names](notes/old-names.md), [Roda apps: conventions](notes/roda-apps.md), [what will make development go faster](notes/dev-speed.md).
 - [adr/](adr/): architecture decision records, named `<package>-NNN-<title>.md`: [op-001 remote credential forwarding](adr/op-001-remote-credential-forwarding.md).
 - [dev-process/](dev-process/README.md): how anfs itself is developed: chorus, the dev loop, the handoff between sessions.
 - [reviews/](reviews/): reviews of the environment the toolkit runs in: [Claude Code settings](reviews/claude-settings.md).
