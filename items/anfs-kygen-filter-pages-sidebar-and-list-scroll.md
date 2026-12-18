@@ -3,7 +3,7 @@ type: item
 id: anfs-kygen
 title: "Filter pages: sidebar and list scroll independently in a fixed page"
 kind: task
-state: ready
+state: done
 unit: ui
 repos: [core]
 after: [anfs-oyg9s]
@@ -25,6 +25,52 @@ content inside each pane scrolls, independent of the page and of each other.
 - Turbo navigations keep or reset each pane's scroll sensibly: a filter change may take the list
   to its top; the sidebar keeps its scroll.
 
+Added the same day (the person, through the coordinator), same pass:
+
+- Activity's Events/Commands tabs go: Events and Commands are two places, each in the top bar and
+  on the rail; no "Activity". Events at `/events`, Commands at their own path, old URLs redirected.
+- The "Bus connected since …" line leaves every page: it is the tooltip of the top bar's bus dot
+  (hover; a tap on a phone).
+
 **Done when:** in a real browser at a desktop size, scrolling the sidebar does not move the list
 and the reverse, the top bar and page header stay, the column header stays visible, pagination
 is reachable, on /events, /items and /items?repo=rws/docs; at a phone size nothing broke.
+
+## Log
+
+### 2026-12-18
+
+- (claude-code) Done: core/ui 0.20.0 (core bde19c6); stack untouched (chorus 0.21.0 works as is:
+  plugin-spec 74, 0 failures).
+  **Panes:** CSS only (`assets/app.tailwind.css`, unlayered, at `md`): `body:has(.filter-layout)` is
+  the viewport's height, every element from `main` down to `.filter-layout` a column with
+  `flex: 1 1 0; min-height: 0`, its siblings (heading, tabs, toolbar) `flex: none`; the sidebar and
+  `.filter-main` are `overflow-y: auto` (`overscroll-contain`). In the list's pane the boxes around a
+  table (`overflow-hidden`, ruby_ui's Table wrapper `overflow-auto`) become `overflow: clip`, so the
+  pane is the header's scroller, and `thead th` is sticky, opaque, above the cells' links (z 15).
+  `FilterFold` renders its arrow in a zero-height sticky line, so it stays beside the header; the
+  list's pane has the gap as its padding (the arrow is not clipped) and takes it back into the page's
+  margin when folded. Generic in core: chorus needed no change.
+  **Scroll on Turbo:** a frame reload (filter, sort, page) starts the list at its top; the sidebar
+  keeps its scroll (`filter_sidebar_controller.js` takes it at `turbo:before-frame-render` and gives it
+  to the new sidebar; clamped when the new one is shorter); the stream's refresh (a morph) keeps both.
+  **Chosen:** the pager at the list pane's bottom (scrolls with the rows); the count, Clear and the
+  last day's summary scroll with the rows above the table (the rows get the height; the header
+  sticks once they are past). **Phone** (< 768 px): unchanged, the page scrolls, the sidebar is a
+  sheet. **Places:** Home, Work, System, Events (`/events`), Commands (`/commands`, `/commands/<id>`)
+  in the top bar, the phone's tab bar (five tabs) and the rail; `/jobs` and `/jobs/<id>` answer 301
+  to `/commands`, the query kept; crumbs Commands › the command, Events › the type; `commands`
+  reserved for plugins. **Bus:** the dot is a button: its title is the state, since when (UTC) and
+  what it means; a click or tap opens a popover with the same line in the viewer's time and a link to
+  the events; no page has the line.
+  **Verified in a real browser** (headless Google Chrome, Playwright from the npx cache), on a trial
+  ui from the worktree and then the live ui: at 1440x900 on /events, /items and
+  /items?repo=rws/docs, the wheel over the list moves only the list and over the sidebar only the
+  sidebar, the window never scrolls, top bar and page head do not move, the header row and the arrow
+  stay at the pane's top, the pager is at the pane's bottom (840-876 of 900); a box ticked keeps the
+  sidebar's scroll, the list back at its top; a refresh morph keeps both; folded with the rail on, the
+  arrow is beside the rail; /items/board scrolls in its pane; /, /system, /packages, /items/waiting
+  scroll as pages as before. At 390x844: pages scroll, the sheet opens, the five tabs, the bus dot's
+  tap opens its popover in view. No page errors. Tests: ui rspec 268 (0 failures, 8 pending as
+  before), node --test spec/js 36, chorus plugin-spec 74, RuboCop clean.
+  Found: anfs-hcn1g (an edit to views/events.rb breaks a development ui until a restart).
