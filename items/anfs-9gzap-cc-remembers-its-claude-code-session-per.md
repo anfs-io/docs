@@ -3,7 +3,7 @@ type: item
 id: anfs-9gzap
 title: "cc remembers its Claude Code session per shell: cc-resume with no argument resumes it"
 kind: task
-state: ready
+state: done
 unit: agents
 created: 2026-12-18
 generated: {by: claude-code, at: "2026-12-18T10:16:46+08:00"}
@@ -40,7 +40,7 @@ where it cannot:
 
 ## Tasks
 
-- [ ] claude.sh: `cc` and its variants as functions; `_invoke_claude` records `CC_SESSION_ID`
-- [ ] bats tests (a stub claude), under bash and zsh
-- [ ] README; package.yml 0.2.0
-- [ ] merged into stack main, live on this host through ppm
+- [x] claude.sh: `cc` and its variants as functions; `_invoke_claude` records `CC_SESSION_ID`
+- [x] bats tests (a stub claude), under bash and zsh
+- [x] README; package.yml 0.2.0
+- [x] merged into stack main, live on this host through ppm
