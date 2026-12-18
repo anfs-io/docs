@@ -3,7 +3,8 @@ type: item
 id: anfs-wcnh2
 title: "Activity on desktop: a filter sidebar beside the table; an icon rail for the areas (a trial)"
 kind: task
-state: draft
+state: done
+repos: [core]
 unit: ui
 after: [anfs-krb5q]
 created: 2026-12-18
@@ -40,3 +41,25 @@ look).
 
 **Done when:** on the desktop the person filters from the sidebar as on the reference, folds
 repeats, and can switch the rail on and off.
+
+## Log
+
+### 2026-12-18
+
+- (claude-code) Done: core/ui 0.18.0 (core ff13522). Activity's filters are a sidebar beside the
+  table (`Views::EventSidebar`): the search (the data's values too), time presets 1D 3D 1W 2W 1M
+  (`since=1d|3d|7d|14d|30d`) and a custom range (`from`, `to`; a date is sent as that day in the
+  viewer's zone), severity as four toggles drawn as coloured bars (several at once), domains and a
+  searchable event-type list as checkboxes with counts, Group similar (`group=1`: same type and
+  subject one row, ×N as a link to them, first to last time), optional host/space/actor columns
+  (`col=`), a cell's filter as a chip; « folds it away (per browser), Filters brings it back; on a
+  phone it is a sheet from the Filters button. Every choice in the URL. Found and fixed: a repeated
+  query key kept only its last value (Rack's `request.GET`), so krb5q's "any of, repeated" worked
+  only as a comma list; the app now reads the query itself. The table: domain, event in words,
+  description (`Anfs::EventDescription`: a line per type anfs emits, a generic fallback), severity
+  bar, time "Today at 14:15" / "Yesterday at …" / the date. The icon rail: Home, Work (per plugin:
+  "Work: Items"), System, Activity as icons with tooltips, off until the top bar's rail button (or
+  `?rail=on`, `?rail=off`), kept in localStorage, never below 768 px; the top bar stays. ~0.08-0.12 s
+  a page at 12.2k events. Tests: ui rspec 262 (0 failures, 8 pending as before), node --test spec/js
+  36, RuboCop clean. Not seen in a browser by me: the sheet, the fold and the rail's switch are
+  checked by markup, compiled CSS and the JS unit tests.
