@@ -298,6 +298,7 @@ Later, not planned (decision 17): orchestrators, other sources.
 - [anfs-s148](../items/anfs-s148-ideas-lifted-from-the-chorus-projects.md) plan, draft: Ideas lifted from the Chorus projects survey (identity, sessions, wakes, messages, verdicts, waits)
 - [anfs-wcj6](../items/anfs-wcj6-chorus-md-the-structure-of-a-chorus.md) task, draft: CHORUS.md: the structure of a chorus (chorus id, identity, several choruses on a tailnet)
 - [anfs-n5llj](../items/anfs-n5llj-chorus-ui-routes-to-the-roda-conventions.md) task, draft: chorus ui routes to the Roda conventions: /units/:unit a show page, matchers, path, PATCH
+- [anfs-v19zc](../items/anfs-v19zc-chorus-documents-one-typed-class-beside.md) plan, draft: Chorus documents: one typed class beside work (ADRs, standards, reviews, research), a format 2.1
 - [anfs-ko1r](../items/anfs-ko1r-guard.md) plan, done: the guard: chorus knows its projects, and an agent is told before it changes one
 - [anfs-bl0i](../items/anfs-bl0i-harnesses.md) plan, done: OpenCode and Pi: the same guard and brief in two more harnesses
 - [anfs-aami](../items/anfs-aami-chorus-drop-project-import-and-the-0-10.md) plan, done: chorus: drop project import and the 0.10 projects/ warning
