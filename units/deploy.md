@@ -160,6 +160,7 @@ deployments/web/
 - [anfs-3fgrt](../items/anfs-3fgrt-cim-writes-a-site-s-readme-md-what-is.md) idea, draft: cim writes a site's README.md: what is deployed, in prose and Mermaid, from the site's assets
 - [anfs-gdchr](../items/anfs-gdchr-cim-no-layer-gives-storage-local-the.md) task, draft: cim: no layer gives storage local the snippets and import content the kinds need
 - [anfs-m8dwu](../items/anfs-m8dwu-a-site-host-s-reboot-brings-the-lab-back.md) task, draft: A site host's reboot brings the lab back: pmm machines, pcm stacks and OpenBao start in order
+- [anfs-ng4d3](../items/anfs-ng4d3-pcm-dnsmasq-the-site-s-dns-from-stack-s.md) plan, draft: pcm-dnsmasq: the site's DNS from stack's dnsmasq container, names from the inventory
 - [anfs-nnl3u](../items/anfs-nnl3u-cim-cluster-verify-fails-on-one-past.md) bug, draft: cim cluster verify fails on one past replication failure, not only a current one
 - [anfs-ro9hp](../items/anfs-ro9hp-the-debian-router-as-a-network-entry.md) task, done: The Debian router as a network entry gets no node_exporter or journal-upload from cim
 - [anfs-3n6zd](../items/anfs-3n6zd-snapshots-to-the-nas-from-the-site-host.md) task, done: Snapshots to the NAS from the site host: a truenas share for it, the hosts layer's NFS mount
