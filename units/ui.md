@@ -22,6 +22,7 @@ reached on localhost and the tailnet only; never outside-facing. Its conventions
 - [anfs-adru2](../items/anfs-adru2-deferred-a-sqlite-index-for-the-ui-s.md) idea, draft: Deferred: a SQLite index for the ui's lists (filter, order, counts); the files stay the truth
 - [anfs-ewljy](../items/anfs-ewljy-ui-the-skills-page-in-the-filter-sidebar.md) task, draft: ui: the Skills page in the filter-sidebar layout, a rail icon, a skill's show page
 - [anfs-iaonu](../items/anfs-iaonu-ui-the-spaces-page-in-the-filter-sidebar.md) task, draft: ui: the Spaces page in the filter-sidebar layout, a rail icon, a space's show page with its skills
+- [anfs-nqwgb](../items/anfs-nqwgb-ui-shell-after-cloudflare-and-tailscale.md) plan, draft: ui shell after Cloudflare and Tailscale: hover rail, sections, Home notice, profile, hosts
 - [anfs-1kqgu](../items/anfs-1kqgu-core-ui-s-kinds-row-actions-to-the-roda.md) task, done: core ui's kinds' row actions to the Roda conventions: the verb on the resource, the CSRF token
 - [anfs-1nui0](../items/anfs-1nui0-chorus-ui-item-pages-404-for-5-character.md) bug, done: chorus UI: item pages 404 for 5-character ids (the id route allows 4 only)
 - [anfs-37q5x](../items/anfs-37q5x-anfs-ui-and-the-tenant-console.md) idea, done: anfs-ui and the tenant console: OpenTelemetry to pcm's telemetry stack (evaluation)
