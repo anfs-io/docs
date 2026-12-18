@@ -297,12 +297,12 @@ Later, not planned (decision 17): orchestrators, other sources.
 - [anfs-mwz3](../items/anfs-mwz3-evaluate-orca-orca-dev-vs-anfs-gaps-lift.md) plan, draft: Evaluate: Orca (orca.dev) vs anfs (gaps, lift, incorporate)
 - [anfs-s148](../items/anfs-s148-ideas-lifted-from-the-chorus-projects.md) plan, draft: Ideas lifted from the Chorus projects survey (identity, sessions, wakes, messages, verdicts, waits)
 - [anfs-dlj3o](../items/anfs-dlj3o-check-bats-the-cache-found-again-fails.md) bug, draft: check.bats: 'the cache: found again' fails on main (no #w user.list line)
-- [anfs-km1rx](../items/anfs-km1rx-chorus-docs-still-name-chorusui-paths.md) task, draft: chorus docs still name ChorusUi::Paths and ROUTE_* (gone, anfs-n5llj); ui needs core/ui 0.16
 - [anfs-ko1r](../items/anfs-ko1r-guard.md) plan, done: the guard: chorus knows its projects, and an agent is told before it changes one
 - [anfs-bl0i](../items/anfs-bl0i-harnesses.md) plan, done: OpenCode and Pi: the same guard and brief in two more harnesses
 - [anfs-aami](../items/anfs-aami-chorus-drop-project-import-and-the-0-10.md) plan, done: chorus: drop project import and the 0.10 projects/ warning
 - [anfs-daqw](../items/anfs-daqw-a-chorus-project-is-defined-in-its-docs.md) plan, done: A chorus project is defined in its docs repo, not a hand-written file per machine
 - [anfs-krnm](../items/anfs-krnm-format-2-for-a-second-project-what-cnfs.md) idea, done: Format 2 for a second project: what cnfs's feature lists need
+- [anfs-km1rx](../items/anfs-km1rx-chorus-docs-still-name-chorusui-paths.md) task, done: chorus docs still name ChorusUi::Paths and ROUTE_* (gone, anfs-n5llj); ui needs core/ui 0.16
 - [anfs-v19zc](../items/anfs-v19zc-chorus-documents-one-typed-class-beside.md) plan, done: Chorus documents: one typed class beside work (ADRs, standards, reviews, research), a format 2.1
 - [anfs-xvz2x](../items/anfs-xvz2x-chorus-ui-links-a-ui-base-url-setting.md) task, done: chorus: ui links (a ui base URL setting, show --url, json url) and the report-as-item skill rule
 - [anfs-wcj6](../items/anfs-wcj6-chorus-md-the-structure-of-a-chorus.md) task, dropped: CHORUS.md: the structure of a chorus (chorus id, identity, several choruses on a tailnet)

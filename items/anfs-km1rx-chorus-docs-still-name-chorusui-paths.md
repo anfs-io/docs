@@ -3,9 +3,10 @@ type: item
 id: anfs-km1rx
 title: "chorus docs still name ChorusUi::Paths and ROUTE_* (gone, anfs-n5llj); ui needs core/ui 0.16"
 kind: task
-state: draft
+state: done
 unit: chorus
 created: 2026-12-18
+repos: [stack]
 generated: {by: claude-code, at: "2026-12-18T14:18:47+08:00"}
 ---
 
@@ -27,3 +28,12 @@ alone then, another session was changing it) three places still name the old one
 - `home/.local/lib/chorus/format/format.sh` (`_fmt_url`'s comment): the same.
 
 The URLs themselves did not change. Acceptance: no `ChorusUi::Paths` or `ROUTE_` outside history.
+
+## Log
+
+### 2026-12-18
+
+- (claude-code, with anfs-krb5q) Done in chorus 0.20.2 (stack b02c1cb): README's Items in the ui,
+  FORMAT.md 2.9.7 and format.sh's `_fmt_url` comment name `ui/plugin.rb`'s matchers and paths;
+  chorus 0.20 needs core/ui 0.16. format.sh's comment also cited FORMAT.md 2.10 for the mapping,
+  which is 2.9.7. `bin/plugin-spec` 67 examples, RuboCop clean, JS tests pass.

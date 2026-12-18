@@ -3,10 +3,11 @@ type: item
 id: anfs-krb5q
 title: "Activity: filter events by domain, level, source and time; events carry a severity"
 kind: task
-state: draft
+state: done
 unit: ui
 after: [anfs-n5llj]
 created: 2026-12-18
+repos: [core, stack]
 generated: {by: claude-code, at: "2026-12-18T14:15:38+08:00"}
 ---
 
@@ -43,3 +44,26 @@ type's verb (`package.failed`, `run.failed`, `tests.failed`, `approval.failed`).
    commands are a filter (or the second tab), not the landing page. Same on phone and desktop.
 
 **Done when:** on the phone, one tap shows today's errors, and another narrows them to packages.
+
+## Log
+
+### 2026-12-18
+
+- (claude-code) Done. The severity: anfs-io/events SPEC.md 1.4.0 (b162c70, not tagged) adds the
+  `severity` extension (`debug`, `info`, `warn`, `error`, OpenTelemetry's names; rule
+  `severity.value`; absent: the verb's, `failed`/`refused`/`denied` error, else info), schema,
+  REGISTRY, examples `site-failed-severity`, `severity-bad`. core anfs 0.44.0 (core 52f2d24):
+  `anfs_publish --severity LEVEL`, else the verb's, always written after `host` (so ppm's
+  `package.failed` and cim's `site.failed` are error with no change of theirs; `lease.expired`
+  warn); the reader derives it for old events; `anfs events ls` (and `wsm events ls`) gain
+  `--domain`, `--severity` (`warn+`: warn and above) and `--source` beside `--subject`, `--space`,
+  `--actor`, `--host`, `--since`; the spec vendored at 1.4.0. core/ui 0.17.0 (core be75c08):
+  Activity opens on `/events` (Commands the second tab), every event in a table (time, severity,
+  domain, type, subject, host, space, actor), every column sorted and filtered in the URL
+  (`Anfs::EventFilters`, the Items bar's pattern mirrored, not shared: chorus's FilterBar is bound
+  to its items), counts per choice, time presets, paged; the last day's errors and warnings by
+  domain above it; `/events/<id>` with every attribute, the data, links to the package, container,
+  source, space or item it names, the event as stored. The log is read from the mounted files at
+  start (12k events here, ~0.1 s a page), then the bus's. On a phone a row is two lines and opens
+  on a tap. Tests: ui rspec 250 (0 failures), RuboCop clean; bats events, lease, report,
+  shell-events, ppm events, wsm listen. Left: anfsd's validator and emitters (anfs-l9vlw).

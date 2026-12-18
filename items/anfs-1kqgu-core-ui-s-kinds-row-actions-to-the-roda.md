@@ -3,9 +3,10 @@ type: item
 id: anfs-1kqgu
 title: "core ui's kinds' row actions to the Roda conventions: the verb on the resource, the CSRF token"
 kind: task
-state: draft
+state: done
 unit: ui
 created: 2026-12-18
+repos: [core]
 generated: {by: claude-code, at: "2026-12-18T14:18:45+08:00"}
 ---
 
@@ -26,3 +27,13 @@ name="csrf-token">`, which Turbo already sends with these forms as `X-CSRF-Token
 
 Acceptance: no `/action` path left in core/ui; a kind's action without the token is 403;
 `rspec` and RuboCop pass.
+
+## Log
+
+### 2026-12-18
+
+- (claude-code, with anfs-krb5q) Done in core/ui 0.17.0 (core be75c08): a row's action is
+  `POST /<kind>/<subject>/<verb>`, remove `DELETE /<kind>/<subject>` (`Anfs::Kind#action_request`,
+  the app's `:row` and `:row_verb` matchers), `check_csrf!` in `act` after the origin and local
+  checks; `/action` is gone (404). Specs send the token as Turbo does; a request without it, or with
+  another, is 403. The standard's note updated.

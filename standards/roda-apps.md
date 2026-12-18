@@ -4,7 +4,7 @@ title: "Roda apps: conventions"
 unit: ui
 status: stable
 description: "How anfs builds its web apps: Roda with Phlex, REST paths per resource, matchers and path helpers defined once"
-items: [anfs-n5llj]
+items: [anfs-n5llj, anfs-1kqgu]
 ---
 
 # Roda apps: conventions
@@ -245,8 +245,9 @@ csrf_failure: :empty_403`, its session secret random per process (a page open ac
 gets 403 on its next write; a reload mends it), and `check_csrf!` in `plugin_act`, after the other
 two checks it always made: the `Origin` header (same origin only), and a viewer on the same machine
 unless `ANFS_UI_REMOTE_ACTIONS=1`. A request without the token, or with another session's, is a
-403. The ui's own kinds' row actions (`POST /<kind>/action`) predate this and do not check the
-token yet.
+403. The ui's own kinds' row actions are the verb on the row and check it too (core/ui 0.17,
+anfs-1kqgu): `POST /<kind>/<subject>/<verb>`, and `DELETE /<kind>/<subject>` for remove
+(`Anfs::Kind#action_request`, the `:row` and `:row_verb` matchers).
 
 ## JSON: `type_routing`, `json`
 
