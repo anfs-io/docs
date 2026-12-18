@@ -3,7 +3,7 @@ type: item
 id: anfs-wcj6
 title: "CHORUS.md: the structure of a chorus (chorus id, identity, several choruses on a tailnet)"
 kind: task
-state: draft
+state: dropped
 unit: chorus
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T14:16:28+08:00"}
@@ -54,3 +54,10 @@ anfs-xfuc starts; no new subsystem.
   learn it from the ANFS stream's metadata; (4) one chorus holds several owners (anfs-ceeb's
   accounts inside it); (5) a chorus is one hub, bridged to another only when needed, with no
   chorus field on every event; (6) a section belongs to one chorus at a time.
+
+## Dropped (the person, 2026-12-18)
+
+The ensemble metaphor (chorus, sections, voices) is dropped entirely. anfs already names those parts
+technically (`anfs machine`, `anfs agents`, `anfs bus`, `anfs inbox`, `anfs work`), and the command
+line keeps technical terms. "chorus" stays the name of the work-and-documents tool and format;
+nothing else changes.
