@@ -74,3 +74,19 @@ is reachable, on /events, /items and /items?repo=rws/docs; at a phone size nothi
   tap opens its popover in view. No page errors. Tests: ui rspec 268 (0 failures, 8 pending as
   before), node --test spec/js 36, chorus plugin-spec 74, RuboCop clean.
   Found: anfs-hcn1g (an edit to views/events.rb breaks a development ui until a restart).
+- (claude-code) Follow-up (the person): the count, Clear and the last day's summary leave the list's
+  pane for the page's header, with the title, fixed above both panes. core/ui 0.21.0 (core 6aa2fa0),
+  chorus 0.21.1 (stack 50ea2e2; its README: needs core/ui 0.21). `Views::FilterLayout` takes `head:`
+  (a component or a proc), rendered inside the layout (the phone's Filters button reaches the
+  controller) and above a new `.filter-panes` row (sidebar and list); inside the page's frame, so a
+  filter's reload brings the new count. Events: title, Filters, count, Clear, summary, state line.
+  Work (List and Board): the tabs, count, Clear, project, then the flash and selection bar; Waiting
+  as before. The list's pane starts with the sticky header row, the fold arrow beside it.
+  **Verified** in headless Google Chrome (Playwright from the npx cache), on a trial ui from the
+  worktrees and then the restarted live ui: at 1440x900 on /events, /items, /items?repo=rws/docs the
+  count and summary stay put while the list scrolls 600 px, the sidebar and list scroll each on its
+  own, the window never scrolls; a ticked box updates the header's count and Clear, keeps the
+  sidebar's scroll and puts the list at its top (/items/board too). At 390x844: the header wraps
+  (title, Filters, count; the summary under), the page scrolls, the Filters sheet opens. No page
+  errors. Tests: ui rspec 269 (0 failures, 8 pending as before), node --test spec/js 36, chorus
+  plugin-spec 75, RuboCop clean.
