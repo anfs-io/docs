@@ -158,12 +158,14 @@ deployments/web/
 - [anfs-ux9b](../items/anfs-ux9b-cim-remove-kinds-vyos-after-the-router.md) idea, draft: cim: remove kinds/vyos after the router kind's lab run
 - [anfs-vmjje](../items/anfs-vmjje-cim-a-guest-a-network-or-service-apply.md) idea, draft: cim: a guest a network or service apply makes is replicated only at the next cim cluster apply
 - [anfs-3fgrt](../items/anfs-3fgrt-cim-writes-a-site-s-readme-md-what-is.md) idea, draft: cim writes a site's README.md: what is deployed, in prose and Mermaid, from the site's assets
+- [anfs-c7p4c](../items/anfs-c7p4c-cim-writes-ip-unprivileged-port-start-in.md) bug, draft: cim writes ip_unprivileged_port_start in two sysctl files: one owner
 - [anfs-gdchr](../items/anfs-gdchr-cim-no-layer-gives-storage-local-the.md) task, draft: cim: no layer gives storage local the snippets and import content the kinds need
+- [anfs-hor0l](../items/anfs-hor0l-authentik-as-a-cim-service-pcm-authentik.md) task, draft: authentik as a cim service (pcm-authentik), so cim manages it and the site's DNS names it
 - [anfs-m8dwu](../items/anfs-m8dwu-a-site-host-s-reboot-brings-the-lab-back.md) task, draft: A site host's reboot brings the lab back: pmm machines, pcm stacks and OpenBao start in order
-- [anfs-ng4d3](../items/anfs-ng4d3-pcm-dnsmasq-the-site-s-dns-from-stack-s.md) plan, draft: pcm-dnsmasq: the site's DNS from stack's dnsmasq container, names from the inventory
 - [anfs-nnl3u](../items/anfs-nnl3u-cim-cluster-verify-fails-on-one-past.md) bug, draft: cim cluster verify fails on one past replication failure, not only a current one
 - [anfs-ro9hp](../items/anfs-ro9hp-the-debian-router-as-a-network-entry.md) task, done: The Debian router as a network entry gets no node_exporter or journal-upload from cim
 - [anfs-3n6zd](../items/anfs-3n6zd-snapshots-to-the-nas-from-the-site-host.md) task, done: Snapshots to the NAS from the site host: a truenas share for it, the hosts layer's NFS mount
+- [anfs-ng4d3](../items/anfs-ng4d3-pcm-dnsmasq-the-site-s-dns-from-stack-s.md) plan, done: pcm-dnsmasq: the site's DNS from stack's dnsmasq container, names from the inventory
 - [anfs-sqx7g](../items/anfs-sqx7g-cim-pcm-telemetry-s-verify-does-not.md) idea, done: cim: pcm-telemetry's verify does not expect node_* from a router's members (lan_agents)
 - [anfs-i2m5](../items/anfs-i2m5-ctm-slice-6-the-ui-plugin-a-poc-meta-rpc.md) plan, dropped: ctm slice 6: the ui plugin, a POC (meta.rpc, operator's ui, --tenant)
 <!-- /chorus:items -->

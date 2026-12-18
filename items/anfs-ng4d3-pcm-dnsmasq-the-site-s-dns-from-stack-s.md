@@ -3,7 +3,7 @@ type: item
 id: anfs-ng4d3
 title: "pcm-dnsmasq: the site's DNS from stack's dnsmasq container, names from the inventory"
 kind: plan
-state: draft
+state: done
 unit: deploy
 created: 2026-12-18
 generated: {by: claude-code, at: "2026-12-18T09:41:53+08:00"}
@@ -72,3 +72,9 @@ bench, as pcm-openbao's); the playbook itself is unproven until node2 runs them
   (a pmm option, in progress), pcm-dnsmasq on 10.40.0.1 with `upstream: [172.31.1.1]`, node2's
   own resolver (its uplink gateway on enp2s0; static resolv.conf, `search sg.rws.internal`), as
   a real site forwards to its ISP's or public resolvers.
+- 2026-12-18, proven on node2 (cim 0.13.0, dnsmasq 0.3.0, pmm 0.20.0): pcm-dnsmasq on
+  10.40.0.1:53 (udp, tcp), 10 names in lab.internal, forwarding to 172.31.1.1; plan, apply,
+  replan no changes, verify. pve1-3's leases and resolv.conf name 10.40.0.1; every layer plans no
+  changes and verifies. Findings: the unprivileged-port sysctl now in two files (anfs-c7p4c);
+  authentik has no record, because it is not a cim service (anfs-hor0l); the NAS is
+  `nas.lab.internal` (its entry name), not `truenas`.

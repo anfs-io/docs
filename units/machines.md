@@ -102,7 +102,6 @@ project networks); cloud-init; agents driving machines; `space.yml` `containers:
 - [anfs-is1v](../items/anfs-is1v-pmm-hides-tart-list-s-failure-snapshots.md) bug, ready: pmm hides tart list's failure: snapshots vanish while a tart machine runs
 - [anfs-rztt](../items/anfs-rztt-pmm-shell-with-quoted-words-hint-at-pmm.md) idea, ready: pmm shell -- with quoted words: hint at pmm exec
 - [anfs-zf0q](../items/anfs-zf0q-pmm-snapshot-list-doesn-t-see-a-project.md) bug, ready: pmm snapshot list doesn't see a project tart machine's snapshots
-- [anfs-dh36x](../items/anfs-dh36x-pmm-a-network-s-dns-off-libvirt-s.md) task, ready: pmm: a network's DNS off (libvirt's dnsmasq DHCP only), so the site's DNS can hold the gateway's :53
 - [anfs-49dn](../items/anfs-49dn-pcm-projects-what-07-left.md) idea, draft: pcm projects: what 07 left
 - [anfs-iu9f](../items/anfs-iu9f-space-yml-s-map-form-still-used-so-kept.md) idea, draft: space.yml's `skills:` map form: still used, so kept by machines/08
 - [anfs-p53b](../items/anfs-p53b-pmm-after-machines-09.md) task, draft: pmm, after machines/09
@@ -112,6 +111,7 @@ project networks); cloud-init; agents driving machines; `space.yml` `containers:
 - [anfs-xvox](../items/anfs-xvox-dev-vms-that-know-the-project.md) idea, draft: Dev VMs that know the project: credentials carried in, tooling detected
 - [anfs-tm7e](../items/anfs-tm7e-a-pmm-machines-skill-define-and-run-vms.md) idea, draft: A pmm-machines skill: define and run VMs (pmm.yml), beside pmm-images
 - [anfs-xau0](../items/anfs-xau0-catalog-vocabulary-d-the-roles-kind-pmm.md) plan, draft: Catalog vocabulary (d): the roles/ kind, pmm's .yml Ansible provisioner, cim's roles moved
+- [anfs-6zwvq](../items/anfs-6zwvq-pmm-network-install-refuses-a-project-s.md) bug, draft: pmm network install refuses a project's own network: a dns change needs a machine started
 - [anfs-kwfi](../items/anfs-kwfi-machine-files.md) plan, done: machine files
 - [anfs-sx8k](../items/anfs-sx8k-cli-parity.md) plan, done: pcm and pmm: the commands they share
 - [anfs-6p3i](../items/anfs-6p3i-pmm-anfs-provisioner-sources-host-writes.md) bug, done: pmm anfs provisioner (sources: host) writes user.list as a file; a source's anfs layer shipping…
@@ -133,4 +133,5 @@ project networks); cloud-init; agents driving machines; `space.yml` `containers:
 - [anfs-0hby](../items/anfs-0hby-pmm-extra-disks-per-machine-for-ceph-and.md) task, done: pmm: extra disks per machine (for Ceph and ZFS in the Proxmox lab)
 - [anfs-6do3](../items/anfs-6do3-pmm-an-iso-image-whose-installer-reads.md) task, done: pmm: an ISO image whose installer reads an answer file (Proxmox's auto-install)
 - [anfs-mh3b](../items/anfs-mh3b-pmm-nested-virtualization-as-a-machine.md) task, done: pmm: nested virtualization as a machine setting (QEMU -cpu host, kvm nested)
+- [anfs-dh36x](../items/anfs-dh36x-pmm-a-network-s-dns-off-libvirt-s.md) task, done: pmm: a network's DNS off (libvirt's dnsmasq DHCP only), so the site's DNS can hold the gateway's :53
 <!-- /chorus:items -->
