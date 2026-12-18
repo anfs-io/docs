@@ -32,4 +32,5 @@ reached on localhost and the tailnet only; never outside-facing. Its conventions
 - [anfs-n5llj](../items/anfs-n5llj-chorus-ui-routes-to-the-roda-conventions.md) task, done: chorus ui routes to the Roda conventions: /units/:unit a show page, matchers, path, PATCH
 - [anfs-oyg9s](../items/anfs-oyg9s-activity-sidebar-checkboxes-and-rail.md) bug, done: Activity sidebar: checkboxes and rail toggle do nothing; fold arrow; shared sidebar for Work's items
 - [anfs-wcnh2](../items/anfs-wcnh2-activity-on-desktop-a-filter-sidebar.md) task, done: Activity on desktop: a filter sidebar beside the table; an icon rail for the areas (a trial)
+- [anfs-fwwy9](../items/anfs-fwwy9-ui-the-installed-desktop-app-gets-back.md) task, done: ui: the installed desktop app gets back and reload in its title bar (minimal-ui)
 - [anfs-pl69r](../items/anfs-pl69r-ui-drop-commands-rail-icons-always-shown.md) task, done: ui: drop Commands, rail icons always shown, tooltips beside the icons
