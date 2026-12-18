@@ -21,3 +21,5 @@ Turbo-tracked, so a Turbo visit kept the old stylesheets while the new markup ar
 - 2026-12-19: core ui 0.25.1: Anfs::Assets.bundle versions styles.css by its own and app.css's
   digests; its link and plugins' stylesheet links are data-turbo-track="reload", so a changed
   stylesheet reloads the page on the next visit. Specs: 290, 0 failures; RuboCop clean.
+- 2026-12-19: the person still saw it after Cmd-R in 0.25.1 (incognito fine): the browser kept
+  /app.css itself. core ui 0.26.1 serves styles.css with the @import at app.css's versioned URL.
