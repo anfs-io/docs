@@ -19,4 +19,5 @@ reached on localhost and the tailnet only; never outside-facing. Its conventions
 - [anfs-1nui0](../items/anfs-1nui0-chorus-ui-item-pages-404-for-5-character.md) bug, done: chorus UI: item pages 404 for 5-character ids (the id route allows 4 only)
 - [anfs-37q5x](../items/anfs-37q5x-anfs-ui-and-the-tenant-console.md) idea, done: anfs-ui and the tenant console: OpenTelemetry to pcm's telemetry stack (evaluation)
 - [anfs-krb5q](../items/anfs-krb5q-activity-filter-events-by-domain-level.md) task, done: Activity: filter events by domain, level, source and time; events carry a severity
+- [anfs-mvlf2](../items/anfs-mvlf2-chorus-ui-links-drop-the-request-s.md) bug, done: chorus ui: links drop the request's project (?repo=), so another project's unit opens the default's
 - [anfs-n5llj](../items/anfs-n5llj-chorus-ui-routes-to-the-roda-conventions.md) task, done: chorus ui routes to the Roda conventions: /units/:unit a show page, matchers, path, PATCH

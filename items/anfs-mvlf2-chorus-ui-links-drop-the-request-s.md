@@ -3,9 +3,10 @@ type: item
 id: anfs-mvlf2
 title: "chorus ui: links drop the request's project (?repo=), so another project's unit opens the default's"
 kind: bug
-state: ready
+state: done
 unit: ui
 created: 2026-12-18
+closed: 2026-12-18
 generated: {by: claude-code, at: "2026-12-18T14:56:10+08:00"}
 ---
 
@@ -28,3 +29,13 @@ the unit link, Blocked by/Blocks, the breadcrumb, back links, docs and decisions
 filter links and the `/items/units/:unit` redirect (which keeps the query).
 
 ## Log
+
+- 2026-12-18: fixed in stack 8713127 (chorus 0.20.3). Rule: a page that named its project
+  (`?repo=`) carries it in every link; one that named none links bare, since the cookie or the
+  first project chooses the same for the next request (no project list needed to decide, and the
+  default project's links stay clean). `ChorusUi.carry` in the plugin's path declarations (`repo:`
+  names another, as Waiting on you and Home do; `repo: false` none, a list's own base path);
+  `Filters` and `DocFilters` keep `repo` with the view (filter links, tabs, board columns, way
+  back, the bars' forms). The hand-built appends are gone; `/items/units/:unit` keeps its query.
+  Specs: 74 green (7 new), RuboCop clean, JS 3 green. Live: `/items/rws-udlp?repo=rws/docs` links
+  `/units/sites?repo=rws/docs`, which answers 200 with the sites unit.
