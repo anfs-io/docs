@@ -173,5 +173,4 @@ Plans: `../items/anfs-tz42-rpc.md`, `02-socket`; then anfs-ui's client (plan 04,
 - [anfs-i1rk](../items/anfs-i1rk-anfs-ui-pagination-with-pagy.md) plan, done: anfs-ui: pagination with pagy
 - [anfs-skck](../items/anfs-skck-a-linear-style-ui-over-chorus-items-for.md) plan, done: A Linear-style ui over chorus items, for people who don't work in chat
 - [anfs-xhlj](../items/anfs-xhlj-anfs-ui-ux-review-critique-and-questions.md) plan, done: anfs-ui UX review: critique and questions for the person
-- [anfs-37q5x](../items/anfs-37q5x-anfs-ui-and-the-tenant-console.md) idea, done: anfs-ui and the tenant console: OpenTelemetry to pcm's telemetry stack (evaluation)
 <!-- /chorus:items -->

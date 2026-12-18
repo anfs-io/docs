@@ -4,7 +4,7 @@ id: anfs-37q5x
 title: "anfs-ui and the tenant console: OpenTelemetry to pcm's telemetry stack (evaluation)"
 kind: idea
 state: done
-unit: toolkit-api
+unit: ui
 created: 2026-12-18
 generated: {by: claude-code, at: "2026-12-18T11:33:04+08:00"}
 ---
