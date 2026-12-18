@@ -62,3 +62,9 @@ refuses, naming the holder, a `listen` whose port another process holds (plan, a
 Tests in cim's bench (`-f pcm-dnsmasq`): 3 pass, the 2 real-play tests skip (no cim venv in the
 bench, as pcm-openbao's); the playbook itself is unproven until node2 runs them
 (`CIM_TEST_VENV`) or applies it on the lab. Done-when still waits on node2.
+- 2026-12-18, scope (the person): this is the site's DNS, outside the cluster: the infrastructure's
+  names (site host, Proxmox nodes, NAS, router, OpenBao, telemetry, authentik's admin), for cim,
+  Ansible, Proxmox and the operator; it runs off the cluster, up before it. DNS inside the cluster
+  (tenants' VMs and services on the router's legs) is another service with other consumers: the
+  router's dnsmasq today, a later item. Never serve the site's DNS from a VM on the cluster (a cold
+  start would need itself). In the lab libvirt's dnsmasq blurs the two; a real site has no libvirt.
