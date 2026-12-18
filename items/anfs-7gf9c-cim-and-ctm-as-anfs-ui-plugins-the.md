@@ -4,7 +4,7 @@ id: anfs-7gf9c
 title: "cim and ctm as anfs UI plugins: the single operator's console (infrastructure, one tenant)"
 kind: plan
 state: draft
-unit: deploy
+unit: ui
 created: 2026-12-18
 generated: {by: claude-code, at: "2026-12-18T12:07:11+08:00"}
 ---

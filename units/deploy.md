@@ -157,7 +157,6 @@ deployments/web/
 - [anfs-ux9b](../items/anfs-ux9b-cim-remove-kinds-vyos-after-the-router.md) idea, draft: cim: remove kinds/vyos after the router kind's lab run
 - [anfs-vmjje](../items/anfs-vmjje-cim-a-guest-a-network-or-service-apply.md) idea, draft: cim: a guest a network or service apply makes is replicated only at the next cim cluster apply
 - [anfs-3fgrt](../items/anfs-3fgrt-cim-writes-a-site-s-readme-md-what-is.md) idea, draft: cim writes a site's README.md: what is deployed, in prose and Mermaid, from the site's assets
-- [anfs-7gf9c](../items/anfs-7gf9c-cim-and-ctm-as-anfs-ui-plugins-the.md) plan, draft: cim and ctm as anfs UI plugins: the single operator's console (infrastructure, one tenant)
 - [anfs-c7p4c](../items/anfs-c7p4c-cim-writes-ip-unprivileged-port-start-in.md) bug, draft: cim writes ip_unprivileged_port_start in two sysctl files: one owner
 - [anfs-gdchr](../items/anfs-gdchr-cim-no-layer-gives-storage-local-the.md) task, draft: cim: no layer gives storage local the snippets and import content the kinds need
 - [anfs-hor0l](../items/anfs-hor0l-authentik-as-a-cim-service-pcm-authentik.md) task, draft: authentik as a cim service (pcm-authentik), so cim manages it and the site's DNS names it
