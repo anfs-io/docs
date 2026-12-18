@@ -302,7 +302,6 @@ Later, not planned (decision 17): orchestrators, other sources.
 - [anfs-aami](../items/anfs-aami-chorus-drop-project-import-and-the-0-10.md) plan, done: chorus: drop project import and the 0.10 projects/ warning
 - [anfs-daqw](../items/anfs-daqw-a-chorus-project-is-defined-in-its-docs.md) plan, done: A chorus project is defined in its docs repo, not a hand-written file per machine
 - [anfs-krnm](../items/anfs-krnm-format-2-for-a-second-project-what-cnfs.md) idea, done: Format 2 for a second project: what cnfs's feature lists need
-- [anfs-1nui0](../items/anfs-1nui0-chorus-ui-item-pages-404-for-5-character.md) bug, done: chorus UI: item pages 404 for 5-character ids (the id route allows 4 only)
 - [anfs-v19zc](../items/anfs-v19zc-chorus-documents-one-typed-class-beside.md) plan, done: Chorus documents: one typed class beside work (ADRs, standards, reviews, research), a format 2.1
 - [anfs-wcj6](../items/anfs-wcj6-chorus-md-the-structure-of-a-chorus.md) task, dropped: CHORUS.md: the structure of a chorus (chorus id, identity, several choruses on a tailnet)
 <!-- /chorus:items -->
