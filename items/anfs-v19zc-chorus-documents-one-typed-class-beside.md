@@ -3,9 +3,8 @@ type: item
 id: anfs-v19zc
 title: "Chorus documents: one typed class beside work (ADRs, standards, reviews, research), a format 2.1"
 kind: plan
-state: draft
+state: ready
 unit: chorus
-needs: person
 created: 2026-12-18
 generated: {by: claude-code, at: "2026-12-18T12:20:04+08:00"}
 ---
@@ -403,3 +402,9 @@ Each is an item under unit chorus, made when this is decided.
   Diátaxis, ADRs (Nygard, MADR 4, adr-tools, Log4brains), PEPs, Rust RFCs, KEPs, Backstage, arc42,
   Obsidian, Dublin Core, schema.org and Backlog.md. Wrote this proposal and its research
   attachment. Nothing in chorus changed.
+
+## Accepted (the person, 2026-12-18)
+
+Adopted in full, all eleven recommendations, and every open question (Q1-Q6) answered as the item
+recommends. Build it in anfs first (chorus, its ui plugin, anfs-dev's migration); the person reviews
+through the anfs ui; cnfs aligns after, by its own item.
