@@ -3,9 +3,10 @@ type: item
 id: anfs-v19zc
 title: "Chorus documents: one typed class beside work (ADRs, standards, reviews, research), a format 2.1"
 kind: plan
-state: ready
+state: done
 unit: chorus
 created: 2026-12-18
+closed: 2026-12-18
 generated: {by: claude-code, at: "2026-12-18T12:20:04+08:00"}
 ---
 
@@ -402,6 +403,15 @@ Each is an item under unit chorus, made when this is decided.
   Diátaxis, ADRs (Nygard, MADR 4, adr-tools, Log4brains), PEPs, Rust RFCs, KEPs, Backstage, arc42,
   Obsidian, Dublin Core, schema.org and Backlog.md. Wrote this proposal and its research
   attachment. Nothing in chorus changed.
+- (claude-code) Built, as accepted. stack 53dc234 (chorus 0.19.0: FORMAT.md 2.9, docs.sh, `chorus
+  docs`, `decisions`, `show <path>`, `new doc`, `new item --attach`, `migrate --to 2.1 [--move]`,
+  the 2.1 lint rules, chorus.yml `docs:`, README, CONVERTING; tests/docs.bats), d133b4b (the ui:
+  /docs, /docs/decisions, /docs/<path>, an item's documents, /units/<unit>), 8f9d709 (the chorus
+  and project-eval skills); core b14ea86 (ui 0.15: `Anfs::Plugin#branch`, a plugin's other
+  top-level resources), 499ba82 (docs/guides/chorus.md §7, "What else goes in the source"); this
+  repo f254c6d (the migration: 55 documents given front matter in place, the rest typed by hand per
+  §11, roda-apps.md moved to standards/ with its links). `chorus lint` clean at 2.1 (68 documents);
+  the pages answer 200 at 127.0.0.1:9292 after `ppm upgrade stack/chorus` and `pcm up ui`.
 
 ## Accepted (the person, 2026-12-18)
 

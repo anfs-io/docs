@@ -41,3 +41,15 @@ route has an inline regexp for an id; `rubocop` and both suites (`containers/ui`
 `bin/plugin-spec` on chorus's ui) pass.
 
 Not to be implemented with anfs-6uzof (the person, 2026-12-18): filed for later.
+
+## Log
+
+### 2026-12-18
+
+- (claude-code, with anfs-v19zc) Done of this: `/units/:unit` is a show page (objective, its items
+  through `Views::Items::List`, the catalog, its documents, its text, a link to `/items?unit=`),
+  `/items/units/:unit` redirects (301), through core/ui 0.15's `Anfs::Plugin#branch` (core b14ea86;
+  stack d133b4b); every URL from `ChorusUi::Paths` (item_path, unit_path, items_path, doc_path), the
+  id pattern in one place (`ChorusUi::ID_PATTERN`: ID, ROUTE_ID, ITEM_FILE). Left: Roda's own
+  `symbol_matchers` and `path` plugins in core (the routes match constants, not named symbols), and
+  the writes as `PATCH /items/:id` with `all_verbs` (still `POST /items/action`, `verb=`).
