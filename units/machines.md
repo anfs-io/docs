@@ -111,6 +111,7 @@ project networks); cloud-init; agents driving machines; `space.yml` `containers:
 - [anfs-xvox](../items/anfs-xvox-dev-vms-that-know-the-project.md) idea, draft: Dev VMs that know the project: credentials carried in, tooling detected
 - [anfs-tm7e](../items/anfs-tm7e-a-pmm-machines-skill-define-and-run-vms.md) idea, draft: A pmm-machines skill: define and run VMs (pmm.yml), beside pmm-images
 - [anfs-xau0](../items/anfs-xau0-catalog-vocabulary-d-the-roles-kind-pmm.md) plan, draft: Catalog vocabulary (d): the roles/ kind, pmm's .yml Ansible provisioner, cim's roles moved
+- [anfs-dh36x](../items/anfs-dh36x-pmm-a-network-s-dns-off-libvirt-s.md) task, draft: pmm: a network's DNS off (libvirt's dnsmasq DHCP only), so the site's DNS can hold the gateway's :53
 - [anfs-kwfi](../items/anfs-kwfi-machine-files.md) plan, done: machine files
 - [anfs-sx8k](../items/anfs-sx8k-cli-parity.md) plan, done: pcm and pmm: the commands they share
 - [anfs-6p3i](../items/anfs-6p3i-pmm-anfs-provisioner-sources-host-writes.md) bug, done: pmm anfs provisioner (sources: host) writes user.list as a file; a source's anfs layer shipping…
