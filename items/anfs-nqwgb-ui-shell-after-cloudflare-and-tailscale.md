@@ -11,8 +11,6 @@ generated: {by: claude-code, at: "2026-12-19T06:45:06+08:00"}
 
 # ui shell after Cloudflare and Tailscale: hover rail, sections, Home notice, profile, hosts
 
-**Needs the person:** 
-
 The person (2026-12-19), with screenshots of Cloudflare's dashboard (light, icon rail that expands
 on hover into labelled, sectioned menu entries) and Tailscale's console (dark; a "Did you know"
 notice with a button; a profile at the lower left; a Resource hub link; expandable menu trees).
