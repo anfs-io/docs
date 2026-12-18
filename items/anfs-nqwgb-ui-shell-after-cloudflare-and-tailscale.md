@@ -5,7 +5,7 @@ title: "ui shell after Cloudflare and Tailscale: hover rail, sections, Home noti
 kind: plan
 state: draft
 unit: ui
-needs: person
+
 created: 2026-12-19
 generated: {by: claude-code, at: "2026-12-19T06:45:06+08:00"}
 ---
@@ -42,3 +42,5 @@ Evaluation and proposal:
 Suggested order: 1-2 after anfs-8fdma and before the Skills and Spaces pages (anfs-ewljy,
 anfs-iaonu), so they land in their sections; 4 and 6 small, any time; 5 after anfs-3u87v; 3 its
 own item.
+
+The person (2026-12-19): agreed, all six, in the suggested order. Point 3 is anfs-ltpq3.
