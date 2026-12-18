@@ -4,7 +4,6 @@ id: anfs-37q5x
 title: "anfs-ui and the tenant console: OpenTelemetry to pcm's telemetry stack (evaluation)"
 kind: idea
 state: draft
-needs: person
 unit: toolkit-api
 created: 2026-12-18
 generated: {by: claude-code, at: "2026-12-18T11:33:04+08:00"}
@@ -63,5 +62,28 @@ An evaluation: no code changed. The findings, sources and the configuration in f
    files `anfs report`. Rules and queries are in the research, section 4.
 6. The tenant console (anfs-vg36) takes the same lines in its shared Roda base.
 
-**Needs the person:** accept, change or drop 1 to 6; then 1 and 2 (and 3 if taken) become a plan
-of the ui, and 4 an item of stacks (telemetry).
+**Decided:** the person accepted the recommendation (2026-12-18). 1 and 2 are built (Log); 4 is
+anfs-u7vhm; 5 is anfs-soew's; 3 (logs) not taken yet; 6 with anfs-vg36.
+
+## Log
+
+### 2026-12-18
+
+- The person accepted the recommendation. Built 1 and 2 (traces), core@267f40b, ui 0.14.0:
+  `opentelemetry-sdk` 1.14.0, `-exporter-otlp` 0.37.1, `-instrumentation-rack` 0.32.0;
+  `google-protobuf` 4.37.0 installs precompiled (aarch64-linux-gnu, Ruby 4.0.7): no Containerfile
+  change. `Anfs::Telemetry` (lib/anfs/telemetry.rb) in config.ru, on only with
+  `OTEL_EXPORTER_OTLP_ENDPOINT` (`ANFS_UI_OTLP_ENDPOINT`, empty by default); `/up` and `/stream`
+  untraced; the error_handler records the exception and sets the span's status to error.
+- Deviations: `require "rack/events"` before the instrumentation installs, else it falls back to
+  its wrapping middleware; `untraced_endpoints` takes a mutable array (it compacts in place); a
+  failed instrumentation install leaves the ui untraced rather than failing to boot.
+- The collector down, read in the SDK and measured (closed port): spans queue in the
+  BatchSpanProcessor (2048, oldest dropped), its own thread exports; the processor's 30 s export
+  timeout overrides the exporter's, so both are set to 5 s; the exporter retries a refused
+  connection 5 times with `rand(2**n)` s sleeps that the timeout does not cut (an export took
+  5 to 17 s; off the request path). Median latency 2.5 vs 2.7 ms (off/on), memory flat, one
+  warning a minute (our rate-limited error handler), `podman stop` 3 s (2 s for the last batch).
+- Proved against the real stack (`pcm up telemetry`, then down): a 200, a 404 and a forced 500
+  landed in Tempo, the 500 with status error and its `exception` event.
+- 3 (logs) not taken. 4 filed as anfs-u7vhm (stacks); 5 is anfs-soew's. 6 waits for anfs-vg36.
