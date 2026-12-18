@@ -43,3 +43,34 @@ anfs-iaonu), so they land in their sections; 4 and 6 small, any time; 5 after an
 own item.
 
 The person (2026-12-19): agreed, all six, in the suggested order. Point 3 is anfs-ltpq3.
+
+## Log
+
+### 2026-12-19
+
+Points 1 and 2 done: core@58827c1 (ui 0.25.0), stack@13e7998 (chorus 0.23.0, needs core/ui 0.25).
+
+- **The rail opens on hover** after 150 ms into a labelled menu over the page (fixed, 56 to 240 px,
+  no reflow), at once with the keyboard's focus; leaving closes it after 300 ms, taking the focus
+  out at once; Esc closes it and holds it until the pointer or the focus leaves. No pin. Tooltips
+  stay for the narrow icons (held after Esc; no JS) and are off while it is open or about to open,
+  so none flashes before the menu. `public/rail.js` (node tests), `rail_controller.js`, `app.css`.
+- **Sections**: Home on its own; Work (Items, Documents: chorus's entries); Toolkit (every kind:
+  Packages, Containers, Images, Machines, Sources, Stacks, Repositories, Skills, Spaces); a
+  plugin's own section after Toolkit; Observe (Events, System, with Open on your phone under it).
+  Narrow, a rule between sections; open, their headings.
+- **Trees**: an entry's children under it with a chevron, the current page's branch open; the
+  current entry is the deepest whose path the page is at or under (else its `show`'s; a command's
+  page is Events'), its ancestors lit while narrow. A count is on the icon narrow, on the row open.
+- **Plugin API** (`Anfs::PluginNavs`): `nav` takes `section:`, `icon:`, a block of child navs (any
+  depth), and `children: -> { [...] }` read per page (Navs or Hashes, kept 30 s), so cim's Clusters
+  > Networks > Hosts and a Hosts entry (anfs-z9q7r) are a declaration. A plugin whose navs name no
+  section is one entry in Work as before, its other navs its children. `navs` is every nav (counts,
+  home), `entries` the top-level ones.
+- **The top bar's places** now show only from 640 to 767 px (where there is no rail); the phone
+  keeps its tab bar.
+- The rail's foot (lower left) is empty, for point 6 (Resource hub) and point 5 (profile).
+
+Verified in headless Chrome, 1440x900 and 390x844, light and dark, live data: hover after the
+delay, overlay, grace, Tab, Esc, the chevrons, the current page, the phone unchanged, no page errors.
+Open: points 5 and 6.
