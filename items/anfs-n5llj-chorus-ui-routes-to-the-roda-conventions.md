@@ -4,7 +4,7 @@ id: anfs-n5llj
 title: "chorus ui routes to the Roda conventions: /units/:unit a show page, matchers, path, PATCH"
 kind: task
 state: draft
-unit: chorus
+unit: ui
 created: 2026-12-18
 repos: [stack, core]
 after: [anfs-6uzof]
