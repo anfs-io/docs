@@ -3,10 +3,11 @@ type: item
 id: anfs-ewljy
 title: "ui: the Skills page in the filter-sidebar layout, a rail icon, a skill's show page"
 kind: task
-state: draft
+state: done
 unit: ui
 after: [anfs-1fouv]
 created: 2026-12-19
+closed: 2026-12-19
 generated: {by: claude-code, at: "2026-12-19T06:30:43+08:00"}
 ---
 
@@ -24,6 +25,7 @@ The person (2026-12-19), built on anfs-8fdma's list-page component:
 
 ### 2026-12-19
 
+- state: draft → done (claude-code)
 core@e9293cd (core/psm 0.8.0), core@3e156ce (core/ui 0.27.0), core@24f0271 (core/ui 0.27.1).
 
 - **/skills** is the shared list page (`Views::ListPage`, `Anfs::SkillFilters`, `SkillSidebar`,

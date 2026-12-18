@@ -18,10 +18,11 @@ reached on localhost and the tailnet only; never outside-facing. Its conventions
 - [anfs-mt33x](../items/anfs-mt33x-ui-questions-from-anfs-kygen-the-pager.md) task, draft: UI questions from anfs-kygen: the pager, the header's counts, Commands' place, chorus's 'Activity'
 - [anfs-3u87v](../items/anfs-3u87v-ui-auth-tailscale-identity-passkeys.md) idea, draft: ui auth (Tailscale identity, passkeys later) and a browser CLI for agents (chrome-devtools-axi)
 - [anfs-adru2](../items/anfs-adru2-deferred-a-sqlite-index-for-the-ui-s.md) idea, draft: Deferred: a SQLite index for the ui's lists (filter, order, counts); the files stay the truth
-- [anfs-ewljy](../items/anfs-ewljy-ui-the-skills-page-in-the-filter-sidebar.md) task, draft: ui: the Skills page in the filter-sidebar layout, a rail icon, a skill's show page
 - [anfs-iaonu](../items/anfs-iaonu-ui-the-spaces-page-in-the-filter-sidebar.md) task, draft: ui: the Spaces page in the filter-sidebar layout, a rail icon, a space's show page with its skills
 - [anfs-ltpq3](../items/anfs-ltpq3-ui-a-hosts-entry-the-bus-s-members-each.md) idea, draft: ui: a Hosts entry: the bus's members, each opening to that host's kinds
 - [anfs-nqwgb](../items/anfs-nqwgb-ui-shell-after-cloudflare-and-tailscale.md) plan, draft: ui shell after Cloudflare and Tailscale: hover rail, sections, Home notice, profile, hosts
+- [anfs-vpi15](../items/anfs-vpi15-ui-the-anfs-ui-page-skill-s-gaps-found.md) task, draft: ui: the anfs-ui-page skill's gaps found building Skills; ppm list statuses with no meaning
+- [anfs-zc5w2](../items/anfs-zc5w2-mermaid-diagrams-render-as-plain-code.md) bug, draft: Mermaid diagrams render as plain code blocks in the ui's markdown (core and chorus)
 - [anfs-1kqgu](../items/anfs-1kqgu-core-ui-s-kinds-row-actions-to-the-roda.md) task, done: core ui's kinds' row actions to the Roda conventions: the verb on the resource, the CSRF token
 - [anfs-1nui0](../items/anfs-1nui0-chorus-ui-item-pages-404-for-5-character.md) bug, done: chorus UI: item pages 404 for 5-character ids (the id route allows 4 only)
 - [anfs-37q5x](../items/anfs-37q5x-anfs-ui-and-the-tenant-console.md) idea, done: anfs-ui and the tenant console: OpenTelemetry to pcm's telemetry stack (evaluation)
@@ -34,6 +35,7 @@ reached on localhost and the tailnet only; never outside-facing. Its conventions
 - [anfs-1fouv](../items/anfs-1fouv-ui-a-skill-for-building-a-ui-page-with.md) task, done: ui: a skill for building a ui page with the shared list-page components
 - [anfs-5w57c](../items/anfs-5w57c-ui-0-25-0-the-rail-drew-unstyled-after-a.md) bug, done: ui 0.25.0: the rail drew unstyled after a Turbo visit; styles.css's version ignored app.css
 - [anfs-8fdma](../items/anfs-8fdma-ui-one-list-page-component-filters-model.md) idea, done: ui: one list-page component (filters model, table, pager), a SQLite index, a page skill
+- [anfs-ewljy](../items/anfs-ewljy-ui-the-skills-page-in-the-filter-sidebar.md) task, done: ui: the Skills page in the filter-sidebar layout, a rail icon, a skill's show page
 - [anfs-f9uf9](../items/anfs-f9uf9-home-notice-one-state-driven-line-a.md) task, done: Home notice: one state-driven line, a button, a session dismiss; plugins add theirs
 - [anfs-fwwy9](../items/anfs-fwwy9-ui-the-installed-desktop-app-gets-back.md) task, done: ui: the installed desktop app gets back and reload in its title bar (minimal-ui)
 - [anfs-pl69r](../items/anfs-pl69r-ui-drop-commands-rail-icons-always-shown.md) task, done: ui: drop Commands, rail icons always shown, tooltips beside the icons
