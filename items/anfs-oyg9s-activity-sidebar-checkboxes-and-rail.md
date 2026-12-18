@@ -3,7 +3,7 @@ type: item
 id: anfs-oyg9s
 title: "Activity sidebar: checkboxes and rail toggle do nothing; fold arrow; shared sidebar for Work's items"
 kind: bug
-state: ready
+state: done
 unit: ui
 repos: [core, stack]
 after: [anfs-wcnh2]
@@ -32,3 +32,35 @@ The person (2026-12-18), after trying anfs-wcnh2 (core/ui 0.18.0) in a desktop b
 shows and hides the rail, the arrow folds the sidebar, and /items has the same sidebar.
 
 ## Log
+
+### 2026-12-18
+
+- (claude-code) Done: core/ui 0.19.0 (core 162d3d3), chorus 0.21.0 (stack a7a60e6).
+  **Why the boxes and the rail did nothing:** not their wiring (both work in a fresh browser) but a
+  stale module. The ui served `public/` with no `cache-control`, so Chrome kept 0.17's
+  `local_time.js` as fresh for hours (heuristic freshness from an old Last-Modified); 0.18's
+  `local_time_controller.js` imports `dayStyle` from it, the import failed, and the whole module
+  graph (Turbo, Stimulus, every controller) with it. The severity toggles are plain links, so they
+  still worked; the checkboxes and the rail button need the script. Reproduced in Chrome by serving
+  0.17's file (`does not provide an export named 'dayStyle'`). Fixed for good: an import map
+  (`Anfs::Assets`) sends every module, the ui's and the plugins', to `<path>?v=<digest>`; the script
+  and link tags are versioned the same way; the static files are `no-cache`. Found on the way: Back
+  showed a box as ticked on the way out (Turbo's snapshot is taken as the form is sent); the form
+  now resets to its markup as it connects.
+  **Fold arrow:** `Views::FilterFold` left of the header row (in the gap beside the sidebar), turned
+  to point right while folded; the fold is one per-browser choice for every page with a sidebar
+  (`anfs.filters`; 0.18's key taken over). The Filters button is the phone's only.
+  **Shared sidebar:** `Views::FilterSidebar` (+ `FilterLayout`, `FilterOpen`, `FilterFold`; script
+  `facets` + `filter-sidebar`) in core's ui; Activity's `EventSidebar` and chorus's
+  `Views::Items::Sidebar` subclass it (sections from `search`, `checklist`, `segmented`, `hidden`).
+  Items: search, state, kind, unit, priority, needs, assignee, tags as checkboxes with counts (long
+  lists searchable), Leave them out / Show only them (`not=`), Group, count and Clear above; List
+  and Board both (they share the filters); `?repo=` in the form and every link. chorus's own bar and
+  filters controller are gone. **Verified in a real browser:** headless Google Chrome (Playwright
+  1.60 from an npx cache already on the machine), against a trial ui from the worktrees and then the
+  live ui at the tailnet address: a domain and an event-type box filter the list, Back keeps the
+  boxes, the rail button shows and hides the rail (kept on reload; `?rail=on|off`), the arrow folds
+  and restores the sidebar (kept on reload; shared with /items), /items' unit and kind boxes filter
+  it with `?repo=` kept, the phone sheet opens, no page errors; and with 0.17's `local_time.js`
+  planted under its plain URL the page still works. Tests: ui rspec 265 (0 failures, 8 pending as
+  before), node --test spec/js 36, chorus plugin-spec 74, RuboCop clean in both.
