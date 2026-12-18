@@ -32,6 +32,7 @@ reached on localhost and the tailnet only; never outside-facing. Its conventions
 - [anfs-oyg9s](../items/anfs-oyg9s-activity-sidebar-checkboxes-and-rail.md) bug, done: Activity sidebar: checkboxes and rail toggle do nothing; fold arrow; shared sidebar for Work's items
 - [anfs-wcnh2](../items/anfs-wcnh2-activity-on-desktop-a-filter-sidebar.md) task, done: Activity on desktop: a filter sidebar beside the table; an icon rail for the areas (a trial)
 - [anfs-1fouv](../items/anfs-1fouv-ui-a-skill-for-building-a-ui-page-with.md) task, done: ui: a skill for building a ui page with the shared list-page components
+- [anfs-5w57c](../items/anfs-5w57c-ui-0-25-0-the-rail-drew-unstyled-after-a.md) bug, done: ui 0.25.0: the rail drew unstyled after a Turbo visit; styles.css's version ignored app.css
 - [anfs-8fdma](../items/anfs-8fdma-ui-one-list-page-component-filters-model.md) idea, done: ui: one list-page component (filters model, table, pager), a SQLite index, a page skill
 - [anfs-f9uf9](../items/anfs-f9uf9-home-notice-one-state-driven-line-a.md) task, done: Home notice: one state-driven line, a button, a session dismiss; plugins add theirs
 - [anfs-fwwy9](../items/anfs-fwwy9-ui-the-installed-desktop-app-gets-back.md) task, done: ui: the installed desktop app gets back and reload in its title bar (minimal-ui)
