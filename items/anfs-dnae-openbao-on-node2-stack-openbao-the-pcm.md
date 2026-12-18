@@ -56,3 +56,11 @@ stack@afc16fa (stack/openbao 0.1.0), stack@6c8ca99 (cim 0.10.0, kinds/pcm-openba
 **Needs the person:** on node2, the checks: the NAS share and node2's mount by hand (the kind's
 README), the `openbao` entry in `~/lab/cim/lab/services.yml`, `cim service plan|apply|verify
 openbao`; then a reboot of node2 (verify again: unsealed), and copy `state/seal.key` off the host.
+- 2026-12-18, I3-I6 on node2 (cim 0.12.0): the mount by anfs-3n6zd; `openbao` planned 2 create /
+  5 change, applied, verify rc 0, replan no changes. OpenBao 2.7.3, static seal, raft, on
+  10.40.0.1:8200 only. seal.key 600, 64 bytes, in state/ (700), not copied. A snapshot landed on
+  the NAS (seen through the TrueNAS API too); the drill restored it into a fresh OpenBao. Restart:
+  `pcm down && pcm up` unsealed in 5 s; node2 not rebooted (autostart not certain: anfs-m8dwu).
+- state/ also holds root-token and snapshot-token (600). A root token at rest beside the seal key:
+  whoever reads state/ owns OpenBao. *Unsure*: revoke it after bootstrap, or keep it (the person's
+  call, with the seal key's offsite copy).

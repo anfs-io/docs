@@ -3,8 +3,7 @@ type: item
 id: anfs-3n6zd
 title: "Snapshots to the NAS from the site host: a truenas share for it, the hosts layer's NFS mount"
 kind: task
-state: ready
-needs: person
+state: done
 unit: deploy
 after: [anfs-dnae]
 created: 2026-12-18
@@ -76,3 +75,6 @@ node2-snap}`); `cim service plan nas` shows no change on it; node2's
 `nfs_mounts: {/mnt/nas/snapshots: nas/snapshots}` in hosts.yml (the hand-written fstab line
 removed first), `cim host plan node2`, `cim host apply node2` (nfs-common, rpcbind masked, the
 mount); then I4-I6 of the openbao run.
+- 2026-12-18, proven on node2 (cim 0.12.0): the snapshots share planned as no change against
+  the API-made one; node2's `nfs_mounts` applied (nfs-common installed, rpcbind masked, the fstab
+  line, nfs4 4.2 from 10.41.0.20, nothing on :111), writable as 1000:1000; replan no changes.
