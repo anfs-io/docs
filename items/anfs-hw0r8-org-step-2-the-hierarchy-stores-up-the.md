@@ -3,10 +3,11 @@ type: item
 id: anfs-hw0r8
 title: "Org step 2: the hierarchy: stores up the tree, inherited reads, search and orientation"
 kind: plan
-state: ready
+state: done
 unit: chorus
 after: [anfs-49apq]
 created: 2026-12-19
+closed: 2026-12-19
 generated: {by: claude-code, at: "2026-12-19T17:13:33+08:00"}
 ---
 
@@ -56,6 +57,10 @@ step 4) what is in force. The ui: lists can include ancestors' items, with a fac
 - Waiting and Home stay on the store's own items (what waits on the person here).
 
 ## Log
+
+### 2026-12-19
+
+- state: ready → done (claude-code)
 
 - 2026-12-19: built in `~/work/anfs-hw0r8` (core, stack), merged ff-only, installed (wsm 0.21.0,
   chorus 0.27.0, ui 0.31.0, `psm install core/orient`), `pcm down ui && pcm up ui`.
