@@ -135,6 +135,29 @@ organisation, a reference needs both parts, as a foreign key across databases:
   store (`promoted_from:` recording where it came from); the original keeps a link, or an embed
   that shows the promoted text in place, so there is one copy and no drift.
 
+## Announcements instead of promotion (the person, 2026-12-19)
+
+How an organisation actually works: marketing finishes the brand guideline and tells everyone; it
+does not file it in the CEO's drawer for visibility. So visibility comes from **announcing**, and
+documents stay where their owners keep them. Promotion (a cut and a link to the parent) remains
+for the rarer case where ownership itself moves up.
+
+The catch the person raised: a department created a year later missed every announcement. Agents
+do not remember across sessions anyway, so "everyone is supposed to remember" must be a record:
+
+- **An announcement is a record, then an event.** `announce` writes it in the announcer's store
+  (what, a link to the canonical document, the audience: the whole organisation or some spaces,
+  `supersedes:` an earlier one, optionally an expiry), then the event goes on the bus for whoever
+  is listening now.
+- **The noticeboard** is every announcement still in force that a space may see, built by the
+  index across stores. It is the organisation's "what everyone is expected to know", the formal
+  version of tribal knowledge.
+- **A newcomer reads the noticeboard**, not a year of history: orientation (anfs-yntw1) starts
+  with it. Superseded announcements drop off (brand guideline v2 replaces v1).
+- **Uptake is visible:** a space that acts on one links its own item to it ("technical applied the
+  brand guideline"). Those links are the dotted lines of the org chart, made explicit: who
+  consumes what, and who has not yet.
+
 ## Open
 
 - Answered (2026-12-19): any space may have any number of repos holding anything, the top included ("Spaces are flexible").
