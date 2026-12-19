@@ -53,6 +53,7 @@ allow-list, the telemetry stack.
 - [anfs-cbis5](../items/anfs-cbis5-spike-grafana-behind-tailscale-serve-on.md) task, ready: Spike: Grafana behind tailscale serve on a unix socket (closes anfs-sakp8 on site hosts)
 - [anfs-ytez](../items/anfs-ytez-pilot-lgat-s-app-errors-in-glitchtip.md) plan, draft: Pilot: LGAT's app errors in GlitchTip become bus events and items in its backlog
 - [anfs-soew](../items/anfs-soew-telemetry-alerts-vmalert-rules-to-the.md) plan, draft: telemetry alerts: vmalert rules to the bus for the operations agent (deferred)
+- [anfs-b4njp](../items/anfs-b4njp-evaluate-grafana-dashboards-and-mixins.md) plan, draft: Evaluate: Grafana dashboards and mixins upstream vs our telemetry dashboards (adopt, replace)
 - [anfs-sakp8](../items/anfs-sakp8-containers-on-a-mac-can-forge-tailnet.md) bug, draft: Containers on a Mac can forge tailnet identity headers via host.containers.internal
 - [anfs-tm9xz](../items/anfs-tm9xz-evaluate-tsdproxy-vs-anfs-tsbridge-the.md) plan, draft: Evaluate: TSDProxy vs anfs, tsbridge the alternative (incorporate)
 - [anfs-z9lwe](../items/anfs-z9lwe-postgres-valkey-and-glitchtip-publish-on.md) bug, draft: postgres, valkey and glitchtip publish on 0.0.0.0 by default: on a Mac that is the LAN
