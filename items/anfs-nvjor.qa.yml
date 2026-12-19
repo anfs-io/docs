@@ -12,7 +12,10 @@ rounds:
       - id: Q1
         prompt: Should chorus notify raise an OS notification on `question.asked` by default (CHORUS_NOTIFY_EVENTS)?
         type: bool
-        state: open
+        state: discuss
+        answered_by: human:robertroach
+        answered_at: "2026-12-19T13:32:01+08:00"
+        note: I don't understand the context of the question
       - id: Q2
         prompt: Where should open questions live in the ui?
         type: select
