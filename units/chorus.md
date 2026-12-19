@@ -307,7 +307,6 @@ Later, not planned (decision 17): orchestrators, other sources.
 - [anfs-hgiui](../items/anfs-hgiui-split-chorus-the-records-into-core-items.md) plan, draft: Split chorus: records become dsm in core; notify and dispatch are core; chorus keeps the workflow
 - [anfs-hzhgq](../items/anfs-hzhgq-q-a-the-second-pass-context-on-every.md) plan, draft: Q&A, the second pass: context on every question, discuss wakes the asker, a UX rethink
 - [anfs-l8leg](../items/anfs-l8leg-session-summaries-closing-an-item.md) plan, draft: Session summaries: closing an item records its decisions and rejected options, harness-neutral
-- [anfs-rre5u](../items/anfs-rre5u-chorus-say-store-not-project-in-check.md) idea, draft: chorus: say store, not project, in check and skip (--project to --store, 'a repo project X governs')
 - [anfs-sezza](../items/anfs-sezza-start-on-a-ready-item-the-ui-s-button.md) plan, draft: Start on a ready item: the ui's button wakes the coordinating session, as an approval typed in chat
 - [anfs-xgekb](../items/anfs-xgekb-register-notice-event-types-in-anfs-io.md) task, draft: Register notice.* event types in anfs-io/events' type registry
 - [anfs-2h75h](../items/anfs-2h75h-chorus-reports-defined-by-each-space.md) plan, draft: chorus reports defined by each space: audience, schedule, prompt, and reach into its subspaces
@@ -336,6 +335,7 @@ Later, not planned (decision 17): orchestrators, other sources.
 - [anfs-nvjor](../items/anfs-nvjor-q-a-beside-the-document-a-sidecar-per.md) plan, done: Q&A beside the document: a sidecar per item, chorus ask/answer/wait, the ui's answer panel and inbox
 - [anfs-r06oj](../items/anfs-r06oj-chorus-search-events-ignore-or-and-not-a.md) bug, done: chorus search: events ignore OR and NOT (a NOT b returns the events with both)
 - [anfs-rbv2c](../items/anfs-rbv2c-the-derived-ready-queue-blocked-from.md) plan, done: The derived ready queue: blocked from after:, chorus next, graph view, cycle lint, cross-store after
+- [anfs-rre5u](../items/anfs-rre5u-chorus-say-store-not-project-in-check.md) idea, done: chorus: say store, not project, in check and skip (--project to --store, 'a repo project X governs')
 - [anfs-tbopc](../items/anfs-tbopc-chorus-search-the-one-phrase-hint-is.md) bug, done: chorus search: the one-phrase hint is quadratic in the output (25 s at 768 rows, 2.5 s at 200)
 - [anfs-yntw1](../items/anfs-yntw1-search-and-orientation-chorus-search.md) plan, done: Search and orientation: chorus search over the index, the ui's search, an orient skill
 - [anfs-zil8n](../items/anfs-zil8n-org-step-4-the-register-notices-with.md) plan, done: Org step 4: the register: notices with RACI, in force, responses through Q&A

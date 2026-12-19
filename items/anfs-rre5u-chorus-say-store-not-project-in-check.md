@@ -3,9 +3,10 @@ type: item
 id: anfs-rre5u
 title: "chorus: say store, not project, in check and skip (--project to --store, 'a repo project X governs')"
 kind: idea
-state: draft
+state: done
 unit: chorus
 created: 2026-12-19
+closed: 2026-12-20
 generated: {by: claude-code, at: "2026-12-19T18:05:42+08:00"}
 ---
 
@@ -15,3 +16,9 @@ Found by anfs-49apq. chorus 0.26 names docs stores (`chorus store`, the brief's 
 check's and the hooks' messages still say "of a repo project anfs governs", and `--project NAME`
 (skip, report) and `.project` in `check --json` keep the old word. Rename with an alias window
 (`--store`, a `store` key beside `project`), and the harness adapters' tests with them.
+
+## Log
+
+### 2026-12-20
+
+- state: draft → done (claude-code)
