@@ -18,3 +18,10 @@ before v0.8.1 is tagged, so anfsd reads `approvals:` at the top only, as anfs-de
 (nothing to move; the accepted approvals stay as they are). Then tag and release, move core/anfsd's
 pin, and make `wsm validate` stop asking for `policy.approvals`. Done with or before the
 `space.yml` reshape in anfs-hgiui.
+
+**Blocked by:** the pin. anfsd v0.9.0 (runtime@22240c4, not pushed or tagged) reads only top-level
+`approvals:`, and `rules:` (`wake:` for `as:`; `dispatch:` read with a warning while there is no
+`rules:`); `go test ./...` passes; wsm 0.23.0's validate warns of `policy:` and `dispatch:`. Left:
+push runtime main and tag v0.9.0 (the release workflow builds the assets), then in core
+`packages/anfsd/tests/pins --print`, `version: v0.9.0` and its sums in pins.yml, core/anfsd's
+version bumped; then anfs-dev's `dispatch:` becomes `rules:` (`wsm migrate anfs-dev`).
