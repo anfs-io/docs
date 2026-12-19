@@ -299,7 +299,6 @@ Later, not planned (decision 17): orchestrators, other sources.
 - [anfs-mwz3](../items/anfs-mwz3-evaluate-orca-orca-dev-vs-anfs-gaps-lift.md) plan, draft: Evaluate: Orca (orca.dev) vs anfs (gaps, lift, incorporate)
 - [anfs-s148](../items/anfs-s148-ideas-lifted-from-the-chorus-projects.md) plan, draft: Ideas lifted from the Chorus projects survey (identity, sessions, wakes, messages, verdicts, waits)
 - [anfs-2p1d5](../items/anfs-2p1d5-search-page-polish-no-sort-select-on-the.md) task, draft: Search page polish: no Sort select on the phone when no column sorts; doc paths wrap in Ref
-- [anfs-4gg9e](../items/anfs-4gg9e-chorus-repo-resolves-the-source-through.md) bug, draft: chorus --repo resolves the source through wsm repo list: 0.6 s of every ui read
 - [anfs-4ysxi](../items/anfs-4ysxi-a-register-role-naming-a-repository-that.md) idea, draft: dsm: a register that is only a register (notices, no items) is a store
 - [anfs-ds7iv](../items/anfs-ds7iv-a-notice-s-document-is-a-backlink-of.md) task, draft: A notice's document is a backlink of that document; the ui's document page lists its references
 - [anfs-e79i2](../items/anfs-e79i2-register-question-asked-and-question.md) task, draft: Register question.asked and question.answered in anfs-io/events' type registry
@@ -326,6 +325,7 @@ Later, not planned (decision 17): orchestrators, other sources.
 - [anfs-xvz2x](../items/anfs-xvz2x-chorus-ui-links-a-ui-base-url-setting.md) task, done: chorus: ui links (a ui base URL setting, show --url, json url) and the report-as-item skill rule
 - [anfs-3smkn](../items/anfs-3smkn-chorus-index-a-source-no-store-owns.md) bug, done: chorus index: a source no store owns fails (index.sh:77 ${#FMT_SRC##*/}: bad substitution)
 - [anfs-49apq](../items/anfs-49apq-org-step-1-docs-store-ids-repository.md) plan, done: Org step 1: docs-store ids, repository roles in space.yml, chorus reads spaces (no projects)
+- [anfs-4gg9e](../items/anfs-4gg9e-chorus-repo-resolves-the-source-through.md) bug, done: chorus --repo resolves the source through wsm repo list: 0.6 s of every ui read
 - [anfs-7xlta](../items/anfs-7xlta-check-bats-the-cache-test-fails-on-main.md) bug, done: check.bats: the cache test fails on main (no #w line for ~/.config/anfs/user.list in projects.tsv)
 - [anfs-adru2](../items/anfs-adru2-deferred-a-sqlite-index-for-the-ui-s.md) plan, done: A SQLite index of a source (items, Q&A, events, commits, docs); git stays the single truth
 - [anfs-h6hz7](../items/anfs-h6hz7-benchmark-chorus-search-the-sqlite-fts5.md) idea, done: Benchmark chorus search: the SQLite FTS5 index against ripgrep, for speed and query flexibility

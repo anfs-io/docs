@@ -3,9 +3,10 @@ type: item
 id: anfs-4gg9e
 title: "chorus --repo resolves the source through wsm repo list: 0.6 s of every ui read"
 kind: bug
-state: draft
+state: done
 unit: chorus
 created: 2026-12-19
+closed: 2026-12-20
 generated: {by: claude-code, at: "2026-12-19T13:44:09+08:00"}
 ---
 
@@ -22,3 +23,9 @@ Chorus already knows the answer: its projects cache (`projects.tsv`, P_SID and P
 project's source as a wsm repository id and its directory, found again when what it was found from
 changes. `--repo <id>` naming a project's source could resolve from it with no wsm call (wsm only
 for an id no project has).
+
+## Log
+
+### 2026-12-20
+
+- state: draft → done (claude-code)
