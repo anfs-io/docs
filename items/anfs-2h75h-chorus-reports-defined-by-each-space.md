@@ -19,8 +19,8 @@ source. Spaces are now the hierarchy, so a space says which reports it wants, in
 of its `space.yml` (`meta.chorus` or a top-level `chorus:`, anfs-hgiui), for example LGAT's top
 space: a weekly report for the CEO, summarising the work of every department below it.
 
-**Decided:** (the person, 2026-12-20) Each report a space defines, in `meta.chorus` of its
-`space.yml`, says only:
+**Decided:** (the person, 2026-12-20) Each report a space defines, in chorus's section of its
+`space.yml` (anfs-hgiui), says only:
 - **format**: the name of a report format (below).
 - **frequency and schedule**: daily or weekly, and when; the timer is made from the space's
   reports, not fixed.
@@ -33,8 +33,9 @@ front matter: `name`, `reader` (one line), `facts` (full, or trimmed to mileston
 are), `checks` (the ones that apply: no internals, no percentages, every name in the facts,
 every milestone). chorus ships tech, summary and direction as its defaults
 (`~/.local/lib/chorus/report/formats/`, from today's tech.md, summary.md, direction.md; common.md
-stays the shared preamble); a person adds or overrides one in `~/.config/chorus/reports/` (same
-name wins). Today what is hard-coded by kind moves into the front matter: `REPORT_KINDS`, the
+stays the shared preamble); a person adds or overrides one in `$XDG_DATA_HOME/chorus/reports/`
+(`CHORUS_DATA_HOME`; content, not config, and not `~/.local/lib/chorus`, which is the package's
+link; same name wins), so a user-layer package can ship formats there as links. Today what is hard-coded by kind moves into the front matter: `REPORT_KINDS`, the
 direction-only facts trim and DELIVERABLE.md, the per-kind checks (report.sh 15-17, 25, 332,
 397, 575-582). `chorus report formats` lists them, with where each comes from.
 

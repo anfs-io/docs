@@ -45,9 +45,9 @@ someone may not want. Refined 2026-12-20 (names, notify, dispatch, SQLite).
    settings in one namespaced section of `space.yml` (wsm's file), never in wsm's own keys. So the
    guard and `governs`, now under `policy:`, move there too; what stays under `policy:` is what
    core reads (`notices.demand`, approvals). Reports become the space's: anfs-2h75h.
-11. **chorus's section is `meta.chorus`** in `space.yml`, as package.yml's `meta:` holds other
-   tools' sections: wsm passes `meta:` through without reading it.
-12. **One `rules:` block** in `meta.chorus` for both kinds of rule (`on: <event>`, then `wake:
+11. **chorus's settings are one section of `space.yml` that wsm passes through without reading.**
+   Its name (`meta.chorus`, or compose's `x-chorus`) waits on anfs-pvkbg.
+12. **One `rules:` block** in chorus's section for both kinds of rule (`on: <event>`, then `wake:
    <role>` for dispatch or `notify: person`); core's anfsd carries out both.
 
 What moves to dsm: list, show, docs, decisions, features, units, new, state, set, promote, verify,

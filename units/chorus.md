@@ -320,6 +320,7 @@ Later, not planned (decision 17): orchestrators, other sources.
 - [anfs-sezza](../items/anfs-sezza-start-on-a-ready-item-the-ui-s-button.md) plan, draft: Start on a ready item: the ui's button wakes the coordinating session, as an approval typed in chat
 - [anfs-xgekb](../items/anfs-xgekb-register-notice-event-types-in-anfs-io.md) task, draft: Register notice.* event types in anfs-io/events' type registry
 - [anfs-2h75h](../items/anfs-2h75h-chorus-reports-defined-by-each-space.md) plan, draft: chorus reports defined by each space: audience, schedule, prompt, and reach into its subspaces
+- [anfs-pvkbg](../items/anfs-pvkbg-extension-keys-x-tool-which-anfs-files.md) idea, draft: Extension keys (x-<tool>): which anfs files take them, user content (space.yml) or packaging
 - [anfs-ko1r](../items/anfs-ko1r-guard.md) plan, done: the guard: chorus knows its projects, and an agent is told before it changes one
 - [anfs-bl0i](../items/anfs-bl0i-harnesses.md) plan, done: OpenCode and Pi: the same guard and brief in two more harnesses
 - [anfs-aami](../items/anfs-aami-chorus-drop-project-import-and-the-0-10.md) plan, done: chorus: drop project import and the 0.10 projects/ warning
