@@ -277,6 +277,7 @@ Later, not planned (decision 17): orchestrators, other sources.
 - [anfs-5dab](../items/anfs-5dab-chorus-0-14-fixes-from-cnfs-s-conversion.md) task, ready: chorus 0.14 fixes from cnfs's conversion (appwork's feedback)
 - [anfs-yrz1](../items/anfs-yrz1-naming-chorus-is-every-agent-on-every.md) task, ready: Naming: chorus is every agent on every machine; a section is a machine, a voice an agent
 - [anfs-krd7m](../items/anfs-krd7m-the-answer-panel-s-select-shows-blank.md) bug, ready: The answer panel's select shows blank options: a block's it shadowed the choice
+- [anfs-rbv2c](../items/anfs-rbv2c-the-derived-ready-queue-blocked-from.md) plan, ready: The derived ready queue: blocked from after:, chorus next, graph view, cycle lint, cross-store after
 - [anfs-wfuad](../items/anfs-wfuad-supersedes-items-and-docs-say-what-they.md) plan, ready: supersedes: items and docs say what they replace, lint holds both ends, the ui links them
 - [anfs-2tsy](../items/anfs-2tsy-an-agent-s-refused-for-now-open.md) idea, draft: An agent's `chorus skip`: refused for now, open
 - [anfs-ijkp](../items/anfs-ijkp-says-manages-no-project-when-one-is.md) idea, draft: `ppm install stack/chorus` says "manages no project" when one is declared
