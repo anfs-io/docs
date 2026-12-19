@@ -45,3 +45,13 @@ pcm stacks; and no container's start may hang on a mount whose server is a VM on
 (soft/`nofail`/x-systemd.mount-timeout, or the snapshots mount made optional to OpenBao's
 start). The person chose to restore the lab by hand as the test case (node2's session, 2026-12-19);
 its findings land here.
+
+### The restore (node2's session, 2026-12-19)
+
+- 14:16 truenas up (https about +50 s); 14:17:49 pve1-3 up (`pmm up -y`).
+- ssh to pve*.lab failed until `cim site agent` was rerun: its socket under /run/user went with
+  the reboot (anfs-nwwkm).
+- Quorum 3/3, HA quorum OK, vm:1041 started on pve1; storages active; replication OK.
+- ZFS: all pools healthy on pve1-3 and TrueNAS; first-ever scrubs of rpool on pve1-3 repaired 0 B;
+  TrueNAS tank and boot-pool scrubs 0 errors. TrueNAS API: `pool.scrub.run` silently does nothing
+  inside its 35-day threshold; `pool.scrub.scrub` takes the pool's name, not its id.
