@@ -308,6 +308,7 @@ Later, not planned (decision 17): orchestrators, other sources.
 - [anfs-e79i2](../items/anfs-e79i2-register-question-asked-and-question.md) task, draft: Register question.asked and question.answered in anfs-io/events' type registry
 - [anfs-g87qk](../items/anfs-g87qk-org-splits-a-moved-item-keeps-its-id-an.md) idea, draft: Org splits: a moved item keeps its id; an item's commits in repos another store governs
 - [anfs-h6hz7](../items/anfs-h6hz7-benchmark-chorus-search-the-sqlite-fts5.md) idea, draft: Benchmark chorus search: the SQLite FTS5 index against ripgrep, for speed and query flexibility
+- [anfs-ha6fp](../items/anfs-ha6fp-evaluate-chorus-vs-spec-kit-backlog-md.md) plan, draft: Evaluate: chorus vs Spec Kit, Backlog.md, beads, Linear, again (gaps, compatibility, deps)
 - [anfs-hgiui](../items/anfs-hgiui-split-chorus-the-records-into-core-items.md) plan, draft: Split chorus: the records into core (items, stores, index, Q&A, register), the workflow stays chorus
 - [anfs-hzhgq](../items/anfs-hzhgq-q-a-the-second-pass-context-on-every.md) plan, draft: Q&A, the second pass: context on every question, discuss wakes the asker, a UX rethink
 - [anfs-l8leg](../items/anfs-l8leg-session-summaries-closing-an-item.md) plan, draft: Session summaries: closing an item records its decisions and rejected options, harness-neutral
