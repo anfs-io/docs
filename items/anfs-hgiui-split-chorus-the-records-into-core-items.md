@@ -33,6 +33,13 @@ someone may not want. Refined 2026-12-20 (names, notify, dispatch, SQLite).
    as built in 02b, anfs-ahq1); chorus is a consumer that writes what a space wants. Supersedes the
    agents unit's decision 16 where it moved dispatch to chorus.
 
+7. **The trailer is `Dsm-Item: <id>`.** Past commits: `dsm migrate` writes a one-time map of
+   the old trailer's commits to their items, kept in the store; from then dsm reads only
+   `Dsm-Item:` and the map (no chorus name in its parser).
+8. **Notifications are off by default.** Core's default is no event types enabled; a space's
+   policy (chorus) turns on what it wants. The granularity comes from using it (dogfood), not
+   designed up front: not "waits on you" by default, no phone channel for now (the Mac only).
+
 What moves to dsm: list, show, docs, decisions, features, units, new, state, set, promote, verify,
 next, graph, search, index, ask, answer, wait, questions, notice (the register), store, lint,
 format, migrate; FORMAT.md; the index; the orient skill (already in core).
@@ -62,8 +69,6 @@ Plan when taken up:
 Open (the person):
 - One `rules:` block in a space's policy for both kinds of rule (`wake: <role>`, `notify:
   person`), or separate `dispatch:` and `notify:` blocks?
-- Whether "waits on you" (a question asked, a notice naming you, an approval) is the default set of
-  notifications, and a phone channel (ntfy or Pushover through the command).
 - The review of chorus's components the person asked for (2026-12-20).
-- The trailer's new name (`Dsm-Item:` proposed), and past commits: dsm reads the old trailer as a
-  migration alias for a set window, or `dsm migrate` writes a map of old commits, or no alias.
+- `chorus.yml`: where `prefix:` and `docs:` live (the store, renamed) and `report.repos` (the
+  space's policy).
