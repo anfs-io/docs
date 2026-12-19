@@ -3,10 +3,11 @@ type: item
 id: anfs-ivt4w
 title: "Org step 3: references across stores: {store, id}, prefix resolution, backlinks"
 kind: plan
-state: ready
+state: done
 unit: chorus
 after: [anfs-hw0r8]
 created: 2026-12-19
+closed: 2026-12-19
 generated: {by: claude-code, at: "2026-12-19T17:13:34+08:00"}
 ---
 
@@ -75,6 +76,7 @@ show page lists references out and backlinks in, as links, across stores.
 
 ### 2026-12-19
 
+- state: ready → done (claude-code)
 - Built in `~/work/anfs-ivt4w` (stack), merged ff-only, installed (ppm: stack/chorus 0.28.1),
   `pcm down ui && pcm up ui`.
 - Verified live: `chorus list` anfs 620 and rws 4 items, the JSON the same as 0.27.0's (but this
