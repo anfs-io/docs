@@ -59,7 +59,6 @@ and 04. 01 only writes the log and reads it, in the format 02 ships as is.
 - [anfs-604g](../items/anfs-604g-coordinator.md) plan, ready: a coordinator per space: `wsm lease`, `wsm listen`, Claude hooks, notifications
 - [anfs-ho9n](../items/anfs-ho9n-core-ui-s-default-host-port-9292-clashes.md) bug, ready: core/ui's default host port 9292 clashes with gemstash
 - [anfs-f03d](../items/anfs-f03d-dispatch-on-end-to-end-budgets-a-pause.md) plan, ready: dispatch on, end to end: budgets, a pause flag, a breaker, TRACEPARENT, systemd units
-- [anfs-5nld](../items/anfs-5nld-are-os-notifications-worth-it.md) idea, draft: Are OS notifications worth it?
 - [anfs-ug6j](../items/anfs-ug6j-verify-under-load.md) bug, draft: verify: under load
 - [anfs-wh85](../items/anfs-wh85-runs-file-reports-by-event.md) idea, draft: Runs file reports by event
 - [anfs-shvh](../items/anfs-shvh-asks-between-spaces-then-decision.md) plan, draft: Asks between spaces, then decision dialogues
@@ -71,7 +70,7 @@ and 04. 01 only writes the log and reads it, in the format 02 ships as is.
 - [anfs-lj62](../items/anfs-lj62-an-llm-service-for-apps-and-agents-after.md) idea, draft: An LLM service for apps and agents (after anfs-f03d's budgets are proven)
 - [anfs-l9vlw](../items/anfs-l9vlw-anfsd-validate-checks-the-severity.md) task, draft: anfsd validate checks the severity extension (event spec 1.4.0); anfsd's emitters set it
 - [anfs-ici0c](../items/anfs-ici0c-organisations-in-anfs-spaces-as-the-tree.md) idea, draft: Organisations in anfs: spaces as the tree, docs stores, directives, coordinators and policy
-- [anfs-jk4ju](../items/anfs-jk4ju-release-anfsd-v0-8-1-policy-approvals.md) task, draft: Release anfsd v0.8.1 (policy.approvals), then move anfs-dev's approvals: into policy:
+- [anfs-jk4ju](../items/anfs-jk4ju-release-anfsd-v0-8-1-policy-approvals.md) task, draft: anfsd reads approvals: at the top of space.yml only: drop runtime@27565cf's policy.approvals
 - [anfs-mm0od](../items/anfs-mm0od-deferred-retroactive-policy-changes.md) idea, draft: Deferred: retroactive policy changes (redacting what was already readable)
 - [anfs-vbp1v](../items/anfs-vbp1v-people-and-roles-as-records-in-a-source.md) plan, draft: People and roles as records in a source, so who decided and who answered is first-class
 - [anfs-0xhf](../items/anfs-0xhf-stack-go.md) plan, done: Log: agents/00-stack-go
@@ -80,6 +79,7 @@ and 04. 01 only writes the log and reads it, in the format 02 ships as is.
 - [anfs-ahq1](../items/anfs-ahq1-dispatch.md) plan, done: dispatch, supervision, `access:`, and the report as a view
 - [anfs-eunu](../items/anfs-eunu-podman.md) plan, done: `podman events` into the bus
 - [anfs-ghqz](../items/anfs-ghqz-ui.md) plan, done: anfs-ui on the bus
+- [anfs-5nld](../items/anfs-5nld-are-os-notifications-worth-it.md) idea, done: Are OS notifications worth it?
 - [anfs-5yyp](../items/anfs-5yyp-anfs-agents-show-prints-yq-default.md) bug, done: anfs agents show prints yq 'default output is now auto' warnings
 - [anfs-83wb](../items/anfs-83wb-bare-anfs-inbox-prints-nothing-and-exits.md) bug, done: bare 'anfs inbox' prints nothing and exits 0
 - [anfs-g47v](../items/anfs-g47v-safe.md) plan, done: safe to turn on dispatch
