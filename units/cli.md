@@ -100,7 +100,6 @@ Order now: records (resources/05) lands; `03-help-and-color` (ppm first); `06-ux
 - [anfs-avjd](../items/anfs-avjd-psm-install-without-y-says-only-failed.md) bug, ready: psm install without -y says only failed when it cannot prompt (r-20261025-1)
 - [anfs-zpbb](../items/anfs-zpbb-anfs-src-update-a-git-failure-doesn-t.md) bug, ready: anfs src update: a git failure doesn't name its source
 - [anfs-x5mg](../items/anfs-x5mg-anfs-work-new-takes-the-shared-anfs-lock.md) bug, ready: anfs work new takes the shared anfs_lock, not its own
-- [anfs-atrus](../items/anfs-atrus-anfs-mask-one-way-for-every-tool-to-keep.md) plan, ready: anfs_mask: one way for every tool to keep a secret out of what it prints
 - [anfs-o1xj](../items/anfs-o1xj-the-tools-command-lines-alike-psm-groups.md) task, draft: The tools' command lines alike (psm groups, `wsm repo`, one list shape)
 - [anfs-05xr](../items/anfs-05xr-anfs-tool-check-s-detail-json-and-detail.md) idea, draft: anfs tool check's detail-json and detail-text always skip
 - [anfs-a173](../items/anfs-a173-stack-ventoy-bats-3-and-4-fail-on-main.md) idea, draft: stack ventoy.bats 3 and 4 fail on main
@@ -109,6 +108,8 @@ Order now: records (resources/05) lands; `03-help-and-color` (ppm first); `06-ux
 - [anfs-nbk1](../items/anfs-nbk1-actions-that-print-their-own-lines-under.md) idea, draft: Actions that print their own lines under --json
 - [anfs-wkrn](../items/anfs-wkrn-anfs-ui-s-rpc-spec-not-run-for-cli-09.md) idea, draft: anfs-ui's rpc_spec not run for cli/09
 - [anfs-eo6s](../items/anfs-eo6s-catalog-vocabulary-f-the-ui-s-catalog.md) plan, draft: Catalog vocabulary (f): anfs, anfs-dev and the UI say definition; a Catalog page and command
+- [anfs-djhbn](../items/anfs-djhbn-anfs-log-s-start-line-records-a-secret.md) bug, draft: anfs.log's start line records a secret given as an option
+- [anfs-uu8aj](../items/anfs-uu8aj-tsm-fails-anfs-tool-check-four.md) task, draft: tsm fails anfs tool check: four undocumented settings, serve list wider than 80
 - [anfs-gizn](../items/anfs-gizn-one-shape.md) plan, done: One shape: the same groups, and every list alike
 - [anfs-y84e](../items/anfs-y84e-ppm-status.md) plan, done: Log — cli/02-ppm-status
 - [anfs-ys52](../items/anfs-ys52-help-and-color.md) plan, done: Help, colour and output
@@ -123,4 +124,5 @@ Order now: records (resources/05) lands; `03-help-and-color` (ppm first); `06-ux
 - [anfs-5if9](../items/anfs-5if9-anfs-install-says-stack-yml-is-not-a-map.md) bug, done: anfs install says 'stack.yml is not a map' when yq is not on PATH
 - [anfs-9690](../items/anfs-9690-registry-bats-test-69-completion-gives.md) bug, done: registry.bats test 69 (completion gives up after 2 s) flakes under load
 - [anfs-2uq4](../items/anfs-2uq4-core-main-green-for-post-merge-stale.md) task, done: Core main green for post-merge: stale tests and what fails only under anfsd's run
+- [anfs-atrus](../items/anfs-atrus-anfs-mask-one-way-for-every-tool-to-keep.md) plan, done: anfs_mask: one way for every tool to keep a secret out of what it prints
 <!-- /chorus:items -->
