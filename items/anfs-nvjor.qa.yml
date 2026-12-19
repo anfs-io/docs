@@ -1,0 +1,26 @@
+# The questions of anfs-nvjor and their answers (chorus FORMAT.md 2.10). Written by chorus ask and
+# chorus answer (the ui's answer panel is chorus answer): not by hand.
+type: qa
+item: anfs-nvjor
+rounds:
+  - round: 1
+    asked_by:
+      harness: claude-code
+      session: bb8e0cfc-1831-4b46-bed3-4b5fc5cabbe4
+    asked_at: "2026-12-19T13:21:56+08:00"
+    questions:
+      - id: Q1
+        prompt: Should chorus notify raise an OS notification on `question.asked` by default (CHORUS_NOTIFY_EVENTS)?
+        type: bool
+        state: open
+      - id: Q2
+        prompt: Where should open questions live in the ui?
+        type: select
+        options:
+          - Their own Questions tab (as built)
+          - Merged into Waiting on you
+        state: open
+      - id: Q3
+        prompt: Anything to change in the answer panel or the inbox?
+        type: text
+        state: open
