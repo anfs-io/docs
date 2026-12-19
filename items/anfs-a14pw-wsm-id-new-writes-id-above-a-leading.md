@@ -3,9 +3,10 @@ type: item
 id: anfs-a14pw
 title: "wsm id --new writes id: above a leading ---, leaving space.yml two YAML documents"
 kind: bug
-state: draft
+state: done
 unit: wsm-spaces
 created: 2026-12-19
+closed: 2026-12-19
 generated: {by: claude-code, at: "2026-12-19T09:20:44+08:00"}
 ---
 
@@ -26,6 +27,7 @@ On this machine: anfs-dev's root space, cnfs/apps, cnfs/partitia.
 
 ### 2026-12-19
 
+- state: draft → done (claude-code)
 Fixed in core/anfs 0.46.0 (core@c2e3ce2, anfs-49apq): `anfs_space_id_write` writes the id after a
 leading `---`; `wsm validate` warns about a space.yml of two documents; ids.bats tests it.
 anfs-dev's space.yml folded (anfs-dev@e02e04a). cnfs's two (cnfs/partitia, cnfs/apps) are
