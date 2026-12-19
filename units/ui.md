@@ -16,9 +16,9 @@ reached on localhost and the tailnet only; never outside-facing. Its conventions
 - [anfs-7gf9c](../items/anfs-7gf9c-cim-and-ctm-as-anfs-ui-plugins-the.md) plan, draft: cim and ctm as anfs UI plugins: the single operator's console (infrastructure, one tenant)
 - [anfs-hcn1g](../items/anfs-hcn1g-ui-dev-reload-an-edit-to-views-events-rb.md) bug, draft: ui dev reload: an edit to views/events.rb breaks pages until a restart (no Views::FilterSidebar)
 - [anfs-mt33x](../items/anfs-mt33x-ui-questions-from-anfs-kygen-the-pager.md) task, draft: UI questions from anfs-kygen: the pager, the header's counts, Commands' place, chorus's 'Activity'
+- [anfs-2n5v5](../items/anfs-2n5v5-ui-in-its-container-shows-the-host-s.md) bug, draft: ui in its container shows the host's home as /Users/..., never ~ (Dir.home is the container's)
 - [anfs-3u87v](../items/anfs-3u87v-ui-auth-tailscale-identity-passkeys.md) idea, draft: ui auth (Tailscale identity, passkeys later) and a browser CLI for agents (chrome-devtools-axi)
 - [anfs-adru2](../items/anfs-adru2-deferred-a-sqlite-index-for-the-ui-s.md) idea, draft: Deferred: a SQLite index for the ui's lists (filter, order, counts); the files stay the truth
-- [anfs-iaonu](../items/anfs-iaonu-ui-the-spaces-page-in-the-filter-sidebar.md) task, draft: ui: the Spaces page in the filter-sidebar layout, a rail icon, a space's show page with its skills
 - [anfs-ltpq3](../items/anfs-ltpq3-ui-a-hosts-entry-the-bus-s-members-each.md) idea, draft: ui: a Hosts entry: the bus's members, each opening to that host's kinds
 - [anfs-nqwgb](../items/anfs-nqwgb-ui-shell-after-cloudflare-and-tailscale.md) plan, draft: ui shell after Cloudflare and Tailscale: hover rail, sections, Home notice, profile, hosts
 - [anfs-vpi15](../items/anfs-vpi15-ui-the-anfs-ui-page-skill-s-gaps-found.md) task, draft: ui: the anfs-ui-page skill's gaps found building Skills; ppm list statuses with no meaning
@@ -38,6 +38,7 @@ reached on localhost and the tailnet only; never outside-facing. Its conventions
 - [anfs-ewljy](../items/anfs-ewljy-ui-the-skills-page-in-the-filter-sidebar.md) task, done: ui: the Skills page in the filter-sidebar layout, a rail icon, a skill's show page
 - [anfs-f9uf9](../items/anfs-f9uf9-home-notice-one-state-driven-line-a.md) task, done: Home notice: one state-driven line, a button, a session dismiss; plugins add theirs
 - [anfs-fwwy9](../items/anfs-fwwy9-ui-the-installed-desktop-app-gets-back.md) task, done: ui: the installed desktop app gets back and reload in its title bar (minimal-ui)
+- [anfs-iaonu](../items/anfs-iaonu-ui-the-spaces-page-in-the-filter-sidebar.md) task, done: ui: the Spaces page in the filter-sidebar layout, a rail icon, a space's show page with its skills
 - [anfs-mel3q](../items/anfs-mel3q-markdown-a-code-span-wrapped-onto-a-line.md) bug, done: Markdown: a code span wrapped onto a line starting <word> turns the rest of the doc into raw text
 - [anfs-pl69r](../items/anfs-pl69r-ui-drop-commands-rail-icons-always-shown.md) task, done: ui: drop Commands, rail icons always shown, tooltips beside the icons
 - [anfs-zc5w2](../items/anfs-zc5w2-mermaid-diagrams-render-as-plain-code.md) bug, done: Mermaid diagrams render as plain code blocks in the ui's markdown (core and chorus)

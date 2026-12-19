@@ -34,3 +34,20 @@ Found building anfs-ewljy (the Skills page), 2026-12-19.
    /AGENTS.md; skipped in the container otherwise) fails on main: `ppm list: ["failed", "gone"]
    have no meaning` in `Anfs::KINDS["packages"]`. psm's `moved` was the same gap (fixed in
    ui 0.27.0). Worth running that spec with AGENTS.md in the documented test command.
+
+Found building anfs-iaonu (Spaces), 2026-12-19:
+
+6. **A show page's tool read is versioned on the host.** The ui's `cli.read` runs the host's
+   installed tool through the toolkit API, so a page over a new `show` (wsm show) answers 404 or
+   fails until the tool is merged and installed (`ppm install core/<tool>`); a trial ui beside
+   the live one cannot check it before. The skill's Chrome check should say: merge and install
+   the tool first, then restart the ui.
+7. **`missing?` is exit 1.** The tools' not-found is exit 1 (EX_NOTFOUND), and a show page's
+   404 should key on that, not on a message's words (Skills' page matches "not installed").
+8. **The help popovers on a list page.** `Views::ListTable` drops a kind's Status/column help;
+   `SortHead` takes `help:` and `Views::Help` renders the popovers in `after`. The skill should
+   say how to keep a kind's help when moving it to the list page (SpaceTable does).
+9. **Phlex's `it`.** A Phlex element's block is yielded the component: `th { it.to_s }` inside
+   `keys.each { ... }` prints the component, not the key. Name block params in views.
+10. **Dir.home in the container** is `/root`: the specs' fixtures use `Dir.home`, so a path
+    shortened to `~` passes the specs and never shortens live (anfs-2n5v5).
