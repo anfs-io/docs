@@ -34,3 +34,13 @@ changes, readability by `LABEL=` and the `/dev/disk/by-id` / `by-label` links.
   are, for a window; state rewritten to ids as tools touch it.
 - **Edge:** a fork or second clone carries the same id (fine for a per-machine cache; a fork that
   becomes its own repo takes a new id).
+
+## Where the id lives (open, 2026-12-19)
+
+The person accepted the format (the 10-char one space ids use) and paused on where it lives.
+Options weighed: a `.anfs/id` file in every repo (travels with clones; forks and templates copy
+it, foreign repos cannot carry one, old commits lack it, one commit per repo); the root commit's
+hash (free, identical in every clone, works for foreign repos; forks share it, shallow clones lack
+it, a history rewrite from the root changes it). Recommendation: the root commit by default, an
+optional `.anfs/id` to override, and the machine's registry recording id, remote and label to
+catch duplicates and identify shallow clones.
