@@ -3,9 +3,10 @@ type: item
 id: anfs-49apq
 title: "Org step 1: docs-store ids, repository roles in space.yml, chorus reads spaces (no projects)"
 kind: plan
-state: ready
+state: done
 unit: chorus
 created: 2026-12-19
+closed: 2026-12-19
 generated: {by: claude-code, at: "2026-12-19T17:13:33+08:00"}
 ---
 
@@ -82,6 +83,7 @@ function, so the open strategy question (anfs-w3tnj: root commit vs file) change
 
 ### 2026-12-19
 
+- state: ready → done (claude-code)
 Built and merged as above; installed (ppm: core/anfs 0.46.0, core/wsm 0.20.0, stack/chorus
 0.26.1), `pcm down ui && pcm up ui`. Verified live: `chorus store list` gives anfs (anfs-dev) and
 rws (rws) with the same governed repos as `chorus project list` did, prefixes anfs and rws, level
