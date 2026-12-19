@@ -3,9 +3,10 @@ type: item
 id: anfs-cbis5
 title: "Spike: Grafana behind tailscale serve on a unix socket (closes anfs-sakp8 on site hosts)"
 kind: task
-state: ready
+state: done
 unit: operations
 created: 2026-12-19
+closed: 2026-12-19
 generated: {by: claude-code, at: "2026-12-19T15:17:42+08:00"}
 ---
 
@@ -98,3 +99,9 @@ Proven: serve to a unix socket closes anfs-sakp8 on a site host. Incident during
 by image (`podman rm -f --filter ancestor=grafana`) also removed telemetry's Grafana (same image);
 restored with `pcm up telemetry` in about 2 minutes, no data lost, cim plan no changes. Lesson for
 the script and slices: filter by the compose project's label, never by image.
+
+## Log
+
+### 2026-12-19
+
+- state: ready → done (claude-code)
