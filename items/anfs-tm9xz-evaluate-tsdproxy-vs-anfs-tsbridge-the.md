@@ -136,3 +136,5 @@ that fixes #573 and a stable v3."
 Read 2026-12-19; every link, path and commit is in the research's §7 (the two repos and their
 advisories and issues, tailscale.com/kb/1312, Tailscale's serve and containerboot source, Grafana's
 configuration docs).
+
+**The person (2026-12-19):** the Mac stays as built (Grafana at /grafana, this Mac's metrics) and moves no further: the Mac sidecar and a macOS memory dashboard are not to be done.

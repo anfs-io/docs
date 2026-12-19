@@ -49,3 +49,5 @@ sites.
 ### 2026-12-19
 
 - state: ready → done (claude-code)
+
+**The person (2026-12-19):** the Mac stays as built (Grafana at /grafana, this Mac's metrics) and moves no further: the Mac sidecar and a macOS memory dashboard are not to be done.
