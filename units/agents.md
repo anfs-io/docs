@@ -70,6 +70,7 @@ and 04. 01 only writes the log and reads it, in the format 02 ships as is.
 - [anfs-i7wc](../items/anfs-i7wc-the-sandbox-is-the-boundary-boxed.md) plan, draft: The sandbox is the boundary: boxed dispatched runs for every harness
 - [anfs-lj62](../items/anfs-lj62-an-llm-service-for-apps-and-agents-after.md) idea, draft: An LLM service for apps and agents (after anfs-f03d's budgets are proven)
 - [anfs-l9vlw](../items/anfs-l9vlw-anfsd-validate-checks-the-severity.md) task, draft: anfsd validate checks the severity extension (event spec 1.4.0); anfsd's emitters set it
+- [anfs-vbp1v](../items/anfs-vbp1v-people-and-roles-as-records-in-a-source.md) plan, draft: People and roles as records in a source, so who decided and who answered is first-class
 - [anfs-0xhf](../items/anfs-0xhf-stack-go.md) plan, done: Log: agents/00-stack-go
 - [anfs-fg1v](../items/anfs-fg1v-events.md) plan, done: events: space ids, the log, `events ls`, and the report's events
 - [anfs-syxu](../items/anfs-syxu-bus.md) plan, done: the bus: core/nats, the shipper, `anfs bus`

@@ -1,0 +1,23 @@
+---
+type: item
+id: anfs-vbp1v
+title: "People and roles as records in a source, so who decided and who answered is first-class"
+kind: plan
+state: draft
+unit: agents
+created: 2026-12-19
+generated: {by: claude-code, at: "2026-12-19T12:42:52+08:00"}
+---
+
+# People and roles as records in a source, so who decided and who answered is first-class
+
+For "who decided this, who answered, who to ask" to be answerable, people and roles are records,
+not names in commit messages.
+
+1. `people/<handle>.yml` in a source: name, roles (owner, operator, reviewer...), the identities
+   that map to them (git author email, Tailscale login, a harness account), what they own (units,
+   spaces). Never secrets.
+2. chorus resolves `answered_by` (anfs-nvjor), `--needs person`, and commit authors to a handle;
+   lint checks references.
+3. The ui: a person's page (what they own, decided, answered); the profile in the rail's lower
+   left (anfs-nqwgb point 5) reads it once auth (anfs-3u87v) says who is signed in.

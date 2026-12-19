@@ -18,7 +18,9 @@ reached on localhost and the tailnet only; never outside-facing. Its conventions
 - [anfs-mt33x](../items/anfs-mt33x-ui-questions-from-anfs-kygen-the-pager.md) task, draft: UI questions from anfs-kygen: the pager, the header's counts, Commands' place, chorus's 'Activity'
 - [anfs-2n5v5](../items/anfs-2n5v5-ui-in-its-container-shows-the-host-s.md) bug, draft: ui in its container shows the host's home as /Users/..., never ~ (Dir.home is the container's)
 - [anfs-3u87v](../items/anfs-3u87v-ui-auth-tailscale-identity-passkeys.md) idea, draft: ui auth (Tailscale identity, passkeys later) and a browser CLI for agents (chrome-devtools-axi)
-- [anfs-adru2](../items/anfs-adru2-deferred-a-sqlite-index-for-the-ui-s.md) idea, draft: Deferred: a SQLite index for the ui's lists (filter, order, counts); the files stay the truth
+- [anfs-447lz](../items/anfs-447lz-deferred-lexxy-lexical-as-the-ui-s.md) idea, draft: Deferred: Lexxy (Lexical) as the ui's editor for item bodies, answers and notes
+- [anfs-56vab](../items/anfs-56vab-the-ui-s-observe-rail-links-to-grafana.md) plan, draft: The ui's Observe: rail links to Grafana, deep links from hosts, events and traces, Home tiles
+- [anfs-9ttmb](../items/anfs-9ttmb-deferred-traefik-as-the-front-door-own.md) idea, draft: Deferred: Traefik as the front door (own domain, wildcard TLS, authentik forwardAuth)
 - [anfs-ltpq3](../items/anfs-ltpq3-ui-a-hosts-entry-the-bus-s-members-each.md) idea, draft: ui: a Hosts entry: the bus's members, each opening to that host's kinds
 - [anfs-nqwgb](../items/anfs-nqwgb-ui-shell-after-cloudflare-and-tailscale.md) plan, draft: ui shell after Cloudflare and Tailscale: hover rail, sections, Home notice, profile, hosts
 - [anfs-vpi15](../items/anfs-vpi15-ui-the-anfs-ui-page-skill-s-gaps-found.md) task, draft: ui: the anfs-ui-page skill's gaps found building Skills; ppm list statuses with no meaning
