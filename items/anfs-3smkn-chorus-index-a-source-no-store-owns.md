@@ -3,9 +3,10 @@ type: item
 id: anfs-3smkn
 title: "chorus index: a source no store owns fails (index.sh:77 ${#FMT_SRC##*/}: bad substitution)"
 kind: bug
-state: ready
+state: done
 unit: chorus
 created: 2026-12-19
+closed: 2026-12-20
 generated: {by: claude-code, at: "2026-12-19T23:19:29+08:00"}
 ---
 
@@ -21,3 +22,9 @@ fail there before any index is made.
       source no store has.
 
 Fixed in chorus 0.32.0 (stack@814fcc2, with anfs-k5trr); its spec is in `tests/search.bats`.
+
+## Log
+
+### 2026-12-20
+
+- state: ready → done (claude-code)
