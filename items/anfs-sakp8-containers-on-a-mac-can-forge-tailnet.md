@@ -39,4 +39,4 @@ Options to weigh:
    not through the host's loopback): no forwarder in between.
 4. Accept for a single-person Mac and say so in each service's README (done for Grafana).
 
-**Closed on site hosts (2026-12-19):** Grafana on a unix socket behind tailscale serve (anfs-cbis5, anfs-v7yph, anfs-1gpkt, anfs-jc8v3), verified on node2. The Mac keeps the documented gap (the person: no further Mac work).
+Closed on site hosts (2026-12-19): Grafana on a unix socket behind tailscale serve (anfs-cbis5, anfs-v7yph, anfs-1gpkt, anfs-jc8v3), verified on node2. The Mac keeps the documented gap (the person: no further Mac work).
