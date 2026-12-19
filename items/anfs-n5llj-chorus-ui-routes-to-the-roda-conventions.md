@@ -7,7 +7,6 @@ state: done
 unit: ui
 created: 2026-12-18
 repos: [stack, core]
-after: [anfs-6uzof]
 generated: {by: claude-code, at: "2026-12-18T11:46:10+08:00"}
 ---
 
@@ -70,3 +69,6 @@ Not to be implemented with anfs-6uzof (the person, 2026-12-18): filed for later.
   says what this taught (route_csrf's `check_header`, a session-wide token for a list's one form,
   Turbo's `method="patch"`, the action as the mechanism). Left: anfs-1kqgu (core's kinds' row
   actions, still `POST /<kind>/action`), anfs-km1rx (chorus docs outside ui/ naming the old names).
+- 2026-12-19, `after: anfs-6uzof` taken out: what this needed from 6uzof was the Roda conventions
+  page (`standards/roda-apps.md`, written there and here since), not 6uzof's own plan (its
+  T001-T010, consumers' docs), which "not to be implemented with" this says it is apart from.
