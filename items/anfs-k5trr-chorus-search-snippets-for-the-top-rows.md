@@ -34,6 +34,13 @@ numbers are in its research attachment.
       code tokens. With `CHORUS_INDEX=off` it is what search falls back to (now exit 69). rg
       optional (`anfs_require` when used). ~90 ms of chorus plus rg (20 ms on anfs-dev, ~1 s at
       100x).
+- [ ] **`chorus index stats`**: per store, rows by type, the index's size and age, its last build
+      time, and one sample query's time; `--json`.
+- [ ] **The benchmark as a builder's script**, `bin/bench-search` in stack/chorus (not a chorus
+      verb): builds the 1x, 10x, 100x copies and prints the table; run by hand before and after a
+      search change. From `~/.local/share/anfs-dev-spikes/h6hz7-bench`.
+- [ ] **One regression test** that counts work, not time: snippets made only for the rows shown,
+      and the one-phrase hint linear (anfs-tbopc).
 - [ ] A `prefix='2 3'` index only if short prefixes are common (x100: `orient*` 139 ms, a word
       27 ms).
 - [ ] Freshness per read: the 6 code repos' for-each-ref are 46 ms of every search on anfs-dev and
@@ -41,5 +48,5 @@ numbers are in its research attachment.
 
 **Decided:** (the person, 2026-12-20) 1. no stemming: exact words as now, `index*` for the
 forms (porter's surprises and the lost exact form outweigh the recall). 2. build `--grep` now, and
-it is also the index-off fallback. 3. a repeatable benchmark: open (the scripts are in
-`~/.local/share/anfs-dev-spikes/h6hz7-bench`).
+it is also the index-off fallback. 3. the benchmark a builder's script
+(`bin/bench-search`), not a chorus verb, plus a test that counts work; and `chorus index stats`.
