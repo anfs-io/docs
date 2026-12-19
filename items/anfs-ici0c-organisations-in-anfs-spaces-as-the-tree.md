@@ -185,6 +185,26 @@ have answered or the period ends (policy). Responses reuse Q&A (anfs-nvjor).
 any space may publish to the whole organisation's register as Informed; naming spaces Responsible
 or Consulted needs authority over them (an ancestor) or a policy grant.
 
+## Where the register lives (the person, 2026-12-19)
+
+Not a view assembled from every store: one canonical register, as the Federal Register is
+published in one place. space.yml declares repositories by role:
+
+- `docs`: the space's docs store.
+- `register`: where the space publishes notices and reads them from.
+
+Resolution walks up the tree: a space without a `register` asks its parent, up to the top; the
+top's register, when not declared, is its own docs repo. A subspace never needs to know where it
+is, only to ask. The same lookup (a role, up the tree, a default at the top) serves any other
+role later.
+
+Why one place: the register must be readable by everyone it addresses, even when departments'
+stores are not (HR); a newcomer reads one repo; the order of publication is one history. So a
+notice is self-contained enough to read without access to the store it points at (what, who
+owes what, by when, a summary), plus the pointer to the canonical document for those who can
+read it. Publishing is a write to the register repo (by the publishing space's coordinator, or
+through the top's coordinator when policy says so); RACI responses are recorded there too.
+
 ## Open
 
 - Answered (2026-12-19): any space may have any number of repos holding anything, the top included ("Spaces are flexible").
