@@ -277,6 +277,7 @@ Later, not planned (decision 17): orchestrators, other sources.
 - [anfs-5dab](../items/anfs-5dab-chorus-0-14-fixes-from-cnfs-s-conversion.md) task, ready: chorus 0.14 fixes from cnfs's conversion (appwork's feedback)
 - [anfs-yrz1](../items/anfs-yrz1-naming-chorus-is-every-agent-on-every.md) task, ready: Naming: chorus is every agent on every machine; a section is a machine, a voice an agent
 - [anfs-adru2](../items/anfs-adru2-deferred-a-sqlite-index-for-the-ui-s.md) plan, ready: A SQLite index of a source (items, Q&A, events, commits, docs); git stays the single truth
+- [anfs-krd7m](../items/anfs-krd7m-the-answer-panel-s-select-shows-blank.md) bug, ready: The answer panel's select shows blank options: a block's it shadowed the choice
 - [anfs-wfuad](../items/anfs-wfuad-supersedes-items-and-docs-say-what-they.md) plan, ready: supersedes: items and docs say what they replace, lint holds both ends, the ui links them
 - [anfs-2tsy](../items/anfs-2tsy-an-agent-s-refused-for-now-open.md) idea, draft: An agent's `chorus skip`: refused for now, open
 - [anfs-ijkp](../items/anfs-ijkp-says-manages-no-project-when-one-is.md) idea, draft: `ppm install stack/chorus` says "manages no project" when one is declared
@@ -301,6 +302,7 @@ Later, not planned (decision 17): orchestrators, other sources.
 - [anfs-dlj3o](../items/anfs-dlj3o-check-bats-the-cache-found-again-fails.md) bug, draft: check.bats: 'the cache: found again' fails on main (no #w user.list line)
 - [anfs-dmmqr](../items/anfs-dmmqr-digests-chorus-digest-writes-a-periodic.md) plan, draft: Digests: chorus digest writes a periodic roll-up per unit and space, an agent's starting point
 - [anfs-e79i2](../items/anfs-e79i2-register-question-asked-and-question.md) task, draft: Register question.asked and question.answered in anfs-io/events' type registry
+- [anfs-hzhgq](../items/anfs-hzhgq-q-a-the-second-pass-context-on-every.md) plan, draft: Q&A, the second pass: context on every question, discuss wakes the asker, a UX rethink
 - [anfs-l8leg](../items/anfs-l8leg-session-summaries-closing-an-item.md) plan, draft: Session summaries: closing an item records its decisions and rejected options, harness-neutral
 - [anfs-sezza](../items/anfs-sezza-start-on-a-ready-item-the-ui-s-button.md) plan, draft: Start on a ready item: the ui's button wakes the coordinating session, as an approval typed in chat
 - [anfs-yntw1](../items/anfs-yntw1-search-and-orientation-chorus-search.md) plan, draft: Search and orientation: chorus search over the index, the ui's search, an orient skill

@@ -1,0 +1,18 @@
+---
+type: item
+id: anfs-krd7m
+title: "The answer panel's select shows blank options: a block's it shadowed the choice"
+kind: bug
+state: ready
+unit: chorus
+created: 2026-12-19
+generated: {by: claude-code, at: "2026-12-19T13:35:08+08:00"}
+---
+
+# The answer panel's select shows blank options: a block's it shadowed the choice
+
+Found by the person answering anfs-nvjor's Q2 (2026-12-19): the dropdown had no options to pick.
+`items_questions.rb`'s select rendered `option(value: it, ...) { it }`: inside the option's own
+block `it` is that block's parameter, so every option had its value but no text. Fixed with a
+named block parameter; the spec now checks the option's text, not only its value (chorus
+0.24.1).
