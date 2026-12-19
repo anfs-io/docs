@@ -28,3 +28,20 @@ bring the lab back:
 
 **Done when:** a reboot of node2 brings back pve1-3, the NAS, the router, telemetry, authentik
 and OpenBao (unsealed), and `cim host|service|cluster verify` pass with no hand step.
+
+## It happened (2026-12-18)
+
+node2 lost power or was hard-reset (the previous boot ends in "crash" at 16:53:25 mid-run, the
+new boot began 18:30). Only dnsmasq came back:
+- podman-restart.service (restart-policy=always) started dnsmasq at 18:31:02, then hung until
+  systemd killed it at 18:32:32 (stop-sigterm timeout, exit 125): OpenBao bind-mounts
+  /mnt/nas/snapshots/openbao, a hard NFS automount whose NAS VM (truenas) was down, so podman
+  blocked; openbao_server and openbao_snapshots, also `always`, never started.
+- telemetry, authentik and postgres are `unless-stopped`: never in scope after a reboot.
+- pmm has no autostart: pve1-3 and truenas stayed off.
+
+So this item's order is the fix: machines (truenas first), then the mounts, then OpenBao and the
+pcm stacks; and no container's start may hang on a mount whose server is a VM on the same host
+(soft/`nofail`/x-systemd.mount-timeout, or the snapshots mount made optional to OpenBao's
+start). The person chose to restore the lab by hand as the test case (node2's session, 2026-12-19);
+its findings land here.
