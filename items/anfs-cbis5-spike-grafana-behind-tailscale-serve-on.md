@@ -74,3 +74,27 @@ End-to-end on node2: `node2-e2e.sh up | check | down | all` (research §5), rela
    `GRAFANA_SOCKET`, a compose profile, or pcm support for a conditional port? Recommendation: an
    override file, if pcm's compose list can take one; else a pcm feature.
 2. File (a)-(c) as items once node2 confirms? Recommendation: yes.
+
+## The node2 run (2026-12-19)
+
+node2's session ran `node2-e2e.sh all` (tailscale 1.106.6, podman 5.4.2, kernel 6.12.107): 14 ok, 2
+failed; both failures were the host requesting its own serve URL (a host's connection to its own
+tailnet address gets 000; a container on the same host got an answer through serve), so that check
+moves to another node. Socket `UNKNOWN(100471):ansible(1000)` 0600 in a 0700 dir; no published
+port; nobody and an unmounting container refused; a forged header from a container through serve
+answered `auth.unauthorized`. `down` left nothing.
+
+From the person's Mac, through serve (/spike up again for it):
+
+| Check | Result |
+|---|---|
+| `/api/user` | signed in as the tailnet user, org 1 |
+| forged `Tailscale-User-Login: mallory@example.com` | still the tailnet user (serve replaces it) |
+| POST, foreign Origin | 403 (CSRF) |
+| POST, same Origin | 200 |
+| `/spike/` | 200, `appSubUrl` `/spike` |
+
+Proven: serve to a unix socket closes anfs-sakp8 on a site host. Incident during the run: a cleanup
+by image (`podman rm -f --filter ancestor=grafana`) also removed telemetry's Grafana (same image);
+restored with `pcm up telemetry` in about 2 minutes, no data lost, cim plan no changes. Lesson for
+the script and slices: filter by the compose project's label, never by image.
