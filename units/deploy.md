@@ -138,6 +138,7 @@ deployments/web/
 - [anfs-vuxkp](../items/anfs-vuxkp-cim-a-cim-upgrade-alone-marks-every-host.md) bug, ready: cim: a cim upgrade alone marks every host changed, blocking the cluster layer
 - [anfs-xxi1y](../items/anfs-xxi1y-cim-host-apply-counts-a-restart-handler.md) bug, ready: cim host apply counts a restart handler and a retrying journal-upload as changes
 - [anfs-3pzz2](../items/anfs-3pzz2-cim-openbao-verify-an-automounted-nfs.md) bug, ready: cim openbao verify: an automounted NFS path reads as autofs (findmnt's first line)
+- [anfs-4uh9n](../items/anfs-4uh9n-cim-anfs-tool-check-fails-on-main.md) bug, ready: cim: anfs tool check fails on main (undocumented settings, help too long and wide)
 - [anfs-jc8v3](../items/anfs-jc8v3-cim-node2-s-grafana-on-the-socket-behind.md) task, ready: cim: node2's Grafana on the socket behind serve (anfs-cbis5 slice c)
 - [anfs-nwwkm](../items/anfs-nwwkm-cim-after-a-reboot-the-site-agent-s.md) bug, ready: cim after a reboot: the site agent's socket is gone and ssh falls back to site.pub, then hangs
 - [anfs-1wpy](../items/anfs-1wpy-ctm-console-later-ctm-verifies-the.md) idea, draft: ctm console later: ctm verifies the forwarded token, other sites over ssh, own VM

@@ -1,0 +1,22 @@
+---
+type: item
+id: anfs-4uh9n
+title: "cim: anfs tool check fails on main (undocumented settings, help too long and wide)"
+kind: bug
+state: ready
+unit: deploy
+created: 2026-12-19
+generated: {by: claude-code, at: "2026-12-19T16:55:22+08:00"}
+---
+
+# cim: anfs tool check fails on main (undocumented settings, help too long and wide)
+
+Found while building anfs-jc8v3 (2026-12-19). `pcm run cim -- packages/cloud-infrastructure-manager/tests/linux/run check`
+in cim's Linux bench, on stack main at 0c54337 (before cim 0.14.0), fails three checks:
+
+- `cim settings`: undocumented `CIM_ROUTER_CLOUDINIT_WAIT`, `CIM_SSH_OPTS` (add them to
+  `home/.config/cim/cim.env`'s list)
+- `cim command-help`: `site new --help` 63/60 lines, `device define --help` 63/60
+- `cim help-width`: `site new --help` 96 columns, wider than 80
+
+None is from anfs-jc8v3 (it added `CIM_MASK`, documented in cim.env).
