@@ -126,8 +126,8 @@ organisation, a reference needs both parts, as a foreign key across databases:
 - **Canonical form:** `{store: <store id>, id: <item id or doc path>}` in front matter (stable:
   the store id is the one that names its index).
 - **In prose:** the item id alone (`lgat-x1y2`) when its prefix is unique in the installation,
-  resolved through wsm (prefix to store); qualified when not. Possibly Obsidian-style
-  `[[lgat-x1y2]]` links, and `![[...]]` to embed.
+  resolved through wsm (prefix to store); qualified when not. No wiki-style `[[...]]` links or
+  embeds (the person, 2026-12-19: keep it simple): front matter and plain Markdown links.
 - **Backlinks computed, not written:** the index records who links to what, across stores (SQLite
   can ATTACH several databases and join them), so a promoted document shows "used by technical's
   x, marketing's y".
