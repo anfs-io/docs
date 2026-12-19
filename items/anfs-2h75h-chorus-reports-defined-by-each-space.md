@@ -21,13 +21,22 @@ space: a weekly report for the CEO, summarising the work of every department bel
 
 **Decided:** (the person, 2026-12-20) Each report a space defines, in `meta.chorus` of its
 `space.yml`, says only:
-- **type**: who it is for (tech, summary, direction: their specs stay chorus's, built in); no
-  separate presets.
+- **format**: the name of a report format (below).
 - **frequency and schedule**: daily or weekly, and when; the timer is made from the space's
   reports, not fixed.
 - **subspaces**: whether it looks into the subspaces below (read through dsm, downward), and the
   roll-up, configurable per report: the subspaces' raw facts or their own reports.
 - It is written to the space's docs store (`reports/`), as now.
+
+**Report formats are files, not code** (the person, 2026-12-20). A format is a markdown spec with
+front matter: `name`, `reader` (one line), `facts` (full, or trimmed to milestones as direction's
+are), `checks` (the ones that apply: no internals, no percentages, every name in the facts,
+every milestone). chorus ships tech, summary and direction as its defaults
+(`~/.local/lib/chorus/report/formats/`, from today's tech.md, summary.md, direction.md; common.md
+stays the shared preamble); a person adds or overrides one in `~/.config/chorus/reports/` (same
+name wins). Today what is hard-coded by kind moves into the front matter: `REPORT_KINDS`, the
+direction-only facts trim and DELIVERABLE.md, the per-kind checks (report.sh 15-17, 25, 332,
+397, 575-582). `chorus report formats` lists them, with where each comes from.
 
 Deferred: a prompt or format file in the space (a `reports.md` saying how every report is written
 for its reader, e.g. the CEO's); later.
