@@ -301,6 +301,7 @@ Later, not planned (decision 17): orchestrators, other sources.
 - [anfs-s148](../items/anfs-s148-ideas-lifted-from-the-chorus-projects.md) plan, draft: Ideas lifted from the Chorus projects survey (identity, sessions, wakes, messages, verdicts, waits)
 - [anfs-dlj3o](../items/anfs-dlj3o-check-bats-the-cache-found-again-fails.md) bug, draft: check.bats: 'the cache: found again' fails on main (no #w user.list line)
 - [anfs-dmmqr](../items/anfs-dmmqr-digests-chorus-digest-writes-a-periodic.md) plan, draft: Digests: chorus digest writes a periodic roll-up per unit and space, an agent's starting point
+- [anfs-e79i2](../items/anfs-e79i2-register-question-asked-and-question.md) task, draft: Register question.asked and question.answered in anfs-io/events' type registry
 - [anfs-l8leg](../items/anfs-l8leg-session-summaries-closing-an-item.md) plan, draft: Session summaries: closing an item records its decisions and rejected options, harness-neutral
 - [anfs-sezza](../items/anfs-sezza-start-on-a-ready-item-the-ui-s-button.md) plan, draft: Start on a ready item: the ui's button wakes the coordinating session, as an approval typed in chat
 - [anfs-yntw1](../items/anfs-yntw1-search-and-orientation-chorus-search.md) plan, draft: Search and orientation: chorus search over the index, the ui's search, an orient skill
