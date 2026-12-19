@@ -1,0 +1,27 @@
+# The questions of anfs-k5trr and their answers (chorus FORMAT.md 2.10). Written by chorus ask and
+# chorus answer (the ui's answer panel is chorus answer): not by hand.
+type: qa
+item: anfs-k5trr
+rounds:
+  - round: 1
+    asked_by:
+      harness: claude-code
+      session: bb8e0cfc-1831-4b46-bed3-4b5fc5cabbe4
+    asked_at: "2026-12-19T23:22:17+08:00"
+    questions:
+      - id: Q1
+        prompt: 'Q1: chorus search''s tokenizer: porter stemming for items, units and docs (index finds indexes, indexed; stemming surprises, exact forms lost without a second table), or exact words as now?'
+        type: select
+        options:
+          - porter
+          - exact as now
+          - both (two tables)
+        state: open
+      - id: Q2
+        prompt: 'Q2: chorus search --grep (rg over the stores'' files, for regex, substrings and code tokens): build it now, only as the fallback when the index is off, or not at all?'
+        type: select
+        options:
+          - now
+          - index-off fallback only
+          - not at all
+        state: open
