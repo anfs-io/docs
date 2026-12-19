@@ -34,5 +34,5 @@ section of space.yml (anfs-hgiui) waits on this.
 
 Questions (the person):
 1. The line above (user content takes `x-`, packaging keeps its own section), or one rule
-   everywhere?
+   everywhere? Deferred by the person (2026-12-20).
 2. In space.yml, `x-` at the top only, or also on a repository entry (a repo's chorus settings)?
