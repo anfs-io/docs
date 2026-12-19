@@ -158,6 +158,33 @@ do not remember across sessions anyway, so "everyone is supposed to remember" mu
   brand guideline"). Those links are the dotted lines of the org chart, made explicit: who
   consumes what, and who has not yet.
 
+## The register (the person, 2026-12-19)
+
+The person's analogy, adopted: the US Federal Register. Rules are published there, proposed ones
+with a period to comment, then final; what is in force is compiled separately (the Code of Federal
+Regulations). So "noticeboard" becomes two views of one record:
+
+- **The register:** every notice as published, in order: proposals with a comment period, final
+  notices, withdrawals, supersessions. The history.
+- **In force:** the notices currently in effect that a space may see; what a newcomer reads first.
+
+**RACI on a notice.** The issuer says who must do what (the CMO: "product must tell me they saw
+the brand guideline and what they think"):
+
+- **Responsible:** must act (their own item, linked to the notice).
+- **Accountable:** the issuer (owns the notice, answers for it).
+- **Consulted:** must respond (acknowledge with a comment), within the comment period when there
+  is one.
+- **Informed:** told; nothing owed.
+
+Each addressed space has a status per notice (pending, acknowledged, commented, acting, done), shown
+to the issuer: the governor on the process. A proposal can be held from final until the consulted
+have answered or the period ends (policy). Responses reuse Q&A (anfs-nvjor).
+
+**Who may publish (policy, with a default):** informing is cheap, demanding is governed. Default:
+any space may publish to the whole organisation's register as Informed; naming spaces Responsible
+or Consulted needs authority over them (an ancestor) or a policy grant.
+
 ## Open
 
 - Answered (2026-12-19): any space may have any number of repos holding anything, the top included ("Spaces are flexible").
