@@ -115,3 +115,5 @@ it shows the confirm "Reinstall lgat/next?", dismissed; lgat/next still partial 
 /spaces/anfs-dev (the chorus section; a policy link opens space.yml at line 48, marked), /repos
 (18 rows), /spaces (Work: Spaces, Items, ...); 200, no console errors, no horizontal overflow. Found:
 anfs-hwzjc (wsm show anfs-dev takes 3 s), anfs-z2xsg (host paths not shown as ~ in the container).
+
+The person (2026-12-19): 1. yes, filed as anfs-8o1zw. 2. lgat-io/docs will be LGAT's docs store; he will prepare it first (part of the LGAT import).
