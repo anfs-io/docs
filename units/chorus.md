@@ -303,6 +303,7 @@ Later, not planned (decision 17): orchestrators, other sources.
 - [anfs-dlj3o](../items/anfs-dlj3o-check-bats-the-cache-found-again-fails.md) bug, draft: check.bats: 'the cache: found again' fails on main (no #w user.list line)
 - [anfs-2p1d5](../items/anfs-2p1d5-search-page-polish-no-sort-select-on-the.md) task, draft: Search page polish: no Sort select on the phone when no column sorts; doc paths wrap in Ref
 - [anfs-4gg9e](../items/anfs-4gg9e-chorus-repo-resolves-the-source-through.md) bug, draft: chorus --repo resolves the source through wsm repo list: 0.6 s of every ui read
+- [anfs-4ysxi](../items/anfs-4ysxi-a-register-role-naming-a-repository-that.md) idea, draft: A register role naming a repository that is not a chorus docs store
 - [anfs-7xlta](../items/anfs-7xlta-check-bats-the-cache-test-fails-on-main.md) bug, draft: check.bats: the cache test fails on main (no #w line for ~/.config/anfs/user.list in projects.tsv)
 - [anfs-dmmqr](../items/anfs-dmmqr-digests-chorus-digest-writes-a-periodic.md) plan, draft: Digests: chorus digest writes a periodic roll-up per unit and space, an agent's starting point
 - [anfs-e79i2](../items/anfs-e79i2-register-question-asked-and-question.md) task, draft: Register question.asked and question.answered in anfs-io/events' type registry
@@ -311,6 +312,7 @@ Later, not planned (decision 17): orchestrators, other sources.
 - [anfs-l8leg](../items/anfs-l8leg-session-summaries-closing-an-item.md) plan, draft: Session summaries: closing an item records its decisions and rejected options, harness-neutral
 - [anfs-rre5u](../items/anfs-rre5u-chorus-say-store-not-project-in-check.md) idea, draft: chorus: say store, not project, in check and skip (--project to --store, 'a repo project X governs')
 - [anfs-sezza](../items/anfs-sezza-start-on-a-ready-item-the-ui-s-button.md) plan, draft: Start on a ready item: the ui's button wakes the coordinating session, as an approval typed in chat
+- [anfs-xgekb](../items/anfs-xgekb-register-notice-event-types-in-anfs-io.md) task, draft: Register notice.* event types in anfs-io/events' type registry
 - [anfs-ko1r](../items/anfs-ko1r-guard.md) plan, done: the guard: chorus knows its projects, and an agent is told before it changes one
 - [anfs-bl0i](../items/anfs-bl0i-harnesses.md) plan, done: OpenCode and Pi: the same guard and brief in two more harnesses
 - [anfs-aami](../items/anfs-aami-chorus-drop-project-import-and-the-0-10.md) plan, done: chorus: drop project import and the 0.10 projects/ warning
