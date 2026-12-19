@@ -3,9 +3,10 @@ type: item
 id: anfs-adru2
 title: "A SQLite index of a source (items, Q&A, events, commits, docs); git stays the single truth"
 kind: plan
-state: ready
+state: done
 unit: chorus
 created: 2026-12-19
+closed: 2026-12-19
 generated: {by: claude-code, at: "2026-12-19T06:30:42+08:00"}
 ---
 
@@ -123,6 +124,10 @@ items` after `_idx_usable && _idx_refresh` (as `_idx_list` does), keeping its `-
 page then needs no change, and `chorus questions` drops from 1.1 s to about 0.2 s.
 
 ## Log
+
+### 2026-12-19
+
+- state: ready → done (claude-code)
 
 - 2026-12-19: index.sh, chorus index, chorus list on it; specs; Debian run; merged (stack
   `a2d5d21`, chorus 0.25.0 after anfs-nvjor's 0.24.x); installed with ppm; ui restarted
