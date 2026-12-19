@@ -39,6 +39,12 @@ someone may not want. Refined 2026-12-20 (names, notify, dispatch, SQLite).
 8. **Notifications are off by default.** Core's default is no event types enabled; a space's
    policy (chorus) turns on what it wants. The granularity comes from using it (dogfood), not
    designed up front: not "waits on you" by default, no phone channel for now (the Mac only).
+9. **`chorus.yml` disappears.** dsm reads the store's own `.anfs/store.yml` (`prefix:`, `docs:`)
+   beside `.anfs/id`; `report.repos` goes to chorus's section of `space.yml`.
+10. **chorus is everything that supports the workflows of a space and its subspaces**, its
+   settings in one namespaced section of `space.yml` (wsm's file), never in wsm's own keys. So the
+   guard and `governs`, now under `policy:`, move there too; what stays under `policy:` is what
+   core reads (`notices.demand`, approvals). Reports become the space's: anfs-2h75h.
 
 What moves to dsm: list, show, docs, decisions, features, units, new, state, set, promote, verify,
 next, graph, search, index, ask, answer, wait, questions, notice (the register), store, lint,
@@ -69,6 +75,5 @@ Plan when taken up:
 Open (the person):
 - One `rules:` block in a space's policy for both kinds of rule (`wake: <role>`, `notify:
   person`), or separate `dispatch:` and `notify:` blocks?
-- The review of chorus's components the person asked for (2026-12-20).
-- `chorus.yml`: where `prefix:` and `docs:` live (the store, renamed) and `report.repos` (the
-  space's policy).
+- chorus's section of `space.yml`: a top-level `chorus:`, or under `meta:` as `meta.chorus`
+  (as package.yml's `meta:` holds other tools' sections: `ui`, `rpc`).
