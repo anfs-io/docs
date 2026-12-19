@@ -110,3 +110,14 @@ Report: the plan's lines, apply's and verify's last lines, step 5's output (no s
 file is never printed), step 6.
 
 State stays `ready` until node2 has applied and verified it.
+
+## Applied on node2 (2026-12-19)
+
+node2's session: stack 41a4258 (telemetry 0.8.1, cim 0.14.0, tsm 0.6.0, pcm 0.18.0), tailscale
+1.106.6; no root API socket; services.yml `telemetry.grafana: {socket: true}`; plan as expected
+(no admin password line); apply rc 0, verify rc 0 ("Grafana on its socket ..., 6 dashboards"),
+replan no changes. Socket 0600 in a 0700 dir, not symlinks; no published port; nothing on :8080.
+
+From the person's Mac: `/grafana/api/user` the tailnet user, Grafana admin; a forged
+Tailscale-User-Login still the tailnet user; foreign-Origin POST 403, same-Origin 200;
+`/grafana/` 200; the six dashboards listed. anfs-sakp8 is closed on site hosts.
