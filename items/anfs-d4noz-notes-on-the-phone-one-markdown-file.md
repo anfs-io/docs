@@ -1,7 +1,7 @@
 ---
 type: item
 id: anfs-d4noz
-title: "Notes on the phone: one markdown file, edited in the ui, voice through the keyboard"
+title: "Deferred: Notes on the phone: one markdown file, edited in the ui, voice through the keyboard"
 kind: plan
 state: draft
 unit: ui
@@ -10,7 +10,7 @@ created: 2026-12-19
 generated: {by: claude-code, at: "2026-12-19T20:42:59+08:00"}
 ---
 
-# Notes on the phone: one markdown file, edited in the ui, voice through the keyboard
+# Deferred: Notes on the phone: one markdown file, edited in the ui, voice through the keyboard
 
 **Needs the person:** answer the numbered questions at the end.
 
@@ -125,3 +125,13 @@ First slice (steps 1 to 4): about two days of agent work.
 5. The phone entry: a tab-bar place for Notes, a "Note" button on Home, or both?
 6. Before step 3: will you try Wispr Flow and the keyboard mic in an existing ui text field (the
    Items search box) in the home-screen app, and say whether text lands and Flow returns you?
+
+Deferred by the person (2026-12-19), until he decides how he wants to write docs and keep track
+of ideas inside the app; this is that question more than a notes page. What he said so far:
+
+- Pick the space to take notes in, then its docs store's `inbox.md` (in any of the docs stores,
+  not only anfs-dev's): one inbox per store, the space selector first.
+- Voice is a nice-to-have, not part of the work: the phone's keyboard (the iOS mic, Wispr Flow)
+  already dictates into a plain text field, which costs nothing. The "about two days" above was
+  never voice: it is the editor, saving through a tool verb, conflicts and drafts, and allowing
+  writes from the phone.
