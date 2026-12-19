@@ -29,4 +29,4 @@ On this machine: anfs-dev's root space, cnfs/apps, cnfs/partitia.
 Fixed in core/anfs 0.46.0 (core@c2e3ce2, anfs-49apq): `anfs_space_id_write` writes the id after a
 leading `---`; `wsm validate` warns about a space.yml of two documents; ids.bats tests it.
 anfs-dev's space.yml folded (anfs-dev@e02e04a). cnfs's two (cnfs/partitia, cnfs/apps) are
-still two documents: anfs-h1a7c... see the follow-up item.
+still two documents: anfs-jj5e3.
