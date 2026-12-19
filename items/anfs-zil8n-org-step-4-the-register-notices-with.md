@@ -3,10 +3,11 @@ type: item
 id: anfs-zil8n
 title: "Org step 4: the register: notices with RACI, in force, responses through Q&A"
 kind: plan
-state: ready
+state: done
 unit: chorus
 after: [anfs-ivt4w]
 created: 2026-12-19
+closed: 2026-12-19
 generated: {by: claude-code, at: "2026-12-19T17:13:35+08:00"}
 ---
 
@@ -68,6 +69,10 @@ notice page with its RACI statuses, the answer panel reused.
 7. A register must be a chorus docs store (anfs-4ysxi for one that is not).
 
 ## Log
+
+### 2026-12-19
+
+- state: ready → done (claude-code)
 
 - 2026-12-19: built and merged. stack d3bf694 (chorus 0.29.0), core b9ddbbe (orient). Tests:
   `tests/notices.bats` 5/5 (publish, statuses, who may publish, register/in force/supersession/
