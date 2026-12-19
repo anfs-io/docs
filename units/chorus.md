@@ -302,6 +302,7 @@ Later, not planned (decision 17): orchestrators, other sources.
 - [anfs-dlj3o](../items/anfs-dlj3o-check-bats-the-cache-found-again-fails.md) bug, draft: check.bats: 'the cache: found again' fails on main (no #w user.list line)
 - [anfs-dmmqr](../items/anfs-dmmqr-digests-chorus-digest-writes-a-periodic.md) plan, draft: Digests: chorus digest writes a periodic roll-up per unit and space, an agent's starting point
 - [anfs-l8leg](../items/anfs-l8leg-session-summaries-closing-an-item.md) plan, draft: Session summaries: closing an item records its decisions and rejected options, harness-neutral
+- [anfs-sezza](../items/anfs-sezza-start-on-a-ready-item-the-ui-s-button.md) plan, draft: Start on a ready item: the ui's button wakes the coordinating session, as an approval typed in chat
 - [anfs-yntw1](../items/anfs-yntw1-search-and-orientation-chorus-search.md) plan, draft: Search and orientation: chorus search over the index, the ui's search, an orient skill
 - [anfs-ko1r](../items/anfs-ko1r-guard.md) plan, done: the guard: chorus knows its projects, and an agent is told before it changes one
 - [anfs-bl0i](../items/anfs-bl0i-harnesses.md) plan, done: OpenCode and Pi: the same guard and brief in two more harnesses
