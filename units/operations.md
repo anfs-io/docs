@@ -53,6 +53,7 @@ allow-list, the telemetry stack.
 - [anfs-ytez](../items/anfs-ytez-pilot-lgat-s-app-errors-in-glitchtip.md) plan, draft: Pilot: LGAT's app errors in GlitchTip become bus events and items in its backlog
 - [anfs-soew](../items/anfs-soew-telemetry-alerts-vmalert-rules-to-the.md) plan, draft: telemetry alerts: vmalert rules to the bus for the operations agent (deferred)
 - [anfs-sakp8](../items/anfs-sakp8-containers-on-a-mac-can-forge-tailnet.md) bug, draft: Containers on a Mac can forge tailnet identity headers via host.containers.internal
+- [anfs-tm9xz](../items/anfs-tm9xz-evaluate-tsdproxy-vs-anfs-tsbridge-the.md) plan, draft: Evaluate: TSDProxy vs anfs, tsbridge the alternative (incorporate)
 - [anfs-z9lwe](../items/anfs-z9lwe-postgres-valkey-and-glitchtip-publish-on.md) bug, draft: postgres, valkey and glitchtip publish on 0.0.0.0 by default: on a Mac that is the LAN
 - [anfs-9m4r](../items/anfs-9m4r-telemetry-dashboards-the-site-provider.md) task, done: telemetry dashboards: the site provider, vendored and pinned dashboards
 - [anfs-ae0v](../items/anfs-ae0v-telemetry-0-4-0-victorialogs-syslog-on.md) plan, done: telemetry 0.4.0: VictoriaLogs, syslog on 1514, the journald endpoint
