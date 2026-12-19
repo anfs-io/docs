@@ -4,7 +4,6 @@ id: anfs-dnae
 title: "OpenBao on node2: stack/openbao, the pcm container (Raft, static seal, self-init), TLS"
 kind: plan
 state: done
-needs: person
 unit: secrets
 priority: 1
 created: 2026-12-17
@@ -58,7 +57,7 @@ stack@afc16fa (stack/openbao 0.1.0), stack@6c8ca99 (cim 0.10.0, kinds/pcm-openba
 - The snapshots' NFS mount is the hosts layer's, and the truenas kind cannot make its share yet:
   anfs-3n6zd. By hand until then (the kind's README, "The snapshots share").
 
-**Needs the person:** on node2, the checks: the NAS share and node2's mount by hand (the kind's
+Needed the person (done 2026-12-18; the reboot, verify and seal-key points moved to anfs-m8dwu, anfs-3pzz2 and anfs-j9te): on node2, the checks: the NAS share and node2's mount by hand (the kind's
 README), the `openbao` entry in `~/lab/cim/lab/services.yml`, `cim service plan|apply|verify
 openbao`; then a reboot of node2 (verify again: unsealed), and copy `state/seal.key` off the host.
 - 2026-12-18, I3-I6 on node2 (cim 0.12.0): the mount by anfs-3n6zd; `openbao` planned 2 create /
