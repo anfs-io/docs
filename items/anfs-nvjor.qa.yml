@@ -23,6 +23,7 @@ rounds:
           - Their own Questions tab (as built)
           - Merged into Waiting on you
         state: open
+        note: the drop down doesn't have any options in it so I can't select antyihing
       - id: Q3
         prompt: Anything to change in the answer panel or the inbox?
         type: text
