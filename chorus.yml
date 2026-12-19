@@ -1,14 +1,6 @@
-# chorus project anfs: found by chorus in this repo (chorus FORMAT.md 2.6). Repos are ids,
-# never paths: a source's alias (anfs src ls) or a wsm repository id (wsm repo list).
-name: anfs
-level: block
-repos:
-  - core
-  - stack
-  - anfs-dev
-  - anfs-dev/runtime
-  - anfs-admin/website
-  - anfs-admin/infra
+# This repo is the docs store of the space anfs-dev (its space.yml: role: docs; chorus FORMAT.md
+# 2.6). What it governs, and the guard, are the space's policy:; here only the store's own.
+prefix: anfs
 report:
   repos:
     - cnfs
