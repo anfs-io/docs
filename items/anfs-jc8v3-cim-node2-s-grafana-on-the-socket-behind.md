@@ -3,10 +3,11 @@ type: item
 id: anfs-jc8v3
 title: "cim: node2's Grafana on the socket behind serve (anfs-cbis5 slice c)"
 kind: task
-state: ready
+state: done
 unit: deploy
 after: [anfs-v7yph, anfs-1gpkt]
 created: 2026-12-19
+closed: 2026-12-19
 generated: {by: claude-code, at: "2026-12-19T15:52:43+08:00"}
 ---
 
@@ -121,3 +122,9 @@ replan no changes. Socket 0600 in a 0700 dir, not symlinks; no published port; n
 From the person's Mac: `/grafana/api/user` the tailnet user, Grafana admin; a forged
 Tailscale-User-Login still the tailnet user; foreign-Origin POST 403, same-Origin 200;
 `/grafana/` 200; the six dashboards listed. anfs-sakp8 is closed on site hosts.
+
+## Log
+
+### 2026-12-19
+
+- state: ready → done (claude-code)
