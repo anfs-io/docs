@@ -98,6 +98,13 @@ anfs-3fgrt (a cim site's own README, generated: a different document).
 
 ## Log
 
+### 2026-12-19
+
+- core@457ce44: each guide opens with the reader's situation, what they will have and what they
+  need, then the tools in plain words (the person, reading the Resource hub); the chorus guide
+  rewritten for docs stores through spaces, next, search and the register; architecture and
+  concepts openings in plain words; the voice recorded in core AGENTS.md's Documentation section.
+
 ### 2026-12-18
 
 - Searched for earlier work: no item asks for core/docs (none filed 2026-12-15 to 12-18 found by
