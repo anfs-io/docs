@@ -5,7 +5,6 @@ title: "Snapshots to the NAS from the site host: a truenas share for it, the hos
 kind: task
 state: done
 unit: deploy
-after: [anfs-dnae]
 created: 2026-12-18
 generated: {by: claude-code, at: "2026-12-18T02:04:01+08:00"}
 ---
@@ -78,3 +77,5 @@ mount); then I4-I6 of the openbao run.
 - 2026-12-18, proven on node2 (cim 0.12.0): the snapshots share planned as no change against
   the API-made one; node2's `nfs_mounts` applied (nfs-common installed, rpcbind masked, the fstab
   line, nfs4 4.2 from 10.41.0.20, nothing on :111), writable as 1000:1000; replan no changes.
+- 2026-12-19, `after: anfs-dnae` taken out: it was the wrong way round. This item was found doing
+  anfs-dnae and made the mount dnae's snapshots need; it never waited on dnae.
