@@ -45,6 +45,10 @@ someone may not want. Refined 2026-12-20 (names, notify, dispatch, SQLite).
    settings in one namespaced section of `space.yml` (wsm's file), never in wsm's own keys. So the
    guard and `governs`, now under `policy:`, move there too; what stays under `policy:` is what
    core reads (`notices.demand`, approvals). Reports become the space's: anfs-2h75h.
+11. **chorus's section is `meta.chorus`** in `space.yml`, as package.yml's `meta:` holds other
+   tools' sections: wsm passes `meta:` through without reading it.
+12. **One `rules:` block** in `meta.chorus` for both kinds of rule (`on: <event>`, then `wake:
+   <role>` for dispatch or `notify: person`); core's anfsd carries out both.
 
 What moves to dsm: list, show, docs, decisions, features, units, new, state, set, promote, verify,
 next, graph, search, index, ask, answer, wait, questions, notice (the register), store, lint,
@@ -71,9 +75,3 @@ Plan when taken up:
 4. chorus on top: its verbs call dsm; `chorus list/show` and the records verbs keep working for a
    compatibility window, as aliases.
 5. FORMAT.md split the same way; docs (core/docs for consumers, anfs-dev for builders).
-
-Open (the person):
-- One `rules:` block in a space's policy for both kinds of rule (`wake: <role>`, `notify:
-  person`), or separate `dispatch:` and `notify:` blocks?
-- chorus's section of `space.yml`: a top-level `chorus:`, or under `meta:` as `meta.chorus`
-  (as package.yml's `meta:` holds other tools' sections: `ui`, `rpc`).
