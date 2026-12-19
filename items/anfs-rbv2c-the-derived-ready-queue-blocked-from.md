@@ -3,9 +3,10 @@ type: item
 id: anfs-rbv2c
 title: "The derived ready queue: blocked from after:, chorus next, graph view, cycle lint, cross-store after"
 kind: plan
-state: ready
+state: done
 unit: chorus
 created: 2026-12-19
+closed: 2026-12-19
 generated: {by: claude-code, at: "2026-12-19T20:50:08+08:00"}
 ---
 
@@ -61,6 +62,10 @@ The longest chain is 9 items, ending at anfs-1wpy (depth 8). `chorus next`'s hea
 (P1, unblocks 5), anfs-wvhe (P1), anfs-xd44 (unblocks 16).
 
 ## Log
+
+### 2026-12-19
+
+- state: ready → done (claude-code)
 
 - 2026-12-19 claude-code: built and merged (stack 25e7340, 27edadb; chorus 0.31.1 installed, ui
   restarted). Tests: tests/graph.bats 8/8 (a temp tree of two stores), index, write, refs,
