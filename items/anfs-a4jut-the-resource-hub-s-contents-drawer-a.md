@@ -3,9 +3,10 @@ type: item
 id: anfs-a4jut
 title: "The resource hub in the rail: its README sections as its child entries, like Items has"
 kind: plan
-state: ready
+state: done
 unit: ui
 created: 2026-12-19
+closed: 2026-12-19
 generated: {by: claude-code, at: "2026-12-19T13:23:19+08:00"}
 ---
 
@@ -37,3 +38,35 @@ reading order. Its `##` sections are the entries, their links the children, thei
    light and dark (the rail's dropdowns on the phone's menu too).
 
 **Simplified by the person (2026-12-19), replacing points 1-2 above:** one level only, as Items has Board, Waiting on you, Questions and Search: Resource hub's children are its sections (Architecture, Concepts, Guides, Reference). No pages in the rail; a section's home page (point 3) lists its pages.
+
+## Built (core/ui 0.32.0, core 228b971)
+
+- `Anfs::Resources#contents` (`lib/anfs/resources.rb`): docs/README.md's `##` sections that link a
+  document of docs/, in order, as `Section(key, title, text, docs)`; read again when README.md's
+  mtime changes. Elsewhere (no link into docs/) is not one. A section's key is the one directory its
+  pages are in (architecture, guides, reference), else its heading's words.
+- The rail: Resource hub's children are the sections, one level (`Rail::Menu` `hub:`, passed by the
+  layout); the section a page is under is `aria-current`, the foot's tree open. Other entries
+  unchanged. On a phone, System's Resource hub section lists the sections as links.
+- `/resources/<section>`: the directory's own README.md when it has one (reference), else
+  `Views::Resources::SectionPage`: the heading, crumbs, and the section's text from README.md (intro
+  and pages with their descriptions, links rewritten). A document's crumbs go through its section.
+- The lint: `Anfs::Resources#unreached` (documents no link from README.md reaches, through the
+  documents it links; fenced code ignored). `spec/resources_spec.rb` runs it on core's docs/ (on the
+  host, and in the dev image with docs/ mounted, as the ui README's Test now says); clean today.
+- Docs: core AGENTS.md "Documentation" says README.md's sections are the hub's and every page must
+  be reached; the ui README's Resource hub paragraph.
+
+## Log
+
+### 2026-12-19
+
+- state: ready → done (claude-code)
+
+- 2026-12-19: built as above. Specs 339 examples, 0 failures; RuboCop clean. Deployed with
+  `pcm down ui && pcm up ui`. Headless Chrome (Playwright, channel chrome) at 1440x900 and 390x844,
+  light and dark: the rail's Resource hub opens to Architecture, Concepts, Guides, Reference; Guides
+  opens its home page (three pages listed); on /resources/guides/chorus Guides is current and the
+  crumbs are Resource hub > Guides > the page; /resources/architecture and /resources/reference
+  render; the other rail entries are the same list; on the phone System lists the sections and a
+  section's page renders; no console errors, no horizontal overflow.
