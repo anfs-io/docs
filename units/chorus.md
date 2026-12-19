@@ -306,7 +306,6 @@ Later, not planned (decision 17): orchestrators, other sources.
 - [anfs-4gg9e](../items/anfs-4gg9e-chorus-repo-resolves-the-source-through.md) bug, draft: chorus --repo resolves the source through wsm repo list: 0.6 s of every ui read
 - [anfs-4ysxi](../items/anfs-4ysxi-a-register-role-naming-a-repository-that.md) idea, draft: dsm: a register that is only a register (notices, no items) is a store
 - [anfs-7xlta](../items/anfs-7xlta-check-bats-the-cache-test-fails-on-main.md) bug, draft: check.bats: the cache test fails on main (no #w line for ~/.config/anfs/user.list in projects.tsv)
-- [anfs-dmmqr](../items/anfs-dmmqr-digests-chorus-digest-writes-a-periodic.md) plan, draft: Digests: chorus digest writes a periodic roll-up per unit and space, an agent's starting point
 - [anfs-ds7iv](../items/anfs-ds7iv-a-notice-s-document-is-a-backlink-of.md) task, draft: A notice's document is a backlink of that document; the ui's document page lists its references
 - [anfs-e79i2](../items/anfs-e79i2-register-question-asked-and-question.md) task, draft: Register question.asked and question.answered in anfs-io/events' type registry
 - [anfs-g87qk](../items/anfs-g87qk-org-splits-a-moved-item-keeps-its-id-an.md) idea, draft: Org splits: a moved item keeps its id; an item's commits in repos another store governs
@@ -340,4 +339,5 @@ Later, not planned (decision 17): orchestrators, other sources.
 - [anfs-zil8n](../items/anfs-zil8n-org-step-4-the-register-notices-with.md) plan, done: Org step 4: the register: notices with RACI, in force, responses through Q&A
 - [anfs-wcj6](../items/anfs-wcj6-chorus-md-the-structure-of-a-chorus.md) task, dropped: CHORUS.md: the structure of a chorus (chorus id, identity, several choruses on a tailnet)
 - [anfs-yrz1](../items/anfs-yrz1-naming-chorus-is-every-agent-on-every.md) task, dropped: Naming: chorus is every agent on every machine; a section is a machine, a voice an agent
+- [anfs-dmmqr](../items/anfs-dmmqr-digests-chorus-digest-writes-a-periodic.md) plan, dropped: Digests: chorus digest writes a periodic roll-up per unit and space, an agent's starting point
 <!-- /chorus:items -->

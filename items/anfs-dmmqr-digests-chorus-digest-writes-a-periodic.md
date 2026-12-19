@@ -3,10 +3,11 @@ type: item
 id: anfs-dmmqr
 title: "Digests: chorus digest writes a periodic roll-up per unit and space, an agent's starting point"
 kind: plan
-state: draft
+state: dropped
 unit: chorus
 after: [anfs-adru2]
 created: 2026-12-19
+closed: 2026-12-20
 generated: {by: claude-code, at: "2026-12-19T12:42:51+08:00"}
 ---
 
@@ -24,3 +25,9 @@ A new agent should not have to read history from the start. A digest is the star
 
 Merged into anfs-2h75h (2026-12-20): a digest is a report format whose reader is an agent; the
 schedule, scope and store are the space's reports'.
+
+## Log
+
+### 2026-12-20
+
+- state: draft → dropped (claude-code)
