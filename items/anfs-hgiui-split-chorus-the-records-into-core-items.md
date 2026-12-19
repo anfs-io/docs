@@ -58,6 +58,12 @@ someone may not want. Refined 2026-12-20 (names, notify, dispatch, SQLite).
    A tool names a repo by its `name`, learnt through `wsm repo list --json`, never by reading
    wsm's keys. Nothing declares which tool owns a key (each validates its own); the list is
    reviewed as we go.
+   Done (2026-12-20): wsm 0.23.0 (core@78b9700: `name`, `wsm ls`'s `file`, `wsm show` without
+   roles or policy, `wsm validate` warns of the old shape, `wsm migrate`), chorus 0.33.0 reads
+   `stores`, `notices`, `guard` (the old shape with lint warnings), anfsd v0.9.0 reads `rules`
+   and top-level `approvals` (runtime@22240c4, not pinned yet: anfs-jk4ju), the ui's space page
+   shows stores and guard. anfs-dev (anfs-dev@a2c5db0) and rws (rws@465d7c0) migrated;
+   anfs-dev keeps `dispatch:` until v0.9.0 is pinned; cnfs runs it itself (anfs-jj5e3).
 12. **One `rules:` key, anfsd's**, for both kinds of rule (`on: <event>`, then `wake: <role>` or
    `notify: person`): core reads it, so it is not chorus's (an earlier draft put it in chorus's
    section; core reading chorus's keys breaks the layering).
@@ -97,6 +103,9 @@ Plan when taken up:
    settings, and `format/`, `index/` call it (`_store_chain`, `_locate`, `_projects_load`): split
    it into a store finder (dsm) and a policy reader (chorus). Lint's guard warnings
    (`format.sh` 672-683) go with the policy.
+   Done (2026-12-20, chorus 0.33.0, stack@97a2765): `project/stores.sh` (the finder, `stores.tsv`;
+   format/ and index/ call only it) and `project/guard.sh` (the guard, `projects.tsv`, lint's
+   guard warnings); anfs-4gg9e, anfs-7xlta, anfs-dlj3o, anfs-rre5u, anfs-ijkp with it.
 2. dsm in core: the format, store finder, index, Q&A, register and its CLI; `bin/chorus`'s records
    verbs; a read API (`--json` and the toolkit API's reads); the ui's records pages reading dsm.
 3. Notify to core under `ANFS_NOTIFY*`, with the old names read for one release and a lint/doctor
