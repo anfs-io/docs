@@ -312,12 +312,12 @@ Later, not planned (decision 17): orchestrators, other sources.
 - [anfs-ha6fp](../items/anfs-ha6fp-evaluate-chorus-vs-spec-kit-backlog-md.md) plan, draft: Evaluate: chorus vs Spec Kit, Backlog.md, beads, Linear, again (gaps, compatibility, deps)
 - [anfs-hgiui](../items/anfs-hgiui-split-chorus-the-records-into-core-items.md) plan, draft: Split chorus: records become dsm in core; notify and dispatch are core; chorus keeps the workflow
 - [anfs-hzhgq](../items/anfs-hzhgq-q-a-the-second-pass-context-on-every.md) plan, draft: Q&A, the second pass: context on every question, discuss wakes the asker, a UX rethink
-- [anfs-k5trr](../items/anfs-k5trr-chorus-search-snippets-for-the-top-rows.md) plan, draft: chorus search: snippets for the top rows, ids and title: indexed, a --grep mode (rg)
 - [anfs-l8leg](../items/anfs-l8leg-session-summaries-closing-an-item.md) plan, draft: Session summaries: closing an item records its decisions and rejected options, harness-neutral
 - [anfs-rre5u](../items/anfs-rre5u-chorus-say-store-not-project-in-check.md) idea, draft: chorus: say store, not project, in check and skip (--project to --store, 'a repo project X governs')
 - [anfs-sezza](../items/anfs-sezza-start-on-a-ready-item-the-ui-s-button.md) plan, draft: Start on a ready item: the ui's button wakes the coordinating session, as an approval typed in chat
 - [anfs-xgekb](../items/anfs-xgekb-register-notice-event-types-in-anfs-io.md) task, draft: Register notice.* event types in anfs-io/events' type registry
 - [anfs-2h75h](../items/anfs-2h75h-chorus-reports-defined-by-each-space.md) plan, draft: chorus reports defined by each space: audience, schedule, prompt, and reach into its subspaces
+- [anfs-eoeiy](../items/anfs-eoeiy-chorus-search-check-the-code-repos-only.md) task, draft: chorus search: check the code repos only when commits are read; a prefix index if needed
 - [anfs-pvkbg](../items/anfs-pvkbg-extension-keys-x-tool-which-anfs-files.md) idea, draft: space.yml's top-level keys are resources, each read by one tool (not x-<tool>, not tool names)
 - [anfs-ko1r](../items/anfs-ko1r-guard.md) plan, done: the guard: chorus knows its projects, and an agent is told before it changes one
 - [anfs-bl0i](../items/anfs-bl0i-harnesses.md) plan, done: OpenCode and Pi: the same guard and brief in two more harnesses
@@ -332,6 +332,7 @@ Later, not planned (decision 17): orchestrators, other sources.
 - [anfs-h6hz7](../items/anfs-h6hz7-benchmark-chorus-search-the-sqlite-fts5.md) idea, done: Benchmark chorus search: the SQLite FTS5 index against ripgrep, for speed and query flexibility
 - [anfs-hw0r8](../items/anfs-hw0r8-org-step-2-the-hierarchy-stores-up-the.md) plan, done: Org step 2: the hierarchy: stores up the tree, inherited reads, search and orientation
 - [anfs-ivt4w](../items/anfs-ivt4w-org-step-3-references-across-stores.md) plan, done: Org step 3: references across stores: {store, id}, prefix resolution, backlinks
+- [anfs-k5trr](../items/anfs-k5trr-chorus-search-snippets-for-the-top-rows.md) plan, done: chorus search: snippets for the top rows, ids and title: indexed, a --grep mode (rg)
 - [anfs-kkeka](../items/anfs-kkeka-org-step-5-an-lgat-shaped-fixture-that.md) task, done: Org step 5: an LGAT-shaped fixture that proves steps 1-4 end to end
 - [anfs-nvjor](../items/anfs-nvjor-q-a-beside-the-document-a-sidecar-per.md) plan, done: Q&A beside the document: a sidecar per item, chorus ask/answer/wait, the ui's answer panel and inbox
 - [anfs-rbv2c](../items/anfs-rbv2c-the-derived-ready-queue-blocked-from.md) plan, done: The derived ready queue: blocked from after:, chorus next, graph view, cycle lint, cross-store after

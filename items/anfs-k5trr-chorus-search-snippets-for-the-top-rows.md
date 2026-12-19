@@ -3,9 +3,10 @@ type: item
 id: anfs-k5trr
 title: "chorus search: snippets for the top rows, ids and title: indexed, a --grep mode (rg)"
 kind: plan
-state: draft
+state: done
 unit: chorus
 created: 2026-12-19
+closed: 2026-12-20
 generated: {by: claude-code, at: "2026-12-19T23:19:34+08:00"}
 ---
 
@@ -65,3 +66,9 @@ it). `bin/bench-search ~/spaces/anfs-dev/docs --scales 1,10,100 --runs 3`, media
 
 `--grep` (limit 20): ~125 ms on anfs-dev, ~240 at x10, ~1.1 s at x100 (rg's walk). The x100 build:
 links 250,802 rows (0.31.1: 400, lost to ARG_MAX), and every item's tasks read.
+
+## Log
+
+### 2026-12-20
+
+- state: draft → done (claude-code)
