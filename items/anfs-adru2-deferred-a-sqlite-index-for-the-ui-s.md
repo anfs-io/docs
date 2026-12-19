@@ -136,3 +136,5 @@ page then needs no change, and `chorus questions` drops from 1.1 s to about 0.2 
   and `?state=ready`, sort by priority, `/events` and `?severity=error`, the item's page; no page
   errors. Findings: anfs-4gg9e (`--repo` through wsm), anfs-7xlta (check.bats's cache test fails on
   main).
+
+**Confirmed by the person (2026-12-19):** the three departures: the ui never opens the database; the Events page stays in memory; a row is stamped with the last commit that changed its file.
