@@ -279,7 +279,6 @@ Later, not planned (decision 17): orchestrators, other sources.
 - [anfs-939eo](../items/anfs-939eo-chorus-index-awk-over-every-path-hits.md) bug, ready: chorus index: awk over every path hits ARG_MAX past ~8k files (links, tasks, needs lost)
 - [anfs-krd7m](../items/anfs-krd7m-the-answer-panel-s-select-shows-blank.md) bug, ready: The answer panel's select shows blank options: a block's it shadowed the choice
 - [anfs-r06oj](../items/anfs-r06oj-chorus-search-events-ignore-or-and-not-a.md) bug, ready: chorus search: events ignore OR and NOT (a NOT b returns the events with both)
-- [anfs-tbopc](../items/anfs-tbopc-chorus-search-the-one-phrase-hint-is.md) bug, ready: chorus search: the one-phrase hint is quadratic in the output (25 s at 768 rows, 2.5 s at 200)
 - [anfs-wfuad](../items/anfs-wfuad-supersedes-items-and-docs-say-what-they.md) plan, ready: supersedes: items and docs say what they replace, lint holds both ends, the ui links them
 - [anfs-2tsy](../items/anfs-2tsy-an-agent-s-refused-for-now-open.md) idea, draft: An agent's `chorus skip`: refused for now, open
 - [anfs-ijkp](../items/anfs-ijkp-says-manages-no-project-when-one-is.md) idea, draft: `ppm install stack/chorus` says "manages no project" when one is declared
@@ -336,6 +335,7 @@ Later, not planned (decision 17): orchestrators, other sources.
 - [anfs-kkeka](../items/anfs-kkeka-org-step-5-an-lgat-shaped-fixture-that.md) task, done: Org step 5: an LGAT-shaped fixture that proves steps 1-4 end to end
 - [anfs-nvjor](../items/anfs-nvjor-q-a-beside-the-document-a-sidecar-per.md) plan, done: Q&A beside the document: a sidecar per item, chorus ask/answer/wait, the ui's answer panel and inbox
 - [anfs-rbv2c](../items/anfs-rbv2c-the-derived-ready-queue-blocked-from.md) plan, done: The derived ready queue: blocked from after:, chorus next, graph view, cycle lint, cross-store after
+- [anfs-tbopc](../items/anfs-tbopc-chorus-search-the-one-phrase-hint-is.md) bug, done: chorus search: the one-phrase hint is quadratic in the output (25 s at 768 rows, 2.5 s at 200)
 - [anfs-yntw1](../items/anfs-yntw1-search-and-orientation-chorus-search.md) plan, done: Search and orientation: chorus search over the index, the ui's search, an orient skill
 - [anfs-zil8n](../items/anfs-zil8n-org-step-4-the-register-notices-with.md) plan, done: Org step 4: the register: notices with RACI, in force, responses through Q&A
 - [anfs-wcj6](../items/anfs-wcj6-chorus-md-the-structure-of-a-chorus.md) task, dropped: CHORUS.md: the structure of a chorus (chorus id, identity, several choruses on a tailnet)

@@ -3,9 +3,10 @@ type: item
 id: anfs-tbopc
 title: "chorus search: the one-phrase hint is quadratic in the output (25 s at 768 rows, 2.5 s at 200)"
 kind: bug
-state: ready
+state: done
 unit: chorus
 created: 2026-12-19
+closed: 2026-12-20
 generated: {by: claude-code, at: "2026-12-19T23:19:33+08:00"}
 ---
 
@@ -25,3 +26,9 @@ It is most of every search that finds much: `chorus search --here --limit 0 inde
       (0.7 ms at 146 KB); a spec with a few hundred rows that bounds the time.
 
 Fixed in chorus 0.32.0 (stack@814fcc2, with anfs-k5trr); its spec is in `tests/search.bats`.
+
+## Log
+
+### 2026-12-20
+
+- state: ready → done (claude-code)
