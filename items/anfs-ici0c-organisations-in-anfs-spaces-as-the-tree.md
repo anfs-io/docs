@@ -188,6 +188,6 @@ or Consulted needs authority over them (an ancestor) or a policy grant.
 ## Open
 
 - Answered (2026-12-19): any space may have any number of repos holding anything, the top included ("Spaces are flexible").
-- Promotion: a cut and a link ("References across stores"), settled in outline; the link syntax and transclusion in the ui still to design.
+- Promotion: deferred (the person, 2026-12-19): the register covers visibility; moving ownership is a move of items between stores. Not now.
 - Answered (2026-12-19): not every space needs a store; start with one at the root that every department uses, and split when a department needs its own ("The tree").
 - The repository-id unification (source aliases like `core` vs wsm ids like `anfs-dev/runtime`).
