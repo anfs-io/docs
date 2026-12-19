@@ -314,7 +314,7 @@ Later, not planned (decision 17): orchestrators, other sources.
 - [anfs-ha6fp](../items/anfs-ha6fp-evaluate-chorus-vs-spec-kit-backlog-md.md) plan, draft: Evaluate: chorus vs Spec Kit, Backlog.md, beads, Linear, again (gaps, compatibility, deps)
 - [anfs-hgiui](../items/anfs-hgiui-split-chorus-the-records-into-core-items.md) plan, draft: Split chorus: the records into core (items, stores, index, Q&A, register), the workflow stays chorus
 - [anfs-hzhgq](../items/anfs-hzhgq-q-a-the-second-pass-context-on-every.md) plan, draft: Q&A, the second pass: context on every question, discuss wakes the asker, a UX rethink
-- [anfs-k5trr](../items/anfs-k5trr-chorus-search-snippets-for-the-top-rows.md) plan, draft: chorus search: snippets for the top rows, ids and title: indexed, porter, a --grep mode (rg)
+- [anfs-k5trr](../items/anfs-k5trr-chorus-search-snippets-for-the-top-rows.md) plan, draft: chorus search: snippets for the top rows, ids and title: indexed, a --grep mode (rg)
 - [anfs-l8leg](../items/anfs-l8leg-session-summaries-closing-an-item.md) plan, draft: Session summaries: closing an item records its decisions and rejected options, harness-neutral
 - [anfs-rre5u](../items/anfs-rre5u-chorus-say-store-not-project-in-check.md) idea, draft: chorus: say store, not project, in check and skip (--project to --store, 'a repo project X governs')
 - [anfs-sezza](../items/anfs-sezza-start-on-a-ready-item-the-ui-s-button.md) plan, draft: Start on a ready item: the ui's button wakes the coordinating session, as an approval typed in chat
