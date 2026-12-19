@@ -20,6 +20,7 @@ there is none, since `podman run --rm` is the tool for a stock image (the person
 - [anfs-hsf3](../items/anfs-hsf3-pcm-upgrade-shared-services-majors.md) plan, ready: pcm upgrade: shared services' majors, checked against dependents' ranges, with the data migration
 - [anfs-pzce](../items/anfs-pzce-out-of-support-or-out-of-date-pcm.md) plan, ready: Out of support or out of date: pcm validate warns on pinned versions, then every kind
 - [anfs-tt0e](../items/anfs-tt0e-a-gitlab-vm-image-in-stack-machines.md) idea, ready: GitLab as a pcm container in stack (containers/gitlab, GitLab's official image)
+- [anfs-ewcu3](../items/anfs-ewcu3-pcm-a-definition-cannot-require-a-pcm.md) task, ready: pcm: a definition cannot require a pcm version (telemetry 0.8.0 needs pcm 0.18's x-pcm.overrides)
 - [anfs-tlkz](../items/anfs-tlkz-port-clash-2026-10-22.md) idea, draft: Port clash (2026-10-22)
 - [anfs-fm7r](../items/anfs-fm7r-stack-containers-telemetry-readme-md.md) idea, draft: stack/containers/telemetry/README.md names `~/.config/pcm/registry.yml`
 - [anfs-gx0n](../items/anfs-gx0n-pcm-s-run-logs-and-provision-say-an.md) idea, draft: pcm's run, logs and provision say an unknown service is 64
