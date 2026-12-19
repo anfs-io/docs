@@ -3,9 +3,10 @@ type: item
 id: anfs-yrz1
 title: "Naming: chorus is every agent on every machine; a section is a machine, a voice an agent"
 kind: task
-state: ready
+state: dropped
 unit: chorus
 created: 2026-12-17
+closed: 2026-12-20
 generated: {by: claude-code, at: "2026-12-17T11:23:10+08:00"}
 ---
 
@@ -32,3 +33,9 @@ anfs-ceeb, anfs-2ywq (the agents-working view shows sections and voices), comman
 The structure (the chorus id, sections, voices, identity, several choruses on a tailnet) is
 [CHORUS.md](../CHORUS.md) (anfs-wcj6); its question 1 proposes a voice be the named agent, a
 session one sitting of it.
+
+## Log
+
+### 2026-12-20
+
+- state: ready → dropped (claude-code)
