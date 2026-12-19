@@ -28,3 +28,49 @@ Settle the three unknowns, with evidence:
 
 Then one end-to-end run on node2 (its session runs it): serve → socket → Grafana, signed in as the
 tailnet user; a forged header from a container and from a local user refused.
+
+## Findings (2026-12-19, bench; node2's run still to come)
+
+Evidence, commits and sources:
+[anfs-cbis5-spike-grafana-behind-tailscale-serve-on.research.md](anfs-cbis5-spike-grafana-behind-tailscale-serve-on.research.md).
+
+1. **Version floor**: `unix:` targets are in tailscale from **v1.94.1** (commit f4d34f38, first in
+   the v1.94.0 RC). tsm should require **v1.104.4**, where TS-2026-005 (v1.98.9) and TS-2026-016 are
+   both fixed. node2's version is checked by the script.
+2. **Socket under rootless podman** (Debian trixie bench, root standing in for tailscaled): with
+   `socket_mode 0600` in a `0700` dir mounted with `:U`, root sees `10471:<account gid>` (Grafana's
+   uid 472, mapped). Root opens it and signs in by the header. Another local user cannot open it,
+   and neither can a container that does not mount the dir. A container of the same account that
+   mounts the dir can open it (one user namespace), so the mount is the gate (pcm `allow_mounts`).
+   The auth.proxy whitelist must be empty: `127.0.0.1` refuses everything over a socket.
+3. **Datasources and namespaces**: Grafana still reaches VictoriaMetrics over its compose network
+   (datasource proxy, `status: success`), and nothing in telemetry calls Grafana. **No shared
+   network namespace is needed.**
+4. Also found: serve **strips the mount path** for a `unix:` target and sends `Host: localhost`.
+   Grafana therefore needs `serve_from_sub_path=false`, with `root_url` keeping `/grafana/`. CSRF
+   still holds through `csrf_trusted_origins` (200 for the trusted Origin, 403 for a foreign one).
+   tailscaled **follows a symlink** at the socket path. Only its own socket is refused. A host that
+   serves `unix:` must therefore have no root HTTP API socket (rootful podman or docker).
+
+End-to-end on node2: `node2-e2e.sh up | check | down | all` (research §5), relayed to its session.
+
+## Slices to build after node2's run (not built)
+
+- **(a) telemetry `GRAFANA_SOCKET`**: Grafana on `${PCM_VOLUMES_HOME}/telemetry/grafana-run/grafana.sock`
+  (the bind hook makes the dir 0700 before `:U`), `socket_mode 0600`, no published port, and
+  serve_from_sub_path off. The whitelist is empty. grafana-start's operator sync and the
+  healthcheck go over `curl --unix-socket`. The README's "Who can sign in as whom" table gains
+  the socket rows (the mount is the gate).
+- **(b) tsm `unix:` targets** in `serve.yml`: an absolute path that must be a socket and not a
+  symlink, and tailscale ≥ 1.104.4. `tsm serve apply` uses sudo on Linux for these. Refused on
+  macOS.
+- **(c) cim on node2**: (a)+(b). Checks: the socket's owner and mode as root sees them, no root
+  HTTP API socket on the host, and serve shows `/grafana → unix:`. `dashboards/check` and verify
+  use a service-account token over the socket rather than password login (anfs-tm9xz Q6).
+
+**Needs the person** (after node2's run):
+
+1. How the slice drops Grafana's `ports:` with the socket on: a compose override file chosen by
+   `GRAFANA_SOCKET`, a compose profile, or pcm support for a conditional port? Recommendation: an
+   override file, if pcm's compose list can take one; else a pcm feature.
+2. File (a)-(c) as items once node2 confirms? Recommendation: yes.
