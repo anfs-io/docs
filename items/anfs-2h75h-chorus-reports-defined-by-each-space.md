@@ -16,7 +16,7 @@ The person (2026-12-20): reports belong to spaces. Today chorus has three kinds 
 for the person, summary for a product manager, direction for the CEO against DELIVERABLE.md), a
 spec per kind in `lib/chorus/report/`, and one daily timer (tech and summary at 18:00), all per
 source. Spaces are now the hierarchy, so a space says which reports it wants, in chorus's section
-of its `space.yml` (`meta.chorus` or a top-level `chorus:`, anfs-hgiui), for example LGAT's top
+of its `space.yml` (its name waits on anfs-pvkbg), for example LGAT's top
 space: a weekly report for the CEO, summarising the work of every department below it.
 
 **Decided:** (the person, 2026-12-20) Each report a space defines, in chorus's section of its
