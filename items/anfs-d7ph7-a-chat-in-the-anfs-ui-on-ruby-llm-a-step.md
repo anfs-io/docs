@@ -1,7 +1,7 @@
 ---
 type: item
 id: anfs-d7ph7
-title: "A chat in the anfs ui on ruby_llm: a step toward parity with a terminal agent harness"
+title: "Deferred: a chat in the anfs ui on ruby_llm: a step toward parity with a terminal agent harness"
 kind: idea
 state: draft
 unit: ui
@@ -9,7 +9,7 @@ created: 2026-12-19
 generated: {by: claude-code, at: "2026-12-19T13:02:37+08:00"}
 ---
 
-# A chat in the anfs ui on ruby_llm: a step toward parity with a terminal agent harness
+# Deferred: a chat in the anfs ui on ruby_llm: a step toward parity with a terminal agent harness
 
 The person (2026-12-19): a chatbot inside the anfs ui on ruby_llm (crmne/ruby_llm), related to
 the Q&A work (anfs-nvjor), as the precursor to a ui on parity with Claude Code in the terminal.
@@ -45,3 +45,5 @@ Researched 2026-12-19: [the research](anfs-d7ph7-a-chat-in-the-anfs-ui-on-ruby-l
    answer), and where the space's levels are declared (space.yml?)?
 7. Gate the chat on anfs-3u87v's Tailscale viewer (slice 2 waits for it), or ship read-only first
    without it?
+
+Deferred by the person (2026-12-19): too many open questions for now; the research and its questions stand.
