@@ -98,7 +98,7 @@ Corporate culture differs; anfs ships the mechanism and sensible defaults.
 
 ## Open
 
-- Can an ancestor's store govern code directly (a shared library at the root), or only leaves?
-- Promotion: a move, or a copy with a link?
-- Does every space need a store, or do children use their parent's until they split?
+- Can a space that has children also have code repos of its own (a brand kit, a shared library at LGAT's level), governed by its own store? Or does code always live in a department, the top holding documents only?
+- Promotion (pushing something up one level so peers see it): a move (it lives at the top now; the department keeps a pointer) or a copy (the department keeps its working version, the two may drift)?
+- Answered (2026-12-19): not every space needs a store; start with one at the root that every department uses, and split when a department needs its own ("The tree").
 - The repository-id unification (source aliases like `core` vs wsm ids like `anfs-dev/runtime`).
