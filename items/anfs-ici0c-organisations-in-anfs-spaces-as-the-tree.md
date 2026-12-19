@@ -96,9 +96,48 @@ Corporate culture differs; anfs ships the mechanism and sensible defaults.
   warns when policy and repo access disagree.
 - **Every decision recorded:** who directed what, who declined and why.
 
+## Spaces are flexible (a principle)
+
+The person (2026-12-19): a space is a collection of repositories, skills and whatever its work
+needs; any space, the top included, has any number of repos and they hold anything. anfs enforces
+little and makes the rest policy: that is why visibility, directives and accountability are
+configurable. This belongs in core/docs' concepts and the skills that create spaces, as a
+principle.
+
+## Discovery: how does a peer learn something was promoted?
+
+The example: marketing makes the brand kit and promotes it to LGAT; how does technical (the Rails
+app) know it exists, or know to ask?
+
+- **Announced.** A promotion is an event on the bus; the parent's coordinator tells its children
+  (their inboxes), and every child's digest has a "new above you" section.
+- **Found.** Orientation and search read the parent's store (inheritance), so an agent looking
+  for "brand" or "logo" finds it.
+- **Asked.** An agent can put a question to the parent's coordinator (Q&A, anfs-nvjor).
+- **Used.** A repo the brand kit lives in can be declared in technical's space too: any space can
+  list any repo.
+
+## References across stores
+
+Today chorus resolves a bare id (`anfs-7k3q`) within its own store only; the prefix keeps stores
+apart by convention, and cross-store links are plain Markdown paths. With several stores in an
+organisation, a reference needs both parts, as a foreign key across databases:
+
+- **Canonical form:** `{store: <store id>, id: <item id or doc path>}` in front matter (stable:
+  the store id is the one that names its index).
+- **In prose:** the item id alone (`lgat-x1y2`) when its prefix is unique in the installation,
+  resolved through wsm (prefix to store); qualified when not. Possibly Obsidian-style
+  `[[lgat-x1y2]]` links, and `![[...]]` to embed.
+- **Backlinks computed, not written:** the index records who links to what, across stores (SQLite
+  can ATTACH several databases and join them), so a promoted document shows "used by technical's
+  x, marketing's y".
+- **Promotion is a cut and a link:** the promoted section becomes its own document in the parent's
+  store (`promoted_from:` recording where it came from); the original keeps a link, or an embed
+  that shows the promoted text in place, so there is one copy and no drift.
+
 ## Open
 
-- Can a space that has children also have code repos of its own (a brand kit, a shared library at LGAT's level), governed by its own store? Or does code always live in a department, the top holding documents only?
-- Promotion (pushing something up one level so peers see it): a move (it lives at the top now; the department keeps a pointer) or a copy (the department keeps its working version, the two may drift)?
+- Answered (2026-12-19): any space may have any number of repos holding anything, the top included ("Spaces are flexible").
+- Promotion: a cut and a link ("References across stores"), settled in outline; the link syntax and transclusion in the ui still to design.
 - Answered (2026-12-19): not every space needs a store; start with one at the root that every department uses, and split when a department needs its own ("The tree").
 - The repository-id unification (source aliases like `core` vs wsm ids like `anfs-dev/runtime`).
