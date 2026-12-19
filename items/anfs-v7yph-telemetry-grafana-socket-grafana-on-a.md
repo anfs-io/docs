@@ -3,9 +3,10 @@ type: item
 id: anfs-v7yph
 title: "telemetry GRAFANA_SOCKET: Grafana on a unix socket, no published port (anfs-cbis5 slice a)"
 kind: task
-state: ready
+state: done
 unit: operations
 created: 2026-12-19
+closed: 2026-12-19
 generated: {by: claude-code, at: "2026-12-19T15:52:22+08:00"}
 ---
 
@@ -54,3 +55,9 @@ rows (the mount is the gate: pcm allow_mounts). Off by default: the Mac and othe
   and Mac). This Mac's telemetry was not restarted and has GRAFANA_SOCKET off.
 - Order: pcm 0.18 before telemetry 0.8.0, or Grafana starts with no port (an older pcm ignores the
   key): anfs-ewcu3.
+
+## Log
+
+### 2026-12-19
+
+- state: ready → done (claude-code)
