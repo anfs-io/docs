@@ -21,7 +21,7 @@ reached on localhost and the tailnet only; never outside-facing. Its conventions
 - [anfs-447lz](../items/anfs-447lz-deferred-lexxy-lexical-as-the-ui-s.md) idea, draft: Deferred: Lexxy (Lexical) as the ui's editor for item bodies, answers and notes
 - [anfs-56vab](../items/anfs-56vab-the-ui-s-observe-rail-links-to-grafana.md) plan, draft: The ui's Observe: rail links to Grafana, deep links from hosts, events and traces, Home tiles
 - [anfs-9ttmb](../items/anfs-9ttmb-deferred-traefik-as-the-front-door-own.md) idea, draft: Deferred: Traefik as the front door (own domain, wildcard TLS, authentik forwardAuth)
-- [anfs-d7ph7](../items/anfs-d7ph7-a-chat-in-the-anfs-ui-on-ruby-llm-a-step.md) idea, draft: A chat in the anfs ui on ruby_llm: a step toward parity with a terminal agent harness
+- [anfs-d7ph7](../items/anfs-d7ph7-a-chat-in-the-anfs-ui-on-ruby-llm-a-step.md) idea, draft: Deferred: a chat in the anfs ui on ruby_llm: a step toward parity with a terminal agent harness
 - [anfs-ltpq3](../items/anfs-ltpq3-ui-a-hosts-entry-the-bus-s-members-each.md) idea, draft: ui: a Hosts entry: the bus's members, each opening to that host's kinds
 - [anfs-nqwgb](../items/anfs-nqwgb-ui-shell-after-cloudflare-and-tailscale.md) plan, draft: ui shell after Cloudflare and Tailscale: hover rail, sections, Home notice, profile, hosts
 - [anfs-vpi15](../items/anfs-vpi15-ui-the-anfs-ui-page-skill-s-gaps-found.md) task, draft: ui: the anfs-ui-page skill's gaps found building Skills; ppm list statuses with no meaning
