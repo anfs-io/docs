@@ -21,3 +21,6 @@ A new agent should not have to read history from the start. A digest is the star
 2. A monthly digest for the source, and one per active unit; a schedule (a chorus job) proposes
    it.
 3. The ui shows digests on the resource hub and a unit's page.
+
+Merged into anfs-2h75h (2026-12-20): a digest is a report format whose reader is an agent; the
+schedule, scope and store are the space's reports'.

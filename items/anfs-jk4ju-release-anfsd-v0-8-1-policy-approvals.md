@@ -1,7 +1,7 @@
 ---
 type: item
 id: anfs-jk4ju
-title: "Release anfsd v0.8.1 (policy.approvals), then move anfs-dev's approvals: into policy:"
+title: "anfsd reads approvals: at the top of space.yml only: drop runtime@27565cf's policy.approvals"
 kind: task
 state: draft
 unit: agents
@@ -9,10 +9,12 @@ created: 2026-12-19
 generated: {by: claude-code, at: "2026-12-19T18:05:41+08:00"}
 ---
 
-# Release anfsd v0.8.1 (policy.approvals), then move anfs-dev's approvals: into policy:
+# anfsd reads approvals: at the top of space.yml only: drop runtime@27565cf's policy.approvals
 
-Found by anfs-49apq. runtime@27565cf reads `policy.approvals` (else the top-level `approvals:`)
-and says so in CHANGELOG `v0.8.1`, untagged. Tag and release it, move core/anfsd's pin, install,
-then move anfs-dev's `approvals:` into its `policy:` (and check the accepted approvals carry over:
-anfsd keeps the one the person accepted at a terminal). `wsm validate anfs-dev` then stops
-warning.
+Found by anfs-49apq; rewritten 2026-12-20 for anfs-pvkbg. `policy:` goes: `space.yml`'s top-level
+keys are resources, and `approvals:` is a top-level key anfsd reads (anfs-hgiui decision 11).
+runtime@27565cf (untagged, CHANGELOG `v0.8.1`) reads `policy.approvals` first: take that back
+before v0.8.1 is tagged, so anfsd reads `approvals:` at the top only, as anfs-dev already has it
+(nothing to move; the accepted approvals stay as they are). Then tag and release, move core/anfsd's
+pin, and make `wsm validate` stop asking for `policy.approvals`. Done with or before the
+`space.yml` reshape in anfs-hgiui.

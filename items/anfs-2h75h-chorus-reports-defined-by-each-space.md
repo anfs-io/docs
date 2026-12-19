@@ -8,6 +8,7 @@ unit: chorus
 after: [anfs-hgiui]
 created: 2026-12-20
 generated: {by: claude-code, at: "2026-12-20T05:21:37+08:00"}
+refs: [anfs-dmmqr, anfs-l8leg, anfs-wfuad]
 ---
 
 # chorus reports defined by each space: audience, schedule, prompt, and reach into its subspaces
@@ -38,6 +39,12 @@ stays the shared preamble); a person adds or overrides one in `$XDG_DATA_HOME/ch
 link; same name wins), so a user-layer package can ship formats there as links. Today what is hard-coded by kind moves into the front matter: `REPORT_KINDS`, the
 direction-only facts trim and DELIVERABLE.md, the per-kind checks (report.sh 15-17, 25, 332,
 397, 575-582). `chorus report formats` lists them, with where each comes from.
+
+**Digests are a report format** (merged from anfs-dmmqr, 2026-12-20): a format whose reader is an
+agent, the starting point a new agent reads instead of the history: what was done, decided (with
+links to items, session summaries anfs-l8leg, Q&A), dropped, superseded (anfs-wfuad) and open.
+Monthly, for the space or one unit (a report's scope may name a unit), written to the store's
+`digests/<yyyy-mm>[-<unit>].md`; the ui shows them on the resource hub and a unit's page.
 
 Deferred: a prompt or format file in the space (a `reports.md` saying how every report is written
 for its reader, e.g. the CEO's); later.

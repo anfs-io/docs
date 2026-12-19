@@ -8,6 +8,7 @@ unit: chorus
 after: [anfs-kkeka]
 created: 2026-12-19
 generated: {by: claude-code, at: "2026-12-19T17:22:39+08:00"}
+refs: [anfs-4ysxi, anfs-jk4ju, anfs-4gg9e, anfs-hwzjc, anfs-7xlta, anfs-dlj3o, anfs-rre5u, anfs-ijkp, anfs-ng2d, anfs-jj5e3, anfs-iu9f, anfs-e79i2, anfs-xgekb, anfs-0l2b, anfs-2erw, anfs-9i7j, anfs-5nld, anfs-18cb, anfs-f03d, anfs-604g, anfs-pvkbg, anfs-2h75h, anfs-w3tnj, anfs-ici0c, anfs-j33t]
 ---
 
 # Split chorus: records become dsm in core; notify and dispatch are core; chorus keeps the workflow
@@ -28,7 +29,9 @@ someone may not want. Refined 2026-12-20 (names, notify, dispatch, SQLite).
    settings are anfs's, not chorus's: `CHORUS_NOTIFY`, `CHORUS_NOTIFY_EVENTS`, `CHORUS_NOTIFY_HOSTS`,
    `CHORUS_NOTIFY_CMD` become `ANFS_NOTIFY*` in core's `anfs.env`; the service
    `io.anfs.chorus-notify` / `chorus-notify.service` gets an anfs name. Which events reach the
-   person is the space's `rules:` (decision 12).
+   person is the space's `rules:` (decision 12). One notifier: anfsd's notify sink
+   (`ANFSD_NOTIFY*`) and chorus notify are two today; they become one (anfs-5nld's follow-ups:
+   a log line per notification and per drop, a test through the daemon, terminal-notifier).
 5. **Dispatch's capability is core** (anfsd's rules matching, filters, the runner and supervision,
    as built in 02b, anfs-ahq1); a space says what it wants in `rules:` (decision 12). Supersedes the
    agents unit's decision 16 where it moved dispatch to chorus.
@@ -68,6 +71,26 @@ format, migrate; FORMAT.md; the index; the orient skill (already in core).
 What moves to core's notify (today in stack/chorus): `lib/chorus/notify/notify.sh`, `chorus
 notify handle|run|install|remove|status`, `home/.config/chorus/chorus.env`'s notify settings,
 `install.sh`'s post_install service, `tests/notify.bats`, the README's section.
+
+Folded in (done as steps of this plan; each closed when its step lands):
+- The store finder (step 1): anfs-4gg9e (`--repo` through `wsm repo list`, 0.6 s a ui read),
+  anfs-hwzjc (the space page's 3 s on `wsm show`), anfs-7xlta and anfs-dlj3o (check.bats's cache
+  tests, failing on main, in the code being cut).
+- `space.yml`'s new keys (anfs-pvkbg): anfs-jk4ju (`approvals:` at the top, not `policy.`),
+  anfs-4ysxi (a register-only store), anfs-jj5e3 (cnfs's two-document space.yml files), anfs-iu9f
+  (`skills:`'s map form, now psm's key).
+- Names: anfs-rre5u (store, not project, in check and skip), anfs-ijkp ("manages no project"),
+  anfs-ng2d (core AGENTS.md still on format 1), anfs-e79i2 and anfs-xgekb (`question.*` and
+  `notice.*` event types: dsm's, registered under dsm).
+- Core using core: anfs-0l2b and anfs-2erw (`anfs report`'s file backend writes an item: through
+  dsm, no longer core writing chorus's format).
+- Notify: anfs-9i7j (other hosts' approvals, without doubling), anfs-5nld's follow-ups.
+
+Related (their own items, touched by this): anfs-18cb (space.yml forms: the schema changes),
+anfs-f03d (dispatch on: its rules are anfsd's `rules:`), anfs-604g (the coordinator: chorus's),
+anfs-2h75h (reports by space, after this), anfs-w3tnj (repo ids; names are the interim),
+anfs-ici0c (the org design, which still says `policy:`), anfs-j33t (the public brand: chorus is no
+longer the core).
 
 Plan when taken up:
 1. The cut: `project/project.sh`'s `_projects_load` both finds stores and loads the guard
