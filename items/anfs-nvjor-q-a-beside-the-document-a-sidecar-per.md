@@ -3,9 +3,10 @@ type: item
 id: anfs-nvjor
 title: "Q&A beside the document: a sidecar per item, chorus ask/answer/wait, the ui's answer panel and inbox"
 kind: plan
-state: ready
+state: done
 unit: chorus
 created: 2026-12-19
+closed: 2026-12-19
 generated: {by: claude-code, at: "2026-12-19T12:42:50+08:00"}
 ---
 
@@ -90,3 +91,9 @@ down ui && pcm up ui`: headless Chrome at 1440x900 and 390x844, light and dark, 
 three questions, round 1, bf2c975): the panel beside the body on a desktop and above it on a phone,
 three forms; the inbox's three rows, a type box ticked (1 row, `?type=bool`, Clear); Home's
 "Questions for you"; no console errors.
+
+## Log
+
+### 2026-12-19
+
+- state: ready → done (claude-code): chorus 0.24.0 (stack 09b014b)
