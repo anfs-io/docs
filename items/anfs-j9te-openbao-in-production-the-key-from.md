@@ -14,3 +14,12 @@ generated: {by: claude-code, at: "2026-12-17T21:21:09+08:00"}
 
 From anfs-avta (OpenBao as anfs's machine-secrets store), accepted by the person 2026-12-17
 (yes to all but S3 keys, deferred); one of its slices (recommendation 12). Design there.
+
+## Log
+
+### 2026-12-19
+
+- From anfs-dnae (done with its core): node2's `state/seal.key` has not been copied off the host
+  (the person's step, still open), and `state/` holds root-token and snapshot-token beside it
+  (whoever reads state/ owns OpenBao). The key's home off the host and whether pcm-root is revoked
+  after bootstrap are this item's.

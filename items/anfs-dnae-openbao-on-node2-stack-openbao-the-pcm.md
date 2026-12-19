@@ -3,11 +3,12 @@ type: item
 id: anfs-dnae
 title: "OpenBao on node2: stack/openbao, the pcm container (Raft, static seal, self-init), TLS"
 kind: plan
-state: ready
+state: done
 needs: person
 unit: secrets
 priority: 1
 created: 2026-12-17
+closed: 2026-12-19
 generated: {by: claude-code, at: "2026-12-17T21:21:07+08:00"}
 ---
 
@@ -20,6 +21,10 @@ Checks: a reboot of node2 comes back unsealed; a Raft snapshot restores into a f
 the daily snapshot lands on an NFS dataset on the NAS (not S3: deferred).
 
 ## Log
+
+### 2026-12-19
+
+- state: ready → done (claude-code): core built and proven on node2; the reboot check to anfs-m8dwu, verify to anfs-3pzz2, the seal key off the host to anfs-j9te
 
 ### 2026-12-18
 
@@ -64,3 +69,26 @@ openbao`; then a reboot of node2 (verify again: unsealed), and copy `state/seal.
 - state/ also holds root-token and snapshot-token (600). A root token at rest beside the seal key:
   whoever reads state/ owns OpenBao. *Unsure*: revoke it after bootstrap, or keep it (the person's
   call, with the seal key's offsite copy).
+
+### 2026-12-19
+
+(claude-code, checking done items whose `after:` was this one) Checked against node2, read-only:
+- Built and merged on stack main: stack@afc16fa (openbao 0.1.0), stack@6c8ca99 (cim 0.10.0,
+  kinds/pcm-openbao); the NFS mount by anfs-3n6zd (stack@dda8160, cim 0.12.0). Every point of the
+  container is built: Raft, the static seal, self-init, TLS from its own PKI, the snapshots sidecar.
+- Live on node2: `pcm ls` stack/openbao running 0.1.0; `openbao_server_1` (healthy) and
+  `openbao_snapshots_1` up, both `restart: always`; `/v1/sys/health` over TLS on 10.40.0.1:8200:
+  initialized, unsealed, active, 2.7.3. `/mnt/nas/snapshots` nfs4 4.2 from 10.41.0.20; snapshots
+  there of 12-18 00:23Z, 00:24Z and 12-19 06:41Z. Env files: `~/.config/pcm/containers/openbao/
+  local.env` only. On this Mac: stack/openbao defined, not running.
+- Checks: the snapshot restore drill passed on node2 (12-18); the daily snapshot lands on the NAS.
+  **The reboot check failed**: node2 rebooted 12-18 18:30 (a crash, anfs-m8dwu); podman-restart
+  .service tried openbao_server and failed, "setting up Pasta: Couldn't set IPv4 route(s) in guest"
+  (10.40.0.1 not up yet: m8dwu's point 3), and OpenBao stayed down until started by hand 12-19
+  14:41. Started, it unsealed itself from state/ with no hand step: the static seal holds across a
+  reboot; the start is what fails.
+- `cim verify` on openbao fails after a boot: anfs-3pzz2 (the autofs line).
+
+**Split** (the core is done): the reboot check goes to anfs-m8dwu (its "done when" names OpenBao
+unsealed after a reboot), the verify to anfs-3pzz2, the seal key's copy off the host and the root
+token at rest to anfs-j9te (the key from 1Password). Done.

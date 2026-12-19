@@ -61,3 +61,12 @@ its findings land here.
   needed: nothing damaged.
 - cim verify: host, cluster, network, nas, dns ok. telemetry: its recorded version lagged (pcm's
   auto-update had pulled stack, then `pcm up` ran outside cim). openbao: anfs-3pzz2.
+
+### 2026-12-19, from anfs-dnae
+
+anfs-dnae's check "a reboot of node2 comes back unsealed" moves here (dnae done with its core).
+node2's user journal for the 12-18 boot: podman-restart.service's error for openbao_server_1 is
+"setting up Pasta: pasta failed with exit code 1: Couldn't set IPv4 route(s) in guest: Invalid
+argument" (point 3: 10.40.0.1 not yet up), then "internal libpod error" for openbao_snapshots_1;
+the 90 s hang was dnsmasq's conmon (killed at 18:32:32). Both causes need fixing, the bind order
+first.
