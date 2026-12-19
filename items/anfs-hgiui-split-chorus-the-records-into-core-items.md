@@ -35,8 +35,12 @@ someone may not want. Refined 2026-12-20 (names, notify, dispatch, SQLite).
 
 What moves to dsm: list, show, docs, decisions, features, units, new, state, set, promote, verify,
 next, graph, search, index, ask, answer, wait, questions, notice (the register), store, lint,
-format, migrate; FORMAT.md; the index; the orient skill (already in core). The `Chorus-Item:`
-trailer keeps its name (every past commit has it); dsm reads it.
+format, migrate; FORMAT.md; the index; the orient skill (already in core).
+
+6. **No chorus name in dsm.** dsm never names chorus: not in its trailer, settings, paths, cache
+   (`~/.cache/chorus/`), lint messages or docs. The `Chorus-Item:` trailer is renamed for dsm
+   (an earlier draft of this item kept it: that was not the person's decision). The layering is
+   strict: core never names a stack tool; chorus uses dsm's API, never the reverse.
 
 What moves to core's notify (today in stack/chorus): `lib/chorus/notify/notify.sh`, `chorus
 notify handle|run|install|remove|status`, `home/.config/chorus/chorus.env`'s notify settings,
@@ -61,3 +65,5 @@ Open (the person):
 - Whether "waits on you" (a question asked, a notice naming you, an approval) is the default set of
   notifications, and a phone channel (ntfy or Pushover through the command).
 - The review of chorus's components the person asked for (2026-12-20).
+- The trailer's new name (`Dsm-Item:` proposed), and past commits: dsm reads the old trailer as a
+  migration alias for a set window, or `dsm migrate` writes a map of old commits, or no alias.
