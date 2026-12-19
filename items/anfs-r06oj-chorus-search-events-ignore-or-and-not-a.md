@@ -17,7 +17,9 @@ keeps the words around them. So `a OR b` finds the events with both, and `a NOT 
 with both, the opposite of what was asked: on anfs-dev `container NOT started` returns the 5,261
 events with both words, where 7,193 have container without started.
 
-- [ ] Build the events' condition from the same parse as the FTS5 query: OR as `OR`, NOT as
+- [x] Build the events' condition from the same parse as the FTS5 query: OR as `OR`, NOT as
       `AND NOT instr(...)`; or, with anfs-k5trr, an FTS5 table over the events' type, subject
       and data.
-- [ ] Specs: OR and NOT over events.
+- [x] Specs: OR and NOT over events.
+
+Fixed in chorus 0.32.0 (stack@814fcc2, with anfs-k5trr); its spec is in `tests/search.bats`.

@@ -20,6 +20,8 @@ It is most of every search that finds much: `chorus search --here --limit 0 inde
 705 ms (86 rows) against 228 ms for a rare word; 25.9 s on a 10x store; the ui's `--limit 200` is
 2.4-3.6 s at 100x; a filter, which reads up to 2,000 rows, 30 s at 10x.
 
-- [ ] Test the words' count first, and emptiness without a substitution:
+- [x] Test the words' count first, and emptiness without a substitution:
       `[[ ${#words[@]} -eq 1 && "${words[0]}" == *[[:space:]]* && "$out" != *[![:space:]]* ]]`
       (0.7 ms at 146 KB); a spec with a few hundred rows that bounds the time.
+
+Fixed in chorus 0.32.0 (stack@814fcc2, with anfs-k5trr); its spec is in `tests/search.bats`.

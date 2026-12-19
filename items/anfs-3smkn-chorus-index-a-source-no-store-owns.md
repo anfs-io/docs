@@ -17,5 +17,7 @@ with `name="${name:0:$(( ${#FMT_SRC##*/} + 9 ))}"`; `${#FMT_SRC##*/}` is not val
 ("bad substitution"), so `chorus index DIR`, `chorus list` and `chorus search --source DIR`
 fail there before any index is made.
 
-- [ ] Take the base name first (`local base="${FMT_SRC##*/}"`, then `${#base}`); a spec with a
+- [x] Take the base name first (`local base="${FMT_SRC##*/}"`, then `${#base}`); a spec with a
       source no store has.
+
+Fixed in chorus 0.32.0 (stack@814fcc2, with anfs-k5trr); its spec is in `tests/search.bats`.
