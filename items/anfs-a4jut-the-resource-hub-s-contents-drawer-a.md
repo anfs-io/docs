@@ -1,7 +1,7 @@
 ---
 type: item
 id: anfs-a4jut
-title: "The resource hub in the rail: its README sections as entries with their pages as children"
+title: "The resource hub in the rail: its README sections as its child entries, like Items has"
 kind: plan
 state: ready
 unit: ui
@@ -35,3 +35,5 @@ reading order. Its `##` sections are the entries, their links the children, thei
    reported, so the rail never silently misses one.
 5. Follow the anfs-ui-page skill: specs, and a headless Chrome check at desktop and phone widths,
    light and dark (the rail's dropdowns on the phone's menu too).
+
+**Simplified by the person (2026-12-19), replacing points 1-2 above:** one level only, as Items has Board, Waiting on you, Questions and Search: Resource hub's children are its sections (Architecture, Concepts, Guides, Reference). No pages in the rail; a section's home page (point 3) lists its pages.
