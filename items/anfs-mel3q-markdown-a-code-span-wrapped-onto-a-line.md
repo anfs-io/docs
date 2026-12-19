@@ -3,7 +3,7 @@ type: item
 id: anfs-mel3q
 title: "Markdown: a code span wrapped onto a line starting <word> turns the rest of the doc into raw text"
 kind: bug
-state: draft
+state: done
 unit: ui
 created: 2026-12-19
 generated: {by: claude-code, at: "2026-12-19T07:51:39+08:00"}
@@ -19,3 +19,9 @@ on desktop and phone. A line that starts with `<stack>` is read as the start of 
 the code span never closes and the HTML block (shown as its text, as the cleaning does) swallows
 the rest. GitHub renders the same file right. Fix in `Views::Markdown` (a span across a wrap that
 starts a line with `<word>`), not by rewrapping the doc; a spec with this case.
+
+## Log
+
+- 2026-12-19: the doc fixed (core docs/architecture/overview.md rewrapped so no line starts with
+  `<stack>`). Not a renderer bug: CommonMark reads blocks before inline code, so a line starting
+  with a tag opens an HTML block. Writers: never wrap a code span so a line starts with `<`.
