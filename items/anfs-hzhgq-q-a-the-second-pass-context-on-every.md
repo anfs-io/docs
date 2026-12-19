@@ -26,3 +26,5 @@ From the person's first real use of anfs-nvjor (2026-12-19, its Q1 to Q3):
    than I originally anticipated"). Before more building: how the panel reads beside a long
    document, how a round reads once answered, how an agent's reply to a note shows, the inbox's
    place (Q2, still open). Pictures first (the design unit's workflow), then slices.
+
+Added (the person, 2026-12-19, from anfs-ha6fp Q7): promote an answer to a decision. `chorus answer ... --decide` (and a "This is a decision" tick in the answer panel) also writes the answer as the unit's next `D<n>` (or an ADR), dated, by the person, linked both ways with the question, so `chorus decisions`, orient and search see it.

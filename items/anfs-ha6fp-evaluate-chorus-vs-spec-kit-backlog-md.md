@@ -118,3 +118,5 @@ taken from search results).
 workspaces, CLI over MCP); watch its 2.x format and Flow.
 
 **Sources**: in the research attachment (read 2026-12-19).
+
+**Decided by the person (2026-12-19):** yes to questions 1-8 as recommended. Built by anfs-ha6fp's follow-up agent: the derived ready queue (blocked, `chorus next`, cycle and after lint), the graph view, the empty-search hint, cross-store `after:`, FORMAT 6 updated (no adapters). beads export first if an adapter is ever wanted; Linear watched only. Promote-an-answer goes with anfs-hzhgq.
