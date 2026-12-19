@@ -5,7 +5,6 @@ title: "Catalog vocabulary (a): core and stack AGENTS.md say catalog, definition
 kind: plan
 state: done
 unit: catalog
-after: [anfs-vkaq]
 created: 2026-12-17
 closed: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T17:41:09+08:00"}
@@ -32,3 +31,5 @@ definition (stacks, `anfs src install`, list rule 1 and 5, "Moving a definition 
 `RESOURCE`, `src show`'s "Resources", the hooks' `meta_resources`: slice (f)), ppm's declared
 resources (slice (b)), and `iso catalog` commands (the rename to `iso entry` is its own work).
 `plan resources/NN` references became `plan catalog/NN` (the unit's rename).
+- 2026-12-19, `after: anfs-vkaq` taken out: this is slice (a) of anfs-vkaq's plan, which ends when
+  its slices do; a slice cannot wait on its own plan. It needed vkaq's decision (2026-12-17), made.
