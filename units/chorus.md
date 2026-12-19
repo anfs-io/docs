@@ -298,7 +298,6 @@ Later, not planned (decision 17): orchestrators, other sources.
 - [anfs-m2a6](../items/anfs-m2a6-review-the-agent-workflow-end-to-end.md) plan, draft: Review: the agent workflow end to end (chorus and the bus)
 - [anfs-mwz3](../items/anfs-mwz3-evaluate-orca-orca-dev-vs-anfs-gaps-lift.md) plan, draft: Evaluate: Orca (orca.dev) vs anfs (gaps, lift, incorporate)
 - [anfs-s148](../items/anfs-s148-ideas-lifted-from-the-chorus-projects.md) plan, draft: Ideas lifted from the Chorus projects survey (identity, sessions, wakes, messages, verdicts, waits)
-- [anfs-dlj3o](../items/anfs-dlj3o-check-bats-the-cache-found-again-fails.md) bug, draft: check.bats: 'the cache: found again' fails on main (no #w user.list line)
 - [anfs-2p1d5](../items/anfs-2p1d5-search-page-polish-no-sort-select-on-the.md) task, draft: Search page polish: no Sort select on the phone when no column sorts; doc paths wrap in Ref
 - [anfs-4gg9e](../items/anfs-4gg9e-chorus-repo-resolves-the-source-through.md) bug, draft: chorus --repo resolves the source through wsm repo list: 0.6 s of every ui read
 - [anfs-4ysxi](../items/anfs-4ysxi-a-register-role-naming-a-repository-that.md) idea, draft: dsm: a register that is only a register (notices, no items) is a store
@@ -321,6 +320,7 @@ Later, not planned (decision 17): orchestrators, other sources.
 - [anfs-aami](../items/anfs-aami-chorus-drop-project-import-and-the-0-10.md) plan, done: chorus: drop project import and the 0.10 projects/ warning
 - [anfs-daqw](../items/anfs-daqw-a-chorus-project-is-defined-in-its-docs.md) plan, done: A chorus project is defined in its docs repo, not a hand-written file per machine
 - [anfs-krnm](../items/anfs-krnm-format-2-for-a-second-project-what-cnfs.md) idea, done: Format 2 for a second project: what cnfs's feature lists need
+- [anfs-dlj3o](../items/anfs-dlj3o-check-bats-the-cache-found-again-fails.md) bug, done: check.bats: 'the cache: found again' fails on main (no #w user.list line)
 - [anfs-km1rx](../items/anfs-km1rx-chorus-docs-still-name-chorusui-paths.md) task, done: chorus docs still name ChorusUi::Paths and ROUTE_* (gone, anfs-n5llj); ui needs core/ui 0.16
 - [anfs-v19zc](../items/anfs-v19zc-chorus-documents-one-typed-class-beside.md) plan, done: Chorus documents: one typed class beside work (ADRs, standards, reviews, research), a format 2.1
 - [anfs-xvz2x](../items/anfs-xvz2x-chorus-ui-links-a-ui-base-url-setting.md) task, done: chorus: ui links (a ui base URL setting, show --url, json url) and the report-as-item skill rule
