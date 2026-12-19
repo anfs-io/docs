@@ -21,9 +21,11 @@ reached on localhost and the tailnet only; never outside-facing. Its conventions
 - [anfs-447lz](../items/anfs-447lz-deferred-lexxy-lexical-as-the-ui-s.md) idea, draft: Deferred: Lexxy (Lexical) as the ui's editor for item bodies, answers and notes
 - [anfs-56vab](../items/anfs-56vab-the-ui-s-observe-rail-links-to-grafana.md) plan, draft: The ui's Observe: rail links to Grafana, deep links from hosts, events and traces, Home tiles
 - [anfs-9ttmb](../items/anfs-9ttmb-deferred-traefik-as-the-front-door-own.md) idea, draft: Deferred: Traefik as the front door (own domain, wildcard TLS, authentik forwardAuth)
+- [anfs-aac8u](../items/anfs-aac8u-phone-section-point-at-serve-yml-and-tsm.md) idea, draft: Phone section: point at serve.yml and tsm serve apply, not a hand-run tailscale serve
 - [anfs-d7ph7](../items/anfs-d7ph7-a-chat-in-the-anfs-ui-on-ruby-llm-a-step.md) idea, draft: Deferred: a chat in the anfs ui on ruby_llm: a step toward parity with a terminal agent harness
 - [anfs-ltpq3](../items/anfs-ltpq3-ui-a-hosts-entry-the-bus-s-members-each.md) idea, draft: ui: a Hosts entry: the bus's members, each opening to that host's kinds
 - [anfs-nqwgb](../items/anfs-nqwgb-ui-shell-after-cloudflare-and-tailscale.md) plan, draft: ui shell after Cloudflare and Tailscale: hover rail, sections, Home notice, profile, hosts
+- [anfs-ru1pn](../items/anfs-ru1pn-one-operators-list-per-machine-for-the.md) idea, draft: One operators list per machine for the ui and Grafana (ANFS_UI_OPERATORS set twice)
 - [anfs-vpi15](../items/anfs-vpi15-ui-the-anfs-ui-page-skill-s-gaps-found.md) task, draft: ui: the anfs-ui-page skill's gaps found building Skills; ppm list statuses with no meaning
 - [anfs-1kqgu](../items/anfs-1kqgu-core-ui-s-kinds-row-actions-to-the-roda.md) task, done: core ui's kinds' row actions to the Roda conventions: the verb on the resource, the CSRF token
 - [anfs-1nui0](../items/anfs-1nui0-chorus-ui-item-pages-404-for-5-character.md) bug, done: chorus UI: item pages 404 for 5-character ids (the id route allows 4 only)
