@@ -279,7 +279,6 @@ Later, not planned (decision 17): orchestrators, other sources.
 - [anfs-krd7m](../items/anfs-krd7m-the-answer-panel-s-select-shows-blank.md) bug, ready: The answer panel's select shows blank options: a block's it shadowed the choice
 - [anfs-wfuad](../items/anfs-wfuad-supersedes-items-and-docs-say-what-they.md) plan, ready: supersedes: items and docs say what they replace, lint holds both ends, the ui links them
 - [anfs-2tsy](../items/anfs-2tsy-an-agent-s-refused-for-now-open.md) idea, draft: An agent's `chorus skip`: refused for now, open
-- [anfs-ijkp](../items/anfs-ijkp-says-manages-no-project-when-one-is.md) idea, draft: `ppm install stack/chorus` says "manages no project" when one is declared
 - [anfs-kb4x](../items/anfs-kb4x-nothing-parses-a-package-s-before-ppm.md) idea, draft: Nothing parses a package's `package.yml` before ppm does
 - [anfs-1z1y](../items/anfs-1z1y-ppm-does-nothing-when-the-package-s.md) bug, draft: ppm: `remove` does nothing when the package's directory is gone from its source
 - [anfs-lqyu](../items/anfs-lqyu-what-the-first-managed-unit-showed.md) idea, draft: What the first managed unit showed
@@ -313,6 +312,7 @@ Later, not planned (decision 17): orchestrators, other sources.
 - [anfs-eoeiy](../items/anfs-eoeiy-chorus-search-check-the-code-repos-only.md) task, draft: chorus search: check the code repos only when commits are read; a prefix index if needed
 - [anfs-gc63c](../items/anfs-gc63c-check-bats-timing-a-governed-check-is-50.md) bug, draft: check.bats timing: a governed check is ~50 ms on a loaded Mac, the 50 ms limit fails on main too
 - [anfs-pvkbg](../items/anfs-pvkbg-extension-keys-x-tool-which-anfs-files.md) idea, draft: space.yml's top-level keys are resources, each read by one tool (not x-<tool>, not tool names)
+- [anfs-ijkp](../items/anfs-ijkp-says-manages-no-project-when-one-is.md) idea, done: `ppm install stack/chorus` says "manages no project" when one is declared
 - [anfs-ko1r](../items/anfs-ko1r-guard.md) plan, done: the guard: chorus knows its projects, and an agent is told before it changes one
 - [anfs-bl0i](../items/anfs-bl0i-harnesses.md) plan, done: OpenCode and Pi: the same guard and brief in two more harnesses
 - [anfs-aami](../items/anfs-aami-chorus-drop-project-import-and-the-0-10.md) plan, done: chorus: drop project import and the 0.10 projects/ warning
