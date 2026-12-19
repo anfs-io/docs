@@ -15,12 +15,12 @@ generated: {by: claude-code, at: "2026-12-20T05:21:37+08:00"}
 The person (2026-12-20): reports belong to spaces. Today chorus has three kinds hard-coded (tech
 for the person, summary for a product manager, direction for the CEO against DELIVERABLE.md), a
 spec per kind in `lib/chorus/report/`, and one daily timer (tech and summary at 18:00), all per
-source. Spaces are now the hierarchy, so a space says which reports it wants, in chorus's section
-of its `space.yml` (its name waits on anfs-pvkbg), for example LGAT's top
+source. Spaces are now the hierarchy, so a space says which reports it wants, in its `space.yml`'s
+`reports:` key (anfs-pvkbg), for example LGAT's top
 space: a weekly report for the CEO, summarising the work of every department below it.
 
-**Decided:** (the person, 2026-12-20) Each report a space defines, in chorus's section of its
-`space.yml` (anfs-hgiui), says only:
+**Decided:** (the person, 2026-12-20) Each report a space defines, in its `space.yml`'s
+`reports:` (anfs-pvkbg), says only:
 - **format**: the name of a report format (below).
 - **frequency and schedule**: daily or weekly, and when; the timer is made from the space's
   reports, not fixed.
