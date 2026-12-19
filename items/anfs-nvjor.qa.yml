@@ -28,4 +28,7 @@ rounds:
       - id: Q3
         prompt: Anything to change in the answer panel or the inbox?
         type: text
-        state: open
+        state: answered
+        answered_by: human:robertroach
+        answered_at: "2026-12-19T13:33:33+08:00"
+        value: yes I'm sure, but it's hard to say exactly what. this UX needs a lot more thought put into it than i originally anticipated
