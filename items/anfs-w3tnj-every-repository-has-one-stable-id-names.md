@@ -1,0 +1,36 @@
+---
+type: item
+id: anfs-w3tnj
+title: "Every repository has one stable id; names like core and stack become labels"
+kind: idea
+state: draft
+unit: catalog
+created: 2026-12-19
+generated: {by: claude-code, at: "2026-12-19T16:36:05+08:00"}
+---
+
+# Every repository has one stable id; names like core and stack become labels
+
+From the organisation design (anfs-ici0c), the person (2026-12-19): repositories are named three
+ways today and the weakest, source aliases (`core`, `stack`), has caused real problems (e.g.
+anfs-xyil, the magic `user` alias). wsm's ids (`anfs-dev/runtime`) are better; docs stores need a
+stable id (their SQLite index is named by it); items already have stable ids (`anfs-7k3q`). So:
+every repository gets one stable id, and every name becomes a label.
+
+The model is /etc/fstab's move from device names to `UUID=`: identity by an id that never
+changes, readability by `LABEL=` and the `/dev/disk/by-id` / `by-label` links.
+
+- **Identity:** an id generated once, stored in the repo itself (the way space.yml carries `id`),
+  never changed; renames, moves between spaces or hosts, and new remotes change nothing.
+- **Labels for people:** `core`, `stack`, `anfs-dev/runtime` stay as what you type and see, and
+  as directory names; unique on a machine (checked), renamable freely; a tool resolves a label to
+  the id and records the id.
+- **Tools store ids:** install records and trackers (ppm, psm), chorus's governed repos and
+  indexes, references across stores, the event log. Hand-written config may use labels.
+- **Paths stay readable:** clones keep label-named directories; a by-id view (links named by id)
+  is for tools.
+- **One shape everywhere:** space id, repo id, item id; an item id's prefix is a store's label.
+- **Migration:** ids generated for existing repos (one commit each); labels accepted wherever ids
+  are, for a window; state rewritten to ids as tools touch it.
+- **Edge:** a fork or second clone carries the same id (fine for a per-machine cache; a fork that
+  becomes its own repo takes a new id).
