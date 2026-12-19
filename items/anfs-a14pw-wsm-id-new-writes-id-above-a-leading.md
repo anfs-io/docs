@@ -21,3 +21,12 @@ On this machine: anfs-dev's root space, cnfs/apps, cnfs/partitia.
   else reading space.yml as one document (a ui page, yq without `ea`) sees only the id.
 - Fix: write the id after a leading `---` (and fold the existing files: drop the `---` under
   the id). A test in wsm's ids.bats for a space.yml that starts with `---`.
+
+## Log
+
+### 2026-12-19
+
+Fixed in core/anfs 0.46.0 (core@c2e3ce2, anfs-49apq): `anfs_space_id_write` writes the id after a
+leading `---`; `wsm validate` warns about a space.yml of two documents; ids.bats tests it.
+anfs-dev's space.yml folded (anfs-dev@e02e04a). cnfs's two (cnfs/partitia, cnfs/apps) are
+still two documents: anfs-h1a7c... see the follow-up item.
