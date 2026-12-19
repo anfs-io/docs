@@ -73,6 +73,7 @@ and 04. 01 only writes the log and reads it, in the format 02 ships as is.
 - [anfs-jk4ju](../items/anfs-jk4ju-release-anfsd-v0-8-1-policy-approvals.md) task, draft: anfsd reads approvals: at the top of space.yml only: drop runtime@27565cf's policy.approvals
 - [anfs-mm0od](../items/anfs-mm0od-deferred-retroactive-policy-changes.md) idea, draft: Deferred: retroactive policy changes (redacting what was already readable)
 - [anfs-vbp1v](../items/anfs-vbp1v-people-and-roles-as-records-in-a-source.md) plan, draft: People and roles as records in a source, so who decided and who answered is first-class
+- [anfs-zzmqe](../items/anfs-zzmqe-a-second-human-co-creates-consultant-by.md) plan, draft: A second human co-creates: consultant by default, employee and trusted as presets
 - [anfs-0xhf](../items/anfs-0xhf-stack-go.md) plan, done: Log: agents/00-stack-go
 - [anfs-fg1v](../items/anfs-fg1v-events.md) plan, done: events: space ids, the log, `events ls`, and the report's events
 - [anfs-syxu](../items/anfs-syxu-bus.md) plan, done: the bus: core/nats, the shipper, `anfs bus`
