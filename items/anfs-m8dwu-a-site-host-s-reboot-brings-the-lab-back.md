@@ -55,3 +55,9 @@ its findings land here.
 - ZFS: all pools healthy on pve1-3 and TrueNAS; first-ever scrubs of rpool on pve1-3 repaired 0 B;
   TrueNAS tank and boot-pool scrubs 0 errors. TrueNAS API: `pool.scrub.run` silently does nothing
   inside its 35-day threshold; `pool.scrub.scrub` takes the pool's name, not its id.
+- Services: the NAS automount mounted on first access; telemetry, authentik (with postgres),
+  openbao up 14:41; OpenBao initialized, unsealed, raft leader healthy; a fresh snapshot saved at
+  start-up (the newest had been 30 h old on a 24 h interval: nothing missed). No restore drill
+  needed: nothing damaged.
+- cim verify: host, cluster, network, nas, dns ok. telemetry: its recorded version lagged (pcm's
+  auto-update had pulled stack, then `pcm up` ran outside cim). openbao: anfs-3pzz2.
