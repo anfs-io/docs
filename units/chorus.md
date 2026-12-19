@@ -308,6 +308,7 @@ Later, not planned (decision 17): orchestrators, other sources.
 - [anfs-7xlta](../items/anfs-7xlta-check-bats-the-cache-test-fails-on-main.md) bug, draft: check.bats: the cache test fails on main (no #w line for ~/.config/anfs/user.list in projects.tsv)
 - [anfs-dmmqr](../items/anfs-dmmqr-digests-chorus-digest-writes-a-periodic.md) plan, draft: Digests: chorus digest writes a periodic roll-up per unit and space, an agent's starting point
 - [anfs-e79i2](../items/anfs-e79i2-register-question-asked-and-question.md) task, draft: Register question.asked and question.answered in anfs-io/events' type registry
+- [anfs-hgiui](../items/anfs-hgiui-split-chorus-the-records-into-core-items.md) plan, draft: Split chorus: the records into core (items, stores, index, Q&A, register), the workflow stays chorus
 - [anfs-hzhgq](../items/anfs-hzhgq-q-a-the-second-pass-context-on-every.md) plan, draft: Q&A, the second pass: context on every question, discuss wakes the asker, a UX rethink
 - [anfs-l8leg](../items/anfs-l8leg-session-summaries-closing-an-item.md) plan, draft: Session summaries: closing an item records its decisions and rejected options, harness-neutral
 - [anfs-sezza](../items/anfs-sezza-start-on-a-ready-item-the-ui-s-button.md) plan, draft: Start on a ready item: the ui's button wakes the coordinating session, as an approval typed in chat

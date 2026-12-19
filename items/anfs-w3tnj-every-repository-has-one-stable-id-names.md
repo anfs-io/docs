@@ -1,7 +1,7 @@
 ---
 type: item
 id: anfs-w3tnj
-title: "Every repository has one stable id; names like core and stack become labels"
+title: "Deferred: every repository has one stable id; names like core and stack become labels"
 kind: idea
 state: draft
 unit: catalog
@@ -9,7 +9,7 @@ created: 2026-12-19
 generated: {by: claude-code, at: "2026-12-19T16:36:05+08:00"}
 ---
 
-# Every repository has one stable id; names like core and stack become labels
+# Deferred: every repository has one stable id; names like core and stack become labels
 
 From the organisation design (anfs-ici0c), the person (2026-12-19): repositories are named three
 ways today and the weakest, source aliases (`core`, `stack`), has caused real problems (e.g.
@@ -44,3 +44,5 @@ hash (free, identical in every clone, works for foreign repos; forks share it, s
 it, a history rewrite from the root changes it). Recommendation: the root commit by default, an
 optional `.anfs/id` to override, and the machine's registry recording id, remote and label to
 catch duplicates and identify shallow clones.
+
+Deferred by the person (2026-12-19) until the id strategy is decided; not urgent. Org step 1 (anfs-49apq) uses `.anfs/id` in docs stores only, behind one function, so nothing else depends on it yet.
