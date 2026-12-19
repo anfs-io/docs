@@ -3,9 +3,10 @@ type: item
 id: anfs-r06oj
 title: "chorus search: events ignore OR and NOT (a NOT b returns the events with both)"
 kind: bug
-state: ready
+state: done
 unit: chorus
 created: 2026-12-19
+closed: 2026-12-20
 generated: {by: claude-code, at: "2026-12-19T23:19:29+08:00"}
 ---
 
@@ -23,3 +24,9 @@ events with both words, where 7,193 have container without started.
 - [x] Specs: OR and NOT over events.
 
 Fixed in chorus 0.32.0 (stack@814fcc2, with anfs-k5trr); its spec is in `tests/search.bats`.
+
+## Log
+
+### 2026-12-20
+
+- state: ready → done (claude-code)
