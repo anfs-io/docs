@@ -37,3 +37,56 @@ in the ui, and the asking agent is woken.
 
 Only what can be rebuilt from git goes in an index; half-typed answers may sit in browser or
 session state.
+
+## Done
+
+Built in stack 09b014b (chorus 0.24.0). The sidecar's format is stack
+`packages/chorus/FORMAT.md` 2.10 (the one reference; anfs-adru2's index reads it); the code is
+its own files: `home/.local/lib/chorus/format/qa.sh` (ask, answer, wait, questions, lint's `qa`),
+`ui/lib/questions.rb`, `ui/views/items_questions.rb`.
+
+- **The sidecar** `items/<id>.qa.yml`: `type: qa`, `item`, `rounds` (each `round`, `asked_by:
+  {harness, session}`, `asked_at`, `questions`), each question `id` (Q<n>), `prompt`, `type`,
+  `options`, `state`, `value`, `note`, `answered_by`, `answered_at`. Written only by chorus (yq);
+  `[lint: qa]` checks it.
+- **chorus ask** (`--question/--type/--options`, or `--from FILE|-`), **answer** (`[value]
+  [--note] [--discuss|--withdraw]`), **wait** (`[--answered all|any] [--timeout]`), **questions**
+  (`[id] [--state]`, alias `qa`). Each ask and answer one commit of the sidecar alone with
+  `Chorus-Item:`, then `question.asked` / `question.answered` in the source's space.
+- **The ui**: the answer panel beside the document on `/items/<id>` (above the body on a phone),
+  `POST /items/<id>/answers` running `chorus answer` as a job (the plugin's action `answer`;
+  meta.rpc: read `questions`, write `answer`); the inbox `/items/questions` (Anfs::Facets,
+  FilterSidebar, ListTable, ListPage; a tab of the Items pages), the rail's "Questions" under
+  Items with its count, Home's "Questions for you".
+- **The skill**: stack `skills/chorus/SKILL.md` asks with `chorus ask`, reports the link, runs
+  `chorus wait` in the background.
+
+**Decided** (the agent, 2026-12-19):
+
+1. `asked_by` and `asked_at` belong to the round (one ask), not to each question; `questions
+   --json` flattens them onto every row.
+2. Ids are Q<n> numbered on across rounds and never reused, so prose can name a question before
+   the person sees it.
+3. A partial save is a form per question: each Save is one `chorus answer`, one commit. A
+   multi-question submit would need a second write path or a JSON argument.
+4. A bool is a checkbox, unticked No (a hidden `false`); multi is a comma list (an option may not
+   hold a comma; `-` is none); a value starting with `-` goes after `--`.
+5. `wait` waits for the questions open when it starts; "answered" is no longer open (answered,
+   discuss or withdrawn: discuss also needs the agent). Woken by the item's `question.*` events,
+   any `source.updated`, and the sidecar's mtime (one bash `-nt` a tick, no process: a pull from
+   another host emits no local event). `_qa_follow <subject> <types> <file> <check> <deadline>` is
+   the generic follower, for anfs-sezza's `chorus watch`.
+6. `question.asked` is published too (not asked for): what a notifier or watcher keys on.
+7. The inbox shows open questions by default (a state filter shows the rest); its own tab rather
+   than merged into Waiting on you (Q2 asks the person).
+8. An item page whose questions cannot be read (an older chorus) says so in one quiet line, not a
+   failure box. The side column is not sticky when it has questions (it can be taller than the
+   screen).
+9. The question event types are not yet in anfs-io/events' registry: anfs-e79i2.
+
+Checked: bats `qa.bats` (9), `write.bats`, `help.bats`, `docs.bats`; the plugin's specs (88,
+`questions_spec.rb` new) and RuboCop clean. Live after `ppm upgrade stack/chorus` (0.24.0) and `pcm
+down ui && pcm up ui`: headless Chrome at 1440x900 and 390x844, light and dark, on this item (its
+three questions, round 1, bf2c975): the panel beside the body on a desktop and above it on a phone,
+three forms; the inbox's three rows, a type box ticked (1 row, `?type=bool`, Clear); Home's
+"Questions for you"; no console errors.
