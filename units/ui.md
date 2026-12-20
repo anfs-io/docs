@@ -53,4 +53,5 @@ reached on localhost and the tailnet only; never outside-facing. Its conventions
 - [anfs-pl69r](../items/anfs-pl69r-ui-drop-commands-rail-icons-always-shown.md) task, done: ui: drop Commands, rail icons always shown, tooltips beside the icons
 - [anfs-qen3r](../items/anfs-qen3r-the-space-page-status-with-its-fix-repo.md) plan, done: The space page: status with its fix, repo roles, chorus, repo actions, Spaces under Work
 - [anfs-zc5w2](../items/anfs-zc5w2-mermaid-diagrams-render-as-plain-code.md) bug, done: Mermaid diagrams render as plain code blocks in the ui's markdown (core and chorus)
+- [anfs-2zvbq](../items/anfs-2zvbq-phone-typing-in-the-filter-sidebar-s.md) bug, done: Phone: typing in the filter sidebar's search closes the sheet; no clear (x) button
 - [anfs-zpilh](../items/anfs-zpilh-ui-a-restart-button-on-the-stale-banner.md) task, done: ui: a Restart button on the stale banner, run on the host detached from the request
