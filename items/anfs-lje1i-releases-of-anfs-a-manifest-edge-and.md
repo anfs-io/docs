@@ -12,6 +12,8 @@ refs: [anfs-gvlp, anfs-dd5r, anfs-zzmqe, anfs-2h75h, anfs-hgiui]
 
 # Releases of anfs: a manifest, edge and stable, the release manager's cycle with auditors
 
+**Implemented by anfs-s1gc3** (vrm, 2026-12-21): the release tool; this item keeps the process and its deferred questions.
+
 The person (2026-12-20): auditors (ponytail-audit first, anfs-gvlp, then others curated from the
 web) are called in from time to time to sanity-check the design, before a release; anfs releases
 its packages one by one but not anfs as a whole yet. Still beta; plan for a release cadence soon,
