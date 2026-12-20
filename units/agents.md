@@ -72,7 +72,6 @@ and 04. 01 only writes the log and reads it, in the format 02 ships as is.
 - [anfs-ici0c](../items/anfs-ici0c-organisations-in-anfs-spaces-as-the-tree.md) idea, draft: Organisations in anfs: spaces as the tree, docs stores, directives, coordinators and policy
 - [anfs-jk4ju](../items/anfs-jk4ju-release-anfsd-v0-8-1-policy-approvals.md) task, draft: anfsd reads approvals: at the top of space.yml only: drop runtime@27565cf's policy.approvals
 - [anfs-mm0od](../items/anfs-mm0od-deferred-retroactive-policy-changes.md) idea, draft: Deferred: retroactive policy changes (redacting what was already readable)
-- [anfs-vbp1v](../items/anfs-vbp1v-people-and-roles-as-records-in-a-source.md) plan, draft: People and roles as records in a source, so who decided and who answered is first-class
 - [anfs-6g8un](../items/anfs-6g8un-layering-debts-where-core-names-stack-or.md) plan, draft: Layering debts: where core names stack or a harness, each with the core contract and stack adapter
 - [anfs-b5z1z](../items/anfs-b5z1z-owner-agents-per-space-the-ui-talks-to-a.md) plan, draft: Owner agents per space: the ui talks to a space's coordinator over the bus, a button starts one
 - [anfs-umsto](../items/anfs-umsto-harness-sign-in-detect-an-expiring.md) plan, draft: Harness sign-in: detect an expiring Claude Code login, sign in from the ui without a terminal
@@ -99,4 +98,5 @@ and 04. 01 only writes the log and reads it, in the format 02 ships as is.
 - [anfs-lfmr](../items/anfs-lfmr-stale-bats-on-core-main-anfsd-bats-pins.md) bug, done: Stale bats on core main: anfsd.bats pins v0.5.0, settings.bats undocumented settings
 - [anfs-9gzap](../items/anfs-9gzap-cc-remembers-its-claude-code-session-per.md) task, done: cc remembers its Claude Code session per shell: cc-resume with no argument resumes it
 - [anfs-t7toz](../items/anfs-t7toz-anfsd-s-report-sink-commits-with-chorus.md) bug, done: anfsd's report sink commits with Chorus-Item:, which dsm does not read: Dsm-Item:
+- [anfs-vbp1v](../items/anfs-vbp1v-people-and-roles-as-records-in-a-source.md) plan, dropped: People and roles as records in a source, so who decided and who answered is first-class
 <!-- /dsm:items -->

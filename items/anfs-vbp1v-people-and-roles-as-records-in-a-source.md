@@ -3,9 +3,10 @@ type: item
 id: anfs-vbp1v
 title: "People and roles as records in a source, so who decided and who answered is first-class"
 kind: plan
-state: draft
+state: dropped
 unit: agents
 created: 2026-12-19
+closed: 2026-12-21
 generated: {by: claude-code, at: "2026-12-19T12:42:52+08:00"}
 ---
 
@@ -23,3 +24,9 @@ not names in commit messages.
    lint checks references.
 3. The ui: a person's page (what they own, decided, answered); the profile in the rail's lower
    left (anfs-nqwgb point 5) reads it once auth (anfs-3u87v) says who is signed in.
+
+## Log
+
+### 2026-12-21
+
+- state: draft → dropped (claude-code)
