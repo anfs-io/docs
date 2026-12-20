@@ -28,3 +28,19 @@ From the person's first real use of anfs-nvjor (2026-12-19, its Q1 to Q3):
    place (Q2, still open). Pictures first (the design unit's workflow), then slices.
 
 Added (the person, 2026-12-19, from anfs-ha6fp Q7): promote an answer to a decision. `chorus answer ... --decide` (and a "This is a decision" tick in the answer panel) also writes the answer as the unit's next `D<n>` (or an ADR), dated, by the person, linked both ways with the question, so `chorus decisions`, orient and search see it.
+
+Added (the person, 2026-12-20, on anfs-nvjor Q2): **a chat on the question, not only a form.**
+Most questions are not "small, medium or large for a pizza": the person consults the agent before
+answering, and the answer panel was too limiting next to a real conversation. So a question (or a
+whole round) opens a chat beside it, with the item, the question and its context loaded; the chat
+can end in an answer written back to the sidecar (`chorus answer`, `--decide` when it is a
+decision). The form stays for the simple cases. This makes anfs-d7ph7 (a chat in the ui) a
+dependency rather than a deferred idea.
+
+Open, not decided:
+
+1. Who is on the other end: a fresh model call from the ui (anfs-d7ph7's ruby_llm, core), or the
+   agent that asked, resumed in its own session (harness-specific, so a stack adapter behind a
+   core contract, per the layering rule)?
+2. Does a chat's transcript stay with the item (beside the `.qa.yml`), or only its outcome?
+3. Is this the redesign's first slice, ahead of the pictures in point 3, or one of them?
