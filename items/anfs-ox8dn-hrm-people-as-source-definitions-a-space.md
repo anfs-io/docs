@@ -116,24 +116,23 @@ hrm 0.1 in core (`packages/hrm`, the `hrm` skill; core ec03cad, and fcef185 for 
 Not done here (slice 2 and 3): no consumer asks hrm yet (dsm's `answered_by`, rsm, the ui), no
 invite or revoke.
 
+## Decided after slice 1
+
+**Decided:** (the person, 2026-12-21, on slice 1's proposals)
+
+1. A handle defaults to the person's GitHub login, lowercased: `[a-z0-9]` with inner hyphens, the
+   directory's name; whoever writes the record may pick another.
+2. `level` sits on the record, one per organisation; a record without one is at the lowest level
+   (`HRM_LEVELS`'s first, `consultant`).
+3. `hrm add` writes into the person's own source; `--source` for an organisation's.
+4. `hrm whoami`: `HRM_ME` (a handle or an identity) when set, else `git config user.email`,
+   resolved; no network lookup, no credentials read.
+
 ## Open, not decided
 
-1. The handle's form and who picks it (the person's GitHub login by default?).
-   Proposed (Claude, 2026-12-21; built that way in slice 1, for the person to confirm): a handle
-   is `[a-z0-9]` with inner hyphens, the directory's name; `hrm add` with no handle takes the
-   GitHub login, lowered; whoever writes the record picks it otherwise.
-2. Whether `level` sits on the record (one level per organisation) or on the seat (a level per
-   space).
-   Proposed (Claude, 2026-12-21; built that way): on the record, one per organisation; a record
-   without one is at the lowest level (`HRM_LEVELS`'s first, `consultant`), the safe default.
-3. The lint of `**Decided:**` by person: a warning first, or only once every store has people?
-4. Added (Claude, 2026-12-21): which record a bare handle in a seat names. Proposed (built that
-   way): the space's own source's record when it has one (the organisation's), else the
-   highest-priority one; `source/handle` names one exactly.
-5. Added (Claude, 2026-12-21): where `hrm add` writes. Proposed (built that way): the person's
-   own source (as `anfs tool new`), `--source` for an organisation's.
-6. Added (Claude, 2026-12-21): `hrm whoami`. Proposed (built that way): `HRM_ME` (a handle or an
-   identity) when set, else `git config user.email`, resolved; no GitHub or Tailscale lookup
-   (no network, no credentials read).
-7. Added (Claude, 2026-12-21): `hrm seats` (a list of every seat) is a command beyond the plan's
-   table, so the consumers in slice 2 have a `--json` to read instead of `people:`.
+1. The lint of `**Decided:**` by person: a warning first, or only once every store has people?
+2. Which record a bare handle in a seat names. Proposed (Claude, 2026-12-21; built that way): the
+   space's own source's record when it has one (the organisation's), else the highest-priority
+   one; `source/handle` names one exactly.
+3. `hrm seats` (every seat, `--json`) is a command beyond the plan's table, for slice 2's consumers
+   to read instead of `people:` (Claude, 2026-12-21; built).
