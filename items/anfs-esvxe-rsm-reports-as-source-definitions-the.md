@@ -126,3 +126,53 @@ FORMAT.md, the chorus skill. cnfs and the other hosts: their migration items say
 4. anfs-xhvlj's and anfs-koj0a's recommendations (the release-note section, the trailer check at
    push, the judge's calibration and model).
 5. `anfs report` (bug reports) keeps its name, or becomes `anfs bug` now that reports are a tool.
+
+## Slice 1: what was delivered (2026-12-21)
+
+core e7650d6, stack 29e7948.
+
+- core/rsm 0.50.0 (lockstep): `rsm list`, `show`, `space`, `facts`, `run`, `check`, `history`,
+  `config`, with the topics `reports` and `narrative`. It sources dsm's library for the store, its
+  repos (the space's tree and `stores.also`, narrowed by an entry's `repos:`, never the guard's) and
+  the spaces below. It names no workflow tool and no harness.
+- core's `reports/`: `weekly-summary`, `rollup`, `release-notes`, `digest`, none with a role (a test
+  checks them against the layering ratchet's harness and stack-tool lists). `anfs_tool_dir rsm` is
+  `reports`, and `anfs src` counts them. wsm's schema marks `reports:` as rsm's.
+- The facts, the reconcile (claim, untrailered, unknown-item, undocumented, silent, and the
+  narrative's own check findings), the counted scores and the report in the store's `reports/` with
+  its front matter. The window chains from `window.to` (the time and each repo's commit). `rollup`
+  reads the subspaces' reports' front matter and bodies.
+- dsm's `[lint: field]` leaves a report's keys alone (FORMAT.md 2.9.2).
+- chorus: `report`, `timer`, their library, settings and tests are gone; both commands exit 64 and
+  point at rsm. `report.repos` is a `chorus lint` warning. post_install and post_remove remove the
+  old timer and the `CHORUS_REPORT_*` settings. The skill, README and FORMAT.md say reports are rsm's;
+  core's chorus guide lost its reports half to a new guide, docs/guides/reports.md.
+
+### Proposals made while building it (the person's to confirm)
+
+1. Front matter: `claims: {done, dropped, added, decisions}` in place of the sketch's `items` map,
+   and `items:` holding the done and dropped ids, so dsm lists the report beside them.
+2. dsm's `[lint: field]` skips a report's keys (they are the writing tool's), rather than a schema
+   of rsm's in dsm.
+3. With no `RSM_NARRATIVE`, rsm writes the counted sections itself. The setting has no default; a
+   stack package with an agent would set it (none does yet).
+4. Defaults: `waits: none`; severity `claim` blocking, every other check minor; `since: 7d`;
+   `appendix: findings`; checks `[trace]` (weekly-summary adds `internals`).
+5. `docs_accuracy` is null and `docs_checked` empty until the docs-checking step is built.
+6. Misses: the previous report's window reconciled again now, compared with its recorded findings.
+7. Settings: `RSM_NARRATIVE`, `RSM_NARRATIVE_TIMEOUT` (900), `RSM_RETRIES` (1), `RSM_PLAIN_WORDS`.
+8. Files are `reports/<YYYY-MM-DD>THHMM-<entry>.md`; a run with the same end is 73 unless `-f`.
+9. rsm is in neither `stacks/system` nor `ANFS_TOOLS` (nothing of it is installed from a source).
+
+### Open points
+
+1. Nothing sets `RSM_NARRATIVE` yet: chorus's old default (a headless agent) is gone with it, so
+   reports have only the counted sections until a stack package provides a narrative command.
+2. anfs-dev's docs `chorus.yml` still has `report.repos: [cnfs, anfs-dev/events]` (now a chorus
+   lint warning). rsm reads only the space's repos and `stores.also`, so those two would need to be
+   in `stores.also` (which also counts their commits for items) or an entry would need a way to add
+   repos. Which one is the person's call.
+3. anfs-dev's `space.yml` has no `reports:` entries yet.
+4. Audience is the owner for every report until hrm's seats are read (slice 2).
+5. `rsm list` and `show` resolve with resolve.sh directly, not through lib/anfs/definition.sh, which
+   landed meanwhile; moving to it belongs with `from:` and `rsm add` in slice 2.
