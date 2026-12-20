@@ -13,6 +13,8 @@ refs: [anfs-2h75h, anfs-lje1i, anfs-dcp1f]
 
 # Evaluate: changelog, release-notes and docs-drift practice vs our claim, evidence, reconcile process
 
+**Folded into anfs-esvxe** (rsm, 2026-12-21): the plan for reports now; what is decided here stands.
+
 ## Spec
 
 The person (2026-12-20), through the session working on anfs-hgiui: compare how other projects

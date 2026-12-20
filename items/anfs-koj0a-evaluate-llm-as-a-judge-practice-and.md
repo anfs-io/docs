@@ -13,6 +13,8 @@ refs: [anfs-2h75h, anfs-xhvlj, anfs-j0ud]
 
 # Evaluate: LLM-as-a-judge practice and tools, Jev included, for scoring our reports (lift, integrate)
 
+**Folded into anfs-esvxe** (rsm, 2026-12-21): the plan for reports now; what is decided here stands.
+
 ## Spec
 
 The person (2026-12-20), through the session working on anfs-hgiui: evaluate how to use a judge

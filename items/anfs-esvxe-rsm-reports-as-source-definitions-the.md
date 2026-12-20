@@ -1,0 +1,105 @@
+---
+type: item
+id: anfs-esvxe
+title: "rsm: reports as source definitions, the reconcile process, scores and a judge, in core"
+kind: plan
+state: draft
+unit: report
+created: 2026-12-21
+generated: {by: claude-code, at: "2026-12-21T05:29:35+08:00"}
+---
+# rsm: reports as source definitions, the reconcile process, scores and a judge, in core
+
+The person and Claude, 2026-12-20 to 21. Reports leave chorus for a new core tool, **rsm** (report
+suite manager), beside dsm. This plan absorbs anfs-2h75h (reports by space, the process, scores),
+anfs-xhvlj (release notes and docs drift) and anfs-koj0a (the judge); their decisions stand and
+are not repeated here. The definition standard rsm follows is anfs-tq2dn.
+
+## The boundary
+
+**Decided:** (the person, 2026-12-21)
+
+- chorus acts before and during the work (guard, brief, skip, harness hooks); dsm holds the record;
+  rsm accounts for what happened afterwards. Reports move out of chorus.
+- rsm is core. It depends on core only: dsm's formats and conventions (the store, the
+  `Dsm-Item:` trailer, the store tree), git, and bus events (the core event spec). It never reads
+  chorus. A fact a workflow wants reported, the workflow publishes as a dsm record or an event.
+- rsm knows nothing of wsm's layout. It asks dsm for a space's subspaces and their reports
+  (`depends: [dsm]`); dsm finds the stores from `space.yml`, as it already does.
+
+## Definitions: `reports/` in a source
+
+**Decided:** (the person, 2026-12-21)
+
+1. A report is a source definition: `reports/<name>/report.md` (Markdown with front matter: the
+   facts it reads, its audience, its checks, its rubric, its prompt), one folder per definition,
+   flat. The folder can hold companions: a rubric, examples, the grades that calibrate the judge.
+2. core ships `reports/` with rsm's standard definitions, all generic: none declares or implies a
+   role. Expected: `weekly-summary`, `rollup` (a parent space's report over its subspaces'
+   reports), `release-notes`, `digest` (for an agent starting work, from anfs-2h75h).
+3. Opinionated or domain definitions (a finance report with cash runway) come from other sources:
+   stack's `reports/`, a library repo, a space's own source. chorus distributes none; it may ship
+   a workflow report (the guard report) that reads only what chorus publishes.
+4. Same name in several sources: source priority decides. `from: <name>` extends a definition
+   without forking it (pmm's convention). Small differences (schedule, audience, subspaces, extra
+   sections) are parameters of the `reports:` entry, with no definition.
+5. `rsm add <address>` installs one definition from a repo that is not a source, recorded with
+   who asked, as psm does for skills (the shared engine, anfs-tq2dn).
+6. An `rsm` skill teaches agents to write, run and review report definitions.
+
+## A space's reports
+
+- `space.yml`'s `reports:` (rsm's key) names the definitions that run in the space, their schedule,
+  audience and whether they roll up. The repos a report reads are the space's `repositories` and
+  `stores`, narrowed by the entry, never the guard's coverage.
+- **A role on a space.** The audience is a role, filled from the space when the report runs: the
+  same `rollup` reads "for the CEO" in lgat and "for the lead" in cnfs. A space with no role is
+  addressed to its owner. The owner agent (anfs-b5z1z) takes the space's role.
+- Output: an ordinary document in the space's own docs store (Markdown with front matter: the
+  front matter for agents, the body for people). The reports form the same tree as the spaces
+  because each is filed where it was made.
+- The window starts where the last report ended (its front matter records the end).
+- Schedules run from anfsd's rules (core), not chorus's timer.
+
+## What a report does (anfs-2h75h)
+
+Claim (the store's items, decisions, drops), evidence (the commits by `Dsm-Item:`), reconcile
+(each difference a finding with one fix; documented but not built files an item, never edits
+code), write (for the audience). Whether a report waits for its findings is a setting. Docs pages
+are found by the agent (a trial: misses counted). Counted scores in the front matter: claim
+accuracy, docs accuracy, coverage, misses, findings weighted blocking or minor.
+
+## The judge (anfs-koj0a)
+
+A core judge contract: rsm runs whatever command a setting names, with the report, its facts and
+the rubric; stack ships the adapters (an LLM judge, Jev). Core names no model, provider or
+harness. Scores under `judged:` with the judge, model version and rubric version.
+
+## From chorus
+
+chorus's `report` verbs, `chorus timer`, `chorus.yml`'s `report:` and the formats in
+`~/.local/lib/chorus/report/` move to rsm. The hard-coded kinds go: tech and summary become
+generic definitions, direction (written for the CEO against DELIVERABLE.md) becomes a role-free
+definition or an opinionated one outside core. The old verbs stay as aliases that exec rsm for a
+window, as chorus's records verbs do for dsm.
+
+## Slices
+
+1. rsm 0.1: the `reports/` definition type in core, `space.yml`'s `reports:`, the facts (ported
+   from chorus's, with the repos from the space), writing to the store with the front matter, the
+   counted scores, `rollup` through dsm; chorus's verbs become aliases. Needs anfs-tq2dn's
+   engine for slice 2, not for this one.
+2. `from:`, `rsm add` by address, the rsm skill.
+3. Schedules through anfsd's rules; the release-notes definition (the release plan's step 7,
+   anfs-lje1i).
+4. The judge contract and its stack adapters, once anfs-koj0a's recommendations are answered.
+
+## Open, not decided
+
+1. The role's key: `role:` at the top of `space.yml`, or `owner: {role: ...}`; and which tool reads
+   it (proposed: wsm, as part of the space's identity, like `id`).
+2. Whether roles feed permissions (anfs-zzmqe); until then the role is only a label.
+3. The front matter's fields (anfs-2h75h's sketch is the starting point).
+4. anfs-xhvlj's and anfs-koj0a's recommendations (the release-note section, the trailer check at
+   push, the judge's calibration and model).
+5. `anfs report` (bug reports) keeps its name, or becomes `anfs bug` now that reports are a tool.

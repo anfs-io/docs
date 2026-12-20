@@ -13,6 +13,8 @@ refs: [anfs-dmmqr, anfs-l8leg, anfs-wfuad]
 
 # chorus reports defined by each space: audience, schedule, prompt, and reach into its subspaces
 
+**Folded into anfs-esvxe** (rsm, 2026-12-21): the plan for reports now; what is decided here stands.
+
 The person (2026-12-20): reports belong to spaces. Today chorus has three kinds hard-coded (tech
 for the person, summary for a product manager, direction for the CEO against DELIVERABLE.md), a
 spec per kind in `lib/chorus/report/`, and one daily timer (tech and summary at 18:00), all per
