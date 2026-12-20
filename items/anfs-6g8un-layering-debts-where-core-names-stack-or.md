@@ -1,0 +1,147 @@
+---
+type: item
+id: anfs-6g8un
+title: "Layering debts: where core names stack or a harness, each with the core contract and stack adapter"
+kind: plan
+state: draft
+unit: agents
+created: 2026-12-20
+refs: [anfs-umsto, anfs-hgiui, anfs-0l2b, anfs-2erw]
+generated: {by: claude-code, at: "2026-12-20T08:47:29+08:00"}
+---
+
+# Layering debts: where core names stack or a harness, each with the core contract and stack adapter
+
+The rule (the person, 2026-12-20): **core never calls or names anything in stack, and core knows
+no specific agent.** Harnesses (Claude Code, OpenCode, Pi, herdr, Firstmate, Codex...) and stack
+tools (chorus, cim, ctm, tsm, vsm, fnox...) are stack's. Core defines contracts (events, file
+formats, extension points such as the ui's plugins, rpc's declared verbs); stack provides the
+adapters core discovers. Stack may use core, never the reverse. Written down in core AGENTS.md
+("Layering", at the top), stack AGENTS.md (its opening) and AGENT-NATIVE.md principle 3.
+
+**Why it was forgotten.** AGENT-NATIVE.md principle 3 "Harness-agnostic" was read as "core
+supports every harness", so anfsd (runtime, pinned by core/anfsd) grew per-harness code
+(`go/internal/harness/claude.go`, `opencode.go`, `pi.go`, `antigravity.go`), wsm's coordinator
+hard-codes `claude`, and the next design (anfs-umsto, now paused for this reason) followed that
+precedent. The only written rule was narrow (core AGENTS.md: "core can name no stack/ definition",
+for stacks), and only system.bats checked that one case.
+
+**The ratchet.** core's `tests/layering.sh` (with `tests/layering.bats`) fails when a tracked
+non-doc file names a stack package, stack, stack executable or harness (whole words, any case:
+the stack checkout's names plus fixed harness and stack-tool lists; git, ssh, ruby and the like
+ignored, as software core runs). Skipped: `*.md`, the ui's vendored JS, the vendored copy of
+anfs-io/events' conformance examples. The debts below are `.layering-allow` lines in core (301
+file:term lines: 116 in code and comments, 185 in tests) and runtime (63: 27 code, 36 tests), each
+naming this item (or anfs-0l2b, anfs-hgiui); only a new name fails. Paying a debt is deleting its
+lines (the check lists the stale ones). Not wired into a hook yet: after anfs-hgiui phase 2 lands,
+anfs-dev's `packages/dev` pre-commit runs `tests/layering.sh --cached` in core (and
+`<core>/tests/layering.sh --cached <runtime> go` in runtime).
+
+## The debts, smallest first
+
+Each: where, the contract core should define, where the adapter goes.
+
+1. **Comments, help examples and messages that use a stack tool as the example** (most of core's
+   116 non-test lines): the ui's comments naming chorus as "the plugin" (facets, filter_sidebar,
+   list_page, layout, plugin, plugin_sections, markdown, events.rb, container.yml, bin/plugin-spec),
+   cim, ventoy, ovm, tsm, fnox, solana (`lgat/solana`) in lib comments (cli.sh, iso.sh, pins.sh,
+   callbacks.sh, mask.sh, paths.sh, tool.sh, sources.sh, pmm's sources/topics/commands), `ppm
+   --example "... herdr"`, `--meta vsm.backend`, psm's example.yml (`stack/chorus`), the chorus
+   stack's decision-20 notes in stacks.sh, install.sh, system/stack.yml, pcm packages.sh, nats
+   bus.sh, lease.sh's and config.sh's harness examples, `anfs`'s rpc comment (`tool: chorus`).
+   Contract: none needed; reword to a neutral example (`acme/tool`, "a plugin", "a package's
+   tool"). Two are false positives to reword anyway: qemu.sh's "Raspberry Pi", install.sh's
+   GitHub `ssh-key-fingerprints` URL.
+2. **Test sample data named after stack packages**: ppm's list, manifest, names, dirs, upgrade,
+   software, categories tests (`stack/nvim`, `stack/1password`, `obsidian`, `ghostty`, `herdr`,
+   `claude` as a package), anfs's work.bats (stack's executables), gum.bats, stacks.bats,
+   callbacks.bats, conf.bats, wsm's install/manage, pmm's solana. Contract: none; neutral names
+   (`acme/widget`).
+3. **report.sh writes into a chorus project** (and report.bats): already folded into anfs-hgiui
+   as anfs-0l2b and anfs-2erw. Contract: the report sink writes a dsm item (core); chorus reads
+   it. Runtime's `internal/sink` and `notify.go` (Chorus-Item trailer, "a chorus project",
+   chorus-notify) go with it: allowlisted under anfs-hgiui.
+4. **anfs-work's `.claude/.cc-writes`** (`JOB_SCRATCH`, anfs-u4nx). Contract: a harness package
+   declares its scratch paths, `meta.agent.scratch: [.claude/.cc-writes]`; anfs-work reads them
+   with `ppm list --meta agent.scratch`. Adapter: stack/claude's package.yml.
+5. **events.sh's actor detection via `CLAUDECODE`** (`claude:<8 of CLAUDE_CODE_SESSION_ID>`, and
+   its tests: events, interaction, isolation, inbox.bats). Contract: core reads only `ANFS_ACTOR`
+   (and `AI_AGENT`'s generic form); a harness's session-start adapter exports `ANFS_ACTOR`.
+   Adapter: stack/claude's wsm.d hook (session-start) sets it; or a `meta.agent.actor_env`
+   declaration (`{var: CLAUDE_CODE_SESSION_ID, when: CLAUDECODE=1}`) core evaluates generically.
+6. **Test isolation `unset ... "${!CLAUDE@}"`** in 75 bats files (and helper.bash files), the
+   reason "claude" is in almost every test's allowlist line. Contract: one core test helper
+   (`anfs_test_clean_env`, lib or a tests/helper) that unsets what installed harness packages
+   declare (`meta.agent.env: [CLAUDE*, CLAUDECODE]`) plus ANFS_*; the tests call it. Adapter:
+   each harness package's declaration. Depends on 5 (the actor no longer read from CLAUDE*).
+7. **skill.sh's harness table** (`anfs_skill_display`/`anfs_skill_id`: claude-code, opencode, pi,
+   hermes-agent, antigravity; `anfs_skill_universal` opencode|pi), used by psm and wsm, and psm's
+   and wsm's `.claude/skills`, `.pi/agent` comments. Contract: `meta.agent: {id, name,
+   universal}` beside the existing `meta.skills`, read with `ppm list --meta`. Adapter: each harness
+   package's package.yml (stack/claude, opencode, pi, hermes, antigravity).
+8. **wsm's coordinator hard-codes `claude`**: space.schema.yml (`default: claude`, `enum: [claude,
+   none]`), wsm's coordinator policy parser and `REPLY="claude $CO_ARM"`, `--kind` help (claude,
+   herdr, firstmate), coordinator.bats. Contract: `coordinator: <harness id>|none`, the ids
+   being the installed packages' `meta.agent.id` that declare a coordinator adapter
+   (`meta.agent.coordinator: true`); default none, or the one installed harness that has one.
+   Adapter: stack/claude's wsm.d hook, unchanged. Needs a migration note for spaces whose
+   space.yml relies on the default (cnfs's: an item for cnfs, never an edit there).
+9. **The ui**: `Anfs::Tailnet` runs `tsm serve list` (tailnet.rb, phone.rb's "install tsm"
+   message, app.rb), coordinators.rb and space_filters.rb parse `claude:<id>` holders in comments
+   and specs. Contract: the ui asks the toolkit API for a declared capability (a package declares
+   `meta.rpc.provides: {serve.list: [tsm, serve, list, --json]}`), not a tool name; holders are
+   opaque `<kind>:<id>`. Adapter: stack/tailscale declares it; or a ui plugin of its own (System's
+   "Open on phone" card).
+10. **Secrets in core: fnox, vsm, 1Password** (nats bus.sh, anfs-bus, nats.env, pcm's
+    edges.sh, edges/cloudflare-tunnel, run.sh, runtime.sh, topics.sh, ppm packages.sh's
+    `meta.fnox.wrap` comment, onboard.sh, stacks/onboard-full). Core runs `fnox get` and `fnox
+    exec`, and tells the person `vsm secret add` and "1Password locked". Contract: core's secret
+    read and command wrap through a provider extension (`~/.local/lib/anfs.d/<package>/secret`:
+    get NAME, exec -- CMD, with exit codes for not found and locked), its messages generic ("the
+    secrets provider could not read X: locked?"). Adapter: stack/fnox (and stack/vsm for the "how
+    to add it" hint). `stacks/onboard-full` (core naming `stack/git`, `stack/ssh`, `stack/vsm`)
+    moves to stack's stacks/, which also clears the old narrow rule's second violation.
+11. **pmm names `stack/pmm-installers`** in its "no installer" error and topics. Contract exists
+    (`$PMM_CONFIG_HOME/installers/<kind>`, `pmm.d`); the message says "a package that provides
+    the <kind> installer" (`ppm list --meta pmm.installers` if declared).
+12. **core/anfsd's bash side**: anfsd.env's `ANFSD_CLAUDE_BARE`, anfs-agents' "claude's stream
+    rendered" and TOOLS help, anfs-bus's `antigravity`/`agy` PATH check, agents.bats, bus.bats.
+    Contract: the harness adapter declaration below (13): its binary and its log renderer; the bash
+    side asks the adapter.
+13. **anfsd's harness adapters (runtime)**, the largest: `go/internal/harness` (harness.go's
+    switch, claude.go, opencode.go, pi.go, antigravity.go, usage.go, the golden files),
+    `space.go`'s harness ids and binaries (`antigravity: agy`) and per-harness rules (only claude
+    takes `tools:`, `budget_usd`), `supervise/env.go`'s per-harness credential variables,
+    `guard.go`/`supervise.go`'s `--max-budget-usd` and `--bare`, `config.go`'s `ClaudeBare`, the
+    InboxSummary's "core's claude hook", `land/summary.go`, testfake's fake harness, and the tests.
+    Contract: a harness adapter that anfsd discovers, `~/.local/lib/anfsd.d/<package>/harness`
+    (or a `meta.agent.run` declaration): `capabilities` (tools, budget, sandbox, bare), `argv`
+    (the command for a run from a JSON spec: prompt, model, tools, budget, add-dirs), `env`
+    (the variables a run passes through), `usage` and `render` (read the run's out.log, print
+    usage JSON and text). anfsd keeps the run, the guards and the events; the per-harness
+    knowledge moves to stack/claude, stack/opencode, stack/pi, stack/antigravity. Tests use a
+    fake adapter in testdata, not a fake named after real harnesses. A new anfsd release (a tag
+    whose artifact core/anfsd pins): its push is the person's.
+14. **anfs-umsto** (harness sign-in) is redone on 13's adapter: a `login` verb (status, start,
+    finish) the harness adapter provides, `harness.login.*` events core defines.
+
+Not counted here: anfs-io/events' conformance examples name `claude` as the example actor (core
+and runtime vendor them, so the check skips that copy): a change in anfs-io/events, then copied in.
+
+## Questions for the person
+
+1. Do comments and test sample data count (items 1, 2, 6), or only code that runs? The check counts
+   them (it is how agents learn the precedent); the cost is 185 test lines in the allowlist.
+2. The ignore list: git, ssh, bash, zsh, ruby, rails, python, go, rust, node, tmux, mosh, nfs,
+   ansible, tailscale, and the words cli, op, amp, cursor. Is core naming tailscale (the ui's
+   tailnet URL) acceptable as "software core runs", or is it stack's like tsm?
+3. Item 5: the harness exports `ANFS_ACTOR` from its hook (simplest), or core evaluates a
+   declared `meta.agent.actor_env` (no hook needed in a run anfsd starts)?
+4. Item 8's default once core knows no `claude`: `none`, or "the one installed harness that can
+   coordinate"? The second keeps today's behaviour on every host without a space.yml change.
+5. Item 13: one executable adapter per harness (a small CLI protocol), or a declarative
+   `meta.agent.run` (argv templates, a usage JSONPath) with anfsd generic? The first keeps
+   stream-json parsing in stack; the second keeps runs testable without running a script.
+6. Order: items 1, 2 and 4 to 7 are bash and small; 13 is a runtime release. Start with 1 and 2
+   (they shrink the allowlist most) right after anfs-hgiui phase 2, or fold 13 into anfs-hgiui's
+   dispatch phase since it moves dispatch into core anyway?

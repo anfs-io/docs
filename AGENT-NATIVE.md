@@ -146,8 +146,14 @@ was stuck on.
 2. **Plain files.** JSONL that `cat`, `grep` and `jq` read. An agent with a shell can always
    inspect the bus without a client library. Views (BACKLOG.md, GitHub issues, the ui, Obsidian)
    are sinks.
-3. **Harness-agnostic.** Nothing depends on one agent CLI. Dispatch launches any harness the space
-   allows; inboxes are anfs's, not the harness's.
+3. **Harness-agnostic: core names no harness** (the person, 2026-12-20). Core never calls or
+   names anything in stack, and knows no specific agent: it defines the contracts (events, file
+   formats, extension points such as the ui's plugins and rpc's declared verbs) and each harness
+   (Claude Code, OpenCode, Pi, Codex...) is an adapter in its stack package that core discovers.
+   Dispatch launches any harness the space allows through that adapter; inboxes are anfs's, not
+   the harness's. This principle once read as "core supports every harness", and anfsd grew
+   per-harness code on it; that is debt (anfs-6g8un), not precedent. Checked by core's
+   `tests/layering.sh` (core AGENTS.md, "Layering").
 4. **Local first, standard parts.** One host first, on mature standards rather than our own wheels:
    CloudEvents for the envelope, NATS + JetStream for the bus (from 02; superseding this draft's
    first "no external broker"). Bridges between hosts (RWS) use NATS leaf nodes when needed; none
