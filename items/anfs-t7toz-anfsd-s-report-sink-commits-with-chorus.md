@@ -3,10 +3,11 @@ type: item
 id: anfs-t7toz
 title: "anfsd's report sink commits with Chorus-Item:, which dsm does not read: Dsm-Item:"
 kind: bug
-state: draft
+state: done
 unit: agents
 refs: [anfs-dcp1f]
 created: 2026-12-20
+closed: 2026-12-20
 generated: {by: claude-code, at: "2026-12-20T10:42:29+08:00"}
 ---
 
@@ -20,3 +21,9 @@ README says `Chorus-Item:` because the code does.
 
 Fix: the sink writes `Dsm-Item:`; runtime's README and CHANGELOG say so; the layering allowlist
 entry for it (if any) goes.
+
+## Log
+
+### 2026-12-20
+
+- state: draft → done (claude-code)
