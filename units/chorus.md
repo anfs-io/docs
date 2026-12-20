@@ -290,7 +290,6 @@ Later, not planned (decision 17): orchestrators, other sources.
 - [anfs-bu4y](../items/anfs-bu4y-install-the-github-issue-forms-chorus.md) task, draft: Install the GitHub issue forms (chorus format github) into the governed repos
 - [anfs-ibu0](../items/anfs-ibu0-chorus-report-facts-the-migration-s-day.md) idea, draft: chorus report facts: the migration's day lists every item as added
 - [anfs-j0ud](../items/anfs-j0ud-chorus-report-what-is-left.md) task, draft: chorus report: what is left
-- [anfs-ng2d](../items/anfs-ng2d-core-agents-md-s-development-section.md) task, draft: core AGENTS.md's Development section still describes chorus format 1 (plan.md, log.md)
 - [anfs-z66h](../items/anfs-z66h-chorus-import-gh-issue-an-issue-filed.md) idea, draft: chorus import gh <issue>: an issue filed with the forms becomes an item (issue:)
 - [anfs-01el](../items/anfs-01el-chorus-list-an-updated-date-the-item.md) idea, draft: chorus list: an updated date (the item file's last commit), for the ui's Updated column
 - [anfs-8qa9](../items/anfs-8qa9-what-to-take-from-swamp-club-evaluated.md) idea, draft: What to take from swamp-club (evaluated 2026-12-16)
@@ -315,6 +314,7 @@ Later, not planned (decision 17): orchestrators, other sources.
 - [anfs-ijkp](../items/anfs-ijkp-says-manages-no-project-when-one-is.md) idea, done: `ppm install stack/chorus` says "manages no project" when one is declared
 - [anfs-ko1r](../items/anfs-ko1r-guard.md) plan, done: the guard: chorus knows its projects, and an agent is told before it changes one
 - [anfs-bl0i](../items/anfs-bl0i-harnesses.md) plan, done: OpenCode and Pi: the same guard and brief in two more harnesses
+- [anfs-ng2d](../items/anfs-ng2d-core-agents-md-s-development-section.md) task, done: core AGENTS.md's Development section still describes chorus format 1 (plan.md, log.md)
 - [anfs-aami](../items/anfs-aami-chorus-drop-project-import-and-the-0-10.md) plan, done: chorus: drop project import and the 0.10 projects/ warning
 - [anfs-daqw](../items/anfs-daqw-a-chorus-project-is-defined-in-its-docs.md) plan, done: A chorus project is defined in its docs repo, not a hand-written file per machine
 - [anfs-krnm](../items/anfs-krnm-format-2-for-a-second-project-what-cnfs.md) idea, done: Format 2 for a second project: what cnfs's feature lists need
