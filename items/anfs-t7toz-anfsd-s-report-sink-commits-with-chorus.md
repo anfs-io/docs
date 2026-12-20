@@ -1,0 +1,22 @@
+---
+type: item
+id: anfs-t7toz
+title: "anfsd's report sink commits with Chorus-Item:, which dsm does not read: Dsm-Item:"
+kind: bug
+state: draft
+unit: agents
+refs: [anfs-dcp1f]
+created: 2026-12-20
+generated: {by: claude-code, at: "2026-12-20T10:42:29+08:00"}
+---
+
+# anfsd's report sink commits with Chorus-Item:, which dsm does not read: Dsm-Item:
+
+runtime's report sink (`go/internal/sink/commit.go`, `ChorusTrailer`) commits a filed report to its
+docs store with the trailer `Chorus-Item: <id>`. dsm reads `Dsm-Item:` (and the commits map), so
+the sink's commits no longer count toward the item's progress, and the name is stack's
+(layering: runtime names no stack tool). Found by the 0.50.0 docs review (anfs-dcp1f); runtime's
+README says `Chorus-Item:` because the code does.
+
+Fix: the sink writes `Dsm-Item:`; runtime's README and CHANGELOG say so; the layering allowlist
+entry for it (if any) goes.

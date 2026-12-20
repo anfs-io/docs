@@ -74,6 +74,7 @@ and 04. 01 only writes the log and reads it, in the format 02 ships as is.
 - [anfs-mm0od](../items/anfs-mm0od-deferred-retroactive-policy-changes.md) idea, draft: Deferred: retroactive policy changes (redacting what was already readable)
 - [anfs-vbp1v](../items/anfs-vbp1v-people-and-roles-as-records-in-a-source.md) plan, draft: People and roles as records in a source, so who decided and who answered is first-class
 - [anfs-6g8un](../items/anfs-6g8un-layering-debts-where-core-names-stack-or.md) plan, draft: Layering debts: where core names stack or a harness, each with the core contract and stack adapter
+- [anfs-t7toz](../items/anfs-t7toz-anfsd-s-report-sink-commits-with-chorus.md) bug, draft: anfsd's report sink commits with Chorus-Item:, which dsm does not read: Dsm-Item:
 - [anfs-umsto](../items/anfs-umsto-harness-sign-in-detect-an-expiring.md) plan, draft: Harness sign-in: detect an expiring Claude Code login, sign in from the ui without a terminal
 - [anfs-xqfz8](../items/anfs-xqfz8-release-anfsd-v0-10-0-and-move-core.md) task, draft: Release anfsd v0.10.0 and move core/anfsd's pin; then anfs-dev's notify: person rules
 - [anfs-zzmqe](../items/anfs-zzmqe-a-second-human-co-creates-consultant-by.md) plan, draft: A second human co-creates: consultant by default, employee and trusted as presets

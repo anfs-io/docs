@@ -1,0 +1,19 @@
+# The questions of anfs-dcp1f and their answers (FORMAT.md 2.10). Written by dsm ask and
+# dsm answer (the ui's answer panel is dsm answer): not by hand.
+type: qa
+item: anfs-dcp1f
+rounds:
+  - round: 1
+    asked_by:
+      harness: claude-code
+      session: bb8e0cfc-1831-4b46-bed3-4b5fc5cabbe4
+    asked_at: "2026-12-20T10:43:39+08:00"
+    questions:
+      - id: Q1
+        prompt: user.yml is a link into your own repo, the same on every host, so anfs src set-ref core v0.50.0 on node2 would put this Mac on v0.50.0 too. Where does a host's own ref go?
+        type: select
+        options:
+          - A host-local list ~/.config/anfs/local.yml (refs only and never shipped) read over user.yml; anfs src set-ref writes there (recommended)
+          - 'Today''s tools: on each stable host ppm file protect ~/.config/anfs/user.yml (a plain copy) then anfs src set-ref'
+          - 'Per host in user.yml itself: ref: {default: v0.50.0 and <host>: main}'
+        state: open
