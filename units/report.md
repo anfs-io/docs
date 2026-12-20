@@ -22,7 +22,6 @@ nothing else: it never picks the destination and never calls `gh` itself. Plan 0
 - [anfs-uhva](../items/anfs-uhva-space-setup-what-partitia-needs-fnox.md) bug, ready: space setup: what partitia needs (fnox 1Password provider per space, non-interactive, shell…
 - [anfs-xgsl](../items/anfs-xgsl-anfs-report-check-fails-on-a-fresh-base.md) idea, ready: anfs report check fails on a fresh base install: gh is not in the base
 - [anfs-g5v2](../items/anfs-g5v2-for-a-github-issue-closed-without-a.md) idea, draft: `anfs report status` for a GitHub issue closed without a `Fixed in` comment says `fixed`; `closed`…
-- [anfs-0l2b](../items/anfs-0l2b-anfs-report-s-file-backend-writes-an.md) idea, draft: anfs report's file backend writes an item (kind bug), not a BACKLOG.md entry
 - [anfs-530r](../items/anfs-530r-anfs-report-files-to-github-with-the-bug.md) idea, draft: anfs report files to GitHub with the bug form's headings
 - [anfs-t8fn](../items/anfs-t8fn-the-report-s-github-facts-parse-issues.md) idea, draft: The report's GitHub facts parse issues by the forms' headings, deduped by issue:
 - [anfs-oqlu](../items/anfs-oqlu-publishing-and-news-project-agnostic.md) idea, draft: Publishing and news, project-agnostic: anfs, cnfs and lgat as the first three
@@ -36,5 +35,6 @@ nothing else: it never picks the destination and never calls `gh` itself. Plan 0
 - [anfs-se21](../items/anfs-se21-pcm-remove-error-image-name-or-id-must.md) bug, done: pcm remove: 'Error: image name or ID must be specified' for a definition with no built images
 - [anfs-zceo](../items/anfs-zceo-pcm-logs-no-public-command-podman.md) bug, done: pcm logs: no public command; 'podman compose --pcm logs' is a zsh function only
 - [anfs-f9no](../items/anfs-f9no-anfs-bug-report-skill-documents-anfs.md) bug, done: anfs-bug-report skill documents 'anfs report wait --interval', which the tool rejects
+- [anfs-0l2b](../items/anfs-0l2b-anfs-report-s-file-backend-writes-an.md) idea, done: anfs report's file backend writes an item (kind bug), not a BACKLOG.md entry
 - [anfs-hsj3](../items/anfs-hsj3-anfs-report-status-close-only-look-in.md) bug, done: anfs report status/close only look in reports/host, not an older scope's records
 <!-- /dsm:items -->
