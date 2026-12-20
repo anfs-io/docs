@@ -11,6 +11,8 @@ generated: {by: claude-code, at: "2026-12-19T12:42:52+08:00"}
 
 # People and roles as records in a source, so who decided and who answered is first-class
 
+**Superseded by anfs-ox8dn** (hrm, 2026-12-21): people are `people/<handle>/person.yml` definitions; the roles here become anfs-zzmqe's `level:`, and `role` is a seat's.
+
 For "who decided this, who answered, who to ask" to be answerable, people and roles are records,
 not names in commit messages.
 

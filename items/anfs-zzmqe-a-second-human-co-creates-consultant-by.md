@@ -147,3 +147,5 @@ vault.
 Added (2026-12-21): a space's people are now designed in anfs-esvxe: `space.yml`'s `people:`
 (seats: a role and a person, one `owner: true`) and a people directory file at the top of the
 organisation. Permissions here may build on the seats and the directory; whether they do is open.
+
+Added (2026-12-21): hrm (anfs-ox8dn) is the people design: `people/<handle>/person.yml` with `level:`, and `space.yml`'s `people:` seats in place of the `members:` key above; `anfs people invite|ls|revoke` becomes `hrm invite|ls|revoke`. Question 8 is answered there (the organisation's root source).
