@@ -122,6 +122,15 @@ Plan when taken up:
    --commit --item <id>` writes the trailer.
 3. Notify to core under `ANFS_NOTIFY*`, with the old names read for one release and a lint/doctor
    warning.
+   Done (2026-12-20, core@d31b454: anfs 0.49.0, anfsd 0.12.0, wsm 0.24.1; stack@ce83b4a: chorus
+   0.36.0, stacks/chorus 0.6.1; runtime@a36c097: anfsd v0.10.0, untagged): `anfs notify` in
+   core/anfs is the one notifier (terminal-notifier, osascript, notify-send or `ANFS_NOTIFY_CMD`;
+   a log line per send and drop); anfsd's bus reader delivers through it, only for a space's
+   `- {on: <type>, notify: person}` rules (off by default), on the hub for every host's
+   (anfs-9i7j); `anfs bus notify-test` proves it through the daemon. chorus notify is gone:
+   `report --notify` calls `anfs notify`, and install.sh deletes the old service and reads
+   `CHORUS_NOTIFY*` once. anfsd warns of `ANFSD_NOTIFY*` and a top-level `notify:`. The follow-ups
+   of anfs-5nld land here. Left: the release and the pin (anfs-xqfz8).
 4. chorus on top: its verbs call dsm; `chorus list/show` and the records verbs keep working for a
    compatibility window, as aliases.
    Done (2026-12-20, stack@18d4b85: chorus 0.34.0): stack/chorus depends on core/dsm and sources

@@ -1,0 +1,20 @@
+# The questions of anfs-xqfz8 and their answers (FORMAT.md 2.10). Written by dsm ask and
+# dsm answer (the ui's answer panel is dsm answer): not by hand.
+type: qa
+item: anfs-xqfz8
+rounds:
+  - round: 1
+    asked_by:
+      harness: human:robertroach
+    asked_at: "2026-12-20T09:54:58+08:00"
+    questions:
+      - id: Q1
+        prompt: 'Which event types should anfs-dev''s space.yml turn on as notify: person rules, once anfsd v0.10.0 is pinned?'
+        type: multi
+        options:
+          - approval.requested
+          - run.resolved
+          - report.filed
+          - report.closed
+          - site.failed
+        state: open
