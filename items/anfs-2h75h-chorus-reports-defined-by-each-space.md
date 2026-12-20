@@ -51,3 +51,39 @@ for its reader, e.g. the CEO's); later.
 
 The checks and the period bookkeeping (no gap, no overlap) stay as they are, per report rather than
 per kind.
+
+## One process under every report: claim, evidence, reconcile
+
+Added (the person, 2026-12-20). A release's notes and a department's weekly report to the CEO are
+the same job: "what changed since the last one", for an audience, from a space whose work is in
+its repos. So every report runs the one process, from the last report's time (or a release tag)
+to now:
+
+1. **Claim.** What the docs store says happened: the items done, decisions made, items dropped or
+   deferred in the window.
+2. **Evidence.** What the repos say happened: the commits in the window, grouped by their
+   `Dsm-Item:` trailer. For anfs that is code; for a marketing space it is its campaign files,
+   published pages and so on. What shipped is the truth.
+3. **Reconcile.** Check each claim against its evidence: done and shown, nothing more and nothing
+   less. Then check the docs against the evidence. Every difference is a finding with one fix:
+   - shipped but undocumented, or documented wrongly: update the docs;
+   - claimed done with no evidence: reopen the item, or correct the claim;
+   - evidence with no item (a commit with no trailer): attach it or file the item;
+   - documented but not built (the docs hold an intent): file an item to build it, or cut it from
+     the docs. This is where the trip goes back to the code. The process files the item; it
+     never edits the code itself.
+4. **Write.** The report itself, written for its audience from the reconciled facts: release notes
+   for users, a weekly summary for the CEO. A parent space's rollup reads its subspaces' reconciled
+   reports rather than repeating the process.
+
+The format files (above) differ only in step 4, and in which repos and docs step 2 and step 3
+read. The release format is anfs-lje1i's step 7.
+
+Open, not decided:
+
+1. Does the report wait until every finding is fixed, or go out listing them? The release can
+   wait; a weekly report probably should not.
+2. Where is the window's start recorded: the last report's file (its date), a tag per report, or
+   both?
+3. Does step 3's docs check need a map from paths to docs pages per space (e.g. core's packages to
+   their READMEs), or can the agent derive it each time?

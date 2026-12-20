@@ -68,7 +68,7 @@ hosts, and a rollback target; it is what anfs-dd5r's self-syncing hosts sync to.
    migrate`); the old names whose window ends now are removed (a ledger of "still read" names).
 6. Security: a secrets scan, pins and vendor installers (anfsd's pin, herdr's installer), the
    permission levels (anfs-zzmqe).
-7. Docs and notes: core/docs true for the release; release notes from the items done and the
+7. Docs and notes (the claim, evidence and reconcile process in anfs-2h75h): core/docs true for the release; release notes from the items done and the
    item trailers since the last release (a "release" report format, anfs-2h75h).
 8. Rollout: a canary host, then the rest, verified by anfs itself; rollback is the previous
    release.
