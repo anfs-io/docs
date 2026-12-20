@@ -80,14 +80,17 @@ harness. Scores under `judged:` with the judge, model version and rubric version
 chorus's `report` verbs, `chorus timer`, `chorus.yml`'s `report:` and the formats in
 `~/.local/lib/chorus/report/` move to rsm. The hard-coded kinds go: tech and summary become
 generic definitions, direction (written for the CEO against DELIVERABLE.md) becomes a role-free
-definition or an opinionated one outside core. The old verbs stay as aliases that exec rsm for a
-window, as chorus's records verbs do for dsm.
+definition or an opinionated one outside core. **Decided:** (the person, 2026-12-21) a clean cut, no
+aliases: `chorus report` and `chorus timer` go when rsm lands (no timer is installed on the dev
+Mac and nothing outside chorus calls them). The docs that name them move to rsm: core's
+`docs/guides/chorus.md` (its reports half; its chorus half arguably belongs in stack's docs), dsm's
+FORMAT.md, the chorus skill. cnfs and the other hosts: their migration items say if they use it.
 
 ## Slices
 
 1. rsm 0.1: the `reports/` definition type in core, `space.yml`'s `reports:`, the facts (ported
    from chorus's, with the repos from the space), writing to the store with the front matter, the
-   counted scores, `rollup` through dsm; chorus's verbs become aliases. Needs anfs-tq2dn's
+   counted scores, `rollup` through dsm; chorus's report verbs removed. Needs anfs-tq2dn's
    engine for slice 2, not for this one.
 2. `from:`, `rsm add` by address, the rsm skill.
 3. Schedules through anfsd's rules; the release-notes definition (the release plan's step 7,
