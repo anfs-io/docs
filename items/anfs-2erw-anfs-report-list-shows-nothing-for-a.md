@@ -3,9 +3,10 @@ type: item
 id: anfs-2erw
 title: "anfs report list shows nothing for a chorus project target (reads BACKLOG.md's headings)"
 kind: bug
-state: ready
+state: done
 unit: remote-agents
 created: 2026-12-16
+closed: 2026-12-20
 generated: {by: claude-code, at: "2026-12-16T02:01:42+08:00"}
 ---
 
@@ -22,3 +23,9 @@ list` (`_anfs_report_file_entries` in core's `lib/anfs/report.sh`) still reads t
 Expected: for a chorus target, list reads this host's records (`$ANFS_STATE_HOME/reports/<space
 id>/`), or the project's items with `report:`, each one's state judged as `status` does.
 `report check`'s file row and `new -n`'s "shown in <file>" say the file too.
+
+## Log
+
+### 2026-12-20
+
+- state: ready → done (human:robertroach)
