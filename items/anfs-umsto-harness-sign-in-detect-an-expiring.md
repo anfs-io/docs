@@ -17,6 +17,14 @@ co-creator) should not need to know how to log a harness in. Detect it, prompt i
 the copy and paste for them: insulate them from the tool. Starts after anfs-hgiui (or beside its
 phase 2b).
 
+**Paused by the person (2026-12-20): do not start.** Plan steps 1, 2 and 6 below put the
+Claude-specific probe in core (anfsd's harness layer). Core knows no specific agent: agents
+(harnesses) are stack's. To redo before it starts: core defines only the contract (the
+`harness.login.expiring|expired|signed-in` events, the ui's banner and its sign-in flow, a
+generic "sign in" action through anfs rpc's detach); each harness's probe and login (`claude auth
+status`, `claude auth login`) is an adapter a stack package provides and core discovers, the way
+the ui finds a package's plugin. See the layering item filed the same day.
+
 Facts (Claude Code docs, 2026-12-20: cli-reference, authentication, headless, errors, hooks):
 `claude auth status` (JSON; exit 0 logged in, 1 not; `authMethod`, `loginExpiresAt` from
 v2.1.318, `configDirectory`); whether an expired stored login still exits 0 is not documented, so
