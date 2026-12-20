@@ -113,3 +113,33 @@ docs_checked: [...]               # the pages step 3 read
 subspaces: [marketing, finance]   # the reports a rollup read
 ```
 Still open: the front matter's fields (the sketch above).
+
+## Scores: counted, then judged
+
+Added (the person, 2026-12-20). Each report scores the accuracy of what was written in its window
+against what happened, and the scores tracked over time show where attention is needed (by space
+and by unit).
+
+**Counted, in the front matter, computed, never estimated by the agent:**
+
+1. Claim accuracy: items done whose commits back them, over items done.
+2. Docs accuracy: pages the window's changes touched that were already correct, over those pages.
+3. Coverage: commits carrying `Dsm-Item:`, over all commits.
+4. Misses: gaps a later report found that this one should have caught (the checking agent's own
+   score, and the measure of the docs-map trial above).
+
+They are read together, never one alone (each can be gamed alone: fewer claims, loose trailers),
+and a finding is weighted by severity, blocking or minor.
+
+**Judged, by a judge model.** What counting cannot measure is scored by a separate model with a
+fixed rubric: is the report clear for its audience, does it say what matters, are the findings
+right, is a doc correct where no command can test it. The judge never wrote what it scores. Its
+scores sit beside the counts in the front matter, tagged with the judge and rubric version, so a
+change of judge does not read as a trend. How to judge well (rubrics, calibration against the
+person's own grades, one judge or several) is anfs-xhvlj's sibling evaluation, filed for it.
+
+Open, not decided:
+
+1. The judge's scale and rubric per report format.
+2. Which model judges, and whether the judge is a core contract with a stack adapter per model
+   provider (per the layering rule, core names no model or harness).
