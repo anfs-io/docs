@@ -278,6 +278,7 @@ Later, not planned (decision 17): orchestrators, other sources.
 - [anfs-939eo](../items/anfs-939eo-chorus-index-awk-over-every-path-hits.md) bug, ready: chorus index: awk over every path hits ARG_MAX past ~8k files (links, tasks, needs lost)
 - [anfs-krd7m](../items/anfs-krd7m-the-answer-panel-s-select-shows-blank.md) bug, ready: The answer panel's select shows blank options: a block's it shadowed the choice
 - [anfs-wfuad](../items/anfs-wfuad-supersedes-items-and-docs-say-what-they.md) plan, ready: supersedes: items and docs say what they replace, lint holds both ends, the ui links them
+- [anfs-yka2u](../items/anfs-yka2u-cnfs-run-wsm-migrate-and-dsm-migrate-on.md) task, ready: cnfs: run wsm migrate and dsm migrate on its spaces and docs stores (dsm 0.1.0, chorus 0.34.0)
 - [anfs-2tsy](../items/anfs-2tsy-an-agent-s-refused-for-now-open.md) idea, draft: An agent's `chorus skip`: refused for now, open
 - [anfs-kb4x](../items/anfs-kb4x-nothing-parses-a-package-s-before-ppm.md) idea, draft: Nothing parses a package's `package.yml` before ppm does
 - [anfs-1z1y](../items/anfs-1z1y-ppm-does-nothing-when-the-package-s.md) bug, draft: ppm: `remove` does nothing when the package's directory is gone from its source

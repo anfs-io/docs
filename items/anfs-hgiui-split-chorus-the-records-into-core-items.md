@@ -108,8 +108,19 @@ Plan when taken up:
    guard warnings); anfs-4gg9e, anfs-7xlta, anfs-dlj3o, anfs-rre5u, anfs-ijkp with it.
 2. dsm in core: the format, store finder, index, Q&A, register and its CLI; `bin/chorus`'s records
    verbs; a read API (`--json` and the toolkit API's reads); the ui's records pages reading dsm.
+   Done, the dsm part (2026-12-20, core@ab8026f: dsm 0.1.0, wsm 0.24.0): core/dsm has the format,
+   the finder, the index and search, Q&A, the register and the records verbs, with `--json` and its
+   `meta.rpc` reads and writes. It keeps `.anfs/store.yml` and `Dsm-Item:` with
+   `.anfs/commits-map.tsv` (`dsm migrate`), `stores.also` (wsm migrate fills it from guard.also),
+   and `dsm store spaces` for the role lookup. A register-only store counts (anfs-4ysxi).
+   anfs-dev/docs and rws/docs are migrated; cnfs's wait on anfs-yka2u. Left for 2b: the ui's
+   records pages reading dsm.
 3. Notify to core under `ANFS_NOTIFY*`, with the old names read for one release and a lint/doctor
    warning.
 4. chorus on top: its verbs call dsm; `chorus list/show` and the records verbs keep working for a
    compatibility window, as aliases.
+   Done (2026-12-20, stack@18d4b85: chorus 0.34.0): stack/chorus depends on core/dsm and sources
+   its library. The records verbs exec dsm (a note on stderr with -v only). The guard, brief,
+   skips, hooks and reports are chorus's, and the brief and hooks say `Dsm-Item:` and dsm's
+   commands. chorus.yml is read only for `report:` (and the old `level:`).
 5. FORMAT.md split the same way; docs (core/docs for consumers, anfs-dev for builders).
