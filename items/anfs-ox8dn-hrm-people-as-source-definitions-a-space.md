@@ -90,9 +90,50 @@ ships an adapter per provider; each step is recorded as an event.
    (old logins kept as they are); the ui's signed-in person.
 3. `invite` and `revoke` with anfs-zzmqe, and the provider adapters in stack.
 
+## Slice 1: delivered (2026-12-21)
+
+hrm 0.1 in core (`packages/hrm`, the `hrm` skill; core ec03cad, and fcef185 for wsm's schema; `Dsm-Item: anfs-ox8dn`):
+
+- The `people/` type: `people/<handle>/person.yml` (`name`, `identities` {`git` a list, `github`,
+  `tailscale`}, `level`, `timezone`), found with resolve.sh (`anfs_sources people`, marker
+  `person.yml`): a bare handle the highest-priority active source's, a lower one `shadowed`.
+  Read in place: hrm is not in `ANFS_TOOLS`, `anfs src install` does nothing for `people/`.
+- `space.yml`'s `people:` (seats: `role`, `person`, one `owner: true`), read only by hrm; the
+  spaces come from `wsm ls --json`. wsm's schema declares the key `x-anfs-owner: hrm`.
+- Commands: `hrm ls`, `show`, `add`, `seats` (a list of every seat, with the record each
+  resolves to: the JSON the consumers in slice 2 read), `seat [--owner] [-f]`, `unseat`,
+  `whoami`, `resolve`, `lint`; `--json` throughout. Writes go into the source (atomic, hrm's run
+  lock), never committed.
+- Lint: a record that does not parse or is not a map, a bad handle, an unknown level, a key named
+  like a secret, an identity two people claim; a seat naming no record, no role or person,
+  `people:` not a list, `owner:` not a boolean, two owners (errors); no name, an unknown key, an
+  unknown timezone, a seat twice (warnings).
+- Settings: `HRM_LEVELS` (lowest first; default `consultant employee trusted`), `HRM_ME`.
+- Tests: `packages/hrm/tests/{hrm,seats,identity,lint}.bats` on a made-up organisation
+  (`tests/fixtures/acme`). Docs: core AGENTS.md "hrm: people", the concepts page's kinds, the
+  reference index.
+
+Not done here (slice 2 and 3): no consumer asks hrm yet (dsm's `answered_by`, rsm, the ui), no
+invite or revoke.
+
 ## Open, not decided
 
 1. The handle's form and who picks it (the person's GitHub login by default?).
+   Proposed (Claude, 2026-12-21; built that way in slice 1, for the person to confirm): a handle
+   is `[a-z0-9]` with inner hyphens, the directory's name; `hrm add` with no handle takes the
+   GitHub login, lowered; whoever writes the record picks it otherwise.
 2. Whether `level` sits on the record (one level per organisation) or on the seat (a level per
    space).
+   Proposed (Claude, 2026-12-21; built that way): on the record, one per organisation; a record
+   without one is at the lowest level (`HRM_LEVELS`'s first, `consultant`), the safe default.
 3. The lint of `**Decided:**` by person: a warning first, or only once every store has people?
+4. Added (Claude, 2026-12-21): which record a bare handle in a seat names. Proposed (built that
+   way): the space's own source's record when it has one (the organisation's), else the
+   highest-priority one; `source/handle` names one exactly.
+5. Added (Claude, 2026-12-21): where `hrm add` writes. Proposed (built that way): the person's
+   own source (as `anfs tool new`), `--source` for an organisation's.
+6. Added (Claude, 2026-12-21): `hrm whoami`. Proposed (built that way): `HRM_ME` (a handle or an
+   identity) when set, else `git config user.email`, resolved; no GitHub or Tailscale lookup
+   (no network, no credentials read).
+7. Added (Claude, 2026-12-21): `hrm seats` (a list of every seat) is a command beyond the plan's
+   table, so the consumers in slice 2 have a `--json` to read instead of `people:`.
