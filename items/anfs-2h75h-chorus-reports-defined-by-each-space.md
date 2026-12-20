@@ -88,6 +88,30 @@ Open, not decided:
 - A report's window starts where the last one ended. The last report records its end (the time,
   and each repo's commit it read up to), and the next report starts from there.
 
+- Step 3 finds the docs pages for a change by itself (searching the docs for the command, flag or
+  path); there is no map yet. This is a trial: the person's intuition is that it should be
+  structured. Each report records the pages it checked, and a docs gap found later that an
+  earlier report missed is counted as a miss. If misses keep happening, add a structured map
+  (anfs-xhvlj suggests pages naming the paths they cover).
+- A report is Markdown with YAML front matter: the front matter is for agents, the body for
+  people. A parent's rollup, the next report and any agent read the front matter, not the prose.
+  The front matter also records where the window ended, for the next report to start from.
+
+A sketch of the front matter (the fields are proposed, not decided):
+
+```yaml
+type: report
+format: release            # or weekly-ceo, ...
+space: anfs-dev
+audience: users
+window:
+  from: {at: "2026-12-20T09:00:00+08:00", commits: {core: 41965bb, runtime: dd45a96}}
+  to:   {at: "2026-12-27T09:00:00+08:00", commits: {core: ..., runtime: ...}}
+items: {planned: [...], shipped: [...], slipped: [...], dropped: [...]}
+findings: {open: 2, fixed: 5}     # step 3's differences
+docs_checked: [...]               # the pages step 3 read
+subspaces: [marketing, finance]   # the reports a rollup read
+```
 Still open:
 
 1. Does step 3's docs check need a map from paths to docs pages per space (e.g. core's packages to
