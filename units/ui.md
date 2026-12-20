@@ -30,6 +30,7 @@ reached on localhost and the tailnet only; never outside-facing. Its conventions
 - [anfs-ru1pn](../items/anfs-ru1pn-one-operators-list-per-machine-for-the.md) idea, draft: One operators list per machine for the ui and Grafana (ANFS_UI_OPERATORS set twice)
 - [anfs-vpi15](../items/anfs-vpi15-ui-the-anfs-ui-page-skill-s-gaps-found.md) task, draft: ui: the anfs-ui-page skill's gaps found building Skills; ppm list statuses with no meaning
 - [anfs-z2xsg](../items/anfs-z2xsg-the-ui-shows-host-paths-under-the-home.md) bug, draft: The ui shows host paths under the home as /Users/<name>, not ~: Dir.home is the container's
+- [anfs-rkhw1](../items/anfs-rkhw1-iphone-safari-filter-search-still-drops.md) bug, draft: iPhone Safari: filter search still drops the keyboard per key; the x doesn't clear; no way to submit
 - [anfs-1kqgu](../items/anfs-1kqgu-core-ui-s-kinds-row-actions-to-the-roda.md) task, done: core ui's kinds' row actions to the Roda conventions: the verb on the resource, the CSRF token
 - [anfs-1nui0](../items/anfs-1nui0-chorus-ui-item-pages-404-for-5-character.md) bug, done: chorus UI: item pages 404 for 5-character ids (the id route allows 4 only)
 - [anfs-37q5x](../items/anfs-37q5x-anfs-ui-and-the-tenant-console.md) idea, done: anfs-ui and the tenant console: OpenTelemetry to pcm's telemetry stack (evaluation)
