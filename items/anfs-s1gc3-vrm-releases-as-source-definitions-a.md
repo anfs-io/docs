@@ -90,6 +90,18 @@ pre-push hook does it (anfs-dev/dev, a builders' package, which was not installe
 so the bumps had silently stopped). The bump moves into vrm (`vrm bump`, or as part of its record),
 and the hook only calls it.
 
+**The git hooks move to core** (Claude, 2026-12-21, proposed): one thin hook runner in core calls
+each tool's piece from an extension folder (`~/.local/lib/anfs/hooks.d/<tool>/<hook>`); core names
+no tool. vrm's piece is the bump, for a repo that a release definition names as a part; the
+definition standard's piece checks the manifests; core's layering check runs where a
+`.layering-allow` is; chorus's piece (later) warns on a commit with no `Dsm-Item:`. Each piece
+decides whether it applies, so no repo is touched by a tool it does not use (today git's hooks
+path is global on the dev Mac, and anfs-dev's hooks would bump cnfs's packages too). This replaces
+anfs-dev/dev's hooks rather than reinstalling them.
+
+**Decided:** (the person, 2026-12-21) pushes of core, runtime and anfs-dev wait for vrm slice 1:
+the work merged since 0.50.0 goes out with vrm's first bump. The other hosts are waiting anyway.
+
 ## Records
 
 Each release's record (its window, findings, scores, every step's outcome) is a document in the
@@ -104,7 +116,8 @@ names GitHub Actions, Kamal, wrangler or cim.
 ## Slices
 
 1. vrm 0.1: `releases/<name>/release.yml` (anfs's own, replacing core's root `release.yml`),
-   cut, gate (rsm's reconcile, once rsm slice 1 lands), freeze (tags in order, wait for a part's
+   cut, gate (rsm's reconcile, once rsm slice 1 lands), the core hook runner with vrm's bump as
+   its first piece, freeze (tags in order, wait for a part's
    artifacts through a provider adapter, update pins), record, the events; `vrm bump` with the
    hook calling it. Proof: cut 0.51 with it.
 2. The plugin contract and its first plugins (stack's GitHub adapter; a `wrangler` step plugin);
