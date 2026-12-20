@@ -52,9 +52,30 @@ are not repeated here. The definition standard rsm follows is anfs-tq2dn.
 - `space.yml`'s `reports:` (rsm's key) names the definitions that run in the space, their schedule,
   audience and whether they roll up. The repos a report reads are the space's `repositories` and
   `stores`, narrowed by the entry, never the guard's coverage.
-- **A role on a space.** The audience is a role, filled from the space when the report runs: the
-  same `rollup` reads "for the CEO" in lgat and "for the lead" in cnfs. A space with no role is
-  addressed to its owner. The owner agent (anfs-b5z1z) takes the space's role.
+- **The people of a space** (**Decided:** the person, 2026-12-21). `space.yml`'s `people:` (wsm's
+  key; rsm, anfsd and the ui ask wsm) is a list of seats, each a role and a person, one of them
+  marked `owner: true`, the seat accountable for the space:
+
+  ```yaml
+  people:
+    - role: CEO
+      person: jdoe        # an entry in the organisation's people directory
+      owner: true
+    - role: EA
+      person: asmith
+  ```
+
+  A report's audience is a seat's role (`audience: EA`), the owner's when none is given; the
+  report shows the role and the person's display name. The same `rollup` reads "for the CEO" in
+  lgat and "for the lead" in cnfs. A space with no `people:` is addressed to its owner. A subspace
+  is separate work (its own store, reports, guard); a member is another seat at the same work: an
+  EA is a seat in the CEO's space, not a subspace. The owner is RACI's Accountable, as the
+  register's notices use it. Agents are not seats: the coordinator acts for the owner seat
+  (anfs-b5z1z), its run settings in `coordinator:`.
+- **The people directory** is a file for now, kept once at the top of the organisation's source
+  and inherited by its subspaces, as the register is: a person's id, display name and, later,
+  contact. Real names live only in the organisation's private repo; core's docs and fixtures use
+  made-up people. Tying it to the identity provider (authentik) comes later (anfs-zzmqe).
 - Output: an ordinary document in the space's own docs store (Markdown with front matter: the
   front matter for agents, the body for people). The reports form the same tree as the spaces
   because each is filed where it was made.
@@ -99,9 +120,8 @@ FORMAT.md, the chorus skill. cnfs and the other hosts: their migration items say
 
 ## Open, not decided
 
-1. The role's key: `role:` at the top of `space.yml`, or `owner: {role: ...}`; and which tool reads
-   it (proposed: wsm, as part of the space's identity, like `id`).
-2. Whether roles feed permissions (anfs-zzmqe); until then the role is only a label.
+1. The people directory's file: its name, place and fields.
+2. Whether roles feed permissions (anfs-zzmqe); until then a seat's role is only a label.
 3. The front matter's fields (anfs-2h75h's sketch is the starting point).
 4. anfs-xhvlj's and anfs-koj0a's recommendations (the release-note section, the trailer check at
    push, the judge's calibration and model).

@@ -143,3 +143,7 @@ vault.
 7. People and accounts per person, not only per owner (extend anfs-ceeb): agreed?
 8. Where do people records live: the org's root store, or each owner's source?
 9. Is the cnfs code itself confidential (an NDA, or Read for consultants only by PR review)?
+
+Added (2026-12-21): a space's people are now designed in anfs-esvxe: `space.yml`'s `people:`
+(seats: a role and a person, one `owner: true`) and a people directory file at the top of the
+organisation. Permissions here may build on the seats and the directory; whether they do is open.
