@@ -1,0 +1,74 @@
+---
+type: item
+id: anfs-lje1i
+title: "Releases of anfs: a manifest, edge and stable, the release manager's cycle with auditors"
+kind: plan
+state: draft
+unit: audit
+created: 2026-12-20
+generated: {by: claude-code, at: "2026-12-20T08:51:55+08:00"}
+refs: [anfs-gvlp, anfs-dd5r, anfs-zzmqe, anfs-2h75h, anfs-hgiui]
+---
+
+# Releases of anfs: a manifest, edge and stable, the release manager's cycle with auditors
+
+The person (2026-12-20): auditors (ponytail-audit first, anfs-gvlp, then others curated from the
+web) are called in from time to time to sanity-check the design, before a release; anfs releases
+its packages one by one but not anfs as a whole yet. Still beta; plan for a release cadence soon,
+with auditing part of it. **All the open questions below are deferred by the person until this is
+taken up.**
+
+## Where the rules live: one truth, three readers
+
+- **Checks in the tools**, for every commit: whatever can be checked is (the layering ratchet,
+  lint, `anfs tool check`, schema validation, FORMAT versions). A rule that can be a check
+  becomes one.
+- **AGENTS.md**, for the agent working in that repo now: a few imperative lines and a pointer per
+  rule, no rationale (it is in every session's context).
+- **A contracts document** (`core/docs/architecture/`, or anfs-dev's: open), for designers,
+  reviewers and auditors: the principles with their why, the layers, every interface core offers
+  (the event envelope, file formats: space.yml, the store's FORMAT, `.anfs/`; rpc verbs; plugin
+  points), the invariants, each with the check that enforces it or "unchecked". The why stays in
+  AGENT-NATIVE.md.
+
+## Auditors
+
+One input pack for every auditor: the contracts document, the checks' output (with the layering
+allowlist's change), and the diff since the last release. Each auditor is a skill; each writes
+its findings as an attachment of the release's item; each finding is triaged: block, next, or
+accepted with a reason. A finding that recurs becomes a check.
+
+## A release
+
+Packages keep their versions. A release (`anfs-2027.01`) is a manifest pinning core, stack and
+runtime at commits, with the package versions. Two channels: **edge** (main, this Mac) and
+**stable** (the last release). Other hosts (node2, bp1, Sapphire) follow stable: no drift between
+hosts, and a rollback target; it is what anfs-dd5r's self-syncing hosts sync to.
+
+## The release manager's cycle
+
+1. Cut: choose the commits, write the manifest, freeze contract changes.
+2. Contract review: every change since the last release to events, file formats, rpc verbs,
+   space.yml keys; each a migration or a stated compatibility.
+3. The full checks: the suites that are off day to day (pcm/pmm end-to-end, the lifecycle round
+   trips on the test VMs), shellcheck, rubocop, go vet; the layering allowlist has not grown.
+4. Audits: the auditor skills on the pack; triage.
+5. Upgrade path: from the previous release on a test host, every migrate (`wsm migrate`, `dsm
+   migrate`); the old names whose window ends now are removed (a ledger of "still read" names).
+6. Security: a secrets scan, pins and vendor installers (anfsd's pin, herdr's installer), the
+   permission levels (anfs-zzmqe).
+7. Docs and notes: core/docs true for the release; release notes from the items done and the
+   item trailers since the last release (a "release" report format, anfs-2h75h).
+8. Rollout: a canary host, then the rest, verified by anfs itself; rollback is the previous
+   release.
+9. Retro: recurring findings become checks or items; the next release's item opens.
+
+Most of it can be an agent role that a space's `rules:` starts on a schedule, handing the person
+only the decisions (which findings block; go or no-go).
+
+## Questions (deferred)
+
+1. The contracts document first, then the manifest, the audit step on top?
+2. Cadence: monthly, or when the release item's ready queue is empty?
+3. Hosts other than the dev Mac on stable once the first release exists?
+4. The contracts document in `core/docs/architecture/` (public) or anfs-dev's (builders only)?

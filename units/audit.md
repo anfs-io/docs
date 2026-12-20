@@ -58,6 +58,7 @@ None yet.
 - [anfs-2ois](../items/anfs-2ois-re-run-ponytail-audit-package-by-package.md) task, ready: Re-run ponytail-audit package by package: core, then stack
 - [anfs-gvlp](../items/anfs-gvlp-run-the-ponytail-audit-skill-on-core.md) task, draft: Run the ponytail-audit skill on core, then stack, from the anfs-dev space
 - [anfs-g491y](../items/anfs-g491y-deferred-tool-language-per-tool-bash.md) idea, draft: Deferred: tool language per tool (bash, Ruby, Rust) for an open-source release
+- [anfs-lje1i](../items/anfs-lje1i-releases-of-anfs-a-manifest-edge-and.md) plan, draft: Releases of anfs: a manifest, edge and stable, the release manager's cycle with auditors
 - [anfs-dlnu](../items/anfs-dlnu-stack-ssh-remove-leaves-ssh-config-the.md) bug, done: stack/ssh: remove leaves ~/.ssh/config, the Include line it added
 - [anfs-eobx](../items/anfs-eobx-stack-fnox-remove-leaves-xdg-state-home.md) bug, done: stack/fnox: remove leaves $XDG_STATE_HOME/fnox, the state it wrote
 - [anfs-khyn](../items/anfs-khyn-test-implode-and-onboarding-loops-on-a.md) task, done: Test implode and onboarding loops on a VM: install, implode, reinstall, upgrade from old
