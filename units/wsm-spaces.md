@@ -243,6 +243,7 @@ None left: the draft's four were answered on 2026-10-21 (decisions 13–17).
 - [anfs-g85i](../items/anfs-g85i-review.md) plan, ready: Review of space management (2026-12-14)
 - [anfs-18cb](../items/anfs-18cb-forms-for-the-person-s-config-files.md) plan, draft: Forms for the person's config files: space.yml first, from a schema that validates and asks
 - [anfs-jj5e3](../items/anfs-jj5e3-cnfs-s-space-yml-files-are-still-two.md) task, draft: cnfs runs wsm migrate: its space.yml files are two YAML documents and the old shape
+- [anfs-yn1ip](../items/anfs-yn1ip-anfs-src-new-source-templates-and-a.md) plan, draft: anfs src new: source templates and a wizard that sets up a whole organisation (spaces, repos)
 - [anfs-lkuz](../items/anfs-lkuz-spaces.md) plan, done: Spaces by `space.yml`, path ids, no tracker, one root
 - [anfs-g662](../items/anfs-g662-repo-lib.md) plan, done: `lib/anfs/repo.sh`: one clone at one path, for `anfs src` and `wsm repo`
 - [anfs-w4gw](../items/anfs-w4gw-skills-and-links.md) plan, done: `lib/anfs/skill.sh`, `wsm skill`, and `skills:` and `links:` in `space.yml`
