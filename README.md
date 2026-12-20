@@ -74,5 +74,3 @@ merged comes from git: every commit for it carries the trailer `Chorus-Item: <id
 (`git commit --only -- <paths>`).
 
 Docs written before the repos merged use old names: see [notes/old-names.md](notes/old-names.md).
-
-chorus-format: 2.1

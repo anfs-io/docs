@@ -1,0 +1,4 @@
+# The docs store's own settings (dsm, FORMAT.md 2.6), beside its .anfs/id: its items' id
+# prefix, its documents' homes and types, its planned repos, what each priority means, its format.
+prefix: anfs
+format: "2.1"
