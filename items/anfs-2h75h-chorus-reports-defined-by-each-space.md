@@ -81,9 +81,14 @@ read. The release format is anfs-lje1i's step 7.
 
 Open, not decided:
 
-1. Does the report wait until every finding is fixed, or go out listing them? The release can
-   wait; a weekly report probably should not.
-2. Where is the window's start recorded: the last report's file (its date), a tag per report, or
-   both?
-3. Does step 3's docs check need a map from paths to docs pages per space (e.g. core's packages to
+**Decided:** (the person, 2026-12-20)
+
+- Whether a report waits until every finding is fixed or goes out listing them is a setting of its
+  format or its space, not code (core AGENTS.md, "Policy is configuration, not code").
+- A report's window starts where the last one ended. The last report records its end (the time,
+  and each repo's commit it read up to), and the next report starts from there.
+
+Still open:
+
+1. Does step 3's docs check need a map from paths to docs pages per space (e.g. core's packages to
    their READMEs), or can the agent derive it each time?
