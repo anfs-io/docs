@@ -33,9 +33,11 @@ ignored, as software core runs). Skipped: `*.md`, the ui's vendored JS, the vend
 anfs-io/events' conformance examples. The debts below are `.layering-allow` lines in core (301
 file:term lines: 116 in code and comments, 185 in tests) and runtime (63: 27 code, 36 tests), each
 naming this item (or anfs-0l2b, anfs-hgiui); only a new name fails. Paying a debt is deleting its
-lines (the check lists the stale ones). Not wired into a hook yet: after anfs-hgiui phase 2 lands,
-anfs-dev's `packages/dev` pre-commit runs `tests/layering.sh --cached` in core (and
-`<core>/tests/layering.sh --cached <runtime> go` in runtime).
+lines (the check lists the stale ones). It now runs at commit (anfs-dev@3b2a979, core@0807483):
+anfs-dev's `packages/dev` pre-commit runs core's `tests/layering.sh --cached` on the staged files
+in any repo with a `.layering-allow` at its root (core, runtime) and refuses a new name (about
+0.35s); `git config anfs.layering` refuse (default) | warn | off. Live once dev 0.4.0's hooks are
+installed on a host (`ppm install anfs-dev/dev`).
 
 ## The debts, smallest first
 
