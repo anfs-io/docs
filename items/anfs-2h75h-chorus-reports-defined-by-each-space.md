@@ -112,7 +112,4 @@ findings: {open: 2, fixed: 5}     # step 3's differences
 docs_checked: [...]               # the pages step 3 read
 subspaces: [marketing, finance]   # the reports a rollup read
 ```
-Still open:
-
-1. Does step 3's docs check need a map from paths to docs pages per space (e.g. core's packages to
-   their READMEs), or can the agent derive it each time?
+Still open: the front matter's fields (the sketch above).
