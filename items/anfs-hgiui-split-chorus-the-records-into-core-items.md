@@ -113,8 +113,13 @@ Plan when taken up:
    `meta.rpc` reads and writes. It keeps `.anfs/store.yml` and `Dsm-Item:` with
    `.anfs/commits-map.tsv` (`dsm migrate`), `stores.also` (wsm migrate fills it from guard.also),
    and `dsm store spaces` for the role lookup. A register-only store counts (anfs-4ysxi).
-   anfs-dev/docs and rws/docs are migrated; cnfs's wait on anfs-yka2u. Left for 2b: the ui's
-   records pages reading dsm.
+   anfs-dev/docs and rws/docs are migrated; cnfs's wait on anfs-yka2u.
+   Done, the ui (2026-12-20, core@1a0dd5d: dsm 0.2.0, ui 0.37.1; stack@5ef60e0: chorus 0.35.0):
+   the records pages are core/dsm's ui plugin (`core/packages/dsm/ui`), reading dsm, at the same
+   URLs and rail entries; the space page's Records section is dsm's, its Guard section chorus's
+   (the plugin keeps only that). The Documents filter box has the shared ×. `anfs report` files
+   and lists through dsm (core@b8fcf05, anfs 0.48.0: anfs-0l2b, anfs-2erw), and `dsm migrate
+   --commit --item <id>` writes the trailer.
 3. Notify to core under `ANFS_NOTIFY*`, with the old names read for one release and a lint/doctor
    warning.
 4. chorus on top: its verbs call dsm; `chorus list/show` and the records verbs keep working for a
@@ -124,3 +129,7 @@ Plan when taken up:
    skips, hooks and reports are chorus's, and the brief and hooks say `Dsm-Item:` and dsm's
    commands. chorus.yml is read only for `report:` (and the old `level:`).
 5. FORMAT.md split the same way; docs (core/docs for consumers, anfs-dev for builders).
+   Done, the docs and skills (2026-12-20, core@b184f52 and core@972b21d: core/system 0.3.0;
+   stack@ed6275a: stacks/chorus 0.6.0): core/skills/dsm, the chorus skill trimmed to the workflow,
+   orient and project-eval on dsm; core/docs's dsm guide, the chorus guide trimmed, README's
+   sections; core AGENTS.md's Development section on dsm (anfs-ng2d).
