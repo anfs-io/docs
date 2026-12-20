@@ -58,8 +58,8 @@ more than a declaration (transcripts or speech-to-text, longer summaries, rights
 **Agnostic (the person, 2026-12-16):** for anfs, cnfs and lgat alike: see anfs-oqlu.
 
 **The person, 2026-12-16 (later):** each user rates each news item's relevance, over time; the
-app stores the ratings and a decision model ("Jev or similar", as the person said; to identify:
-likely a learning-to-rank or bandit/preference model) refines the feed per user. To design with
+app stores the ratings and a decision model ("Jev or similar", as the person said: identified on
+2026-12-20 as TypeSafe AI's Jev, below; a learning-to-rank or bandit model is the alternative) refines the feed per user. To design with
 it: the rating's shape (thumbs, 1-5, or relevant/not plus why), where ratings live (per user,
 private by default; the shared summaries stay the same for everyone), the model (start simple:
 per-tag weights from ratings with decay, then a contextual bandit or a small ranker once there is
@@ -67,3 +67,9 @@ data), cold start (tags from the user's spaces and installed packages), and expl
 ("shown because you rated X tools up").
 
 - 2026-12-17, the person: **follow goadesign/chorus** (Go, MIT, one main developer, 48 releases since late October 2026; close to our planned messages, anfs-basy; uses herdr): its releases belong in the news feed. Also re-read Chorus-AIDLC before anfs-basy's design is fixed (anfs-aq89).
+- 2026-12-20, the person: **follow TypeSafe AI's Jev**, a "System One" decision model: text or JSON in,
+  typed answers (yes/no, choice, score tiers) with calibrated probabilities out, no prose; hosted
+  API only, versions pinned (https://typesafe.ai/blog/introducing-system-one-models-and-jev). Its
+  releases and pricing belong in the news feed. Watch for independent calibration results (its
+  own are self-reported), pricing after 2026-12-31, and whether the pinned version holds. It is
+  the trial first-pass judge for reports (anfs-koj0a) and a candidate for ranking this feed.
