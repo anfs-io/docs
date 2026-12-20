@@ -82,15 +82,16 @@ Headline: `from:` is images' alone (six built types lack it); install by address
 alone; only containers, images and people have a skill for writing them; rsm should take every
 part from the start, through definition.sh.
 
-## Proposals (decisions made while building; not decided)
+## Decisions made while building
+
+**Decided:** (the person, 2026-12-21) all five, as proposed:
 
 1. An outside address parses as `how: address` in definition.sh; each tool names its fetcher in
-   its record (psm keeps `npx`). Proposed: keep.
+   its record (psm keeps `npx`). Kept.
 2. `anfs_def_rec_put` writes the entry whole from the call (a key not given is dropped,
-   `installed_at` kept), as psm's did. Proposed: keep.
-3. definition.sh is for flat types; spaces' nested names stay resolve.sh's. Proposed: keep until
-   a second nested type exists.
+   `installed_at` kept), as psm's did. Kept.
+3. definition.sh is for flat types; spaces' nested names stay resolve.sh's. Kept until a second nested type exists.
 4. `anfs tool check` counts `anfs_def_claim`, `anfs_def_rec_put` and `_unclaim` as recording who
-   asked, and does not count definition.sh itself as core/anfs's own recording. Proposed: keep.
+   asked, and does not count definition.sh itself as core/anfs's own recording. Kept.
 5. Parse and list now restore the caller's `ANFS_SRC_ACTIVE` with its other `ANFS_SRC_*` (the
-   skills versions did not). Proposed: keep.
+   skills versions did not). Kept.
