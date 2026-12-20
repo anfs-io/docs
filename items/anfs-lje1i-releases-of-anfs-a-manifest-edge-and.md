@@ -18,6 +18,17 @@ its packages one by one but not anfs as a whole yet. Still beta; plan for a rele
 with auditing part of it. **All the open questions below are deferred by the person until this is
 taken up.**
 
+**Decided:** (the person, 2026-12-20) releases are lockstep, as Rails releases its gems: one
+version for the release, every part tagged with it even when unchanged, the docs reviewed and
+tagged with it. For now the release is **core, core's dependencies and core's documentation**:
+core (its packages, core/docs), runtime (anfsd, pinned by core) and events (the spec core and
+runtime implement). Stack stays out for now. The first shared version is 0.50.0 (above core/anfs's
+0.49): events goes from 1.4.0 down to 0.50.0, its old tags (v1.1.0 to v1.4.0) and any GitHub
+releases deleted; the commits and CHANGELOG stay. Nothing pins events by version (no Go module,
+no payload field: `specversion` is CloudEvents' 1.0); "spec 1.4.0" appears only in comments,
+which the release rewrites. A docs review is part of every release: an agent checks core/docs
+and the packages' READMEs against what changed since the last release.
+
 ## Where the rules live: one truth, three readers
 
 - **Checks in the tools**, for every commit: whatever can be checked is (the layering ratchet,
