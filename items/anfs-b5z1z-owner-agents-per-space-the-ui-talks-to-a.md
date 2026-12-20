@@ -52,10 +52,15 @@ session and its reply back into a message. Core names neither.
 - Needs a working harness sign-in on the host (anfs-umsto, paused, to be redesigned the same
   way) and a cap on how many coordinators run.
 
-## Open, not decided
+## Decisions
 
-1. herdr or tmux as the first launcher (or both behind the one contract)?
-2. Start by button only at first, or the wake rule from the start?
-3. Does the coordinator stay running once started, or stop after a quiet spell?
-4. Which space first: anfs-dev, the single `anfs` space still under discussion, or a template's
-   department?
+**Decided:** (the person, 2026-12-20)
+
+1. herdr is the first launcher, as the more modern of the two; tmux can come later behind the same
+   contract.
+2. The button comes first, and the wake rule soon after: a message to a space with no owner
+   running starts one by itself.
+3. A coordinator runs all the time in every active space. What makes a space "active" is still
+   to be defined.
+4. The first end-to-end test is a spike space made from the small-business template
+   (anfs-yn1ip), so this follows yn1ip's first template.
