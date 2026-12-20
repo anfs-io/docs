@@ -131,3 +131,78 @@ names GitHub Actions, Kamal, wrangler or cim.
 2. The release definition's fields beyond the sketch above.
 3. Hosts following a release (anfs-dcp1f Q1: a host-local `local.yml`) as part of vrm, or apart.
 4. anfs-lje1i's deferred questions (cadence, the contracts document, the audit step).
+
+## Slice 1: what was delivered (2026-12-21)
+
+Merged to main locally, nothing pushed or tagged:
+
+- core 3cdb5d1: the git hook runner (`lib/anfs/git-hooks`), core/anfs's pieces
+  (`lib/anfs.d/anfs/hooks/{pre-commit,pre-push}`: manifests through `lib/anfs/meta.sh`, bands, the
+  layering check, patch bumps if asked), and `anfs hooks` (`anfs-hooks`, moved from anfs-dev/dev).
+- core 382c0f4: core/vrm 0.50.0 (list, show, status, cut, gate, freeze, record, bump, config; the
+  `VRM_ARTIFACTS` contract; release.frozen and release.recorded), `releases/anfs/release.yml`
+  replacing the root `release.yml` (read now by `anfs rpc` and the ui's About), dsm's `release`
+  document type (`releases/`, FORMAT.md), the docs (vrm README, guides/releases.md, the
+  catalog row, the reference row), the skill `releases`, and AGENTS.md ("vrm: releases", "Git hooks").
+- stack 6b4d547: stack/github 0.1.0, `~/.local/lib/vrm.d/github/artifacts` (GitHub's public
+  releases API, no sign-in, no gh).
+- anfs-dev b156636: dev 0.5.0 ships no hooks (ppm-hooks, package-meta.sh, anfs-hooks and
+  hooks.bats removed; AGENTS.md "Git Hooks" points at core's).
+
+Tests, each in a temp HOME: core/vrm vrm.bats 4/4, freeze.bats 4/4 (a three-part fixture
+release over local bare remotes: cut, gate, freeze stopped by a failing artifacts wait, the resume,
+record, the events, the next cut from the record), bump.bats 5/5 (the hook runner's refusal and
+the second push included); core/anfs hooks.bats 6/6, anfs-work 25/25, rpc 32/32, sources 42/42,
+bash 10/10, work 14/14, src-show 12/12; dsm docs.bats 9/9; ui rspec 370 (0 failures), rubocop
+clean; stack/github artifacts.bats 4/4; `tests/layering.sh` clean, with no new allow lines;
+`anfs tool check vrm` all ok. settings.bats and isolation.bats fail as they do on main (unchanged
+debts, none of them vrm's). Before the merge, chorus check, chorus brief, the Claude Code hook
+(pre-edit deny on stack's main, session-start), `chorus show anfs-hgiui` and `chorus lint` ran
+in a temp HOME on the merged core.
+
+`vrm cut anfs --dry-run` on the real release: anfs 0.51.0, window 0.50.0..now from the tags
+v0.50.0; events 05742ee..05742ee (0 commits), runtime dd45a96..1639f49 (1), core 2cfcc50..e7650d6
+(5, before these merges); freeze would tag v0.51.0 on each part in order and push them. It stops at
+runtime's anfsd wait while `VRM_ARTIFACTS` is unset, then sets 25 definitions in core to 0.51.0,
+pins anfsd, and publishes docs/releases/0-51.md. Nothing was written.
+
+Proposals from slice 1, not decided:
+
+1. The pieces live in `~/.local/lib/anfs.d/<package>/hooks/<hook>`, not
+   `~/.local/lib/anfs/hooks.d/<tool>/<hook>`. `~/.local/lib/anfs` is one link into core, so no
+   other package can add to it. `anfs.d` is already the extension folder (core/nats's).
+2. Installing the hooks: per repo, `anfs hooks install <repo>...` (a source's alias or a path), or
+   the repos listed in `ANFS_HOOKS_REPOS` (anfs.env). It sets the repo's own `core.hooksPath` and
+   never the global one. It moves a repo off the old ppm-hooks and leaves a repo with a
+   hooksPath of its own alone. ppm installs nothing by itself. `anfs work new` only moves old wirings.
+3. The events catalog (anfs-io/events REGISTRY.md, a minor version), not committed:
+   `io.anfs.release.frozen`, subject `<release>/<version>`, data `release`, `version`, `tag`,
+   `parts` ("name=head12 ..."), published when every part is tagged and pushed;
+   `io.anfs.release.recorded`, the same subject, data `release`, `version`, `tag`, `record` (the
+   record's path in the store), published when the record is written.
+4. The definition's fields beyond the sketch: `tag:` (default `v{version}`), `notes.part`
+   (default the last part), `gate.waits` (none, blocking or all; default blocking), and per part
+   `remote:` and `branch:` (defaults: origin, the remote's default branch).
+5. Patch bumps are opt-in now (`git config anfs.bump patch`): stack and other repos that no
+   release names stop being bumped at push unless a repo sets it. The old hook did this by default.
+6. vrm's own commits (versions, pins, notes, the record) carry no `Dsm-Item:`. The gate's
+   reconcile would count them as unattributed if a later window included them, but each release's
+   window starts after its own tags.
+7. The window starts 1 s after the newest tagged commit's time, because rsm's window is to the
+   second. A finer bound (by commit) would need rsm to take a per-repo start.
+8. The pre-release counter (`X.Y.0-dev.N`) lives only in the definition's own repo (core). The
+   other parts take its current value when they change.
+
+What the person does for the first push (0.51.0-dev.1):
+
+1. `ppm install core/anfs core/vrm` (upgrade core/anfs: `anfs hooks` and the runner are its
+   now; the old `~/.local/bin/anfs-hooks` link points at a file that is gone) and
+   `ppm upgrade anfs-dev/dev` (0.5.0: takes away `~/.config/git/ppm-hooks`).
+2. `anfs hooks install core runtime events anfs-dev` (`~/spaces/anfs-dev/runtime` and
+   `~/spaces/anfs-dev/events` as paths if they are not sources). This moves each one off the old
+   ppm-hooks. For stack and rws, also run `git config anfs.bump patch` if you want their
+   patch bumps kept.
+3. `git push` in core. The pre-push piece commits `versions: release anfs 0.51.0-dev.1, ...` and
+   refuses the push with `bumped: push again`; push again. Then push runtime and anfs-dev.
+4. Before the first freeze: `ppm install stack/github`, then
+   `vrm config set VRM_ARTIFACTS="$HOME/.local/lib/vrm.d/github/artifacts"`.
