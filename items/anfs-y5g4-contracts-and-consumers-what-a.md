@@ -94,3 +94,9 @@ The research, with what was read, today's edges and examples: [the research](anf
    - (f-h) later: protocols (provisioner, installer, edge, provider), meta schemas, generated
      tables, `Used by:` in show and the ui, contract tests.
    - (i) only with outside consumers: a published cross-host index.
+
+**Decided:** (the person, 2026-12-21) one contract system for tools: the OpenRPC schema derived from
+each command's declaration (anfs-73dj6) is the tool contract anfs-y5g4's slice (e) planned. The
+rest of anfs-y5g4 (contract.yml for hooks and settings, `uses:`, `anfs used-by`) stays open until
+the schema is done. Order (the person): the schema, then the Ruby SDK as soon as possible, then the
+ui refactored onto it.

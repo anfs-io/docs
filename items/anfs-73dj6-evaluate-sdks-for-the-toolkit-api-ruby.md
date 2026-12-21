@@ -150,3 +150,9 @@ grows (Ruby, Python generators) so ours can be dropped.
    one repo, `anfs-io/sdk` (`ruby/`, `python/`, `typescript/`, one generator, one drift test),
    the schema exported from core into it as a file, a part of the anfs release ordered events,
    runtime, sdk, core, with core pinning the SDK for the ui as it pins anfsd.
+
+**Decided:** (the person, 2026-12-21) one contract system for tools: the OpenRPC schema derived from
+each command's declaration (anfs-73dj6) is the tool contract anfs-y5g4's slice (e) planned. The
+rest of anfs-y5g4 (contract.yml for hooks and settings, `uses:`, `anfs used-by`) stays open until
+the schema is done. Order (the person): the schema, then the Ruby SDK as soon as possible, then the
+ui refactored onto it.
