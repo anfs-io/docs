@@ -46,3 +46,18 @@ optional `.anfs/id` to override, and the machine's registry recording id, remote
 catch duplicates and identify shallow clones.
 
 Deferred by the person (2026-12-19) until the id strategy is decided; not urgent. Org step 1 (anfs-49apq) uses `.anfs/id` in docs stores only, behind one function, so nothing else depends on it yet.
+
+## The same weakness, seen again (the person and Claude, 2026-12-22)
+
+Discussing anfs-pydub's move of spaces under `~/spaces/<org>/`: what would break is everything that
+names a space or a repo by its label or its path instead of an id. Spaces already have generated
+ids (anfs-dev's `tkj76y3nfx`), but repo ids are built from labels (`<source>/<space>/<repo>`, e.g.
+`lgat/next/docs`, `anfs-dev/docs`), and chorus's governed repos, the ui's `?repo=` links, `dsm
+--repo`, agents' briefs and cnfs's instructions use those labels or absolute paths. The person:
+references should use the id, with paths relative to the organisation (or the space's id), since
+names change. Proposed for when this item is taken up (not decided):
+- a reference is `<org>/<space id or relative>/<repo>`; the org is the GitHub owner (with its
+  numeric id to notice a rename); a sibling inside a space.yml is named relative to its space;
+- paths are never written down: they are asked for (`wsm path <space>`, which exists), so an
+  instruction says "run `wsm path cnfs-dev`", not `~/spaces/cnfs/...`;
+- labels stay for people to type and read; tools resolve them to ids and store the ids.
