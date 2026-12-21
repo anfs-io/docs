@@ -277,3 +277,21 @@ the installed tool itself, read-only, as the lowest layer; `~/.config/anfs/sourc
 empty and holds only this machine's additions and overrides. Merge order, lowest first: the tool's
 default, the organisations' declarations (`sources/<org>.yml`), the machine's `sources.yml`. A new
 release can then change the toolkit's list without touching anyone's file.
+
+**Decided:** the person, 2026-12-22: the layers above (the tool's read-only default, the
+organisations' declarations, the machine's `sources.yml`, which starts empty).
+
+## Spaces when an organisation has several source repos (the person, 2026-12-22; open)
+
+`~/spaces/<org>/` is the organisation's; `.anfs`'s spaces go straight under it. A second source
+repo of the same organisation that declares spaces would want `~/spaces/<org>/<repo>/...`, and a
+repo named `marketing` clashes with a space named `marketing` in `.anfs`.
+
+Claude's recommendation (not decided): only an organisation's `.anfs` declares spaces. A space is
+the organisation's structure (its repos, its people's seats, hrm's records), so it belongs in the
+record; the other source repos bring resources (packages, containers, skills...), never spaces. A
+marketing team's repo is then a repository of the `marketing` space (`~/spaces/<org>/marketing/
+<repo>`), declared in `.anfs`; the team can own that space's file through CODEOWNERS on
+`.anfs/spaces/marketing/`. One declarer per organisation: no clash is possible. The alternative,
+every repo declaring spaces under its own name, needs the clash rule (a repo's name and a `.anfs`
+space's name never equal), checked at `anfs src add`, across repos owned by different people.
