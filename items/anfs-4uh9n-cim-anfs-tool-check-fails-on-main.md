@@ -3,9 +3,10 @@ type: item
 id: anfs-4uh9n
 title: "cim: anfs tool check fails on main (undocumented settings, help too long and wide)"
 kind: bug
-state: ready
+state: done
 unit: deploy
 created: 2026-12-19
+closed: 2026-12-22
 generated: {by: claude-code, at: "2026-12-19T16:55:22+08:00"}
 ---
 
@@ -20,3 +21,9 @@ in cim's Linux bench, on stack main at 0c54337 (before cim 0.14.0), fails three 
 - `cim help-width`: `site new --help` 96 columns, wider than 80
 
 None is from anfs-jc8v3 (it added `CIM_MASK`, documented in cim.env).
+
+## Log
+
+### 2026-12-22
+
+- state: ready → done (claude-code): stack 48bbe28 (cim 0.14.4): Linux bench run check all ok; 19 related bats pass
