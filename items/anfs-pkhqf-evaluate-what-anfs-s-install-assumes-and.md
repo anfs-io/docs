@@ -137,3 +137,10 @@ names fnox and 1Password in nats's bus.sh and pcm's runtime.sh/edges.sh: debt, n
 ### Sources
 
 In [the research](anfs-pkhqf-evaluate-what-anfs-s-install-assumes-and.research.md), all read 2026-12-21.
+
+**Decided:** (the person, 2026-12-21) Intel Macs are not supported (Apple drops them in macOS 28);
+anfs on macOS is Apple silicon only. A Homebrew at `/usr/local` on Apple silicon (a Rosetta copy)
+is a finding to report, not a prefix to support.
+
+**Decided:** (the person, 2026-12-21) the rest of these recommendations are deferred; nothing is
+filed from them for now.
