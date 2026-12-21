@@ -318,3 +318,27 @@ a delegate is authoritative inside its subtree and nowhere else.
   record), so a delegated team holds its members and seats, not separate identities. At thousands
   of people the source of identities is the IdP (authentik, Google Workspace) and the device
   manager, not files in git; the records in a repo then name and reference them.
+
+**Decided:** the person, 2026-12-22: delegation by name is the model (DNS-style, above): `.anfs`
+is the organisation's root and holds the delegations; each name has one owning repo. The details
+(the table's shape, how deep, what the tools check) are still to design.
+
+Use cases to test it (the person and Claude, 2026-12-22):
+1. A large organisation (above): holds.
+2. A marketing firm with many clients: `.anfs` delegates `clients/<client>` to a repo per client
+   in the firm's organisation. Holds.
+3. The client is itself an anfs organisation (stretch): the work's home is the client's, or the
+   firm's? Delegation across organisations (the client's `.anfs` delegates a space to the firm's
+   repo, or the reverse); outsiders' seats (anfs-pz4sy's tiers); at the engagement's end the
+   delegation is removed, or the repo transferred to the client and the delegation follows it.
+4. Roteoh, a consultancy inside its clients' organisations (stretch, the person's own case): one
+   person and one laptop in several organisations; a device is the person's (their own `.anfs`),
+   and each organisation references it rather than owning a copy.
+5. RWS and its tenants, LGAT first (stretch): resources owned by one organisation (RWS's hosts)
+   run another's workloads (LGAT's); a reference across organisations, not a delegated name.
+6. Policy over a delegation (stretch): what the root requires (a security setting, a skill) must
+   hold inside delegated subtrees; a delegate can add but not override what the root enforces
+   (group policy's "enforced"). Ties to the open priority question (anfs-vlxf0).
+7. A reorganisation: a team splits, or a delegated repo is renamed or moves to another
+   organisation (an acquisition): the delegation table changes, ids keep references (anfs-w3tnj),
+   paths move with notice (anfs-582d5).
