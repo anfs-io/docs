@@ -269,3 +269,71 @@ formula; kept in view):
 installer, with the machine bootstrap); ring 1 is anfs core (the `anfs` formula and `anfs
 setup`); ring 2 is what becomes anfs's extensions (`anfs-<tool>` formulae: pcm, pmm and the like);
 everything else stays ppm's packages. Earlier lines' "ring 0/1/2" mean the old labels.
+
+### Progress: rings 0 and 1 (2026-12-21)
+
+On the `split` branches, never merged, nothing pushed.
+
+- **ppm** (`~/work/split-ppm`): `e27d128` install.sh moves here from core: the checks (not root;
+  Apple silicon, not Rosetta; Debian, Fedora), Homebrew's prerequisites, Homebrew and, when it
+  installed Homebrew, Homebrew's shell line in the rc its installer names; yq, mise (bash on
+  macOS); anfs's formula (ppm runs on its library); ppm's sources in the list (`ppm`, `stack`;
+  `--sources DIR` links them, never core); `ppm install ppm`; GitHub's keys; `--repo`; the login
+  shell's package; packages named. `packages/anfs`: taps anfs-io/tap, `brew install
+  anfs-io/tap/anfs`, `anfs setup`; remove runs `setup --undo` and keeps the formula. ppm reads
+  no packages from anfs's own tree (install.env, or the tree lib/anfs is from). `ffd866d` ppm's
+  libraries from beside the command (found in the VM). ppm 0.51.0; its 24 test files pass
+  against split core (install.bats new).
+- **core** (`~/work/split-core`): `912e653` no install.sh; `anfs setup` writes nothing into the
+  shell's config and prints the optional `eval "$(anfs shell init <shell>)"`; links into an
+  installed tree go through its opt root (`anfs_install_path`: the skills); `anfs src update`
+  links an installed anfs's core, never clones it; `anfs bus status` shows podman only with pcm.
+  Kept of the stopped agent's 11 files: anfs_install_path, the podman row; discarded: the catalog
+  step in setup, ANFS_INSTALL_SHARE/ADD, pcm installed apart (ring 2). anfs, anfsd
+  0.51.0-dev.2. Named bats files pass (setup, link, definition, sources, src-*, xdg, conf, tool,
+  system, cd, bash, hooks, isolation, bus, psm skills); onboard.bats test 3 fails as on main.
+  Layering clean, no new allow lines.
+- **tap**: `dfdd3d4` the caveats say setup writes no shell config.
+- **stack**: unchanged (stack/bash's and stack/zsh's rc already eval `anfs shell init`).
+
+## Second VM run: Debian 13 arm64, bootstrapped by ppm (2026-12-21)
+
+`split-deb/deb` recreated from core/debian-13 with the split ppm worktree at /src/ppm. `bash
+/src/ppm/install.sh --tap /tap --sources /src`: exit 0 (Homebrew, its line in `~/.bashrc`,
+yq and mise, anfs 0.51.0-dev.2 from the local tap, sources ppm and stack linked, ppm/ppm,
+stack/cli and stack/bash, which moved the distro's `.bashrc` aside). `ppm install anfs`: exit 0.
+In a new login shell: `anfs --version` 0.51.0-dev.2, `dsm --version` 0.51.0-dev.1, `wsm ls`
+empty, `anfs bus status` all ok (no podman row; notify unavailable: no notify-send), systemd
+user units anfs-nats, anfsd, anfs-rpc and anfs-rpc-write active.
+
+Shell config: `~/.bashrc` and `~/.bash_profile` are stack/bash's links (ppm); its `.bashrc` runs
+`brew shellenv` and `eval "$(anfs shell init bash)"`. `~/.bashrc.pre-ppm` is Debian's skel
+plus Homebrew's line (ppm's install.sh, as Homebrew's installer asks); `~/.profile` is the
+skel's. anfs wrote none of it.
+
+Links anfs left in HOME: `~/.agents/skills/{anfs-bug-report,anfs-interactions,dsm}` (to
+`opt/anfs/libexec/skills/...`), `sources/core` (to `opt/anfs/libexec`), the systemd units'
+wants links, and `~/.local/bin/anfsd` (the pinned v0.50.0: still needs its own formula,
+anfs-bj4pp's slice). The rest are ppm's links into /src/ppm and /src/stack.
+
+Found: `ppm install anfs` shows none of `anfs setup`'s table (the hook's output goes to ppm's
+run log).
+
+Proposals (Claude, 2026-12-21), none decided:
+
+1. ppm's install.sh brews anfs's formula itself, before ppm can run (ppm runs on lib/anfs through
+   the anfs on PATH); `ppm install anfs` then only taps (a no-op) and sets up. Instead: ppm
+   carries what it uses of core's library.
+2. The `anfs` package lives in ppm's repo, not stack's: a stack package named `anfs` would be a
+   term of core's layering check, which names every stack package.
+3. ppm's installer adds its default sources (`ppm`, `stack`) to the person's list. The person's
+   own repo's `user.yml` (linked over it by `--repo`) must list `ppm` and `stack` too.
+4. ppm no longer reads core's packages/: the machine family (pcm, pmm, podman, qemu, node) is
+   not installable by ppm until ring 2's formulae, and stack packages that depend on core's
+   (firstmate on node, pmm-installers on pmm) wait for it.
+5. `anfs setup`'s output shown through `ppm install anfs` (ppm prints a hook's output, or the
+   package runs setup outside the run's log).
+6. pmm's anfs provisioner still runs core's install.sh (`host-sources/core/install.sh`): it
+   becomes ppm's install.sh in ring 2.
+7. Docs left for a sweep: core AGENTS.md's install.sh paragraphs (sources, onboarding, the
+   bootstrap set), docs/ and the per-package READMEs that name install.sh.
