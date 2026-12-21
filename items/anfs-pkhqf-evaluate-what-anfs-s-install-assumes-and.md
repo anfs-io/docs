@@ -144,3 +144,5 @@ is a finding to report, not a prefix to support.
 
 **Decided:** (the person, 2026-12-21) the rest of these recommendations are deferred; nothing is
 filed from them for now.
+
+A Homebrew path and where preflight goes with it: [anfs-bj4pp](anfs-bj4pp-evaluate-goreleaser-a-homebrew-tap.md) (checks in `anfs setup`, the same after either path).

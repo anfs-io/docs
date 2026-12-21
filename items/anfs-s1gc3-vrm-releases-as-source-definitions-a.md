@@ -254,3 +254,5 @@ Proposals (Claude, 2026-12-21), not decided:
 6. core's `tests/layering.sh` no longer names `github` or `pi` (vrm's `_vr_parts` had a local
    `pi`, renamed `pf`). It still fails on `packages/anfs/tests/hooks.bats:11`
    (`"${!CLAUDE@}"`, from core 3cdb5d1): not fixed here.
+
+Publishing evaluated (2026-12-21): [anfs-bj4pp](anfs-bj4pp-evaluate-goreleaser-a-homebrew-tap.md): goreleaser for runtime keeps `publishes:`; the tap as a part; vrm verifies the sums' Sigstore bundle before pinning.

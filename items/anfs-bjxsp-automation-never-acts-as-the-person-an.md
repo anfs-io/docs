@@ -33,3 +33,5 @@ which first).
 
 Open: which jobs need an app first and with what rights (hrm's invite, vrm's tags, the portal's
 pull requests); where an app's private key lives (the secrets store, per organisation).
+
+Signing, provenance and the tap under these rules: [anfs-bj4pp](anfs-bj4pp-evaluate-goreleaser-a-homebrew-tap.md) (cosign keyless, no Apple keys in CI).
