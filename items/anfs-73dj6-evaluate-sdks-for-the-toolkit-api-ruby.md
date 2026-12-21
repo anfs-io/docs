@@ -402,3 +402,58 @@ from JSON-RPC, written down as one; (3) `_arg`, `passthrough` and `stream` as de
 no schema cannot be called through the API; (6) done; (7) a declaration may mark a command never
 reachable through the API ("needs a terminal"), and tsm's `join`, `set` and `serve apply` are
 marked; (8) the schema carries anfs's version and the SDK checks it on connect.
+
+## Delivered: the JSON-RPC decisions 7 and 8 (2026-12-21)
+
+core@985c2ac, stack@c207eae (tailscale 0.7.1), sdk@aca44b1, core@24d4702 (the ui's vendored
+SDK), merged in that order. Live at once (`anfs rpc` starts per connection): live `tsm.join`
+answers 77, `anfs.version` has `version`. The ui picks up the SDK's check at its next restart.
+
+- **(7) `cli_cmd --terminal`**: the command's grant is `terminal` (`__grant`, `x-anfs-grant`);
+  `anfs rpc` answers it with error 77, `{"exit":77,"needs":"terminal","command":[...]}`, under
+  either grant, by method, `anfs.run` and `anfs.detach` (before any run starts). `--read` and
+  `--terminal` together are a declaration error. stack's tsm `join`, `set` and `serve apply` are
+  marked. Core AGENTS.md ("The toolkit API", "The Command Line"), cli.sh's and methods.sh's
+  headers, `anfs help rpc`, core/anfs's README and docs/architecture say so; AGENTS.md writes down
+  the two deliberate departures from JSON-RPC 2.0 (a batch refused, a notification neither run
+  nor answered).
+- **(8) The contract's version**: `anfs.version`'s new `version` and `rpc.discover`'s
+  `info.version` are one value, anfs's release (`releases/anfs/release.yml`; core/anfs's own
+  version without one). The SDK compares it with `SCHEMA_VERSION` (generated from the schema)
+  lazily, before a client's first call, once per client: `Anfs::SDK::Compatibility`, same
+  MAJOR.MINOR, a pre-release and a leading `v` compared on the base; `Anfs::SDK::Incompatible`
+  (`anfs-sdk 0.51.0-dev.1 needs anfs 0.51.x; this anfs is 0.50.0`), raised again on every later
+  call; a ConnectionError is not kept (the next call asks again). An anfs without `version` is
+  read by `release`, then `anfs`; one that says none, or has no `anfs.version`, is incompatible.
+  `version_check: false`, or `ANFS_SDK_VERSION_CHECK=0`, skips it (the option wins).
+  `Transport::Fake` answers the check itself with the SDK's version (`version:` another; `nil`:
+  an `anfs.version` request, recorded), so the ui's FakeTools and every Fake test are unchanged.
+- Tests (temp HOME, XDG inside, PCM_* unset, `ANFS_TEST_UNSET=CLAUDE`): rpc 43, rpc-declared
+  12 (2 new), registry 77 pass (rpc's test 40 failed once under load and passed alone three
+  times); `tests/layering.sh` passes, no allow line added. tsm.bats and tailnet.bats 57 pass on
+  this core (tsm's access-denied tests 11 and 12 each failed once in other runs, pass on rerun: a
+  timing flake, not this change). SDK `bundle exec rake`: 61 runs, 202 assertions, 0 failures
+  (version_test.rb 9 new; the live tests ran against this core), RuboCop clean. The ui in its
+  dev image: 360 runs, 0 failures, 5 skips, RuboCop clean; plugins dsm 116 and chorus 11 runs
+  pass. Live chorus in a temp HOME (this core with live stack, then live core with this stack):
+  check, brief, the hook's session-start and pre-edit, show, list, lint as on main.
+
+Proposed (Claude), for the person to confirm or change:
+
+1. The name is `--terminal` beside `--read`: a declaration says what the command is (as
+   `--read`, `--asks`), and 77 is "needs a terminal"; the grant's value is the same word.
+2. `rpc.discover` lists such a method, marked `"x-anfs-grant":"terminal"`, rather than leaving it
+   out: a UI can map params to the exact command line (the 77's `command`) and say "run this in a
+   terminal", and an SDK's method documents and raises NeedsTerminal instead of being absent.
+3. The refusal is the API's only: a tool running under `ANFS_RPC` that runs another's such
+   command itself (cim runs `tsm serve apply` in its playbooks) is not stopped. A guard in
+   cli_dispatch was tried and taken out for that reason.
+4. A terminal command is 77 under the read grant too (not Refused): what to do is the same.
+5. The rule after 1.0: the same MAJOR and the server's MINOR at least the SDK's (minors
+   additive); until 1.0, the same MAJOR.MINOR as decided.
+6. stack/tailscale's `meta.anfs.min` stays 0.45.0: a core without `--terminal` refuses tsm's
+   declarations (`cli_cmd join: unknown declaration '--terminal'`), so raise it to the core/anfs
+   version vrm gives this change at its push (0.51.0-dev.N), once known; until then a host must
+   update core before stack.
+7. The check costs one `anfs.version` per client (it runs each tool's `--version`); a cheaper
+   `rpc.version` (the version alone) could replace it if a short-lived client notices.
