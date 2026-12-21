@@ -141,3 +141,13 @@ own, released as a part of anfs); how the gem finds plugins from installed packa
 running from any install location, rec 8).
 
 **Decided:** (the person, 2026-12-21) the `anfs-ui` gem lives in its own repo.
+
+**Decided:** (the person, 2026-12-21) Homebrew is the install path on macOS and Linux alike, and the
+consistency comes from it: the tap's formulae declare their dependencies (`depends_on
+"nats-server"`, not core's pinned NATS binaries); the .deb is deferred entirely, built or not,
+until later.
+
+The person's lean, not decided (2026-12-21): ppm goes back to being the person's own package
+manager, the one built before anfs, in its own repo; anfs is one of its packages, installed through
+the tap, and anyone may use ppm the same way. Outline in the conversation of 2026-12-21; to be
+settled before the split moves ppm.

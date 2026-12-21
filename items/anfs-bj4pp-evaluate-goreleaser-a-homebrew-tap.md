@@ -158,3 +158,5 @@ What anfs is before it is packaged (the boundary this waits on): [anfs-vlxf0](an
 **Decided:** (the person, 2026-12-21) the .deb is planned, not hosted: the release slice may build
 it (going through the motions), but nothing is published to an apt repository or any package host
 until anfs's own deployment tool is ready.
+
+**Decided:** (the person, 2026-12-21) the .deb is deferred entirely, not built in the release slice; Homebrew is the path on Linux too (anfs-vlxf0).
