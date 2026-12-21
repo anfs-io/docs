@@ -31,5 +31,4 @@ step once the dust settles: this Mac runs the tap as production, as Sapphire doe
 moves into a Debian VM on this Mac; test VMs run as siblings on this Mac, started from it (an M1
 Pro: no nested virtualization; the Mac travels and must hold everything needed); node2 is for
 cluster testing. The docs store is shared from the Mac into the dev VM, one copy for both.
-Open: signing and pushing from the dev VM without a prompt every few minutes (see the item filed
-for it).
+Open: signing and pushing from the dev VM without a prompt every few minutes (anfs-5sio4).
