@@ -559,3 +559,91 @@ branch for a pre-release or `--dev`. A machine following main (this Mac) is a `-
 `brew upgrade anfs-io/tap/anfs` then `anfs src set-ref core v<new>` moves both; a later step can
 make `anfs src update` follow the formula's version by itself.
 
+
+### Progress: extensions in their own folder (Claude, 2026-12-21)
+
+On core main: 32c83e3 (the package root), 6ab1efa (a file another program reads, and what apt
+pulled in, both found by the VM), 987d907 (anfs.env's documented default is the home). ppm keeps
+its name and is the engine; its root is a parameter, `ANFS_PACKAGE_ROOT` (lib/anfs/paths.sh;
+AGENTS.md "The package root"). `anfs setup` on a new machine writes
+`ANFS_PACKAGE_ROOT=~/.local/share/anfs/extensions` into anfs.local.env before it installs core's
+base; on a machine whose packages are already in the home it keeps the old layout, and says so.
+Unset (this Mac) is the home, as before.
+
+Tests (each file alone, temp HOME, XDG inside, PCM_* unset, `ANFS_TEST_UNSET=CLAUDE`): the new
+`packages/ppm/tests/root.bats` 8/8; every ppm file but e2e; anfs's setup, setup-repo-layer,
+setup-user-alias, system, xdg, stacks, shell, conf, config, settings, hooks, service, listener,
+onboard, rpc, rpc-declared, pins, tool, bash, work, sources, isolation, anfs-work, shell-lib,
+shell-events, cd, upgrade-leftovers, pcm-local-env, runner, callbacks, src-update, install-brew,
+src-rename, src-show, affected, skill, report, manifest, link, files; anfsd's bus, inbox, agents,
+anfsd; nats; dvm bus; pcm toolkit, packages, up, machine, sources; podman; psm and wsm; stack's
+chorus claude/hooks/brief/check, claude settings/hook, zsh, bash, herdr install, obsidian
+install, ruby default-gems, node-exporter, fnox wraps, oh-my-zsh, bitwarden (against this core).
+Failing, as on main: settings 1/4/5, onboard 3, upgrade-leftovers 4/5, pcm-local-env 5, runner
+7, config 17 (also fails on main here), work 13 (also on main). Layering clean, no new allow
+lines.
+
+The VM (extroot-deb/deb under ~/scratch/extroot-deb, Debian 13 arm64, fresh disk, left running;
+tap from the branch by ~/scratch/extroot-tools/mktap; logs install.log, proof.log there):
+`install.sh --tap /tap --sources /src` exit 0, `anfs setup` saying `packages root
+~/.local/share/anfs/extensions`; no `~/.local/bin` at all; node, dsm, wsm, psm from a new shell.
+`anfs package install core/pcm` without a terminal: "Software to install first: apt: podman
+podman-compose uidmap passt dbus-user-session nftables aardvark-dns / brew:
+dmno-dev/tap/varlock", exit 77, nothing installed; with `-y`: installed, its files only in the
+folder (and `~/.config/containers/containers.conf.d/50-anfs.conf`, a link to the folder's, where
+podman reads it: a container resolves host.containers.internal to 169.254.1.3); `pcm --version`
+0.51.0-dev.2 from a new shell; `anfs package list`, `show`. `anfs package remove core/pcm`
+without a terminal lists what goes ("And what only they brought: core/podman core/varlock",
+the apt packages, "and 43 it installed with them", the brew formula), exit 77; with `-y`: the
+folder's `find` and dpkg's installed list as before; the home's `find` as before but podman's
+own `~/.local/share/containers` (its storage, from the container run: DATA, never removed).
+
+This Mac (not migrated): rehearsed in a temp HOME (core installed the old way, then
+~/scratch/extroot-tools/switch-root.sh; ~/scratch/extroot-tools/rehearse-switch.sh,
+rehearse-2.txt). After the merge, new zsh and bash login shells: `anfs --version` and `ppm
+--version` 0.51.0-dev.2, `dsm list`, `wsm ls`, completion (anfs, ppm, dsm, wsm), `anfs bus
+status` (all ok but `link sapphire`, down before this), `chorus brief`, `ppm ls` (59 packages, in
+the home), `anfs config get ANFS_PACKAGE_ROOT` = the home; `chorus check` and `dsm lint` as
+before.
+
+#### Proposal: the package root's layout (Claude)
+
+None decided. Taken as the plain reading:
+
+1. The folder is laid out like a home (`<root>/.local/bin`, `.local/lib`, `.config`), so a
+   package needs no change and the lookups are one rule (home first, then the root). Shipped
+   config is `<root>/.config/<tool>/<tool>.env`; the person's `<tool>.local.env` stays in
+   `~/.config/<tool>` (anfs config set writes there).
+2. The records are the root's (`<root>/.local/state/ppm`), so the folder is whole: delete it and
+   nothing claims to be installed.
+3. The bin reaches PATH through `anfs shell init` (after `~/.local/bin`, so yours wins) and the
+   services' units (`anfs_service_path`: the rpc listener, nats, anfsd).
+4. A file another program reads at a fixed place in the home (`PPM_HOME_PLACES`: ssh's
+   config.d, podman's containers.conf.d, mise's conf.d, systemd's and launchd's) is linked from
+   the home to the root's copy and recorded (`home:`). The alternative, a `home: true` on the
+   package.yml entry, is more explicit but changes the format wsm shares.
+5. Under a root a remove also takes what only it brought (a dependency nobody else asks for),
+   and the distro's packages its install pulled in, each only when removing it takes nothing
+   else. Units a hook enabled and `/etc/subuid` are the hook's to undo, as before.
+6. The system stack no longer installs pcm, podman or varlock: `anfs package install core/pcm`.
+7. The person's layer (`anfs setup --repo`) installs into the home (its own run with the root
+   set to `~`) until rjm; `ppm file` is refused under a root (64).
+8. Follow-up for stack: hooks that write `$HOME/.local/bin` should use `$BIN_DIR` (ppm sets it to
+   the root's bin); stack/claude's hook and chorus fall back to `~/.local/bin/{wsm,dsm}` after
+   PATH, which is fine.
+9. The stack plan's own software step (`anfs install core/system`) still installs without the
+   new ask: `anfs setup` is the consent there.
+
+#### Proposal: this Mac's switch-over (Claude)
+
+None decided; for the person to run when it suits (core's layers only; stack's after the stack
+sweep in 8, since stack/claude's settings name `~/.local/lib/wsm.d/claude/hook`):
+
+1. `bash ~/scratch/extroot-tools/rehearse-switch.sh` (a temp HOME, nothing of yours touched).
+2. `bash ~/scratch/extroot-tools/switch-root.sh -n`, then without `-n`: for each `core/*`, the
+   home's links go, it is installed under `~/.local/share/anfs/extensions` with `-c -s` (no hook,
+   no software), its record keeps who asked and what software it brought; then
+   `ANFS_PACKAGE_ROOT=~/.local/share/anfs/extensions` is written and core/anfs, core/nats and
+   core/anfsd are installed again there (`-r`: the units' PATH and pinned binaries; the bus
+   restarts).
+3. A new shell: `anfs --version`, `ppm ls`, `anfs bus status`, `chorus brief`.
