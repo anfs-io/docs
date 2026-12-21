@@ -457,3 +457,11 @@ Proposed (Claude), for the person to confirm or change:
    update core before stack.
 7. The check costs one `anfs.version` per client (it runs each tool's `--version`); a cheaper
    `rpc.version` (the version alone) could replace it if a short-lived client notices.
+
+**Decided:** (the person, 2026-12-21) what makes the SDK stable: (1) read commands declare their
+results' fields and the SDK returns typed objects, with a drift test on the keys, done after the
+split's core changes land (anfs-vlxf0); (2) every method is marked `stable` or `experimental` in
+the schema, all experimental to start, promoted as they settle; (3) the SDK covers exactly the
+`anfs` formula's tools, extensions reached through `client.call` (add-on gems later, from the same
+generator); (4) `anfs.run` is removed now; (5) before 1.0 a stable method may break only with a
+release note, semver from 1.0.
