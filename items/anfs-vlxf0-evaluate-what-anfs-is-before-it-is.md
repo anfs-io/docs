@@ -382,3 +382,17 @@ Proposals (Claude, 2026-12-21), none decided:
    defaults (HOMEBREW_NO_AUTO_UPDATE) or system list for ppm; ppm.env could carry them.
 3. ppm's installer writes anfs's source list through the library (no `ppm src`); after it, a
    machine without anfs edits user.yml or installs anfs.
+
+**Decided:** (the person, 2026-12-21) ppm is part of anfs core again, as its package installer,
+taking its root as a parameter; this replaces the anfs-lib decision, and anfs-lib is dropped.
+1. Extensions (pcm, pmm, cim, chorus, tsm, the agent harness packages) ship as packages from an
+   anfs-io source and install with `anfs package ...` (the verb stays, for now), not as formulae;
+   the `anfs-<tool>` and `anfs-agents` formulae are dropped.
+2. Extensions follow the best practice of Homebrew tools with plugins (gh extensions, krew, asdf
+   and mise plugins): confined to one anfs-owned folder with one bin on PATH, never linked into
+   the rest of HOME; Homebrew dependencies shown before they are installed; list, show and a
+   remove that removes everything.
+3. The person's own packages (nvim, tmux, the shells, the helpers) move out of stack into a repo
+   of the person's; nobody who does not use ppm for their dotfiles meets them.
+4. The shell loader lives in core's library, taking the root as a parameter; anfs, ppm and the
+   person's dotfiles use it.
