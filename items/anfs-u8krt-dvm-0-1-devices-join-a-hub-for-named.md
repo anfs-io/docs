@@ -20,7 +20,7 @@ hrm's (anfs-ox8dn). From the integration tiers (anfs-pz4sy) and the JumpCloud ev
 
 1. A device is `devices/<name>/device.yml`, one folder per definition as the standard has it
    (anfs-tq2dn).
-2. The commands are `anfs device invite|join|approve|revoke`: `anfs <resource> <verb>`, with dvm
+2. The commands are `anfs device list|show|invite|join|approve|revoke`: `anfs <resource> <verb>`, with dvm
    doing the work underneath.
 3. **Identity on the device, spaces on each join.** The device holds what it is (owner, OS, its
    Tailscale node, its SSH host key fingerprint, its bus public key); each of its `joins:` names
@@ -79,9 +79,8 @@ Core: dvm, the records, the events, the nats changes (nkey users, space permissi
 the recorder's space filter (runtime). Stack: tsm's adapter for the tailnet steps (node facts,
 approval, removal). Core names no provider.
 
-## Open, not decided
+## Deferred
 
-1. anfs-6kaf3's recommendations: the field list beyond the sketch, posture checks failing as
-   a warning first or a refusal from the start (Claude: a refusal), the first checks, what gates
-   what, the never-list.
-2. Offboarding across hrm and dvm (`anfs leave`, dvm reacting to `person.revoked`, or both).
+**Decided:** (the person, 2026-12-21) deferred past 0.1: anfs-6kaf3's recommendations (fields beyond
+the sketch, posture's failure mode, the first checks, what gates what, the never-list), and
+offboarding across hrm and dvm. 0.1 is dvm up and running.
