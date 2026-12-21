@@ -5,6 +5,7 @@ title: "tsm moves to core as an optional extension, with Headscale as a second c
 kind: plan
 state: draft
 unit: tsm
+needs: person
 created: 2026-12-21
 generated: {by: claude-code, at: "2026-12-21T21:42:43+08:00"}
 ---
