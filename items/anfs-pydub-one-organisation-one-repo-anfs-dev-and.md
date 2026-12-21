@@ -86,3 +86,8 @@ renamed or deleted owner's name can be claimed by someone else, and the old redi
 a source may record the owner's numeric id to notice (anfs-w3tnj's stable id). Another forge's
 owner of the same name is a different organisation: GitHub is the default, another forge is named
 (`anfs src add gitlab.com/<org>`), and its source name carries the forge only when it would clash.
+
+**Decided:** the person, 2026-12-22: the organisation's repo is named `.anfs` (`<org>/.anfs`), the
+convention. `anfs src add <org>` is a shortcut; a URL (any forge, any repo name) and the local
+name can always be given instead (`--as`). The case already here: Roteoh's organisation on GitHub
+is `maxcole`, so its record is `maxcole/.anfs`, and its source may be named `roteoh` with `--as`.
