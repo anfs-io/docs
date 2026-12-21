@@ -77,6 +77,7 @@ and 04. 01 only writes the log and reads it, in the format 02 ships as is.
 - [anfs-umsto](../items/anfs-umsto-harness-sign-in-detect-an-expiring.md) plan, draft: Harness sign-in: detect an expiring Claude Code login, sign in from the ui without a terminal
 - [anfs-xqfz8](../items/anfs-xqfz8-release-anfsd-v0-10-0-and-move-core.md) task, draft: Release anfsd v0.10.0 and move core/anfsd's pin; then anfs-dev's notify: person rules
 - [anfs-zzmqe](../items/anfs-zzmqe-a-second-human-co-creates-consultant-by.md) plan, draft: A second human co-creates: consultant by default, employee and trusted as presets
+- [anfs-3ykjw](../items/anfs-3ykjw-the-human-seam-an-agent-native.md) idea, draft: The human seam: an agent-native department working with departments still at human speed
 - [anfs-0xhf](../items/anfs-0xhf-stack-go.md) plan, done: Log: agents/00-stack-go
 - [anfs-fg1v](../items/anfs-fg1v-events.md) plan, done: events: space ids, the log, `events ls`, and the report's events
 - [anfs-syxu](../items/anfs-syxu-bus.md) plan, done: the bus: core/nats, the shipper, `anfs bus`
