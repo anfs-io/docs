@@ -225,3 +225,9 @@ and the API's two sockets; `anfs bus status` is all ok. Found:
    rest) through the `anfs` on PATH, so ppm needs anfs installed. If ppm becomes the person's own
    tool independent of anfs (the lean), what it uses from core must move with it or stay a
    declared dependency. Its README still describes `~/.local/lib/anfs` as its link.
+
+**Decided:** (the person, 2026-12-21) one tap, anfs-io's, offers everything: the `anfs` product,
+`anfs-ui`, ppm, and the machine family (pcm, pmm, cim, pdm, tsm and the rest), each its own formula
+carrying its code and its ui plugin (into the plugin path). ppm stays in anfs-io's tap and depends
+on anfs. Open: the formulae's names (homebrew-core already has `pdm`, Python's package manager,
+whose command is also `pdm`).
