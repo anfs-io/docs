@@ -262,3 +262,18 @@ Claude's notes:
   `anfs-io: {repos: {core: {priority: 100, ref: main}, stack: {priority: 200}}}`,
   `rjayroach: {priority: 900}` (the org's priority is its repos' default), `cnfs-io: {}`.
 - Written by `anfs src` (add, remove, set-ref, a priority command); never linked from a repo.
+
+**Decided:** the person, 2026-12-22: the machine's file is `~/.config/anfs/sources.yml` (it
+replaces `user.yml`, `system.yml` and the priorities file), beside the `~/.config/anfs/sources/`
+directory where each organisation's `.anfs` links its declaration (`<org>.yml`). The tool ships
+`sources.yml` declaring anfs-io with core and stack, no `.anfs`. A developer adds `.anfs` to
+anfs-io's entry on their machine; its declaration is then merged in, and repos added to it (in
+the `.anfs` repo's own file) reach every developer. The machine's file overrides and sets
+priorities and refs. Apt's layout: `sources.list` and `sources.list.d/`.
+
+Claude's refinement (not decided): a file the tool ships and the person edits conflicts at the
+next upgrade (dpkg's conffile problem). So the tool's default (anfs-io: core, stack) is read from
+the installed tool itself, read-only, as the lowest layer; `~/.config/anfs/sources.yml` starts
+empty and holds only this machine's additions and overrides. Merge order, lowest first: the tool's
+default, the organisations' declarations (`sources/<org>.yml`), the machine's `sources.yml`. A new
+release can then change the toolkit's list without touching anyone's file.
