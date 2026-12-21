@@ -3,9 +3,10 @@ type: item
 id: anfs-1whd
 title: "vsm's 'no plugin for type' doesn't name the package to install"
 kind: bug
-state: ready
+state: done
 unit: vsm
 created: 2026-12-15
+closed: 2026-12-22
 generated: {by: claude-code, at: "2026-12-15T20:46:22+08:00"}
 ---
 
@@ -29,3 +30,9 @@ Also seen there: after the plugin was installed and vsm wrote `imports.d/vsm.tom
 `import =` list) is written at shell start and predated the file. vsm, after writing a providers
 file, should regenerate that list (stack/fnox's generator, callable outside a shell start) or
 say "open a new shell".
+
+## Log
+
+### 2026-12-22
+
+- state: ready → done (claude-code): stack e9f9cc5 (vsm 0.9.3): names ppm install <package>; plugins/providers/status.bats 26/26; fnox regenerate left: anfs-qxvzc
