@@ -129,3 +129,13 @@ optional layer). Omakub is not in anfs-5s1n; one line in the research.
 ### Sources
 
 In [the research](anfs-vlxf0-evaluate-what-anfs-is-before-it-is.research.md), all read 2026-12-21.
+
+**Decided:** (the person, 2026-12-21) the boundary has three parts: the product (anfs itself), the
+machine family that consumes it, and content.
+
+**Decided:** (the person, 2026-12-21) the ui becomes the `anfs-ui` gem, with a formula in the tap
+built from it; it reaches the tools through the Ruby SDK (the `exec:` pipe to `anfs rpc` on a
+host) and runs as a user service. pcm is then no longer part of the product: it joins the machine
+family, beside pmm. Open: a container image from the gem for servers; the gem's repo (Claude: its
+own, released as a part of anfs); how the gem finds plugins from installed packages (with core
+running from any install location, rec 8).
