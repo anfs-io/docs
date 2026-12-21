@@ -124,3 +124,5 @@ device until gap 1-4 close.
 
 Proposed for anfs-pu32: "follow Fleet's Tailscale posture integration: on a plan below
 Enterprise, it would be our posture source without MDM".
+
+Added (2026-12-21): dvm 0.1 is planned in anfs-u8krt (invite, join, approve; spaces per join; git and public keys only).
