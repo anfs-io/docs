@@ -5,6 +5,7 @@ title: "Automation never acts as the person: an app per organisation, trusted pu
 kind: plan
 state: draft
 unit: setup
+needs: person
 created: 2026-12-21
 generated: {by: claude-code, at: "2026-12-21T11:18:27+08:00"}
 ---
