@@ -1,7 +1,7 @@
 ---
 type: item
 id: anfs-7lsd
-title: "stack/ssh puts its Include line first in ~/.ssh/config"
+title: "stack/ssh appends its Include line to ~/.ssh/config; it must come first"
 kind: bug
 state: ready
 unit: ppm
@@ -9,8 +9,17 @@ created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T16:49:50+08:00"}
 ---
 
-# stack/ssh puts its Include line first in ~/.ssh/config
+# stack/ssh appends its Include line to ~/.ssh/config; it must come first
 
 ## Spec
 
 From the ponytail audit, anfs-gvlp (anfs-gvlp-run-the-ponytail-audit-skill-on-core.audit-stack.md, finding stack 1; filed by the person's go, 2026-12-17). Priority P1. Read the finding in that attachment first.
+
+## Why (from the finding)
+
+The line `Include config.d/*.conf` is how cim's `05-cim.conf`, pmm's `05-pmm.conf` and
+1password's `99-op.conf` are read. Appended, it lands inside a config's last `Host` block, so ssh
+reads config.d only for that host and the others silently do nothing; and ssh keeps the first
+value it reads, so earlier `Host *` lines beat config.d. Fix: prepend the line when it is missing;
+`tests/include.bats` asserts it is first (today it asserts the broken case). Removal already takes
+it wherever it is.
