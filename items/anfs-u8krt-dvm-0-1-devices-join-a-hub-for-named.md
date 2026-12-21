@@ -223,10 +223,10 @@ skill, runtime's README and CHANGELOG).
     events": the `@<subject>` trick turned it into a write into any space.
 15. Superseded by proposal 12's close: devices render `js_ack_fc_v2` (proposal 21) and the hub
     imports `$JS.FC.<device>.>` from each device's account; no flow-control permission is left.
-    Before: the flow-control replies were granted as `$JS.FC.ANFS.JS_SRC_*.*` (v1, today's form, names no
-    device: a device may receive other devices' empty flow-control replies) and `$JS.FC.<d>.>`
-    (v2). Narrowing v1 needs `js_ack_fc_v2` on every device, which changes every local
-    consumer's ack subjects there (the ui's nats-pure, the reader's permissions): left as is.
+    Before: the flow-control replies were granted as `$JS.FC.ANFS.JS_SRC_*.*` (v1, then the
+    form, naming no device: a device might receive other devices' empty flow-control replies)
+    and `$JS.FC.<d>.>` (v2). Narrowing v1 needed `js_ack_fc_v2` on every device, which changes
+    every local consumer's ack subjects there (the ui's nats-pure, the reader's permissions).
 16. Versions: nats, anfsd and dvm at 0.51.0-dev.1, the form vrm bump gives; anfsd needs the
     next lockstep release with runtime 89bff5c (both ends) before any device joins.
 17. This item is written on the docs store's main with `git commit --only`; `dsm lint` is clean
@@ -330,9 +330,9 @@ config; they rejoin with their own keys after the next anfsd release. Proposal 1
    JetStream store from `jetstream/$G` to `jetstream/HOST`, with NATS stopped and restarted**
    (the install or `anfs bus reload nats` does it; streams and consumers kept; anfsd and the ui
    reconnect). Check after: `anfs bus status` (jetstream: `ANFS` with its messages) and `ls
-   ~/.local/state/nats/jetstream` (`HOST` only). If it says streams are in both, stop and ask. Until mbp2 re-renders, the live bus is
-   as it was: the change takes effect on a host only at its next `anfs bus reload nats` or
-   `restart nats`.
+   ~/.local/state/nats/jetstream` (`HOST` only). If it says streams are in both, stop and ask.
+   Until mbp2 re-renders, the live bus is as it was: the change takes effect on a host only at
+   its next `anfs bus reload nats` or `restart nats`.
 1. **Clear the old leaf state, once per host** (the one step; mbp2 and each of Sapphire, node2,
    bp1, after the release is installed there):
    `sed -i.bak -E '/^ANFS_NATS_(LEAVES|LEAF_URL|HUB_NAME|JOINS)=/d' ~/.config/nats/nats.local.env && anfs bus reload nats`
