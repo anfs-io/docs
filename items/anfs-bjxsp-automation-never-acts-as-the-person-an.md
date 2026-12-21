@@ -35,3 +35,57 @@ Open: which jobs need an app first and with what rights (hrm's invite, vrm's tag
 pull requests); where an app's private key lives (the secrets store, per organisation).
 
 Signing, provenance and the tap under these rules: [anfs-bj4pp](anfs-bj4pp-evaluate-goreleaser-a-homebrew-tap.md) (cosign keyless, no Apple keys in CI).
+
+## Proposal: a standard app per organisation, declared in `<org>/.anfs` (Claude, 2026-12-22)
+
+The person, 2026-12-22: review the app's purpose and how far it extends, now that every
+organisation has a `.anfs` repo (anfs-pydub); standardize it so access is clean and crisp. Nothing
+below is decided. GitHub facts to verify against GitHub's docs before building are marked (v).
+
+**Purpose.** One identity per organisation for everything automated (agents' pushes and pulls,
+vrm's tags and the tap, hrm's invites, the portal's pull requests), so nothing acts as the person,
+every automated action is the app's bot, and access is granted and revoked in one place.
+
+**What a GitHub App gives** (v):
+- installation tokens that last an hour, minted from the app's private key, and narrowed per
+  request to named repos and a subset of the app's permissions: one app, a narrow token per job;
+- commits made through the API by an app are signed by GitHub (Verified), with no key of ours;
+- an app can be a bypass actor on a ruleset (vrm's bump commit to a protected main) while people
+  still go through review;
+- the manifest flow: an app is created from a JSON manifest (name, permissions, events, webhook)
+  with one click by an org owner, and GitHub returns its id and private key to us. Terraform's
+  GitHub provider cannot create apps, but can manage which repos an installation covers (v).
+
+**The standard:**
+1. `<org>/.anfs` holds `github/app.yml`: the manifest (name `<org>-anfs`, no webhook at first,
+   permissions as the union of the jobs below). The same file in every organisation; only the
+   name and the job list differ.
+2. Jobs are declared beside it (`github/jobs.yml`): each a name, the repos it touches and the
+   permissions it may ask for (`push: contents write`, `release: contents write + bypass`,
+   `invite: members write`, `portal: pull_requests write`). A token is minted only for a declared
+   job, never wider: the crisp part.
+3. One command creates the app from the manifest (opens the browser for the owner's click, stores
+   the returned key) and one mints tokens (`... token <job>`), printing nothing secret to logs. A
+   git credential helper hands git the token, so automation pushes over https with no SSH agent
+   and no prompt (which also answers anfs-5sio4 for agents and the dev VM).
+4. The private key lives in the organisation's secrets store (fnox now, OpenBao later), read only
+   by the minting command; agents see only hour-long tokens.
+5. Which repos the installation covers, the rulesets and teams are a blueprint in `.anfs` (the
+   GitHub provider), so the organisation's GitHub setup is code like the rest of it.
+6. Private apps, one per organisation, not one public anfs app installed everywhere: a public app
+   would put every organisation's access behind anfs-io's key.
+
+**How it extends:** other forges get the same contract (a job, a narrow short-lived credential):
+GitLab's group access tokens or project bots, Gitea's tokens. Layering: core defines the contract
+(jobs, a credential helper, a secrets command as tsm's `TSM_SECRETS_CMD`); the GitHub adapter is
+stack's or core's (question 4).
+
+Questions:
+1. One app per organisation with jobs (above), or an app per job (release, agents, portal) so a
+   leaked key reaches less? Recommended: one app with jobs, a second app only for the portal,
+   which acts for people.
+2. Agents' identity: all agents act as the one bot, told apart by commit trailers and logs, or a
+   job per agent kind (dispatch, release)? Recommended: per job, trailers for the agent.
+3. Remotes for automation move to https with the credential helper, while the person keeps SSH?
+4. Core or stack for the GitHub adapter (core already defaults `anfs src add <owner>` to GitHub)?
+5. Which organisation first? Recommended: anfs-io, with vrm's release job (the tap push).
