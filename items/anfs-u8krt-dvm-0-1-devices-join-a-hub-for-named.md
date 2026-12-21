@@ -19,7 +19,7 @@ hrm's (anfs-ox8dn). From the integration tiers (anfs-pz4sy) and the JumpCloud ev
 
 **Decided:** (the person, 2026-12-21)
 
-1. A device is `devices/<name>/device.yml`, one folder per definition as the standard has it
+1. A device is `devices/<name>/device.yml`, one folder per resource as the standard has it
    (anfs-tq2dn).
 2. The commands are `anfs device list|show|invite|join|approve|revoke`: `anfs <resource> <verb>`, with dvm
    doing the work underneath.
@@ -91,7 +91,7 @@ offboarding across hrm and dvm. 0.1 is dvm up and running.
 Core 4a32529, runtime 39306e2, stack 68d7738 (all on main, not pushed).
 
 - **core/dvm 0.50.0** (lockstep): `anfs device list|show|invite|join|approve|revoke`, `dvm lint`,
-  `dvm help tailnet`; the definition type `devices/`; the `dvm` skill; README; AGENTS.md "dvm:
+  `dvm help tailnet`; the resource type `devices/`; the `dvm` skill; README; AGENTS.md "dvm:
   devices" and the bus section's joins paragraph; docs/concepts and reference rows.
 - **core/nats**: `bus.sh` renders from `dvm __bus`: a device with an active join is an nkey user
   (leaf connections only) whose permissions are its joins' spaces and the recorder's consumers of

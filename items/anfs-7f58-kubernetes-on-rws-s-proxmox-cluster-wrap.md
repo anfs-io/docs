@@ -11,4 +11,4 @@ generated: {by: claude-code, at: "2026-12-17T11:11:49+08:00"}
 
 # Kubernetes on RWS's Proxmox cluster: wrap it (as anfs does) or use Helm and kubectl as they are
 
-The person, 2026-12-17, **later in the backlog, not now**: once RWS runs its Proxmox cluster we will want Kubernetes on it. Open: do we wrap it the way anfs wraps tools (a stack package, cim/ctm layers, pcm-like definitions), or use Helm charts and kubectl as they are, since a wrapper may be "just ceremony"? Decide when RWS's cluster is up; depends on cim (anfs-bb2n, notes/cim-eval.md), ctm (anfs-4wig), the Proxmox provider (anfs-cajq).
+The person, 2026-12-17, **later in the backlog, not now**: once RWS runs its Proxmox cluster we will want Kubernetes on it. Open: do we wrap it the way anfs wraps tools (a stack package, cim/ctm layers, pcm-like resources), or use Helm charts and kubectl as they are, since a wrapper may be "just ceremony"? Decide when RWS's cluster is up; depends on cim (anfs-bb2n, notes/cim-eval.md), ctm (anfs-4wig), the Proxmox provider (anfs-cajq).

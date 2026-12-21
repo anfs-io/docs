@@ -100,7 +100,7 @@ The research, with sources, tables and the design in full:
 Later: unprivileged containers, a storage per tenant with a hard quota, EVPN with a VRF per
 tenant, backups per tenant (PBS namespaces, *unsure*), tenants' own logins, Kubernetes
 ([anfs-7f58](anfs-7f58-kubernetes-on-rws-s-proxmox-cluster-wrap.md)), the kinds moved to
-`resources/` ([anfs-mnbg](anfs-mnbg-catalog-vocabulary-e-the-resources-kind.md)).
+`blueprints/` ([anfs-mnbg](anfs-mnbg-catalog-vocabulary-e-the-resources-kind.md)).
 
 Was needed from the person: the numbered recommendations (answered below, 2026-12-17). "Yes to all" is a valid answer.
 

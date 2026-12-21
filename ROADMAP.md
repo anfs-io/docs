@@ -10,7 +10,7 @@ from you first, and what is still undecided. Update the Status column as steps f
 
 The direction in one paragraph: `pmm` owns machines and their images (pim goes away), `pcm` gets
 the same commands, the toolkit gets one API so apps ship as containers, a deploy tool puts
-images on targets, and hardware installs from the same image definitions.
+images on targets, and hardware installs from the same image resources.
 
 ## The checklist
 
@@ -417,8 +417,8 @@ Moved ahead of the rest of stacks and setup (2026-10-21).
 - Packer is not used. pim's mechanism stays; it measured 151 s for Debian on Apple silicon.
 - `pmm image` is the reference API; `pcm image` follows it. One list (no `builds`), `test` not
   `verify`, `export` not `publish`, `prune` not `clean`.
-- `run <image>` is ad hoc, `up <machine>` is from a definition. `create` is gone
-  (`run --no-start`). No command writes a machine or network definition.
+- `run <image>` is ad hoc, `up <machine>` is from a resource. `create` is gone
+  (`run --no-start`). No command writes a machine or network resource.
 - A machine made by `run` is recorded with its disk in `$PMM_DATA_HOME`, never in `~/.config`.
 - A tool owns one top-level directory of a source: networks and images are under `machines/`.
   `containers/images/` is reserved, not used.

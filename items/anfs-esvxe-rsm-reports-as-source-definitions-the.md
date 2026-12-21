@@ -1,19 +1,19 @@
 ---
 type: item
 id: anfs-esvxe
-title: "rsm: reports as source definitions, the reconcile process, scores and a judge, in core"
+title: "rsm: reports as source resources, the reconcile process, scores and a judge, in core"
 kind: plan
 state: draft
 unit: report
 created: 2026-12-21
 generated: {by: claude-code, at: "2026-12-21T05:29:35+08:00"}
 ---
-# rsm: reports as source definitions, the reconcile process, scores and a judge, in core
+# rsm: reports as source resources, the reconcile process, scores and a judge, in core
 
 The person and Claude, 2026-12-20 to 21. Reports leave chorus for a new core tool, **rsm** (report
 suite manager), beside dsm. This plan absorbs anfs-2h75h (reports by space, the process, scores),
 anfs-xhvlj (release notes and docs drift) and anfs-koj0a (the judge); their decisions stand and
-are not repeated here. The definition standard rsm follows is anfs-tq2dn.
+are not repeated here. The resource standard rsm follows is anfs-tq2dn.
 
 ## The boundary
 
@@ -27,29 +27,29 @@ are not repeated here. The definition standard rsm follows is anfs-tq2dn.
 - rsm knows nothing of wsm's layout. It asks dsm for a space's subspaces and their reports
   (`depends: [dsm]`); dsm finds the stores from `space.yml`, as it already does.
 
-## Definitions: `reports/` in a source
+## Resources: `reports/` in a source
 
 **Decided:** (the person, 2026-12-21)
 
-1. A report is a source definition: `reports/<name>/report.md` (Markdown with front matter: the
-   facts it reads, its audience, its checks, its rubric, its prompt), one folder per definition,
+1. A report is a source resource: `reports/<name>/report.md` (Markdown with front matter: the
+   facts it reads, its audience, its checks, its rubric, its prompt), one folder per resource,
    flat. The folder can hold companions: a rubric, examples, the grades that calibrate the judge.
-2. core ships `reports/` with rsm's standard definitions, all generic: none declares or implies a
+2. core ships `reports/` with rsm's standard resources, all generic: none declares or implies a
    role. Expected: `weekly-summary`, `rollup` (a parent space's report over its subspaces'
    reports), `release-notes`, `digest` (for an agent starting work, from anfs-2h75h).
-3. Opinionated or domain definitions (a finance report with cash runway) come from other sources:
+3. Opinionated or domain resources (a finance report with cash runway) come from other sources:
    stack's `reports/`, a library repo, a space's own source. chorus distributes none; it may ship
    a workflow report (the guard report) that reads only what chorus publishes.
-4. Same name in several sources: source priority decides. `from: <name>` extends a definition
+4. Same name in several sources: source priority decides. `from: <name>` extends a resource
    without forking it (pmm's convention). Small differences (schedule, audience, subspaces, extra
-   sections) are parameters of the `reports:` entry, with no definition.
-5. `rsm add <address>` installs one definition from a repo that is not a source, recorded with
+   sections) are parameters of the `reports:` entry, with no resource.
+5. `rsm add <address>` installs one resource from a repo that is not a source, recorded with
    who asked, as psm does for skills (the shared engine, anfs-tq2dn).
-6. An `rsm` skill teaches agents to write, run and review report definitions.
+6. An `rsm` skill teaches agents to write, run and review report resources.
 
 ## A space's reports
 
-- `space.yml`'s `reports:` (rsm's key) names the definitions that run in the space, their schedule,
+- `space.yml`'s `reports:` (rsm's key) names the resources that run in the space, their schedule,
   audience and whether they roll up. The repos a report reads are the space's `repositories` and
   `stores`, narrowed by the entry, never the guard's coverage.
 - **The people of a space** (**Decided:** the person, 2026-12-21). `space.yml`'s `people:` (hrm's
@@ -100,8 +100,8 @@ harness. Scores under `judged:` with the judge, model version and rubric version
 
 chorus's `report` verbs, `chorus timer`, `chorus.yml`'s `report:` and the formats in
 `~/.local/lib/chorus/report/` move to rsm. The hard-coded kinds go: tech and summary become
-generic definitions, direction (written for the CEO against DELIVERABLE.md) becomes a role-free
-definition or an opinionated one outside core. **Decided:** (the person, 2026-12-21) a clean cut, no
+generic resources, direction (written for the CEO against DELIVERABLE.md) becomes a role-free
+resource or an opinionated one outside core. **Decided:** (the person, 2026-12-21) a clean cut, no
 aliases: `chorus report` and `chorus timer` go when rsm lands (no timer is installed on the dev
 Mac and nothing outside chorus calls them). The docs that name them move to rsm: core's
 `docs/guides/chorus.md` (its reports half; its chorus half arguably belongs in stack's docs), dsm's
@@ -109,12 +109,12 @@ FORMAT.md, the chorus skill. cnfs and the other hosts: their migration items say
 
 ## Slices
 
-1. rsm 0.1: the `reports/` definition type in core, `space.yml`'s `reports:`, the facts (ported
+1. rsm 0.1: the `reports/` resource type in core, `space.yml`'s `reports:`, the facts (ported
    from chorus's, with the repos from the space), writing to the store with the front matter, the
    counted scores, `rollup` through dsm; chorus's report verbs removed. Needs anfs-tq2dn's
    engine for slice 2, not for this one.
 2. `from:`, `rsm add` by address, the rsm skill.
-3. Schedules through anfsd's rules; the release-notes definition (the release plan's step 7,
+3. Schedules through anfsd's rules; the release-notes resource (the release plan's step 7,
    anfs-lje1i).
 4. The judge contract and its stack adapters, once anfs-koj0a's recommendations are answered.
 

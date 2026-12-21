@@ -36,9 +36,9 @@ The research, with every candidate, the tables and the sources:
 **Adopt authentik for the tenant console, as a second, separate instance from anything the
 operator uses.** It meets every need with free features, and ctm already owns membership
 (`tenant.yml`), so groups are enough. It also brings forward-auth, LDAP and an official
-Terraform provider, and it is already a pcm definition with bind hooks. **Keycloak is the
+Terraform provider, and it is already a pcm resource with bind hooks. **Keycloak is the
 runner-up**: Organizations, Apache-2.0 and the largest team, but a JVM, no forward-auth and
-nothing in pcm. The definition we have is not production-ready: it pins **2026.5.3, which is out
+nothing in pcm. The resource we have is not production-ready: it pins **2026.5.3, which is out
 of support and predates critical fixes**. 2026.11 also needs a Base URL, and the bind hook can't
 make the confidential client the console needs. Operators stay apart: a public, sign-up-able IdP
 must never be the issuer Proxmox trusts.
@@ -108,7 +108,7 @@ Was needed from the person: the numbered recommendations (answered 2026-12-17). 
 6. **What ctm calls.** REST with a service-account token from Bao: `tenant new` creates the group,
    `member add` adds the user or sends an invitation that carries the tenant, `member rm` and
    `tenant rm` remove, and `verify` compares the group with `tenant.yml`. Static configuration
-   goes in blueprints in the pcm definition, and the Terraform provider is not used for now.
+   goes in authentik blueprints in the pcm resource, and the Terraform provider is not used for now.
    Recommendation: yes.
 7. **MFA and signup policy.** Tenants join by invitation only (no open signup in v1), and TOTP or
    a passkey is required at enrollment. Recommendation: yes.
@@ -138,7 +138,7 @@ registry, Pocket ID's and Keycloak's docs sites, and NVD for Logto and Casdoor.
 - 1: asked what Keycloak is (explained: the fallback only); authentik stands.
 - **2 Production-ready authentik: yes, but OpenBao must not become a dependency of the
   container.** CNFS and LGAT run authentik for testing with no OpenBao. Where a secret comes from
-  is the host's setting, not the definition's: the `.env.schema` declares the `@sensitive`
+  is the host's setting, not the resource's: the `.env.schema` declares the `@sensitive`
   variables; on a dev host they are generated into pcm's `state.env` (as postgres's role
   passwords are) or set in `local.env`; on a site host cim sets them from the vault (fnox, OpenBao
   behind it, anfs-avta). The container names no vault.

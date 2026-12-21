@@ -52,7 +52,7 @@ installs that exist are this Mac and a few Debian hosts that can be rebuilt.
 ## Out of Scope
 
 - Putting an image anywhere but this machine (`deploy` unit).
-- Installing an image definition onto hardware over the network (`metal` unit).
+- Installing an image resource onto hardware over the network (`metal` unit).
 - Root images that start from a distro's cloud qcow2 instead of an ISO install. The installer is
   75% of a build (111 s of 151 s for Debian on Apple silicon); worth a plan of its own once this
   unit lands, since it is a new root type.

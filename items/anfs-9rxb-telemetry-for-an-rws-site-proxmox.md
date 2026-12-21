@@ -95,8 +95,8 @@ operator now, tenant telemetry later as a ctm resource kind; v1's tenant view is
 
 Was needed from the person: answer each (answered 2026-12-17, below) (yes to all is valid).
 
-1. Grow `stack/containers/telemetry` into the site's operator telemetry (one definition, dev
-   defaults kept, a site profile through `local.env` set by cim), rather than a second definition?
+1. Grow `stack/containers/telemetry` into the site's operator telemetry (one resource, dev
+   defaults kept, a site profile through `local.env` set by cim), rather than a second resource?
    Recommendation: yes.
 2. Metrics in VictoriaMetrics single-node (Apache-2.0), over Prometheus 3 or Mimir? Recommendation: yes.
 3. Logs in VictoriaLogs (Apache-2.0), over Loki (AGPL, heavier)? Recommendation: yes.
@@ -108,7 +108,7 @@ Was needed from the person: answer each (answered 2026-12-17, below) (yes to all
    Recommendation: yes.
 6. cim configures each source: the PVE metric server (exists; fix environment and syslog port),
    PVE's notification webhook, TrueNAS's Graphite exporter (cluster layer), Ceph's mgr module
-   (with anfs-7rg7); the telemetry definition only gains receivers? Recommendation: yes.
+   (with anfs-7rg7); the telemetry resource only gains receivers? Recommendation: yes.
 7. Dashboards as files: 1860 and ceph-mixin vendored (Apache-2.0, LGPL); 23855 fetched by
    pinned id at provision time; TrueNAS and Proxmox overview written by us? Recommendation: yes.
 8. Tenant telemetry: **operator only for v1**; tenant telemetry later as a ctm resource kind

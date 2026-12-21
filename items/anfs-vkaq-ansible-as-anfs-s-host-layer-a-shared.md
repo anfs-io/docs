@@ -1,7 +1,7 @@
 ---
 type: item
 id: anfs-vkaq
-title: "anfs's catalog: sources, definitions and kinds, once and for all"
+title: "anfs's catalog: sources, resources and kinds, once and for all"
 needs: 
 kind: plan
 state: draft
@@ -10,7 +10,7 @@ created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T17:17:45+08:00"}
 ---
 
-# anfs's catalog: sources, definitions and kinds, once and for all
+# anfs's catalog: sources, resources and kinds, once and for all
 
 First titled "Ansible as anfs's host layer: a shared collection, a pmm provisioner, cim on top"
 (unit machines): the question of where Ansible roles live opened the vocabulary question, which
@@ -35,6 +35,8 @@ ssh connection); how cim moves its roles into the shared collection; layering (a
 roles over stack's); testing roles (molecule? pmm boxes); what stays a shell step.
 
 ## Decisions
+
+**Decided:** the person, 2026-12-22 ([anfs-l2q6l](anfs-l2q6l-catalog-vocabulary-g-definitions-become.md), the catalog unit's D2): a source provides a catalog of resources; one item is a *resource* (below: *definition*), of a *kind*; the `resources/` kind below is `blueprints/`. The 2026-12-17 text keeps its words.
 
 ### 2026-12-17: the catalog's vocabulary (decided by the person)
 
@@ -108,8 +110,9 @@ later slice is written in the new words):
 | (b) | [anfs-d0jy](anfs-d0jy-catalog-vocabulary-b-ppm-s-declared.md) | ppm | ppm's "declared resources" renamed in code, tests, docs, with the old names read for one release |
 | (c) | [anfs-fxou](anfs-fxou-catalog-vocabulary-c-images-promoted-to.md) | machine-images | `images/` a top-level kind: pmm reads it, core's and stack's images move, `machines/images/` still read for one release |
 | (d) | [anfs-xau0](anfs-xau0-catalog-vocabulary-d-the-roles-kind-pmm.md) | machines | the `roles/` kind, pmm's `.yml` (Ansible) provisioner, cim's roles and playbooks moved into it |
-| (e) | [anfs-mnbg](anfs-mnbg-catalog-vocabulary-e-the-resources-kind.md) | deploy | the `resources/` kind and its tool, design only (reconciled with deploy's `targets/`, `deployments/`) |
-| (f) | [anfs-eo6s](anfs-eo6s-catalog-vocabulary-f-the-ui-s-catalog.md) | cli | anfs's, anfs-dev's and the UI's code say definition (the stack record's `resources:`, `RESOURCE`, the hooks' `meta_resources`); the UI's Catalog page; `anfs catalog ls\|search` |
+| (e) | [anfs-mnbg](anfs-mnbg-catalog-vocabulary-e-the-resources-kind.md) | deploy | the `blueprints/` kind (was `resources/`) and its tool, design only (reconciled with deploy's `targets/`, `deployments/`) |
+| (f) | [anfs-eo6s](anfs-eo6s-catalog-vocabulary-f-the-ui-s-catalog.md) | cli | the UI's Catalog page; `anfs catalog ls\|search` (its first half, code saying definition, dropped by anfs-l2q6l) |
+| (g) | [anfs-l2q6l](anfs-l2q6l-catalog-vocabulary-g-definitions-become.md) | catalog | definition becomes resource, the `resources/` kind `blueprints/`, in every governed repo and this store |
 
 - **anfs-470l** (app-host, Docker Engine by a raw shell step) waits on (d): Docker Engine is
   host-level, so it becomes a role applied at the image's build; the shell step stays until then.

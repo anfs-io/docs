@@ -82,7 +82,7 @@ Point 6 done: core@d884629 (ui 0.26.0).
   `links:`, a block each link goes through). Mermaid shows as its source: the ui draws none.
 - **How it reads them**: compose.yml mounts `~/.local/share/anfs/sources/core/docs` read-only at
   `ANFS_UI_DOCS_DIR` (`/core/docs`), an `x-pcm.allow_mounts` as the bus's and the event log's are
-  (pcm refuses `..` from the definition, and the anfs-sources mount set would mount every source);
+  (pcm refuses `..` from the resource, and the anfs-sources mount set would mount every source);
   so it is offline and the installed version. On the host, the checkout's own `docs/`.
 - **Links**: between documents, the hub's pages; out of `docs/` (a package's README) and each
   page's **On GitHub**, the file at core's origin from the Sources row (`anfs src list`: url and

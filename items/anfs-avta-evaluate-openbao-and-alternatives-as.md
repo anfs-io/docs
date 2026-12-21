@@ -64,7 +64,7 @@ an outage until the person comes.
 1. **Static seal chained to 1Password** (OpenBao's own advice for it): the unseal key lives with
    the person's existing trust → secrets (decision of rec 3).
 2. **Self-initialization** (`initialize` stanza): a fresh Bao configures its audit, mounts and
-   policies on first start, no root token by hand → the pcm definition.
+   policies on first start, no root token by hand → the pcm resource.
 3. **A provider per mount**, like Bitwarden's per collection (`vault_provider`) → the vsm plugin.
 4. **Mint outside tofu**: a token minted by API call never lands in tofu state → ctm (anfs-8om8).
 5. **SOPS/age for break-glass**: a site's fallback state passphrase in git, encrypted → deploy.
@@ -89,7 +89,7 @@ Was needed from the person (2026-12-17: yes to all but 10, below):
 1. **The pick.** OpenBao for machine secrets; 1Password/Bitwarden stay the person's, under vsm.
    Or keep machine secrets in 1Password service accounts (no new service, no audit or minting of
    our own). Recommendation: OpenBao.
-2. **Where it runs.** A pcm container `openbao` (a stack definition) on the site's host beside
+2. **Where it runs.** A pcm container `openbao` (a stack resource) on the site's host beside
    cim: node2 in the lab. Not on the cluster (cim needs its token to build the cluster) and not
    on the NAS. Storage: single-node Raft on local disk, with a daily `raft snapshot` to cim's
    bucket on the NAS. Or PebbleDB (no snapshot command). Recommendation: Raft, local, snapshots
@@ -121,7 +121,7 @@ Was needed from the person (2026-12-17: yes to all but 10, below):
 11. **Audit.** The file audit device on the container's volume, rotated. Shipping events to the
     bus or telemetry comes later. Recommendation: yes.
 12. **The lab start on node2, then slices.** File these as plans in secrets, in order:
-    1. *openbao on node2*: stack/openbao (the `bao` CLI) and the pcm definition (Raft, static
+    1. *openbao on node2*: stack/openbao (the `bao` CLI) and the pcm resource (Raft, static
        seal, self-init: audit, KV v2 `machine`, transit, AppRole, policies for cim and ctm).
        Self-signed TLS. Checks: a reboot of node2 comes back unsealed, and a snapshot restores
        into a fresh container.

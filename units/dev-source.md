@@ -6,7 +6,7 @@ state: idea
 v1_status: "pending"
 ---
 
-core is the first thing every user clones, and its definitions are every user's: `pcm list` shows
+core is the first thing every user clones, and its resources are every user's: `pcm list` shows
 two test boxes, `pmm list` a macOS test machine, `pmm image list` two test images. None of that
 is the toolkit. After this unit core's only container is the one it ships (anfs-ui, `toolkit-api`),
 its images are the base images, and the dev tooling is a source a contributor adds.

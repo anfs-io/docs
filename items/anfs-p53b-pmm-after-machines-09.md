@@ -21,5 +21,5 @@ created: 2026-12-15
 - snapshot.sh does not copy a machine's seed: `mach_seed` writes it again from the recorded
   instance-id at the next up (works; a snapshot could keep it instead);
 - the plain `tests/e2e debian` now runs on the cloud image; `debian-13-netinst`/`fedora-44-netinst`
-  have no real-boot run of their own since the rename (same definitions as before);
+  have no real-boot run of their own since the rename (same resources as before);
 - amd64 cloud images not booted (no amd64 host).

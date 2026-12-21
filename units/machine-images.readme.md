@@ -70,7 +70,7 @@ core/debian-13
 before you change an image and again after. `pmm image cd debian-13` takes you to the
 directory.
 
-The ISO is named by an id. The ids are entries in a source's `isos/isos.yml` (data, not a kind of definition):
+The ISO is named by an id. The ids are entries in a source's `isos/isos.yml` (data, not a kind of resource):
 
 ```
 $ pmm iso list
@@ -386,7 +386,7 @@ $ pmm image remove -y site web debian-13
 ```
 
 `pmm implode -y` removes everything pmm made: machines, builds, and `~/.config/pmm`, which is
-where your `local` definitions and provisioners are. Keep what you want in a source first.
+where your `local` resources and provisioners are. Keep what you want in a source first.
 
 ## What to try that this walk does not
 

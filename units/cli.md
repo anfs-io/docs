@@ -107,7 +107,7 @@ Order now: records (resources/05) lands; `03-help-and-color` (ppm first); `06-ux
 - [anfs-o6te](../items/anfs-o6te-help-rows-one-column-too-wide.md) idea, draft: Help rows one column too wide
 - [anfs-nbk1](../items/anfs-nbk1-actions-that-print-their-own-lines-under.md) idea, draft: Actions that print their own lines under --json
 - [anfs-wkrn](../items/anfs-wkrn-anfs-ui-s-rpc-spec-not-run-for-cli-09.md) idea, draft: anfs-ui's rpc_spec not run for cli/09
-- [anfs-eo6s](../items/anfs-eo6s-catalog-vocabulary-f-the-ui-s-catalog.md) plan, draft: Catalog vocabulary (f): anfs, anfs-dev and the UI say definition; a Catalog page and command
+- [anfs-eo6s](../items/anfs-eo6s-catalog-vocabulary-f-the-ui-s-catalog.md) plan, draft: Catalog vocabulary (f): the catalog as a surface: a Catalog page and anfs catalog ls|search
 - [anfs-djhbn](../items/anfs-djhbn-anfs-log-s-start-line-records-a-secret.md) bug, draft: anfs.log's start line records a secret given as an option
 - [anfs-uu8aj](../items/anfs-uu8aj-tsm-fails-anfs-tool-check-four.md) task, draft: tsm fails anfs tool check: four undocumented settings, serve list wider than 80
 - [anfs-gizn](../items/anfs-gizn-one-shape.md) plan, done: One shape: the same groups, and every list alike

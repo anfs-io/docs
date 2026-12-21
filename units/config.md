@@ -16,7 +16,7 @@ files around.
 
 This unit gives each tool its own settings file, one loader, and a `config` command group in
 every tool (`pcm config set …`, `anfs config list --all`); adds
-`ANFS_WORK=<job>`; moves pcm's per-container settings beside the definitions; and writes the XDG
+`ANFS_WORK=<job>`; moves pcm's per-container settings beside the resources; and writes the XDG
 rule (what goes in CONFIG, STATE, DATA, CACHE, RUNTIME) into core `AGENTS.md`, with an audit of
 every write into a config directory.
 

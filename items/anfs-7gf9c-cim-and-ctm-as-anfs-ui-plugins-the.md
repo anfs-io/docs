@@ -17,7 +17,7 @@ Decided by the person (2026-12-18), replacing anfs-vg36's separate tenant consol
   does): cim's shows the site (hosts, cluster, services, what plan/verify say) and runs its
   plan/apply/verify as jobs; ctm's shows and deploys the one tenant's resources.
 - **The engine is shared, the ui is thin:** both plugins drive ctm and cim (the tofu in
-  `resources/`), never tofu directly; the same path RWS's customer app (cnfs, filed under RWS)
+  `blueprints/`), never tofu directly; the same path RWS's customer app (cnfs, filed under RWS)
   will call through ctm's interface (anfs-y5g4).
 - **Reach, not auth:** localhost and the tailnet only; actions from the tailnet only with
   `ANFS_UI_REMOTE_ACTIONS=1` (the tailnet identity is then the auth). Never outside-facing.

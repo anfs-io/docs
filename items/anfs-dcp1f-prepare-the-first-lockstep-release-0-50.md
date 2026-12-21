@@ -34,18 +34,18 @@ it. Merged to each repo's local main; nothing pushed or tagged.
   `_list_status` uses it: `0.50.0 < 0.51.0-dev.1 < 0.51.0-dev.2 < 0.51.0-dev.10 < 0.51.0`. Tests:
   anfs/tests/version.bats, ppm/tests/list.bats. The pins compare nothing (pins.sh substitutes the
   version and checks the sums), so they need no change.
-- **The hook.** anfs-dev's pre-push bumped a definition's patch, and only an `N.N.N` one
+- **The hook.** anfs-dev's pre-push bumped a resource's patch, and only an `N.N.N` one
   (`meta_due`, `meta_bump_patch`): a `-dev` version would never be bumped (ppm would never see the
   change as newer), and patch bumps after 0.50.0 would make `0.50.1` claim a patch release that
   does not exist, colliding with a real one. Decided: core carries `release.yml` (its version is
   the release's), which marks a repo as lockstep. There, every push that changes anything raises
   `release.yml` to the next pre-release (`0.50.0` -> `0.51.0-dev.1` -> `0.51.0-dev.2`:
-  `meta_next_dev`) and sets every definition the push changed to that same version: one counter
-  for the repo, so a version names the push it came with, monotonic per definition. A
-  `release.yml` raised in the range (a release, set by hand) is kept, and a definition the release
+  `meta_next_dev`) and sets every resource the push changed to that same version: one counter
+  for the repo, so a version names the push it came with, monotonic per resource. A
+  `release.yml` raised in the range (a release, set by hand) is kept, and a resource the release
   manager missed takes its version. A repo without `release.yml` (stack, a person's own) keeps the
   patch bumps, and a `-dev` version there is left alone (hooks.bats, four new tests).
-- Every core definition is 0.50.0 (`package.yml`, `container.yml`, `stack.yml`, `image.yml`; core
+- Every core resource is 0.50.0 (`package.yml`, `container.yml`, `stack.yml`, `image.yml`; core
   has no `machine.yml`); runtime's CHANGELOG has v0.50.0 (v0.7.0-v0.10.0 marked untagged, summed
   up); events is 0.50.0 (1.1.0-1.4.0 its history). "spec 1.3.0/1.4.0" in core and runtime
   comments reads "spec 0.50.0". runtime still vendors events' former 1.3.0 (no severity
@@ -130,5 +130,5 @@ ppm upgrade && anfs install system
 anfs src set-ref core v0.50.0 && anfs src update core && ppm upgrade && pcm down ui && pcm up ui
 ```
 
-Released later: the next release sets `release.yml` and every definition to the new version by
+Released later: the next release sets `release.yml` and every resource to the new version by
 hand in one commit (the hook keeps it), and its tag step is this one.

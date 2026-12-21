@@ -338,7 +338,7 @@ publishes to NATS (or Postgres). Nothing else changes: the envelope is the contr
   `payment.settled` → Rails consumes it.
 - **What anfs provides**: the spec (05) with type namespaces per layer (`io.anfs.*`,
   `io.cnfs.*`, `io.lgat.*`, each owned by its layer), the spool format as a supported way in for
-  any language without a NATS client, the bus, and pcm definitions (e.g. the validator).
+  any language without a NATS client, the bus, and pcm resources (e.g. the validator).
 
 ## Later: roles, members, departments (on the roadmap, not built)
 

@@ -28,7 +28,7 @@ hand-writing keystrokes, and propose how pmm takes it.
     (needle matching, used by SUSE and Fedora to drive installers; heavy), OCR on a QMP
     `screendump`;
   - Packer's own qemu builder's boot_command code (VNC), and anything newer that does the same.
-- **How a definition says it**: an image's `install:` script (steps of "wait for <text or
+- **How a resource says it**: an image's `install:` script (steps of "wait for <text or
   needle>, type <keys>"), a provisioner-like plugin (`$PMM_CONFIG_HOME/installers/<kind>`, as
   provisioners are), so the library is a stack package's and pmm stays bash.
 - **Recording**: whether a sequence can be recorded from a person's run (`pmm up --gui`) rather

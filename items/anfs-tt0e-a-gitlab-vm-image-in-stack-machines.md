@@ -126,11 +126,11 @@ traefik.)
 
 ## What the run must confirm ("if it works")
 
-Settled without running it: the image and tag exist for amd64 and arm64; the definition
+Settled without running it: the image and tag exist for amd64 and arm64; the resource
 validates; the omnibus config is valid Ruby and is GitLab's own constrained profile plus its
 documented external-PostgreSQL and external-Redis settings; GitLab 19.x supports PostgreSQL 17
 and Valkey (GA since 19.0); postgres's bind with `extensions=` was run against a throwaway
-postgres:17-alpine (bash 3.2 and 5); ports clash with no other stack definition. Only the run
+postgres:17-alpine (bash 3.2 and 5); ports clash with no other stack resource. Only the run
 can say:
 
 - It boots healthy under rootless podman with the three bind mounts and no `:U` (omnibus' chown

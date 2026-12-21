@@ -42,7 +42,7 @@ The fourth of the pmm plans (`../units/machines.md`, decided 2026-12-15). Draft;
 ## What it changes
 
 - pmm: a seed per machine, re-made on `reset`? (open), `validate` of `user_data`; the images'
-  definitions; ssh key injection moves from the image build to first boot (so a pushed image is
+  resources; ssh key injection moves from the image build to first boot (so a pushed image is
   generic: 05-push).
 - anfs-dev: the test machine's file, the round trips' assumptions about users and `/src`.
 

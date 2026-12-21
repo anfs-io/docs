@@ -1,7 +1,7 @@
 ---
 type: item
 id: anfs-ewcu3
-title: "pcm: a definition cannot require a pcm version (telemetry 0.8.0 needs pcm 0.18's x-pcm.overrides)"
+title: "pcm: a resource cannot require a pcm version (telemetry 0.8.0 needs pcm 0.18's x-pcm.overrides)"
 kind: task
 state: ready
 unit: pcm
@@ -9,12 +9,12 @@ created: 2026-12-19
 generated: {by: claude-code, at: "2026-12-19T16:18:58+08:00"}
 ---
 
-# pcm: a definition cannot require a pcm version (telemetry 0.8.0 needs pcm 0.18's x-pcm.overrides)
+# pcm: a resource cannot require a pcm version (telemetry 0.8.0 needs pcm 0.18's x-pcm.overrides)
 
 Found doing anfs-v7yph. stack/telemetry 0.8.0 moves Grafana's published port out of compose.yml
 into `grafana-socket.false.yml`, which `x-pcm.overrides` (core/pcm 0.18.0) merges in. A pcm
 older than 0.18 ignores the key: it would start Grafana with no port and no healthcheck, and
-`pcm validate` would not say so. Nothing lets a definition say which pcm it needs: container.yml
+`pcm validate` would not say so. Nothing lets a resource say which pcm it needs: container.yml
 has `depends` (packages, no version) and `requires` (shared services' versions), no floor for pcm
 itself, and a source has no "needs core >= x".
 

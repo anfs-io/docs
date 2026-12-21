@@ -10,7 +10,7 @@ v1_status: "decided 2026-12-12 with the person; the pmm plans (2026-12-15): 06, 
 
 The person used Vagrant a lot: good features, awkward in Ruby; UTM, VirtualBox and the like are
 GUI-first. pmm already has Vagrant's model (images; machines with `image:`, `shares:`, profiles;
-`up down shell exec snapshot reset remove`; networks; qemu and tart) but finds machine definitions
+`up down shell exec snapshot reset remove`; networks; qemu and tart) but finds machine resources
 only in anfs sources (`<source>/machines/<name>/machine.yml`) and `$PMM_MACHINES_HOME`.
 
 The first use: clean machines to try onboarding on (ROADMAP order 4, before setup/06), and the herdr
@@ -71,7 +71,7 @@ then `setup/07`.
 **Decided 2026-12-15 (the person): pmm's machine-size key is `size:`, not `profile:`**, so
 Compose's `profiles:` (a service started only when its profile is asked for) keeps its meaning in
 a `pmm.yml` (not built; an unknown key until then). Built in core 3fc21a7 (pmm 0.7.0): `size:` in
-a machine definition or `pmm.yml` entry, `machine.size` in an image, `pmm run --size`, the files
+a machine resource or `pmm.yml` entry, `machine.size` in an image, `pmm run --size`, the files
 `machines/sizes.yml` in a source and `$PMM_MACHINES_HOME/sizes.yml` (the local origin), `pmm show`'s
 `Size` (`size` in `--json`). A clean break, as 07's: `profile:` and `machine.profile` are validate
 errors naming the new key, a `profiles.yml` is not read (a size only it defines fails validate

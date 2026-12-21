@@ -42,7 +42,7 @@ managers and tailnet settings are content, a person's or an organisation's. The 
 with one correction: ppm is not a leftover, it is how all of the product is installed today (every
 tool sources `$HOME/.local/lib/anfs`, extensions are ppm's links, PATH comes from stack's shell
 package, the ui builds from the checkout). So the first work is not the tap but making core
-relocatable and free of ppm and of stack; the tap then holds about 20 of some 100 definitions. bj4pp's
+relocatable and free of ppm and of stack; the tap then holds about 20 of some 100 resources. bj4pp's
 first slice (runtime on goreleaser, cosign, the anfsd .deb) does not depend on this and can go now.
 
 ### The table
@@ -52,7 +52,7 @@ first slice (runtime on goreleaser, cosign, the anfsd .deb) does not depend on t
 | anfs, wsm, dsm, hrm, dvm, rsm, vrm, psm, iso, lib/anfs | product | ppm links into `~/.local` | formula `anfs`, prefix |
 | nats, anfsd | product | ppm hook fetches pins into `~/.local/share` | nats-server (homebrew-core), formula `anfsd`; services per user |
 | core/ui | product | built from the checkout by pcm | a published image, a vrm part |
-| core's skills, stacks/system, images, isos, docs | product (definitions) | a cloned source | the built-in source, `share/anfs` |
+| core's skills, stacks/system, images, isos, docs | product (resources) | a cloned source | the built-in source, `share/anfs` |
 | pcm (+ podman, varlock) | product for the ui; own product | ppm | in `anfs` (Q3) |
 | chorus, harness adapters, project-eval | extension (stack) | ppm links, hooks into `~/.claude` | stack, opt in; chorus a formula later |
 | ppm, install.sh, stacks' `packages:` | machine, own product | the installer of everything | formula `ppm`, optional, consumes anfs |

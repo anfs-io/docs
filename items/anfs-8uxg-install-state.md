@@ -28,7 +28,7 @@ Read-only review: code at core `7d58e0c`, the trackers on rjayroach's Mac. Line 
 - What a tracker does not say is **why the package is there**: asked for by hand, pulled in as a
   dependency, or brought in by a stack. So ppm has no orphans, no prune, and no guard against
   removing what another package depends on.
-- **Remove is driven by the sources, not by the record.** A package whose definition is gone or
+- **Remove is driven by the sources, not by the record.** A package whose resource is gone or
   renamed cannot be removed (only `implode` can).
 - **Trackers are written non-atomically and with no lock.**
 - **psm's new record is ahead of ppm on intent** (`by:`) and behind on detail (no version, a kind
@@ -162,7 +162,7 @@ There are no tests for:
      installed it. anfs's `before` is decided once, at the stack's install, and a later
      `ppm install` by hand records nothing.
 2. **Remove is source-driven.** `matches=$(find_package_dirs "$pkg") || continue`
-   (installer.sh:257) silently skips a package whose definition is gone or renamed: `ppm remove
+   (installer.sh:257) silently skips a package whose resource is gone or renamed: `ppm remove
    core/pvm` would print nothing, change nothing and exit 0. The same loop runs every layer the
    sources have, installed or not. A bare `ppm remove git` runs `rws/git`'s hooks even when that
    layer was never installed, and adds it to `PPM_REMOVED` (:300), so callbacks hear of a removal

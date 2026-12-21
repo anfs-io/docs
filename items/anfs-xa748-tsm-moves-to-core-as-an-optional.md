@@ -25,7 +25,7 @@ The person and Claude, 2026-12-21, during the Tailscale walkthrough.
 Open (the person asked for more, not decided): what of the person's tailnet setup stays the
 person's (the per-host values in their source's layer, the policy file's owner); how dvm uses tsm
 when it is installed and works without it. Also open from the walkthrough: `tsm policy apply`
-from a file in the lab-as-code repo (anfs-j0v8) now, Terraform through the `resources/` kind
+from a file in the lab-as-code repo (anfs-j0v8) now, Terraform through the `blueprints/` kind
 (anfs-mnbg) later.
 
 ## Step 1 done: the move (2026-12-21)

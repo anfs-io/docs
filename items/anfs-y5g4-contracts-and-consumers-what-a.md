@@ -1,7 +1,7 @@
 ---
 type: item
 id: anfs-y5g4
-title: "Contracts and consumers: what a definition publishes, who uses it (a catalog 'used by')"
+title: "Contracts and consumers: what a resource publishes, who uses it (a catalog 'used by')"
 kind: plan
 state: draft
 unit: catalog
@@ -10,13 +10,13 @@ created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T21:35:13+08:00"}
 ---
 
-# Contracts and consumers: what a definition publishes, who uses it (a catalog 'used by')
+# Contracts and consumers: what a resource publishes, who uses it (a catalog 'used by')
 
 The person, 2026-12-17: tools now have consumers across layers and orgs (stack's authentik
 `bind` is used by cnfs's `cnfs seed` and soon the cim lab; ctm will call `cim network leg`). Like
 GitHub's "Used by" and OpenAPI for a REST app, the catalog should formally track **what a
-definition publishes (its contract)** and **who consumes it**. Not in chorus: in the catalog,
-beside the definition.
+resource publishes (its contract)** and **who consumes it**. Not in chorus: in the catalog,
+beside the resource.
 
 Starting points (to verify in the proposal):
 - **Consumers are mostly declared already**, so "used by" is a reverse query over manifests (how
@@ -39,7 +39,7 @@ The research, with what was read, today's edges and examples: [the research](anf
 
 **Needs the person:** reply with the numbers you change; the rest stand as recommended.
 
-1. **Contract-based, with named features inside.** One contract per definition with its own
+1. **Contract-based, with named features inside.** One contract per resource with its own
    semver (major: a key, value or feature removed or changed; minor: one added), and named
    features each carrying `since:`. A consumer pins the major and names features (`"1"`,
    `[user]`): it reads like a feature check and still says when something breaks. Features alone
@@ -71,8 +71,8 @@ The research, with what was read, today's edges and examples: [the research](anf
    stacks, `meta.*`, `uses:`; each row's STATUS is the check of 3. Files only, cached. Consumers
    on sources not on this host are unknown, and it says so in its footer. A published index
    (GitHub's way: each source's push writes its uses, a registry aggregates) only when outside
-   orgs consume anfs's definitions: not now. Later `Used by:` in `pcm show`/`ppm show` and the ui.
-5. **Held by**: validate (the contract against its schema and its definition: hooks exist, a
+   orgs consume anfs's resources: not now. Later `Used by:` in `pcm show`/`ppm show` and the ui.
+5. **Held by**: validate (the contract against its schema and its resource: hooks exist, a
    tool's keys equal its `--table`; a consumer's `uses:` and depends_on keys against the resolved
    contract, which would have caught z9y5's unbind loose end); the pre-push hook (a contract
    change without a version change, or a break without a major, is refused; a major prints the

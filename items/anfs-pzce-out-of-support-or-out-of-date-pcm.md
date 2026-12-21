@@ -19,7 +19,7 @@ date or out of support, not find out by accident.
   the registry (anfs-hsf3). *Out of support*: the release line is past its end of life; a
   registry can't say. endoflife.date's API (product cycles with `eol`, `support`, `latest`)
   covers postgres, valkey/redis, grafana, traefik, gitlab, Proxmox VE, TrueNAS, Debian, Fedora;
-  authentik to check (else its own policy: the latest two minors). A definition maps itself where
+  authentik to check (else its own policy: the latest two minors). A resource maps itself where
   the name differs (container.yml `lifecycle: {product: <id>}`, or anfs-y5g4's contract file).
 - **validate stays offline and fast**: `pcm outdated` (network) writes what it learned into
   STATE (`$PCM_STATE_HOME/outdated.json`, dated); `pcm validate` reads it and warns

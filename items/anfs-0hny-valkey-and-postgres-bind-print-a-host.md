@@ -24,7 +24,7 @@ and `UnknownHostException: Failed to resolve 'valkey_valkey_1:6379'` (the whole 
 the name). Postgres's URL got through only because pgjdbc parses its own.
 
 - [ ] `bind` prints a host every client accepts (an alias without underscores on the shared
-      network that pcm guarantees unique, e.g. the definition's name), for valkey and postgres
+      network that pcm guarantees unique, e.g. the resource's name), for valkey and postgres
       (and glitchtip's `INTERNAL_DSN`)
 - [ ] the dependents (glitchtip, twenty, penpot) still start; penpot then drops its workaround
 

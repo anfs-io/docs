@@ -1,14 +1,14 @@
 ---
 type: item
 id: anfs-ujoh1
-title: "A curated, rated catalog of skills (and other definitions) for subscribers: which layer owns it"
+title: "A curated, rated catalog of skills (and other resources) for subscribers: which layer owns it"
 kind: idea
 state: draft
 unit: catalog
 created: 2026-12-21
 generated: {by: claude-code, at: "2026-12-21T08:28:06+08:00"}
 ---
-# A curated, rated catalog of skills (and other definitions) for subscribers: which layer owns it
+# A curated, rated catalog of skills (and other resources) for subscribers: which layer owns it
 
 The person, 2026-12-21, captured before it was lost: with anfs in use by many businesses, a
 curated catalog of generic skills could be worth a subscription. `npx skills` (skills.sh) already
@@ -20,13 +20,13 @@ earning merit, so the list companies draw from gets better over time.
 
 **Most of the machinery is already planned; what is new is the service.**
 
-- **A catalog is a source.** The definition standard (anfs-tq2dn) already says a library is a git
+- **A catalog is a source.** The resource standard (anfs-tq2dn) already says a library is a git
   repo with typed folders, priority between sources, `from:` to adapt without forking, and install
-  by address recorded with who asked (psm's engine, now `lib/anfs/definition.sh`). A curated
+  by address recorded with who asked (psm's engine, now `lib/anfs/resource.sh`). A curated
   catalog is a source a subscriber adds; nothing new on the install side.
-- **Not only skills.** The same applies to every definition type: report definitions (anfs-esvxe
-  planned a curated report library), release definitions (anfs-s1gc3), space templates
-  (anfs-yn1ip, the small-business template), containers. One catalog service for definitions
+- **Not only skills.** The same applies to every resource type: report resources (anfs-esvxe
+  planned a curated report library), release resources (anfs-s1gc3), space templates
+  (anfs-yn1ip, the small-business template), containers. One catalog service for resources
   generally, skills first, is worth more than a skills-only one.
 - **Identity is hrm's** (anfs-ox8dn): a subscriber is a person (and an organisation) with a record
   and a level; KYC is what turns a sign-up into one. Contributions carry their author, as a
@@ -54,11 +54,11 @@ A subscriber adds the catalogs their subscription includes; source priority and 
 settle overlaps. The hosted service (sign-up, KYC, ratings, merit, billing) is a product on top,
 not part of the toolkit: who runs it is a business question (anfs-io, Roteoh or cnfs).
 
-**Decided:** (the person, 2026-12-21) the catalog serves every definition type, not only skills.
+**Decided:** (the person, 2026-12-21) the catalog serves every resource type, not only skills.
 
 ## Questions for the person
 
-1. (Answered above: every definition type.)
+1. (Answered above: every resource type.)
 2. Who operates the hosted service: anfs-io, Roteoh, or cnfs?
 3. Usage reporting: opt-in, or a condition of the subscription (with the toolkit still working
    without it)?

@@ -46,7 +46,7 @@ ssh: root@pve1.lab
 ```
 
 - `catalog_load targets target.yml local "$PDM_CONFIG_HOME/targets"`. Targets do not layer: the
-  highest-priority source's definition is the target (`ANFS_RESOLVE_FIRST`).
+  highest-priority source's resource is the target (`ANFS_RESOLVE_FIRST`).
 - `.env.schema` beside it declares the target's credentials, resolved the way pcm resolves a
   service's. A provider runs with them in its environment and never reads the file itself.
 - `anfs_tool_dirs pdm` is `targets` (plan 03 adds `deployments` after it).

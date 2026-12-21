@@ -34,7 +34,7 @@ Directories without a `space.yml` are only directories. A file in `spaces/` belo
 enclosing space. A file under no space isn't linked, and wsm warns about it once per run.
 
 **The space's directory against the source.** The source's `spaces/<path>/` holds the space's
-definition and its own files: `space.yml`, and anything else, such as anfs-dev's
+resource and its own files: `space.yml`, and anything else, such as anfs-dev's
 `prompts/report-filed.md`. `wsm install` mirrors that directory into
 `$WSM_SPACES_HOME/<source>/<path>/` (default `~/spaces`):
 - one **relative** link per file (a directory entry in `links:` makes the directory one link);
@@ -274,14 +274,14 @@ With this approach, also:
   or a path (`{src}`), so they pass. `files:` copies come from the space's directory in the source:
   content of the space, not of `space.yml`.
 - **`skills: {repo: owner/repo}` points at an outside catalog directly.** Recommendation 5 says a
-  remote skill should be a definition that points at its repo. The address form
+  remote skill should be a resource that points at its repo. The address form
   `owner/repo:skill` still goes to npx directly, as 03-skills decided, so this is the decided
   model, not a violation. The map form is the legacy one.
 - **anfsd's keys do define.** `agents:` (a role: harness, concurrency, budget) and `dispatch:`
-  (rules with inline commands under `verify:`) are definitions inside `space.yml`. They are the
+  (rules with inline commands under `verify:`) are resources inside `space.yml`. They are the
   space's policy, much as `compose.yml` defines a project's services, but by the letter of the rule
-  they are definitions. The person should decide whether policy for the space's own scope is
-  allowed, or whether roles become definitions in sources.
+  they are resources. The person should decide whether policy for the space's own scope is
+  allowed, or whether roles become resources in sources.
 
 **This host**
 - `~/spaces/core/space.yml` is a dangling link: core has no `spaces/` any more. wsm can't see it,
@@ -353,7 +353,7 @@ open: wsm's and vsm's, not pmm's.
    clones wanted?
 3. **A space directory inside a git repository**: supported with full excludes, or refused?
 4. **anfsd's `agents:` and `dispatch:` in `space.yml`**: an accepted exception to "reference, never
-   define" (the space's own policy), or roles become definitions in sources?
+   define" (the space's own policy), or roles become resources in sources?
 5. **Unused features**: keep or drop `depends:`, `files:`, `links:` `platforms`, a stack's
    `spaces:` and the `skills:` map form.
 6. **When vsm's spaces start** (vsm "later"): vsm finds spaces through `wsm list --json` and

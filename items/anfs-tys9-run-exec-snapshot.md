@@ -37,7 +37,7 @@ Two places where pcm and pmm differ for no reason, closed:
 
 | | Today in pcm | After |
 | --- | --- | --- |
-| A container from an image, with no definition | `podman run`, which pcm then knows nothing about | `pcm run <image>` |
+| A container from an image, with no resource | `podman run`, which pcm then knows nothing about | `pcm run <image>` |
 | Snapshots | `pcm snapshot <service> [name]`: saves with a name, lists without one, cannot delete | `pcm snapshot list\|create\|remove` |
 
 `exec` and `shell` exist in pcm already and need one word changed.
@@ -70,9 +70,9 @@ $PCM_VOLUMES_HOME/<name>/                 its data, as for any service
     exists, the answer is `-/<name>`. `-/<name>` spelled out resolves the same way.
   - `svc_dir`: `$PCM_RUN_HOME/<name>` for an id in `-/`.
   - `all_ids`: the catalogue's, then one `-/<name>` per record. `effective_ids` is unchanged, so a
-    bare `pcm validate` checks definitions only.
-- A definition always wins the name. `run` refuses a name that is defined (step 2), so the two
-  only meet when a definition is added later; the run container is then reached as `-/<name>`,
+    bare `pcm validate` checks resources only.
+- A resource always wins the name. `run` refuses a name that is defined (step 2), so the two
+  only meet when a resource is added later; the run container is then reached as `-/<name>`,
   and `check_not_running_elsewhere` already refuses to start one while the other runs.
 
 ### 2. `pcm run`
@@ -80,7 +80,7 @@ $PCM_VOLUMES_HOME/<name>/                 its data, as for any service
 In a new `lib/pcm/run.sh`. The declaration, in `commands.sh` before `up`, in pmm's order:
 
 ```bash
-cli_cmd run "A container from an image, started. No definition is written: its
+cli_cmd run "A container from an image, started. No resource is written: its
 settings are kept with pcm's data. The name is the image's, then <image>-2,
 <image>-3. A command after -- replaces the image's own" --passthrough \
   --opt "--name NAME: Its name" \
@@ -104,7 +104,7 @@ settings are kept with pcm's data. The name is the image's, then <image>-2,
 3. **The record.** `compose.yml` written with yq, one compose service named `app`:
 
    ```yaml
-   # written by `pcm run`; copy to containers/<name>/compose.yml to make it a definition
+   # written by `pcm run`; copy to containers/<name>/compose.yml to make it a resource
    services:
      app:
        image: docker.io/library/debian:trixie
@@ -132,10 +132,10 @@ settings are kept with pcm's data. The name is the image's, then <image>-2,
 
 `--attach` is read in `compose_flags` (`runtime.sh`): `x-pcm.attach: true` in the service's
 compose file sets `attached=true`, beside `PCM_ATTACHED_SERVICES`. It is not limited to run
-containers, since a definition may want the same.
+containers, since a resource may want the same.
 
 `run` does not pull stale sources (`bin/pcm` does that for `up` and `install` only): it reads no
-definition.
+resource.
 
 ### 3. What the other commands do with a run container
 
@@ -146,7 +146,7 @@ definition.
 | `list` | A row per record. `source` is empty, so `-` on a terminal and `null` in `--json`, as `pmm list` shows a run machine |
 | `show` | Unchanged, and for a run container it ends with the record's YAML under a `# containers/<name>/compose.yml` line, as `pmm show` ends with a machine's settings |
 | `path` | Prints the record's directory |
-| `remove` | `cmd_remove` also deletes `$PCM_RUN_HOME/<name>` for an id in `-/`. For a defined service nothing changes: the definition is kept |
+| `remove` | `cmd_remove` also deletes `$PCM_RUN_HOME/<name>` for an id in `-/`. For a defined service nothing changes: the resource is kept |
 | `implode` | None: it works from the labels and deletes `$PCM_DATA_HOME` |
 | `install` | None: a source has no run containers |
 
@@ -224,7 +224,7 @@ Where the snapshots are kept does not change (`$PCM_STATE_HOME/snapshots/<name>/
 - **`--share` takes `PATH:TARGET[:ro]`**, where pmm's takes `PATH[:tag][:ro]`: a container mounts
   at a path, a machine by a tag.
 - **`snapshot list` has `active`, pmm's has `build`.** A service runs *from* a snapshot until it
-  is reset to its definition; a machine's disk is replaced by the snapshot's and nothing is
+  is reset to its resource; a machine's disk is replaced by the snapshot's and nothing is
   active. `snapshot create` does not stop the service first; pmm stops the machine.
 - **`exec` and `shell` keep `-s --service`**: a pcm service may be several containers.
 - **pcm has no `ssh` alias for `shell`.**
@@ -246,13 +246,13 @@ helper's stub, extended per test to record its argv, as `machine.bats` does.
 - Refusals: a defined name and a recorded name exit 73; `--rm --no-start` and no image exit 64; a
   bad name exits 1 and leaves no record.
 - A record that does not validate (a `--share` path that does not exist) is deleted.
-- `canon debian` is `-/debian`; a definition of the same name wins, and `-/debian` still resolves.
+- `canon debian` is `-/debian`; a resource of the same name wins, and `-/debian` still resolves.
 - `list --json`: the row has `"source": null`; piped, the cell is `-`.
 - `compose_flags -/debian` writes the three labels with `-` as the source, and joins the shared
   network only with `x-pcm.attach`.
 - `down` of a record with `x-pcm.rm` removes its record and data; without it both stay.
 - `remove -y debian` deletes `$PCM_RUN_HOME/debian`; `remove` of a defined service leaves its
-  definition.
+  resource.
 - `pcm __complete up ""` offers a recorded name.
 
 **snapshots**
@@ -303,8 +303,8 @@ Each has a recommendation; the plan above is written to it.
    two-meanings command. Recommended: yes, in this plan (`ppm container snapshot list|create`),
    since its two lines are being edited anyway and the rule is "the verbs are the same
    everywhere". Leave it if `core/dev` is about to move to its own source.
-5. **May a definition's `x-pcm.depends_on` name a run container?** With `canon` extended it
-   would resolve. Recommended: no. A definition in git should not depend on something made by
+5. **May a resource's `x-pcm.depends_on` name a run container?** With `canon` extended it
+   would resolve. Recommended: no. A resource in git should not depend on something made by
    hand on one machine: `service_deps` resolves through the catalogue only, and `validate` reports
    the name as unknown.
 6. **`--cpus` and `--memory`.** They mean something for a container (limits), and leaving them

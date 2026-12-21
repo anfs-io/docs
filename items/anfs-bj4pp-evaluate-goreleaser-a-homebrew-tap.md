@@ -212,7 +212,7 @@ removed.
 
 1. `formula:` is a key on the part, not a part of its own (research idea 3's `{name: tap, pins:
    [...]}`). As a part, the tap would be versioned and tagged in lockstep, and it carries no
-   definitions. Its commit `release anfs <version>: Formula/anfs.rb` is the record.
+   resources. Its commit `release anfs <version>: Formula/anfs.rb` is the record.
 2. The formula keeps no `version` line: Homebrew reads it from the url, and `brew audit` calls a
    matching one redundant. vrm writes the line only where a formula has it (mktap's local tap does).
 3. The sum is taken when two fetches agree. A fetch is not checked against a second source:
@@ -222,4 +222,4 @@ removed.
    Not done: it changes what ppm installs on live hosts.
 5. Push the tap repo (anfs-io/homebrew-tap) to GitHub before the first release. The freeze's
    formula step pushes to its `origin main`.
-6. pmm: `pmm rm` says "(still defined in )": the definition's path is missing from the message.
+6. pmm: `pmm rm` says "(still defined in )": the resource's path is missing from the message.

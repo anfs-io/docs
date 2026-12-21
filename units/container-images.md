@@ -17,15 +17,15 @@ Depends on: `machine-images` plan 01 (the reference commands exist).
 
 | | pcm | pmm |
 | --- | --- | --- |
-| From a definition | `up <service>` | `up <machine>` |
+| From a resource | `up <service>` | `up <machine>` |
 | Ad hoc, from an image | **`run <image>` (new)** | `run <image>` |
 | Stop | `down` | `down` |
 | Running / everything | `ps` / `list` | `ps` / `list` |
 | Log in / run a command | `shell` / `exec` | `shell` / `exec` (new in pmm) |
 | Snapshots | **`snapshot list\|create\|remove` (changed)** | `snapshot list\|create\|remove` (changed) |
-| Back to a snapshot or to the definition | `reset` | `reset` |
+| Back to a snapshot or to the resource | `reset` | `reset` |
 | Delete | `remove` | `remove` |
-| Definitions | `show`, `path`, `cd`, `validate` | the same |
+| Resources | `show`, `path`, `cd`, `validate` | the same |
 | Images | **`image ...` (new)** | `image ...` |
 | The toolkit's | `install`, `implode` | the same |
 

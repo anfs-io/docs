@@ -65,7 +65,7 @@ On Debian use `wget -qO- <url> | bash`. The installer puts `anfs` and `ppm` on y
 anfs src add git@github.com:lgat/lgat-anfs.git lgat
 anfs src update lgat
 anfs src install lgat     # its packages, containers, machines, skills and spaces, in that order
-anfs install lgat/rails   # or one stack: the definitions its stack.yml declares
+anfs install lgat/rails   # or one stack: the resources its stack.yml declares
 ```
 
 **Scale up** (several machines, agents run for you): the `chorus` stack adds the bus (NATS and anfsd, as your services: events on NATS, agent dispatch, the inbox), the dashboard running at http://localhost:9292, and chorus:
@@ -123,7 +123,7 @@ pcm shell postgres        # a login shell in its container
 pcm down postgres
 ```
 
-`pcm provision postgres --as myorg/shop database=shop` prints connection settings (`URL=...`) for an app that runs on the host, not in pcm. `pcm snapshot` and `pcm reset` save and restore a service with its data. `pcm remove` deletes everything pcm created for it but keeps the definition.
+`pcm provision postgres --as myorg/shop database=shop` prints connection settings (`URL=...`) for an app that runs on the host, not in pcm. `pcm snapshot` and `pcm reset` save and restore a service with its data. `pcm remove` deletes everything pcm created for it but keeps the resource.
 
 Machines, with `pmm`:
 
@@ -318,7 +318,7 @@ More places to look:
 
 - **A space is `partial` or `invalid`:** `wsm ls <space> --json` lists each file and link with its state. `wsm install -n` says what install would do; `-f` moves what is in the way aside.
 - **A package will not install:** `ppm install -n <package>` lists what would be linked, kept or in the way; `ppm deps <package>` its dependency tree.
-- **A container definition is refused:** `pcm validate <service>`; for machines, `pmm validate` and `pmm image validate`.
+- **A container resource is refused:** `pcm validate <service>`; for machines, `pmm validate` and `pmm image validate`.
 - **A dispatch rule does not fire:** `anfs agents rules` (status and reason with `--json`), then `anfs agents match` with the event to see why. `anfs bus reload` rereads the rules.
 - **Skills missing for an agent:** `psm ls` (`ok`, `partial`, `missing`), then `psm sync`.
 - **Listeners between tools:** `anfs callbacks` shows who listens to which tool's events, `ok` or `stale`.
@@ -340,7 +340,7 @@ One line per command. Options are on each command's `--help`.
 | `anfs src ssh [source]` | Switch GitHub HTTPS sources to SSH |
 | `anfs src install <source>...` | Install everything a source holds |
 | `anfs list` | Every stack in every source: STACK STATUS VERSION |
-| `anfs show <stack>` | A stack's definitions, in install order, with their status |
+| `anfs show <stack>` | A stack's resources, in install order, with their status |
 | `anfs install [--build] <stack>...` | Install stacks, their dependencies first |
 | `anfs remove <stack>...` | Undo what a stack's install put here |
 | `anfs path <stack>` | Print a stack's directory |
@@ -448,11 +448,11 @@ One line per command. Options are on each command's `--help`.
 | Command | Purpose |
 | --- | --- |
 | `pcm list` | Services: CONTAINER STATUS VERSION |
-| `pcm show <service>` | Definition, images, env names, dependencies, ports, mounts |
+| `pcm show <service>` | Resource, images, env names, dependencies, ports, mounts |
 | `pcm install <service>...` | Validate and start services |
 | `pcm up <service>...` | Start services |
 | `pcm down <service>...` | Stop services |
-| `pcm remove <service>...` | Delete what pcm created for it; keep the definition |
+| `pcm remove <service>...` | Delete what pcm created for it; keep the resource |
 | `pcm provision [--as NAME] <service> [k=v...]` | Run its provision hook for an app outside pcm |
 | `pcm deprovision [--as NAME] <service> [k=v...]` | Undo that |
 | `pcm ps [service...]` | pcm's containers |
@@ -461,9 +461,9 @@ One line per command. Options are on each command's `--help`.
 | `pcm run <service> [cmd...]` | A one-off container of a service |
 | `pcm shell <service>` | A login shell in its container |
 | `pcm snapshot <service> [name]` | Save the service and its data; no name lists them |
-| `pcm reset <service> [snapshot]` | Recreate it from a snapshot or its definition |
+| `pcm reset <service> [snapshot]` | Recreate it from a snapshot or its resource |
 | `pcm validate [service...]` | Check services against pcm's conventions |
-| `pcm path`, `pcm cd` | A service definition's directory |
+| `pcm path`, `pcm cd` | A container resource's directory |
 | `pcm machine resize` | The podman machine (macOS) |
 | `pcm machine supported` | Whether containers can run here: 0, or 69 on a Mac without hardware virtualization (a VM) |
 | `pcm implode` | Delete everything pcm created |
@@ -483,11 +483,11 @@ One line per command. Options are on each command's `--help`.
 | `pmm reset <machine> [snapshot]` | Recreate from a snapshot or the image's current build |
 | `pmm remove <machine>...` | Stop and delete machines and their snapshots |
 | `pmm snapshot <list\|create\|remove>` | Saved copies of a machine's disk |
-| `pmm image <list\|show\|new\|build\|test\|export\|remove\|prune\|path\|cd\|validate>` | Images: definitions and builds |
+| `pmm image <list\|show\|new\|build\|test\|export\|remove\|prune\|path\|cd\|validate>` | Images: resources and builds |
 | `pmm network <list\|create\|show\|path\|install\|remove>` | Networks machines are on |
 | `pmm iso ...` | Install ISOs (as `anfs iso`) |
 | `pmm install <machine-spec>...` | Create and start machines a source defines |
-| `pmm validate`, `pmm path`, `pmm cd` | Definitions |
+| `pmm validate`, `pmm path`, `pmm cd` | Resources |
 | `pmm implode` | Stop every machine, delete everything pmm created |
 
 ### psm

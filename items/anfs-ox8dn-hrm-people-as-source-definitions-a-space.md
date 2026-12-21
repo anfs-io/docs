@@ -1,26 +1,26 @@
 ---
 type: item
 id: anfs-ox8dn
-title: "hrm: people as source definitions, a space's seats, identity resolution, then invite and revoke"
+title: "hrm: people as source resources, a space's seats, identity resolution, then invite and revoke"
 kind: plan
 state: draft
 unit: catalog
 created: 2026-12-21
 generated: {by: claude-code, at: "2026-12-21T05:56:53+08:00"}
 ---
-# hrm: people as source definitions, a space's seats, identity resolution, then invite and revoke
+# hrm: people as source resources, a space's seats, identity resolution, then invite and revoke
 
 The person and Claude, 2026-12-21, from the rsm plan's audiences (anfs-esvxe) and the co-creator
 plan (anfs-zzmqe). **hrm** (human resource manager) is core's tool for people. It supersedes
-anfs-vbp1v's records and zzmqe's `members:` key, and follows the definition standard (anfs-tq2dn).
+anfs-vbp1v's records and zzmqe's `members:` key, and follows the resource standard (anfs-tq2dn).
 
 ## Decided
 
 **Decided:** (the person, 2026-12-21)
 
-1. hrm is core and owns both the `people/` definition type and `space.yml`'s `people:` key (a
+1. hrm is core and owns both the `people/` resource type and `space.yml`'s `people:` key (a
    space's seats). rsm, dsm, anfsd and the ui ask hrm; none reads the records or the key itself.
-2. A folder per person: `people/<handle>/person.yml`, as the standard has every definition.
+2. A folder per person: `people/<handle>/person.yml`, as the standard has every resource.
 3. The first slice is the records, the seats and identity resolution; invite and revoke come
    after, with anfs-zzmqe.
 

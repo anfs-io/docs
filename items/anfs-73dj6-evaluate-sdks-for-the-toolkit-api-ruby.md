@@ -95,7 +95,7 @@ recognised SPDX id (read the file first); publishing needs registry accounts the
 4. **Repos and the release**: the SDKs live in core, `sdk/{ruby,python,typescript}` (anfs-io/system),
    so core's ui uses the gem by path and a declaration change regenerates the stubs in the same
    commit: no ordering problem between parts. Versioned with the release (`vrm freeze` sets the
-   version, as for every definition); published by an act-stage vrm plugin in stack (trusted
+   version, as for every resource); published by an act-stage vrm plugin in stack (trusted
    publishing to rubygems, PyPI, npm), named in `releases/anfs/release.yml`'s `steps:`. Option: a
    separate repo `anfs-io/sdk` as a part after core (a part of its own, but the ui then depends on
    a later part). Recommendation: in core.

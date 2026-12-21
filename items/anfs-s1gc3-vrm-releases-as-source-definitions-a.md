@@ -1,14 +1,14 @@
 ---
 type: item
 id: anfs-s1gc3
-title: "vrm: releases as source definitions, a reconciled freeze in stages, plugins for the steps after it"
+title: "vrm: releases as source resources, a reconciled freeze in stages, plugins for the steps after it"
 kind: plan
 state: draft
 unit: audit
 created: 2026-12-21
 generated: {by: claude-code, at: "2026-12-21T06:23:20+08:00"}
 ---
-# vrm: releases as source definitions, a reconciled freeze in stages, plugins for the steps after it
+# vrm: releases as source resources, a reconciled freeze in stages, plugins for the steps after it
 
 The person and Claude, 2026-12-21. **vrm** (a placeholder name) is core's release tool. It
 implements the release process of anfs-lje1i, and anfs is its first user; cnfs, RWS and lgat can
@@ -23,7 +23,7 @@ use it the same way. The 0.50.0 release (anfs-dcp1f) was cut by hand: this repla
    reconciliation, not deployment.
 2. vrm owns the release notes (when, for which window, that they gate and are part of the bundle,
    where they are published); rsm produces them, running its reconcile over the release's window
-   with the `release-notes` definition (anfs-esvxe). One reconcile engine, so a weekly report and
+   with the `release-notes` resource (anfs-esvxe). One reconcile engine, so a weekly report and
    the release notes for the same days cannot disagree.
 3. Pluggable, in stages. Only reversible work runs before the freeze; everything after it is
    recorded, never undone (a failed step is retried, or a new release is made).
@@ -35,8 +35,8 @@ use it the same way. The 0.50.0 release (anfs-dcp1f) was cut by hand: this repla
    deployment can happen with no release (a rollback, a new target) and a release with no
    deployment (core's). pdm ships a vrm plugin, so a release's act stage can run a deployment and
    record its outcome; pdm keeps what is published where.
-7. vrm's resource is the release definition, `releases/<name>/release.yml` in a source (the
-   definition standard, anfs-tq2dn). It replaces today's `release.yml` at core's root.
+7. vrm's resources are releases, `releases/<name>/release.yml` in a source (the
+   resource standard, anfs-tq2dn). It replaces today's `release.yml` at core's root.
 8. The website is vrm's second release, after anfs 0.51: its docs reconciled with core's
    release, a plain `wrangler` step plugin until pdm resumes.
 
@@ -53,10 +53,10 @@ use it the same way. The 0.50.0 release (anfs-dcp1f) was cut by hand: this repla
 A plugin can also give evidence to the reconcile: cim's declared against actual is a claim and its
 evidence like any other, so "reconciled" can cover infrastructure as well as the repos.
 
-## The release definition
+## The release resource
 
 Data only, never scripts: the code comes from installed packages (a plugin, a pdm provider), as
-report definitions are data and rsm's code is rsm's.
+report resources are data and rsm's code is rsm's.
 
 ```yaml
 # releases/anfs/release.yml (core's source)
@@ -81,7 +81,7 @@ steps:
 A plugin is an executable a package installs in vrm's extension folder
 (`~/.local/lib/vrm.d/<package>/<name>`, as wsm's and ppm's extensions are), given the release
 record as JSON on stdin and returning its outcome as JSON. An installed plugin does nothing until a
-release definition names it. Core names none.
+release resource names it. Core names none.
 
 ## Versions between releases
 
@@ -92,8 +92,8 @@ and the hook only calls it.
 
 **The git hooks move to core** (Claude, 2026-12-21, proposed): one thin hook runner in core calls
 each tool's piece from an extension folder (`~/.local/lib/anfs/hooks.d/<tool>/<hook>`); core names
-no tool. vrm's piece is the bump, for a repo that a release definition names as a part; the
-definition standard's piece checks the manifests; core's layering check runs where a
+no tool. vrm's piece is the bump, for a repo that a release resource names as a part; the
+resource standard's piece checks the manifests; core's layering check runs where a
 `.layering-allow` is; chorus's piece (later) warns on a commit with no `Dsm-Item:`. Each piece
 decides whether it applies, so no repo is touched by a tool it does not use (today git's hooks
 path is global on the dev Mac, and anfs-dev's hooks would bump cnfs's packages too). This replaces
@@ -128,7 +128,7 @@ names GitHub Actions, Kamal, wrangler or cim.
 
 1. The name (vrm is taken in other fields: vendor relationship management, voltage regulator
    modules, the VRM avatar format).
-2. The release definition's fields beyond the sketch above.
+2. The release resource's fields beyond the sketch above.
 3. Hosts following a release (anfs-dcp1f Q1: a host-local `local.yml`) as part of vrm, or apart.
 4. anfs-lje1i's deferred questions (cadence, the contracts document, the audit step).
 

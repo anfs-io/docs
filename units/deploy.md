@@ -16,9 +16,9 @@ Depends on: `machine-images` unit complete (`pmm image list --json`, `pmm image 
 
 ## The model
 
-(2026-12-17, [anfs-vkaq](../items/anfs-vkaq-ansible-as-anfs-s-host-layer-a-shared.md): things made outside this host by OpenTofu or Pulumi are the
-`resources/` kind; `targets/` and `deployments/` below are to be reconciled with it, in that
-item's slice for the kind and its tool.)
+(2026-12-17, [anfs-vkaq](../items/anfs-vkaq-ansible-as-anfs-s-host-layer-a-shared.md); renamed 2026-12-22, anfs-l2q6l: things made outside this host by OpenTofu or Pulumi are the
+`blueprints/` kind; `targets/` and `deployments/` below are to be reconciled with it, in
+anfs-mnbg, the slice for the kind and its tool.)
 
 | Noun | Is | Lives |
 | --- | --- | --- |
@@ -120,7 +120,7 @@ deployments/web/
 - [anfs-ak26](../items/anfs-ak26-cim-kinds-router-vyos-s-schema-templates.md) task, ready: cim kinds/router: vyos's schema, templates, firewall, tests; a lab run on rws-lab
 - [anfs-g0fl](../items/anfs-g0fl-identity-provider-evaluation-and-the.md) plan, ready: Identity provider evaluation and the console's auth (OIDC login, sessions, tenants, audit)
 - [anfs-gw0g](../items/anfs-gw0g-cim-telemetry-kind-fixes-node-exporter.md) plan, ready: cim telemetry: kind fixes, node_exporter and journal-upload, PVE webhook, TrueNAS
-- [anfs-hky9](../items/anfs-hky9-ctm-console-skeleton-from-the-base-pcm.md) plan, ready: ctm console skeleton: FROM the base, pcm definition, theme, read-only pages on a fake ctm
+- [anfs-hky9](../items/anfs-hky9-ctm-console-skeleton-from-the-base-pcm.md) plan, ready: ctm console skeleton: FROM the base, pcm resource, theme, read-only pages on a fake ctm
 - [anfs-il4q](../items/anfs-il4q-ctm-rpc-the-tenant-socket-verb-list.md) plan, ready: ctm rpc: the tenant socket, verb list, tenant/actor checks, audit events
 - [anfs-k85i](../items/anfs-k85i-pcm-postgres-in-production-backups-to.md) plan, ready: pcm postgres in production: backups to the NAS (schedule, restore drill, what cim declares)
 - [anfs-maim](../items/anfs-maim-ctm-slice-2-the-skeleton-anfs-tool-new.md) plan, ready: ctm slice 2: the skeleton (anfs tool new ctm), tenants directory, site resolution
@@ -132,7 +132,7 @@ deployments/web/
 - [anfs-xd44](../items/anfs-xd44-cim-on-node2-s-lab-the-lab-as-a-cim-site.md) plan, ready: cim on node2's lab: the lab as a cim site, the cluster layer adopting rws-lab
 - [anfs-xwuo](../items/anfs-xwuo-ctm-slice-3-a-tenant-on-the-cluster-pool.md) plan, ready: ctm slice 3: a tenant on the cluster (pool, user, token, ACLs, VNet, VMID block)
 - [anfs-2bqah](../items/anfs-2bqah-cim-s-local-storage-plan-line-is-in-hash.md) bug, ready: cim's local-storage plan line is in hash-seed order (Ansible's difference): its test flakes
-- [anfs-fmeta](../items/anfs-fmeta-cim-pcm-service-kinds-a-new-definition.md) bug, ready: cim pcm service kinds: a new definition version (compose, files) plans no change, never recreated
+- [anfs-fmeta](../items/anfs-fmeta-cim-pcm-service-kinds-a-new-definition.md) bug, ready: cim pcm service kinds: a new resource version (compose, files) plans no change, never recreated
 - [anfs-g30mt](../items/anfs-g30mt-cim-network-apply-say-the-telemetry.md) task, ready: cim network apply: say the telemetry needs re-applying when the LAN's node_exporter agents change
 - [anfs-gibtt](../items/anfs-gibtt-cim-resolvers-pve1-and-pve3-s-dns.md) bug, ready: cim resolvers: pve1 and pve3's DNS drifted after a restart; node_exporter not running
 - [anfs-vuxkp](../items/anfs-vuxkp-cim-a-cim-upgrade-alone-marks-every-host.md) bug, ready: cim: a cim upgrade alone marks every host changed, blocking the cluster layer
@@ -152,7 +152,7 @@ deployments/web/
 - [anfs-en8v](../items/anfs-en8v-cim-the-nas-s-s3-service-and-the.md) plan, draft: cim: the NAS's S3 service and the operator's buckets (cim's and ctm's tofu state)
 - [anfs-gmomz](../items/anfs-gmomz-cim-s-linux-bench-has-no-pip-or.md) task, draft: cim's Linux bench has no pip or ensurepip: the tests that need Ansible always skip there
 - [anfs-llj7](../items/anfs-llj7-cim-router-kind-wireguard-and-dnsmasq.md) task, draft: cim router kind: WireGuard and dnsmasq inputs
-- [anfs-mnbg](../items/anfs-mnbg-catalog-vocabulary-e-the-resources-kind.md) plan, draft: Catalog vocabulary (e): the resources/ kind and its tool (design only)
+- [anfs-mnbg](../items/anfs-mnbg-catalog-vocabulary-e-the-resources-kind.md) plan, draft: Catalog vocabulary (e): the blueprints/ kind and its tool (design only)
 - [anfs-mwl6](../items/anfs-mwl6-evpn-zones-with-the-router-as-the-nodes.md) idea, draft: EVPN zones with the router as the nodes' BGP peer (ctm's later EVPN)
 - [anfs-omde1](../items/anfs-omde1-cim-anfs-tool-check-fails-on-site-new.md) bug, draft: cim: anfs tool check fails on site new and device define --help (too long, too wide)
 - [anfs-sk5k](../items/anfs-sk5k-ctm-tenant-buckets-s3-on-the-nas-many.md) plan, draft: ctm: tenant buckets (S3 on the NAS: many per tenant, keys, within quota)

@@ -16,7 +16,7 @@ created: 2026-10-13
 - `units/profiles.md` — the file shape and the decisions
 - `packages/anfs/home/.local/bin/anfs` — `cmd_install` (how it runs each tool over a source),
   `ANFS_TOOLS`, the `src` group
-- `packages/anfs/home/.local/lib/anfs/catalog.sh` — finding one kind of definition across the
+- `packages/anfs/home/.local/lib/anfs/catalog.sh` — finding one kind of resource across the
   sources; `iso.sh` for a second example of an anfs-owned directory with a layered catalogue
 - `packages/ppm/home/.local/lib/ppm/packages.sh` and `installer.sh` — how `brew`, `cask` and
   `system` are read (list or platform map), installed in one batch per manager, recorded in the

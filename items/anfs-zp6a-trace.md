@@ -52,7 +52,7 @@ cache       served from fnox's cache, fetched 2h ago (ttl 8h)
   --verbose`: the wrapper's daemon, secrets/03's finding), with `fnox daemon clear` as the fix for
   a stale value.
 - Each step that fails stops the walk with its fix (not wrapped: no package declares it; no
-  definition; account not signed in; item missing).
+  resource; account not signed in; item missing).
 
 ## Who owns what
 

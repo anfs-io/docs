@@ -30,7 +30,7 @@ Focus: gaps, lift, incorporate (adopt or integrate). Detail, numbers and sources
 
 **Verdict.** Nothing to adopt: APM is a project-scoped, team-and-CI installer of agent context
 (skills, instructions, prompts, agents, commands, hooks, MCP and LSP servers, plugins) into 15
-harnesses, and anfs's installer is a machine and space installer of every kind of definition,
+harnesses, and anfs's installer is a machine and space installer of every kind of resource,
 with live links from sources; APM replaces neither `anfs package`/ppm nor psm. It is serious and
 moving fast (Apache-2.0, 1.0.0 on 2026-12-18, an open spec, OpenAPM 1.0.0, JFrog and EPAM on the
 maintainer roster), and it is the best public reference for three things we lack: a lockfile with
@@ -71,7 +71,7 @@ off `apm` (anfs-vlxf0); `target`, `profile`, `runtime` and `policy` mean other t
 6. **Generated files marked**: their `.gitattributes` block for deployed files is a cheap way to
    keep links and copies out of reviews (wsm-spaces).
 
-**Our distinct ground**: one toolkit for every kind of definition (packages, containers,
+**Our distinct ground**: one toolkit for every kind of resource (packages, containers,
 machines, skills, spaces, stacks); sources with priority, layering and `from:`; live links, so an
 edit in a source is everywhere at once; `by:` claims and removal from the record; stacks with a
 record; local-first, no hosted registry. **Behind**: reproducibility of outside content (no lock,

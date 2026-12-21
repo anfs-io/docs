@@ -39,7 +39,7 @@ Draft; the full spec after 09.
 
 ## What it changes
 
-- anfs-dev: dev's commands, its AGENTS.md, the round-trip docs; the test boxes' definitions move.
+- anfs-dev: dev's commands, its AGENTS.md, the round-trip docs; the test boxes' resources move.
 - core: nothing, unless a pcm/pmm gap shows up (then a BACKLOG entry or a small fix there).
 - ROADMAP's testing rules that name `ppm vm`.
 

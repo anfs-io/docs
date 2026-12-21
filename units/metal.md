@@ -1,7 +1,7 @@
 ---
 type: unit
 id: metal
-objective: "An image definition installs onto hardware over the network as it builds into a qcow2 — one definition of a host, rehearsed in VMs, proven on a real machine"
+objective: "An image resource installs onto hardware over the network as it builds into a qcow2 — one image resource for a host, rehearsed in VMs, proven on a real machine"
 state: idea
 v1_status: "pending"
 ---
@@ -15,11 +15,11 @@ Depends on: `machine-images` unit complete; `deploy` plans 01 and 02 complete.
 
 pmm builds a root image by booting the installer's kernel with an initrd that has the rendered
 answer file appended as one more cpio archive. A machine that PXE-boots that same kernel and
-initrd installs from the same definition. So "a PVE host" is one image definition (answer file,
+initrd installs from the same resource. So "a PVE host" is one image resource (answer file,
 provision steps) with two deliveries: built as a qcow2, or installed over the network.
 
 This replaces how pcs was conceived (PXE to netboot.xyz, a Debian install, then an Ansible run
-that upgrades the host to Proxmox). The upgrade becomes provision steps on the definition; an
+that upgrades the host to Proxmox). The upgrade becomes provision steps on the resource; an
 ansible provisioner is a file under the `machine-images` contract if the existing playbook is
 worth keeping.
 
@@ -60,7 +60,7 @@ worth keeping.
    from the backplane's containers, comes up, and passes the image's `test.sh`.
 5. `05-hardware`: the same on the old laptop (2014, spinning disk, currently trixie from the
    ventoy stick). The first real machine installed by the toolkit over the network.
-6. `06-pve-host-image`: an image definition for a PVE host (`from:` nothing; Debian's answer
+6. `06-pve-host-image`: an image resource for a PVE host (`from:` nothing; Debian's answer
    file plus the Proxmox steps), installed by 04's path.
 7. `07-pcs`: the host inventory (`hosts/<name>/host.yml`: MAC, address, image, pikvm), the
    bring-up workflow, and writing a `targets/<host>/target.yml` when a PVE host answers.
@@ -69,7 +69,7 @@ worth keeping.
 
 - The laptop, powered on and set to network boot, installs an image defined in a source with no
   keyboard input, and `pmm image test`'s script passes against it over ssh.
-- The same definition builds as a qcow2 with `pmm image build`.
+- The same resource builds as a qcow2 with `pmm image build`.
 - A host installed as a PVE node appears in `pdm target list` as `ready` without a hand-written
   target.
 

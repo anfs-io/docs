@@ -21,12 +21,12 @@ open questions of the first draft are answered in it.
 
 ## Spec
 
-**Container-independent.** pcm owns the generic flow; a definition says whether and how it
+**Container-independent.** pcm owns the generic flow; a resource says whether and how it
 upgrades through executable hooks beside its compose.yml, as with bind/unbind:
 
 - `upgrade <old-tag> <new-tag>`: the data migration, run by pcm with the service stopped, its
   volume backed up and the new tag already pinned. Env: pcm's hook env (`PCM_SERVICE`,
-  `PCM_PROJECT`, the definition's schema through varlock, `PCM_STATE_HOME`) plus
+  `PCM_PROJECT`, the resource's schema through varlock, `PCM_STATE_HOME`) plus
   `PCM_UPGRADE_DATA` (the service's volume dir), `PCM_UPGRADE_BACKUP` (this run's backup dir,
   where the hook may keep a dump), `PCM_UPGRADE_SOURCE` (`--from`'s dir; empty: the old data is
   in the volume), `PCM_UPGRADE_FROM_IMAGE`, `PCM_UPGRADE_TO_IMAGE`. Output to the run's log; a
@@ -63,7 +63,7 @@ lines). The table: SERVICE STATUS PINNED TARGET NEXT SOURCE.
 
 1. find the target (`--to`, else the newest tag every dependent allows); refuse when a
    dependent's range excludes it (naming it and its range), when it is a new major and the
-   definition has no `upgrade` hook, when the definition has more than one tag variable, and
+   resource has no `upgrade` hook, when the resource has more than one tag variable, and
    while a dependent runs (`pcm down` it first);
 2. pull the new image; stop the service; back up its volume to
    `$PCM_DATA_HOME/upgrades/<name>/<from>-<time>/` (`data/`, kept; the person deletes it);
@@ -90,7 +90,7 @@ refusal when that place holds a cluster already.
 
 - **When** a dependent declares `requires: {postgres: "17-18"}` and postgres 19 is out, **`pcm
   outdated` shall** list postgres as `blocked`, naming that dependent and its range.
-- **When** `pcm upgrade` targets a major and the definition has no `upgrade` hook, **it shall**
+- **When** `pcm upgrade` targets a major and the resource has no `upgrade` hook, **it shall**
   refuse and change nothing.
 - **When** the hook fails, **pcm shall** restore the backup and the old pin and start the old
   version.
@@ -107,7 +107,7 @@ containers (unique names, a temp dir, never pcm's volumes), bash 3.2 and 5
 (`~/.local/share/pcm/volumes/postgres/pgdata-17.old`, the shared postgres now 18): the command
 proposed to the person, run only with their go-ahead.
 
-Later: valkey's hook; several tag variables in one definition; dependents running during the
+Later: valkey's hook; several tag variables in one resource; dependents running during the
 upgrade (stopped and started again by it); the registry API where podman cannot be asked.
 
 **Was needed from the person:** the go-ahead for the real cluster: the command in the log's 2026-12-17
@@ -128,13 +128,13 @@ authentik 14-18, glitchtip postgres 14- and valkey 7-, n8n 17-18, penpot 15-).
   -n, every refusal, the flow, the rollback, `--from`), with validate.bats, manifest.bats green;
   stack `containers/postgres/tests/upgrade.bats` (4, throwaway 17 and 18 containers in a temp dir:
   the legacy `pgdata/` cluster in the volume under bash 5 and macOS's 3.2, a moved-aside one left
-  untouched, the refusals). End to end once through pcm itself on a throwaway local definition
+  untouched, the refusals). End to end once through pcm itself on a throwaway local resource
   (`pgupe2e`, its own volumes under `~/work`, port 55432, removed): `--from` a moved-aside 17
   cluster with two databases, 37s, the roles owning their databases and tables after.
 - Deviations from the first draft: no `pcm snapshot` for the backup (a plain copy of the volume
   in `$PCM_DATA_HOME/upgrades/`, so rollback is a copy back, not an image switch); the hook is
   `upgrade` (the person's name), not `migrate`; dependents running are refused, not stopped and
-  started (later); one tag variable per definition.
+  started (later); one tag variable per resource.
 - Not done here: gitlab's `requires: {postgres: "17-18", valkey: "7.2-"}` (another session has
   stack/containers/gitlab; its README states the range). With it absent, n8n and authentik
   already block postgres 19, which `pcm outdated` shows (`blocked`, 19-alpine is out).

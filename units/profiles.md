@@ -57,7 +57,7 @@ sources:                            # registered first, as `anfs src add` would
 - A host and a role have the same keys. A host is the entry point for a machine; a role is what
   hosts share.
 - An id is `host/<name>` or `role/<name>`, and qualified `<source>/host/<name>`. Profiles are
-  found across the sources like every other definition in the catalog, so an org's source can ship
+  found across the sources like every other resource in the catalog, so an org's source can ship
   `role/developer` and a user's host can list it. The highest-priority source's file is the
   whole profile (no merging of files of the same name).
 

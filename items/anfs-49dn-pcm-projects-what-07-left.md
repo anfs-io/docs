@@ -17,5 +17,5 @@ only reachable from its directory (or `-f`): `pcm ps -a` elsewhere shows its con
 `<project>/<service>` with FROM `project`, but `pcm down <project>` there does not find it (pmm
 finds a project's machines anywhere by their records; pcm keeps none for a project). A project
 and a catalog service of one name are one compose project (Compose's rule, `-p <name>`): pcm
-refuses to start the second, as for two sources' definitions. Completion does not offer a
+refuses to start the second, as for two sources' resources. Completion does not offer a
 project's services yet.

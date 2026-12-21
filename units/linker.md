@@ -228,7 +228,7 @@ So:
 4. `04-dry-run` — `-n` on every command that installs, adds, removes or purges, across the
    tools (`ppm install -n` itself is plan 01). Plan to write
 5. `05-move` — `lib/anfs/move.sh` (`anfs_move_check`, `anfs_move_tree`, `anfs_move_cli`): a
-   definition moves to another source with its history (format-patch/am, a one-commit copy when the
+   resource moves to another source with its history (format-patch/am, a one-commit copy when the
    replay fails); `ppm move` and `wsm move` on it; `ppm move` leaves anfs-dev. Independent of 03 and
    04. Plan written 2026-10-22
 6. `06-move-containers-machines-skills` — `pcm move`, `pmm move` (machines), psm: after pmm's and
