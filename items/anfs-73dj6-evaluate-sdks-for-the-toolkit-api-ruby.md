@@ -1,0 +1,137 @@
+---
+type: item
+id: anfs-73dj6
+title: "Evaluate: SDKs for the toolkit API (Ruby, Python, TypeScript) from one schema derived from cli_cmd"
+kind: idea
+state: draft
+unit: toolkit-api
+needs: person
+created: 2026-12-21
+generated: {by: claude-code, at: "2026-12-21T09:39:13+08:00"}
+---
+
+# Evaluate: SDKs for the toolkit API (Ruby, Python, TypeScript) from one schema derived from cli_cmd
+
+## Spec
+
+The person, 2026-12-21: anfs owns and ships the SDKs for its toolkit API, so higher layers (cnfs's
+Rails apps, Partitia's engine, anfs-g61vs) and outside developers never call the wire protocol
+directly. Ruby first (cnfs, and anfs's own ui should use it too), then Python and probably
+TypeScript. Evaluate how: the schema, generated or hand-written, the repos and the release, the
+order, the ui, the MCP server's place, transport and auth to remote access, and the first slice.
+Focus: incorporate (which outside tools to adopt) and lift.
+
+## Plan
+
+The survey, the tables and the sources: [the research](anfs-73dj6-evaluate-sdks-for-the-toolkit-api-ruby.research.md).
+
+**Verdict.** Nothing off the shelf fits: every SDK generator worth having (OpenAPI Generator,
+Kiota, Fern, Speakeasy, Stainless, Smithy) assumes HTTP, and the good ones are closed or priced
+(Stainless is now Anthropic's, hosted). Our API is JSON Lines over a socket, a token line or a
+pipe, with streams and `needs: terminal`, and its verbs are declared by packages at install time.
+But we hold most of a schema already: every command's `cli_cmd` declaration (options, arguments,
+`--table` and `--detail` keys with types), and `meta.rpc` for which verbs the API serves. So:
+derive the schema from the declarations (anfs-y5g4's slice e, the same contract work), publish it
+as an OpenRPC document from `anfs rpc` itself, and generate thin typed stubs with our own
+templates over a small hand-written runtime per language. That is Dagger's pattern (SDKs
+generated from the engine's own description, in the engine's repo, released with it) without its
+GraphQL. The runtime for Ruby is already written: the ui's `Anfs::RPC`.
+
+| Area | Others | Us (unit, item) | Gap | Verdict | Why |
+|---|---|---|---|---|---|
+| Schema format | OpenAPI, protobuf, Smithy, GraphQL, OpenRPC | none published; `cli_cmd` declarations in bash (toolkit-api, anfs-y5g4) | medium | adopt OpenRPC + JSON Schema | methods over a stream, not resources; JSON Schema is our precedent |
+| Schema source | hand-written IDL, or types (k8s, Dagger) | `__tables`, `__details` plumbing, `CLI_OPTSPEC` | small | build `__schema` | the declaration is the one source; nothing written twice |
+| Generator | OpenAPI Generator, Kiota, Fern, Speakeasy, Stainless | none | medium | build (templates) | all HTTP-only or closed; our output is a few dozen stubs |
+| Runtime | docker-py, Tailscale `local.Client` hand-written | ui's `Anfs::RPC` + `Anfs::CLI` (core/containers/ui) | small | lift into the gem | written and specced already |
+| Discovery | OpenRPC `rpc.discover`, GraphQL introspection | `{"version":true}` only | small | lift | `{"describe":true}`, filtered by the grant |
+| Versioning | Docker path version and negotiation | lockstep release, `{"version":true}` | small | lift negotiation | the SDK checks the server's minor |
+| MCP | Stainless generates MCP servers from the same spec | none (toolkit-api Q6) | medium | integrate, in stack | tools are OpenRPC methods; harness-facing |
+| Remote access | Docker `ssh://`, mTLS; Tailscale WhoIs; OAuth | localhost and a token (toolkit-api, anfs-g61vs) | large | lift, in steps | ssh first, tailnet identity next |
+| Publishing | trusted publishing (rubygems, PyPI, npm) | vrm parts and act-stage plugins (anfs-s1gc3) | small | integrate | a stack plugin, core names none |
+
+**Ideas to lift**
+
+1. Dagger: SDKs generated from the server's own description, living in the server's repo,
+   released with it (toolkit-api; core `sdk/`).
+2. OpenRPC's `rpc.discover`: `{"describe":true}` answers the document for this caller's grant,
+   with the declared tools (stack's chorus, tsm) included, so a consumer can generate for what is
+   installed (toolkit-api).
+3. Docker's version negotiation and `DOCKER_HOST=ssh://`: `ANFS_RPC_URL=ssh://host` runs
+   `ssh host anfs rpc`, nothing listening (toolkit-api Q5).
+4. Tailscale's per-method stability marks: each verb's `since:` and `stable:` in the contract
+   (anfs-y5g4's named features).
+5. Tailscale's WhoIs and serve's identity headers: a caller's identity maps to a grant, the
+   tailnet as the first identity provider (stack/tailscale's adapter; hrm seats).
+6. 1Password's two auth modes: a person's session (approved interactively) vs a machine's token
+   (our read/write tokens today), the seam hrm's seats will need (anfs-ox8dn).
+
+**Our distinct ground**: one API for every tool on a host, verbs declared by the packages that
+are installed, a grant model per container, lockstep releases. **Behind**: no published
+description at all, typed params nowhere (argv only), no remote story beyond the unit's notes.
+
+**Risks**: our own generator is code to keep (bounded: templates, no parser, the document is
+ours); a schema derived from bash declarations is only as typed as they are (option kinds are
+words today; enums and action outputs need adding); a pre-1.0 lockstep version means every minor
+may break an SDK user, so the check on connect matters; MCP's Ruby SDK licence is not a
+recognised SPDX id (read the file first); publishing needs registry accounts the person holds.
+
+**Needs the person:** reply with the numbers you change; the rest stand as recommended.
+
+1. **Schema**: derive it from `cli_cmd` (a `<tool> __schema` plumbing command: params from
+   `--opt`/`--arg`, results from `--table`/`--detail`, exits 64/69/77/124 as errors), published as
+   an OpenRPC 1.x document by `anfs rpc` (`{"describe":true}`), JSON Schema inside (the subset
+   Draft 07 and 2020-12 share). Folds anfs-y5g4's slice e (tool contracts) into this work: one
+   contract system, not two. Options: OpenRPC (recommended), plain JSON Schema per command,
+   OpenAPI. Recommendation: OpenRPC.
+2. **Wire**: keep `run` (argv) and add a method form, `{"id":1,"method":"dsm.show","params":{...}}`
+   in JSON-RPC 2.0 framing, which `anfs rpc` maps to argv from the same declaration. The SDKs and
+   the MCP server use the method form; `run` stays for the ui's transition and for scripts.
+   Recommendation: yes, in slice 2 (slice 1's SDK maps to argv client-side).
+3. **Generated vs hand-written**: a hand-written runtime per language (transport, token,
+   version check, streams as an enumerator, errors as classes: `NeedsTerminal`, `Refused`,
+   `Unauthorized`) plus typed stubs generated by our own templates (ERB, run by a Ruby script in
+   the SDK tree), checked in, a test failing when they drift from the declarations (as
+   `registry.bats` does). No outside generator (all HTTP-only or closed). Recommendation: yes.
+4. **Repos and the release**: the SDKs live in core, `sdk/{ruby,python,typescript}` (anfs-io/system),
+   so core's ui uses the gem by path and a declaration change regenerates the stubs in the same
+   commit: no ordering problem between parts. Versioned with the release (`vrm freeze` sets the
+   version, as for every definition); published by an act-stage vrm plugin in stack (trusted
+   publishing to rubygems, PyPI, npm), named in `releases/anfs/release.yml`'s `steps:`. Option: a
+   separate repo `anfs-io/sdk` as a part after core (a part of its own, but the ui then depends on
+   a later part). Recommendation: in core.
+5. **Names**: `anfs-sdk` on all three registries (free on each, 2026-12-21; plain `anfs` is taken
+   on PyPI). Ruby `Anfs::SDK`, `require "anfs/sdk"`. Recommendation: yes.
+6. **Order**: Ruby (the ui, then Partitia), Python (scripts, agents, outside developers), then
+   TypeScript (web front ends; MCP's own ecosystem). Recommendation: yes.
+7. **The ui first**: yes, as the SDK's first consumer and its proof: `Anfs::RPC` and
+   `Anfs::CLI`'s remote path move into the gem; the ui keeps `Anfs::CLI` as a thin adapter
+   (its `Result`), its host mode becomes the SDK's `exec:` transport (a pipe to `anfs rpc`).
+   Partitia second, by AppWork's agents, once slice 1 is merged (anfs-g61vs Q5). Recommendation: yes.
+8. **MCP**: a stack package (`stack/anfs-mcp`, a placeholder name), harness-facing, on the Ruby SDK
+   and the official Ruby MCP SDK; its tools generated from the `describe` document (reads under the
+   read grant; writes only with a write grant and an explicit flag); stdio, launched by the harness,
+   no listener. After slice 2. Recommendation: yes.
+9. **Transport and auth path**: (a) now: unix socket / loopback and token / `exec:`; (b) next:
+   `ssh://host` (ssh is the auth; nothing new listens); (c) then a tailnet listener whose caller's
+   identity (WhoIs, serve's headers, app capabilities for tagged nodes) maps to a grant: the
+   contract in core, the adapter stack/tailscale's, hrm's seats the policy; (d) OAuth 2.1 client
+   credentials or mTLS only when RWS needs callers off the tailnet. Recommendation: yes, each step
+   its own item.
+10. **The first slice**: (a) `__schema` in `lib/anfs/cli.sh` and `{"describe":true}` in `anfs rpc`
+    (OpenRPC, filtered by grant and `meta.rpc`), bats tests; (b) `core/sdk/ruby`: the runtime lifted
+    from the ui, generated stubs for dsm's declared verbs and core's tools' reads, the drift test,
+    rspec against a stub `anfs rpc`; (c) the ui on the gem by path, its rspec and rubocop green. No
+    publishing, no wire change, no remote. Proof: `Anfs::SDK.from_env.dsm.list(state: "draft")` from
+    the ui container returns typed rows. Recommendation: yes.
+
+**Follow-ups proposed** (not filed):
+
+- plan, toolkit-api: slice 1 (recommendation 10).
+- plan, toolkit-api: the method form on the wire and the Python and TypeScript SDKs.
+- task, toolkit-api: `ssh://` transport in `anfs rpc`'s clients.
+- plan, toolkit-api: caller identity to grant, the tailnet adapter in stack/tailscale.
+- task, audit: vrm's publishing plugin (trusted publishing to rubygems, PyPI, npm) in stack.
+- idea, toolkit-api: the MCP server in stack over the Ruby SDK.
+
+**Follow** (for anfs-pu32, proposed): follow OpenRPC (spec and generator): whether its tooling
+grows (Ruby, Python generators) so ours can be dropped.
