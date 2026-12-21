@@ -647,3 +647,17 @@ sweep in 8, since stack/claude's settings name `~/.local/lib/wsm.d/claude/hook`)
    core/anfsd are installed again there (`-r`: the units' PATH and pinned binaries; the bus
    restarts).
 3. A new shell: `anfs --version`, `ppm ls`, `anfs bus status`, `chorus brief`.
+
+**Decided:** the person, 2026-12-22: no `rjm` (nor any separate personal package manager). A
+person's packages live in their own account's `<user>/.anfs` like any organisation's resources
+(GitHub's users and organisations share one namespace; anfs-pydub): for the person,
+`rjayroach/.anfs` with their nvim and tmux layers and personal packages, over stack's by source
+priority; a clean install is `anfs src add rjayroach` and an install (a personal stack, if wanted).
+ppm stays the engine, as decided. Noted with it, not decided:
+- what anyone else could use goes to stack, not a personal `.anfs`;
+- open: the priority between a person's source and an organisation's when one must win (a
+  security setting on a joined device);
+- a person's packages never go in an organisation's `.anfs`; their person record does;
+- open: whether a personal `.anfs` is public or private;
+- with no "personal" tool beside it, `anfs package` alone could later replace the ppm name (not
+  proposed now).
