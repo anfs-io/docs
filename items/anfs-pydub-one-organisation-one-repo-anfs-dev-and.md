@@ -191,3 +191,10 @@ Questions:
 4. Spaces under `~/spaces/<org>/<space>` (anfs-dev and anfs-admin becoming `~/spaces/anfs-io/dev`
    and `admin`, or one space `~/spaces/anfs-io`)? And now, or only on a clean install?
 5. Files written by `anfs src` only, never linked from a repo?
+
+**Decided:** the person, 2026-12-22, on the sources-file proposal: (1) `.anfs` is the default in
+each organisation's file, not always present; (3) a two-segment address `<org>/<name>` means the
+org's `.anfs`, three segments `<org>/<repo>/<name>` another repo; (5) only `anfs src` writes the
+files, none is linked from a repo. (2) Priority as apt's pin priority: a number on each repo in
+its organisation's file, replacing `active:`; the numbers and defaults are to be proposed. (4)
+open: the person asked what the path cost means.
