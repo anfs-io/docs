@@ -92,7 +92,7 @@ names fnox and 1Password in nats's bus.sh and pcm's runtime.sh/edges.sh: debt, n
 2. One command or two: `anfs check` with `--before <stack|package...>` (preflight, run by
    install.sh against core/system and the shell package, from the source checkout) and with no
    argument after install (the doctor over what is installed). Recommendation: one command, two
-   modes; `anfs preflight` an alias of `anfs check --before`.
+   modes, no separate `anfs preflight` (no aliases in the foundation phase).
 3. Output per audience: developer `-v` (every check, its grade, its why, what we add and why);
    novice default (only what needs a decision, in plain words, no tool names, the onboarding text
    rules); `--json` JSON Lines `{"item","grade":"ok|info|advice|trouble|blocks","why","fix","choice"}`
