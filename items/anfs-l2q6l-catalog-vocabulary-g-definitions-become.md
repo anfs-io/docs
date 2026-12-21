@@ -96,3 +96,14 @@ anfs-eo6s was narrowed (its code rename half is gone with this item): confirm.
 **Decided:** the person, 2026-12-22: (1) the ui's hub moves from `/resources` to `/docs`; (2)
 `pcm-definition.json` is renamed (node2's restarts at the next cim apply do not matter now); (3)
 authentik's blueprints beside the `blueprints/` kind are fine. (4) explained to the person, open.
+
+2026-12-22, core 05931e2: the ui's documentation hub is Help at `/help` (the person decided
+`/docs` above; `/docs` is dsm's plugin's, so the hub went to `/help` as asked in the session).
+`Anfs::Resources` is `Anfs::Help` (`lib/anfs/help.rb`); its views are `Views::HelpPages`
+(`views/help_pages.rb`), because `Views::Help` is already the column popover plugins use; tests
+`test/anfs/help_test.rb`, `test/help_contents_test.rb` (`test/help_test.rb` was the popover's
+already). Rail foot, System entry, About's link, CSS classes and README follow; clean cut, no
+redirect, with a test that `/resources` is a 404. ui Minitest 362 runs, 0 failures, RuboCop clean;
+dsm plugin 116 runs, clean. Live ui restarted (`pcm down ui && pcm up ui`): `/help` 200,
+`/resources` 404, `/docs` 200; headless Chrome at 1440x900 and 390x844, light and dark, on a
+Help document: 200, the rail's entry current, no console errors.
