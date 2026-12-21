@@ -3,9 +3,10 @@ type: item
 id: anfs-nqfrx
 title: "pcm container for Headscale: a self-hosted control server for tsm, later on a cloud host"
 kind: plan
-state: ready
+state: done
 unit: tsm
 created: 2026-12-22
+closed: 2026-12-22
 generated: {by: claude-code, at: "2026-12-22T02:44:36+08:00"}
 ---
 
@@ -29,3 +30,17 @@ to lift the Tailscale plan's limits.
 
 Not in this item: tsm's Headscale support itself (anfs-xa748 step 3), a web UI (headplane), the
 cloud host.
+
+## Log
+
+### 2026-12-22
+
+- state: ready → done (claude-code)
+
+Built `containers/headscale/` in stack (commits 7dd07cf, a439b30, unpushed): compose.yml, config.yaml, .env.schema, container.yml (0.1.1), README.md.
+
+- Image `docker.io/headscale/headscale:v0.29.8` (latest stable, 2026-11-26; 0.30 is alpha only). SQLite in `${PCM_VOLUMES_HOME}/headscale/data`.
+- The image has no shell, so there is no render step: `config.yaml` holds the fixed settings and server_url, listen port, MagicDNS base domain and embedded DERP on/off reach headscale as `HEADSCALE_*` env vars from the schema, which it reads over the file.
+- Default host port 8085 (8080 clashes with telemetry). The CLI socket sits on tmpfs: chmod on a socket fails on a macOS bind mount.
+- `pcm exec headscale -- headscale ...` needs the `--`, or pcm takes `--user` as its own flag.
+- `pcm validate headscale`: valid, no warnings. Smoke: `pcm up` healthy, `/health` returned `{"status":"pass"}` (200), `users create` and `users list` worked, a pre-auth key was created, `pcm down` clean. Smoke data removed. The client join was not run.
