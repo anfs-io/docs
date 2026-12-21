@@ -295,3 +295,26 @@ marketing team's repo is then a repository of the `marketing` space (`~/spaces/<
 `.anfs/spaces/marketing/`. One declarer per organisation: no clash is possible. The alternative,
 every repo declaring spaces under its own name, needs the clash rule (a repo's name and a `.anfs`
 space's name never equal), checked at `anfs src add`, across repos owned by different people.
+
+The person, 2026-12-22, on "only `.anfs` declares spaces": then what of people and devices? It is
+fine for a small organisation, but at 10,000 people nothing can be delegated: a 400-person
+marketing team does everything through `.anfs` instead of its own repo with its own spaces.
+Perhaps the reverse (`.anfs` declares no spaces, every other repo does)? Not settled: to keep
+discussing; flexibility has paid off before.
+
+Claude's thinking (2026-12-22, not decided): the question is not which repo may declare which
+kind, but who owns which name. DNS's answer: the root zone holds names and delegates subtrees;
+a delegate is authoritative inside its subtree and nowhere else.
+- `.anfs` is the organisation's root. Every name under the organisation (a space, a team) has
+  exactly one owning repo; `.anfs` holds the table of delegations (`spaces: {marketing:
+  {delegate: <org>/marketing}}`), and owns whatever it has not delegated.
+- A small organisation delegates nothing: `.anfs` declares everything, one repo. A large one keeps
+  `.anfs` thin (the delegations, the owners, the app, org-wide policy); marketing's repo declares
+  its spaces under `~/spaces/<org>/marketing/`, and may delegate further.
+- No clash is possible: a repo can declare only under names delegated to it, and the tools check
+  it. "Only `.anfs` declares spaces" and "`.anfs` declares none" are the two ends of this.
+- Resources need none of it: their addresses already carry the repo (`<org>/<repo>/<name>`).
+- People and devices: identities are organisation-wide (one person in two teams must be one
+  record), so a delegated team holds its members and seats, not separate identities. At thousands
+  of people the source of identities is the IdP (authentik, Google Workspace) and the device
+  manager, not files in git; the records in a repo then name and reference them.
