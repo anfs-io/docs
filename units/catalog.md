@@ -184,6 +184,7 @@ After the rename "resource" means only the last kind; ppm's "declared resources"
 - [anfs-w3tnj](../items/anfs-w3tnj-every-repository-has-one-stable-id-names.md) idea, draft: Deferred: every repository has one stable id; names like core and stack become labels
 - [anfs-ox8dn](../items/anfs-ox8dn-hrm-people-as-source-definitions-a-space.md) plan, draft: hrm: people as source definitions, a space's seats, identity resolution, then invite and revoke
 - [anfs-tq2dn](../items/anfs-tq2dn-the-definition-standard-typed-folders.md) plan, draft: The definition standard: typed folders, priority, from:, install by address; psm's engine shared
+- [anfs-ujoh1](../items/anfs-ujoh1-a-curated-rated-catalog-of-skills-and.md) idea, draft: A curated, rated catalog of skills (and other definitions) for subscribers: which layer owns it
 - [anfs-3yf4](../items/anfs-3yf4-inventory.md) plan, done: inventory
 - [anfs-8hpd](../items/anfs-8hpd-cleanup.md) plan, done: Cleanup after the inventory
 - [anfs-6jk9](../items/anfs-6jk9-skills.md) plan, done: Skills: live source skills, npx for the rest
