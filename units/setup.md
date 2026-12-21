@@ -125,6 +125,7 @@ chorus stack").
 - [anfs-c0gi](../items/anfs-c0gi-zero-touch-joining-the-tailnet-the-bus.md) idea, draft: Zero-touch joining: the tailnet, the bus, and onboarding at package install
 - [anfs-5993](../items/anfs-5993-onboarding-as-a-wizard-in-the-ui-anfs.md) idea, draft: Onboarding as a wizard in the ui: anfs onboard's steps as forms
 - [anfs-j7g6q](../items/anfs-j7g6q-preflight-what-a-machine-already-has-for.md) idea, draft: Preflight: what a machine already has, for developers, novices and the installer
+- [anfs-pkhqf](../items/anfs-pkhqf-evaluate-what-anfs-s-install-assumes-and.md) idea, draft: Evaluate: what anfs's install assumes, and how careful installers check first (preflight)
 - [anfs-dkhj](../items/anfs-dkhj-interactive.md) plan, done: `-i, --interactive` on every command
 - [anfs-1ha4](../items/anfs-1ha4-git-account.md) plan, done: `git account` and `ssh-key`: the first onboarding step as commands
 - [anfs-eysi](../items/anfs-eysi-revisit.md) plan, done: onboarding, revisited

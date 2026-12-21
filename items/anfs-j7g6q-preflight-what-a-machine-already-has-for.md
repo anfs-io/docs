@@ -54,3 +54,5 @@ do not install (Apple's, Google's) or none, and so on.
 An inventory of what our install assumes, package by package (what it installs, what it would
 collide with), and how careful installers check first (`brew doctor`, rustup, the Determinate Nix
 installer's planner, Docker Desktop against podman, devbox). Its item links here when filed.
+
+Filed as [anfs-pkhqf](anfs-pkhqf-evaluate-what-anfs-s-install-assumes-and.md): the inventory, the practice and seven recommendations.
