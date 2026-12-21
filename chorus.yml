@@ -1,6 +1,0 @@
-# This repo is the docs store of the space anfs-dev (its space.yml: role: docs; chorus FORMAT.md
-# 2.6). What it governs, and the guard, are the space's policy:; here only the store's own.
-report:
-  repos:
-    - cnfs
-    - anfs-dev/events
