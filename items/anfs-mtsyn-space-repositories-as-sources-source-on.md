@@ -3,9 +3,10 @@ type: item
 id: anfs-mtsyn
 title: "Space repositories as sources: source: on a repository entry; links: and stores.also removed"
 kind: plan
-state: ready
+state: done
 unit: wsm-spaces
 created: 2026-12-22
+closed: 2026-12-22
 generated: {by: claude-code, at: "2026-12-22T05:34:40+08:00"}
 ---
 
@@ -41,3 +42,40 @@ commits counted by dsm and rsm, guarded by chorus, mapped by label as `also:` ma
    resolve both paths.
 7. This Mac: `wsm install anfs-dev` makes the links; the old `sources` link goes; the brief, `dsm
    lint` (its two anfs-admin errors gone) and the ui still work.
+
+## Log
+
+### 2026-12-22
+
+- state: ready → done (claude-code): core 7f51d4d, stack 4723761, anfs-dev 0f1b34e; links live on this Mac
+- Implemented (claude-code), merged to main, not pushed:
+  - core 7f51d4d: wsm `source:` entries (validated; install adds and clones a missing source via
+    the sources library, then links the path, absolute; anything else at the path refused, never
+    moved; remove takes the link only; repo ls `source`, `source_dir`, `not linked`; repo push,
+    ssh, id pass it over); `links:` an error naming `source:`; schema (`source`, url optional,
+    `links` and `stores.also` gone); `wsm migrate` turns `stores.also`, `guard.also`, `links:`
+    into `source:` entries; dsm counts source entries as the tree (from the link or the source's
+    own clone), lints a leftover `stores.also`, `dsm migrate` runs `wsm migrate`; rsm docs. No
+    version bump: the pre-push hook bumps (vrm).
+  - stack 4723761: chorus's guard drops `guard.also`/`policy.governs` (lint warnings naming `wsm
+    migrate`); source entries guarded as the tree, from both paths; FORMAT, README, skill.
+  - anfs-dev 0f1b34e: space.yml `{source: core}`, `{source: stack}`, `{source: anfs-dev, path:
+    anfs}`; `stores.also`, `guard.also` (with the stale anfs-admin/*) and `links:` gone;
+    spaces/AGENTS.md (clones, linked sources, `rg -L` / `find -L`).
+- Tests (temp HOME, PCM_* unset, ANFS_TEST_UNSET=CLAUDE, named files): wsm sources (new, 8),
+  move, roles, validate, install, manage, ids, skills: 136 ok; dsm records, index, features, qa,
+  write, docs, migrate, store-migrate: 67 ok (a new source test: both paths, the lint warning);
+  chorus stores, check, brief, claude, project, hierarchy, org, skip, chorus: 67 ok (a new check
+  test: link and source path both governed, briefs from both). Only the slow timing test of
+  check.bats is load-sensitive (46-50 ms against 50).
+- This Mac: `wsm install anfs-dev` linked core, stack, anfs (to
+  `~/.local/share/anfs/sources/{core,stack,anfs-dev}`) and AGENTS.md; the old `sources` link
+  removed (a link). `dsm lint`: 0 errors, the known anfs-l9vlw warning only. `chorus brief`, `chorus
+  check` and the Claude Code hook (session-start, pre-edit: deny on main) answer the same from
+  `~/spaces/anfs-dev/core` and `~/.local/share/anfs/sources/core`; `chorus store show anfs` covers
+  core, stack, anfs, infra, website; the ui's /items 200.
+- For the person (spec 5: rws-io is read-only here): rws's space.yml is in a rws-io repo (`~/.local/share/anfs/sources/rws`,
+  `rws-io/anfs`), left as it is: its `stores.also: [rws]` and `guard.also: [rws]` are read by
+  nothing now, so the rws source is neither counted nor guarded until `wsm migrate rws` (it writes
+  `{source: rws}`) is run and committed there. Other hosts: pull core with anfs-dev, then `wsm
+  install anfs-dev` (an old wsm warns of the url-less entries).
