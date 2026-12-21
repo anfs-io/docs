@@ -218,3 +218,10 @@ and the API's two sockets; `anfs bus status` is all ok. Found:
    `~/.local/bin`: it needs its own formula (anfs-bj4pp's slice) to leave HOME.
 3. `anfs bus status` reports podman `away`: pcm is no longer in the product, so the bus should not
    expect podman.
+4. `anfs setup` links the skills to the versioned Cellar path
+   (`Cellar/anfs/0.51.0-dev.1/libexec/skills/...`), so they break at the first `brew upgrade`;
+   they should go through `opt/anfs`, as `sources/core` already does.
+5. ppm (split-ppm) carries no copy of core's library: it loads core's `lib/anfs` (link.sh and the
+   rest) through the `anfs` on PATH, so ppm needs anfs installed. If ppm becomes the person's own
+   tool independent of anfs (the lean), what it uses from core must move with it or stay a
+   declared dependency. Its README still describes `~/.local/lib/anfs` as its link.
