@@ -342,3 +342,43 @@ Proposals (Claude, 2026-12-21), none decided:
 only the shared library (`lib/anfs`); `anfs`, ppm and the extensions depend on it, so ppm installs
 and removes `anfs` like any other package with no cycle and no copy (proposal 1 of the rings 0
 and 1 run is replaced by this).
+
+### Progress: anfs-lib, paused (2026-12-21)
+
+Paused by the coordinator before any commit (the person is weighing ppm back inside core, which
+may make anfs-lib unnecessary). Nothing committed, the VM not booted; the work is uncommitted in
+the `split` worktrees:
+
+- **core** (`~/work/split-core`, 16 paths): `anfs-lib` (packages/anfs/home/.local/bin/anfs-lib,
+  bin/anfs-lib), the locator: prints `<dir>/lib/anfs` beside its `<dir>/bin/anfs-lib`, links
+  followed, bash 3.2; the first on PATH is the active core's (a checkout's bin first wins). The
+  template's ext preamble is `_anfs_lib=$(anfs-lib)`. lib/anfs no longer reaches the tree by a
+  path relative to itself (onboard.sh `_ob_own_yml`, tool.sh's columns.yml and tool check's link,
+  git-hooks/run without `cd -P`): through ANFS_CORE_DIR, so a tree whose lib/anfs is a link
+  works. `anfs` lists no `lib` from packages. AGENTS.md "Where core runs from" says the one way.
+  anfs 0.51.0-dev.3. New anfs-lib.bats (9 ok); work, bash, tool, hooks, setup, src-rename pass;
+  onboard.bats: test 3 fails as before, test 19 failed once (not yet rerun: ppm changed mid-run).
+  Layering clean, no allow lines.
+- **tap** (`~/work/split-homebrew-tap`): `Formula/anfs-lib.rb` (lib/anfs into libexec/lib,
+  anfs-lib into libexec/bin and bin; depends bash, yq); `anfs.rb` depends on it, replaces its
+  tree's lib/anfs with a link to `opt/anfs-lib/libexec/lib/anfs`, links no bin/anfs-lib; README.
+  Not `brew style`d. `~/scratch/split-tools/mktap` builds anfs-lib from the same tarball.
+- **ppm** (`~/work/split-ppm`, 17 paths): ppm's preamble through anfs-lib; install.sh brews
+  `anfs-io/tap/anfs-lib` (not anfs) and writes the source list through anfs-lib's library
+  (`anfs_src`: list, add, update, own; a temp script so bash.sh can re-exec under bash 5), never
+  runs `anfs`; packages/anfs declares `brew: [anfs-io/tap/anfs]`, setup in post_install,
+  `setup --undo` in pre_remove (so `ppm remove anfs` uninstalls the formula ppm installed);
+  ppm's package declares anfs-lib; tests link anfs-lib only. ppm 0.52.0, packages/anfs 0.2.0.
+  install.bats 6 ok; 13 of the 24 files run, all ok, before the pause.
+- **stack** (`~/work/split-stack`, 34 paths): every ext preamble, the claude and chorus hooks'
+  `_anfs_lib_from_path`, firstmate's and rpi-imager's ANFS_WORK line through anfs-lib; the test
+  helpers link anfs-lib. Not working yet: account.bats (11), chorus brief.bats (6), check.bats
+  (13) and oh-my-zsh.bats (1) fail, not investigated; package versions not bumped.
+
+Proposals (Claude, 2026-12-21), none decided:
+
+1. `anfs-lib` the command name (anfs's package seam would read it as `anfs lib`: hidden).
+2. With anfs-lib alone a tool runs in no tree (ANFS_CORE_DIR empty): no shipped anfs.env
+   defaults (HOMEBREW_NO_AUTO_UPDATE) or system list for ppm; ppm.env could carry them.
+3. ppm's installer writes anfs's source list through the library (no `ppm src`); after it, a
+   machine without anfs edits user.yml or installs anfs.
