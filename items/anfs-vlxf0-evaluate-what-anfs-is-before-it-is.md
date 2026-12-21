@@ -468,7 +468,10 @@ Proposals (Claude, 2026-12-21), none decided:
 
 ### Proposal: the distro step, the engine/CLI line (Claude, 2026-12-21)
 
-Proposals, none decided:
+Proposals 1 to 3 are superseded by the person's decision below (ppm stays whole in distro/; the
+rename to `anfs package`, its inventory of 213 files and ~1638 lines, and the per-host move of
+`~/.local/state/ppm` are not to be done; the person's layer is `rjm`, a later step). Proposal 4 is
+revised in "Progress: the distro step". The original text:
 
 1. **The engine** is everything `anfs package` needs to install from the anfs package format, in
    `distro/lib/anfs/package/`: list, show, deps, path, install, remove, prune, upgrade, software,
@@ -496,3 +499,63 @@ as the engine and command (no rename to `anfs package`, no ppm package in stack)
 "ppm becomes a stack package". The person's own layer is a new stack package, `rjm`: a personal
 package manager on the anfs package format, depending on anfs, installing into HOME, where anfs's
 extensions install into their own folder. The same engine; the difference is the root.
+
+### Progress: the distro step (Claude, 2026-12-21)
+
+Merged on this Mac's main (not pushed): core@5bda822, stack@75bd1c3, homebrew-tap@c229231 (its
+first commit, local main). Worktrees removed. Found: anfs-xk18t (cnfs's `cnfs` and rjayroach's
+`pjm` still name `~/.local/lib/anfs`).
+
+- **core/distro/**: `bin/anfs`, `bin/ppm`, `lib/anfs/`, `lib/ppm/`, moved (git mv) from
+  packages/anfs and packages/ppm, which keep what goes in the home (settings, shell helpers, the
+  hook pieces, anfs work, iso). ppm keeps its name.
+- **The lookup**, in every entry script of core and stack, the harness hooks and settings, the git
+  hook runner: `ANFS_LIB` when set, else `<prefix>/lib/anfs` beside the `anfs` on PATH, links
+  followed until a prefix has one; `distro/bin/{anfs,ppm}` take their own path. No prefix is
+  written anywhere. `~/.local/lib/anfs` and `~/.local/lib/ppm` are gone. anfs runs its own ppm;
+  the hook runner and the launchd/systemd units name the installed library's `bin/anfs`.
+- **`anfs setup`** (lib/anfs/setup.sh): what install.sh did after the prerequisites. `--sources`,
+  `--repo`, `--as`, `--base`, `--dev` (this Mac's shape: `~/.local/bin/{anfs,ppm}` linked to the
+  core checkout's `distro/bin`, `ANFS_LIB` in anfs.local.env).
+- **install.sh**: the prerequisites as before, `brew install anfs-io/tap/anfs` (`--tap <dir>` taps
+  a local copy first), then `anfs setup`. No shell config written.
+- **The tap**: `Formula/anfs.rb` installs distro/ only (`bin.install`, `lib.install`, the release
+  in `lib/anfs/VERSION`, so `$(brew --prefix)/lib/anfs` is the library); README.
+- **The version**: `anfs --version`/`ppm --version` read `lib/anfs/VERSION`, else
+  `releases/anfs/release.yml`. `ppm install` refuses a package whose `meta.anfs.min` is newer
+  than the installed anfs, before anything changes.
+
+Tests (named files and their neighbours, temp HOME): core's anfs, ppm, pmm (not e2e), pcm,
+anfsd, nats, dsm, dvm, hrm, psm, rsm, vrm, wsm, podman suites green but the known ones (onboard 3,
+settings 1/4/5, upgrade-leftovers 4/5, pcm-local-env 5) and runner 7 (31 bare `!` on main
+already); system 7 now passes. Stack's touched packages green but what fails on main too
+(1password and bitwarden vsm-plugin 1, obsidian docs 23 and init 13, ventoy 3/4, vsm files 2 and
+init 13, portable 4, git onboard 14 of 25). Layering clean, no new allow lines (two install.sh
+entries paid off).
+
+The VM (distro-deb/deb, Debian 13 arm64, left running): `bash /src/core/install.sh --tap /tap
+--sources /src` from a fresh disk, exit 0: Homebrew, yq and mise, the tap, `brew install
+anfs-io/tap/anfs` (`/home/linuxbrew/.linuxbrew/Cellar/anfs/0.51.0-dev.2`), `anfs setup`: core and
+stack linked, core/ppm and core/anfs, `anfs install system` (podman from apt, the skills linked).
+Then `anfs --version`/`ppm --version` 0.51.0-dev.2, `anfs src ls`, `anfs src show core`, `anfs
+package list` (9 packages), the rpc sockets active, `wsm ls`, `dsm --version`, completion for
+anfs, ppm, dsm, wsm; `anfs package install core/vrm` and `remove`; core/pcm is the system stack's
+(remove keeps it, said); `ppm install core/nats core/anfsd`: `anfs bus status` ok, anfs-nats and
+anfsd units running. The first run found psm's hook needing `~/.local/bin` on PATH: `anfs setup`
+puts it there for its run.
+
+This Mac: rehearsed in a temp HOME first (the old install, then the switch), then the merge and the
+switch in one command: core ff, `~/.local/bin/{anfs,ppm}` to core's `distro/bin`, stack ff,
+`ANFS_LIB` in anfs.local.env, the repos on the old runner (core, stack, anfs-dev, events, runtime)
+moved; then `ppm install -r core/ppm core/anfs` (the stale lib links gone, the rpc plist names
+distro/bin/anfs). A new zsh and a new bash login shell: `anfs --version`, `dsm list`, `wsm ls`,
+completion, `anfs bus status`, `chorus brief`, `ppm ls`.
+
+#### Proposal: a source follows the release (revises 4)
+
+None decided. The existing `ref:` (`anfs src set-ref`) is enough, no new key: `anfs setup` sets
+`ref: v<version>` on core when the installed anfs is a release, and leaves it on the default
+branch for a pre-release or `--dev`. A machine following main (this Mac) is a `--dev` machine.
+`brew upgrade anfs-io/tap/anfs` then `anfs src set-ref core v<new>` moves both; a later step can
+make `anfs src update` follow the formula's version by itself.
+
