@@ -151,3 +151,55 @@ The person's lean, not decided (2026-12-21): ppm goes back to being the person's
 manager, the one built before anfs, in its own repo; anfs is one of its packages, installed through
 the tap, and anyone may use ppm the same way. Outline in the conversation of 2026-12-21; to be
 settled before the split moves ppm.
+
+### Progress: the split (2026-12-21, paused before the ui gem and the VMs)
+
+On branch `split` of each repo, never merged, nothing pushed; new repos local with no remote.
+
+- **core** (`~/work/split-core`, rebased on main 892f882): `969af42` core runs from any install
+  location (lib/anfs from the command's own path, `<tree>/bin`, `install.env`, the home-lib and
+  content layering rules); `00dfc42` ppm out of core, `anfs setup` (and `--undo`), `anfs shell
+  init`, install.sh through Homebrew (refuse Intel and Rosetta, Homebrew, `brew install
+  anfs-io/tap/anfs`, `anfs setup`), stacks/system the product list, system.yml core only, NATS from
+  PATH when brewed, PPM_FPATH renamed ANFS_FPATH, implode undoes setup. AGENTS.md "Where core runs
+  from" says how. Named bats files pass (setup, install, system, rpc, registry, listener, work,
+  tool, cd, bash, conf, hooks, isolation, xdg, src-rename, nats, anfsd, podman); onboard.bats test
+  3 fails as it does on main. Layering clean.
+- **stack** (`~/work/split-stack`, on main 01aa3f5): `c5e07e4` every stack command on core's ext
+  preamble (lib/anfs through the anfs on PATH), the harness hooks likewise, stack/zsh's and
+  stack/bash's rc eval `anfs shell init`. Left: git/tests/account.bats (11), oh-my-zsh.bats (1) and
+  chorus.bats (3) fail where main passes: tests that stub `anfs` on PATH, which the ext preamble
+  now resolves lib/anfs through.
+- **ppm** (`~/work/split-ppm`, new): `28f4820` packages/ppm as core had it, finding lib/anfs
+  through the anfs on PATH; its implode removes its link, never its source. Its 24 files pass
+  against split core (ANFS_TEST_CORE). Whether ppm is the person's own package manager is not
+  settled: nothing here assumes either way.
+- **tap** (`~/work/split-homebrew-tap`, new): `cacd574` `Formula/anfs.rb`, core's tarball run in
+  place from libexec, `install.env` at the opt path, the product's commands in bin, dsm's ui plugin
+  at `share/anfs/ui/plugins/dsm`, nothing under $HOME; depends_on bash, git, gum, jq, nats,
+  nats-server, node, sqlite, yq (gh recommended); arm64 only on macOS. `brew style` clean. The
+  formula's layout was laid out by hand in a temp prefix: `anfs setup --no-services` linked
+  sources/core and wrote only the rc line; no `~/.local/bin` or `~/.local/lib`.
+- **Not started** (the person's pause): the anfs-ui gem (a draft in `~/work/split-anfs-ui`, not
+  committed, untested), the machine-family formulae, a ppm package of anfs, content out of core,
+  the VMs (`~/scratch/split-deb/pmm.yml` written, never booted).
+
+Proposals, none decided:
+
+1. The content source's name, for node, the onboard-* stacks and the docker alias.
+2. The machine family's repo (pcm, pmm, pmm-network, qemu, podman, varlock, images), and cim's.
+3. The stack split: which stack packages are content.
+4. A kind registration contract, so core stops naming ppm, pcm, pmm, psm and wsm (ANFS_TOOLS) and
+   reading ppm's state.
+5. ANFS_WORK for an install that is not a checkout.
+6. The ui's plugins (the coordinator's design, as built in the draft): the plugin path
+   (ANFS_UI_PLUGINS, ANFS_UI_PLUGIN_PATH, `$XDG_DATA_HOME/anfs/ui/plugins/`,
+   `$(brew --prefix)/share/anfs/ui/plugins/`, first of a name wins), one subfolder a plugin, its
+   plugin.yml's `anfs-ui:` requirement, an incompatible one skipped with a warning.
+7. Stack tests that stub `anfs`: a stub that is a tree (`packages/anfs/home/.local/bin/anfs`
+   beside lib/anfs), or an override such as ANFS_LIB_DIR for the ext preamble.
+
+Cut-over of this Mac (for the person, with a rollback), not done: `brew tap` the real tap, `brew
+install anfs`, remove ppm's links of the product, make `sources/core` the checkout (it overrides),
+`anfs setup`, `anfs hooks install` (the hooks path moved), add stack to user.yml; rollback is
+`brew uninstall anfs` and `ppm install core/anfs` from main.
