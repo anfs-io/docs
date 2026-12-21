@@ -135,3 +135,18 @@ recognised SPDX id (read the file first); publishing needs registry accounts the
 
 **Follow** (for anfs-pu32, proposed): follow OpenRPC (spec and generator): whether its tooling
 grows (Ruby, Python generators) so ours can be dropped.
+
+## The person's answers (2026-12-21)
+
+**Decided:** (the person, 2026-12-21)
+
+1. **JSON-RPC 2.0 now, a clean cut** (recommendation 2): the toolkit API's wire becomes JSON-RPC
+   2.0 in this release, with the schema (recommendation 1) that maps a method's params to its
+   argv. The old `{"run":[...]}` form is not kept. Proposed (Claude): `anfs.run` with `params:
+   {argv: [...]}` as a temporary method for tools that declare no schema yet, under the same grant
+   checks, dropped when every tool has one; streaming as notifications before the final response,
+   as LSP does.
+2. **The SDKs in a repository of their own**, not in core (recommendation 4). Proposed (Claude):
+   one repo, `anfs-io/sdk` (`ruby/`, `python/`, `typescript/`, one generator, one drift test),
+   the schema exported from core into it as a file, a part of the anfs release ordered events,
+   runtime, sdk, core, with core pinning the SDK for the ui as it pins anfsd.
