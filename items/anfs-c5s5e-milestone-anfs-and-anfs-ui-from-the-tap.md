@@ -25,3 +25,11 @@ tap's releases (and ppm for the person's own setup), is a hub for its own VMs (L
 not joined to this Mac's bus. Deployments are tested on this Mac in VMs that join a test hub (a
 second NATS on other ports, or a VM as hub), never this Mac's live bus. Before the cut: check that
 nothing on this Mac depends on events from Sapphire (it is the `cnfs` hub today).
+
+**Decided:** (the person, 2026-12-21) the target layout, after this milestone and as a separate
+step once the dust settles: this Mac runs the tap as production, as Sapphire does; development
+moves into a Debian VM on this Mac; test VMs run as siblings on this Mac, started from it (an M1
+Pro: no nested virtualization; the Mac travels and must hold everything needed); node2 is for
+cluster testing. The docs store is shared from the Mac into the dev VM, one copy for both.
+Open: signing and pushing from the dev VM without a prompt every few minutes (see the item filed
+for it).

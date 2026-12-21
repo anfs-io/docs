@@ -124,6 +124,7 @@ chorus stack").
 - [anfs-vgm0](../items/anfs-vgm0-no-one-command-brings-a-machine-up-to.md) idea, draft: No one command brings a machine up to its sources
 - [anfs-c0gi](../items/anfs-c0gi-zero-touch-joining-the-tailnet-the-bus.md) idea, draft: Zero-touch joining: the tailnet, the bus, and onboarding at package install
 - [anfs-5993](../items/anfs-5993-onboarding-as-a-wizard-in-the-ui-anfs.md) idea, draft: Onboarding as a wizard in the ui: anfs onboard's steps as forms
+- [anfs-5sio4](../items/anfs-5sio4-ssh-signing-and-pushes-without-a-prompt.md) idea, draft: SSH signing and pushes without a prompt every few minutes, for the Mac and the dev VM
 - [anfs-bj4pp](../items/anfs-bj4pp-evaluate-goreleaser-a-homebrew-tap.md) idea, draft: Evaluate: goreleaser, a Homebrew tap, signing and provenance vs vrm and install.sh (incorporate)
 - [anfs-bjxsp](../items/anfs-bjxsp-automation-never-acts-as-the-person-an.md) plan, draft: Automation never acts as the person: an app per organisation, trusted publishing, break-glass
 - [anfs-c5s5e](../items/anfs-c5s5e-milestone-anfs-and-anfs-ui-from-the-tap.md) plan, draft: Milestone: anfs and anfs-ui from the tap, ppm restructured, a stable SDK, then the Partitia engine
