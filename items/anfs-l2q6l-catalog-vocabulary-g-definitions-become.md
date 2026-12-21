@@ -5,6 +5,7 @@ title: "Catalog vocabulary (g): definitions become resources, the resources kind
 kind: plan
 state: ready
 unit: catalog
+needs: person
 created: 2026-12-22
 generated: {by: claude-code, at: "2026-12-22T02:44:35+08:00"}
 ---
