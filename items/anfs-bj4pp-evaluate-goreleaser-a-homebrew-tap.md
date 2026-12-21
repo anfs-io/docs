@@ -154,3 +154,7 @@ moving to OSS".
 In [the research](anfs-bj4pp-evaluate-goreleaser-a-homebrew-tap.research.md), all read 2026-12-21.
 
 What anfs is before it is packaged (the boundary this waits on): [anfs-vlxf0](anfs-vlxf0-evaluate-what-anfs-is-before-it-is.md) (it reverses rec 5 to (b) and leaves slice 1 free to start).
+
+**Decided:** (the person, 2026-12-21) the .deb is planned, not hosted: the release slice may build
+it (going through the motions), but nothing is published to an apt repository or any package host
+until anfs's own deployment tool is ready.
