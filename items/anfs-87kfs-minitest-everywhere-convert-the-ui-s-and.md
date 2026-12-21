@@ -20,3 +20,5 @@ The Ruby SDK (anfs-73dj6) is written in Minitest from the start.
 
 Order (Claude, proposed): convert the suites first, behaviour unchanged, so the ui's move onto the
 Ruby SDK (next, anfs-73dj6) is made under its final tests.
+
+The suites evaluated before the conversion, with a proposed order: anfs-l2j0l.
