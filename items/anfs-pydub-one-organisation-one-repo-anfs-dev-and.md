@@ -5,7 +5,6 @@ title: "One organisation, one repo: anfs-dev and anfs-admin merge into anfs-io/a
 kind: plan
 state: draft
 unit: catalog
-needs: person
 created: 2026-12-22
 generated: {by: claude-code, at: "2026-12-22T02:46:38+08:00"}
 ---
@@ -46,7 +45,7 @@ that root source the org's one `anfs` repo.
    `anfs-dev`/`anfs-admin` as sources; every machine's `anfs src` (this Mac, node2, bp1,
    Sapphire). Waits for anfs-l2q6l, which is editing the anfs-dev repo now.
 
-**Needs the person:**
+Asked the person (answered below):
 
 1. Local source names: keep short names (`cnfs`, `rws`, `lgat`, and `anfs` for anfs-io), or name
    every source by its GitHub owner (`anfs-io`, `cnfs-io`, ...)? Recommended: the owner, since
@@ -91,3 +90,22 @@ owner of the same name is a different organisation: GitHub is the default, anoth
 convention. `anfs src add <org>` is a shortcut; a URL (any forge, any repo name) and the local
 name can always be given instead (`--as`). The case already here: Roteoh's organisation on GitHub
 is `maxcole`, so its record is `maxcole/.anfs`, and its source may be named `roteoh` with `--as`.
+
+**Decided:** the person, 2026-12-22 (the rest):
+- `anfs src add <org> [label]`: the label is the optional second argument, as `anfs src add <URL>
+  [ALIAS]` takes it today (no `--as`). The first argument is a bare owner (resolves to
+  `github.com/<owner>/.anfs`) or a URL.
+- Question 2: the person arranges the spaces in the merged repo.
+- Question 3: `rjayroach` is treated as an organisation for now (`rjayroach/.anfs`).
+- Question 5: the person renames the repos on GitHub and says which orgs are done; then the
+  origins of the local clones are re-pointed and confirmed.
+- Local labels stay as they are (`anfs-dev`, `anfs-admin`, `cnfs`, `rws`, `lgat`, `rjayroach`):
+  they are linked everywhere. A clean install gives each source its label with `anfs src add`.
+
+## Left to build
+
+1. `anfs src add`: a first argument with no scheme, host or path is an owner, resolved to
+   `git@github.com:<owner>/.anfs` (or https, as the other sources); the alias defaults to the owner.
+2. Core's docs (consumers' voice): an organisation is `<org>/.anfs`; the shortcut and its overrides.
+3. After each GitHub rename the person reports: `git remote set-url origin` on each clone (this Mac,
+   then node2, bp1, Sapphire), and confirm with `git fetch`.
