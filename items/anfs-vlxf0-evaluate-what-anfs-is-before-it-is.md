@@ -231,3 +231,8 @@ and the API's two sockets; `anfs bus status` is all ok. Found:
 carrying its code and its ui plugin (into the plugin path). ppm stays in anfs-io's tap and depends
 on anfs. Open: the formulae's names (homebrew-core already has `pdm`, Python's package manager,
 whose command is also `pdm`).
+
+**Decided:** (the person, 2026-12-21) the machine family's formulae are named `anfs-<tool>`
+(`anfs-pmm`, `anfs-pcm`, ...); `anfs` and `anfs-ui` keep theirs; commands keep their names. pdm gets a
+new command name before it ships (homebrew-core's `pdm` is Python's). Open: which tools are anfs's
+core, its extensions, or helpers outside anfs (the conversation of 2026-12-21).
