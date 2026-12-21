@@ -156,3 +156,7 @@ each command's declaration (anfs-73dj6) is the tool contract anfs-y5g4's slice (
 rest of anfs-y5g4 (contract.yml for hooks and settings, `uses:`, `anfs used-by`) stays open until
 the schema is done. Order (the person): the schema, then the Ruby SDK as soon as possible, then the
 ui refactored onto it.
+
+**Decided:** (the person, 2026-12-21) a clean cut: each command's grant (read or write) is declared
+in its own `cli_cmd`, read by the schema and by `anfs rpc`; `meta.rpc` in package.yml is only
+`meta: {rpc: true}`, the owning package's opt-in that its tool is reachable through the API.
