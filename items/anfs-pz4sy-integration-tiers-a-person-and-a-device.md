@@ -83,11 +83,16 @@ device until gap 1-4 close.
    trusted operator` (`HRM_LEVELS`, lowest first), replacing `consultant employee trusted` outright:
    no aliases for the old names, since anfs is still building its foundation. An optional
    `engagement:` (consultant, employee, partner) grants nothing.
-2. **Devices**: their own definition type, `devices/<name>/device.yml` (owner handle, tier,
-   platform, identities: tailscale node, leaf user, ssh host key), in the organisation's root
-   source, owned by hrm (invite and revoke span both). Options: this; a `devices:` list on
-   person.yml; a new core tool; pmm's machines (no: those are VMs pmm makes, which may *point* at
-   a device record when they join). Recommendation: this.
+2. **Devices**: **Decided:** (the person, 2026-12-21) a core tool of their own, **dvm** (device
+   manager), whose resource is `devices/` (`devices/<name>/device.yml`), not hrm's: people and
+   devices are different things, as people and agents are. A device names its owner's handle (a
+   person, or the organisation for its own hosts). dvm's scope (Claude, proposed): inventory,
+   identity (tailscale node, leaf user, ssh host key), enrolment from the device, posture,
+   revocation and a lost-device report; not building VMs (pmm) or configuring hosts (cim's hosts
+   layer, stack), which may point at a device record. Open: offboarding spans hrm and dvm, and
+   dvm depends on hrm for owners; proposed (Claude): `anfs leave`, the counterpart of `anfs join`,
+   calls hrm then dvm in order, publishing the events as it goes; the alternative is dvm reacting
+   to `person.revoked`. A JumpCloud evaluation (filed separately) looks for ideas to lift.
 3. **The portal's authorship**: PRs opened by the GitHub App's installation, her name as commit
    author with a trailer, the record in hrm; no repo access for guests. Options: this; make her a
    Read collaborator so user tokens attribute the PR to her. Recommendation: this.
