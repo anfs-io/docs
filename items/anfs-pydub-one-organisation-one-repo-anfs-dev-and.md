@@ -198,3 +198,15 @@ org's `.anfs`, three segments `<org>/<repo>/<name>` another repo; (5) only `anfs
 files, none is linked from a repo. (2) Priority as apt's pin priority: a number on each repo in
 its organisation's file, replacing `active:`; the numbers and defaults are to be proposed. (4)
 open: the person asked what the path cost means.
+
+The person, 2026-12-22, revisiting (5): the list of an organisation's repos must come from
+somewhere: from its `.anfs`, so a change travels with the repo instead of staying local to one
+machine. Claude's proposal (not decided), apt's own split:
+- the declaration (the org's repos, their URLs, default priorities) is a file in `<org>/.anfs`,
+  read by `anfs src` from the checkout (no copy, no link): apt's `sources.list.d` file that a
+  vendor's package ships;
+- the machine's choices (a pin that differs from the default, a repo left out) are
+  `~/.config/anfs/sources/<org>.yml`, written only by `anfs src`, often absent: apt's
+  `preferences.d`. Shared text and local choice never share a file, which was the conflict.
+- An outsider cannot read anfs-io's private `.anfs`, so the toolkit's declaration (core, stack)
+  ships with the distro (the formula), or anfs-io's `.anfs` is public.
