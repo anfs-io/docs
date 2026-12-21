@@ -95,5 +95,7 @@ simple as possible; a second app only when a use case needs one (the portal, per
 automation pushes and pulls over https with a credential helper handing git the app's token, so
 the SSH prompts go. (4) To evaluate (an agent): git as a core tool, as pcm wraps podman or vsm
 takes its backends as plugins, with GitHub and GitLab as plugins or configuration behind one
-interface. (5) anfs-io first; the person creates its app in GitHub's web interface. Question 2
-(agents' identity) not answered: one bot, the agent named in trailers, until a job needs more.
+interface. (5) anfs-io first; the person creates its app in GitHub's web interface.
+
+Still open: question 2 (agents' identity); proposed, not decided: one bot, the agent named in
+trailers, until a job needs more.
