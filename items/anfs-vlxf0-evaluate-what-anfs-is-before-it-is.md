@@ -490,3 +490,9 @@ Proposals, none decided:
    checked out detached), a developer's user.yml says `ref: main`. `anfs src update` fetches, then
    checks out what the ref names. `meta.anfs.min` is checked against the installed anfs's version
    at `anfs package install`.
+
+**Decided:** (the person, 2026-12-21) ppm stays in anfs under its own name, moved into `distro/`
+as the engine and command (no rename to `anfs package`, no ppm package in stack); this replaces
+"ppm becomes a stack package". The person's own layer is a new stack package, `rjm`: a personal
+package manager on the anfs package format, depending on anfs, installing into HOME, where anfs's
+extensions install into their own folder. The same engine; the difference is the root.
