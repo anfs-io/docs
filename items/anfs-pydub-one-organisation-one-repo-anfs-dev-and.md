@@ -104,6 +104,21 @@ is `maxcole`, so its record is `maxcole/.anfs`, and its source may be named `rot
 
 1. `anfs src add`: a first argument with no scheme, host or path is an owner, resolved to
    `git@github.com:<owner>/.anfs` (or https, as the other sources); the alias defaults to the owner.
+   Done: core d48e512.
 2. Core's docs (consumers' voice): an organisation is `<org>/.anfs`; the shortcut and its overrides.
+   Done: core d48e512.
 3. After each GitHub rename the person reports: `git remote set-url origin` on each clone (this Mac,
    then node2, bp1, Sapphire), and confirm with `git fetch`.
+
+## Log
+
+2026-12-22, core d48e512 (steps 1 and 2): `anfs src add <owner> [alias]`. A first argument with
+no `://`, no `git@`, no `:` and no `/`, that is no directory where it runs and is a GitHub owner
+name (letters, digits, `-`), is `https://github.com/<owner>/.anfs`: https, as system.yml's shipped
+sources are written (`anfs src ssh` switches it). The alias defaults to the owner; a given alias
+wins; URLs and paths as before. `--help` and the declared arguments (`url`, `[alias]` with their
+help) say so (the vendored SDK in the ui picks the help text up at its next vendoring). Docs:
+`docs/concepts/sources-and-the-catalog.md`, "An organisation's source". Tests: one new case in
+`packages/anfs/tests/sources.bats` (owner to URL, alias default, alias override, a directory
+named like an owner, a URL unchanged, a non-owner word refused); sources.bats 43/43,
+src-list-edit 6/6, src-ref 10/10, no network. Left: step 3 (the person's GitHub renames).
