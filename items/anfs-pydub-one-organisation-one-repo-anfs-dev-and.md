@@ -210,3 +210,20 @@ machine. Claude's proposal (not decided), apt's own split:
   `preferences.d`. Shared text and local choice never share a file, which was the conflict.
 - An outsider cannot read anfs-io's private `.anfs`, so the toolkit's declaration (core, stack)
   ships with the distro (the formula), or anfs-io's `.anfs` is public.
+
+**Decided:** the person, 2026-12-22, on where the files come from: an organisation's file in
+`~/.config/anfs/sources/` is a declaration of its repos and what they are, linked from the repo;
+a machine's priorities are one separate file, specific to the machine and often absent, declaring
+the priorities applied to each organisation's repos. The tool ships `anfs-io.yml` listing core and
+stack (public repos, meant for the tool). Open: anfs-io's `.anfs` is implied by default, but most
+machines must not get it (only the developers and the person).
+
+Claude's recommendation on the open point and the file's name (not decided):
+- the implied `.anfs` applies when an organisation is added (`anfs src add <org>`); a file says
+  what it holds, and the shipped `anfs-io.yml` states its repos (core, stack) and no `.anfs`. A
+  developer who runs `anfs src add anfs-io` gets the `.anfs`, whose own declaration replaces the
+  shipped one (and still lists core and stack). No clone of a private repo is ever attempted on a
+  machine that did not ask: it would fail at every update, or prompt for credentials.
+- the priorities file cannot be named `priorities.yml` beside the organisations' files: a GitHub
+  organisation could be named `priorities`. A name no owner can have (owners are letters, digits
+  and hyphens), `_priorities.yml`, or the file one level up (`~/.config/anfs/priorities.yml`).
