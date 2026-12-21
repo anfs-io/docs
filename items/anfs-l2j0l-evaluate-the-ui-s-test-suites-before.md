@@ -235,3 +235,29 @@ Questions for the person:
 1. Remove rspec from stack/ruby and stack/rails (anfs-87kfs's "wherever it is"), or keep it as a
    tool other projects install?
 2. Take the two gem gaps into the SDK?
+
+## Delivered: the two gem gaps (2026-12-21)
+
+**Decided:** (the person, 2026-12-21) take both gaps into the SDK; remove rspec from stack/ruby and
+stack/rails (anfs-87kfs).
+
+sdk@baecaae (the schema re-exported from core 2515f50, the stubs regenerated) and sdk@b5a3e3d,
+merged to the sdk's main; core@f0e0810 merged to main; not pushed:
+
+- Gap 1: `Anfs::SDK::Request` (method, params, `words`) and `client.request { it.dsm.list(repo:) }`
+  / `Anfs::SDK.request(...)` build a typed call's request unsent (nil when the block makes none);
+  `client.call(request)` sends one.
+- Gap 2: `Anfs.client(transport: ...)` takes any object with `request(request, timeout:) { |note| }`,
+  `url` and `close` (documented in transport.rb); `Anfs::SDK::Transport::Fake`
+  (`require "anfs/sdk/fake"`) is the public in-process fake: answers by method and params, errors
+  by code, failed runs, streams, unreachable, and records what it was asked.
+- The ui: the SDK re-vendored (sdk@b5a3e3d); `Anfs::Request` is the SDK's, `Anfs::CLI.request` its
+  `SDK.request` (the ui's `Recorder` gone); `FakeTools` is the CLI over the SDK client given
+  `Transport::Fake` (its own client overriding the private `Client#pick`, and its transport, gone).
+- Tests: the SDK's `rake` 51 runs, RuboCop clean (request_test, fake_test new); the ui 360 (5 live
+  skipped), RuboCop clean, its 5 live checks pass against this Mac's listener (one run of the
+  ppm.list stream check failed once and passed on the next three: a live timing, not this change);
+  dsm's plugin 116, chorus's 11; layering clean, no new allow lines.
+- The live ui needs only a restart (`pcm down ui && pcm up ui`): the source is mounted, the image
+  and Gemfile did not change.
+

@@ -43,5 +43,14 @@ anfs-l2j0l's plan, behaviour unchanged:
 - The AGENTS.md statuses check, which never ran under RSpec, runs now: it found packages' `gone`
   and `failed` and machines' `orphan` and `renamed` statuses missing from the kinds' meanings.
 
-Left (Claude, proposed): stack/ruby and stack/rails still install rspec for other projects; that
-is not the ui's, and removing it is the person's call (see anfs-l2j0l's questions).
+Left then: stack/ruby and stack/rails still installed rspec (anfs-l2j0l's question 1).
+
+## Delivered: rspec out of stack/ruby and stack/rails (2026-12-21)
+
+**Decided:** (the person, 2026-12-21) remove it. stack@01aa3f5 (ruby 0.4.0, rails 0.3.0), merged to
+main; not pushed: stack/rails installs no rspec-rails or rubocop-rspec_rails; stack/ruby's RuboCop
+config has no rubocop-rspec plugin, `bug` makes a gem with `--test=minitest`, its unused gem list
+has no rspec, rubocop-rspec or ruby-lsp-rspec; an engine's dummy app is `test/dummy` only
+(`rails_app_dir`, `ral`, the nvim ruby_lsp cwd); rails-dev's README names no rspec-rails. ruby's
+bats (default-gems, gem-local) pass; oh-my-zsh.bats' test 8 (p10k's instant prompt) fails on main
+before and after, unrelated. A machine that has them keeps the gems until it is rebuilt.
