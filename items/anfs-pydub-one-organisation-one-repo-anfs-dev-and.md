@@ -342,3 +342,27 @@ Use cases to test it (the person and Claude, 2026-12-22):
 7. A reorganisation: a team splits, or a delegated repo is renamed or moves to another
    organisation (an acquisition): the delegation table changes, ids keep references (anfs-w3tnj),
    paths move with notice (anfs-582d5).
+
+## `links:` and `also:` (the person, 2026-12-22; open)
+
+Goal (the person): remove both keys from space.yml without losing what they do. Today `links:` only
+makes a link (anfs-dev's `sources` -> `~/.local/share/anfs/sources`); `stores.also` names repos
+outside the space's tree that dsm and rsm count and chorus guards (anfs-dev: core, stack,
+anfs-dev; rws: its own source). Two ideas, Claude's evaluation:
+
+A. On a machine with the organisation's space, its source repos live in the space and
+   `~/.local/share/anfs/sources/<name>` links to them: one copy, in the tree, so neither key is
+   needed. Holds, and needs little new: `anfs src add` already takes a local directory and links
+   it. It generalises beyond anfs-io: any organisation's source repos (rws's `.anfs` is today's
+   `also: [rws]`) sit under `~/spaces/<org>/` when that space is installed, and stay plain clones
+   in `sources/` when it is not (an outsider's core and stack). To watch: tools that remove or
+   re-clone a source must treat the link as a link (never delete through it), and tools keyed on
+   paths (chorus's guard, harness state) must resolve the link to the space's path.
+B. Two copies, the space's for development and `sources/` for the running tools, switched by an
+   env (as `ANFS_LIB`). Brittle: installed packages are links into one checkout, so a switch is a
+   re-link, not an env flip; services (launchd, the ui's container) and agents' shells each need
+   the switch; two copies drift. The goal behind it (develop without breaking the tools this
+   machine runs on) is met elsewhere: running a release (anfs-eg9ko's pins) and, later,
+   development in the dev VM (anfs-c5s5e's target layout).
+
+Recommendation: A, and both keys go.
