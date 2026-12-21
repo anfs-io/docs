@@ -61,6 +61,9 @@ homebrew-tap, runtime, website, infra) and the docs store:
 - docs 88e8048: the catalog unit's D2, the deploy unit and anfs-mnbg say `blueprints/`, open items
   retitled (anfs-vkaq, anfs-tq2dn "The resource standard", anfs-eo6s and others); this commit:
   dev-process/README.md's quoted test name.
+- stack ce18a0e: cim's site-host record is `pcm-resource.json` (cim 0.14.3; role default, cim.bats); no
+  `pcm-definition` remains. Tests not run (cim bats need the Linux bench). The hub rename to `/docs` is
+  not done: the dsm ui plugin already serves Documents at `/docs` (packages/dsm/ui/plugin.rb); question open.
 
 Tests (temp HOME, PCM_* unset, named files only), all pass: core anfs resource 11, resolve 24,
 pcm-local-env 15, hooks 6, src-show 13, skill 11, layering 8; dvm 11; hrm 8; psm skills 32; rsm
