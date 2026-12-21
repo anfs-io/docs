@@ -182,6 +182,7 @@ After the rename "resource" means only the last kind; ppm's "declared resources"
 - [anfs-vkaq](../items/anfs-vkaq-ansible-as-anfs-s-host-layer-a-shared.md) plan, draft: anfs's catalog: sources, definitions and kinds, once and for all
 - [anfs-y5g4](../items/anfs-y5g4-contracts-and-consumers-what-a.md) plan, draft: Contracts and consumers: what a definition publishes, who uses it (a catalog 'used by')
 - [anfs-w3tnj](../items/anfs-w3tnj-every-repository-has-one-stable-id-names.md) idea, draft: Deferred: every repository has one stable id; names like core and stack become labels
+- [anfs-kgb74](../items/anfs-kgb74-the-catalog-as-a-hosted-app-on-anfs-io.md) idea, draft: The catalog as a hosted app on anfs.io, released by vrm and deployed by pdm: dogfooding both
 - [anfs-ox8dn](../items/anfs-ox8dn-hrm-people-as-source-definitions-a-space.md) plan, draft: hrm: people as source definitions, a space's seats, identity resolution, then invite and revoke
 - [anfs-tq2dn](../items/anfs-tq2dn-the-definition-standard-typed-folders.md) plan, draft: The definition standard: typed folders, priority, from:, install by address; psm's engine shared
 - [anfs-ujoh1](../items/anfs-ujoh1-a-curated-rated-catalog-of-skills-and.md) idea, draft: A curated, rated catalog of skills (and other definitions) for subscribers: which layer owns it

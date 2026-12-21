@@ -54,9 +54,11 @@ A subscriber adds the catalogs their subscription includes; source priority and 
 settle overlaps. The hosted service (sign-up, KYC, ratings, merit, billing) is a product on top,
 not part of the toolkit: who runs it is a business question (anfs-io, Roteoh or cnfs).
 
+**Decided:** (the person, 2026-12-21) the catalog serves every definition type, not only skills.
+
 ## Questions for the person
 
-1. Skills first, then every definition type through the same catalog, or skills only?
+1. (Answered above: every definition type.)
 2. Who operates the hosted service: anfs-io, Roteoh, or cnfs?
 3. Usage reporting: opt-in, or a condition of the subscription (with the toolkit still working
    without it)?
