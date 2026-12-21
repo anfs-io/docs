@@ -61,3 +61,8 @@ names change. Proposed for when this item is taken up (not decided):
 - paths are never written down: they are asked for (`wsm path <space>`, which exists), so an
   instruction says "run `wsm path cnfs-dev`", not `~/spaces/cnfs/...`;
 - labels stay for people to type and read; tools resolve them to ids and store the ids.
+
+The person, 2026-12-22: will ids show up in what the person reads? Answer (Claude): no. Ids live in
+files the tools write and read (references in space.yml, chorus's settings, the sources files);
+prose, reports, briefs and the ui show labels, resolved by the tools. Item ids (`anfs-pydub`) stay
+as they are: short, and already what people quote.

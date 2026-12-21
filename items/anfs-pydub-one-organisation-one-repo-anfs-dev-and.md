@@ -227,3 +227,9 @@ Claude's recommendation on the open point and the file's name (not decided):
 - the priorities file cannot be named `priorities.yml` beside the organisations' files: a GitHub
   organisation could be named `priorities`. A name no owner can have (owners are letters, digits
   and hyphens), `_priorities.yml`, or the file one level up (`~/.config/anfs/priorities.yml`).
+
+**Decided:** the person, 2026-12-22, on paths after the space move: rewrite only the live
+instructions (AGENTS.md files and skills that name a path, the shared agent brief, memory rules,
+space.yml `also:` and chorus's settings; cnfs's by its own agents), the bare minimum, in the move's
+commit; one note in MIGRATION.md and the store's AGENTS.md maps the old paths to the new; history
+keeps its words; no symlink from an old path.
