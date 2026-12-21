@@ -3,10 +3,11 @@ type: item
 id: anfs-l2q6l
 title: "Catalog vocabulary (g): definitions become resources, the resources kind becomes blueprints"
 kind: plan
-state: ready
+state: done
 unit: catalog
 needs: person
 created: 2026-12-22
+closed: 2026-12-22
 generated: {by: claude-code, at: "2026-12-22T02:44:35+08:00"}
 ---
 
@@ -41,6 +42,10 @@ homebrew-tap, runtime, website, infra) and the docs store:
 - the named tests of each touched package pass; `dsm lint` is clean.
 
 ## Log
+
+### 2026-12-22
+
+- state: ready → done (claude-code)
 
 2026-12-22, claude-code. All commits on main, not pushed.
 
