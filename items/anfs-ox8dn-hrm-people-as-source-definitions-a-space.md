@@ -33,7 +33,8 @@ identities:
   git: [jane@example.com]
   github: janedoe
   tailscale: jane@example.com
-level: employee        # anfs-zzmqe's presets: consultant, employee, trusted
+level: member          # guest, contributor, member, trusted, operator (anfs-pz4sy)
+engagement: employee   # how they are engaged; grants nothing
 timezone: Asia/Singapore
 ```
 
@@ -123,7 +124,7 @@ invite or revoke.
 1. A handle defaults to the person's GitHub login, lowercased: `[a-z0-9]` with inner hyphens, the
    directory's name; whoever writes the record may pick another.
 2. `level` sits on the record, one per organisation; a record without one is at the lowest level
-   (`HRM_LEVELS`'s first, `consultant`).
+   (`HRM_LEVELS`'s first: `guest` since anfs-pz4sy renamed the levels, 2026-12-21).
 3. `hrm add` writes into the person's own source; `--source` for an organisation's.
 4. `hrm whoami`: `HRM_ME` (a handle or an identity) when set, else `git config user.email`,
    resolved; no network lookup, no credentials read.

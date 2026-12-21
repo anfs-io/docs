@@ -79,11 +79,10 @@ device until gap 1-4 close.
 
 **Needs the person:** the recommendations below; "yes to all" is a valid answer.
 
-1. **Levels**: replace `consultant employee trusted` with access levels `guest contributor member
-   trusted operator` (`HRM_LEVELS`, lowest first), the old names read as aliases with a lint
-   warning (consultant to contributor, employee to member), and an optional `engagement:`
-   (consultant, employee, partner) that grants nothing. Options: this; keep three levels and add
-   guest only; keep as is. Recommendation: this.
+1. **Levels**: **Decided:** (the person, 2026-12-21) the access levels are `guest contributor member
+   trusted operator` (`HRM_LEVELS`, lowest first), replacing `consultant employee trusted` outright:
+   no aliases for the old names, since anfs is still building its foundation. An optional
+   `engagement:` (consultant, employee, partner) grants nothing.
 2. **Devices**: their own definition type, `devices/<name>/device.yml` (owner handle, tier,
    platform, identities: tailscale node, leaf user, ssh host key), in the organisation's root
    source, owned by hrm (invite and revoke span both). Options: this; a `devices:` list on
