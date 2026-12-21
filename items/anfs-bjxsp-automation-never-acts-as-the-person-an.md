@@ -89,3 +89,11 @@ Questions:
 3. Remotes for automation move to https with the credential helper, while the person keeps SSH?
 4. Core or stack for the GitHub adapter (core already defaults `anfs src add <owner>` to GitHub)?
 5. Which organisation first? Recommended: anfs-io, with vrm's release job (the tap push).
+
+**Decided:** the person, 2026-12-22, on the proposal's questions: (1) one app per organisation, as
+simple as possible; a second app only when a use case needs one (the portal, perhaps). (3) Yes:
+automation pushes and pulls over https with a credential helper handing git the app's token, so
+the SSH prompts go. (4) To evaluate (an agent): git as a core tool, as pcm wraps podman or vsm
+takes its backends as plugins, with GitHub and GitLab as plugins or configuration behind one
+interface. (5) anfs-io first; the person creates its app in GitHub's web interface. Question 2
+(agents' identity) not answered: one bot, the agent named in trailers, until a job needs more.
