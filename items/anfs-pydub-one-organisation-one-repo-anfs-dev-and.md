@@ -59,3 +59,19 @@ that root source the org's one `anfs` repo.
 4. `anfs src add <org>` resolving to `github.com/<org>/anfs` by default: yes or no?
 5. The GitHub steps are yours (rename `dev-anfs`, archive `admin-anfs`); I prepare the merge
    commit and the local re-pointing. Agreed?
+
+## The repo name as a marker (the person, 2026-12-22, discussing question 1)
+
+The person: the repo's name works like a `.github` directory in a repo, a marker that says "this
+holds the anfs record for this organisation"; perhaps `.anfs`. Not decided. Notes:
+
+- Precedent: GitHub's own special org repo is named `.github` (org-wide health files, the org
+  profile in `profile/README.md`), so a leading dot is a legal, recognised repo name there.
+- For `.anfs`: it reads as metadata, not a product; it sorts first; it removes the clash in anfs-io
+  itself, where `anfs-io/anfs` would look like the toolkit's source; discovery by convention, as
+  GitHub finds `.github`.
+- Against: a clone named after the repo is hidden on disk (moot if the local source is named by
+  its owner); other forges' rules on a leading dot are to be checked before relying on it.
+- Either way the marker framing settles question 1: the organisation is the identity, so the local
+  source is named by the owner (`anfs-io`), and question 4 becomes `anfs src add <owner>` resolving
+  to `<owner>/.anfs`.
