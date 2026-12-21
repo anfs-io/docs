@@ -160,3 +160,66 @@ it (going through the motions), but nothing is published to an apt repository or
 until anfs's own deployment tool is ready.
 
 **Decided:** (the person, 2026-12-21) the .deb is deferred entirely, not built in the release slice; Homebrew is the path on Linux too (anfs-vlxf0).
+
+### Progress: vrm's tap step (Claude, 2026-12-21)
+
+Merged on this Mac's main, not pushed: core@72ff928, homebrew-tap@00c25b4 (local main). Worktrees
+removed.
+
+- **vrm**: a part's `formula: {repo, file, url}` names the formula its release sets, in which tap
+  repo, and where the tag's tarball is (a template, as `publishes.sums`). Core's part in
+  releases/anfs/release.yml: `{repo: anfs-io/homebrew-tap, file: Formula/anfs.rb, url:
+  "{web}/archive/refs/tags/{tag}.tar.gz"}` (`{web}` from core's `origin`,
+  git@github.com:anfs-io/system.git). The tap's checkout is found as a part's (it is a repo of the
+  anfs docs store). The freeze's last step for the part, `formula`, runs after the part's push:
+  - it fetches the tarball until two fetches in a row give the same sha256, retried as the sums
+    wait (`VRM_WAIT_INTERVAL`, `VRM_WAIT_TIMEOUT`); a stop says the URL and why (an HTTP error,
+    no gzipped tar, a changed sum), and `vrm freeze` again tries again;
+  - it sets the top-level `url` and `sha256` (and `version` when the formula has that line),
+    commits that file alone in the tap, and pushes the tap's branch, with no tag;
+  - a pre-release is refused.
+  `freeze -n` and `cut -n` print the formula as it would be and the commands. `vrm help formula`,
+  the README and the releases guide describe it.
+- **The formula**: `depends_on "jq"`, beside yq, mise, and bash on macOS. `brew style` is clean.
+- **install.sh**: it no longer brews yq, mise or bash. It installs Homebrew's Linux prerequisites,
+  then Homebrew, then the formula (`--tap`), then runs `anfs setup`. Its header, the README,
+  AGENTS, ppm's package.yml and implode's lines say the same. `implode --all` now finds
+  `formulas=anfs` in the record: it uninstalls anfs, and `brew autoremove` takes the dependencies.
+- **Tests** (temp HOME): vrm's new formula.bats 5/5 (a local bare tap, a loopback tarball server
+  and file://: url, sha256 and version rewritten, the bottle's sums untouched, pushed and not
+  tagged; `-n` writes nothing; `-dev` refused; a non-tarball stops the step; a malformed
+  `formula:` is refused). Also freeze, vrm and bump; anfs install-brew 4/4 (new: nothing is
+  brewed but the formula), bash, xdg, system; layering.bats 8/8, layering.sh clean with no new
+  allow lines.
+- **The VM** (tapstep-deb/deb, Debian 13 arm64, fresh disk, left running; ~/scratch/tapstep-deb:
+  install.log, proof.sh, proof.log; the tap from ~/scratch/tapstep-tools/mktap). Before the run,
+  `command -v jq yq mise brew` found nothing. Then `install.sh --tap /tap --sources /src` exit 0:
+  - "Installing dependencies for anfs-io/tap/anfs: oniguruma, jq, ca-certificates, openssl@4,
+    bzip2, mise and yq";
+  - `brew deps anfs-io/tap/anfs` lists jq, mise and yq, and `brew uses --installed` names
+    anfs-io/tap/anfs for each of the three;
+  - the bootstrap record has `formulas=anfs`;
+  - `anfs --version` and `ppm --version` give 0.51.0-dev.2, `anfs package list` shows 6
+    packages, and `brew test anfs-io/tap/anfs` passes.
+- **This Mac**: after the merge, a new zsh login shell runs `anfs --version`, `dsm list`, `wsm
+  ls`, `chorus brief` and `vrm show anfs`. `vrm cut anfs -n` ends "would set formula:
+  anfs-io/homebrew-tap Formula/anfs.rb to https://github.com/anfs-io/system/archive/refs/tags/v0.51.0.tar.gz".
+- **The real release**, the person's, from ~/spaces/anfs-dev/docs: `vrm cut anfs && vrm gate anfs
+  && vrm freeze anfs && vrm record anfs`. The tap must be on GitHub first: its local main tracks
+  `origin/main`, which is gone (never pushed).
+
+#### Proposals (Claude), none decided
+
+1. `formula:` is a key on the part, not a part of its own (research idea 3's `{name: tap, pins:
+   [...]}`). As a part, the tap would be versioned and tagged in lockstep, and it carries no
+   definitions. Its commit `release anfs <version>: Formula/anfs.rb` is the record.
+2. The formula keeps no `version` line: Homebrew reads it from the url, and `brew audit` calls a
+   matching one redundant. vrm writes the line only where a formula has it (mktap's local tap does).
+3. The sum is taken when two fetches agree. A fetch is not checked against a second source:
+   GitHub's tag tarballs are not promised byte-stable (the research's risk). A release asset
+   built by CI would remove that risk.
+4. Add jq to core/ppm's `brew:` list, so that `ppm upgrade` keeps it current like yq and mise.
+   Not done: it changes what ppm installs on live hosts.
+5. Push the tap repo (anfs-io/homebrew-tap) to GitHub before the first release. The freeze's
+   formula step pushes to its `origin main`.
+6. pmm: `pmm rm` says "(still defined in )": the definition's path is missing from the message.
