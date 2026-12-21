@@ -203,3 +203,18 @@ Cut-over of this Mac (for the person, with a rollback), not done: `brew tap` the
 install anfs`, remove ppm's links of the product, make `sources/core` the checkout (it overrides),
 `anfs setup`, `anfs hooks install` (the hooks path moved), add stack to user.yml; rollback is
 `brew uninstall anfs` and `ppm install core/anfs` from main.
+
+## First VM run: Debian 13 arm64, Homebrew on Linux (2026-12-21)
+
+`bash /src/core/install.sh --tap /tap` from the local tap: exit 0. `brew install anfs-io/tap/anfs`
+put 1,139 files in the Cellar; `anfs setup` wrote state, the toolkit API's sockets, NATS 2.15.4
+from Homebrew, anfsd, the skills and one line in `~/.bashrc`; systemd user units run NATS, anfsd
+and the API's two sockets; `anfs bus status` is all ok. Found:
+
+1. Homebrew's own `brew shellenv` line is not added to the shell, so a new shell has anfs but not
+   `yq` and the other dependencies (added by hand in the VM to go on). `anfs setup` (or `anfs
+   shell init`) should put Homebrew's environment first when anfs was installed by it.
+2. anfsd still comes from the pins into `~/.local/bin/anfsd` (v0.50.0), the one file in
+   `~/.local/bin`: it needs its own formula (anfs-bj4pp's slice) to leave HOME.
+3. `anfs bus status` reports podman `away`: pcm is no longer in the product, so the bus should not
+   expect podman.
