@@ -19,3 +19,9 @@ generated: {by: claude-code, at: "2026-12-21T13:14:55+08:00"}
 4. Then cnfs builds the Partitia engine on the SDK (anfs-g61vs); not before the SDK is stable.
 
 The split runs up to its VM runs and pauses there for the person (2026-12-21).
+
+**Decided:** (the person, 2026-12-21) Sapphire is a separate production machine: it runs only the
+tap's releases (and ppm for the person's own setup), is a hub for its own VMs (LGAT, RWS), and is
+not joined to this Mac's bus. Deployments are tested on this Mac in VMs that join a test hub (a
+second NATS on other ports, or a VM as hub), never this Mac's live bus. Before the cut: check that
+nothing on this Mac depends on events from Sapphire (it is the `cnfs` hub today).

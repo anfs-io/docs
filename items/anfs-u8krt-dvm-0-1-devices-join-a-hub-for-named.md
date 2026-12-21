@@ -355,3 +355,5 @@ config; they rejoin with their own keys after the next anfsd release. Proposal 1
    there, then invite from it (the cnfs source is cnfs's agents' to commit to).
 4. **Rollback**: none to the shared passwords (the clean cut); `anfs device revoke <device>` takes
    a join back.
+
+**Decided:** (the person, 2026-12-21) Sapphire does not rejoin this Mac: it is a separate production machine (anfs-c5s5e); devices are tested in VMs on this Mac against a test hub.

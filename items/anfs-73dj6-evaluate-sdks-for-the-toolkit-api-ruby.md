@@ -394,3 +394,11 @@ Proposed (Claude), for the person to confirm or change:
    per-file line go; left per file, as isolation.bats checks it.
 5. Only stack/claude exports a prefix: opencode and pi set no variable core's tests are known to
    read; each adds its own when one does.
+
+**Decided:** (the person, 2026-12-21) the JSON-RPC proposals: (1) the error codes as delivered;
+(2) a batch is refused and a notification is neither run nor answered, a deliberate departure
+from JSON-RPC, written down as one; (3) `_arg`, `passthrough` and `stream` as delivered; (4)
+`rpc.discover` lists every reachable method with its grant, whatever the caller's; (5) a tool with
+no schema cannot be called through the API; (6) done; (7) a declaration may mark a command never
+reachable through the API ("needs a terminal"), and tsm's `join`, `set` and `serve apply` are
+marked; (8) the schema carries anfs's version and the SDK checks it on connect.
