@@ -5,7 +5,6 @@ title: "Catalog vocabulary (g): definitions become resources, the resources kind
 kind: plan
 state: done
 unit: catalog
-needs: person
 created: 2026-12-22
 closed: 2026-12-22
 generated: {by: claude-code, at: "2026-12-22T02:44:35+08:00"}
@@ -85,8 +84,12 @@ Terraform, `plan resources/NN` names, space.yml's "top-level keys are resources"
 Outside scope (for their owners): cnfs `orig/gems/pcs/PROGRESS.md` 30, 136 (history); rws: none.
 No renamed name is used outside the governed repos.
 
-**Needs the person:** (1) the ui's Resource hub at `/resources` now shares its word with the
+Asked the person: (1) the ui's Resource hub at `/resources` now shares its word with the
 catalog's resources: rename the hub, or keep it? (2) stack keeps the site hosts' record file
 `pcm-definition.json` (renaming it restarts telemetry, openbao and dnsmasq at the next cim apply on
 node2): rename it? (3) authentik's own "blueprints" sit beside the new `blueprints/` kind. (4)
 anfs-eo6s was narrowed (its code rename half is gone with this item): confirm.
+
+**Decided:** the person, 2026-12-22: (1) the ui's hub moves from `/resources` to `/docs`; (2)
+`pcm-definition.json` is renamed (node2's restarts at the next cim apply do not matter now); (3)
+authentik's blueprints beside the `blueprints/` kind are fine. (4) explained to the person, open.
