@@ -1,7 +1,7 @@
 ---
 type: item
 id: anfs-pydub
-title: "One organisation, one repo: anfs-dev and anfs-admin merge into anfs-io/anfs"
+title: "One organisation, one repo: anfs-dev and anfs-admin merge into anfs-io/.anfs"
 kind: plan
 state: draft
 unit: catalog
@@ -9,9 +9,7 @@ created: 2026-12-22
 generated: {by: claude-code, at: "2026-12-22T02:46:38+08:00"}
 ---
 
-# One organisation, one repo: anfs-dev and anfs-admin merge into anfs-io/anfs
-
-**Needs the person:** 
+# One organisation, one repo: anfs-dev and anfs-admin merge into anfs-io/.anfs
 
 **Decided:** the person, 2026-12-22: an organisation and the repo that defines it are one-to-one.
 Every GitHub organisation has one repo named `anfs` (`<org>/anfs`): the authoritative record to
