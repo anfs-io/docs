@@ -518,3 +518,7 @@ Proposed (Claude), for the person to confirm or change:
    stable, with `anfs.version` (the version check depends on it).
 5. Removing `anfs.run` goes in 0.51's release note (docs/releases/, none yet for 0.51), though
    an experimental method needs none: it is the first break after the policy.
+
+**Decided:** (the person, 2026-12-21) the SDK keeps the commands' names, grouped by tool and
+command group (`anfs.dsm.list`, `anfs.pmm.image.list`); no resource names, in the SDK or on the
+wire. Method names mirror the commands, so the commands' help, errors and skills carry over.
