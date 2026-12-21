@@ -240,3 +240,25 @@ one level above the organisations' files (no clash with an organisation named `p
 **Decided:** the person, 2026-12-22: `.anfs` is not implied; every organisation's file states it,
 as its first repo, then any other repos with their labels (`cnfs-io.yml`: `.anfs`, ...). The
 shipped `anfs-io.yml` lists core and stack only. This replaces "implied" above.
+
+## Proposal: the machine's file lists its organisations (the person, 2026-12-22; not decided)
+
+Instead of `priorities.yml`, the machine's file (`spaces.yml` or `orgs.yml`) declares each GitHub
+organisation that should be on this machine, each mapped one-to-one to a space by the tools; an
+entry may list repos of that organisation to clone too, and may give them priorities. Listing an
+organisation implies its `.anfs`: the tools clone it, and its declaration of its repos is linked
+into `~/.config/anfs/sources/<org>.yml`, as decided. Two places, merged: the organisation's
+declaration (from its `.anfs`) and the machine's file, which overrides, sets priorities across all
+sources, and says which organisations are here.
+
+Claude's notes:
+- Name: `orgs.yml`; `spaces.yml` would sit beside wsm's `space.yml` and mean something else.
+- It answers anfs-eg9ko's question 1: the machine's pins (`ref`) live here with the priorities.
+- The toolkit (core, stack) stays out of it: the tool ships `sources/anfs-io.yml` (core, stack),
+  always present, so an outsider's `orgs.yml` need not name anfs-io and no private clone is
+  tried. A developer lists anfs-io; its `.anfs` is cloned and its declaration replaces the shipped
+  link.
+- Shape, for example:
+  `anfs-io: {repos: {core: {priority: 100, ref: main}, stack: {priority: 200}}}`,
+  `rjayroach: {priority: 900}` (the org's priority is its repos' default), `cnfs-io: {}`.
+- Written by `anfs src` (add, remove, set-ref, a priority command); never linked from a repo.
