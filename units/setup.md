@@ -126,6 +126,7 @@ chorus stack").
 - [anfs-5993](../items/anfs-5993-onboarding-as-a-wizard-in-the-ui-anfs.md) idea, draft: Onboarding as a wizard in the ui: anfs onboard's steps as forms
 - [anfs-bj4pp](../items/anfs-bj4pp-evaluate-goreleaser-a-homebrew-tap.md) idea, draft: Evaluate: goreleaser, a Homebrew tap, signing and provenance vs vrm and install.sh (incorporate)
 - [anfs-bjxsp](../items/anfs-bjxsp-automation-never-acts-as-the-person-an.md) plan, draft: Automation never acts as the person: an app per organisation, trusted publishing, break-glass
+- [anfs-c5s5e](../items/anfs-c5s5e-milestone-anfs-and-anfs-ui-from-the-tap.md) plan, draft: Milestone: anfs and anfs-ui from the tap, ppm restructured, a stable SDK, then the Partitia engine
 - [anfs-j7g6q](../items/anfs-j7g6q-preflight-what-a-machine-already-has-for.md) idea, draft: Preflight: what a machine already has, for developers, novices and the installer
 - [anfs-pkhqf](../items/anfs-pkhqf-evaluate-what-anfs-s-install-assumes-and.md) idea, draft: Evaluate: what anfs's install assumes, and how careful installers check first (preflight)
 - [anfs-vlxf0](../items/anfs-vlxf0-evaluate-what-anfs-is-before-it-is.md) idea, draft: Evaluate: what anfs is before it is packaged: the product, machine management, and content
