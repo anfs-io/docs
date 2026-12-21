@@ -22,3 +22,26 @@ Order (Claude, proposed): convert the suites first, behaviour unchanged, so the 
 Ruby SDK (next, anfs-73dj6) is made under its final tests.
 
 The suites evaluated before the conversion, with a proposed order: anfs-l2j0l.
+
+## Delivered: the ui and its plugins on Minitest (2026-12-21)
+
+core@2fee41f and stack@59d6b9a (chorus 0.36.3), merged to main; not pushed. Stage one of
+anfs-l2j0l's plan, behaviour unchanged:
+
+- core/containers/ui: `spec/` is `test/`, Minitest 6.0.0 as Ruby 4.0.7 ships it (no mock, no
+  spec DSL), a `Rakefile` (`rake`: the tests, then RuboCop); the Gemfile and Gemfile.lock have no
+  rspec (minitest and rake pinned to the bundled versions). 370 examples (8 pending) are 373
+  tests, none skipped: the dev image declares nats-server and nodejs (the Containerfile), and the
+  poller, coalescer, plugin cache and tailnet take an injected clock (`Anfs::Clock`; the tests'
+  `ManualClock`), so no test sleeps for the poller.
+- Every fake of the wire or of a reply is one seam at `Anfs::CLI` (`test/support/fake_tools.rb`).
+- `bin/plugin-spec` is `bin/plugin-test`; the README, AGENTS.md, the anfs-ui-page skill and
+  brief-common.md's ui line give the new commands.
+- dsm's plugin: 118 examples are 116 tests (the removal test and a duplicate guard merged);
+  chorus's: 3 are 11 (a failed store show leaves no section, CHORUS_LEVEL's level_from, no repos,
+  an empty level, `Guard.of` as a unit).
+- The AGENTS.md statuses check, which never ran under RSpec, runs now: it found packages' `gone`
+  and `failed` and machines' `orphan` and `renamed` statuses missing from the kinds' meanings.
+
+Left (Claude, proposed): stack/ruby and stack/rails still install rspec for other projects; that
+is not the ui's, and removing it is the person's call (see anfs-l2j0l's questions).

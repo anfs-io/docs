@@ -184,3 +184,54 @@ every fake to one seam at `Anfs::CLI`, then move the ui onto the vendored Ruby S
 move to the SDK's typed methods (`client.dsm.list(state: "draft")`), and their fixtures are
 re-keyed by method and params. Q2: the ui reaches the tools only through the SDK (the listener in
 its container, the `exec:` pipe to `anfs rpc` on the host); its own way of running tools goes.
+
+## Delivered: the plan, both stages (2026-12-21)
+
+Stage one is anfs-87kfs's (core@2fee41f, stack@59d6b9a). Stage two, core@84c4baa and stack@697e9d8
+(chorus 0.37.0), merged to main; not pushed:
+
+- The SDK is vendored at `containers/ui/vendor/anfs-sdk` from sdk@da39c14 (0.51.0-dev.1, schema
+  0.51.0-dev.1; `VENDORED` records it), re-vendored after the schema re-export landed;
+  `bin/vendor-sdk <sdk checkout> [<ref>]` vendors it again.
+- `Anfs::CLI` is the one seam, over `Anfs::SDK::Client`: the listener in the container
+  (`ANFS_RPC_URL`), `exec:` to `anfs rpc --grant write` on the host. `lib/anfs/rpc.rb` and the
+  ui's own runs (`ANFS_BIN`'s tools, About's local mode) are gone.
+- Kinds list by method and act by typed write (each verb's subject param); jobs run an
+  `Anfs::Request`, streamed with `yes`, each line `Output#line`. Plugins read with typed methods
+  (`plugin.read { it.dsm.list(repo:) }`), a stack tool's by name (`chorus.store.show`); an action
+  returns its typed call. Errors map from the SDK's classes (code, exit, command; `Refused`).
+- Tests: `FakeTools` is the real CLI and SDK client over an in-process transport, keyed by method
+  and params. rpc_test and the old cli_test are gone (the gem's); the seam's 8 tests and 5 live
+  checks (`test/live_test.rb`, under the read grant; `ANFS_UI_LIVE=0` or no anfs skips) added.
+- Counts: ui 370 (8 pending) before, 373 after stage one, 360 now (355 run, 5 live skipped without
+  an anfs; all 5 pass against this Mac's listener); dsm 118, 116; chorus 3, 11. RuboCop clean;
+  layering clean with no new allow lines (two paid); the headless check (Chrome, 1440x900 and
+  390x844, light and dark; Home, Items, an item, a space, Packages, Register, System; a facet and a
+  sort on Items) against a trial copy on the read grant: no errors.
+- The live ui needs its image rebuilt (`podman build --target dev -t localhost/anfs-ui:dev .` in
+  core/containers/ui: the Gemfile and Containerfile changed) and `pcm down ui && pcm up ui`.
+
+Choices (Claude, proposed):
+
+1. The gem is loaded by `require_relative` from `vendor/`, not a Gemfile `path:` gem, so the
+   image and the lock do not change with it.
+2. tests/layering.sh does not scan `containers/ui/vendor/anfs-sdk/**`: its generated docs name
+   core's own tools' text (harness names in `anfs` commands); the SDK's repo is where to check it.
+3. A job's title is its request's words (`ppm.install package_spec=stack/ruby`), not an argv.
+4. The live checks reach the listener from the dev image with the read token mounted
+   (`ANFS_UI_LIVE_TOKEN_FILE`), never printed (README "Test").
+5. Core's package versions were not bumped: core is released in lockstep by vrm.
+
+Gem gaps (for anfs-73dj6, proposed):
+
+1. The SDK has no way to build a request without sending it; the ui records typed calls with its
+   own `Recorder` (`Tools::Accessors` over a `call` that returns the request). A public
+   `client.request { ... }` or a recording client would replace it.
+2. A client cannot be given a transport: `FakeTools` overrides the private `Client#pick`. A
+   `transport:` keyword would make that public.
+
+Questions for the person:
+
+1. Remove rspec from stack/ruby and stack/rails (anfs-87kfs's "wherever it is"), or keep it as a
+   tool other projects install?
+2. Take the two gem gaps into the SDK?
