@@ -243,3 +243,11 @@ tool's basics: definitions come from sources cloned into the user's home, as now
 them, and `anfs src update` keeps them current). Open: the source layout for definitions against
 opinionated setup, and which definition types a source or an organisation's template supports
 (the conversation of 2026-12-21).
+
+**Decided:** (the person, 2026-12-21) build the tap up in rings, one at a time, each tried by hand in
+the Debian VM before the next: ring 0 is core (the `anfs` formula, psm included: skills are core's
+harness-neutral contract); ring 1 adds `anfs-pcm` and where its definitions come from (a source
+cloned into home, never the formula), and runs a container in the VM; ring 2 is `anfs-agents`: our
+side of each harness (adapters, firstmate), installing no agent, each adapter active only when its
+harness is present. pmm waits for node2 (no nested VMs on this Mac). A formula is one installable
+choice (a release unit with its own dependencies): core is one, each extension its own.
