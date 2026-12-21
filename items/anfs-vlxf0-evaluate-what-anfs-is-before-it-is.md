@@ -396,3 +396,7 @@ taking its root as a parameter; this replaces the anfs-lib decision, and anfs-li
    of the person's; nobody who does not use ppm for their dotfiles meets them.
 4. The shell loader lives in core's library, taking the root as a parameter; anfs, ppm and the
    person's dotfiles use it.
+
+**Decided:** (the person, 2026-12-21) the command stays `anfs package`, with no separate name
+(`apm` is Microsoft's Agent Package Manager); the format is named, as the anfs package format.
+ppm is described as a personal package manager built on the anfs package format.
