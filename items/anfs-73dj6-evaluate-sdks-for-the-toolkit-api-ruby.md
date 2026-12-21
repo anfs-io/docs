@@ -282,3 +282,5 @@ license question is deferred.
 
 **Decided:** (the person, 2026-12-21) the Ruby SDK is published to RubyGems (rubygems.org) as a
 part of anfs's release; how (vrm's step, the gem's name, who holds the push credential) is open.
+
+**Decided:** (the person, 2026-12-21) the gem is `anfs-sdk`, published by the sdk repo's CI with RubyGems trusted publishing when a release tag lands, vrm waiting for it; see anfs-bjxsp.
