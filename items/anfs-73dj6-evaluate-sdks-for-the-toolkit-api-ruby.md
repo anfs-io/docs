@@ -522,3 +522,43 @@ Proposed (Claude), for the person to confirm or change:
 **Decided:** (the person, 2026-12-21) the SDK keeps the commands' names, grouped by tool and
 command group (`anfs.dsm.list`, `anfs.pmm.image.list`); no resource names, in the SDK or on the
 wire. Method names mirror the commands, so the commands' help, errors and skills carry over.
+
+## Delivered: stability step 1, typed results (2026-12-21)
+
+Every method's result is declared in `rpc.discover` already (core's `methods.sh`: a list's
+`--table` columns as an array of objects, a detail's `--detail` keys as an object, with the
+declared types and nested objects; `--result text|messages|records`; a read with no declaration
+`{}`). No core change was needed. 261 methods; about 77 typed (62 lists, 15 details), about 160
+actions answer `Messages`, a few are open.
+
+- SDK (sdk 3d1ac1d, 0.51.0-dev.2): the generator makes a result class per typed method (Ruby
+  `Data.define`, frozen, keyword-built, `to_h`, unknown fields ignored, missing ones nil, nested
+  objects and lists of objects as classes of their own) and a `RESULTS` table by method name;
+  `Client#call` types the answer through it however the method is called (a typed stub,
+  `call("dsm.list")`, a `Request`), except a stream. A list is an Array of results; a method
+  with an open `result`, or outside the schema (a stack tool), stays a Hash. No hash mode
+  beside it. `Transport::Fake` types its canned answers the same way, and accepts result
+  objects. `Anfs::SDK::Result.define(**Klass.specs, extra: nil)` extends a result class.
+- core (core 187550c): the ui's seam `Anfs::CLI` returns typed rows; every call site (kinds,
+  facets, coordinators, panels, the spaces/skills pages) and the dsm plugin read `row.title`
+  instead of `row["title"]`; the SDK is vendored again. A row the plugin adds a repo to is an
+  extended class (`DsmUi::Item`, `Found`; `Coordinators::Row` for the holder).
+- Tests: SDK 76 runs, 0 failures (8 skips, live ones with ANFS_SDK_LIVE=0), live 75 runs 0
+  skips; ui 361 runs, dsm plugin 116 runs, RuboCop clean; rpc, rpc-declared, registry, detail
+  and layering bats pass (rpc's stream tests flaked once under load, passed on rerun). The live
+  ui restarted: /, /items, /about and /items/anfs-73dj6 answer 200.
+
+Proposed (Claude), for the person to confirm or change:
+
+1. `bin/export-schema` counts a null `x-anfs-source` as the first source's (core's): this Mac's
+   `anfs` and `ppm` are linked from `distro/bin`, so they have no package or source, and the
+   export dropped them (193 methods instead of 261).
+2. Reads with no declaration stay Hashes: `dsm.questions`, `dsm.notice.show` and the like. Giving
+   them a `--table` or `--detail` declaration in core would type them; the ui plugin reads them
+   as Hashes until then.
+3. The ui plugins outside core (stack's chorus ui plugins) that read `row["x"]` of a typed
+   method (`dsm.list`, ...) break: a result has no `[]` (clean cut). They move to fields; none
+   was found in core.
+4. A list read with `columns:` leaves the other fields nil; callers that need a field name it.
+5. A runtime table of result classes beside `RESULTS` for the other languages' SDKs follows the
+   same schema; nothing Ruby-specific is in the schema.
