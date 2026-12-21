@@ -233,3 +233,6 @@ instructions (AGENTS.md files and skills that name a path, the shared agent brie
 space.yml `also:` and chorus's settings; cnfs's by its own agents), the bare minimum, in the move's
 commit; one note in MIGRATION.md and the store's AGENTS.md maps the old paths to the new; history
 keeps its words; no symlink from an old path.
+
+**Decided:** the person, 2026-12-22: the machine's priorities file is `~/.config/anfs/priorities.yml`,
+one level above the organisations' files (no clash with an organisation named `priorities`).
