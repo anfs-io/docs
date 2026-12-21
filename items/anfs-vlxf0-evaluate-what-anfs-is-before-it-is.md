@@ -400,3 +400,68 @@ taking its root as a parameter; this replaces the anfs-lib decision, and anfs-li
 **Decided:** (the person, 2026-12-21) the command stays `anfs package`, with no separate name
 (`apm` is Microsoft's Agent Package Manager); the format is named, as the anfs package format.
 ppm is described as a personal package manager built on the anfs package format.
+
+### Progress: the keepers, on main (2026-12-21)
+
+What was worth keeping from the split was rewritten on main. The split itself (core's and stack's
+`split` branches and their worktrees, `~/work/split-ppm`, the tap's branch) is superseded and the
+person deletes it: anfs-lib, anfs setup, ppm out of core and the install.sh through Homebrew are
+not on main.
+
+- **core@2245b47**:
+  - The shell loader in core's library: lib/anfs/shell.sh, `anfs_shell_load <root> <shell>
+    [band...]`. It sources `<root>/{sh,<shell>}/<band>/*` in band order. With no band given it
+    loads 00-env in every shell and all of ANFS_SHELL_BANDS in an interactive one. The band
+    order is written once; core/anfs's pre-commit check reads it from there.
+  - `anfs shell init <zsh|bash>` prints the line an rc evals. It covers ANFS_SHELL, Homebrew's
+    environment where the shell has none, ~/.local/bin, ANFS_LIB from anfs's settings, and the
+    loader over ~/.config.
+  - install.sh writes nothing into the shell config. It no longer installs the login shell's
+    package (`--no-shell` and ANFS_INSTALL_SHELL are gone), and it prints the optional
+    `eval "$(anfs shell init <shell>)"` line.
+  - Every tool finds lib/anfs one way: ANFS_LIB if set, else ~/.local/lib/anfs. That covers
+    the preamble, the entry points, the git hook runner and its pieces, pcm's edges, pmm's
+    provisioners, the package hooks and ppm's packages.sh.
+  - The services read ANFS_LIB from anfs.env: anfsd and NATS through service.sh, the API's
+    listener through listener.sh. A tool's run never exports it from the settings.
+  - The library reaches the rest of core's tree only through ANFS_CORE_DIR: onboard's own
+    package.yml, tool's columns.yml, the bus library through anfs_lib_dir.
+  - `anfs bus status` shows the podman row only when pcm is installed.
+  - AGENTS.md "Where the library is" says how, and that the installed anfs becomes the
+    fallback once distro/ exists.
+- **stack@fddf121**:
+  - The rc files no longer loop over the bands. .zshrc and .bashrc eval `anfs shell init`;
+    without anfs they source the library's shell.sh, and they warn if neither is there. zsrc
+    reloads through the loader.
+  - Every stack tool, the claude and chorus hooks and settings, and the bitwarden,
+    node-exporter and truenas hooks find the library through ANFS_LIB. None looks beside
+    itself or in a sibling core.
+- Not done:
+  - The machine bootstrap in install.sh waits for distro/ and the tap.
+  - Skills through a stable path: nothing to do on main. Skills already link through
+    sources/core, and no versioned tree exists yet.
+- Tests:
+  - Core passes shell (new, 9), work, bash, hooks, tool, the src-* files, install-*, conf,
+    service, listener, events, skill, definition, anfsd bus (with a new no-pcm test), inbox,
+    agents, psm skills, rpc and report.
+  - Stack passes zsh, bash, portable, chorus (chorus, check, brief, hooks, claude), claude
+    hook and settings, bitwarden, node-exporter, oh-my-zsh, tsm and others.
+  - Failures already present on main: onboard 3, settings 1/4/5, upgrade-leftovers 4/5,
+    system 7, pcm-local-env 5, cim (iproute2, GNU stat), pikvm, ventoy 3/4. portable test 4
+    (the cc alias) fails on main as well.
+  - layering.sh is clean, with no allow lines.
+  - The temp-HOME proof passed: chorus check (main blocked, a worktree let through), chorus
+    brief, the hook (pre-edit deny, session-start), chorus show and lint.
+  - The live check on this Mac passed: a new zsh and a new bash login shell (anfs, dsm list,
+    wsm ls, completions), anfs bus status, chorus brief.
+
+Proposals (Claude, 2026-12-21), none decided:
+
+1. `anfs setup` comes with distro/. Main has none; install.sh prints the line.
+2. install.sh prints the line with the full path (`$HOME/.local/bin/anfs`), because
+   ~/.local/bin may not be on PATH yet on macOS.
+3. The loader's default bands keep 80-user and 90-local.
+4. stack/images rails-dev and solana-dev get no shell package from install.sh any more. Add
+   stack/bash to their packages (not edited).
+5. A changed ANFS_LIB takes effect after `ppm install core/anfs core/nats core/anfsd`, which
+   rewrites the units, and a new shell.
