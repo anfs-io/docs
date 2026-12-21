@@ -204,5 +204,53 @@ What the person does for the first push (0.51.0-dev.1):
    patch bumps kept.
 3. `git push` in core. The pre-push piece commits `versions: release anfs 0.51.0-dev.1, ...` and
    refuses the push with `bumped: push again`; push again. Then push runtime and anfs-dev.
-4. Before the first freeze: `ppm install stack/github`, then
-   `vrm config set VRM_ARTIFACTS="$HOME/.local/lib/vrm.d/github/artifacts"`.
+4. Before the first freeze: nothing. runtime's `publishes.sums` in `releases/anfs/release.yml`
+   says where its SHA256SUMS appears (below).
+
+## Published files as URL templates (2026-12-21)
+
+**Decided:** (the person, 2026-12-21)
+
+1. A part in a release definition declares where its published files appear as a template:
+   `publishes: {sums: "{web}/releases/download/{tag}/SHA256SUMS"}`. vrm fills `{web}` (the
+   part's web address, from its checkout's remote: ssh or https forms, `.git` stripped, to
+   `https://<host>/<path>`), `{tag}` and `{version}`. Nothing in vrm names a forge: GitLab's form
+   is `{web}/-/releases/{tag}/downloads/SHA256SUMS`; Gitea and Forgejo have GitHub's.
+2. vrm polls the URL over plain HTTP (curl; timeout and interval are settings) until it appears,
+   then reads the checksums from it into the pins, as before.
+3. `VRM_ARTIFACTS` and its contract are removed, and stack/github with them. A clean cut: no
+   alias, no fallback.
+
+Delivered, merged to main locally, nothing pushed or tagged: core ccc6d3e (vrm: `publishes.sums`,
+`vrm help publishes`, `VRM_WAIT_TIMEOUT` 3600 and `VRM_WAIT_INTERVAL` 30 in vrm.env, the old
+`publishes: <name>` refused; README with both template forms, guides/releases.md, AGENTS.md, the
+`releases` skill; `releases/anfs/release.yml`'s runtime part has GitHub's form), stack e07e245
+(packages/github removed). Tests in a temp HOME: vrm.bats 6/6 (ssh, ssh:// with a port and https
+remotes give the same `{web}`; a GitLab-style template with `{version}`; the old form refused),
+freeze.bats 5/5 (a `python3 -m http.server` on a loopback port: a missing file times out with
+`<url> did not appear in 2s (last: HTTP 404; VRM_WAIT_TIMEOUT)`, then the freeze resumes and gets
+the sums once they appear after a delay; `{web}` on a path remote; a file with no sums), bump.bats
+6/6. `vrm cut anfs --dry-run`: anfs 0.51.0, runtime would wait for
+`https://github.com/anfs-io/runtime/releases/download/v0.51.0/SHA256SUMS`, core would pin anfsd
+at v0.51.0.
+
+Later, not built: an authenticated download (a private repo's files) through a provider adapter.
+Today only public files can be read.
+
+Proposals (Claude, 2026-12-21), not decided:
+
+1. `repo:` stays on each part. vrm still reads it: it finds the part's checkout among the sources
+   by its remote's `owner/name`, `vrm bump` finds the releases that name a repo by it, and the
+   record's table shows it. `{web}` comes from the checkout once found.
+2. A later part's pin is set from an earlier publishing part when the pin's own `repo:` (in its
+   pins file) is that part's `repo:`. `publishes:` used to name the pins (`publishes: anfsd`);
+   the template form has no names, and matching by repo keeps the "no sum for <asset>" error for a
+   platform the build left out.
+3. The freeze step keeps its name, `artifacts`, so records read the same.
+4. `{web}` also comes from `git://` and scp-like remotes with no user (`host:owner/name`); a
+   path or `file://` remote has none, and a template that uses it stops the freeze saying so.
+   Credentials in an https remote are dropped.
+5. core/vrm's version is left to `vrm bump` at the next push (lockstep), not raised by hand.
+6. core's `tests/layering.sh` no longer names `github` or `pi` (vrm's `_vr_parts` had a local
+   `pi`, renamed `pf`). It still fails on `packages/anfs/tests/hooks.bats:11`
+   (`"${!CLAUDE@}"`, from core 3cdb5d1): not fixed here.
