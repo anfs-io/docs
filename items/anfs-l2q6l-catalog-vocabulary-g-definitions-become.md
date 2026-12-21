@@ -107,3 +107,6 @@ redirect, with a test that `/resources` is a 404. ui Minitest 362 runs, 0 failur
 dsm plugin 116 runs, clean. Live ui restarted (`pcm down ui && pcm up ui`): `/help` 200,
 `/resources` 404, `/docs` 200; headless Chrome at 1440x900 and 390x844, light and dark, on a
 Help document: 200, the rail's entry current, no console errors.
+
+**Decided:** the person, 2026-12-22, later: the hub goes to `/help`, not `/docs` (dsm's plugin
+serves the store's documents at `/docs`). This replaces (1) above.
