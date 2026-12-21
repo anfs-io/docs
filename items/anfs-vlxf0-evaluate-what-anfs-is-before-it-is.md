@@ -236,3 +236,10 @@ whose command is also `pdm`).
 (`anfs-pmm`, `anfs-pcm`, ...); `anfs` and `anfs-ui` keep theirs; commands keep their names. pdm gets a
 new command name before it ships (homebrew-core's `pdm` is Python's). Open: which tools are anfs's
 core, its extensions, or helpers outside anfs (the conversation of 2026-12-21).
+
+**Decided:** (the person, 2026-12-21) the extensions are separate formulae (`anfs-pcm`, `anfs-pmm`,
+`anfs-chorus`, ...), so nobody installs the lot to get one. No formula ships definitions, not even a
+tool's basics: definitions come from sources cloned into the user's home, as now (setup clones
+them, and `anfs src update` keeps them current). Open: the source layout for definitions against
+opinionated setup, and which definition types a source or an organisation's template supports
+(the conversation of 2026-12-21).
