@@ -3,9 +3,10 @@ type: item
 id: anfs-0hny
 title: "valkey and postgres bind print a host with underscores (valkey_valkey_1); JVM clients reject it"
 kind: bug
-state: ready
+state: done
 unit: pcm
 created: 2026-12-16
+closed: 2026-12-22
 generated: {by: claude-code, at: "2026-12-16T11:37:49+08:00"}
 ---
 
@@ -31,3 +32,9 @@ the name). Postgres's URL got through only because pgjdbc parses its own.
 Workaround in place: stack/containers/penpot builds `redis://valkey:${PCM_VALKEY_PORT}/${PCM_VALKEY_DATABASE}`
 from the compose service alias `valkey` on dev-net (podman-compose adds it), which holds only while
 no other service on the shared network is named `valkey`.
+
+## Log
+
+### 2026-12-22
+
+- state: ready → done (claude-code): stack 989a5ef: valkey/postgres bind print HOST valkey/postgres; bind.bats 1+1, pcm validate penpot/gitlab; penpot on PCM_VALKEY_URL; glitchtip INTERNAL_DSN left: anfs-orvi2
