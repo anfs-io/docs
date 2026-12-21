@@ -99,3 +99,40 @@ part from the start, through definition.sh.
 **Decided:** (the person, 2026-12-21) a list's lifecycle column is STATE or STATUS, whichever the
 record calls it; rsm's and vrm's lists follow rule 1 (REPORT, RELEASE). Done in core 93a3cf3:
 `rsm list` and `vrm list` start with `source/name` (keys `report`, `release`; no `source`).
+
+**Decided:** (the person, 2026-12-21) one shared vocabulary for every list's columns, in one file
+of configuration the check reads; no exempt lists. Done in core 2515f50 and stack ad6c541: the
+file is core/anfs's `~/.config/anfs/columns.yml` (`kinds:`, `rows:`, `columns:`); tool.sh's
+`anfs_tool_columns` is the check, run by registry.bats over core and by `anfs tool check` (a new
+`columns` row) over any package, stack's included; core AGENTS.md "Lists and --json" says the
+rule. Headers renamed, keys kept, no aliases:
+
+- dsm: `list` ID -> ITEM; `features` ITEM first, `#` -> RANK, P -> PRIORITY; `docs` PATH ->
+  DOCUMENT; `decisions` DECISION before DATE; `next` ID -> ITEM, P -> PRIORITY; `graph` ITEM
+  before DEPTH; `search` REF -> MATCH; `notice list` ID -> NOTICE; `questions` and ask/wait Q ->
+  QUESTION, first.
+- rsm `history` REPORT -> DOCUMENT; anfs `show` RESOURCE before KIND; `config list` NAME ->
+  SETTING; `interaction list` AT -> INTERACTION; `report list` ID -> BUG; `inbox` ID -> ITEM;
+  `pcm ps`, `pmm ps` NAME -> CONTAINER, MACHINE; both `snapshot list`s NAME -> SNAPSHOT; dvm and
+  hrm `lint` WHAT -> RECORD.
+- stack: ovm `list` NAME -> VAULT, `docs` ID -> DOCUMENT, its check PATH -> FILE; remotefs LABEL ->
+  MOUNT; gem-local `src list` PATH -> REPO; opm and ventoy's words joined by `_`
+  (SERVICE_ACCOUNT, USB_ID...); ventoy VENTOY -> PREPARED (core may not name ventoy).
+
+Proposed (my choices, for the person):
+
+1. rsm `history`'s first column is DOCUMENT, not ENTRY: ENTRY is already its column for the
+   space.yml entry, and a written report is a `type: report` document of the store.
+2. New row words BUG (`anfs report list`, so REPORT stays rsm's kind), MATCH (`dsm search`),
+   INTERACTION (its value the time noted: a candidate has no id), RECORD (dvm and hrm lint),
+   SETTING, SNAPSHOT, RANK.
+3. STATE is allowed in any list whose record says `state` (dsm's, remotefs's); the check no longer
+   ties it to dsm's paths.
+4. LEVEL (dvm, hrm, wsm validate) and SEVERITY (dsm, chorus lint) are one thing in two words, and
+   lint lists start with FILE, RECORD or SPACE: one word and one first column for every lint,
+   keys moving with them, is a later change.
+5. Lists whose first word is a kind but whose row is not one (hrm `seats`, wsm `role list` and
+   `lease list`, ovm `tasks`: SPACE) pass the check; naming their rows (SEAT, LEASE, TASK) is a
+   later change.
+6. `~/.config/anfs/columns.yml` is linked at the next `ppm install -f core/anfs`; until then the
+   check reads the one beside the library.
