@@ -264,3 +264,8 @@ formula; kept in view):
 3. Each tool in stack is weighed one at a time: a user's thing stays a ppm package (tailscale and
    tsm, Neovim, the shells, the helpers); a tool that is about anfs or significantly enhances it
    becomes an `anfs-<tool>` formula (pcm, pmm and the like).
+
+**Decided:** (the person, 2026-12-21) the rings, relabelled: ring 0 is ppm as it stands (the
+installer, with the machine bootstrap); ring 1 is anfs core (the `anfs` formula and `anfs
+setup`); ring 2 is what becomes anfs's extensions (`anfs-<tool>` formulae: pcm, pmm and the like);
+everything else stays ppm's packages. Earlier lines' "ring 0/1/2" mean the old labels.
