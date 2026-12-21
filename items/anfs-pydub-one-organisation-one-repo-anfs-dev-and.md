@@ -75,3 +75,14 @@ holds the anfs record for this organisation"; perhaps `.anfs`. Not decided. Note
 - Either way the marker framing settles question 1: the organisation is the identity, so the local
   source is named by the owner (`anfs-io`), and question 4 becomes `anfs src add <owner>` resolving
   to `<owner>/.anfs`.
+
+**Decided:** the person, 2026-12-22 (questions 1 and 4): `anfs src add <org>` with no URL finds the
+organisation's repo by convention, and the source is named by its owner (`anfs-io`, `cnfs-io`):
+GitHub's owner names are unique across GitHub, so local names never clash. Still open: the repo's
+own name (`anfs` or `.anfs`), questions 2, 3 and 5.
+
+Notes for the build: GitHub's users and organisations share one namespace, case-insensitive; a
+renamed or deleted owner's name can be claimed by someone else, and the old redirects then stop, so
+a source may record the owner's numeric id to notice (anfs-w3tnj's stable id). Another forge's
+owner of the same name is a different organisation: GitHub is the default, another forge is named
+(`anfs src add gitlab.com/<org>`), and its source name carries the forge only when it would clash.
