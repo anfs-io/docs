@@ -465,3 +465,28 @@ Proposals (Claude, 2026-12-21), none decided:
    stack/bash to their packages (not edited).
 5. A changed ANFS_LIB takes effect after `ppm install core/anfs core/nats core/anfsd`, which
    rewrites the units, and a new shell.
+
+### Proposal: the distro step, the engine/CLI line (Claude, 2026-12-21)
+
+Proposals, none decided:
+
+1. **The engine** is everything `anfs package` needs to install from the anfs package format, in
+   `distro/lib/anfs/package/`: list, show, deps, path, install, remove, prune, upgrade, software,
+   category, check, implode; the trackers and `by:`; the hooks' API (`install_dep`,
+   `user_message`, ...); the protected list it honours; its extension point (helpers packages
+   add for their hooks, such as stack/ruby's `install_gem`). `anfs package` runs it.
+2. **stack/ppm** is the `ppm` command, depending on anfs: everything `anfs package` does under its
+   own name, plus the dotfile layer that is a person's, not the product's: `ppm file` (add, claim,
+   reset, protect, unprotect), `ppm move`, `ppm cd` and its shell function.
+3. **The consequence (layering):** once stack has packages/ppm, `ppm` is a stack term, so core's
+   code names it nowhere (about 1600 lines today). Messages say `anfs package install ...`;
+   `depends: [ppm]` goes; ppm's variables, settings (ppm.env into anfs.env), state
+   (`~/.local/state/ppm` to `~/.local/state/anfs/package`, moved once on each host) and extension
+   directory (`~/.local/lib/ppm.d/<pkg>` to `~/.local/lib/anfs.d/<pkg>/package`) are renamed; the
+   toolkit API's `ppm.*` methods become `anfs.package.*`, so the ui and the vendored Ruby SDK
+   follow (regenerated in anfs-io/sdk).
+4. **Sources follow a ref** (item 6): a source entry in user.yml or system.yml takes
+   `ref: <branch or tag pattern>`; core's shipped entry is `ref: release` (the newest `v*` tag,
+   checked out detached), a developer's user.yml says `ref: main`. `anfs src update` fetches, then
+   checks out what the ref names. `meta.anfs.min` is checked against the installed anfs's version
+   at `anfs package install`.
