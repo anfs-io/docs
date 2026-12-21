@@ -133,56 +133,136 @@ restarts its NATS once (reload does it). Narrow leaf permissions also need the l
    hub can read (`DVM_NODE_REMOVE=last|never`, `--keep-node`).
 6. The bus key's private half is `~/.local/state/dvm/bus.nk` (0600), one per device across
    organisations.
-7. **Never stranded**: a host in the hub's `ANFS_NATS_LEAVES` keeps its password user beside its
-   device user until the person takes it out of the list; only then is the space filter fully
-   enforced for it.
-8. The hub trusts itself towards the leaf (`$JS.<leaf>.API.>` subscribe). Residual: `$JS.S.>`
-   publish lets a leaf send into the hub's source deliveries if it guesses their subjects.
+7. Closed (2026-12-21) by the clean cut below: there are no password leaves, so nothing is
+   enforced only after a host leaves `ANFS_NATS_LEAVES` (the setting is gone). The permissions
+   change itself did not touch 7: a password user had every permission before and after it.
+8. Closed (2026-12-21): core e799cff, runtime 89bff5c (see "Proposal 8 closed" below). The hub
+   still trusts itself towards the device (`$JS.<device>.API.>` subscribe); a device can no
+   longer publish into another device's or the hub's deliveries, replies or inboxes.
 9. A leaf's switch to filtered sourcing re-sources its stream; copies older than the 24 h
    duplicate window land again in the hub's stream (the recorders skip them by id).
 10. Gap 3 of anfs-zzmqe (foreign events) is not addressed in 0.1.
 11. Device events are host-scoped: `io.anfs.device.{invited,joined,approved,revoked}`,
     `device.node.{approved,removed}`, `device.bus.applied`.
 
+## Proposal 8 closed, and the clean cut (2026-12-21)
+
+**Decided:** (the person, 2026-12-21) tighten before any device joins; Sapphire may be cut off
+from the bus meanwhile.
+
+**Decided:** (the person, 2026-12-21) a clean cut: shared-password leaves are removed; Sapphire is
+off the bus until it rejoins.
+
+Core e799cff (nats, anfsd, dvm 0.51.0-dev.1), runtime 89bff5c (Unreleased). Not pushed.
+
+**A device's permissions on its hub** (core/nats `anfs_bus_device_perms`; `<d>` the device, `<h>`
+the hub, `<c>` = `anfsd-recorder-<d>-<space id>`, one per space of its joins), allow lists only:
+
+| | |
+| --- | --- |
+| publish, per space | `$JS.<h>.API.CONSUMER.CREATE.ANFS.<c>.anfs.<space id>.>`, `$JS.<h>.API.CONSUMER.MSG.NEXT.ANFS.<c>`, `$JS.<h>.API.CONSUMER.INFO.ANFS.<c>`, `$JS.ACK.ANFS.<c>.>` |
+| publish | `$JSC.R.<d>.>` (the replies to the hub's API requests of its stream: the hub renders `feature_flags { js_api_reply_v2: true }` with its first device, which names them `$JSC.R.<domain>.<account>.<stream>.<consumer>.<id>`), `$JS.S.<d>.>` (its source's deliveries and heartbeats: runtime's deliver prefix) |
+| subscribe | `$JS.<d>.API.>` (the hub's requests of its stream), `$JS.FC.ANFS.JS_SRC_*.*` and `$JS.FC.<d>.>` (its source's flow-control replies, v1 and v2 forms), `_INBOX.<d>.>` (its recorder's inboxes) |
+| connection | LEAFNODE only; the hub's local users STANDARD only, so a hub without devices takes no leaf |
+
+Nothing else: no `$JS.API`, no `$JS.<h>.API` but its own consumers', no other device's or the
+hub's `$JS.S`, `$JSC.R` or `_INBOX`, no `$JS.<other>.API`, no space's subject at all. No deny
+list was needed: every grant is an allow, and NATS's own JetStream denies on a leaf with a domain
+stay. The leaf's system account has no traffic to grant (`$LDS.` loop detection is exempt from
+permissions).
+
+**Found on the way, and fixed:**
+
+- A leaf may name another subject for a message than the one checked: a `$JS.ACK...@<subject>`
+  reply makes the hub hand the message on as `<subject>` (how JetStream deliveries cross leaf
+  nodes). Proved: a device allowed `anfs.<its space>.>` wrote `anfs.<another space>.forged` into
+  the hub's ANFS. So a device now has no space's subject (its events reach the hub by the
+  sourcing; its remote denies `anfs.>` anyway), and:
+- **runtime stages each device** (`ANFS_SRC_<device>`, no subjects, delivered under
+  `$JS.S.<device>`, kept for the duplicate window) and the hub's `ANFS` sources each staging
+  stream locally, filtered to the device's spaces. A source's own filter is the device's to
+  apply, so a forged delivery could carry any space; the second, local filter is the one that
+  counts. Proved: a forged delivery with a correct consumer and sequence lands in the staging
+  stream, not in `ANFS`.
+
+**Proved** (dvm's bus.bats, real nats-server 2.15.1 on loopback; `packages/dvm/tests/rawleaf.py`
+is a leaf that obeys no permissions of its own, on the device's key, so each refusal is the
+hub's): alpha the hub of bravo (acme/ops) and echo (acme/web). Refused, the link cut: bravo's
+delivery subject and any `$JS.S` not echo's, `_INBOX.alpha|bravo|<any>`, `$JSC.R.bravo|alpha|<v1>`,
+`$JS.FC` publishes, `$JS.API.STREAM.LIST|DELETE`, `$JS.alpha.API.STREAM.INFO|DELETE|CREATE`,
+bravo's consumer create and fetch, echo's own consumer name with another space's filter, an
+unfiltered consumer, a consumer delete, `$JS.bravo.API.*`, the subjects of acme/ops, acme's root,
+the host scope and echo's own space, the `@<subject>` trick; subscriptions to those (literal
+refused, wildcards given nothing). Taken: echo's deliveries, replies, acks, consumer info; its
+recorder creates, fetches and acks its consumer; alpha holds bravo's and echo's shared spaces
+only, bravo still sourced after the attacks. The two-hub test (bravo a leaf of alpha and the hub
+of charlie) passes; revoking the last device leaves no leaf user and no feature flag.
+nats.bats 17, dvm.bats 11, anfsd bus.bats 24, dvm bus.bats 2, layering.bats 8; runtime `go test
+./...` and `go vet ./...`; layering.sh for core (12 stale allow lines removed: the leaf secrets'
+fnox, vsm, 1Password) and runtime, no new allow lines.
+
+**The clean cut**: core/nats reads no `ANFS_NATS_LEAVES`, `ANFS_NATS_LEAF_URL`,
+`ANFS_NATS_HUB_NAME` or `ANFS_NATS_JOINS` (a warning each), asks fnox for no leaf secret, renders
+no password leaf user or remote, and has no byte-identical fallback; a leaf is a host with an
+active join. runtime sources no stream whole and has no whole-stream leaf recorder
+(`anfsd-recorder-<host>`, RunHub). `anfs bus status`: a link row per device (its staging stream's
+lag) and per hub joined. `anfs bus reload nats` restarts NATS when the feature flags change (the
+first device, the last). Tests and docs moved with it (AGENTS.md, nats and dvm READMEs, the dvm
+skill, runtime's README and CHANGELOG).
+
+## Proposals (choices made closing proposal 8, for the person)
+
+12. **The gap that stays: `$JS.ACK.>`.** nats-server 2.15 checks no permission on a leaf's
+    `$JS.ACK.>` ("internal routing subjects", `leafMsgAllowed`), so a device's key can ack, nak,
+    term or `+NXT` any consumer in the hub's account: bus.bats proves echo reads the hub's own
+    recorder's events of every space by a `+NXT` with its own inbox as the reply. No permission
+    can close it; the devices need their own NATS account on the hub, importing only their
+    consumers' API, acks, inboxes and deliveries (anfs-ceeb's accounts). Until then no real
+    device should join (which the decision above already holds). Proposed: a dvm 0.2 item for a
+    devices account, before Sapphire rejoins.
+13. The hub stages each device in `ANFS_SRC_<device>` (runtime), kept for the duplicate window:
+    the hub stores a device's shared events twice for up to 24 h, and a re-sourced `ANFS` never
+    gets an event older than its window again (eases proposal 9).
+14. A device has no space's subject on the hub, though the brief allowed "its own spaces'
+    events": the `@<subject>` trick turned it into a write into any space.
+15. The flow-control replies are granted as `$JS.FC.ANFS.JS_SRC_*.*` (v1, today's form, names no
+    device: a device may receive other devices' empty flow-control replies) and `$JS.FC.<d>.>`
+    (v2). Narrowing v1 needs `js_ack_fc_v2` on every device, which changes every local
+    consumer's ack subjects there (the ui's nats-pure, the reader's permissions): left as is.
+16. Versions: nats, anfsd and dvm at 0.51.0-dev.1, the form vrm bump gives; anfsd needs the
+    next lockstep release with runtime 89bff5c (both ends) before any device joins.
+17. This item is written on the docs store's main with `git commit --only`; `dsm lint` is clean
+    apart from the known anfs-l9vlw warning.
+
 ## Runbook: Sapphire, node2, bp1 (not run: the person's)
 
 **Needs the person:** run these on the hosts (nothing here was run on a real host), and answer the
 proposals above.
 
-Headline: **new anfsd first on both ends, then invite → join → approve on mbp2, reload on the
-device, and only then take it out of `ANFS_NATS_LEAVES`; `ANFS_NATS_JOINS=off` undoes it.**
+Headline: **Sapphire, node2 and bp1 are off the bus from the moment their hub renders the new
+config; they rejoin with their own keys after the next anfsd release, and not before proposal 12
+(a devices account) is closed.**
 
-0. **anfsd with the runtime change on mbp2 and on the device** (the next lockstep release, or a
-   build from runtime main as `ANFSD_BIN`), then `anfs bus restart anfsd`. An old anfsd on the
-   device would ask for the unfiltered `anfsd-recorder-<host>`, which the device user refuses; an
-   old hub would source the device unfiltered.
-1. **Install** on mbp2 and the device: `ppm install core/dvm`; on mbp2 also stack/tailscale
-   0.7.0 (`ppm install -r stack/tailscale`), and for tailnet approval a Tailscale API token kept
-   as `TS_API_KEY` in fnox (optional: the nodes are already authorized; without it approve warns).
-2. **Invite, on mbp2** (the hub of the `anfs-dev` space):
-   `anfs device invite sapphire --owner <your hrm handle> --spaces anfs-dev` (commits to the
-   anfs-dev source and pushes; prints the join line).
-3. **Join, on Sapphire**: pull the anfs-dev source (git through sapphire-main there, never
-   appwork: if its checkout pushes elsewhere, use `--no-push` and push through sapphire-main),
-   then run the printed `anfs device join anfs-dev/sapphire/<nonce>`. It makes
-   `~/.local/state/dvm/bus.nk` and commits only the public key.
-4. **Approve, on mbp2**: `anfs src update anfs-dev && anfs device approve sapphire`. Its `anfs bus
-   reload nats` restarts mbp2's NATS once (the first device): Sapphire's password link drops for
-   seconds and comes back on the password (kept). Check: `anfs bus status` shows sapphire up.
-5. **Move Sapphire to its key**: on Sapphire `anfs src update anfs-dev && anfs bus reload nats`
-   (its remote becomes the nkey one; anfsd restarts on the new link.env). Check on both:
-   `anfs bus status` (link up, lag), and that a new event of Sapphire's in the space reaches
-   mbp2's `anfs events ls` (its HOST column).
-6. **Enforce**: on mbp2 take `sapphire` out of `ANFS_NATS_LEAVES` in nats.local.env, `anfs bus
-   reload nats`; the password user is gone, only the key's spaces pass. Then remove the stale
-   durable: `anfs bus nats -- consumer rm ANFS anfsd-recorder-sapphire -f`. The secret
-   `ANFS_NATS_LEAF_SAPPHIRE` can be retired later.
-7. **node2, bp1**: the same steps with their hub and spaces. If a host is not yet a leaf of its
-   hub, step 4 adds it directly on its key (set its join URL with `ANFS_NATS_JOIN_URLS=<hub>=<url>`
-   when the hub is not `nats-leaf://<hub>:7422`). For Sapphire as the hub of `cnfs` for a third
-   machine: Sapphire needs `ANFS_NATS_HUB=true` and a leaf listener, then invites from Sapphire
-   with the cnfs source's spaces (the cnfs source is cnfs's agents' to commit to: the invite is
-   the person's or theirs).
-8. **Rollback**, any time, on either host: `ANFS_NATS_JOINS=off` in nats.local.env and `anfs bus
-   reload nats` renders the old config byte for byte (the password leaves work as before, which
-   is why step 6 waits); `anfs device revoke <device>` takes a join back for good.
+0. **Push** core e799cff and runtime 89bff5c (not pushed), then the next lockstep release, so
+   every host gets nats 0.51 and the new anfsd together. Until mbp2 re-renders, the live bus is
+   as it was: the change takes effect on a host only at its next `anfs bus reload nats` or
+   `restart nats`.
+1. **Clear the old leaf state, once per host** (the one step; mbp2 and each of Sapphire, node2,
+   bp1, after the release is installed there):
+   `sed -i.bak -E '/^ANFS_NATS_(LEAVES|LEAF_URL|HUB_NAME|JOINS)=/d' ~/.config/nats/nats.local.env && anfs bus reload nats`
+   On mbp2 this drops the password users (the hosts are off the bus, as decided); on a leaf it
+   drops the password remote (the host is alone). On mbp2 then remove the stale durables, one
+   per old leaf: `anfs bus nats -- consumer rm ANFS anfsd-recorder-<host> -f`. The secrets
+   `ANFS_NATS_LEAF_<HOST>` are unused from here: retire them when you like.
+2. **When proposal 12 is closed**, rejoin each host: `ppm install core/dvm` on both ends; on mbp2
+   `anfs device invite <host> --owner <your hrm handle> --spaces <spaces>`; on the host (Sapphire's
+   git through sapphire-main, never appwork: `--no-push` and push through sapphire-main if its
+   checkout pushes elsewhere) `anfs device join <code>`; on mbp2 `anfs src update anfs-dev && anfs
+   device approve <host>` (its reload restarts mbp2's NATS once: the feature flag); on the host
+   `anfs src update anfs-dev && anfs bus reload nats`. Check on both: `anfs bus status` (the
+   link rows) and that a new event of the host's in a shared space reaches mbp2's `anfs events
+   ls`.
+3. A hub on another host (Sapphire for `cnfs`): `ANFS_NATS_HUB=true` and `ANFS_NATS_LEAF_LISTEN`
+   there, then invite from it (the cnfs source is cnfs's agents' to commit to).
+4. **Rollback**: none to the shared passwords (the clean cut); `anfs device revoke <device>` takes
+   a join back.
