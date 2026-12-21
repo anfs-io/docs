@@ -118,6 +118,7 @@ Later: the `stack` source is renamed, so `stack/...` and `stacks/` do not read a
 - [anfs-ohgz](../items/anfs-ohgz-system.md) plan, done: `system`: the toolkit is a stack
 - [anfs-cg77](../items/anfs-cg77-container-manifest.md) plan, done: `container.yml`, the hook for every resource, pcm's memory
 - [anfs-1uv3](../items/anfs-1uv3-tests-failing-on-main-2026-10-22.md) bug, done: Tests failing on main (2026-10-22)
+- [anfs-lwwy7](../items/anfs-lwwy7-fix-the-tests-failing-on-main-in-core.md) task, done: Fix the tests failing on main in core and stack, at their cause
 - [anfs-vtxz](../items/anfs-vtxz-partly-done.md) idea, dropped: Partly done
 - [anfs-9zu7](../items/anfs-9zu7-anfs-list-right-after-anfs-install-or.md) bug, dropped: anfs list right after anfs install or implode misses a source's rows until later
 <!-- /dsm:items -->
