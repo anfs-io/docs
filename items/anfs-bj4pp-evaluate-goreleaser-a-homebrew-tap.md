@@ -152,3 +152,5 @@ moving to OSS".
 ### Sources
 
 In [the research](anfs-bj4pp-evaluate-goreleaser-a-homebrew-tap.research.md), all read 2026-12-21.
+
+What anfs is before it is packaged (the boundary this waits on): [anfs-vlxf0](anfs-vlxf0-evaluate-what-anfs-is-before-it-is.md) (it reverses rec 5 to (b) and leaves slice 1 free to start).

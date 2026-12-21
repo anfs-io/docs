@@ -128,6 +128,7 @@ chorus stack").
 - [anfs-bjxsp](../items/anfs-bjxsp-automation-never-acts-as-the-person-an.md) plan, draft: Automation never acts as the person: an app per organisation, trusted publishing, break-glass
 - [anfs-j7g6q](../items/anfs-j7g6q-preflight-what-a-machine-already-has-for.md) idea, draft: Preflight: what a machine already has, for developers, novices and the installer
 - [anfs-pkhqf](../items/anfs-pkhqf-evaluate-what-anfs-s-install-assumes-and.md) idea, draft: Evaluate: what anfs's install assumes, and how careful installers check first (preflight)
+- [anfs-vlxf0](../items/anfs-vlxf0-evaluate-what-anfs-is-before-it-is.md) idea, draft: Evaluate: what anfs is before it is packaged: the product, machine management, and content
 - [anfs-dkhj](../items/anfs-dkhj-interactive.md) plan, done: `-i, --interactive` on every command
 - [anfs-1ha4](../items/anfs-1ha4-git-account.md) plan, done: `git account` and `ssh-key`: the first onboarding step as commands
 - [anfs-eysi](../items/anfs-eysi-revisit.md) plan, done: onboarding, revisited

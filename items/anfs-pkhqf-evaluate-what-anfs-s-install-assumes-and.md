@@ -146,3 +146,5 @@ is a finding to report, not a prefix to support.
 filed from them for now.
 
 A Homebrew path and where preflight goes with it: [anfs-bj4pp](anfs-bj4pp-evaluate-goreleaser-a-homebrew-tap.md) (checks in `anfs setup`, the same after either path).
+
+What anfs is, part by part, before it is packaged: [anfs-vlxf0](anfs-vlxf0-evaluate-what-anfs-is-before-it-is.md).
