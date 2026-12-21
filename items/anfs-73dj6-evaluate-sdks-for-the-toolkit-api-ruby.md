@@ -217,3 +217,61 @@ Proposed (Claude), for the person to confirm or change:
 8. anfs-y5g4 overlap: this is its slice (e) as decided above; `__schema` is the contract, no
    contract.yml and no contract versioning were added, and "meta keys: the reader publishes the
    key's schema" was not touched.
+
+## Delivered: the Ruby SDK (2026-12-21)
+
+**Decided:** (the person, 2026-12-21) the SDK's Ruby tests are Minitest.
+
+sdk@57363b1, a new local repository at ~/spaces/anfs-dev/sdk (main; no remote: anfs-io/sdk is
+the person's to create; not pushed). Recommendations 3 and 5, and the repo of decision 2:
+
+- **Layout**: `schema/anfs.openrpc.json` (`bin/export-schema`: the installed `anfs rpc --grant
+  read`'s `rpc.discover`, kept to core's tools, keys sorted; 260 methods), `generator/` (the
+  model, `lib/anfs_sdk_generator.rb`, no language in it; `ruby.rb` and `templates/ruby/*.erb`;
+  `bin/generate`), `ruby/` (the gem `anfs-sdk`), README.md, AGENTS.md (regenerate, test,
+  release), `mise.toml` (Ruby 4.0), the gems in `ruby/vendor/bundle`.
+- **The runtime** (hand-written, lifted from the ui's `Anfs::RPC`): `Anfs.client(url:, token:,
+  token_file:, exec:, listener:, grant:, timeout:, env:)`; transports `tcp://`, `unix://` (a
+  connection per request, the token line first) and `exec:` (one `anfs rpc --grant <g>` process
+  per client, requests in turn, restarted after a timeout or its end); ids counted per client;
+  errors by code (`Refused`, `Unauthorized`, `MethodNotFound`, `InvalidParams`, `Busy`,
+  `NoDetachedRun`, `RunFailed` with `exit_code` and `command`, `UsedWrongly`, `Missing`,
+  `NeedsTerminal`, `TimedOut`; `ConnectionError`, `Timeout`); a block makes a stream, each
+  `run.output` of the request an `Output` (`out`, `data`, `line` as the tool prints it).
+- **The stubs** (generated, checked in): a class per tool (`Anfs::SDK::Tools::Dsm`), one per
+  command group (`Tools::Pmm::Image`), a method per command, its params as keywords (required
+  ones required), docs from the summary, description, grant and params; `client.dsm.list`;
+  `Anfs::SDK::GRANTS` and `SCHEMA_VERSION`.
+- **Tests**: `bundle exec rake` in `ruby/`: 35 Minitest tests, 121 assertions, 0 failures (a fake
+  `anfs rpc` over a pipe and over a listener as core's; the drift of the stubs from the schema;
+  the schema from the installed anfs; live under the read grant: `anfs.version`, `ppm.list`,
+  `dsm.list` of this store, a stream, the listener, a write refused), RuboCop clean (bin/ and
+  generator/ too). `ANFS_SDK_LIVE=0` skips the 7 that need an installed anfs.
+- Core, stack and the ui unchanged.
+
+Proposed (Claude), for the person to confirm or change:
+
+1. Names: the gem `anfs-sdk`, `require "anfs/sdk"`, the classes under `Anfs::SDK` (beside the
+   ui's `Anfs::RPC`, no clash), the entry `Anfs.client`. The gem's version is the release's with
+   `.` for `-` (0.51.0.dev.1: RubyGems' pre-release form); a test holds `VERSION` to the schema's
+   `info.version`.
+2. The stubs cover core's tools only; a tool another source opens (`meta: {rpc: true}`) is
+   reached by `client.call("<method>", ...)`, so the SDK names no stack tool. `--source` (or
+   `ANFS_SDK_SOURCES`) adds a source's.
+3. With nothing given, a client is a pipe to the installed anfs under the read grant
+   (`ANFS_RPC_URL` first, as pcm gives a container): the safe default.
+4. Results stay the parsed JSON (rows as Hashes); typed row classes wait for typed results
+   (below). A version check on connect (the research's negotiation) is left for later.
+5. LICENSE: core has none (nor any anfs-io repo, anfs-orrt), so none was added; the person
+   decides one for all of them.
+6. The sdk repo is not in anfs-dev's space.yml `repositories:` yet: add it with its remote.
+
+Proposed (Claude) for core's discover (written here, core not changed):
+
+1. Each method's tool and package (`x-anfs-tool`, `x-anfs-package`, or OpenRPC `tags`): the
+   export now infers a method's source from where `~/.local/bin/<tool>` links.
+2. Param names that are identifiers: `anfs.events.validate`'s `spec|file`, `wsm.repo.install`
+   and `wsm.repo.id`'s `spec|repository` (from `<spec|file>`); the SDK spells them `spec_or_file`.
+3. Whether a value option repeats: every value option is `string, number or array of them`, so
+   no SDK can tell `--to SPEC` from a repeatable one.
+4. An action's result schema (182 of 260 are `{}`), and a tool's own summary (none per tool).
