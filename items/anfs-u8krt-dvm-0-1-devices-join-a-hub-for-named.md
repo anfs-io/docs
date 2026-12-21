@@ -212,20 +212,18 @@ skill, runtime's README and CHANGELOG).
 
 ## Proposals (choices made closing proposal 8, for the person)
 
-12. **The gap that stays: `$JS.ACK.>`.** nats-server 2.15 checks no permission on a leaf's
-    `$JS.ACK.>` ("internal routing subjects", `leafMsgAllowed`), so a device's key can ack, nak,
-    term or `+NXT` any consumer in the hub's account: bus.bats proves echo reads the hub's own
-    recorder's events of every space by a `+NXT` with its own inbox as the reply. No permission
-    can close it; the devices need their own NATS account on the hub, importing only their
-    consumers' API, acks, inboxes and deliveries (anfs-ceeb's accounts). Until then no real
-    device should join (which the decision above already holds). Proposed: a dvm 0.2 item for a
-    devices account, before Sapphire rejoins.
+12. Closed (2026-12-21): core 892f882, runtime 4550fab (see "Proposal 12 closed" below).
+    nats-server 2.15 checks no permission on a leaf's `$JS.ACK.>`, so a device's key could ack,
+    nak, term or `+NXT` any consumer in the hub's account; each device is now its own NATS
+    account on the hub, and the hub's acks and JetStream API are not in it.
 13. The hub stages each device in `ANFS_SRC_<device>` (runtime), kept for the duplicate window:
     the hub stores a device's shared events twice for up to 24 h, and a re-sourced `ANFS` never
     gets an event older than its window again (eases proposal 9).
 14. A device has no space's subject on the hub, though the brief allowed "its own spaces'
     events": the `@<subject>` trick turned it into a write into any space.
-15. The flow-control replies are granted as `$JS.FC.ANFS.JS_SRC_*.*` (v1, today's form, names no
+15. Superseded by proposal 12's close: devices render `js_ack_fc_v2` (proposal 21) and the hub
+    imports `$JS.FC.<device>.>` from each device's account; no flow-control permission is left.
+    Before: the flow-control replies were granted as `$JS.FC.ANFS.JS_SRC_*.*` (v1, today's form, names no
     device: a device may receive other devices' empty flow-control replies) and `$JS.FC.<d>.>`
     (v2). Narrowing v1 needs `js_ack_fc_v2` on every device, which changes every local
     consumer's ack subjects there (the ui's nats-pure, the reader's permissions): left as is.
@@ -234,17 +232,105 @@ skill, runtime's README and CHANGELOG).
 17. This item is written on the docs store's main with `git commit --only`; `dsm lint` is clean
     apart from the known anfs-l9vlw warning.
 
+## Proposal 12 closed: each device its own NATS account on the hub (dvm 0.2, 2026-12-21)
+
+**Decided:** (the person, 2026-12-21) devices get their own NATS accounts on the hub (dvm 0.2),
+before any device rejoins.
+
+Core 892f882 (nats, dvm, anfsd's `anfs bus`; versions stay 0.51.0-dev.1), runtime 4550fab (no
+code change: comments, README, CHANGELOG, the join test on accounts). Not pushed.
+
+**The account layout** (core/nats `anfs_bus_device_names`, rendered on a hub; `<d>` the device,
+`<h>` the hub, `<c>` = `anfsd-recorder-<d>-<space id>`, one per space of its joins):
+
+| account | holds | exports | imports |
+| --- | --- | --- | --- |
+| `HOST` (a hub's own; `jetstream: enabled`) | anfsd, admin, reader, the layers' users (STANDARD only); `ANFS`, the staging streams, every consumer | to `DEVICE_<d>` only, per space: `$JS.API.CONSUMER.CREATE.ANFS.<c>.anfs.<space id>.>`, `$JS.API.CONSUMER.MSG.NEXT.ANFS.<c>` (a stream of replies), `$JS.API.CONSUMER.INFO.ANFS.<c>`, `$JS.ACK.ANFS.<c>.>` (and `$JS.ACK.<h>.*.ANFS.<c>.>` when the hub is itself a device) | from `DEVICE_<d>`: service `$JS.<d>.API.>`, stream `$JS.S.<d>.>`, service `$JS.FC.<d>.>` |
+| `DEVICE_<d>` (one per device with an active join; no JetStream) | the device's nkey, LEAFNODE only | to `HOST`: service `$JS.<d>.API.>` (the hub's sourcing of its stream), stream `$JS.S.<d>.>` (its source's deliveries), service `$JS.FC.<d>.>` (their flow control) | what `HOST` exports to it; `$JS.API.INFO` from `NONE` |
+| `NONE` (with the first device) | nothing | service `$ANFS.NONE`, which nothing answers | |
+
+The device asks for its consumers as `$JS.<h>.API...`; NATS maps that to `$JS.API...` in its
+account before the imports match. A hub with no devices renders `HOST` only; a host that is no
+hub has no accounts (NATS's `$G`), so an alone host's config is as before. A device's own NATS:
+a remote per hub, binding `HOST` when it is a hub too, and `feature_flags { js_ack_fc_v2: true
+}`. The device's nkey user has no permissions any more (the account is the boundary), and the
+hub renders no `js_api_reply_v2`.
+
+**Proved** (dvm's bus.bats on real nats-server 2.15.1, loopback; rawleaf.py on echo's key):
+alpha's own recorder (`anfsd-recorder`, two delivered, unacked) and bravo's consumer (one
+delivered, unacked): echo's ack, nak, term, `+NXT` with `_INBOX.echo.gap` (v1 and v2 forms) and
+`MSG.NEXT` of both change neither consumer's state and deliver nothing to echo; an admin
+subscriber to `>` in `HOST` sees none of them. Of 33 other subjects echo sends (bravo's and the
+hub's deliveries, inboxes, `$JSC.R`, `$JS.FC`, `$JS.API` and `$JS.<h>.API` stream and consumer
+calls, bravo's consumer, its own consumer's delete, `$JS.bravo.API`, four spaces' subjects, the
+`@<subject>` trick) none reaches `HOST`, while its own deliveries, consumer info and acks do;
+its wildcard subscriptions get nothing; its key on the client port: Authorization Violation; the
+hub's JetStream API (INFO, STREAM.INFO, DELETE, NAMES) gets no answer. Its recorder creates,
+fetches and acks its consumer; another space's filter is refused by the server. A forged
+delivery still lands in `ANFS_SRC_echo`, not `ANFS` (accounts do not stop a device forging its
+own deliveries, so the staging and local filter stay). The two-hub case passes (bravo a leaf of
+alpha binding `HOST`, the hub of charlie). A host made a hub keeps its stream and consumers
+(the store moved), and back. A negative control (a device given `$JS.ACK.ANFS.>`) fails the
+test with the hub's events at echo's inbox. nats.bats 19, dvm.bats 11, dvm bus.bats 3, anfsd
+bus.bats 24, layering.bats 8; runtime `go test ./...` and `go vet ./...`; layering.sh for core
+and runtime, no new allow lines; the temp-HOME check of `chorus check`, `chorus brief`, the
+Claude hook (pre-edit, session-start), `chorus show anfs-hgiui` and `chorus lint` on the merged
+core.
+
+**Found on the way:** NATS's reload (SIGHUP) does not re-check leaf connections: a leaf stays on
+the account it was bound to after its account or user is gone. So `anfs bus reload nats`
+restarts NATS whenever the accounts change (a device approved or revoked, a join's spaces), not
+only at the first and last device. Before this change a revoke of a device that was not the last
+only sent SIGHUP: its leaf may have stayed connected with its old permissions until NATS
+restarted (no real device was joined).
+
+## Proposals (choices made closing proposal 12, for the person)
+
+18. **Config-file accounts, not operator/JWT mode.** core renders them into server.conf from
+    `dvm __bus` as it rendered users, with nothing new to run or keep (no nsc, no resolver, no
+    operator or account keys to hold); JWT would add a signing key per account and a resolver
+    for no gain here: a hub's accounts are its own, made from its own records.
+19. **A hub's users are always in `HOST`**, devices or not, so the layout changes only when a
+    host becomes a hub or stops being one (not at each first and last device). NATS's `$G`
+    cannot export, so the hub's own account must be a named one; JetStream keeps each account's
+    store in its own directory, so core/nats moves `jetstream/$G` to `jetstream/HOST` (and back)
+    with NATS stopped (`anfs_bus_nats_load`: the install, `anfs bus start|restart|reload nats`;
+    stopped and waited for up to 30 s; NATS keeps no account name in a stream's files: proved).
+    Streams in both: nothing moved, a warning, NATS loaded on server.conf's.
+20. **`NONE`**, an account with no users exporting `$ANFS.NONE`: a device account imports
+    `$JS.API.INFO` from it, which keeps NATS from adding JetStream's default `$JS.API.>` import
+    to the system account, whose "JetStream not enabled for account" answers raced `HOST`'s.
+21. **`js_ack_fc_v2` on every host with a join**: a device's source delivers with flow control,
+    whose v1 replies (`$JS.FC.ANFS.<consumer>.*`) name no device, so two devices' would collide
+    in `HOST`'s imports (the sourcing stalled without them: proved). The flag also gives the
+    device's own consumers v2 acks (`$JS.ACK.<domain>.<hash>.ANFS...`): reader and the layers
+    may now ack that form too (`$JS.ACK.*.*.ANFS.>`).
+22. **A device's user has no permissions**: inside its account there is nothing but its own
+    traffic and the imports; the account is the boundary.
+23. **Restart on any account change** (found on the way, above): approve, revoke and a join's
+    spaces restart the hub's NATS; its clients and leaves reconnect.
+24. Versions stay 0.51.0-dev.1 (nats, dvm, anfsd): the form `vrm bump` gives a change not yet
+    pushed. anfsd needs no new code for this; the next lockstep release still carries runtime
+    89bff5c and 4550fab.
+25. This record is written on the docs store's main with `git commit --only`; `dsm lint` is clean
+    apart from the known anfs-l9vlw warning.
+
 ## Runbook: Sapphire, node2, bp1 (not run: the person's)
 
 **Needs the person:** run these on the hosts (nothing here was run on a real host), and answer the
 proposals above.
 
 Headline: **Sapphire, node2 and bp1 are off the bus from the moment their hub renders the new
-config; they rejoin with their own keys after the next anfsd release, and not before proposal 12
-(a devices account) is closed.**
+config; they rejoin with their own keys after the next anfsd release. Proposal 12 is closed
+(each device its own NATS account), so nothing else waits.**
 
-0. **Push** core e799cff and runtime 89bff5c (not pushed), then the next lockstep release, so
-   every host gets nats 0.51 and the new anfsd together. Until mbp2 re-renders, the live bus is
+0. **Push** core e799cff and 892f882, runtime 89bff5c and 4550fab (not pushed), then the next
+   lockstep release, so every host gets nats 0.51 and the new anfsd together. **mbp2 is a hub,
+   so its first render with the new nats puts its users in the account `HOST` and moves its
+   JetStream store from `jetstream/$G` to `jetstream/HOST`, with NATS stopped and restarted**
+   (the install or `anfs bus reload nats` does it; streams and consumers kept; anfsd and the ui
+   reconnect). Check after: `anfs bus status` (jetstream: `ANFS` with its messages) and `ls
+   ~/.local/state/nats/jetstream` (`HOST` only). If it says streams are in both, stop and ask. Until mbp2 re-renders, the live bus is
    as it was: the change takes effect on a host only at its next `anfs bus reload nats` or
    `restart nats`.
 1. **Clear the old leaf state, once per host** (the one step; mbp2 and each of Sapphire, node2,
@@ -254,14 +340,17 @@ config; they rejoin with their own keys after the next anfsd release, and not be
    drops the password remote (the host is alone). On mbp2 then remove the stale durables, one
    per old leaf: `anfs bus nats -- consumer rm ANFS anfsd-recorder-<host> -f`. The secrets
    `ANFS_NATS_LEAF_<HOST>` are unused from here: retire them when you like.
-2. **When proposal 12 is closed**, rejoin each host: `ppm install core/dvm` on both ends; on mbp2
+2. **Rejoin each host** (proposal 12 is closed): `ppm install core/dvm` on both ends; on mbp2
    `anfs device invite <host> --owner <your hrm handle> --spaces <spaces>`; on the host (Sapphire's
    git through sapphire-main, never appwork: `--no-push` and push through sapphire-main if its
    checkout pushes elsewhere) `anfs device join <code>`; on mbp2 `anfs src update anfs-dev && anfs
-   device approve <host>` (its reload restarts mbp2's NATS once: the feature flag); on the host
-   `anfs src update anfs-dev && anfs bus reload nats`. Check on both: `anfs bus status` (the
-   link rows) and that a new event of the host's in a shared space reaches mbp2's `anfs events
-   ls`.
+   device approve <host>` (its reload restarts mbp2's NATS: the device's account; each approve
+   and revoke does); on the host `anfs src update anfs-dev && anfs bus reload nats` (it restarts
+   the host's NATS once: `js_ack_fc_v2`; a host that is also a hub, Sapphire for `cnfs`, moves
+   its store into `HOST` as mbp2 did). Check on both: `anfs bus status` (the link rows), that a
+   new event of the host's in a shared space reaches mbp2's `anfs events ls`, and on mbp2 that
+   the host's leaf is in its own account: `curl -s 127.0.0.1:47223/leafz | yq -p json '.leafs[]
+   | [.name, .account]'` (`anfs-<host>`, `DEVICE_<host>`).
 3. A hub on another host (Sapphire for `cnfs`): `ANFS_NATS_HUB=true` and `ANFS_NATS_LEAF_LISTEN`
    there, then invite from it (the cnfs source is cnfs's agents' to commit to).
 4. **Rollback**: none to the shared passwords (the clean cut); `anfs device revoke <device>` takes
