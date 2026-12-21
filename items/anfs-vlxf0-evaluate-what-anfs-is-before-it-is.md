@@ -139,3 +139,5 @@ host) and runs as a user service. pcm is then no longer part of the product: it 
 family, beside pmm. Open: a container image from the gem for servers; the gem's repo (Claude: its
 own, released as a part of anfs); how the gem finds plugins from installed packages (with core
 running from any install location, rec 8).
+
+**Decided:** (the person, 2026-12-21) the `anfs-ui` gem lives in its own repo.
