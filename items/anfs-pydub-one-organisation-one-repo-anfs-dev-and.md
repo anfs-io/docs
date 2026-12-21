@@ -157,3 +157,37 @@ Questions:
    `anfs org add rjayroach`?
 5. `anfs org create <name>`: the browser for GitHub's part, then `<org>/.anfs` made and
    scaffolded?
+
+**Decided:** the person, 2026-12-22: no `anfs org`; the command stays `anfs src` (the proposal
+above is dropped).
+
+## Proposal: a sources directory, one file per organisation (the person, 2026-12-22; not decided)
+
+`~/.config/anfs/sources/<org>.yml` (`anfs-io.yml`, `lgat-io.yml`), in today's source format, one
+per GitHub organisation; `.anfs` is implied (or stated) in each; an organisation with more repos
+lists them (anfs-io: `.anfs`, `stack`, `core`). A resource's address gains a segment:
+`<org>/<repo>/<name>`. wsm simplifies: a source's spaces always land under `~/spaces/<org>/`,
+instead of a source naming the space it writes into.
+
+Claude's notes:
+- It removes `system.yml` as a special case: core and stack are anfs-io's repos, in anfs-io's file.
+  But someone outside anfs-io gets `anfs-io.yml` with core and stack only: anfs-io's `.anfs` is
+  its private record. So `.anfs` is the default, not always present.
+- Priority comes back across files: anfs-io's core and stack must be active for everyone, under the
+  person's own organisation. A rule instead of an order: the toolkit's lowest, the person's own
+  (named once, in anfs.env) highest, the rest by full name; within a file, its listed order.
+- Addresses: `rjayroach/.anfs/nvim` reads badly; `<org>/<name>` could mean the org's `.anfs`, and
+  `<org>/<repo>/<name>` the other repos (a repo's name and a resource's name in `.anfs` must then
+  not clash). Bare names keep resolving by priority, so people rarely type the full address.
+- Checkouts follow: `~/.local/share/anfs/sources/<org>/<repo>`.
+- The cost of the paths: `~/spaces/anfs-dev`, `~/spaces/cnfs` are named in chorus's governed
+  repos, space.yml `also:` lists, memory rules and cnfs's agents. The person said local labels
+  stay as they are for now; this layout is for clean installs, or one planned move.
+
+Questions:
+1. `.anfs` the default in each file, optional (a file with only `core` and `stack` for an outsider)?
+2. Priority by rule (toolkit lowest, your own org highest, others by full name), no order to keep?
+3. Addresses: `<org>/<name>` for the org's `.anfs`, `<org>/<repo>/<name>` for other repos?
+4. Spaces under `~/spaces/<org>/<space>` (anfs-dev and anfs-admin becoming `~/spaces/anfs-io/dev`
+   and `admin`, or one space `~/spaces/anfs-io`)? And now, or only on a clean install?
+5. Files written by `anfs src` only, never linked from a repo?
