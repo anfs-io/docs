@@ -284,3 +284,55 @@ license question is deferred.
 part of anfs's release; how (vrm's step, the gem's name, who holds the push credential) is open.
 
 **Decided:** (the person, 2026-12-21) the gem is `anfs-sdk`, published by the sdk repo's CI with RubyGems trusted publishing when a release tag lands, vrm waiting for it; see anfs-bjxsp.
+
+## Delivered: core's discover gaps (2026-12-21)
+
+The four gaps the Ruby SDK found (Proposed for core's discover, above), and the layering
+check's one failure. core@1e5b1e9 (tests only), core@5bcb414, sdk@0d22e0a; stack unchanged (its
+tools' params and summaries already pass). Live at the merge: the installed tools link into
+core's checkout and the listener starts `anfs rpc` per connection, so nothing to install.
+
+- **Layering**: `tests/layering.sh` failed on main only on hooks.bats's `"${!CLAUDE@}"`.
+  hooks.bats now unsets `AI_AGENT` and every variable under the prefixes `ANFS_TEST_UNSET`
+  names; isolation.bats takes that form as the harness's variables. Passes, no allow line.
+- **Tool, package, source**: each method has `x-anfs-tool` (its `__schema`'s tool: `anfs
+  work` for `anfs.work.*`; the API's own are `anfs`'s), `x-anfs-package`, `x-anfs-source`, from
+  ppm's tracker (the package that made `~/.local/bin/<executable>`; null when none did);
+  `x-anfs-tools` has each tool's summary, description, version, package and source.
+  `__schema` carries the tool's summary (`CLI_DESCRIPTION`, else package.yml's; anfs hooks,
+  work, agents, bus and inbox got their own).
+- **Identifiers**: `[spec-or-file...]` (events validate), `[spec-or-repository]` (wsm repo
+  install, repo id), iso's `url-or-file`. registry.bats holds every core tool to identifiers.
+- **Repeats**: `--opt "--link REF..."` declares a repeatable value option (`"x-anfs-repeat":
+  true`, a scalar or an array); any other takes one value, and `__argv` refuses an array for it.
+  Marked from the code that reads several: interaction note --link, dsm --trailer and migrate
+  --item, pmm run/up --volume --publish --media, wsm listen --type, anfs inbox request --repo,
+  hrm --git.
+- **Results**: 259 of the 260 core methods have a result schema (was 78); anfs.run's is its
+  command's, so it stays `{}`. `--table` rows and `--detail` objects as before; `--detail-json
+  records` an object, `--detail text` a string or an object; new `cli_cmd --result
+  text|messages|records` for the 24 reads that declared neither; every other action
+  `{"$ref":"#/components/schemas/Messages"}` (its JSON Lines as an array, or its text), with
+  Messages and Message in components.schemas. registry.bats holds every core read to one.
+- **The SDK**: export keeps methods by `x-anfs-source` (the link inference is gone), the
+  generator uses tool, package, summaries (class docs), `$ref` and repeats (sent as arrays).
+- Tests: rpc (42), rpc-declared, listener, registry (77; its 3 failures are main's too: list
+  kinds, summaries without anfs.d, dsm notice show's --detail), hooks, interaction, iso,
+  events, anfs-work, tool, hrm, wsm ids/install/listen, dsm write/qa/notices/migrate, anfsd
+  agents/bus pass; anfsd inbox.bats test 9 fails on main too (it still sends the old
+  `{"run":[...]}` form); isolation.bats's 2 failures are main's too (dsm and hrm suites). The
+  ui: 370 examples, 0 failures, RuboCop clean. The SDK: 37 runs, 128 assertions, RuboCop clean.
+
+Proposed (Claude), for the person to confirm or change:
+
+1. `ANFS_TEST_UNSET` is the contract for a harness's variables in tests: a harness's stack
+   package exports it (stack/claude: `CLAUDE`); then setup_suite.bash could unset them for
+   every suite and the `"${!CLAUDE@}"` debts in .layering-allow go.
+2. A one-value option given twice at a terminal still reaches the command as two lines; cli.sh
+   could refuse it (64) now that the declaration says which repeat. Left as is: a command
+   reading several values that no declaration marks would break live.
+3. chorus's 10 reads that pass through to dsm (list, show, docs, ...) have `{}` results; stack's
+   to declare (`--result records`, or the table it prints). opm --host, remotefs --option and
+   vsm --add read several values and could be marked `...` (not rpc-opened today).
+4. An action's `result` object (`anfs_result`'s keys) could be declared too (`--result-keys`), so
+   an action's schema says more than Messages.
