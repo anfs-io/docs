@@ -178,3 +178,9 @@ worth it.
    whether ~70 fixture keys are rewritten; (Q2) does the ui keep running tools itself on the host
    (CLI's local mode), or use the SDK's `exec:` pipe to `anfs rpc` everywhere (proposed: `exec:`,
    one path)?
+
+**Decided:** (the person, 2026-12-21) the mix as proposed, in its order: convert to Minitest moving
+every fake to one seam at `Anfs::CLI`, then move the ui onto the vendored Ruby SDK. Q1: plugins
+move to the SDK's typed methods (`client.dsm.list(state: "draft")`), and their fixtures are
+re-keyed by method and params. Q2: the ui reaches the tools only through the SDK (the listener in
+its container, the `exec:` pipe to `anfs rpc` on the host); its own way of running tools goes.
