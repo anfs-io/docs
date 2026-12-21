@@ -1,0 +1,61 @@
+---
+type: item
+id: anfs-pydub
+title: "One organisation, one repo: anfs-dev and anfs-admin merge into anfs-io/anfs"
+kind: plan
+state: draft
+unit: catalog
+needs: person
+created: 2026-12-22
+generated: {by: claude-code, at: "2026-12-22T02:46:38+08:00"}
+---
+
+# One organisation, one repo: anfs-dev and anfs-admin merge into anfs-io/anfs
+
+**Needs the person:** 
+
+**Decided:** the person, 2026-12-22: an organisation and the repo that defines it are one-to-one.
+Every GitHub organisation has one repo named `anfs` (`<org>/anfs`): the authoritative record to
+bootstrap the organisation and define it and all its resources (people, devices, spaces,
+packages, containers, images, blueprints...). A repo no longer stands for a person or an operator:
+with people and devices in it, it stands for the organisation. For anfs-io this means
+`anfs-io/dev-anfs` and `anfs-io/admin-anfs` merge into one repo, renamed `anfs-io/anfs`.
+
+## Today
+
+| Org | Repos defining it | Local source |
+| --- | --- | --- |
+| anfs-io | `dev-anfs` (78 commits: packages/dev, containers, images, a machine, the anfs-dev space), `admin-anfs` (1 commit: the anfs-admin space only) | `anfs-dev`, `anfs-admin` |
+| cnfs-io | `anfs` | `cnfs` |
+| rws-io | `anfs` | `rws` |
+| lgat-io | `anfs` | `lgat` |
+| rjayroach (a user, not an org) | `anfs` | `rjayroach` |
+
+`anfs-io/system` (core) and `anfs-io/stack` are the toolkit's sources, not an organisation's
+record; they stay. anfs-ox8dn already puts people in "the organisation's root source"; this makes
+that root source the org's one `anfs` repo.
+
+## Proposed
+
+1. Merge: `dev-anfs` is renamed on GitHub to `anfs` (history and redirects kept); admin-anfs's
+   one file moves in as a second space; `admin-anfs` is archived. The spaces stay two spaces
+   (anfs-dev, anfs-admin), their ids, `~/spaces/` paths and chorus governance unchanged.
+2. The convention written down (core docs, consumers' voice): an organisation is `<org>/anfs`;
+   `anfs src add <org>` with no URL resolves to it.
+3. Follow-ups: space.yml `also:` lists, chorus's governed repos, AGENTS.md and docs that name
+   `anfs-dev`/`anfs-admin` as sources; every machine's `anfs src` (this Mac, node2, bp1,
+   Sapphire). Waits for anfs-l2q6l, which is editing the anfs-dev repo now.
+
+**Needs the person:**
+
+1. Local source names: keep short names (`cnfs`, `rws`, `lgat`, and `anfs` for anfs-io), or name
+   every source by its GitHub owner (`anfs-io`, `cnfs-io`, ...)? Recommended: the owner, since
+   `anfs` as a source name reads as the tool, and the rule then has no exceptions.
+2. Two spaces in one repo (anfs-dev, anfs-admin), or merge them into one space too? Recommended:
+   two.
+3. rjayroach/anfs: a GitHub user, not an org. Is it an organisation of one under this rule, or
+   does it become the `rjm` package (your personal layer) plus your person record in the orgs
+   you belong to? And does Roteoh get its own `roteoh/anfs`?
+4. `anfs src add <org>` resolving to `github.com/<org>/anfs` by default: yes or no?
+5. The GitHub steps are yours (rename `dev-anfs`, archive `admin-anfs`); I prepare the merge
+   commit and the local re-pointing. Agreed?
