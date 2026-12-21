@@ -198,7 +198,7 @@ full, `notes/shell-sort.md` marked adopted), is not started. None of it is pushe
   holding bats' descriptors, so bats never exits: a Linux-only suite with no platform skip.
 
 - core anfs tests failing before the anfs-001 work: `iso.bats` ("an older release is outdated"),
-  `pcm-local-env.bats` ("a directory with only local.env is no definition"), `runner.bats` ("no test
+  `pcm-local-env.bats` ("a directory with only local.env is no resource"), `runner.bats` ("no test
   line starts with a bare !": `pins.bats` and `login-shell.bats` have them).
 - runtime (`anfs-io/runtime`) `anfs_emit` -> `anfs_publish` rename is untested: no Go toolchain or
   nats-server on the machine that made it.
