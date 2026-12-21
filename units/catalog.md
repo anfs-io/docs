@@ -207,6 +207,7 @@ resource) stays as it is.
 - [anfs-tq2dn](../items/anfs-tq2dn-the-definition-standard-typed-folders.md) plan, draft: The resource standard: typed folders, priority, from:, install by address; psm's engine shared
 - [anfs-ujoh1](../items/anfs-ujoh1-a-curated-rated-catalog-of-skills-and.md) idea, draft: A curated, rated catalog of skills (and other resources) for subscribers: which layer owns it
 - [anfs-y3w6q](../items/anfs-y3w6q-evaluate-microsoft-apm-vs-anfs-package.md) plan, draft: Evaluate: Microsoft APM vs anfs package, psm and the harness adapters (gaps, lift, incorporate)
+- [anfs-eg9ko](../items/anfs-eg9ko-pin-and-upgrade-channels-the-machine-s.md) plan, draft: Pin and upgrade: channels, the machine's pins, anfs upgrade, and the ui's automatic-upgrade switch
 - [anfs-pydub](../items/anfs-pydub-one-organisation-one-repo-anfs-dev-and.md) plan, draft: One organisation, one repo: anfs-dev and anfs-admin merge into anfs-io/.anfs
 - [anfs-3yf4](../items/anfs-3yf4-inventory.md) plan, done: inventory
 - [anfs-8hpd](../items/anfs-8hpd-cleanup.md) plan, done: Cleanup after the inventory

@@ -236,3 +236,7 @@ keeps its words; no symlink from an old path.
 
 **Decided:** the person, 2026-12-22: the machine's priorities file is `~/.config/anfs/priorities.yml`,
 one level above the organisations' files (no clash with an organisation named `priorities`).
+
+**Decided:** the person, 2026-12-22: `.anfs` is not implied; every organisation's file states it,
+as its first repo, then any other repos with their labels (`cnfs-io.yml`: `.anfs`, ...). The
+shipped `anfs-io.yml` lists core and stack only. This replaces "implied" above.
