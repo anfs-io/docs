@@ -465,3 +465,56 @@ the schema, all experimental to start, promoted as they settle; (3) the SDK cove
 `anfs` formula's tools, extensions reached through `client.call` (add-on gems later, from the same
 generator); (4) `anfs.run` is removed now; (5) before 1.0 a stable method may break only with a
 release note, semver from 1.0.
+
+## Delivered: the stability decisions 2, 4 and 5 (2026-12-21)
+
+core@63bcdd4, sdk@34bae13, core@d60f071 (the ui's vendored SDK). (1) waits for the split; (3)
+is as the SDK already is (core's tools; others through `client.call`), now written down.
+
+- **(4) `anfs.run` is gone**, a clean cut: a call to it is `-32601` (no such method), and
+  `anfs.detach`'s runs are methods only (an argv run is `-32602`, "each a {method, params}").
+  Callers changed: none outside core/anfs's own tests and the SDK. The ui and its plugins (dsm's,
+  chorus's) and stack already called typed methods; the SDK's generated `anfs.run` stub and its
+  test go. rpc.bats and rpc-declared.bats call methods where they called `anfs.run` (the stub
+  ppm gained an `implode`, so the method's refusal is still tested). The ui's README said a
+  plugin's action returns an argv: it returns a typed call, and says so now.
+- **(2) Stability**: `cli_cmd ... --stable` (a bare flag, beside `--read`, `--terminal`,
+  `--asks`); `rpc.discover` gives every method `"x-anfs-stability": "stable"|"experimental"`
+  (methods.sh from the declaration; anfs rpc defaults a tool's method without one to
+  experimental; the API's own methods experimental). None is stable: 259 core methods, all
+  experimental. The generator reads it (`Method#stability`) and each generated method's docs
+  have a line `Experimental: it may change or go in any release.` (a stable one's: `Stable:
+  before 1.0 it breaks only with a release note, then only in a major release.`).
+- **(5) The policy** is in core AGENTS.md ("The toolkit API": stability and the compatibility
+  policy, "The Command Line": `--stable`), core/anfs's README, docs/architecture/overview.md, and
+  the SDK's README.md and ruby/README.md ("Stability and compatibility"): an experimental method
+  may change or go in any release without a note; before 1.0 a stable method changes
+  incompatibly only with a release note saying what to do; from 1.0, semver; a new method,
+  optional param or result field is compatible in any release.
+- Tests (temp HOME, XDG inside, PCM_* unset, `ANFS_TEST_UNSET=CLAUDE`): rpc 42, rpc-declared 12,
+  registry 77, listener 12 pass; `tests/layering.sh` passes, no allow line added. The schema
+  re-exported from this core in a temp HOME (`bin/export-schema`; the diff: `anfs.run` gone, the
+  detach runs' schema, `x-anfs-stability` on every method). SDK `bundle exec rake`: 62 runs, 202
+  assertions, 0 failures, 2 skips (the live listener and docs-store tests, which a temp HOME
+  has neither of), RuboCop clean. The ui in its dev image: 360 runs, 0 failures, 5 skips,
+  RuboCop clean; plugins dsm 116 and chorus 11 runs pass. Live chorus in a temp HOME, this core
+  against live core with live stack: show, list, lint, check, brief, the hook's session-start and
+  pre-edit answer the same.
+- Live at once for `anfs rpc` (a process per connection): a live `anfs.run` is now -32601. The
+  running ui needs no restart for this: it never called `anfs.run`, and the re-vendored SDK
+  differs only in docs and the removed stub; it picks the SDK up at its next restart.
+
+Proposed (Claude), for the person to confirm or change:
+
+1. `anfs.detach`'s argv runs went with `anfs.run` (the same argv-in-place-of-a-method bridge; its
+   only caller, the ui's Restart, sends methods).
+2. The marker is a bare `--stable`, not `--stability stable|experimental`: experimental is the
+   default and the only other value, as a command is a write unless `--read`.
+3. The SDK shows stability in each method's docs only; a runtime table (`Anfs::SDK::STABILITY`
+   beside `GRANTS`), or a warning on calling an experimental method, can come when a consumer
+   wants one.
+4. The API's own methods (`rpc.discover`, `anfs.version`, `anfs.detach`, `anfs.detached`) are
+   experimental too, hard-coded in anfs rpc's built-ins; they are the first candidates for
+   stable, with `anfs.version` (the version check depends on it).
+5. Removing `anfs.run` goes in 0.51's release note (docs/releases/, none yet for 0.51), though
+   an experimental method needs none: it is the first break after the policy.
