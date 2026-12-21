@@ -336,3 +336,10 @@ Proposed (Claude), for the person to confirm or change:
    vsm --add read several values and could be marked `...` (not rpc-opened today).
 4. An action's `result` object (`anfs_result`'s keys) could be declared too (`--result-keys`), so
    an action's schema says more than Messages.
+
+**Decided:** (the person, 2026-12-21) on the schema-gaps proposals: (1) `ANFS_TEST_UNSET` is the
+standard way tests clear a harness's variables, and the `.layering-allow` lines it replaces go;
+(2) a one-value option given twice is refused at the terminal too, after a sweep marks every
+repeating option in core and stack; (3) stack declares chorus's pass-through reads' results and
+marks opm's, remotefs's and vsm's repeating options; (4) actions' result keys are later, when an
+SDK user needs them.
