@@ -279,3 +279,6 @@ Proposed (Claude) for core's discover (written here, core not changed):
 **Decided:** (the person, 2026-12-21) one repository holds every SDK (`ruby/` now, a directory per
 language later, one schema and one generator shared); the ui vendors the gem for now; the
 license question is deferred.
+
+**Decided:** (the person, 2026-12-21) the Ruby SDK is published to RubyGems (rubygems.org) as a
+part of anfs's release; how (vrm's step, the gem's name, who holds the push credential) is open.
