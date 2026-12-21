@@ -275,3 +275,7 @@ Proposed (Claude) for core's discover (written here, core not changed):
 3. Whether a value option repeats: every value option is `string, number or array of them`, so
    no SDK can tell `--to SPEC` from a repeatable one.
 4. An action's result schema (182 of 260 are `{}`), and a tool's own summary (none per tool).
+
+**Decided:** (the person, 2026-12-21) one repository holds every SDK (`ruby/` now, a directory per
+language later, one schema and one generator shared); the ui vendors the gem for now; the
+license question is deferred.
