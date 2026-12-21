@@ -122,3 +122,38 @@ help) say so (the vendored SDK in the ui picks the help text up at its next vend
 `packages/anfs/tests/sources.bats` (owner to URL, alias default, alias override, a directory
 named like an owner, a URL unchanged, a non-owner word refused); sources.bats 43/43,
 src-list-edit 6/6, src-ref 10/10, no network. Left: step 3 (the person's GitHub renames).
+
+## Proposal: `anfs org`, one file per organisation (Claude, 2026-12-22; not decided)
+
+The person, 2026-12-22: if a source is now an organisation, maybe the command is `anfs org`
+(`anfs org list`: the organisations with a record here), and each organisation's settings could be
+its own file named after it: no conflicts, no links, no priorities in `user.yml`, the tool managing
+the files instead of repos overwriting them.
+
+Today: `~/.config/anfs/user.yml` is a link into the person's own source
+(`rjayroach/packages/anfs/home/.config/anfs/user.yml`), one file for every organisation, order as
+priority, one active source; `anfs src add` writes into a repo's checkout. `system.yml` (core,
+stack) is core's, linked from core.
+
+Notes:
+- GitHub's API cannot create an organisation on github.com (only on GitHub Enterprise Server's
+  admin API), so `gh` cannot either: an organisation is made in the browser, like a domain. A
+  create command can open that page, then make `<org>/.anfs` and scaffold it with `gh`.
+- Not every source is an organisation: core and stack are the toolkit's, shipped in `system.yml`,
+  and a local directory can be a source. `anfs org` is the noun people use; sources stay the
+  mechanism underneath.
+- One active organisation (the person's own), the rest reached by full name, is today's rule; it
+  makes priority between organisations unnecessary, so per-org files need no order.
+- Files written by the tool on this machine are not carried by git; a new machine learns the
+  person's organisations from their own `.anfs` (their memberships, hrm's person record).
+
+Questions:
+1. `anfs org add|list|remove|show` replaces `anfs src` for people; core and stack stay in
+   `system.yml` with no command; a local directory is an org with `path:`?
+2. `~/.config/anfs/orgs/<label>.yml`, one per organisation (url, owner id, active, ref), written
+   only by the tool, never linked; `user.yml` goes (a clean cut)?
+3. Keep "one active organisation, the others by full name", so there is no priority to manage?
+4. The person's `.anfs` lists the organisations they belong to, so a new machine gets them all from
+   `anfs org add rjayroach`?
+5. `anfs org create <name>`: the browser for GitHub's part, then `<org>/.anfs` made and
+   scaffolded?
