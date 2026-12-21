@@ -343,3 +343,54 @@ standard way tests clear a harness's variables, and the `.layering-allow` lines 
 repeating option in core and stack; (3) stack declares chorus's pass-through reads' results and
 marks opm's, remotefs's and vsm's repeating options; (4) actions' result keys are later, when an
 SDK user needs them.
+
+## Delivered: the schema-gaps decisions (2026-12-21)
+
+Decisions 1 to 3 above. stack@aa7b47d, core@0e13dc8, sdk@da39c14 (merged in that order, so no
+tool of stack's was refused live while its repeats were unmarked). Nothing installed: the new
+`stack/claude` file (`.config/sh/00-env/claude.sh`) reaches the shell after `ppm install -r
+stack/claude`; until then `ANFS_TEST_UNSET` is empty and core's tests clear only AI_AGENT and a
+run's variables.
+
+- **`ANFS_TEST_UNSET`**: every core test that cleared a harness by name (`"${!CLAUDE@}"` in 74
+  files, `CLAUDECODE` in anfsd's inbox.bats) uses `unset ... $(for _p in ${ANFS_TEST_UNSET:-};
+  do compgen -v "$_p"; done)`; `anfs tool new`'s test template has it. isolation.bats reads that
+  form as `HARNESS*` (with test-fixes' `"${!<P>@}"` prefixes, merged) and names no harness.
+  stack/claude 0.2.1 exports `CLAUDE` into it. 66 `.layering-allow` lines go, none added;
+  `tests/layering.sh` passes. Core AGENTS.md, "Testing", has the rule.
+- **Repeats swept, then the refusal**: newly marked in core: `dvm invite --spaces`, and `anfs
+  onboard`'s `multi` questions (`--install`, a package's multi question: `<KIND>...`); in stack:
+  `opm --host`, `remotefs -o/--option`, `vsm init --add` (which read only its first value given;
+  now each). Already marked (5bcb414): interaction note --link, dsm --trailer and migrate --item,
+  pmm --volume --publish --media, wsm listen --type, anfs inbox request --repo, hrm --git. cli.sh
+  now refuses a one-value option given twice (64, `<tool>: --to takes one value, and was given
+  more than once`, then the usage). registry.bats fails an option whose help says it repeats and
+  is not declared `...`; rpc.bats and registry.bats test a repeating option taking several, and a
+  one-value one given twice refused (separate, `=`, short, run together).
+- **chorus 0.36.2**: its 10 pass-through reads declare `--result records`.
+  opm 0.7.4 (1password), remotefs 0.3.2, vsm 0.9.1.
+- **SDK**: re-exported and regenerated; `bundle exec rake`: 37 runs, 128 assertions, 0 failures,
+  RuboCop clean. The diff is others' (dsm.notice.show's result, anfs.bus.reload's summary): none
+  of this change's options is in a method of the installed core tools the schema covers (dvm is
+  not installed; onboard's questions are not in its `__schema`).
+- Tests (temp HOME, ANFS_TEST_UNSET=CLAUDE): rpc, rpc-declared, hooks, listener, tool,
+  interaction, conf, config, events, anfs-work, iso, dvm, bus, dsm write/qa/notices/migrate/
+  records/docs, hrm, wsm ids/install/listen, anfsd agents/bus/inbox, rsm, vrm, ppm check, psm
+  skills, nats pass. Failing as on main: registry 40 (the lists' STATE check, main's newest),
+  onboard 3, settings 1/4/5, layering.bats's gather. Stack, on this core: chorus's bats files,
+  opm, remotefs, vsm, claude, bash portable pass, but for chorus's two timing tests and vsm's
+  files 2 and init 13 (all failing on main too). Live chorus in a temp HOME (live core, then this
+  core): check, brief, the hook's session-start and pre-edit, show, list, lint pass.
+
+Proposed (Claude), for the person to confirm or change:
+
+1. chorus's reads say `--result records` (dsm's JSON as written), not dsm's `--table`/`--detail`
+   copied: those would drift from dsm's. Its reads still declare no options, so `chorus.list`
+   through anfs rpc takes no params (`repo`): declaring them is for when the ui needs it.
+2. Comma lists stay one value (`dsm new item --after`, `new doc --items`, `questions --state`,
+   `anfs interaction note --layers`): their code happened to take a repeat too, and now refuses it.
+3. A multi question's help no longer adds "; may be repeated": its `<KIND>...` says so.
+4. The clearing could move into the guard (setup_suite.bash), once for every suite, and the
+   per-file line go; left per file, as isolation.bats checks it.
+5. Only stack/claude exports a prefix: opencode and pi set no variable core's tests are known to
+   read; each adds its own when one does.
