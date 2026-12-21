@@ -160,3 +160,60 @@ ui refactored onto it.
 **Decided:** (the person, 2026-12-21) a clean cut: each command's grant (read or write) is declared
 in its own `cli_cmd`, read by the schema and by `anfs rpc`; `meta.rpc` in package.yml is only
 `meta: {rpc: true}`, the owning package's opt-in that its tool is reachable through the API.
+
+## Delivered: JSON-RPC 2.0 and the schema (2026-12-21)
+
+core@5eb0ed9 and stack@db3e443 (both merged to main; not pushed). Recommendations 1-3 and 10 as
+the person answered them, and the grant in `cli_cmd`:
+
+- **The schema**: `<tool> __schema` (cli.sh's plumbing, lib/anfs/methods.sh) is each command as
+  an OpenRPC method, `<tool>.<the command's words>`, params by name from its options, arguments,
+  `--table` keys (filters, `sort`, `columns`) and `yes`; a result schema from `--table` and
+  `--detail`. `<tool> __argv <words>` maps params (JSON on stdin) to the argv; `<tool> __grant
+  <argv>` answers read, write, unknown or plumbing. `rpc.discover` is one OpenRPC 1.3.2 document:
+  the API's methods and every reachable tool's, with `x-anfs-grant`.
+- **The wire**: JSON-RPC 2.0, one request per line. A result is the run's data (a text answer a
+  string); a stream is `run.output` notifications carrying the request's id, then `{"exit":0}`;
+  `anfs.version`, `anfs.detach` (runs as method and params, or argv), `anfs.detached`, and the
+  temporary `anfs.run` `{argv}`. A run's exit N is error N, `data` `{exit, command}`, 77 with
+  `needs: terminal`. `{"run":[...]}` answers -32600 naming the new form. Grants, the timeout and
+  the listener are unchanged.
+- **The grant is the declaration**: `cli_cmd --read`, `--write-if <long>` (`logs --follow`); every
+  other command a write. Marked in every core and stack tool, matching the old verb rule's reads.
+  `meta: {rpc: true}` in dsm, stack/chorus and stack/tailscale; the cache is `rpc/declared`
+  (`tool<TAB>package`), so an old `rpc/tools` is never read.
+- **The clients**: core/ui (`Anfs::RPC#call(method, params)`; lists and jobs through `anfs.run`,
+  the Restart through `anfs.detach` of `pcm.down` and `pcm.up`, About through `anfs.version`),
+  dsm's and chorus's ui plugins, tsm; core AGENTS.md ("The toolkit API", cli.sh's `--read` and
+  plumbing, package.yml's meta keys), core/docs' overview, the READMEs.
+- **Tests**: rpc.bats (41), rpc-declared.bats (10), listener.bats (12), registry.bats' new
+  "every core tool's __schema" test, tool, detail, table, config, interaction, events, anfs-work,
+  hooks, iso, report; the ui's rspec (370, 0 failures) and RuboCop; plugin-spec for dsm (118) and
+  chorus (3); stack's tailscale tests (54), chorus help and chorus.bats. The live checks in a
+  temp HOME passed (chorus check, brief, the Claude hook, chorus show anfs-hgiui, chorus lint).
+- **Layering**: no new hits and no allow lines; tests/layering.sh fails on main as before this
+  change, now that stack has a `github` package (anfs-s1gc3) and core names github in many
+  files. The core commit went in with `-c anfs.layering=warn` for that reason.
+
+Proposed (Claude), for the person to confirm or change:
+
+1. Error codes: JSON-RPC's -32700/-32600/-32601/-32602; anfs's -32001 unauthorized, -32002
+   refused, -32003 busy (a detached run of that name is running), -32004 no such detached run; a
+   run's exit 1-255 as the code itself (124 a timeout, 77 a terminal).
+2. A batch is refused (-32600), a notification (no id) neither run nor answered.
+3. Param names: an argument whose name an option has too gets `_arg`; a passthrough command takes
+   a `passthrough` array; `stream` is the API's own, on every method in discover.
+4. `rpc.discover` lists every reachable method with its grant, not only those the caller's grant
+   may run.
+5. A tool that serves no schema (answers no `__grant`) cannot be run, through `anfs.run` either:
+   its grant would be a guess, which the grant decision rules out. Every core and stack tool
+   serves one; anfs.run is the argv form only.
+6. The ui stays on argv through `anfs.run` until the Ruby SDK (the person's order: the schema,
+   the SDK, then the ui onto it).
+7. Grants marked by the old verb rule's parity; so `chorus notice` (no reads declared) is now a
+   write. Through rpc:true every command of chorus, tsm and dsm is reachable under the write
+   grant, where the old lists named a few (`tsm join`, `tsm set`, `tsm serve apply`, `dsm new`):
+   the person may want some of them marked unreachable.
+8. anfs-y5g4 overlap: this is its slice (e) as decided above; `__schema` is the contract, no
+   contract.yml and no contract versioning were added, and "meta keys: the reader publishes the
+   key's schema" was not touched.
