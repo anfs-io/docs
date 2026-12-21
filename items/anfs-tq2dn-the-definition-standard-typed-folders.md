@@ -95,3 +95,7 @@ part from the start, through definition.sh.
    asked, and does not count definition.sh itself as core/anfs's own recording. Kept.
 5. Parse and list now restore the caller's `ANFS_SRC_ACTIVE` with its other `ANFS_SRC_*` (the
    skills versions did not). Kept.
+
+**Decided:** (the person, 2026-12-21) a list's lifecycle column is STATE or STATUS, whichever the
+record calls it; rsm's and vrm's lists follow rule 1 (REPORT, RELEASE). Done in core 93a3cf3:
+`rsm list` and `vrm list` start with `source/name` (keys `report`, `release`; no `source`).
