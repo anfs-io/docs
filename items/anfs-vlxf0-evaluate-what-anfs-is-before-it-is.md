@@ -251,3 +251,16 @@ cloned into home, never the formula), and runs a container in the VM; ring 2 is 
 side of each harness (adapters, firstmate), installing no agent, each adapter active only when its
 harness is present. pmm waits for node2 (no nested VMs on this Mac). A formula is one installable
 choice (a release unit with its own dependencies): core is one, each extension its own.
+
+**Decided:** (the person, 2026-12-21) ppm is the installer, and stays as it is for now (not a
+formula; kept in view):
+1. The machine bootstrap (Xcode tools, Homebrew, mise, the checks before them) is ppm's, not
+   anfs's: core's install.sh moves to ppm. anfs is installed by `brew install` of the tap and
+   `anfs setup`; anfs writes nothing into the user's shell config (setup prints the optional line
+   for completion and helpers); the user's shell is theirs, for the person ppm's.
+2. The person installs anfs with `ppm install anfs`: a ppm package that taps, brew-installs and
+   runs `anfs setup`. The VMs are bootstrapped with ppm and install anfs through it, so the
+   person's whole stack keeps being exercised while anfs is installed as any user would.
+3. Each tool in stack is weighed one at a time: a user's thing stays a ppm package (tailscale and
+   tsm, Neovim, the shells, the helpers); a tool that is about anfs or significantly enhances it
+   becomes an `anfs-<tool>` formula (pcm, pmm and the like).
