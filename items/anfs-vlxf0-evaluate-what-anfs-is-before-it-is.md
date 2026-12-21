@@ -337,3 +337,8 @@ Proposals (Claude, 2026-12-21), none decided:
    becomes ppm's install.sh in ring 2.
 7. Docs left for a sweep: core AGENTS.md's install.sh paragraphs (sources, onboarding, the
    bootstrap set), docs/ and the per-package READMEs that name install.sh.
+
+**Decided:** (the person, 2026-12-21) an `anfs-lib` formula, from core's repo and release, installs
+only the shared library (`lib/anfs`); `anfs`, ppm and the extensions depend on it, so ppm installs
+and removes `anfs` like any other package with no cycle and no copy (proposal 1 of the rings 0
+and 1 run is replaced by this).
