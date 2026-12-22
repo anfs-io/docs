@@ -132,6 +132,7 @@ chorus stack").
 - [anfs-pkhqf](../items/anfs-pkhqf-evaluate-what-anfs-s-install-assumes-and.md) idea, draft: Evaluate: what anfs's install assumes, and how careful installers check first (preflight)
 - [anfs-vlxf0](../items/anfs-vlxf0-evaluate-what-anfs-is-before-it-is.md) idea, draft: Evaluate: what anfs is before it is packaged: the product, machine management, and content
 - [anfs-4tfzx](../items/anfs-4tfzx-a-core-forge-tool-one-interface-over.md) plan, draft: A core forge tool: one interface over GitHub and GitLab, app tokens through a git credential helper
+- [anfs-51cm0](../items/anfs-51cm0-anfs-tmux-fails-to-install-where-the.md) bug, draft: anfs/tmux fails to install where the package root is not the home: tpm finds no tmux.conf
 - [anfs-d95zx](../items/anfs-d95zx-clean-install-on-node2-the-throwaway.md) plan, draft: Clean install on node2 (the throwaway) through its own agent: implode, install, prove
 - [anfs-g3v89](../items/anfs-g3v89-anfs-implode-and-reinstall-from-a-remote.md) plan, draft: anfs implode and reinstall from a remote agent, without losing the agent doing it
 - [anfs-uay60](../items/anfs-uay60-milestone-organisations-as-code-anfs.md) plan, draft: Milestone: organisations as code: .anfs records, delegation, references, work across organisations
