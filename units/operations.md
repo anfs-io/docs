@@ -59,6 +59,7 @@ allow-list, the telemetry stack.
 - [anfs-85xwz](../items/anfs-85xwz-end-to-end-an-agent-finds-a-slow-ui-page.md) plan, draft: End to end: an agent finds a slow ui page from telemetry and fixes it, unprompted
 - [anfs-mszto](../items/anfs-mszto-observing-the-ui-traces-on-errors-to.md) plan, draft: Observing the ui: traces on, errors to GlitchTip, alerts to an agent that fixes (the loop)
 - [anfs-rlvxb](../items/anfs-rlvxb-agents-are-told-telemetry-alerts-and-new.md) plan, draft: Agents are told: telemetry alerts and new GlitchTip issues become events an agent acts on
+- [anfs-rq978](../items/anfs-rq978-glitchtip-bind-and-telemetry-alert.md) bug, draft: glitchtip bind and telemetry alert-webhook call anfsd from PATH, not the build the bus runs
 - [anfs-s9ddq](../items/anfs-s9ddq-telemetry-grafana-s-database-is-not-on-a.md) bug, draft: telemetry: Grafana's database is not on a volume, so a recreate drops tokens and alert state
 - [anfs-9m4r](../items/anfs-9m4r-telemetry-dashboards-the-site-provider.md) task, done: telemetry dashboards: the site provider, vendored and pinned dashboards
 - [anfs-ae0v](../items/anfs-ae0v-telemetry-0-4-0-victorialogs-syslog-on.md) plan, done: telemetry 0.4.0: VictoriaLogs, syslog on 1514, the journald endpoint
