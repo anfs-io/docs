@@ -3,9 +3,10 @@ type: item
 id: anfs-tfja3
 title: "ui: a page reads only the selected store; the rail's counts come from one dsm call, not every list"
 kind: plan
-state: ready
+state: done
 unit: ui
 created: 2026-12-22
+closed: 2026-12-22
 generated: {by: claude-code, at: "2026-12-22T08:43:48+08:00"}
 ---
 
@@ -83,3 +84,9 @@ summary of those sources (anfs-z4d1u; the person, 2026-12-22).
 
 **Decided:** the "Waiting on you" and "Questions" inbox pages cover the same organisations as the
 rail: those with `ui: true` (the person, 2026-12-22).
+
+## Log
+
+### 2026-12-22
+
+- state: ready → done (claude-code)
