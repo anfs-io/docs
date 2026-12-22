@@ -46,3 +46,15 @@ Open:
 2. Standing rule check: "one ui, for operators only, never outside-facing". A non-technical person
    inside their organisation: still an operator on the tailnet (the rule holds), or the first step
    toward a ui for an organisation's members (the rule changes)?
+
+**Decided:** scoped down for the first version (the person, 2026-12-22): the switcher lists every
+organisation declared on the machine (`ui: true` is ignored for now); no All view; New organization
+is in. The work is to model an organisation in the pages and get a flow going: its Home; its items
+(only that organisation's stores); its events (only events about it); and so on. Nothing the ui has
+today is removed.
+
+How the reads line up (Claude, 2026-12-22): anfs-tfja3's pages already read only the selected
+store, and `dsm counts` takes the stores it is given: an organisation's pages pass its stores only,
+and the rail counts the current organisation's. Events: a space's own log is that space's; the
+host's log (containers, packages, sources) is filtered by the subject's organisation, which every
+subject now carries (`<org>/<name>`, anfs-t0r8s).
