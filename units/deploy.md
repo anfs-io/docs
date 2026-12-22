@@ -170,7 +170,16 @@ deployment's own `main.tf`, and `.env.schema` for targets and blueprints.
 - [anfs-hor0l](../items/anfs-hor0l-authentik-as-a-cim-service-pcm-authentik.md) task, draft: authentik as a cim service (pcm-authentik), so cim manages it and the site's DNS names it
 - [anfs-m8dwu](../items/anfs-m8dwu-a-site-host-s-reboot-brings-the-lab-back.md) task, draft: A site host's reboot brings the lab back: pmm machines, pcm stacks and OpenBao start in order
 - [anfs-nnl3u](../items/anfs-nnl3u-cim-cluster-verify-fails-on-one-past.md) bug, draft: cim cluster verify fails on one past replication failure, not only a current one
+- [anfs-10ax8](../items/anfs-10ax8-pim-pinned-blueprints-and-providers-the.md) plan, draft: pim: pinned blueprints and providers; the orchestrator and its Terragrunt tripwire
+- [anfs-2a522](../items/anfs-2a522-pim-each-organisation-s-tofu-runs.md) plan, draft: pim: each organisation's tofu runs isolated (a container or user per organisation)
+- [anfs-3eotf](../items/anfs-3eotf-pim-drift-checks-destroy-orphaned-state.md) plan, draft: pim: drift checks, destroy, orphaned state, import
+- [anfs-bgaos](../items/anfs-bgaos-pim-the-first-build-s-open-questions.md) plan, draft: pim: the first build's open questions (targets' shape, references, account ids, exits, resolver)
+- [anfs-cbi9n](../items/anfs-cbi9n-pim-release-as-the-repo-s-task-content.md) plan, draft: pim: release as the repo's task, content by CI, assets out of the static-site contract
+- [anfs-e2d76](../items/anfs-e2d76-pim-ci-calls-pim-for-infrastructure.md) plan, draft: pim: CI calls pim for infrastructure, later, on a runner of ours in an isolated VM
+- [anfs-f1fr3](../items/anfs-f1fr3-pim-encrypted-remote-state-a-key-per.md) plan, draft: pim: encrypted remote state, a key per organisation (before the first real saved plan)
+- [anfs-hhfll](../items/anfs-hhfll-pim-approvals-bound-to-the-plan-s-hash.md) plan, draft: pim: approvals bound to the plan's hash, with expiry; destroy and replace always the person's
 - [anfs-rdnl3](../items/anfs-rdnl3-milestone-a-newcomer-deploys-a-website.md) plan, draft: Milestone: a newcomer deploys a website from the ui (docs, org pages, pim, one Deploy button)
+- [anfs-sq1fu](../items/anfs-sq1fu-pim-contract-tests-for-blueprints-tofu.md) plan, draft: pim: contract tests for blueprints (tofu test, mock providers, a suite per contract)
 - [anfs-zzez3](../items/anfs-zzez3-reminder-the-home-folder-cleanup-and.md) task, draft: Reminder: the home folder cleanup and ~/apex (from the untracked-projects audit, 2026-12-22)
 - [anfs-ro9hp](../items/anfs-ro9hp-the-debian-router-as-a-network-entry.md) task, done: The Debian router as a network entry gets no node_exporter or journal-upload from cim
 - [anfs-2bqah](../items/anfs-2bqah-cim-s-local-storage-plan-line-is-in-hash.md) bug, done: cim's local-storage plan line is in hash-seed order (Ansible's difference): its test flakes
