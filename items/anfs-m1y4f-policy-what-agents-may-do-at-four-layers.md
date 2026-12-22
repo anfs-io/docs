@@ -234,3 +234,43 @@ Left, with the reason:
 - Not added to the default: installers outside anfs (`brew`, `apt`, `npm -g`, `pip`, `mise install`), `git config`, `crontab`, `osascript`, and `pcm`, `pmm`, `dvm`. The reference lists them.
 - The runtime's `harness.Denied` is unchanged (the runtime repo's): the default now denies more than it.
 - chorus's guard still reads the old `.policy.guard` (outside this repo).
+
+## Audits, round two, compared with round one (2026-12-22)
+
+Branch m1y4f at 9a6c031 (the fixes), base d4c5a30; the same three skills, each independent, none
+told what was fixed or shown round one's reports; judged against the default installation.
+Reports: `~/work/m1y4f-audits/round2/`.
+
+| | Critical | High | Medium | Low | All |
+|---|---|---|---|---|---|
+| Round one (P / C / S) | 1 / 0 / 2 | 7 / 0 / 3 | 6 / 6 / 4 | 6 / 1 / 3 | 39 |
+| Round two (P / C / S) | 1 / 0 / 1 | 5 / 0 / 5 | 1 / 3 / 5 | 3 / 6 / 2 | 32 |
+
+Round one's causes, now:
+
+| | Cause | Now |
+|---|---|---|
+| A | Matching on raw argv | Partly fixed: global options, aliases, `<tool>-<cmd>`, case are normalised. New forms get past: git's `-c alias.p=push p` and `GIT_*=` assignments (ponytail critical: it pushed), `env -S'...'` normalising to an empty line that is allowed, unknown git options (`--attr-source`) stopping the normaliser, `ſudo` on macOS (all three) |
+| B | A one-string command | Fixed (not raised) |
+| C | "Never push to main" by argv | Default now denies `git push`; passed by `git send-pack` and `git http-push` (all three) |
+| D | Broken input opens the policy | Mostly fixed; new: a misspelled `policy:` key means no policy and check says ok, an empty space drops its organisation's denies (sharp-edges high) |
+| E | The caller picks where the policy is read from | The environment paths fixed; deeper now: the agent's own account can write machine.yml (`tee -a`: the ceiling raised) and the installed default, and can `git commit` in the clone whose HEAD is read (all three) |
+| F | A space lifts its organisation's deny | Built as decided (final by default, the organisation grants lifts); undone by E's local commit |
+| G | Gaps in the default | Many closed; still open: `git send-pack`, `fnox`, `docker`, `python3 -c urlopen`, reading `~/.config/gh/hosts.yml`, `run0`, `sudoedit`, `mise exec -- ...`; sharp-edges (critical) and ponytail (high): a deny list cannot be complete |
+| H | Rules that never match pass the schema | Fixed (not raised) |
+| I | Smaller | Mostly fixed; new lows (a schema check skipped silently, the default read from a working tree on `--dev`) |
+| new | A Homebrew-only install has no `~/.local/bin/anfs`, so its policy is closed: every agent command denied (Cloudflare low) | |
+
+Claude's reading: the bash fixes worked where the fault was local (B, H, most of A, D, I), and
+the count fell 39 to 32. What remains is two limits no fix inside the policy's code can close:
+1. A deny list cannot be complete: every new tool, interpreter or wrapper is a way around
+   (`python3 -c`, `mise exec`, `git send-pack`, `docker`). The fix the audits propose: the
+   default becomes deny with an allow-list, settable only by the kernel and the machine.
+2. The agent can write the policy's own inputs (machine.yml, the installed default, the clone's
+   HEAD), because it runs as the person's user. That is anfs-ca45b's point: the policy needs a
+   trusted core with its own identity, agents in a sandbox whose mounts do not include the
+   policy files, and the decision made outside the agent's run (anfs-zu0n9).
+The patch-level ones (send-pack, fnox, docker, `git -c`, `env -S`, the misspelled key, the empty
+space, run0/sudoedit, Homebrew installs) are small; 1 and 2 are design.
+
+Paused here (the person, 2026-12-22): implementation, three reviews, the comparison done.
