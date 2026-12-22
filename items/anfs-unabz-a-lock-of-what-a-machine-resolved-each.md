@@ -28,3 +28,7 @@ said or done (Nix, Cargo and Go each keep a lock).
 4. Roll back: the previous lock is kept, so anfs-eg9ko's `anfs upgrade --rollback` returns to it.
 5. Whether a lock can also travel with an organisation (a space or a stack pinned to commits), or
    stays a machine's record only: open.
+
+**Decided:** the lock is a machine's record only for now (points 1–4). Whether a lock travels with
+an organisation, a space or a stack (point 5) is deferred to the multi-machine work, where it will
+come up anyway (the person, 2026-12-22).

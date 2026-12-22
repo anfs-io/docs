@@ -27,4 +27,9 @@ rjayroach's postgres on one machine and anfs's on another.
 4. Lint and the tools refuse a bare name in a shared file, naming the full one each candidate would
    be; a one-time rewrite of the existing files (most are already `anfs/<name>` after anfs-25m4x).
 
-Open: the shorthand's form (question 2).
+
+
+**Decided:** option (a): `./<name>` names the same organisation's resource in a shared file;
+anything else is `<org>/<name>`; a bare name is never allowed in a shared file, so a bare name always
+means one thing, resolve by priority, and only where a person types it. Dependencies become
+declarative and less error-prone (the person, 2026-12-22).
