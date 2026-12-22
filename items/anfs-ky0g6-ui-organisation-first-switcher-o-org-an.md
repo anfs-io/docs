@@ -1,0 +1,48 @@
+---
+type: item
+id: anfs-ky0g6
+title: "ui: organisation-first (switcher, /o/<org>/..., an org's Home), System behind an admin mode"
+kind: plan
+state: draft
+unit: ui
+after: [anfs-fdmwe]
+created: 2026-12-22
+generated: {by: claude-code, at: "2026-12-22T13:23:20+08:00"}
+---
+
+# ui: organisation-first (switcher, /o/<org>/..., an org's Home), System behind an admin mode
+
+The person, 2026-12-22: with the organisation as the namespace (anfs-t0r8s), the ui should be
+structured around it, as Cloudflare's and Tailscale's are around an account or a tailnet: select
+an organisation and you are inside it. That is where a non-technical person spends their time; a
+technical person switches to an admin mode for what belongs to no organisation.
+
+**Decided:** the shape (the person, 2026-12-22):
+1. An organisation switcher at the app's level (the top of the rail): the organisations with
+   `ui: true`, and All; "Organizations → New organization" there (anfs-fdmwe's form).
+2. Inside an organisation, everything is scoped to it: its Home (what waits on the person, its
+   running containers as tiles with links into them, its spaces, recent activity), then
+   Containers, Items, Docs, Spaces, Machines, Skills. An organisation with several docs stores keeps
+   a store picker on its Items pages.
+3. All: the summary across the `ui: true` organisations (anfs-tfja3's `dsm counts`).
+4. An admin mode for the technical person: System, what belongs to no organisation (the host's
+   health, the kernel and its tools, sources, events, the bus, Help, the ui's settings).
+5. Deferred: Tailscale per organisation (a design of its own, to settle first); several hosts
+   (belongs with System and the bus).
+
+Proposed by Claude (not decided):
+- The organisation in the URL, not a cookie: `/o/<org>/containers`, so links and tabs carry it.
+- Owned versus used: a resource shows under the organisation that owns it (`anfs/postgres` under
+  anfs), and an organisation's pages also show what it uses from others ("used by lgat's app"),
+  from the declared dependencies.
+- Admin mode is a view at first, not a permission; the read and write grants stay what decides
+  what a caller may do.
+
+This supersedes anfs-z4d1u's store dropdown on the Items pages and its Home: Home becomes an
+organisation's Home, or All.
+
+Open:
+1. The organisation in the path, as proposed.
+2. Standing rule check: "one ui, for operators only, never outside-facing". A non-technical person
+   inside their organisation: still an operator on the tailnet (the rule holds), or the first step
+   toward a ui for an organisation's members (the rule changes)?

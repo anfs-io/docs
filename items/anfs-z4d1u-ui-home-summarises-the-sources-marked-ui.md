@@ -62,3 +62,6 @@ anfs carries out on the host. The ui pulls (its cached reads, refreshed); a push
 **Decided:** superseded: the flag is a boolean, `ui: true` on an organisation in
 `~/.config/anfs/organizations.yml` (anfs-25m4x's final shape); a map only if more is ever needed
 (the person, 2026-12-22). The dropdown orders and filters by it and by the organisations' priority.
+
+Superseded in part (2026-12-22) by anfs-ky0g6: the organisation switcher at the app's level replaces the
+store dropdown, and Home becomes an organisation's Home or All.
