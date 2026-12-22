@@ -88,3 +88,22 @@ plugin has no organisation pages; its 11 tests pass against this ui).
   `/admin/spaces/<id>/<verb>`.
 
 **Decided:** (the person, 2026-12-23) no `?repo=` at all, not even as an override (only moving forward): links inside items and notes may keep it; the ui and dsm do not.
+
+2026-12-23 (Claude): no `?repo=` built on `r569a` (189ea7a), not merged or pushed.
+- Gone: `?repo=` in every link the ui and dsm build (`DsmUi.carry`, the filters, the hidden form
+  fields, the store select and its `/items/project` route, Admin's cookie); dsm's printed links
+  (`dsm show`'s URL, `DSM_UI_URL`) are the space's path, else `/<org>`, else `/admin`, no query.
+  A request carrying `?repo=` is answered as one without it (ignored, not a 404); a write's store is
+  the path's (the route gives the action its repo, over the request's).
+- Admin: `/admin/items`, `/admin/docs`, `/admin/register` and search are every store's together,
+  each record linked to its space's page (`/anfs/items/<id>`) when the ui has its organisation,
+  else Admin's; `/admin/items/<id>` and `/admin/register/<id>` redirect there (the store by the
+  id's prefix). The Home's attention lines link to the space's page in an organisation.
+- The rail and top bar inside a sub-space: its spaces, events and plugin pages are the
+  sub-space's (`/anfs/orig/items`), the catalog the organisation's. A space's Install and Remove:
+  `POST /<org>/<space path>/install`, `DELETE /<org>/<space path>` (Admin's stay `/admin/spaces`).
+- Not built: a space that declares several stores would name its store in the path.
+- Tests: ui 416, dsm plugin 128, chorus plugin 11, 0 failures (one ui telemetry test is flaky on
+  main too); RuboCop clean; bats wsm, dsm, anfs organization and source: 360 ok; the headless
+  shell against a trial ui (18 pages, desk and phone, light and dark): no `repo=` in any link, form or data-href, the text of items aside;
+  no page errors; screenshots in `~/work/r569a-shots2/`.
