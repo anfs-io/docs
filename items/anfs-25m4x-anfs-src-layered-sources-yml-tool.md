@@ -3,10 +3,9 @@ type: item
 id: anfs-25m4x
 title: "anfs src: layered sources.yml (tool default, orgs' files, machine's) replaces user.yml, system.yml"
 kind: plan
-state: draft
+state: ready
 unit: config
 after: [anfs-29jki]
-needs: person
 created: 2026-12-22
 generated: {by: claude-code, at: "2026-12-22T09:32:42+08:00"}
 ---
@@ -35,7 +34,7 @@ resource by source reads it, and anfs-tfja3 and anfs-z4d1u need its per-source s
    3. the machine's `~/.config/anfs/sources.yml`, which starts empty, is written only by `anfs src`,
       overrides the layers below, and says which organisations are on this machine, with refs and
       priorities.
-2. Each repo has an apt-style pin priority, a number, replacing `active:`.
+2. Each repo may have a priority, a plain number in the machine's file (Decided below).
 3. `anfs src add <owner> [label]` adds `<owner>/.anfs` (anfs-pydub, core d48e512) to the machine's
    file; a URL and a label still override it.
 4. Labels on this machine stay as they are (rjayroach, lgat, cnfs, anfs-dev, rws, core, stack); new
@@ -52,15 +51,23 @@ resource by source reads it, and anfs-tfja3 and anfs-z4d1u need its per-source s
 Out of scope: three-segment addresses (`<org>/<repo>/<name>`), checkouts under
 `~/.local/share/anfs/sources/<org>/<repo>`, delegation by name; each is its own step later.
 
-**Needs the person:** the three questions below.
+## Decided
 
-## Open
+**Decided:** priorities are plain numbers with no meaning encoded in them: 1 wins over 2, 2 over 5,
+and so on. They live only in the machine's `sources.yml`, so every priority is in one file. Tiers, if
+ever needed, get names, not number ranges (the person, 2026-12-22).
 
-1. The pin priority numbers. Proposed (Claude, not decided): 0 or less, full name only (today's
-   `active: false`); core 100; stack 200; a source with none 500; your own organisation 900. Higher
-   wins a bare name.
-2. Where an organisation's declaration sits in its `.anfs` repo (proposed: `sources.yml` at its top)
-   and who links it into `~/.config/anfs/sources/<org>.yml` (proposed: `anfs src`, when the org's
-   `.anfs` is cloned or updated, not a ppm package).
-3. The person's customization repo (rjayroach) ships `user.yml` today: it stops; may the agent change
-   that repo, on a branch the person merges?
+Claude's reading of that, for the build (not decided by the person): whether a source is reached only
+by its full name stays its own named key (today's `active: false`), not a priority; a source with no
+priority comes after every numbered one, in layer order (the machine's, then the organisations', then
+the tool's default) and, within a file, its listed order.
+
+**Decided:** an organisation's declaration is `sources.yml` at the top of its `.anfs` repo: the repos
+of that organisation, beyond `.anfs`, that are sources. `anfs src` links it to
+`~/.config/anfs/sources/<org>.yml` when it clones or updates the org's `.anfs` (the person,
+2026-12-22). It is the first step of delegation (anfs-pydub): the organisation names its own repos.
+
+**Decided:** the agent changes the person's rjayroach repo (its anfs package stops shipping
+`user.yml`), commits there, and sets its origin to `git@github.com:rjayroach/.anfs`; the person
+renames the repo on GitHub and pushes (the person, 2026-12-22). A copy of today's `user.yml` is kept
+at `~/user.yml.orgs-todo`, the person's list of organisations to rename.
