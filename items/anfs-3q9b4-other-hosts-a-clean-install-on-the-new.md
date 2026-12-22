@@ -22,3 +22,5 @@ Mac are anfs-25m4x's "The cut on the Mac".
 
 Per host, before the wipe: every repository under `sources/` and `~/spaces` clean and pushed, and
 anything kept outside them listed (the untracked-projects audit's method).
+
+The person, 2026-12-22: the path is anfs-g3v89 (implode keeping the agent), then  (node2), then  (sg-main).
