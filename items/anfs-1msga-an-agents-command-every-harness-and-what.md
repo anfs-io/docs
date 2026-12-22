@@ -90,3 +90,5 @@ Related: units/chorus.md (decisions 12, 16, 18; plans 03, 05), anfs-hgiui, anfs-
    revisited once agm lands: anfs-1cmao; it may well spread into existing tools and
    configurable policies.
 6. Build it now: the CLI, then a ui plugin over RPC, and the SDK re-exported.
+
+**Decided:** (the person, 2026-12-23) herdr first: herdr-core (`hc`) is agm's default session host, its adapter built first; tmux is the fallback (the person moves from tmux to herdr).

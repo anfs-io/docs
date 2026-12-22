@@ -127,3 +127,5 @@ running as the person can type into any agent. herdr-core's also runs commands a
 - anfs: extensions/packages/herdr, herdr-app, herdr-tui, tmux (package.yml, README, install.sh)
 - notes/herdr-eval.md, units/herdr-tui.md, units/harnesses.md (open question 4), anfs-koe9's log
   (facts 4 and the smoke test), anfs-1msga
+
+**Decided:** (the person, 2026-12-23) herdr first: herdr-core (`hc`) is agm's default session host, its adapter built first; tmux is the fallback (the person moves from tmux to herdr).
