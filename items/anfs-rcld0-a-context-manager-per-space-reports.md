@@ -4,6 +4,7 @@ id: anfs-rcld0
 title: "A context manager per space: reports become one output of it"
 kind: idea
 state: draft
+tags: [christmas-2026]
 created: 2026-12-23
 generated: {by: claude-code, at: "2026-12-23T05:16:12+08:00"}
 ---
