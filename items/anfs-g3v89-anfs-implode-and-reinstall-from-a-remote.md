@@ -95,3 +95,10 @@ The dry run: `anfs implode` has no `-n`, but every implode prints its plan and t
 6. node2 first with the 10 steps above; sg-main only after node2's write-back, with the dead-man timer and the backup in place.
 
 **Needs the person:** (a) node2: losing its pcm telemetry data and its pmm machines (the rws-lab VMs) in the implode is acceptable, or they are backed up first; (b) sg-main: the sudo password, once, to enable Tailscale SSH there as the second way in; (c) the go for sg-main after node2's result; and someone in the US who could power-cycle the Pi if it all goes wrong.
+
+**Decided:** (the person, 2026-12-22) build it: `anfs implode --host <host>` (option 4, driven over
+ssh on the tailnet, with the evaluation's additions), and a package's `package.yml` meta can
+declare it is kept by implode. Claude: keep applies to every implode, local and remote (the Mac's
+own implode would take Tailscale and 1Password too); kept means its software stays and its
+linked files become real copies before the sources go (authorized_keys, the tailnet config), the
+fresh install's links taking them back. Keep can only make implode do less.
