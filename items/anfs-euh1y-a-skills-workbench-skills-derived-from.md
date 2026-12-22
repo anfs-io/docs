@@ -43,3 +43,10 @@ Claude's note: `skill.yml` fields, proposed: kind (adopted, derived, original), 
 path, the commit taken), the overlay (what we changed), version, harnesses, and `requires:`
 (dependencies). `requires:` would have caught today's broken install: `grill-with-docs` needs
 `grilling` and `domain-modeling` (anfs-ix0ql).
+Correction (Claude, 2026-12-23): skills are already a resource kind in the sources (e.g.
+kernel/skills/pcm-containers/, eleven in the kernel, more in extensions), and psm already reads
+them (`psm ls`: `anfs/pcm-containers ok link`, linked into ~/.agents/skills). What is missing:
+a metadata file (only SKILL.md's front matter: name, description), and `anfs catalog list`, which
+knows only blueprints and targets (packages, containers and images are read by their own tools
+too). So: `skill.yml` is added to an existing kind; listing every kind in `anfs catalog list` is
+a separate, small consistency step.
