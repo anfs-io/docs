@@ -199,3 +199,5 @@ Read 2026-12-23:
   `docs/concepts/resources.md`, commit 05931e2; extensions' `AGENTS.md` and the ux-design skill's
   `references/principles.md`; dsm FORMAT 2.5 (2.9, 3, 4); anfs-kk68, anfs-3cypa, anfs-6uzof,
   anfs-l2q6l, anfs-2l8z9, anfs-yrz1, anfs-0qri9, anfs-v19zc
+
+**Decided:** (the person, 2026-12-23) the revised recommendation, all five points: one glossary per audience (consumers in kernel docs/concepts/glossary.md, shown in Help; builders in a GLOSSARY.md, a new dsm type), dsm lint checks for each, add grilling, our own domain-modeling skill, organisations follow the same split. Start now.
