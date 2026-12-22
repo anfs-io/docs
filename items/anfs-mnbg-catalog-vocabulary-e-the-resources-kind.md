@@ -15,3 +15,29 @@ generated: {by: claude-code, at: "2026-12-17T17:41:17+08:00"}
 ## Spec
 
 Design only: the `blueprints/` kind (once `resources/`, renamed 2026-12-22 by anfs-l2q6l; things made outside this host by OpenTofu/Terraform or Pulumi: Proxmox VMs, cloud, DNS), its layout and its owning tool (anfs-vkaq, Needs the person 3), reconciled with the deploy unit's `targets/` and `deployments/` and cim's tofu; no code.
+
+**Decided:** the vocabulary (the person, 2026-12-22):
+- Ansible configures hosts; OpenTofu (Terraform) provisions infrastructure. A blueprint is what
+  infrastructure is provisioned with: the reusable recipe, a kind in a source's catalog
+  (`blueprints/<name>/`).
+- A target is a place (a Cloudflare account, the Proxmox cluster, a cloud account) and how to reach
+  it; a deployment is a blueprint applied to a target with values, owned by an organisation. One
+  blueprint, many deployments: "provision across all the targets".
+- cim is its own workhorse: it builds the cluster (metal, network, services). The provisioning tool
+  provisions into what cim built, and into clouds. Two tools.
+- `pdm` is not the name ("too on the nose with D for deployment"). Proposed: `bpm`, the blueprint
+  manager, as each tool is named for its kind (ppm, pcm, pmm, psm, wsm, dsm). Open.
+- Apply: by hand first, to test; the end state is agents running it (agent-native), under the
+  policy (anfs-m1y4f), production changes as approvals.
+- State: deferred. Where state is kept is for an organisation, a space (a department) or a project
+  to decide: a policy key (anfs-m1y4f) when it is taken up.
+
+Proposed (Claude, 2026-12-22, not decided): blueprints are our own thin compositions of the official
+providers, as pcm's compose files are ordinary compose with `x-pcm`; a published module is used
+inside a blueprint only where it carries real weight (a Kubernetes cluster, an AWS VPC). Small
+blueprints that depend on each other, not one that does everything: `cloudflare-zone` (once, the
+zone that www, docs and get share) and `static-site` (once per site, takes the zone).
+
+The first case: anfs's own sites on Cloudflare: anfs.io (the marketing site) and docs.anfs.io
+(Starlight, anfs-9s6kb): two builds, two deployments of one `static-site` blueprint; then
+get.anfs.io (anfs-ernu, a Worker).
