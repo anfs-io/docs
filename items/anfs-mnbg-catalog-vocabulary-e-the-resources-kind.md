@@ -191,3 +191,22 @@ blueprints/
   `--provider=cloudflare` (the implementation folders that exist), `--category=`.
 - Later, if it matters: another source adding an implementation to a blueprint it does not own
   (today: contribute it, or define its own `<org>/static-site`).
+
+**Decided:** (the person, 2026-12-22)
+- Two providers in one site (DigitalOcean hosting, Cloudflare DNS): two deployments wired by
+  outputs (a `dns-record` deployment takes the site's `origin`); one deployment with two targets
+  is the escape hatch, not the pattern. The static-site contract guarantees `origin` beside `url`.
+- tfvars: none written by hand; a deployment's `inputs:` are its tfvars: pim writes
+  `terraform.tfvars.json` in the deployment's run folder, references (`site.origin`) and relative
+  paths resolved, and the generated root module passes them to the blueprint's module (read in
+  place by its local path; the blueprint's commit recorded in the saved plan, apply refused if it
+  moved). Providers are configured in the generated root module, from the target, never in a
+  blueprint. Environments (staging, production) are separate deployments, each its own state.
+- Secret inputs: the contract marks an input `sensitive: true`; the deployment gives a vault
+  reference; pim passes it as `TF_VAR_<name>` to the one tofu process; never in a file (state and
+  saved plans still hold it: state encryption, anfs-2ee4).
+- Credentials are the target's: `credentials: {NAME: <vault reference>}` in the target file
+  (references are safe in git); pim has fnox resolve exactly that target's references into the one
+  tofu process's environment; no fnox.toml in a deployment, nothing machine-wide, never shared
+  with another organisation's run. fnox and vsm's new part: resolve these references for one
+  process.

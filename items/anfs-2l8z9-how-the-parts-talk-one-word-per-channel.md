@@ -260,3 +260,5 @@ person, 2026-12-22: "your leans, I'm all in"):
 - 30: the rule reaches them: `edges_add`/`edges_remove`, vrm `releases_to:`, the git step `github`;
   Docker's and pmm's `--publish PORT` stay;
 - 31: the `host` CloudEvent attribute, `ANFS_HOST`, `anfs_event_host` stay host.
+
+Deferred (the person, 2026-12-22): renaming anfs/git's onboarding step `publish` (`github` is taken; `remote` proposed) waits for the onboarding design, which is not final.
