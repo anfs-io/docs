@@ -186,3 +186,25 @@ list-units 'herdr*'` shows none left.
 5. An event the coordinator wakes on (e.g. `anfs report`), delivered when it is idle; the spend
    in `agm status`; `hc server stop` and back: agm resumes the conversation.
 6. `agm down anfs`; `agm pause` if dispatch should stay paused.
+
+## Coordinators per space: the organisation's policy (2026-12-23)
+
+The person: torn on whether a space automatically gets a coordinator: each costs money, and a
+small organisation may use spaces only to organise its documents. Leave it to the organisation's
+policy; a sub-space with no coordinator gets its parent space's coordinator (the nearest
+ancestor's, since spaces nest), not the default one. Found in the e2e run: `wsm new marketing`
+gave anfs/marketing its own coordinator role by wsm's default (coordinator: absent = claude hooks,
+a lease keyed by its own id), which nobody chose.
+
+Claude (proposed, not decided):
+1. The organisation sets the policy in its root space.yml, e.g. `coordinators: inherit` (the
+   default: only spaces that ask get their own) or `coordinators: own` (every space).
+2. A space overrides it: `coordinator: own | inherit | none` (none: no one coordinates; events wait
+   in the inbox).
+3. Inherit walks up to the nearest ancestor that has one (anfs/marketing/outreach: marketing's if
+   it has one, else anfs's).
+4. Every event keeps its own space: the ancestor's coordinator is told which space each event came
+   from, and the event log still files it by that space's id.
+5. Cost is visible: agm's budgets per coordinator; `agm status` shows which spaces each covers.
+Open: must the root always have one (Claude: no; an organisation may run with none and read its
+inbox)? wsm's default changes from "claude hooks" to the organisation's policy.
