@@ -48,6 +48,9 @@ now, not only for replicas (anfs-r8v6b's question 4; the person, 2026-12-22).
 **Decided:** that setting lives in the machine's `~/.config/anfs/sources.yml`, per source (the
 person, 2026-12-22).
 
+**Decided:** Home's lists cover the same sources as the rail's counts; Home itself is redesigned as a
+summary of those sources (anfs-z4d1u; the person, 2026-12-22).
+
 ## Open
 
-1. Whether Home's three lists follow the same setting, or show the selected store only.
+1. None left here. Home's lists follow the same setting, as part of a redesigned Home (anfs-z4d1u).
