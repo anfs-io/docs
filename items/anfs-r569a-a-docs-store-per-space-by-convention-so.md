@@ -5,6 +5,7 @@ title: "A docs store per space by convention, so ui links need no ?repo= (/anfs/
 kind: idea
 state: draft
 unit: ui
+tags: [christmas-2026]
 created: 2026-12-23
 generated: {by: claude-code, at: "2026-12-23T03:58:48+08:00"}
 ---
