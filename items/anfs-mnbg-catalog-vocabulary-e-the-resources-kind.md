@@ -161,3 +161,33 @@ re-implements too much of it, reconsider.
   contract that exists, the blueprint's HCL has at least its inputs and outputs, every category is
   on the list ("did you mean ..." for each). The contract catches drift between implementations
   (a `hostname` renamed `domain` in one fails the check) rather than making it.
+
+**Decided:** the blueprint's shape, the person's (2026-12-22); replaces the flat per-provider names
+and `contracts.yml` above:
+```
+blueprints/
+  static-site/
+    blueprint.yml        # the contract: description, categories, inputs, outputs
+    cloudflare/main.tf   # an implementation: ordinary OpenTofu
+    digitalocean/main.tf
+  dns-zone/
+    blueprint.yml
+    cloudflare/main.tf
+```
+- A blueprint is a kind of infrastructure worth naming; its `blueprint.yml` is the contract,
+  beside its implementations, one folder each (the package shape: a folder per resource, its yml
+  inside). No drift between files: `pim blueprint check` tests each implementation folder against
+  the `blueprint.yml` beside it (its HCL has every input, the optional ones with a default, and
+  every output).
+- Inputs in three tiers: required (every implementation accepts it, every deployment gives it);
+  optional (every implementation accepts it with a default; portable); an implementation's extras
+  (not in the contract; a deployment that sets one is tied to that provider). Outputs: what the
+  contract lists is guaranteed; an implementation may give more.
+- The address stays two parts, `anfs/static-site`. A deployment names the blueprint and a target;
+  the target's provider picks the implementation folder: moving a site between providers changes
+  the target line only. `implementation:` names one explicitly where the provider cannot choose
+  (one spanning two providers, `digitalocean-cloudflare-dns/`).
+- Listing: `pim blueprint list` (the kinds of infrastructure, each row its implementations),
+  `--provider=cloudflare` (the implementation folders that exist), `--category=`.
+- Later, if it matters: another source adding an implementation to a blueprint it does not own
+  (today: contribute it, or define its own `<org>/static-site`).
