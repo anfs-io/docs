@@ -138,3 +138,7 @@ independent security review." Proposed, not written there.
 - https://github.com/ai-openshell/driver-macos-appsandbox
 - https://blogs.nvidia.com/blog/secure-autonomous-ai-agents-openshell/
 - The rest in the research attachment.
+
+**Decided:** (the person, 2026-12-22) yes to all seven recommendations. The spike runs OpenShell in
+podman on the Mac first; if that does not work, on a pmm Debian VM on this Mac; if that does not
+work, on the RPi or node2.
