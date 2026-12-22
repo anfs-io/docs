@@ -17,3 +17,4 @@ done in batches. Dated, in the person's words where it helps.
 ## The list
 
 1. (2026-12-22) The organisation switcher's dropdown lists the organisations alphabetically.
+- Navigation by purpose (Spaces accordion, space home pages, Infrastructure): anfs-0qri9.
