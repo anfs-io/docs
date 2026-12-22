@@ -31,6 +31,7 @@ upgrade` themselves; `ppm upgrade` now brings it up to date.
 - [anfs-pwpn](../items/anfs-pwpn-anfs-ui-a-software-kind.md) idea, draft: anfs-ui: a Software kind
 - [anfs-xbm2](../items/anfs-xbm2-runner-bats-bare-check-fails-on-main.md) bug, draft: runner.bats' bare `!` check fails on main
 - [anfs-3fhvz](../items/anfs-3fhvz-ppm-package-categories-from-a-declared.md) task, draft: ppm: package categories from a declared list, with did-you-mean (a typo makes a new category today)
+- [anfs-v6pqg](../items/anfs-v6pqg-ppm-a-renamed-package-replaces-so-anfs.md) plan, draft: ppm: a renamed package (replaces:), so anfs/tailscale becomes anfs/tsm without losing its cask
 - [anfs-pf70](../items/anfs-pf70-ppm-upgrade-wants-json-for-anfsd.md) task, done: ppm upgrade wants --json for anfsd
 - [anfs-imju](../items/anfs-imju-upgrade.md) plan, done: ppm upgrade
 - [anfs-lgd3](../items/anfs-lgd3-software.md) plan, done: ppm software list; ppm upgrade -n as lists
