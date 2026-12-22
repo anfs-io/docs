@@ -52,3 +52,37 @@ Claude's note: `/<org>/<space>/` without the `/spaces/` segment (anfs-ky0g6 chos
 (`/roteoh/clients/acme/items`) is read segment by segment until one is a resource. The
 reserved-names file (distro/lib/anfs/reserved-names) already holds such names; space creation
 would refuse them.
+
+## Log
+
+2026-12-23 (Claude): the decisions built on branch `r569a` of the kernel (worktree
+`~/work/r569a-kernel`: 7a48a16, 13cacc4), not merged or pushed; extensions unchanged (chorus's
+plugin has no organisation pages; its 11 tests pass against this ui).
+- Routes before: `/<org>` Home, `/<org>/spaces` and `/<org>/spaces/<path>`, `/<org>/events`,
+  `/<org>/<kind>[/<name>]`, `/<org>/<plugin page>` (items, units, docs, register), `?repo=` in
+  every dsm link. After: `/<org>/<space path>/<resource>[/<sub-resource>]`, read segment by segment
+  (a resource's name ends the space path): `/<org>` Home (the root space), `/<org>/<resource>` the
+  root space's (`/anfs/items`, `/anfs/docs`, `/anfs/containers`), `/<org>/<path>` a sub-space's
+  page (crumbs: its path; the spaces under it), `/<org>/<path>/<resource>` its resources: spaces,
+  events, skills/<name>, containers (the ones its space.yml declares), the plugins' pages;
+  the catalog's other kinds only at the root. No route for `/<org>/spaces/<path>` (404).
+- `distro/lib/anfs/reserved-names`: `<word> top` (about, admin, commands, controllers, help, jobs,
+  new, plugins, restart, updates, vendor) and `<word> resource <whose>` (core: spaces, events,
+  packages, containers, images, skills, blueprints, targets; dsm: items, units, docs, register).
+  `wsm new` refuses a resource's name at any level, naming the clash (exit 64), `wsm validate` an
+  error on id; the ui refuses a plugin whose organisation page is not a resource line, and a test
+  holds core's `RESOURCES` equal to the file's `core` lines.
+- dsm's ui: in an organisation the store is the space's (`dsm store show --space`, else the nearest
+  store up the path), `?repo=` an override; links name no store (another store's record at its
+  space's path); `/anfs/items/<id>?repo=anfs/docs` still opens. The store select goes to the chosen
+  store's space. Admin keeps its cookie and `?repo=` (every store, no space path). dsm's CLI links
+  (`DSM_UI_URL`) go to the store's space's path, `?repo=` only for a store no space has alone.
+- Tests: ui 414 runs, 0 failures; dsm plugin 127, chorus plugin 11, 0 failures; RuboCop clean;
+  bats wsm (16 files, reserved.bats new), dsm (13), anfs organization and source: 360 ok.
+  Playwright's chromium-headless-shell against a trial ui (port 9494, the read grant, removed
+  after): 10 pages at 1440x900 and 390x844, light and dark, a facet ticked (count, Clear), a
+  header sorted, the phone's sheet, the switcher; no page errors, no link with `?repo=` in an
+  organisation. Screenshots in `~/work/r569a-shots/`.
+- Not done: the rail stays the organisation's (its root space's) inside a sub-space; Admin's
+  attention lines keep `/admin/items/<id>?repo=`; a space's row actions still post to
+  `/admin/spaces/<id>/<verb>`.
