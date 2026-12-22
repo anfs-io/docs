@@ -90,8 +90,8 @@ container, before (the live :47100) and after (a trial `anfsd rpc serve` on anot
 ## Built (2026-12-23)
 
 - runtime 973456d (`internal/rpc`, `anfsd rpc check|serve`, `ANFSD_RPC*`), sdk 05064aa (the
-  socket: one kept connection, concurrent), kernel 434b92e (annotations, `__rpctable`, resident
-  packaging, `rpcd.bats`) and 1096452 (the ui vendors the SDK; live_test.rb on typed results).
+  socket: one kept connection, concurrent), kernel 826c730 (annotations, `__rpctable`, resident
+  packaging, `rpcd.bats`) and 8bbc4e7 (the ui vendors the SDK; live_test.rb on typed results).
   The SDK's `schema/anfs.openrpc.json` is not re-exported: the new `x-` members are the server's,
   not the SDK's (the next re-export carries them).
 - A number the CLI's yq writes its own way (a fraction, an exponent, past 15 digits: `1.50` is
