@@ -34,3 +34,7 @@ repo; two builds from one source (action links); being served by the ui (Roda) u
 matching its look; the newcomer and admin split; Pagefind offline; build time and toolchain
 (declared software, mise); the docs skill's shape (anfs-6j6jt). Numbered recommendations for the
 person.
+
+**Decided:** the website and the docs standardise on one framework (the person, 2026-12-22): the
+eval also judges each candidate for the website (landing pages, a blog, our own design), and whether
+the two are one project or two sharing the framework and a theme.
