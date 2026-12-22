@@ -3,10 +3,11 @@ type: item
 id: anfs-vib02
 title: "donwunder33: its space and docs store (wsm new, a docs repo, dsm), after organization new"
 kind: task
-state: draft
+state: dropped
 unit: wsm-spaces
 after: [anfs-fdmwe]
 created: 2026-12-22
+closed: 2026-12-22
 generated: {by: claude-code, at: "2026-12-22T12:47:56+08:00"}
 ---
 
@@ -27,3 +28,11 @@ gap to file: starting a store should be one command, like `anfs organization new
 
 Folded into anfs-fdmwe (2026-12-22): dsm and wsm create the space and the docs store in reply to
 `organization.created`. Done when anfs-fdmwe is.
+
+Folded into anfs-fdmwe (2026-12-22): `anfs organization new` creates the docs store through dsm's callback.
+
+## Log
+
+### 2026-12-22
+
+- state: draft → dropped (claude-code)
