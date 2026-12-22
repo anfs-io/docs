@@ -19,3 +19,4 @@ done in batches. Dated, in the person's words where it helps.
 1. (2026-12-22) The organisation switcher's dropdown lists the organisations alphabetically.
 - Navigation by purpose (Spaces accordion, space home pages, Infrastructure): anfs-0qri9.
 - The organisation switcher in the top left, UniFi-style, perhaps with its spaces: anfs-w6g78.
+- Deployments across providers, with their health inline: anfs-trr5c.
