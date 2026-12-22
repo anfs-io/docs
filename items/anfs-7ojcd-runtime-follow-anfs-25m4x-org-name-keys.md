@@ -3,10 +3,11 @@ type: item
 id: anfs-7ojcd
 title: "runtime: follow anfs-25m4x (org/name keys, sources by label, anfs source update)"
 kind: bug
-state: ready
+state: done
 unit: agents
 after: [anfs-25m4x]
 created: 2026-12-22
+closed: 2026-12-22
 generated: {by: claude-code, at: "2026-12-22T13:35:50+08:00"}
 ---
 
@@ -46,3 +47,9 @@ runs meanwhile. Not this item: e2e.bats's kernel-backed tests (ANFS_CORE_LIB) st
 kernel checkout from `packages/anfs/home/.local/lib/anfs`, gone since the distro/ move (5bda822),
 so they fail when ANFS_CORE_LIB is set, on main before this change too; the kernel's
 `space.schema.yml` describes `post_merge:` as `{source: [argv...]}`.
+
+## Log
+
+### 2026-12-22
+
+- state: ready → done (claude-code)
