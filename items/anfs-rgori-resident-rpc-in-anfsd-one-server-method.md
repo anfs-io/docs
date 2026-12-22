@@ -86,3 +86,46 @@ unchanged, a slow tool not blocking others, the fallback), the kernel's rpc bats
 annotations, `__rpctable`, the resident socket units), the SDK's (persistent, concurrent), the
 ui's suite in the dev image. Measured per read (`dsm.list`, `wsm.show`) from a trial ui
 container, before (the live :47100) and after (a trial `anfsd rpc serve` on another port).
+
+## Built (2026-12-23)
+
+- runtime 973456d (`internal/rpc`, `anfsd rpc check|serve`, `ANFSD_RPC*`), sdk 05064aa (the
+  socket: one kept connection, concurrent), kernel 434b92e (annotations, `__rpctable`, resident
+  packaging, `rpcd.bats`) and 1096452 (the ui vendors the SDK; live_test.rb on typed results).
+  The SDK's `schema/anfs.openrpc.json` is not re-exported: the new `x-` members are the server's,
+  not the SDK's (the next re-export carries them).
+- A number the CLI's yq writes its own way (a fraction, an exponent, past 15 digits: `1.50` is
+  `1.5` to `__argv`) goes to the fallback, so the argv stays the CLI's.
+- Parity: `rpcd.bats` sends the same requests to `anfs rpc` and `anfsd rpc serve --stdio`
+  (reads, text, JSON Lines, failures, 77, 124, streaming, every refusal, malformed lines): the
+  same lines. Against the real tools: dsm.list, wsm.show, dsm.counts, ppm.list, dsm.store.list,
+  wsm.repo.list (sort, columns) the same.
+- Measured from a trial ui container (localhost/anfs-ui:dev, the SDK it vendors), medians of 7
+  over TCP via host.containers.internal: before the live :47100 (launchd's `anfs rpc` per
+  connection, the old SDK), after a trial `anfsd rpc serve --port 47199` (the new SDK):
+
+  | read | before | after |
+  | --- | --- | --- |
+  | `dsm.list` (repo anfs/docs, up) | 929 ms | 454 ms |
+  | `wsm.show` (anfs) | 2903 ms | 2049 ms |
+  | `dsm.store.list` | 461 ms | 154 ms |
+  | Home-like burst, 6 reads at once | 2560 ms | 1235 ms |
+
+- The ui's live test against the trial server: 4 of 5 pass; `/items` is a 404 there, on the
+  live server too (the test predates the ui's paths, anfs-r569a): not this item's.
+- Pre-existing, not this item's: socket.bats's two implode tests and registry.bats 40, 41 fail
+  on kernel main; runtime's land TestOutcomeClosed is a flake under load.
+
+## Cutover (with the person)
+
+1. `anfs source update` (the kernel's lib and anfs, with `__rpctable`).
+2. Build anfsd: `cd ~/spaces/anfs/runtime/go && go build -o ~/.local/share/anfsd/dev/anfsd ./cmd/anfsd`
+   (`ANFSD_BIN` in `~/.config/anfsd/anfsd.local.env`), or a release with it.
+3. `ppm install --reinstall anfs/anfsd`: `anfsd rpc check` says on, so it writes
+   `~/.local/state/anfs/rpc/resident`, unloads and deletes io.anfs.rpc, and reloads anfsd, which
+   binds 127.0.0.1:47100 (Linux: the sockets become anfsd's).
+4. `anfs bus logs anfsd` shows `rpc: listening on tcp:127.0.0.1:47100` and `the method table
+   loaded`; then the nc check (AGENTS.md, The socket).
+5. Restart the ui (`pcm down ui && pcm up ui`) so it loads the vendored SDK from kernel main (the
+   app is mounted from the source; the old SDK works against the new server too, one connection
+   per request). Back out: `ANFSD_RPC=off` in anfsd.local.env and step 3 again.
