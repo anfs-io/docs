@@ -373,5 +373,8 @@ anfs-ui has no login: it answers only its own host names (`host_authorization`),
 A page has specs of its route's HTML, not only of its model (core/ui's `spec/`, a plugin's
 `spec/` through `spec/plugin_helper.rb` with recorded `--json` fixtures), run in the ui's dev
 image with RuboCop clean (core/ui's README, "Test"). Specs do not see layout: a page that is new
-or changed in layout is also checked in headless Chrome at a desktop and a phone size, light and
-dark, with no page errors, and the item's Log says what was checked.
+or changed in layout is also checked in a headless browser at a desktop and a phone size, light
+and dark, with no page errors, and the item's Log says what was checked. The browser is Chrome for
+Testing or a headless shell (Playwright's default, chrome-headless-shell), never the installed
+Google Chrome: each of its killed headless launches leaves a ~2 GB `code_sign_clone` on macOS
+(anfs-g00vb).

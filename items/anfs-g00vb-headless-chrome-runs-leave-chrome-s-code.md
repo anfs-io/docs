@@ -24,3 +24,44 @@ or quit Chrome cleanly; and a check (anfs tool check, or a doctor) that warns wh
 grows. Find every place that launches Chrome headless (skills, ui tests, axi, agents' scripts).
 
 Screenshots and the binary to use (chrome-headless-shell or Chrome for Testing, which make no clone; chrome-devtools-axi), and every place we launch headless Chrome: [anfs-pi1lb](anfs-pi1lb-screenshots-firstmate-s-chrome-devtools.md).
+
+## Log
+
+### 2026-12-23
+
+The person approved anfs-pi1lb's recommendations 1-5 for this bug. On branches `g00vb`, not merged
+or pushed: kernel@e625941, extensions@adf74a8.
+
+- **anfs-ui-page** (kernel): the check runs Playwright's own headless browser (`chromium.launch()`
+  with no `channel`: its chromium-headless-shell), never `channel: "chrome"`, the clones' main
+  source. "The headless Chrome check" is "The headless browser check".
+- **ux-design** (extensions, ours, anfs-xbpk): critique.md's one-shot screenshot uses
+  chrome-headless-shell fetched by `npx @puppeteer/browsers install chrome-headless-shell@stable`,
+  not `/Applications/Google Chrome.app`; chrome-devtools-axi and Playwright with no `channel`
+  listed first.
+- **anfs/firstmate 0.1.7** (extensions): chrome-devtools-axi 0.1.39 -> 0.1.46, which has
+  `CHROME_DEVTOOLS_AXI_EXECUTABLE_PATH` (chrome-devtools-mcp's `--executablePath`; it wins over
+  `CHROME_DEVTOOLS_AXI_CHANNEL` in launch modes, ignored with `AUTO_CONNECT` or `BROWSER_URL`).
+  install.sh fetches Chrome for Testing at `meta.firstmate.chrome` (159.0.8154.112, stable today)
+  with `@puppeteer/browsers` at `meta.firstmate.browsers` (3.3.3) into
+  `~/.local/share/firstmate/browsers`, prunes other versions, and writes the path to
+  `~/.local/share/firstmate/browser.env`; firstmate.toml's `[env]` reads it (`_.file`; skipped
+  when missing) and sets `CHROME_DEVTOOLS_AXI_IDLE_TIMEOUT_MS=900000` (an idle bridge quits with
+  its browser). `npm:chrome-devtools-mcp` 1.17.0 is pinned (axi takes the one on `PATH`, not
+  `npx @latest`). `firstmate doctor` fails without the browser; `pre_remove` stops the bridge.
+  README, "chrome-devtools-axi's browser".
+- **Docs**: standards/roda-apps.md names the binary (Chrome for Testing or a headless shell, never
+  the installed Google Chrome); anfs-3u87v recommendations 5-7 amended (chrome-devtools-axi, text
+  first, on Chrome for Testing; Playwright for scripted flows and pixel baselines only, without
+  `channel: "chrome"`).
+- **Tests**: `packages/firstmate/tests/browser.bats` 6/6 (npx stub; mise reads the `[env]`; doctor).
+  `anfs tool check packages/firstmate`: the same as on main (libraries and completion fail, as
+  before). Proved on this Mac: the real install.sh step fetched Chrome for Testing 159, and
+  chrome-devtools-axi 0.1.46 with chrome-devtools-mcp 1.17.0 opened a page (the text snapshot),
+  took a screenshot and stopped: no process left, no `com.google.Chrome.code_sign_clone` folder.
+  The shell's `--screenshot` line of critique.md, run with 158, the same. The roundtrip (podman)
+  was not run.
+
+Open: the warning when `$TMPDIR/../X/com.google.Chrome.code_sign_clone` grows (pi1lb
+recommendation 7); Linux libraries for Chrome for Testing are not declared by the package; the
+agents' ad-hoc scripts outside the sources.

@@ -145,13 +145,21 @@ firstmate.
    tenant console (anfs-g0fl). Record that line in standards/roda-apps.md (Auth) with
    recommendation 1.
 5. Browser: a `chrome-devtools-axi` package (mise `npm:`, pinned 0.1.46), with
-   `npm:chrome-devtools-mcp` pinned beside it and `CHROME_DEVTOOLS_AXI_MCP_PATH` pointing at it
-   (no `@latest` at run time). Depends on node. The browser is the system Google Chrome
-   (declare it on Debian). Never run `setup hooks`. firstmate's package then depends on it and
-   drops its own line.
-6. A short skill or standard line ("verify in a real browser: chrome-devtools-axi open/snapshot/
-   click; a screenshot to a file only when the look matters"), replacing ad-hoc Playwright
-   scripts from the npx cache.
+   `npm:chrome-devtools-mcp` pinned beside it (axi takes the one on `PATH`; no `@latest` at run
+   time). Depends on node. The browser is a pinned Chrome for Testing, never the system Google
+   Chrome (amended 2026-12-23, anfs-pi1lb, anfs-g00vb: each killed headless launch of Google
+   Chrome leaves a ~2 GB `code_sign_clone` on macOS; Chrome for Testing makes none): fetched by
+   `@puppeteer/browsers` at a pinned version, named by `CHROME_DEVTOOLS_AXI_EXECUTABLE_PATH`, and
+   `CHROME_DEVTOOLS_AXI_IDLE_TIMEOUT_MS` set so an abandoned bridge quits with its browser.
+   anfs/firstmate does this today (its README, "chrome-devtools-axi's browser"); the package takes
+   it over. Never run `setup hooks`. firstmate's package then depends on it and drops its own
+   lines.
+6. A short skill or standard line: agents check a page with chrome-devtools-axi, text first (the
+   accessibility snapshot and the console; open/snapshot/click), on Chrome for Testing, and take a
+   screenshot to a file only when the look matters. It replaces ad-hoc Playwright scripts from the
+   npx cache. Playwright stays for scripted flows and pixel baselines only, on its own headless
+   shell, never `channel: "chrome"` (amended 2026-12-23, anfs-pi1lb).
 7. Trial before committing: rerun one past ui check (anfs-kygen's) with axi and with
    agent-browser, and keep whichever uses fewer turns and tokens. Keep Playwright (declared, as
-   a package) only for pixel baselines if anfs-1fws adopts them.
+   a package, without `channel: "chrome"`) only for scripted flows and pixel baselines if
+   anfs-1fws adopts them.
