@@ -216,3 +216,5 @@ Guard section moves as it is now, the Agents section later; 11 the empty 1.0.0; 
 all three; 14 move OpenCode's and Pi's guard now.
 The person: Claude is the only agent on this machine; agents need not be so guarded in their
 process, just do the work.
+
+**Decided:** (the person, 2026-12-23) the stack is named `agents` (for now): nats, anfsd, agm, and the skills agm, dsm and orient; the ui container and the skills anfs-ui-page and project-eval leave it.
