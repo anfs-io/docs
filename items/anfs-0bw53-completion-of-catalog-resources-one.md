@@ -3,7 +3,7 @@ type: item
 id: anfs-0bw53
 title: "Completion of catalog resources: one kernel walk (anfs_complete_kind) for every tool"
 kind: plan
-state: draft
+state: done
 unit: cli
 created: 2026-12-22
 generated: {by: claude-code, at: "2026-12-22T17:33:40+08:00"}
@@ -43,3 +43,26 @@ Finding: the `cd` half is shared; completion of catalog kinds is ten implementat
 - Speed: the walk's cost is `gitsrc_collect` (yq over the source lists, about 100 ms). During completion it keeps its view in `$ANFS_CACHE_HOME/sources-view`, keyed by the exact content of the lists it read, so it is never stale.
 - Every tool's `complete_<kind>` calls them with only its kind (and marker, local origin): ppm, pcm, pmm, psm, anfs, vrm, hrm, dvm, rsm; pim in extensions. A test per tool: completion offers `<org>/<name>` for the `sources/<org>/<source>` layout.
 - Left as they are: wsm's `complete_spec` (a nested kind: prefixes and mounts, which `anfs_list` does not walk; already on the resolver's dirs), and completions of state (installed records, snapshots), not of catalog kinds.
+
+## Result
+
+Done in anfs-io/system 3626042 and anfs-io/stack 39a1bb3, as planned, plus iso (its `isos/` catalogs walked by `anfs_complete_load isos`) and pmm's `complete_size` (the kind's directories). An explicit organisation's resources are now offered by their full name only, as they resolve; pmm's machine names (`<org>-<name>`) stay offered for every organisation.
+
+Timings, `time <tool> __complete <cmd> ''`, best of five on the MacBook, before and after:
+
+| Command | Before | After |
+|---|---|---|
+| ppm cd | 79 ms | 84 ms |
+| pcm cd | 172 ms | 162 ms |
+| pmm cd | 81 ms | 78 ms |
+| pmm image cd | 76 ms | 73 ms |
+| psm install | 44 ms | 42 ms |
+| anfs path (stacks) | 175 ms | 70 ms |
+| vrm show | 154 ms | 46 ms |
+| hrm show | 146 ms | 41 ms |
+| rsm show | 155 ms | 46 ms |
+| iso pull | 49 ms | 49 ms |
+
+Tests: a completion test for the `sources/<org>/<source>` layout in resolve, iso, stacks, pcm, pmm, psm, vrm, hrm, dvm, rsm and pim; ppm's names.bats one kept.
+
+Not changed: wsm's `complete_spec`, for the nested spaces (it already walks the resolver's directories). Some `sources/*/*` globs outside completion remain (tool.sh, link.sh, events.sh).
