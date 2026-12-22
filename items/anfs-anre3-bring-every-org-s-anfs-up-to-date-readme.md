@@ -3,10 +3,11 @@ type: item
 id: anfs-anre3
 title: "Bring every org's .anfs up to date (README, AGENTS.md, sources.yml) after anfs-25m4x; push"
 kind: task
-state: ready
+state: done
 unit: config
 after: [anfs-25m4x, anfs-fdmwe]
 created: 2026-12-22
+closed: 2026-12-22
 generated: {by: claude-code, at: "2026-12-22T10:09:59+08:00"}
 ---
 
@@ -24,3 +25,9 @@ in each repo and push.
 **Decided:** for this change, the agent writes and pushes in every one of these repos, cnfs-io's and
 rws-io's included, which the standing rules otherwise leave to their own agents (the person,
 2026-12-22).
+
+## Log
+
+### 2026-12-22
+
+- state: ready → done (claude-code)
