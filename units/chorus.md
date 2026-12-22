@@ -313,6 +313,7 @@ Later, not planned (decision 17): orchestrators, other sources.
 - [anfs-gc63c](../items/anfs-gc63c-check-bats-timing-a-governed-check-is-50.md) bug, draft: check.bats timing: a governed check is ~50 ms on a loaded Mac, the 50 ms limit fails on main too
 - [anfs-pvkbg](../items/anfs-pvkbg-extension-keys-x-tool-which-anfs-files.md) idea, draft: space.yml's top-level keys are resources, each read by one tool (not x-<tool>, not tool names)
 - [anfs-0km6l](../items/anfs-0km6l-epics-tagged-bundles-of-items-across.md) idea, draft: Epics: tagged bundles of items across units, tiled in the ui; first, christmas-2026
+- [anfs-1cmao](../items/anfs-1cmao-revisit-the-workflow-once-agm-lands-the.md) idea, draft: Revisit the workflow once agm lands: the guard, skip, reports, the skill
 - [anfs-ijkp](../items/anfs-ijkp-says-manages-no-project-when-one-is.md) idea, done: `ppm install stack/chorus` says "manages no project" when one is declared
 - [anfs-ko1r](../items/anfs-ko1r-guard.md) plan, done: the guard: chorus knows its projects, and an agent is told before it changes one
 - [anfs-bl0i](../items/anfs-bl0i-harnesses.md) plan, done: OpenCode and Pi: the same guard and brief in two more harnesses
