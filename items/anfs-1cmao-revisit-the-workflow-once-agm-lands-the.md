@@ -35,3 +35,13 @@ Proposed, not decided:
 2. The ui's plugin contract grows: a plugin contributes a subsection into a named section (agm and
    chorus into Agents; later cxm under Records), instead of each adding a top-level section.
 3. The guard says "inherited from anfs" as plainly as the docs store row does.
+
+**Decided:** (the person, 2026-12-23) chorus is split up:
+1. The guard goes to agm: an agent policy in each space's space.yml, in the same cascade as the
+   coordinator (organisation, ancestors, space); `chorus skip` becomes an agm command, still the
+   person's alone.
+2. Reports go to rsm, beside cxm.
+3. The brief goes to cxm's CONTEXT.md (anfs-rcld0).
+4. The chorus skill's content goes to the agm and dsm skills.
+5. chorus is left empty, its name reserved.
+Started at once, on agm as merged.
