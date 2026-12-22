@@ -109,6 +109,7 @@ Order now: records (resources/05) lands; `03-help-and-color` (ppm first); `06-ux
 - [anfs-eo6s](../items/anfs-eo6s-catalog-vocabulary-f-the-ui-s-catalog.md) plan, draft: Catalog vocabulary (f): the catalog as a surface: a Catalog page and anfs catalog ls|search
 - [anfs-djhbn](../items/anfs-djhbn-anfs-log-s-start-line-records-a-secret.md) bug, draft: anfs.log's start line records a secret given as an option
 - [anfs-uu8aj](../items/anfs-uu8aj-tsm-fails-anfs-tool-check-four.md) task, draft: tsm fails anfs tool check: four undocumented settings, serve list wider than 80
+- [anfs-0bw53](../items/anfs-0bw53-completion-of-catalog-resources-one.md) plan, draft: Completion of catalog resources: one kernel walk (anfs_complete_kind) for every tool
 - [anfs-gizn](../items/anfs-gizn-one-shape.md) plan, done: One shape: the same groups, and every list alike
 - [anfs-y84e](../items/anfs-y84e-ppm-status.md) plan, done: Log — cli/02-ppm-status
 - [anfs-ys52](../items/anfs-ys52-help-and-color.md) plan, done: Help, colour and output
