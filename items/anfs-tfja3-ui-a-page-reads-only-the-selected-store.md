@@ -45,9 +45,9 @@ stores (the person, 2026-12-22).
 **Decided:** every read carries a version marker and the time its index was brought current, wanted
 now, not only for replicas (anfs-r8v6b's question 4; the person, 2026-12-22).
 
+**Decided:** that setting lives in the machine's `~/.config/anfs/sources.yml`, per source (the
+person, 2026-12-22).
+
 ## Open
 
-1. Where that setting lives: the machine's `~/.config/anfs/sources.yml` (per source, beside its pin
-   priority), the ui's own settings, or an organisation's declaration (anfs-pydub) that a machine can
-   override.
-2. Whether Home's three lists follow the same setting, or show the selected store only.
+1. Whether Home's three lists follow the same setting, or show the selected store only.
