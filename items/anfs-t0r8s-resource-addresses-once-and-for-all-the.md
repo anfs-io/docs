@@ -3,9 +3,10 @@ type: item
 id: anfs-t0r8s
 title: "Resource addresses once and for all: the organisation as the namespace, repos as storage"
 kind: idea
-state: ready
+state: done
 unit: config
 created: 2026-12-22
+closed: 2026-12-22
 generated: {by: claude-code, at: "2026-12-22T10:22:50+08:00"}
 ---
 
@@ -175,4 +176,5 @@ tests, skills and memory rules; the org repos' references (anfs-anre3).
 
 ### 2026-12-22
 
+- state: ready → done (claude-code)
 - state: draft → ready (claude-code)
