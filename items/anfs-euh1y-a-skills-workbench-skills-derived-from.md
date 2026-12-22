@@ -32,3 +32,14 @@ Open: overlay or rewrite as the default; where derived skills live (an organisat
 beside its packages); the ui's view (psm's plugin, anfs-bk802).
 Related: anfs-ix0ql (domain-modeling), anfs-ho7k0, anfs-bk802 (psm search and install),
 anfs-ccw7p (the skill evaluation).
+
+**Decided:** (the person, 2026-12-23)
+1. Start with a `skill.yml` beside each skill's SKILL.md: skills become a catalog kind (today a
+   skill is a SKILL.md and its references only; `anfs catalog list` knows blueprints and targets).
+   It declares the upstream and how the workbench treats the skill; psm reads it.
+2. Derived skills live in a source's `skills/` resource (kernel/skills, extensions/skills, an
+   organisation's source), where ours already are.
+Claude's note: `skill.yml` fields, proposed: kind (adopted, derived, original), upstream (repo,
+path, the commit taken), the overlay (what we changed), version, harnesses, and `requires:`
+(dependencies). `requires:` would have caught today's broken install: `grill-with-docs` needs
+`grilling` and `domain-modeling` (anfs-ix0ql).
