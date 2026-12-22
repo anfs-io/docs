@@ -35,8 +35,9 @@ reached on localhost and the tailnet only; never outside-facing. Its conventions
 - [anfs-x3638](../items/anfs-x3638-settings-in-the-ui-and-automatic-updates.md) plan, draft: Settings in the ui, and automatic updates of anfs core: a check, a note, Install now or tonight
 - [anfs-87kfs](../items/anfs-87kfs-minitest-everywhere-convert-the-ui-s-and.md) task, draft: Minitest everywhere: convert the ui's and its plugins' RSpec suites, and remove RSpec
 - [anfs-l2j0l](../items/anfs-l2j0l-evaluate-the-ui-s-test-suites-before.md) idea, draft: Evaluate: the ui's test suites before Minitest and the Ruby SDK: what to keep, drop and rewrite
+- [anfs-btd9k](../items/anfs-btd9k-deferred-organisations-as-tenants-in-the.md) idea, draft: Deferred: organisations as tenants in the ui: sign-in through each organisation's authentik
 - [anfs-iwot6](../items/anfs-iwot6-deferred-the-ui-reads-a-snapshot-of-dsm.md) idea, draft: Deferred: read replicas of dsm's index: one writer per store's host, read-only copies for readers
-- [anfs-ky0g6](../items/anfs-ky0g6-ui-organisation-first-switcher-o-org-an.md) plan, draft: ui: organisation-first (switcher, /o/<org>/..., an org's Home), System behind an admin mode
+- [anfs-ky0g6](../items/anfs-ky0g6-ui-organisation-first-switcher-o-org-an.md) plan, draft: ui: organisation-first (switcher, /<org>/<kind>/<name>, an org's Home), System under /admin
 - [anfs-r8v6b](../items/anfs-r8v6b-evaluate-hosted-remote-replicated-sqlite.md) idea, draft: Deferred: hosted/remote/replicated SQLite (D1, Turso, rqlite, LiteFS, Litestream) vs snapshots
 - [anfs-z4d1u](../items/anfs-z4d1u-ui-home-summarises-the-sources-marked-ui.md) idea, draft: ui: Home summarises the sources marked ui: true in sources.yml; a store's pages keep the dropdown
 - [anfs-1kqgu](../items/anfs-1kqgu-core-ui-s-kinds-row-actions-to-the-roda.md) task, done: core ui's kinds' row actions to the Roda conventions: the verb on the resource, the CSRF token
