@@ -154,3 +154,5 @@ live anfsd as telemetry.alert (14:16Z). MCP from a session in ~/spaces/anfs: Gli
 get_issue and Grafana's get_tempo_trace both answered. Found: anfs-s9ddq (Grafana's database not
 on a volume: a recreate drops the MCP token), anfs-rq978 (bind and alert-webhook use PATH's anfsd,
 the release, not the bus's dev build: worked around with the dev build first on PATH).
+
+Open 5, tested (Claude, 2026-12-22, on anfs-g3v89's pmm Debian 13 VM, `~/scratch/implode-bed/bed mszto5`): yes. Rootless podman 5.4.2 on its default network, with anfs/podman's `50-anfs.conf`: host.containers.internal is 169.254.1.3 and a container reaches a listener on the VM's 127.0.0.1:4319. Without the file: 169.254.1.2, connection refused.
