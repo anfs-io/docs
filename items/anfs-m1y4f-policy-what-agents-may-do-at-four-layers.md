@@ -274,3 +274,47 @@ The patch-level ones (send-pack, fnox, docker, `git -c`, `env -S`, the misspelle
 space, run0/sudoedit, Homebrew installs) are small; 1 and 2 are design.
 
 Paused here (the person, 2026-12-22): implementation, three reviews, the comparison done.
+
+## Triage (Claude, 2026-12-22)
+
+The person's view: command matching is a leaky bucket; containment comes from isolation (a VM or
+a sandbox, evaluated apart), so the four-layer machinery waits. Branch m1y4f (9a6c031) is left as
+it is; what holds whatever the design becomes is on kernel branch `m1y4f-lift` (worktree
+`~/work/m1y4f-lift`, head d4e7373, off main a73ba94), not merged or pushed.
+
+Lift (on m1y4f-lift):
+- fc5a0e3 `lib/anfs/schema.sh`: the generic YAML-against-JSON-Schema checker, with 9a6c031's hunks
+  to it (an empty or shapeless schema unreadable; null below the root, tags, keys with `. * [ ]`
+  or a space are errors; keys split on RS).
+- D, made generic in schema.sh (from `_pol_read`): two documents, a key twice, anchors, aliases,
+  merge keys, control characters refuse the file (1) before any check.
+- Round two's Cloudflare F9 (schema.sh): no temp file is a finding and 1, not a silent pass.
+- `packages/anfs/tests/schema.bats` (new, 10 tests, all pass); AGENTS.md's lib entry for schema.sh.
+- 2ed77c3/9a6c031 `docs/architecture/security.md`, rewritten true for main: anfsd's fixed `Denied`
+  is a guard against mistakes, not a boundary; the harness table; guard and branch protection;
+  grants; secrets; dashboard; agents run as you, isolation being worked out. `docs/README.md` links it.
+
+Defer (on m1y4f only; may close as not implemented):
+- fc5a0e3 `lib/anfs/policy.sh`, `policy.yml`, `policy.schema.yml`, `anfs policy` in bin/anfs, its
+  README and AGENTS.md lines, `policy.bats`: the layered policy itself.
+- 22dc6af wsm: `policy:` repurposed as the space's layer (migrate and validate drop the old
+  shape); chorus still reads `.policy.guard`, so it waits with the policy.
+- 2ed77c3 `docs/reference/policy.md`, the overview's and chorus guide's `policy:` hunks, the
+  reference index's link: they describe the deferred file.
+- 9a6c031 A (argv normalising, wrappers, aliases, case), E (fixed places, layers at HEAD, HOME
+  from getpwuid), F (organisation lifts, `spaces:`), G (the growing deny groups), H (the rule
+  pattern), I (`allows`'s argv, `--json` escaping, `ANFS_RUN`, show's quoting), and the rest of D
+  (the kernel default's own checks, dangling links): each serves the policy's decision only.
+- B (a one-string command denied, over the toolkit API too): lives in the decision function; no
+  RPC on main takes a command to run. Its principle (argv arrays, never one string) carries to
+  anfs-zu0n9's design.
+- Safer defaults (9a6c031's G): they are `policy.yml`'s; the live list is the runtime's
+  `harness.Denied`, outside the kernel. Adding `anfs source push`, `git credential` and the like
+  there is a cheap runtime change, not made here.
+- Round two's remaining findings (git `-c`, `env -S`, send-pack, the writable ceiling, local
+  HEAD, misspelled `policy:`, empty space): all in the deferred policy.
+
+Dependencies: none of the lift needs a deferred piece. schema.sh has no caller on main yet
+(ponytail round two, 10: wsm validate's `_schema_check` folds into it); the Security page claims
+nothing about schema.sh. Tests run on the lift: schema.bats 10/10; the smoke set's failures
+(settings 1-2, work 1, 4, 13, registry 40-41, isolation 9-10) fail the same on main a73ba94.
