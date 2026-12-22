@@ -59,7 +59,7 @@ Branch `z4sd7` in each, worktrees `~/work/z4sd7-<label>`, not pushed or merged. 
 ### cnfs (cnfs-io/.anfs) 22c6871
 
 - `stack/{chorus,ux-design,ruby-ui}` to `anfs/...` in three space.yml; `cnfs/cnfs-audit` to
-  `./cnfs-audit`; rails `depends: [ruby]` to `anfs/ruby`; `stack/postgres` in `cnfs.bats` (a stub's
+  `cnfs/cnfs-audit` (unchanged); rails `depends: [ruby]` to `anfs/ruby`; `stack/postgres` in `cnfs.bats` (a stub's
   data).
 - Reported, not deleted: `spaces/orig` (clones cnfs-io/gems and cli-gems).
 
@@ -69,7 +69,7 @@ Branch `z4sd7` in each, worktrees `~/work/z4sd7-<label>`, not pushed or merged. 
   itself (which the machine already has, or the package would not be here) and anfs-dev inactive; the
   machine's `organizations.yml` is written only by the commands, so a package must not ship one.
 - space.yml: `stores.also` and `guard.also` (`also: [rws]`) replaced by `{source: rws, path: anfs}`.
-- backplane stack: `stack/<n>` to `anfs/<n>`, `rws/<n>` to `./<n>`, `core/ui` to `anfs/ui`
+- backplane stack: `stack/<n>` to `anfs/<n>`, `rws/<n>` kept in full, `core/ui` to `anfs/ui`
   (comment); anfs.env comment `core/anfs` to `anfs/anfs`; tmuxinator `chorus` to `anfs/chorus`.
 - Reported, not changed: tmuxinator `depends: [pcs, pim]` name no package in any source (they are
   directories of the infra repo): dangling, still bare.
@@ -82,7 +82,5 @@ Branch `z4sd7` in each, worktrees `~/work/z4sd7-<label>`, not pushed or merged. 
 
 `yq` parses every touched YAML. `cnfs.bats` (temp HOME, PCM_* unset): 108 ok, all skipped
 ("anfs's libraries are not installed"), so it proves nothing here. Only after the cut: wsm install
-of the `./<name>` skills and the `{source: rws}` entry, ppm of `./anfs ./git ./ssh` and `anfs/<n>`,
-pcm of twenty's `anfs/postgres`, the lgat-solana provision script. **Needs the person:** whether
-`./<name>` is accepted in space.yml `skills:` (it reads like the older `repo: ./skills` form) and
-in a stack's `packages:`.
+of the `cnfs/cnfs-audit` skills and the `{source: rws}` entry, ppm of `rws/anfs rws/git rws/ssh` and `anfs/<n>`,
+pcm of twenty's `anfs/postgres`, the lgat-solana provision script. **Decided:** (coordinator) no `./<name>` on these branches: it resolves only once anfs-y7ii0 is built, after the cut. Own-organisation references are written in full (`cnfs/cnfs-audit`, `rws/anfs`, `rws/git`, `rws/ssh`); y7ii0's rewrite turns them into `./` later. Follow-up commits on each branch.
