@@ -319,3 +319,35 @@ key in `organizations.yml` (and the tool's default's) must equal the declared na
 `organization.yml`), equally global; the machine only overrides declared sources or adds its own.
 Reason: an address written into a shared file must not depend on a name one machine chose (Claude's
 review, 2026-12-22; the person, 2026-12-22).
+
+## Progress: the final shape built (2026-12-22, claude-code)
+
+Branch `25m4x` in `~/work/25m4x-{core,stack,anfs,sdk,rjayroach}`, rebased on main; nothing merged,
+pushed or run on this machine. Core `9523d37`..`485d5a4` (lib and CLI, the tools, the ui, docs, the
+SDK vendored from sdk `855d899`, 0.51.0-dev.6); stack `56c62ad`..`87f46ca`; anfs `bf160e9`;
+rjayroach `5620c03` (organization.yml, `name: rjayroach`; user.yml gone) and `fc9e054`
+(tmuxinator gone).
+
+- `anfs organization` and `anfs source` as in the final shape; `anfs src` is gone. `name:` is
+  checked on add and update (a mismatch refused and unlinked; `organization show` says it).
+- A checkout already at `sources/<org>/anfs` (lgat's VM mounts the host's there read-only) is
+  used as it is: `organization add` clones nothing for it and does not pull; `source update` does
+  not pull one this user cannot write; one of another repo is warned about and left.
+  Local-path origins were built and then removed (cancelled).
+- `anfs organization migrate` proved in a temp HOME shaped like this machine: every flat checkout
+  moved (`core` to `anfs/kernel`, `stack` to `anfs/extensions`, `anfs-dev` to `anfs/anfs`, each
+  `<x>` to `<x>/anfs`), `~/spaces/anfs-dev` to `~/spaces/anfs`, links repointed (none broken
+  that was not already broken), trackers merged into `installed/anfs`, by: labels and records
+  rewritten, the worktrees repaired; a second run changes nothing. `organization add roteoh
+  maxcole` then moves the flat roteoh clone into place.
+
+Cutover (the person's, in this order): merge sdk, then core, stack and anfs to main; from the core
+worktree, `anfs organization migrate`; merge rjayroach's branch; `ppm install -f anfs/anfs
+rjayroach/anfs`; `anfs source update`; `anfs organization add roteoh maxcole`; reinstall the space
+(`~/spaces/anfs`). Other hosts: update the kernel, then migrate.
+
+Left for others (anfs-anre3): lgat-io, cnfs-io, rws-io and maxcole's `.anfs` each need an
+`organization.yml` (`name: lgat`, `name: cnfs`, `name: rws`, `name: roteoh`) in place of
+user.yml; the runtime's post_merge keys, `land` naming a source by its last segment, and its
+harness rule for `anfs src update`; stack's `instant-prompt.zsh` comment is uncommitted (its band
+hook refuses that file).
