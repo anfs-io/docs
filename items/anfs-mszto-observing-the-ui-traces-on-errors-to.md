@@ -46,3 +46,14 @@ and deploy. The motivating case for the loop.
 3. Thresholds for "slow" per route.
 
 **Decided:** (the person, 2026-12-22) open question 1: the ui sends to a telemetry stack on this machine (pcm's `telemetry` and `glitchtip` containers, local), not the lab's.
+
+**Decided:** (the person, 2026-12-22) no hurry on the bug: it stays unfixed on purpose, the end-to-end
+test's case. Three stages, each its own item:
+1. This item: the ui sends traces (and request logs) and errors (Sentry's Ruby SDK to GlitchTip);
+   pcm's `telemetry` and `glitchtip` containers on, on this machine; proven by a trace and a
+   triggered error arriving (a deliberate test error, not the slow page).
+2. An agent is told: alerts and new issues become events, and an agent is notified (spanmetrics,
+   anfs-u7vhm; alerts, anfs-soew).
+3. The end-to-end test: an agent finds the slow space page from telemetry alone and fixes it,
+   unprompted, the person approving the change.
+Nothing about the slow page's cause is written down before stage 3: the agent must find it.
