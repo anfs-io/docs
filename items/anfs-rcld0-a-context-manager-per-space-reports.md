@@ -56,3 +56,13 @@ most developers; the name goes through the glossary's process (anfs-ix0ql).
 **Decided:** (the person, 2026-12-23)
 1. The context manager is `cxm`.
 2. Reports stay a first-class resource, alongside the new contexts; the two interoperate like the other tools (reports read a space's context; cxm takes reports as one input).
+
+**Decided:** (the person, 2026-12-23) where a space's context lives:
+1. Next to the space's space.yml, in its source (as AGENTS.md is today: wsm links it into the
+   space), not in a contexts/ resource folder, which would be ambiguous.
+2. AGENTS.md is written by people (the space's rules); cxm never edits it, and proposes a missing
+   rule as an item. It points to CONTEXT.md in one line.
+3. CONTEXT.md is written by cxm: the space's current summary (what it is, what is active, what was
+   decided lately), short, replaced each time, not appended. It is a view of cxm's records in the
+   space's docs store; the definition of what cxm gathers is a resource (space.yml).
+cxm commits CONTEXT.md with the --commit convention (anfs-cgaui); pushing stays the person's go.
