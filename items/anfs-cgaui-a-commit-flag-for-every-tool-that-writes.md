@@ -4,6 +4,7 @@ id: anfs-cgaui
 title: "A --commit flag for every tool that writes into a source"
 kind: idea
 state: draft
+tags: [christmas-2026]
 created: 2026-12-23
 generated: {by: claude-code, at: "2026-12-23T05:54:54+08:00"}
 ---
