@@ -34,3 +34,31 @@ the person's call.
 
 Open: 1) webhooks plus MCP, polling as fallback? 2) the receiver in anfsd or its own service?
 3) the operations agent through dispatch, or a dedicated site-reliability agent?
+
+## Built (Claude, 2026-12-22, on branch mszto; not merged)
+
+Options 1 and 3, as proposed. Open question 2 is answered by the build: the receiver is in anfsd,
+because it fits its design: it is one more writer into the machine scope of the event log, like
+its podman follower, and the shipper puts what it writes on the bus; no new service, no new
+credentials to NATS.
+
+- The receiver: runtime's `internal/hooks`, on with `ANFSD_HOOKS_PORT` (off by default), on
+  127.0.0.1 only, a token in every path (`anfsd hooks url glitchtip|grafana`), 10 posts a second, 1
+  MiB a body. GlitchTip's new issue becomes `error.created` (subject `glitchtip:<org>/issues/<id>`:
+  service, issue link, title, culprit, release, environment, trace_id); Grafana's alert
+  `telemetry.alert` (subject `grafana:<fingerprint>`: status, alert, service, route, status_code,
+  summary, value, link). Deduped by fingerprint: written again when its status changes or a day
+  later. Both types are in anfs-io/events' REGISTRY.md. `anfsd hooks serve` runs it alone.
+- The sources: GlitchTip's project alert (glitchtip bind `webhook=anfsd`, with the issue's
+  trace_id tag); Grafana alerting (not vmalert: Grafana is already there and provisions from
+  files) over spanmetrics from the collector (anfs-u7vhm's metrics): a slow route (p95 over 5
+  minutes above 1 s) and any 5xx, one webhook contact point.
+- MCP: Grafana's (mcp-grafana `--disable-write`, a Viewer service account's token) and
+  GlitchTip's own built-in MCP server (a read-scoped API token in a header its helper prints),
+  declared in the anfs space's `space.yml` (`mcp:`, new in wsm: handed to each harness adapter;
+  Claude Code's writes the space's `.mcp.json`). A dispatched run gets neither
+  (`--strict-mcp-config`); which servers a run gets is open.
+- No dispatch rule (dispatch is paused on this machine; the person decides).
+
+Proven: anfs-mszto's Log. Open still: 1 (polling as a fallback: not built), 3, and which MCP
+servers a dispatched run gets (its action level, anfs-3cvx's "the level is the set of tools").
