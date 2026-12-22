@@ -191,3 +191,17 @@ wrappers (A, confirmed), the `anfs bus|agent|inbox` words, the old space `policy
 raised by any audit).
 Verdict (Claude): not safe to merge; the design holds, the matching and the loading do not. Fix A
 to I on the branch, then the same three audits again on the fix.
+
+**Decided:** (the person, 2026-12-22), after the audits:
+1. Everything that is a choice is policy, configurable; anfs ships a default as tight as can be,
+   and the audits run against the default installation.
+2. The machine sets the ceiling; organisations cannot adjust it.
+3. Within it, an organisation sets its own policy and decides whether its spaces may override it
+   (e.g. its technical space may lift a deny; its marketing space lives with the organisation's).
+   A space never passes the machine's ceiling. By default an organisation's deny is final.
+Claude's sorting of the audits under this (proposed): policy choices, with the tightest default:
+F (a space lifting its organisation's deny: the organisation's to allow, default no), C (`git
+push` denied to agents by default), G (the default's gaps closed). Bugs, whatever the policy: A
+(argv normalising), B (a one-string command), D (fail closed on broken input), E (where the
+policy is read from: the installed anfs, a fixed machine.yml, committed files; not configurable,
+since it is what makes any policy hold), H, I.
