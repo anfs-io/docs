@@ -5,6 +5,7 @@ title: "Epics: tagged bundles of items across units, tiled in the ui; first, chr
 kind: idea
 state: draft
 unit: chorus
+tags: [christmas-2026]
 created: 2026-12-23
 generated: {by: claude-code, at: "2026-12-23T03:53:08+08:00"}
 ---
