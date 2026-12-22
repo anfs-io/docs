@@ -3,10 +3,11 @@ type: item
 id: anfs-2l8z9
 title: "How the parts talk: one word per channel, noun-then-verb code names, a page in core/docs"
 kind: plan
-state: ready
+state: done
 unit: docs-cleanup
 after: [anfs-25m4x]
 created: 2026-12-22
+closed: 2026-12-22
 generated: {by: claude-code, at: "2026-12-22T13:14:53+08:00"}
 ---
 
@@ -262,3 +263,9 @@ person, 2026-12-22: "your leans, I'm all in"):
 - 31: the `host` CloudEvent attribute, `ANFS_HOST`, `anfs_event_host` stay host.
 
 Deferred (the person, 2026-12-22): renaming anfs/git's onboarding step `publish` (`github` is taken; `remote` proposed) waits for the onboarding design, which is not final.
+
+## Log
+
+### 2026-12-22
+
+- state: ready → done (claude-code)
