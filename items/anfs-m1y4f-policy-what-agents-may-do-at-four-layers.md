@@ -58,3 +58,6 @@ security at all yet. A Security page, for consumers: how anfs keeps agents in bo
 its layers, what each harness can enforce and what it cannot, chorus's guard on default branches,
 the toolkit API's read and write grants, secrets through fnox and never in files, the ui on the
 tailnet only). Written through the docs skill (the docs audit's).
+
+Scope (the person, 2026-12-22): the kernel side only; enforcing it in each harness is anfs-zu0n9.
+Process (the person, 2026-12-22): the building agent makes the detailed recommendations itself and implements them on a branch; then an independent agent audits the branch with the ponytail-audit skill; the person and Claude review the audit before any merge.

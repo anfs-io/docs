@@ -82,6 +82,7 @@ and 04. 01 only writes the log and reads it, in the format 02 ships as is.
 - [anfs-pz4sy](../items/anfs-pz4sy-integration-tiers-a-person-and-a-device.md) idea, draft: Integration tiers: a person and a device into an anfs organisation, from portal guest to operator
 - [anfs-u8krt](../items/anfs-u8krt-dvm-0-1-devices-join-a-hub-for-named.md) plan, draft: dvm 0.1: devices join a hub for named spaces: invite, join, approve, with git and public keys only
 - [anfs-m1y4f](../items/anfs-m1y4f-policy-what-agents-may-do-at-four-layers.md) plan, draft: Policy: what agents may do, at four layers (kernel, machine, organisation, space), with tests
+- [anfs-zu0n9](../items/anfs-zu0n9-policy-enforced-in-each-agent-harness.md) plan, draft: Policy enforced in each agent harness: anfsd applies the merged policy per harness
 - [anfs-0xhf](../items/anfs-0xhf-stack-go.md) plan, done: Log: agents/00-stack-go
 - [anfs-fg1v](../items/anfs-fg1v-events.md) plan, done: events: space ids, the log, `events ls`, and the report's events
 - [anfs-syxu](../items/anfs-syxu-bus.md) plan, done: the bus: core/nats, the shipper, `anfs bus`
