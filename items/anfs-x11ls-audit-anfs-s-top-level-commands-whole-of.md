@@ -214,3 +214,15 @@ psm's kind (keys beside SKILL.md), no new kind.
 6. `iso`: stay in anfs/anfs, or its own package that pmm depends on (only images use it)?
 7. Runtime's denied commands derived from the grants (recommendation 6): agreed?
 8. Contexts: a catalog kind (definitions in sources) or only cxm's state in each space's store?
+
+**Decided:** (the person, 2026-12-23: agreed with Claude's leans on the eight questions)
+1. The stacks tool is `stm` (stack manager), with `anfs stack` as its alias.
+2. The builder package is `anfs/dev`; `anfs work` goes to agm (jobs are agents' work).
+3. `anfs report` (bug reports) becomes `anfs bug`; "report" is the reports' word.
+4. `onboard` and `setup` become one `anfs setup`, which asks its steps at a terminal.
+5. `anfs interaction` goes to agm.
+6. `iso` becomes its own package in the kernel, which pmm (kernel) and ventoy (extensions) both
+   depend on (the person: ventoy uses it too).
+7. Runtime's denied commands are derived from the commands' grants, before any rename.
+8. Contexts are cxm's own records in each space's store, and cxm registers the kind so the
+   catalog and the ui know it.
