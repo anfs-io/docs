@@ -3,10 +3,11 @@ type: item
 id: anfs-25m4x
 title: "anfs src: layered sources.yml (tool default, orgs' files, machine's) replaces user.yml, system.yml"
 kind: plan
-state: ready
+state: done
 unit: config
 after: [anfs-29jki]
 created: 2026-12-22
+closed: 2026-12-22
 generated: {by: claude-code, at: "2026-12-22T09:32:42+08:00"}
 ---
 
@@ -370,3 +371,9 @@ at `~/spaces/anfs`; anfs-tfja3 rebased and merged. Found, for migrate before the
 5. Links that were broken before the cut are still broken, repointed (old `anfs-*-manager`,
    `~/.local/lib.orig`, tsm under extensions): a cleanup.
 6. The ui's poller keeps a list's failure from its start until the next reconcile (300 s).
+
+## Log
+
+### 2026-12-22
+
+- state: ready → done (claude-code)
