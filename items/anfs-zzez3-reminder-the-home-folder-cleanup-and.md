@@ -29,3 +29,4 @@ From the audit (all checked: no unpushed or uncommitted work unless said):
 - Links broken since before the cut (old `anfs-*-manager` names, `~/.local/lib.orig`, tsm under
   extensions): removed.
 - `~/.config/pim` (builds.d, installs.d): the old image builder's, before pmm; delete.
+- The two audits, kept in the home folder: `~/cleanup-untracked-audit-20261222.md` (projects anfs does not track) and `~/cleanup-xdg-audit-20261222.md` (the XDG folders: 46 rows to delete, 34 to keep, 20 to ask; the delete commands written out, not run).
