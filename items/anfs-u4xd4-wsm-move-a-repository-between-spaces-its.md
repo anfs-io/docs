@@ -87,6 +87,15 @@ job worktree `~/work/9s6kb-website` is repaired by the run (its branch 9s6kb is 
   warn (63 characters, as before). shellcheck: nothing new. Not run: the ui's help_contents_test
   (needs the ui's bundle); the guide is linked under Guides as the others are.
 - Not covered by a test: two filesystems (the refusal is a `stat` device compare).
+- The person's decision implemented (claude-code), merged to kernel main (ff), not pushed: kernel
+  2fef607. `repo move` silent on success (only commit.sh's `next: commit it in <source>`, or
+  `committed` with --commit), `-v` each step once done (moved, edited, repaired; the plan's
+  layout), `-n` the plan as before, `-i` asks (no terminal: 77). scope.sh's `anfs_scope_note`: the
+  bare-name notes only with `-v` or `-n` (cli.sh's new `ANFS_DRY_RUN`). The scoped lists' header
+  (`<org> (from the current directory); --all ...`) kept: without it a list gives no sign it is
+  partial. anfs-tool skill: the convention. Tests: repo-move 9 ok, scope (wsm, anfs, ppm, pcm) ok;
+  psm scope.bats 17 fails on main too (not this change); manage, move, sources, ids, install,
+  commit: 115 ok. `anfs tool check packages/wsm`: ok but the description's warn, as before.
 
 **Decided:** (the person, 2026-12-23, after `wsm repo move website marketing -n` in the e2e run)
 `wsm repo move` works like `mv`:
