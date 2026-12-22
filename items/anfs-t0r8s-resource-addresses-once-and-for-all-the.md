@@ -81,6 +81,40 @@ deferred), or stack's new repo name (anfs-6iad), all of which become free choice
 | Typing | longest | short | short |
 | Scales to many orgs | yes | labels become a registry to manage | yes |
 
+## Spaces: a path, not a name (the person, 2026-12-22)
+
+Every other kind has a flat name; a space's name is a path in a tree, and the tree is the
+organisation's. Today wsm already names a space by its path: the source's label, then its folders
+(`lgat/next`, `cnfs/partitia`), installed at the same path under `~/spaces` (`~/spaces/lgat/next`),
+each with a stable id (`id:` in its space.yml) that does not change when the path does.
+
+The person's worked example: lgat's `anfs` defines spaces `product` and `technical`; marketing is its
+own repo whose spaces are a root and `social-media`. Under option C, the organisation's space tree is:
+
+```
+lgat/                     lgat's anfs (its root space)
+lgat/product              lgat's anfs
+lgat/technical            lgat's anfs
+lgat/marketing            the marketing repo's root space, mounted here
+lgat/marketing/social-media   the marketing repo
+```
+
+`wsm install lgat/marketing/social-media` is the full path in that tree, never trimmed. The address
+is still `<org>/<path>`, not `<org>/<repo>/<name>`: `marketing` is where lgat mounted the repo, not
+the repo's name (the repo could be `lgat-io/mktg` and still mount at `marketing`). That is the
+delegation (anfs-pydub), DNS's zone cut: the org's declaration says which subtree each repo serves.
+
+Claude's proposal (not decided):
+- an org's declaration gives each repo that holds spaces a mount point (`marketing`; default: none,
+  its spaces sit at the org's root);
+- the space tree is checked like a zone: two repos may not serve the same path, and a mount point
+  may not be a space the parent already defines;
+- what a space is (its id) never depends on its path, so moving a subtree to another repo, or
+  remounting it, changes paths but no identity (chorus already uses ids: anfs-w3tnj).
+
+A consequence to confirm: the root space of anfs-io's `anfs` is `anfs` under the new label, so
+`~/spaces/anfs-dev` would become `~/spaces/anfs` unless a space can keep its own path.
+
 **Needs the person:** the choice of model and the four questions after it.
 
 ## Open
@@ -94,3 +128,6 @@ deferred), or stack's new repo name (anfs-6iad), all of which become free choice
    cut), or a step after it?
 5. Does anfs-6iad (renaming `stack`) then stand on its own, now that the name is no longer in any
    address?
+6. Spaces: mount points in the org's declaration and zone-style checks, as proposed above?
+7. `~/spaces/anfs-dev` becoming `~/spaces/anfs` (the root space follows the org's label), or a
+   space keeps a path of its own?
