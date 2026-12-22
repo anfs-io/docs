@@ -5,7 +5,6 @@ title: "How the parts talk: one word per channel, noun-then-verb code names, a p
 kind: plan
 state: ready
 unit: docs-cleanup
-needs: person
 after: [anfs-25m4x]
 created: 2026-12-22
 generated: {by: claude-code, at: "2026-12-22T13:14:53+08:00"}
@@ -99,7 +98,7 @@ is renamed yet: they wait on the person's OK. Already done in this cut, so not l
 log's "emit" and "publish" in prose (now "log"), `L_SPATH_EMIT`, `_ppm_emit_*`, and the prose and
 `--host` option of the machine scope.
 
-**Needs the person:** an OK on the list, finding by finding, and an answer to each question.
+The person answered (below).
 
 RPC (the toolkit API, the SDK, the ui's client)
 
@@ -239,3 +238,25 @@ it is rewritten with `new` when that lands.
 Cutover: merge sdk, then kernel, extensions, anfs and runtime; `mv ~/.config/anfs/organizations.yml
 ~/.config/anfs/machine.yml`; restart the ui (it reads the vendored SDK and the Home banner's cookie
 is new, so a dismissed banner shows again once).
+
+**Decided:** the audit, all 32 findings, as proposed, and the questions as Claude leaned (the
+person, 2026-12-22: "your leans, I'm all in"):
+- the plain proposals (1, 2, 5–9, 12–15, 20, 21, 23–25, 27, 29, 32) as written;
+- 3: the wire param `stream: true` becomes `streaming: true`;
+- 4: "run" becomes "call" (`call.output`, `calls`, `CallFailed`, `RPC_E_NO_CALL`);
+- 10: `cli_cmd --grant read|terminal`, `--grant-write-if <opt>`; `cli_schema` becomes `cli_methods`;
+- 11: `anfs.inbox.request` becomes `anfs.inbox.ask`;
+- 16: `report.filed` becomes `report.created` ("create"); `report.noted` stays;
+- 17: `ANFS_EVENTS*` becomes `ANFS_EVENT_*`;
+- 18: the singular rule reaches every command group (`anfs event list`, `wsm event list`,
+  `anfs agent`, `anfs hook`, `psm agent`, `dsm question|unit|doc|decision|feature ...`);
+- 19: the machine scope is `machine` on the wire too, in one events spec release (anfs-io/events,
+  cnfs's producers); the cutover moves `events/host` to `events/machine`; old lines keep
+  `/anfs/host` and are read as the machine scope;
+- 22: the ui's live page updates are `PageUpdates`, at `/updates`;
+- 26: the in-shell handlers are hooks: `anfs_hook_add|remove|run`, `anfs-hooks.sh`;
+- 28: `anfs notify` keeps its name (the person's word); the RPC sense is written "JSON-RPC
+  notification" in full;
+- 30: the rule reaches them: `edges_add`/`edges_remove`, vrm `releases_to:`, the git step `github`;
+  Docker's and pmm's `--publish PORT` stay;
+- 31: the `host` CloudEvent attribute, `ANFS_HOST`, `anfs_event_host` stay host.
