@@ -319,4 +319,5 @@ None left: the draft's seven were answered on 2026-10-21 (decisions 8–14).
 - [anfs-anre3](../items/anfs-anre3-bring-every-org-s-anfs-up-to-date-readme.md) task, done: Bring every org's .anfs up to date (README, AGENTS.md, sources.yml) after anfs-25m4x; push
 - [anfs-t0r8s](../items/anfs-t0r8s-resource-addresses-once-and-for-all-the.md) idea, done: Resource addresses once and for all: the organisation as the namespace, repos as storage
 - [anfs-z4sd7](../items/anfs-z4sd7-clean-up-the-organisations-anfs-repos.md) task, done: Clean up the organisations' .anfs repos: old source lists, core/ and stack/ names, also:
+- [anfs-5pzvj](../items/anfs-5pzvj-one-core-library-for-layered-settings.md) task, done: One core library for layered settings and policies with provenance (layers.sh), adopted
 <!-- /dsm:items -->
