@@ -18,20 +18,23 @@ the screen and click into one for its items, as Jira does.
 
 Done now: the twelve are tagged `christmas-2026` (`dsm set <id> tags christmas-2026`):
 anfs-4s9vo, anfs-3cypa, anfs-2krrh, anfs-0qri9, anfs-w6g78, anfs-trr5c, anfs-cxtv9, anfs-tbur1,
-anfs-wvjlo, anfs-xt1ee, anfs-lkb23, anfs-vkjrc. What exists: the `tags:` field (93 items use it),
-`dsm set <id> tags`. What is missing: a filter by tag in `dsm list` and the ui, and a page for a
-group.
+anfs-wvjlo, anfs-xt1ee, anfs-lkb23, anfs-vkjrc. What exists (corrected, Claude had it wrong at first): the
+`tags:` field (93 items use it), `dsm set <id> tags`, and the ui's Tags facet on the items list
+(packages/dsm/ui/lib/filters.rb), over dsm's SQLite index (anfs-adru2, done): the Christmas list
+is `/anfs/items?repo=anfs/docs&tags=christmas-2026` today. What is missing: grouping by tag (the
+list groups by none, state, unit or area: `area/` tags only), a filter by tag in `dsm list`, and
+a page of the groups (tiles).
 
 Claude's proposal (not decided):
 - A unit is a permanent area (every item has one); an epic is a bundle across units.
 - Tags carry membership. An epic is an item of its own (a plan) naming its tag (e.g.
   `collects: christmas-2026`): a title, why the bundle exists, a page, a history, Q&A; its
   progress computed from its members' states.
-- CLI first: `dsm list --tag <tag>`, `dsm tags` (each tag, open and done counts), `dsm epics`
+- CLI first: `dsm list --tag <tag>` (the ui's facet has it; the CLI does not), `dsm tags` (each tag, open and done counts), `dsm epics`
   (each epic and its progress).
 - Then the ui: an Epics page of tiles (title, a progress bar, counts by state); an epic's page (its
-  description and the items list filtered to its tag, the existing list page); a tag facet on the
-  items list.
+  description and the items list filtered to its tag, the existing list page); grouping the items
+  list by tag (beside state, unit, area).
 Open: an epic as an item naming a tag, or tags alone with a description file; whether `dsm new
 item` takes `--tag`; whether epics can span docs stores (`--up`).
 Related: anfs-aa3l4 (the ui list), anfs-cxtv9 (dashboards: an epic tile is a widget).
