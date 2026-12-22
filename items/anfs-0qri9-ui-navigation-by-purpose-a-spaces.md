@@ -4,6 +4,7 @@ id: anfs-0qri9
 title: "UI navigation by purpose: a Spaces accordion, space home pages, Infrastructure (blueprints, targets)"
 kind: idea
 state: draft
+tags: [christmas-2026]
 created: 2026-12-23
 generated: {by: claude-code, at: "2026-12-23T02:39:00+08:00"}
 ---
