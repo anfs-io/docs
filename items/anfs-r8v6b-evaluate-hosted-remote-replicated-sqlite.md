@@ -1,16 +1,21 @@
 ---
 type: item
 id: anfs-r8v6b
-title: "Evaluate: hosted/remote/replicated SQLite (D1, Turso, rqlite, LiteFS, Litestream) vs snapshots"
+title: "Deferred: hosted/remote/replicated SQLite (D1, Turso, rqlite, LiteFS, Litestream) vs snapshots"
 kind: idea
 state: draft
 unit: ui
-needs: person
 created: 2026-12-22
 generated: {by: claude-code, at: "2026-12-22T09:04:36+08:00"}
 ---
 
-# Evaluate: hosted/remote/replicated SQLite (D1, Turso, rqlite, LiteFS, Litestream) vs snapshots
+# Deferred: hosted/remote/replicated SQLite (D1, Turso, rqlite, LiteFS, Litestream) vs snapshots
+
+**Decided:** deferred until further notice. A cloud-hosted or network SQL service is YAGNI (the
+person, 2026-12-22).
+
+**Decided:** the shape is one host: the NATS hub's host also holds the authoritative index, built from
+the git repo, and any read replicas live on that same host (the person, 2026-12-22).
 
 ## Spec
 
@@ -100,7 +105,7 @@ that first).
   measured).
 - Litestream's read-replica status and any D1 or Turso pricing: *unsure*.
 
-**Needs the person:**
+Open, deferred with the item (not answered):
 
 1. Keep option A (snapshots, anfs-iwot6) for readers that can hold a file (the ui's container, other
    hosts' uis), adopting no network SQL service? Recommendation: yes.

@@ -14,6 +14,10 @@ generated: {by: claude-code, at: "2026-12-22T08:43:49+08:00"}
 
 Only if anfs-tfja3's numbers say scoped reads are not enough.
 
+**Decided:** the replicas live on one host, the NATS hub's, beside the authoritative index it builds
+from git; shipping copies to other hosts and cloud SQL are deferred until further notice, YAGNI
+(anfs-r8v6b; the person, 2026-12-22).
+
 A distributed read replica of a derived database. Each store's index has one writer, dsm on the host
 that holds the store's clone; every other reader (the ui, another host's ui, any client that can live
 with a copy a little behind) reads a read-only replica. Git stays the truth: the index and every
