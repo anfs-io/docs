@@ -66,3 +66,9 @@ most developers; the name goes through the glossary's process (anfs-ix0ql).
    decided lately), short, replaced each time, not appended. It is a view of cxm's records in the
    space's docs store; the definition of what cxm gathers is a resource (space.yml).
 cxm commits CONTEXT.md with the --commit convention (anfs-cgaui); pushing stays the person's go.
+
+**Decided:** (the person, 2026-12-23, the open questions)
+1. cxm is in the kernel (its judgement runs as an agm agent through a harness, which the kernel
+   does not name).
+2. It runs on a configurable schedule declared in space.yml, within agm's budget.
+3. How a recommendation is accepted, declined and remembered: deferred.
