@@ -112,3 +112,20 @@ Proposed from it (Claude, not decided):
 
 Open: the rule for every tool (nothing keyed by a bare name: cim brought in line) and credentials
 per target from the organisation's vault, never machine-wide (fnox and vsm's part).
+
+**Decided:** (the person, 2026-12-22)
+- The folder rule, for every tool: what belongs to an organisation is keyed `<tool>/<org>/<name>`
+  in config, state, data and cache; what belongs to the machine (its event log, the toolkit API's
+  tokens, a run lock) is not. anfs itself is mostly there (`sources/<org>/<source>`, ppm's
+  `installed/<org>/`, `stacks/<org>/`); cim is brought in line, its sites an organisation's
+  resource (its own item); the rest of kernel and extensions checked against the rule.
+- Credentials per target, read from that organisation's vault when pim runs, never machine-wide
+  (fnox's and vsm's part; the Cloudflare case needs it first).
+- `blueprints/` stays flat, the provider in the name (`cloudflare-static-site`), because an address
+  is two parts (`<org>/<name>`, anfs-t0r8s); `blueprint.yml`'s `provider:` groups them (`pim
+  blueprint list --provider cloudflare`, the ui's filter).
+- What goes in the catalog: what anfs resolves by address across sources. Targets are a catalog
+  kind (`targets/<name>.yml`, as `spaces/` and `machines/` are in an organisation's `.anfs`):
+  deployments name them, and they get layering and "defined twice is refused". Deployments are not:
+  they live in a space's repositories (not sources), found through the spaces (wsm), addressed
+  `<org>/<space path>/<name>`. The person: wary of overloading the catalog for findability alone.
