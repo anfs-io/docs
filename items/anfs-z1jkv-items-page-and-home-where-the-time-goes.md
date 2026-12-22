@@ -139,3 +139,20 @@ never cached) read again. Both are inference, not span evidence.
 3. `dsm notice list --space --in-force` at 2.7 s direct: from the index, as list is.
 4. Facet counts: leave in Ruby (8 ms).
 5. Child spans per RPC read in the ui (with anfs-d0ple), so the next slow Home names its read.
+
+## Log
+
+### 2026-12-23
+
+- Done 1, and Home's reads in parallel (kernel da0ab0f, claude-code): `Anfs::ReadCache`, the one
+  cache (stale while revalidate, now single-flight on a miss) for a plugin's reads, the ui's own
+  (`rpc.cached`: wsm show on Home and every space page) and the catalog; cleared at any job's end.
+  `Anfs::Concurrent` (threads, ≤ 8): Home's attentions, root space and catalog at once, a space
+  page's plugin sections, `Plugin#read_all` for plugins (dsm: stores + store show, list beside its
+  version, item 3 reads, unit 5). Home's Observe tiles (Grafana, GlitchTip; a new tab when their
+  URL is set). Trial ui on :9393 against the real RPC, read grant (before = main 2eee906, wsm's
+  yq batching already in): Home cold 28.8 → 10.9 s, warm 3.7 → 0.05 s; /anfs/items cold 8.7 →
+  6.7 s, warm 0.07 → 0.09 s. Cold Home is now its longest chain (wsm show, then the dsm section's
+  stores, then notice list --in-force). Headless shell check of Home and items, 1440/390, light and
+  dark: no page errors, tiles open in a new tab. telemetry_test's request-log test fails on main
+  too (not this change).
