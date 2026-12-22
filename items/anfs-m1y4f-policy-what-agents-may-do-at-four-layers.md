@@ -52,3 +52,9 @@ policy: what an agent may and may not do there. Kernel defines the file and the 
 it to each harness. With the GitHub App, the policy says which jobs get its token.
 
 Until this lands, anfs-2l8z9 adds the source and organisation commands to `Denied`.
+
+**Decided:** it ships with its page in core/docs (the person, 2026-12-22): core/docs has no page on
+security at all yet. A Security page, for consumers: how anfs keeps agents in bounds (the policy and
+its layers, what each harness can enforce and what it cannot, chorus's guard on default branches,
+the toolkit API's read and write grants, secrets through fnox and never in files, the ui on the
+tailnet only). Written through the docs skill (the docs audit's).
