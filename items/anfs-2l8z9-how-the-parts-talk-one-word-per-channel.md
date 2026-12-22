@@ -65,3 +65,14 @@ skills that name them (dsm, anfs-interactions); core/docs; tests.
 **Decided:** this cut comes after anfs-25m4x's switch-over and before the person's end-to-end test
 of `anfs organization new` from the ui (anfs-fdmwe), so that test runs on the final names (the
 person, 2026-12-22).
+
+**Decided:** the cut includes an audit of every channel's naming, RPC above all: kernel, the SDK and
+the ui, for anything naming a concept with another word than the table's, renamed to it. Known: the
+ui's RPC client is `Anfs::CLI` (`containers/ui/lib/anfs/cli.rb`) though it runs no CLI (its methods
+`read`, `list`, `call`, `request`, `stream`: a streaming call is `stream` today); packages' RPC
+metadata says `cli_cmd --read`. The audit lists every finding and its new name in this item before
+renaming (the person, 2026-12-22).
+
+**Decided:** the SDK is in the cut: its OpenRPC schema (`dsm.notice.post`, `anfs.interaction.new`,
+and whatever the audit renames), the generated Ruby client, its own names where the audit finds
+them, a version bump, and the ui's vendored copy re-vendored (the person, 2026-12-22).
