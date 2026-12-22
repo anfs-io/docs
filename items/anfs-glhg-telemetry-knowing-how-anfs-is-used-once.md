@@ -36,3 +36,5 @@ To design with:
   Tempo, Grafana). Public aggregate stats could go on anfs.io (anfs-z8v5).
 - **Prior art to read:** Homebrew's analytics (opt-out, InfluxDB, public stats), Next.js/Astro
   telemetry (notice + `telemetry disable`), and swamp-club's (anfs-8qa9).
+
+**Decided:** (the person, 2026-12-22) telemetry lives in the core, not the ui: the core gathers and sends it (from the event log, as above), with the opt-out; the ui may only show its status and what would be sent.
