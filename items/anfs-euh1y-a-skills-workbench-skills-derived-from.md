@@ -1,0 +1,33 @@
+---
+type: item
+id: anfs-euh1y
+title: "A skills workbench: skills derived from others record their upstream; psm shows when it moved"
+kind: idea
+state: draft
+created: 2026-12-23
+generated: {by: claude-code, at: "2026-12-23T05:04:57+08:00"}
+---
+
+# A skills workbench: skills derived from others record their upstream; psm shows when it moved
+
+The person (2026-12-23): if we write our own skill on Matt Pocock's (anfs-ix0ql), his will go on
+being refined; do we keep ours in sync? Not only his: any skill we take inspiration from (the
+audit skills now). A workbench: a pile of skills collected from the internet that we fashion into
+our own, somewhat as pcm's compose files carry our own `x-` stanzas.
+
+Claude's proposal (not decided), closer to pmm's images (`from:` changes a shipped image without
+forking it):
+- Three kinds: adopted (installed as is: ponytail-audit, security-audit, sharp-edges), derived
+  (ours, made from another's), original (ours alone).
+- A derived skill records its upstream and the commit it was taken from (e.g. `from:
+  mattpocock/skills/domain-modeling@<commit>`) and what we changed: an overlay on top of theirs
+  (pmm's `from:`), or a rewrite that remembers its source.
+- psm watches upstreams (e.g. `psm upstream`): for each derived skill, whether its source moved
+  since the commit taken, and the diff. A periodic report or an event makes "upstream changed"
+  an item; we decide what to take. Nothing syncs by itself.
+- The workbench is a view: the collected upstreams, what was derived from each, which moved.
+First case: the audit-rounds skill (anfs-ho7k0), derived from three audit skills.
+Open: overlay or rewrite as the default; where derived skills live (an organisation's source,
+beside its packages); the ui's view (psm's plugin, anfs-bk802).
+Related: anfs-ix0ql (domain-modeling), anfs-ho7k0, anfs-bk802 (psm search and install),
+anfs-ccw7p (the skill evaluation).
