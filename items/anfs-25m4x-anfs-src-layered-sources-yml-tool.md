@@ -309,3 +309,13 @@ clean cut (the person, 2026-12-22; supersedes anfs-z4d1u's map).
 (`cli.sh` and the like), if ever. The GitHub repositories keep their names for now, so the label and
 the repository differ: `kernel: {origin: system}`, `extensions: {origin: stack}`; folders and links
 are `sources/anfs/kernel` and `sources/anfs/extensions` (the person, 2026-12-22).
+
+**Decided:** an organisation's namespace name is global, declared by the organisation itself:
+`name:` at the top of its `organization.yml` (`name: roteoh` in maxcole/.anfs, `name: anfs` in
+anfs-io/.anfs); absent, it is the GitHub organisation (`origin`). That name is what shared files
+write (`depends:`, space.yml, docs). There is no local relabelling of an organisation: the machine's
+key in `organizations.yml` (and the tool's default's) must equal the declared name, checked when the
+`.anfs` is cloned or updated, refused otherwise. Source labels are the organisation's (keys of its
+`organization.yml`), equally global; the machine only overrides declared sources or adds its own.
+Reason: an address written into a shared file must not depend on a name one machine chose (Claude's
+review, 2026-12-22; the person, 2026-12-22).
