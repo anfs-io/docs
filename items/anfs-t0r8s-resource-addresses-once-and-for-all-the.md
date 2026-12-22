@@ -132,7 +132,19 @@ name may not be a space or resource the default source defines), run by `anfs sr
 person, 2026-12-22). Delegation across organisations (a firm and its clients, anfs-pydub,
 anfs-rrwzu) is not this, and stays open.
 
-**Needs the person:** the choice of model and the four questions after it.
+**Decided:** option C is the model: the organisation is the namespace, sources are storage (the
+person, 2026-12-22).
+
+**Decided:** a name defined in two of an organisation's sources is refused, with a warning naming
+both (the person, 2026-12-22).
+
+**Decided:** renaming `stack` stands on its own, as its own item (anfs-6iad), after this (the
+person, 2026-12-22).
+
+**Decided:** `~/spaces/anfs-dev` becomes `~/spaces/anfs`: the root space follows the organisation's
+label, so paths are consistent from here on (the person, 2026-12-22).
+
+**Needs the person:** questions 3 and 4 below.
 
 ## Open
 
