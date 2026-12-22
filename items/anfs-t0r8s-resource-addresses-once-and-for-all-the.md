@@ -3,9 +3,8 @@ type: item
 id: anfs-t0r8s
 title: "Resource addresses once and for all: the organisation as the namespace, repos as storage"
 kind: idea
-state: draft
+state: ready
 unit: config
-needs: person
 created: 2026-12-22
 generated: {by: claude-code, at: "2026-12-22T10:22:50+08:00"}
 ---
@@ -144,9 +143,21 @@ person, 2026-12-22).
 **Decided:** `~/spaces/anfs-dev` becomes `~/spaces/anfs`: the root space follows the organisation's
 label, so paths are consistent from here on (the person, 2026-12-22).
 
-**Needs the person:** questions 3 and 4 below.
+**Decided:** anfs-io's namespace is `anfs`, with no other special case: full names are always
+written (`anfs/pcm`, `anfs/chorus`, `anfs/dev`); a bare name resolves by priority as for every
+organisation. What is special about anfs-io is only which sources a machine gets (the tool's
+default layer declares its core and stack), not how they are named (the person, 2026-12-22).
 
-## Open
+**Decided:** the rewrite of every `core/<name>` and `stack/<name>` to `anfs/<name>` lands in the same
+cut as anfs-25m4x's layout move: one switch-over, no bridge. The system is frozen for it (no other
+work, the ui down) until it is done (the person, 2026-12-22).
+
+What the cut touches beyond the links: the resolver and every tool's parsing of a full name; ppm's
+installed trackers (`~/.local/state/ppm/installed/<label>/`: `core/` and `stack/` merge into
+`anfs/`); events' subjects and `anfs report --package`; `depends:` in every package file; docs,
+tests, skills and memory rules; the org repos' references (anfs-anre3).
+
+## Questions (all answered 2026-12-22, see Decided above)
 
 1. Option C as the model (Claude recommends it), or A, B, or another?
 2. Within an organisation, a name defined in two of its repos: refused (recommended), or the
@@ -159,3 +170,9 @@ label, so paths are consistent from here on (the person, 2026-12-22).
    address?
 6. `~/spaces/anfs-dev` becoming `~/spaces/anfs` (the root space follows the org's label), or a
    space keeps a path of its own?
+
+## Log
+
+### 2026-12-22
+
+- state: draft → ready (claude-code)
