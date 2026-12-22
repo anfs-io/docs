@@ -1,105 +1,109 @@
 ---
 type: unit
 id: deploy
-objective: "What the toolkit builds can be put somewhere other than this machine — a target is a place, a deployment is what runs there, and a new target type is one file"
-state: paused
-v1_status: "deferred (the person, 2026-12-14); the tool's name (pdm a placeholder) to settle before plan 01"
+objective: "What the toolkit provisions outside this machine, from blueprints: a target is a place, a deployment a blueprint applied to it, pim the tool"
+state: active
+v1_status: "pim's first build (anfs-w6lbp): blueprints, targets, deployments, plan and apply"
 ---
 
-The "deployment" end of "from dotfiles to deployment". pmm and pcm build artifacts and run them
-on this host. Nothing puts them anywhere else: `pmm image export` writes a local file and that
-is where the toolkit stops. This unit adds the tool between the artifacts and the places.
+The "deployment" end of "from dotfiles to deployment": infrastructure made outside this host by
+OpenTofu (a DNS zone, a static site, later Proxmox VMs and cloud accounts). Ansible configures
+hosts; OpenTofu provisions infrastructure. The tool is **`pim`**, the Personal Infrastructure
+Manager (decided 2026-12-22, anfs-mnbg): it manages the infrastructure it provisions, as pcm
+manages containers; the blueprint is its data. Beside cim (which builds a site's cluster: metal,
+network, services), cim builds it and pim provisions into it, and into clouds. Two tools.
 
-Working name: **`pdm`**. Decide the name before plan 01 starts; nothing else depends on it.
-
-Depends on: `machine-images` unit complete (`pmm image list --json`, `pmm image export`).
+The design, with each decision and its date, is
+[anfs-mnbg](../items/anfs-mnbg-catalog-vocabulary-e-the-resources-kind.md); this page is what
+was decided, as it stands.
 
 ## The model
 
-(2026-12-17, [anfs-vkaq](../items/anfs-vkaq-ansible-as-anfs-s-host-layer-a-shared.md); renamed 2026-12-22, anfs-l2q6l: things made outside this host by OpenTofu or Pulumi are the
-`blueprints/` kind; `targets/` and `deployments/` below are to be reconciled with it, in
-anfs-mnbg, the slice for the kind and its tool.)
-
 | Noun | Is | Lives |
 | --- | --- | --- |
-| Target | A place, its type and how to authenticate. Data only | `targets/<name>/target.yml` in a source |
-| Provider | What knows how to talk to one type of target | an executable a package ships, `~/.local/lib/pdm.d/<package>/<kind>` (stack AGENTS.md: a tool's extensions, as vsm's backends) |
-| Publication | An image's build, present on a target under a remote id | pdm's state |
-| Deployment | What runs on a target: OpenTofu code plus what it needs from the toolkit | `deployments/<name>/` in a source |
+| Blueprint | A kind of infrastructure worth naming: its contract and one implementation per provider | `blueprints/<name>/` in a source (a catalog kind, `<org>/<name>`) |
+| Implementation | Ordinary OpenTofu for one provider (or a pair: `implementation:` names it) | `blueprints/<name>/<provider>/*.tf` |
+| Target | A place (a Cloudflare account, a DigitalOcean team, the Proxmox cluster) and how to reach it: provider, account, credential references | `targets/<name>/` in an organisation's sources (a catalog kind) |
+| Deployment | A blueprint applied to a target with values, owned by a space | `deployments/<name>.yml` in a repository of the space (wsm), addressed `<org>/<space path>/<name>` |
 
 ```
-targets/pve-lab/
-  target.yml        kind: proxmox, endpoint, node, storage, bridge
-  .env.schema       PVE_API_TOKEN
-deployments/web/
-  deployment.yml    target: pve-lab, images: {base: debian-13}, depends: [lab-network]
-  main.tf           ordinary OpenTofu; takes var.target and var.images
-  .env.schema
+blueprints/
+  static-site/
+    blueprint.yml        # the contract: description, categories, inputs, outputs
+    cloudflare/main.tf   # an implementation: ordinary OpenTofu
+    digitalocean/main.tf
+  dns-zone/
+    blueprint.yml
+    cloudflare/main.tf
+  categories.yml         # the source's declared categories
 ```
 
-## Decisions
+- **The contract is `blueprint.yml`**, beside its implementations: inputs in three tiers
+  (required: every implementation accepts it, every deployment gives it; optional: every
+  implementation accepts it with a default; an implementation's extras, which tie a deployment to
+  that provider), outputs the contract guarantees (an implementation may give more). An input may
+  be `sensitive: true`: the deployment gives a vault reference, passed as `TF_VAR_<name>` to the
+  one tofu process, never in a file.
+- **Read from the HCL, never written twice**: the providers (`required_providers`), the inputs
+  (`variable` blocks) and the outputs (`output` blocks). `pim blueprint check` (run by the
+  `pim-blueprints` skill, and at install) tests each implementation folder against the
+  `blueprint.yml` beside it, and the categories against the source's list (did you mean).
+- **The target picks the implementation**: a deployment names the blueprint (`anfs/static-site`)
+  and a target; the target's provider is the folder. Moving a site between providers changes the
+  target line only.
+- **Two providers in one site** (DigitalOcean hosting, Cloudflare DNS) are two deployments wired
+  by outputs (a `dns-record` deployment takes the site's `origin`); static-site guarantees
+  `origin` beside `url`. One deployment with two targets is the escape hatch, not the pattern.
+- **Inputs are the tfvars**: none written by hand. pim writes `terraform.tfvars.json` in the
+  deployment's run folder (references such as `site.origin` and relative paths resolved), and a
+  generated root module passes them to the blueprint's module, read in place by its local path;
+  the provider is configured there, from the target, never in a blueprint.
+- **Dependencies as Terraform's**: a deployment's outputs are another's inputs; each deployment
+  has its own state; pim orders them and wires the outputs (Terragrunt's part, from our YAML;
+  Terragrunt is not used. Checkpoint: if this re-implements too much of it, reconsider).
+- **Credentials are the target's**: `credentials: {NAME: <vault reference>}` in the target
+  (references are safe in git); pim has fnox resolve exactly that target's references into the
+  one tofu process's environment. Nothing machine-wide, never another organisation's run.
+- **Plan, then apply that plan**: `pim plan` saves a plan, `pim apply` applies it as saved,
+  refused when the blueprint's commit moved since. State and run logs per deployment, a run lock.
+- **The folder rule**: what belongs to an organisation is `<tool>/<org>/<name>`: pim's state is
+  `~/.local/state/pim/<org>/<space path>/<name>/`.
+- **Blueprints are our own thin compositions** of the official providers; a published module only
+  inside one, where it carries real weight. Small blueprints that depend on each other.
+- **Cloudflare static sites on Workers with static assets**, not Pages.
+- **Apply by hand first**; the end state is agents running it under the policy (anfs-m1y4f),
+  production changes as approvals. Where state is kept is a policy key, deferred.
 
-- **A tool of its own, not a pmm command.** Building is local and cached by content; deploying
-  needs credentials, remote state and a different failure model. A cloud's image store (an AMI, a
-  Proxmox template) is a target, so publishing there cannot belong to pmm or to pcm. **A registry
-  is not a target** (changed 2026-12-14, ../items/anfs-zbtf-push.md): pushing to and pulling from an OCI
-  registry is pmm's and pcm's (`pmm image push|pull`, `pcm push|pull`), as docker pushes, and a
-  provider's `publish` takes a registry ref or an export as its input.
-- **Targets and deployments are two kinds.** A place and what you put there change at different
-  rates and have different owners: pcs will write targets for the hosts it stands up; a person
-  writes the deployment. A Cloudflare target with DNS deployments and no image at all is the
-  case that shows they are not the same thing.
-- **OpenTofu for deployments, wrapped as pcm wraps compose.** The `.tf` files are valid OpenTofu
-  that expect variables pdm supplies, which makes them part of the ecosystem the way a
-  `compose.yml` with `x-pcm` is. pdm does not reimplement what tofu does.
-- **Publishing an image is not tofu's.** Uploading and converting a multi-gigabyte disk is
-  imperative and slow; it is the provider's `publish` verb, and tofu only ever sees the id.
-- **Providers are executables on a verb contract**, as pcm's edges are. A new target type is a
-  file a package stows (`~/.local/lib/pdm.d/<package>/<kind>`, one directory link, the layout
-  vsm's backends use). This is the extension seam for AWS, GCP and the rest; only `proxmox`
-  ships in this unit. A provider's package is also the home of that cloud's CLI and SDK, and
-  declares the secrets its provider reads (`meta.fnox.wrap`), as every package does.
-- **pdm reads artifacts through the owning tool's `--json`**, never its files:
-  `pmm image list --json`, later `pcm image list --json`.
-- **Local stays pmm's and pcm's.** They are conceptually the local target, but overlays,
-  snapshots and 9p shares have no remote equivalent. pdm does not wrap them.
+Dropped from the older `pdm` model: provider executables (`pdm.d/<package>/<kind>`), image
+publication (pim builds and publishes nothing), `deployments/` as a source's catalog kind, a
+deployment's own `main.tf`, and `.env.schema` for targets and blueprints.
+
+## Commands (the first build)
+
+| Command | Does |
+| --- | --- |
+| `pim blueprint list\|show\|check` | the blueprints in the catalog, each row its implementations; one's contract; the contract checked against each implementation |
+| `pim target list\|show` | the targets: provider, account, the credential names (never a value) |
+| `pim deployment list\|show` | the deployments in the spaces' repositories |
+| `pim plan [<deployment>...]` | in dependency order: the root module and tfvars generated, `tofu init`, `validate`, and `plan -out` when the target's credentials resolve |
+| `pim apply [<deployment>...]` | the saved plan, as saved |
 
 ## Open Questions
 
-- **Architecture.** Proxmox is amd64. An amd64 image built on Apple silicon is TCG emulation,
-  which is slow enough to matter. Either images for PVE are built on a Linux amd64 host (the
-  backplane), or pdm can ask a remote pmm to build. Settle in plan 02; it also decides how the
-  `metal` unit builds.
-- **Where tofu state lives by default.** Plan 03 proposes `$PDM_STATE_HOME/tofu/<deployment>/`
-  with a backend block in the deployment winning. Local state on one laptop is a weak default
-  for anything shared.
-- **Does pcs deploy through pdm?** Configuring a PVE host is also "put something on a place".
-  Left to the `metal` unit.
-- **pcm's `cloudflare-tunnel` edge** reaches Cloudflare outside tofu. Keep in view; no change now.
+- **Targets' shape**: the decision's words are `targets/<name>.yml`; the resource standard's part
+  1 is a folder per resource. The first build reads `targets/<name>/target.yml` (anfs-w6lbp, open
+  there).
+- **fnox and vsm's part**: resolving one target's references for one process (the seam in pim is
+  ready; the resolver is theirs).
+- **State**: local per deployment in the first build; remote state and its encryption (anfs-2ee4)
+  a policy key when taken up.
+- **The older plans** (anfs-nrjj, anfs-cajq, anfs-2hxg: the pdm model): dropped or reshaped for
+  VMs on Proxmox; the person's call.
 
 ## Out of Scope
 
-- Providers other than `proxmox`.
-- Container images and registries (after pcm's image spec lands).
-- Running tofu for anything not declared as a deployment; a general IaC front end.
-- Network installs and hardware (`metal` unit).
-
-## Plans
-
-1. `01-targets` — the `targets/` kind, the tool's skeleton, the provider contract
-2. `02-proxmox-publish` — the `proxmox` provider; `pdm publish debian-13 --to pve-lab`
-3. `03-deployments` — the `deployments/` kind; `plan`, `up`, `down` over OpenTofu
-
-## Completion Criteria
-
-- `pdm publish debian-13 --to pve-lab` leaves a template on a real PVE host; running it again
-  with an unchanged build does nothing; after a rebuild it publishes the new build.
-- `pdm up web` creates a VM from that template on that host through OpenTofu; `pdm down web`
-  removes it; `pdm list --json` reports each deployment's state.
-- A fixture provider stowed by a test package is found, validated and called, with pdm unchanged.
-- `anfs install <source>` installs a source's targets and deployments in dependency order
-  (`PDM_INSTALL=validate` for the round trips), and `anfs implode` leaves nothing of pdm's.
-- CLAUDE.md documents both kinds, the contract and the `--json` keys.
+- Building or publishing images (pmm's), configuring hosts (Ansible, roles/), the cluster (cim).
+- Pulumi.
 
 ## Input from consumers
 
@@ -139,6 +143,7 @@ deployments/web/
 - [anfs-3pzz2](../items/anfs-3pzz2-cim-openbao-verify-an-automounted-nfs.md) bug, ready: cim openbao verify: an automounted NFS path reads as autofs (findmnt's first line)
 - [anfs-nwwkm](../items/anfs-nwwkm-cim-after-a-reboot-the-site-agent-s.md) bug, ready: cim after a reboot: the site agent's socket is gone and ssh falls back to site.pub, then hangs
 - [anfs-3q9b4](../items/anfs-3q9b4-other-hosts-a-clean-install-on-the-new.md) plan, ready: Other hosts: a clean install on the new layout, then anfs organization migrate goes
+- [anfs-w6lbp](../items/anfs-w6lbp-pim-s-first-build-the-tool-the.md) plan, ready: pim's first build: the tool, the blueprints and targets kinds, dns-zone, dns-record, static-site
 - [anfs-1wpy](../items/anfs-1wpy-ctm-console-later-ctm-verifies-the.md) idea, draft: ctm console later: ctm verifies the forwarded token, other sites over ssh, own VM
 - [anfs-4wig](../items/anfs-4wig-ctm-s-contract-with-cim-what-a-tenant.md) plan, draft: ctm's contract with cim: what a tenant operator gets from a site's cloud
 - [anfs-5l2i](../items/anfs-5l2i-tenant-telemetry-a-ctm-resource-kind-on.md) idea, draft: tenant telemetry: a ctm resource kind on its own instance
