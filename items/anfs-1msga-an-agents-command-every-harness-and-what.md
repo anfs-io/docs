@@ -210,3 +210,32 @@ Open: must the root always have one (Claude: no; an organisation may run with no
 inbox)? wsm's default changes from "claude hooks" to the organisation's policy.
 
 **Decided:** (the person, 2026-12-23) coordinators per space, points 1 to 5 as proposed above; the root need not have one: an organisation may set none everywhere. Built after agm merges and its live proof.
+
+## Lifecycle hooks, declared in space.yml (2026-12-23)
+
+**Decided:** (the person, 2026-12-23) hooks are declared, not coded:
+1. space.yml's `agents: hooks:` is keyed by the lifecycle: `start` (session started: herdr's
+   created/restarted; the harness injects the text), `idle` (turn ended), `waiting` (blocked on the
+   person, with herdr's reason), `before-edit` (inside a turn: harness adapters only), `stop`
+   (session finished). One vocabulary, agm's session-host contract built on herdr's events
+   (anfs-zx2g6), plus the in-turn events agm's harness adapters translate; a harness that cannot
+   support an event says so and `agm check` reports it.
+2. Each hook is a list of actions from a small set: `read` (a file, or a tool's read command),
+   `run` (read-grant commands only), `deliver`, `notify`, `guard`; with a size `limit` where it adds
+   to the session. One shared runner checks grants and budgets.
+3. Today's special cases become entries: the coordinator's `wake:` (idle: deliver), the guard
+   (before-edit: guard), the session brief (start: read, e.g. CONTEXT.md, the latest report, the
+   repos' state, the most recent active items; anfs-rcld0), cxm's trigger.
+4. It cascades in five layers: the machine's defaults → the organisation → ancestor spaces → the
+   space → the machine's overrides (all hooks off, one hook off, or a forced value, as
+   AGM_GUARD_LEVEL), through the layers library (anfs-5pzvj); `show` names each value's layer. The
+   same order for every cascade.
+5. A pattern for every tool: a hook is an event plus a declared list of reads or actions (anfs-x11ls).
+Example:
+    agents:
+      hooks:
+        start: {read: [CONTEXT.md, {run: rsm latest}, {run: dsm list --recent 5 --state ready}], limit: 8k}
+        idle: {deliver: wake}
+        waiting: {notify: person}
+        before-edit: {guard: block}
+        stop: {run: [{run: cxm gather}]}
