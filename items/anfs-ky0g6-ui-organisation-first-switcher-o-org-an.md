@@ -122,3 +122,50 @@ Open (not decided):
    miss them unless their subject carries `<org>/<name>`.
 6. Who owns the reserved list: it is in bash (sources.sh) and in the ui, held equal by a test;
    a plugin's prefixes are refused only in the ui.
+
+**Decided:** (the person, 2026-12-22) open question 1: dsm's and chorus's machine-wide pages move
+under `/admin` (`/admin/items`, `/admin/docs`, ...); those words are then free as organisation
+names (the reserved list shrinks).
+
+**Decided:** (the person, 2026-12-22) open question 2: blueprints and targets come from a core
+read over RPC (a kernel anfs command exposed as an RPC method; the kernel names no tool), not from
+the files; no sources mount.
+
+**Decided:** (the person, 2026-12-22) open question 3: an organisation's Home is its root space:
+`/<org>` shows the root space's repositories, items, events and resources; sub-spaces at
+`/<org>/spaces/<path>`; no `/<org>/spaces/<org>`.
+
+**Decided:** (the person, 2026-12-22) open question 6: the reserved words live in one kernel data
+file that both bash and the ui read (no second copy, no equality test); the ui refuses plugin page
+names from it.
+
+2026-12-22 (Claude): the decisions built on branch `ky0g6`:
+- `distro/lib/anfs/reserved-names`: about, admin, commands, controllers, help, jobs, new, plugins,
+  restart, updates, vendor (assets and up dropped: no top-level page uses them). `anfs
+  organization add` reads it (sources.sh); the ui reads it (`Anfs::ReservedNames`, the file
+  mounted read-only beside Help's docs in compose.yml) for organisation names and plugin prefixes.
+  The ui's copy and its equality test are gone.
+- `anfs catalog list <blueprints|targets> [--organization=<org>] [--json]` (resolve.sh's
+  `anfs_catalog_rows`, first source wins, a name two sources define refused naming both), exposed
+  as `anfs.catalog.list`; the SDK regenerated from the worktree's kernel (the only change), the ui
+  re-vendored and reading it (`Anfs::Catalog`).
+- A plugin's pages are Admin's (`/admin/items`) and, for its `organization_pages`, an
+  organisation's (`/<org>/items`): the plugin writes `/items/...`, the ui places it (`Anfs.place`,
+  the app's `place_path`: nav, attention lines, search, named paths). dsm's CLI links
+  (`DSM_UI_URL`) go to the project's organisation (`/<org>/items/<id>`), else `/admin`.
+- `/<org>` is the root space's page under the organisation's header, what waits and its
+  containers above it, its other spaces and catalog counts below; `/<org>/spaces` lists the
+  others; an organisation with no root space shows its recent events in its place.
+- chorus's ui plugin (anfs-io/stack): its guard section read `wsm show` as a Hash and failed on
+  the typed result (already on main); fixed, and its tests moved to `/admin/spaces`.
+
+Tests: ui 390 runs, 0 failures; dsm plugin 124, chorus plugin 11, 0 failures; RuboCop clean on
+all three; bats organization (22), source (33), dsm docs, notices, search, refs all ok; SDK 76
+runs, 0 failures with the worktree's kernel (its drift test against the installed anfs fails
+until this kernel is installed). Headless Chrome against a trial ui (port 9494), screenshots in
+`~/work/ky0g6-shots/decided/`, no page errors; the trial talks to the installed anfs, which has
+no `anfs.catalog.list` yet, so its blueprints and targets show "Could not be read" until the live
+machine runs this kernel.
+
+Still open (not decided): the rail's counts per organisation (question 4 above) and container
+events naming no organisation (question 5).
