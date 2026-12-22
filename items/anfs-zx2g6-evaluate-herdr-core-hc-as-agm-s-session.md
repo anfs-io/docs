@@ -4,6 +4,7 @@ id: anfs-zx2g6
 title: "Evaluate herdr-core (hc) as agm's session-host adapter: the contract against tmux and herdr"
 kind: idea
 state: draft
+tags: [christmas-2026]
 created: 2026-12-23
 generated: {by: claude-code, at: "2026-12-23T05:02:48+08:00"}
 ---
