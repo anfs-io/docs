@@ -52,3 +52,7 @@ its agent uses. Reports pass too (definitions, dated outputs, delivery up the ch
 Two resources interoperating (reports read the context; the context manager takes reports as an
 input), as one tool or two: the naming question. `scm` reads as source control management to
 most developers; the name goes through the glossary's process (anfs-ix0ql).
+
+**Decided:** (the person, 2026-12-23)
+1. The context manager is `cxm`.
+2. Reports stay a first-class resource, alongside the new contexts; the two interoperate like the other tools (reports read a space's context; cxm takes reports as one input).
