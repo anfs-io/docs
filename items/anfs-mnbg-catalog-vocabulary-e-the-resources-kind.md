@@ -61,3 +61,27 @@ get.anfs.io (anfs-ernu, a Worker).
 **Decided:** the tool is `pim`, the Personal Infrastructure Manager; the skill `pim-blueprints`
 (the person, 2026-12-22). The first build: `pim` with `cloudflare-zone` and `static-site`, anfs's
 sites its first deployments (the person agreed; the Cloudflare API token is theirs to make).
+
+## The layout (discussion, 2026-12-22)
+
+Claude's first proposal (in the session): blueprints are catalog resources (`blueprints/<name>/`:
+blueprint.yml, main.tf, .env.schema); targets (`targets/<name>.yml`: provider, account, credential
+names) and deployments (`deployments/<name>.yml` at the org's level, `spaces/<path>/deployments/`
+for a space's: blueprint, target, inputs) in the organisation's `.anfs`; dependencies through
+outputs (`<deployment>.<output>`); cim's habits (state and run logs per deployment, a run lock, a
+saved plan applied as it is); pim builds nothing and publishes no images. Open: questions 1–5.
+
+The person's feedback (2026-12-22): an agency machine runs many organisations (a hundred), so
+anything keyed by a bare name on the machine collides: cim's `~/.config/cim/sites/<site>/`, and its
+state and data, the same.
+
+Proposed from it (Claude, not decided):
+- A rule for every tool: nothing on a machine is keyed by a bare name; a tool's config, state, data
+  and cache are `<tool>/<org>/<name>` (option C carried down to the folders). pim from the start
+  (`~/.local/state/pim/<org>/<deployment>/`); cim brought in line (its own item).
+- A cim site is an organisation's resource: its definition in the organisation's `.anfs`
+  (`sites/<name>/`, or a repo the organisation lists as a source), not loose in `~/.config`.
+- Credentials per target, never machine-wide: a target names its credentials; pim reads them for
+  that target from that organisation's vault when it runs; two organisations' `CLOUDFLARE_API_TOKEN`
+  never meet in one environment. A requirement on fnox and vsm, which wrap a command with one set of
+  names per machine today.
