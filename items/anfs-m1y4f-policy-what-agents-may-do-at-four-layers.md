@@ -3,10 +3,11 @@ type: item
 id: anfs-m1y4f
 title: "Policy: what agents may do, at four layers (kernel, machine, organisation, space), with tests"
 kind: plan
-state: draft
+state: dropped
 unit: agents
 after: [anfs-2l8z9]
 created: 2026-12-22
+closed: 2026-12-23
 generated: {by: claude-code, at: "2026-12-22T14:58:25+08:00"}
 ---
 
@@ -153,6 +154,10 @@ Docs: the Security page (`docs/architecture/security.md`) and the policy's refer
 so they were not written through it.
 
 ## Log
+
+### 2026-12-23
+
+- state: draft → dropped (claude-code)
 
 - 2026-12-22 (Claude): built on kernel branch m1y4f (c5048ce the policy, f128556 wsm's `policy:`,
   7035a1f the docs), not merged. `packages/anfs/tests/policy.bats`: 31 tests, all pass (the runtime

@@ -83,7 +83,6 @@ and 04. 01 only writes the log and reads it, in the format 02 ships as is.
 - [anfs-u8krt](../items/anfs-u8krt-dvm-0-1-devices-join-a-hub-for-named.md) plan, draft: dvm 0.1: devices join a hub for named spaces: invite, join, approve, with git and public keys only
 - [anfs-bk802](../items/anfs-bk802-psm-search-find-skills-with-their.md) plan, draft: psm search: find skills with their descriptions, repo facts and audits; and psm's ui plugin
 - [anfs-ccw7p](../items/anfs-ccw7p-evaluate-security-audit-skills-for-the.md) plan, draft: Evaluate: security-audit skills for the policy branch (anfs-m1y4f), psm vs the web
-- [anfs-m1y4f](../items/anfs-m1y4f-policy-what-agents-may-do-at-four-layers.md) plan, draft: Policy: what agents may do, at four layers (kernel, machine, organisation, space), with tests
 - [anfs-zu0n9](../items/anfs-zu0n9-policy-enforced-in-each-agent-harness.md) plan, draft: Policy enforced in each agent harness: anfsd applies the merged policy per harness
 - [anfs-0xhf](../items/anfs-0xhf-stack-go.md) plan, done: Log: agents/00-stack-go
 - [anfs-fg1v](../items/anfs-fg1v-events.md) plan, done: events: space ids, the log, `events ls`, and the report's events
@@ -108,4 +107,5 @@ and 04. 01 only writes the log and reads it, in the format 02 ships as is.
 - [anfs-t7toz](../items/anfs-t7toz-anfsd-s-report-sink-commits-with-chorus.md) bug, done: anfsd's report sink commits with Chorus-Item:, which dsm does not read: Dsm-Item:
 - [anfs-7ojcd](../items/anfs-7ojcd-runtime-follow-anfs-25m4x-org-name-keys.md) bug, done: runtime: follow anfs-25m4x (org/name keys, sources by label, anfs source update)
 - [anfs-vbp1v](../items/anfs-vbp1v-people-and-roles-as-records-in-a-source.md) plan, dropped: People and roles as records in a source, so who decided and who answered is first-class
+- [anfs-m1y4f](../items/anfs-m1y4f-policy-what-agents-may-do-at-four-layers.md) plan, dropped: Policy: what agents may do, at four layers (kernel, machine, organisation, space), with tests
 <!-- /dsm:items -->
