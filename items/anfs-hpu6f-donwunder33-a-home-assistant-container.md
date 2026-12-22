@@ -26,5 +26,26 @@ Known before it is built:
 - Its config (`/config`) is state to keep and back up: a pcm data volume.
 - Pairing with Apple Home is a one-time step on a phone (the HomeKit code the integration shows).
 
-**Needs the person:** which machine runs it: this Mac (likely no Apple Home discovery) or a Linux
-machine on the home network (which one).
+**Decided:** it runs on a Raspberry Pi 400 on the home network, with the devices (the person,
+2026-12-22).
+
+The person, 2026-12-22: some devices are from unknown vendors and should be on their own VLAN,
+apart from the trusted home network; trusted devices are on both.
+
+Claude's proposal (not decided):
+- mDNS is link-local multicast: it does not cross VLANs on its own.
+- The Pi sits on both networks (an 802.1Q tagged sub-interface per VLAN on its Ethernet, if the
+  switch can tag; or Ethernet on one and Wi-Fi on the other). Home Assistant, on host networking,
+  sees both: it controls the untrusted devices on theirs and advertises its HomeKit Bridge on the
+  trusted one, where the iPhones and the Apple home hub are. No mDNS reflector needed, and the
+  untrusted devices never reach the trusted network.
+- Firewall: the untrusted VLAN may reach only the Pi (and, if wanted, nothing on the internet); the
+  trusted network may reach the untrusted one.
+- A device that pairs with Apple Home directly (a HomeKit or Matter accessory) on the untrusted VLAN
+  needs the Apple hub to reach it: an mDNS reflector on the router plus a firewall rule, and Matter
+  across VLANs is fragile (IPv6 link-local). Simpler: such devices are paired to Home Assistant,
+  which bridges them to Apple Home.
+- Home Assistant's network settings choose which interfaces it uses for discovery.
+
+**Needs the person:** the router and switch (which models: can they tag VLANs and reflect mDNS?), and
+whether any untrusted device must pair with Apple Home directly.
