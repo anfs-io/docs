@@ -31,5 +31,6 @@ Related ideas: anfs-z8v5 (features from the reports, published by an agent), anf
 - [anfs-jkim](../items/anfs-jkim-anfs-io-brand-name-mark-palette-type-and.md) idea, draft: anfs.io: brand: name mark, palette, type and tone
 - [anfs-jvis](../items/anfs-jvis-anfs-io-privacy-respecting-site.md) idea, draft: anfs.io: privacy-respecting site analytics
 - [anfs-x7fl](../items/anfs-x7fl-anfs-io-light-and-dark-themes.md) idea, draft: anfs.io: light and dark themes
+- [anfs-w6knb](../items/anfs-w6knb-marketing-ideas-the-person-s-running.md) plan, draft: Marketing ideas: the person's running list (collected as found)
 - [anfs-h0i9](../items/anfs-h0i9-website-repo-its-planning-files-into.md) plan, done: website repo: its planning files into chorus
 <!-- /dsm:items -->
