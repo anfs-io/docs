@@ -297,6 +297,7 @@ None left: the draft's seven were answered on 2026-10-21 (decisions 8–14).
 - [anfs-t0r8s](../items/anfs-t0r8s-resource-addresses-once-and-for-all-the.md) idea, ready: Resource addresses once and for all: the organisation as the namespace, repos as storage
 - [anfs-unabz](../items/anfs-unabz-a-lock-of-what-a-machine-resolved-each.md) plan, ready: A lock of what a machine resolved: each source's commit, to reproduce or roll back a machine
 - [anfs-y7ii0](../items/anfs-y7ii0-shared-files-name-resources-in-full-org.md) plan, ready: Shared files name resources in full (<org>/<name>); bare names are for typing only
+- [anfs-z4sd7](../items/anfs-z4sd7-clean-up-the-organisations-anfs-repos.md) task, ready: Clean up the organisations' .anfs repos: old source lists, core/ and stack/ names, also:
 - [anfs-esol](../items/anfs-esol-pcm-s-own-suite.md) idea, draft: pcm's own suite
 - [anfs-wrz6](../items/anfs-wrz6-anfs-dev-s-git-hooks-out-of.md) idea, draft: anfs-dev's git hooks out of `~/.config`
 - [anfs-yvxl](../items/anfs-yvxl-anfs-config-list---all.md) idea, draft: `anfs config list --all`
