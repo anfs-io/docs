@@ -4,6 +4,7 @@ id: anfs-4s9vo
 title: "Scope containers and VMs to an organisation or space: one shared instance, or one instance per scope"
 kind: idea
 state: draft
+tags: [christmas-2026]
 created: 2026-12-23
 generated: {by: claude-code, at: "2026-12-23T02:27:12+08:00"}
 ---
