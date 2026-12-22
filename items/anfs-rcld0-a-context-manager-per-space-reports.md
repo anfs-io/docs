@@ -324,3 +324,34 @@ never calls cxm and reads CONTEXT.md as a document.
    anything in case an agent starts: at session start it reads a well-established set of
    documents and state, e.g. CONTEXT.md, the latest report, the repos' state, and the most
    recent active items (by date; e.g. the top five). Which set exactly is for the build.
+
+## Build (Claude, 2026-12-23): the deterministic half
+
+Merged into main, not pushed: kernel 1478958..badb01a (5 commits, rebased onto 1f4c5f1),
+events d2e9943. Nothing was run against the real spaces; no space has a `context:`; no agent.
+- rsm: `rsm activity [--since] [--until] [--repos]` (`--grant read`, `--json`): the space's
+  window with no entry and no reconcile, what cxm reads (the gatherer stays in rsm, decided).
+- dsm: the document type `context` (`context/`, dated, its fields cxm's, `[lint: untyped]`
+  there); FORMAT.md 2.9.1, 2.9.2, 2.9.4, 2.9.5 and 11.
+- wsm: `context:` in space.schema.yml (`x-anfs-owner: cxm`); columns.yml gains DUE and SCHEDULE.
+- cxm (`packages/cxm`, from `anfs tool new`, `meta: {rpc: true}`, depends anfs, dsm, rsm):
+  `list`, `show`, `path`, `validate`, `new`, `gather [--due] [-a] [-n]`, `render`, `summary
+  show|set`, `history`, `config`; `cxm help contexts`. The definition is the space's own
+  `context:` only (5 deferred: no cascade); the detectors one data file in the package
+  (`~/.local/lib/cxm/detectors.yml`). A record only when the digest of the facts changed (cxm's
+  own commits, records and CONTEXT.md, are not counted as activity, or nothing would ever be
+  unchanged); every run is `context.gathered` (`changed`); a written CONTEXT.md is
+  `context.rendered`. Kernel AGENTS.md "cxm: contexts"; events' REGISTRY "Contexts (core: cxm)".
+- Tests: cxm.bats 12 (temp HOME, rsm's and dsm's helpers, fixture repos), rsm 24 (activity
+  added), dsm docs.bats 9, wsm validate.bats 13: all pass. `anfs tool check cxm`: everything ok
+  but `columns` (it reads the installed columns.yml, which gains DUE and SCHEDULE with this merge:
+  green after `anfs source update`). Seen, not mine: registry.bats 40 and 41 (dsm counts' headers,
+  dsm counts' and tsm serve apply's summaries) and layering.bats 8 fail as on main.
+- Not built here: anfsd's runner for the schedule (anfs-qn379, proposed: anfsd runs a package's
+  declared scheduled command, `cxm gather --due -a --commit`); the session reads (decided in
+  anfs-1msga: `agents: hooks: start: {read: [CONTEXT.md, ...]}`, the chorus-split agent's runner;
+  cxm has no hook code); the agent (an agm definition waking on `context.gathered` with
+  `changed: true`, writing `cxm summary set`) and the `cxm` skill; the ui plugin.
+- For the start hook: CONTEXT.md is at `cxm path <space>` (beside space.yml in the source, linked
+  into the space); `cxm show --json` has the facts (`facts.store.recent`: the five newest open
+  items; `needs_person`; `activity.items`; `reports`: the latest of each entry).
