@@ -26,3 +26,31 @@ agent sections of space.yml (mcp:, and how skills reach each harness) as a contr
 new` asks each tool for its section (the space-sections contract). CLI first, then a ui page.
 Related: anfs-xt1ee (wsm new by directory), anfs-zu0n9 (harness enforcement), anfs-g5i69
 (OpenShell: runs in a box), anfs-rlvxb (which MCP servers a dispatched run gets).
+
+The person (2026-12-23), more: a huge gap. The agents package (rjayroach/agents) was the first
+thing that messaged between tools (a new skill installed: install it across harnesses; a new
+harness: install every skill), and has had no attention since. anfs needs an agents command, and
+a catalog kind for agents (what it stores to be worked out: perhaps which harnesses are available
+in an organisation or space). Creating a space (e.g. marketing) it would ask which agents run in
+it. Every space should have a coordinator, started automatically, listening on the bus (events,
+GlitchTip, Grafana) and handling things, instead of the person starting a session by hand.
+
+Claude's proposal (not decided):
+- Two catalog kinds. Harnesses: software (Claude Code, OpenCode, Codex, Pi), installed by
+  packages, each with an adapter (instructions, skills, MCP, hooks). Agents: roles (coordinator,
+  operations, a marketing writer, a reviewer), a definition each: role and instructions, harness
+  and model, skills and MCP servers, the events that wake it, its grants or levels, where it runs
+  (the host, or a box: anfs-g5i69). Organisations ship their own definitions.
+- A space declares its agents in space.yml (`agents:`; the coordinator by the organisation's
+  policy).
+- `agents ls` (definitions, scoped by directory), `agents harness ls`, `agents sync` (the agents
+  package's first behaviour, done properly), `agents check` (drift), `agents up|down|status
+  <space>` (a space's long-running agents), `agents attach <space>/coordinator` (the person joins
+  the running session).
+- Coordinators started by anfsd and kept running: the role, its lease, its wake events (`wsm
+  wait`) and anfsd's supervision exist; starting a space's declared agents does not.
+- `wsm new -i`: the agents contributor asks which agents run (the organisation's default, from
+  the catalog).
+Open: "harness" and "agent" as the names; a budget per agent or space (always-on agents spend
+tokens idle); whether auto-start waits for OpenShell (dispatch is paused on this Mac until the
+sandbox lands) or starts on the host first.
