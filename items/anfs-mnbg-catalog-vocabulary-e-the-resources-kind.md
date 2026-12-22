@@ -57,3 +57,7 @@ get.anfs.io (anfs-ernu, a Worker).
   (`pim-blueprints` if the name holds).
 - Cloudflare static sites on Workers with static assets, not Pages: where Cloudflare is going
   ("skate to where the puck is going"); get.anfs.io is a Worker already. No eval.
+
+**Decided:** the tool is `pim`, the Personal Infrastructure Manager; the skill `pim-blueprints`
+(the person, 2026-12-22). The first build: `pim` with `cloudflare-zone` and `static-site`, anfs's
+sites its first deployments (the person agreed; the Cloudflare API token is theirs to make).
