@@ -208,3 +208,5 @@ Claude (proposed, not decided):
 5. Cost is visible: agm's budgets per coordinator; `agm status` shows which spaces each covers.
 Open: must the root always have one (Claude: no; an organisation may run with none and read its
 inbox)? wsm's default changes from "claude hooks" to the organisation's policy.
+
+**Decided:** (the person, 2026-12-23) coordinators per space, points 1 to 5 as proposed above; the root need not have one: an organisation may set none everywhere. Built after agm merges and its live proof.
