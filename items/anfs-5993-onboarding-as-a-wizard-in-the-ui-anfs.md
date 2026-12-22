@@ -85,3 +85,13 @@ the apply is the terminal's own command.
 ### 2026-12-17
 
 **Decided:** one source, two renderings (the person: "the wizard mirrors the onboarding and gets its text from package.yml and all that. A wizard in the UI is the same experience, text-wise and field-wise, as on the terminal."). The terminal's prompts (`-i`) and the ui's forms render the same declared fields, their labels, help, defaults, choices and validation, from the package's or tool's declaration (`package.yml`, the command's `cli_*` declarations through `__describe`); the ui has no text of its own for a field, and a wording fixed once is fixed in both. This is units/setup.md's "the dashboard's forms are a command's declarations" made a rule for every form, onboarding's included.
+
+**Decided:** (the person, 2026-12-23)
+1. Next: bring every organisation up to the minimum spec (its default space with its docs store
+   and everything else the spec asks), and run onboarding through the ui.
+2. The wizard asks what the organisation is about (and a space what it is for), and stores the
+   answer in the docs store, not in organization.yml (free-form text does not belong there).
+3. Every space, the default space and each sub-space, has one metadata file of a specific type in
+   its docs store holding it.
+Claude's note: that file is the "context" of anfs-3cypa, which a space's feed reads and the
+periodic report keeps current; one file, two uses. Its name and format are to be designed.
