@@ -41,3 +41,19 @@ zone that www, docs and get share) and `static-site` (once per site, takes the z
 The first case: anfs's own sites on Cloudflare: anfs.io (the marketing site) and docs.anfs.io
 (Starlight, anfs-9s6kb): two builds, two deployments of one `static-site` blueprint; then
 get.anfs.io (anfs-ernu, a Worker).
+
+**Decided:** (the person, 2026-12-22)
+- The tool is named for what it manages, not for its manifest: it manages the infrastructure it
+  provisions, as pcm manages containers from compose files and wsm manages spaces from space.yml.
+  The blueprint is its data. Not `bpm`. Its name: an infrastructure manager; `pim`, Personal
+  Infrastructure Manager, is the working candidate (the person: "just spitballing"). `pim` was the
+  old image builder's name before pmm took it over (units/machine-images); the name is free. Beside
+  cim (cloud-infrastructure-manager, which builds the cluster) the two read as a pair: cim builds
+  it, pim provisions into it. Open: the name, finally.
+- Blueprints are our own thin compositions of the official providers; a published module only
+  inside one, where it carries real weight; a collection of small blueprints that depend on each
+  other (`cloudflare-zone`, `static-site`), not one that does everything.
+- A skill for writing blueprints, as `pcm-containers` and `pmm-images` are for theirs: `<tool>-blueprints`
+  (`pim-blueprints` if the name holds).
+- Cloudflare static sites on Workers with static assets, not Pages: where Cloudflare is going
+  ("skate to where the puck is going"); get.anfs.io is a Worker already. No eval.

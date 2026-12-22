@@ -28,3 +28,4 @@ From the audit (all checked: no unpushed or uncommitted work unless said):
   is made a repo and pushed.
 - Links broken since before the cut (old `anfs-*-manager` names, `~/.local/lib.orig`, tsm under
   extensions): removed.
+- `~/.config/pim` (builds.d, installs.d): the old image builder's, before pmm; delete.
