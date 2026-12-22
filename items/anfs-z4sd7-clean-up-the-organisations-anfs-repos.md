@@ -39,3 +39,50 @@ anfs-anre3 then merges and pushes these branches after the cut.
 
 **Decided:** for this change, writing in cnfs-io's and rws-io's `.anfs` is allowed (the person,
 2026-12-22, as in anfs-anre3).
+
+## Prepared
+
+Branch `z4sd7` in each, worktrees `~/work/z4sd7-<label>`, not pushed or merged. Each got `README.md`,
+`AGENTS.md` (placeholders) and `organization.yml` (`sources: {anfs: {origin: .anfs}}`).
+
+### lgat (lgat-io/.anfs) 42f385b
+
+- `stack/{solana,txtx,surfpool}` to `anfs/...` (machine.yml, 20-lgat.sh, surfpool README); twenty's
+  `x-pcm.depends_on` `postgres`/`valkey` to `anfs/postgres`, `anfs/valkey`.
+- machine.yml's volume `${ANFS_SOURCES_HOME}/lgat` to `.../lgat/anfs` (the new checkout place);
+  20-lgat.sh now `anfs organization add lgat /src/lgat` (a local path as an organisation's origin:
+  untested, the design only says origin is a GitHub organisation).
+- Removed the three commented `#depends:` lines in spaces (the key is gone since wsm 0.17).
+- Reported, not deleted: `spaces/orig` (clones maxcole/lgat; its comment says `spikes/orig`, and
+  the other spaces' comments name paths that no longer match their folders).
+
+### cnfs (cnfs-io/.anfs) 22c6871
+
+- `stack/{chorus,ux-design,ruby-ui}` to `anfs/...` in three space.yml; `cnfs/cnfs-audit` to
+  `./cnfs-audit`; rails `depends: [ruby]` to `anfs/ruby`; `stack/postgres` in `cnfs.bats` (a stub's
+  data).
+- Reported, not deleted: `spaces/orig` (clones cnfs-io/gems and cli-gems).
+
+### rws (rws-io/.anfs) fea348f
+
+- Removed `packages/anfs/.../user.yml`: **Decided:** removed, not converted. The file only listed rws
+  itself (which the machine already has, or the package would not be here) and anfs-dev inactive; the
+  machine's `organizations.yml` is written only by the commands, so a package must not ship one.
+- space.yml: `stores.also` and `guard.also` (`also: [rws]`) replaced by `{source: rws, path: anfs}`.
+- backplane stack: `stack/<n>` to `anfs/<n>`, `rws/<n>` to `./<n>`, `core/ui` to `anfs/ui`
+  (comment); anfs.env comment `core/anfs` to `anfs/anfs`; tmuxinator `chorus` to `anfs/chorus`.
+- Reported, not changed: tmuxinator `depends: [pcs, pim]` name no package in any source (they are
+  directories of the infra repo): dangling, still bare.
+
+### roteoh (maxcole/.anfs) da0d340
+
+- Nothing to rewrite. `organization.yml` has `name: roteoh`.
+
+### Validation
+
+`yq` parses every touched YAML. `cnfs.bats` (temp HOME, PCM_* unset): 108 ok, all skipped
+("anfs's libraries are not installed"), so it proves nothing here. Only after the cut: wsm install
+of the `./<name>` skills and the `{source: rws}` entry, ppm of `./anfs ./git ./ssh` and `anfs/<n>`,
+pcm of twenty's `anfs/postgres`, the lgat-solana provision script. **Needs the person:** whether
+`./<name>` is accepted in space.yml `skills:` (it reads like the older `repo: ./skills` form) and
+in a stack's `packages:`.
