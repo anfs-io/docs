@@ -141,3 +141,5 @@ sources:
    not interpolate the environment in a rule). Per route, as open question 3 above asks?
 5. On Debian, does a container reach anfsd's loopback receiver at `host.containers.internal`
    (pasta)? Checked on macOS only.
+
+**Decided:** (the person, 2026-12-22) Open 5 (can a container reach anfsd's loopback receiver at `host.containers.internal` on Debian) is tested in a pmm Debian 13 VM, not on node2: the same VM test bed as anfs-g3v89's remote implode.
