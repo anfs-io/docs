@@ -54,3 +54,8 @@ Claude's proposal (not decided):
 Open: "harness" and "agent" as the names; a budget per agent or space (always-on agents spend
 tokens idle); whether auto-start waits for OpenShell (dispatch is paused on this Mac until the
 sandbox lands) or starts on the host first.
+
+**Decided:** (the person, 2026-12-23)
+1. "Harness" (the software) and "agent" (a role run on a harness) are the names.
+2. A budget per agent or space is supported, optional (not required to be set).
+3. Auto-starting agents does not wait for OpenShell; OpenShell stays a separate piece of work (anfs-g5i69).
