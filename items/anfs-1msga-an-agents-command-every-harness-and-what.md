@@ -75,3 +75,18 @@ whether it joins `anfs agent` (`anfs agent harness ls`, `anfs agent up <space>`)
 second tool named `agents`.
 Related: units/chorus.md (decisions 12, 16, 18; plans 03, 05), anfs-hgiui, anfs-604g
 (coordinator), anfs-81u2 (the base and the chorus stack: what is left).
+
+**Decided:** (the person, 2026-12-23)
+1. Harness management is core: a new tool `agm` (the agent manager), superseding units/chorus.md's
+   decision 12 and plans 03 and 05 (the harness layer; the coordinator, the inbox and approvals
+   move to agm).
+2. `anfs agent`'s run commands make room for it: folded into agm (`agm run ls|show|logs|stop`,
+   `agm rules`, `agm pause|resume`).
+3. Two things: agents are a catalog kind (definitions, in a source, declared by spaces);
+   harnesses are packages (installed by ppm) that fulfil a contract (an adapter agm uses), shown
+   by agm as a view, not a second catalog.
+4. "chorus" is reserved for future use.
+5. The workflow (the guard, skip, the reports and their timer, the skill, the trailer method) is
+   revisited once agm lands: anfs-1cmao; it may well spread into existing tools and
+   configurable policies.
+6. Build it now: the CLI, then a ui plugin over RPC, and the SDK re-exported.
