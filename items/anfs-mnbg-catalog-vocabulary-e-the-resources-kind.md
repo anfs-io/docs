@@ -85,3 +85,30 @@ Proposed from it (Claude, not decided):
   that target from that organisation's vault when it runs; two organisations' `CLOUDFLARE_API_TOKEN`
   never meet in one environment. A requirement on fnox and vsm, which wrap a command with one set of
   names per machine today.
+
+**Decided:** the layout (the person, 2026-12-22):
+1. Blueprints are catalog resources, as containers are (`blueprints/<name>/`); any source can ship
+   them; the common ones are anfs/extensions'.
+2. A blueprint is `blueprint.yml` (what it is, the provider it needs, what it provides) and its
+   `.tf`: no `.env.schema`. Its inputs are OpenTofu `variable` blocks (types, defaults, validation
+   already); credentials are the target's, not the blueprint's.
+3. Blueprints are per provider, named for both (`cloudflare-zone`, `cloudflare-static-site`, later
+   `digitalocean-static-site`; the catalog flat), with a contract per kind: `provides: static-site`,
+   and every blueprint that provides it takes the same inputs (`hostname`, `assets`) and gives the
+   same outputs (`url`); moving a site between providers changes one line of its deployment. No
+   provider-neutral blueprints (the lowest common denominator).
+4. Targets are an organisation's accounts: `targets/<name>.yml` in its `.anfs` (provider, account,
+   credential names).
+5. Deployments live in a repository of the space that owns them (a department's own repo; with no
+   delegated space, a repo of the organisation's default space): a blueprint that is generally
+   available, a target the organisation has, and the values for this one. Address
+   `<org>/<space path>/<name>`; pim finds them through the space's repositories (wsm).
+6. Dependencies as Terraform's: a deployment's outputs are another's inputs; each deployment has
+   its own state, so pim wires them (as Terragrunt's `dependency` blocks) and applies in order.
+7. `pim plan` saves a plan, `pim apply` applies that plan, as OpenTofu does; state and run logs per
+   deployment under `~/.local/state/pim/<org>/...`, a run lock.
+8. pim builds no artifacts and publishes no images; the old model's provider programs are dropped
+   (revisited for VMs).
+
+Open: the rule for every tool (nothing keyed by a bare name: cim brought in line) and credentials
+per target from the organisation's vault, never machine-wide (fnox and vsm's part).
