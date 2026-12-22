@@ -57,3 +57,15 @@ shipped, internally). Development mode until then.
    the trusted core; or shrink the kernel to the core and move the rest to userland?
 2. The core under its own Unix user: real on Debian; awkward with macOS and Homebrew's one user.
 3. Package install hooks sandboxed by default before any third-party source is allowed?
+
+## For the website, once it holds (the person, 2026-12-22)
+
+After the security work is done, and only if it turns out sound: a marketing page on anfs.io,
+"Why anfs is secure", and why it makes multi-agent work safer. The story: getting skills and
+packages is easy (anfs wraps the skills search, `npx skills`, and sources), and what they run is
+enforced by what they are: untrusted code in a sandbox (a container, a VM for the untrusted), the
+trusted core deciding what crosses in (one organisation's folder, one target's credentials),
+policy layered machine, organisation, space, approvals in the person's inbox. Claims only what is
+true and tested at the time (the docs' rule); a review of the page against the code before it
+ships. Belongs with the website's pages (anfs-9s6kb) and the Security page in core/docs
+(anfs-m1y4f).
