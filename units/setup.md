@@ -132,8 +132,10 @@ chorus stack").
 - [anfs-pkhqf](../items/anfs-pkhqf-evaluate-what-anfs-s-install-assumes-and.md) idea, draft: Evaluate: what anfs's install assumes, and how careful installers check first (preflight)
 - [anfs-vlxf0](../items/anfs-vlxf0-evaluate-what-anfs-is-before-it-is.md) idea, draft: Evaluate: what anfs is before it is packaged: the product, machine management, and content
 - [anfs-4tfzx](../items/anfs-4tfzx-a-core-forge-tool-one-interface-over.md) plan, draft: A core forge tool: one interface over GitHub and GitLab, app tokens through a git credential helper
+- [anfs-d95zx](../items/anfs-d95zx-clean-install-on-node2-the-throwaway.md) plan, draft: Clean install on node2 (the throwaway) through its own agent: implode, install, prove
 - [anfs-g3v89](../items/anfs-g3v89-anfs-implode-and-reinstall-from-a-remote.md) plan, draft: anfs implode and reinstall from a remote agent, without losing the agent doing it
 - [anfs-uay60](../items/anfs-uay60-milestone-organisations-as-code-anfs.md) plan, draft: Milestone: organisations as code: .anfs records, delegation, references, work across organisations
+- [anfs-z16l3](../items/anfs-z16l3-clean-install-on-sg-main-the-backplane.md) plan, draft: Clean install on sg-main (the backplane, RPi 500, remote): the same, once node2 is proven
 - [anfs-dkhj](../items/anfs-dkhj-interactive.md) plan, done: `-i, --interactive` on every command
 - [anfs-1ha4](../items/anfs-1ha4-git-account.md) plan, done: `git account` and `ssh-key`: the first onboarding step as commands
 - [anfs-eysi](../items/anfs-eysi-revisit.md) plan, done: onboarding, revisited
