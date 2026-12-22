@@ -327,7 +327,7 @@ never calls cxm and reads CONTEXT.md as a document.
 
 ## Build (Claude, 2026-12-23): the deterministic half
 
-Merged into main, not pushed: kernel 1478958..badb01a (5 commits, rebased onto 1f4c5f1),
+Merged into main, not pushed: kernel 647486d..badb01a (5 commits, on 1f4c5f1),
 events d2e9943. Nothing was run against the real spaces; no space has a `context:`; no agent.
 - rsm: `rsm activity [--since] [--until] [--repos]` (`--grant read`, `--json`): the space's
   window with no entry and no reconcile, what cxm reads (the gatherer stays in rsm, decided).
