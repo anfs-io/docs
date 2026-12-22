@@ -29,3 +29,16 @@ To design when it is taken up:
 
 **Decided:** (the person, 2026-12-22) after the current work (the audits, the skills); then a
 refactor.
+
+## The ui plugin (the person, 2026-12-22)
+
+**Decided:** organising spaces is done end to end in the ui, the person testing it there; the ui
+delegates to the CLI (wsm), which does the work.
+- On the organisation's spaces page: the spaces as a tree; drag a space onto another to move it
+  (`wsm move`, anfs-hsgz6), with a preview of what changes (paths, links, repositories, the
+  space.yml entries) and a confirm; New space (a form: name, parent, description; `wsm new` or
+  its equivalent), into the tree where it is made.
+- Each action a job over RPC, its progress shown; the CLI's errors shown as they are.
+- First the CLI: `wsm move` and creating a space, tested; then the plugin on top.
+- The pattern, for most end-user features from now on: the command first, then its ui, the person
+  the end-to-end tester (anfs space AGENTS.md).
