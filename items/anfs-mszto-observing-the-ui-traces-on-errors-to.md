@@ -44,3 +44,5 @@ and deploy. The motivating case for the loop.
 1. Where the ui sends: the lab's stack, or a local one on each machine?
 2. GlitchTip with the lab's stack, or beside the ui?
 3. Thresholds for "slow" per route.
+
+**Decided:** (the person, 2026-12-22) open question 1: the ui sends to a telemetry stack on this machine (pcm's `telemetry` and `glitchtip` containers, local), not the lab's.
