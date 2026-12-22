@@ -4,6 +4,7 @@ id: anfs-euh1y
 title: "A skills workbench: skills derived from others record their upstream; psm shows when it moved"
 kind: idea
 state: draft
+tags: [christmas-2026]
 created: 2026-12-23
 generated: {by: claude-code, at: "2026-12-23T05:04:57+08:00"}
 ---
