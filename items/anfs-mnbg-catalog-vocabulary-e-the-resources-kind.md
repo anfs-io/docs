@@ -129,3 +129,21 @@ per target from the organisation's vault, never machine-wide (fnox and vsm's par
   deployments name them, and they get layering and "defined twice is refused". Deployments are not:
   they live in a space's repositories (not sources), found through the spaces (wsm), addressed
   `<org>/<space path>/<name>`. The person: wary of overloading the catalog for findability alone.
+
+**Decided:** (the person, 2026-12-22)
+- `blueprints/` is flat; a blueprint declares what finds it, in `blueprint.yml`: `provider:`
+  (cloudflare), `provides:` (static-site, the contract), `categories:` (as package.yml's), with the
+  `description:`. The list standard's filters do the rest: `pim blueprint list --provider=cloudflare`,
+  `--provides=static-site`, `--source=<org>/<source>` (which repo, so which team, owns it). As the
+  Terraform Registry's address keeps the provider a part of its own
+  (`terraform-aws-modules/vpc/aws`, `hashicorp/consul/aws` and `/azurerm`), not a folder.
+- Machine identity: `machine.yml` holds `machine: {id: <generated once at install>, name: <the
+  tailnet name>}`; everything that leaves the machine (the bus, events' `host` attribute, telemetry,
+  collected logs) carries the id, the name beside it; what collects keys by the id and shows the
+  name. The same split as spaces' (anfs-hsgz6): names for people, ids as plumbing.
+- anfs is one user per machine (Homebrew's prefix is one user's): a stated convention, and said in
+  the docs for newcomers (the architecture overview, installing; anfs-6j6jt).
+
+Checkpoint for the first build: pim does Terragrunt's part (ordering by dependencies, outputs into
+inputs, placeholders for planning) itself, from our YAML; Terragrunt is not used. If the first build
+re-implements too much of it, reconsider.
