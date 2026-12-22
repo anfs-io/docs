@@ -309,3 +309,9 @@ Recommendations are not in it (deferred).
    like the coordinator, and the detectors as data that packages extend
    (`~/.config/cxm/detectors.d/`)?
 6. The first spaces with an agent named: anfs, and lgat/tech for the Solana case?
+
+**Decided:** (the person, 2026-12-23, the design's question 1) the activity gatherer stays in rsm,
+and cxm uses it; dsm is the document store manager (storing, retrieving, linting) and does not
+learn what happened lately. Claude's note (proposed, not confirmed by the person): the code depends one way only,
+cxm → rsm (cxm calls rsm's command, e.g. an activity read with --json, never its internals); rsm
+never calls cxm and reads CONTEXT.md as a document.
