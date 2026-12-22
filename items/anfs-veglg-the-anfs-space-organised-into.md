@@ -42,3 +42,5 @@ delegates to the CLI (wsm), which does the work.
 - First the CLI: `wsm move` and creating a space, tested; then the plugin on top.
 - The pattern, for most end-user features from now on: the command first, then its ui, the person
   the end-to-end tester (anfs space AGENTS.md).
+
+The person (2026-12-23): anfs should get a technical space, beside its separate marketing space (anfs-r569a).

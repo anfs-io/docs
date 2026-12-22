@@ -36,3 +36,19 @@ Open: the default when the wizard creates a sub-space; how a sub-space using its
 addressed in the ui; repo naming on GitHub (e.g. `<org>/<space>-docs`).
 Related: anfs-5993 (minimum spec, the wizard), anfs-ky0g6 (the org-first ui), anfs-0km6l
 (epics), anfs-veglg (organising spaces), anfs-3cypa (a space's context file lives in its store).
+
+**Decided:** (the person, 2026-12-23)
+1. Whether a new sub-space gets its own docs store or uses its parent's is policy per
+   organisation: configuration, in space.yml, which dsm reads; so dsm (and the ui) know when a
+   space's store is the one above it, and the links stay as they are.
+2. The ui's paths are `/<org>/<space>/<resource>`, with a sub-resource after it when needed: e.g.
+   LGAT's technical space's containers at `/lgat/technical/containers`, anfs's technical space's
+   documents at `/anfs/technical/docs` (the resource's name to be settled: docs or documents);
+   the default space's at `/<org>/<resource>`.
+3. anfs gets a technical space (it already has a separate marketing one): anfs-veglg.
+Claude's note: `/<org>/<space>/` without the `/spaces/` segment (anfs-ky0g6 chose
+`/<org>/spaces/<path>`) means a space's name must never be a resource's name, at every level
+(`/anfs/items` the default space's items, `/anfs/technical` a space), and a nested path
+(`/roteoh/clients/acme/items`) is read segment by segment until one is a resource. The
+reserved-names file (distro/lib/anfs/reserved-names) already holds such names; space creation
+would refuse them.
