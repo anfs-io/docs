@@ -19,3 +19,4 @@ Open: where the model runs (this Mac, a pcm container, a node on the tailnet); t
 microphone needs a secure context (the tailnet's https serves it); audio kept or discarded after
 transcription (discarded by default).
 Related: anfs-5993 (the wizard), anfs-aa3l4.
+The model research: anfs-cpklj (Parakeet v3 on Sapphire beside oMLX, in a pcm container, a hosted fallback).
