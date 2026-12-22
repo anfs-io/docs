@@ -81,6 +81,7 @@ and 04. 01 only writes the log and reads it, in the format 02 ships as is.
 - [anfs-6kaf3](../items/anfs-6kaf3-evaluate-jumpcloud-vs-dvm-the-device.md) idea, draft: Evaluate: JumpCloud vs dvm, the device manager (lift, gaps): what fits a small git-backed toolkit
 - [anfs-pz4sy](../items/anfs-pz4sy-integration-tiers-a-person-and-a-device.md) idea, draft: Integration tiers: a person and a device into an anfs organisation, from portal guest to operator
 - [anfs-u8krt](../items/anfs-u8krt-dvm-0-1-devices-join-a-hub-for-named.md) plan, draft: dvm 0.1: devices join a hub for named spaces: invite, join, approve, with git and public keys only
+- [anfs-bk802](../items/anfs-bk802-psm-search-find-skills-with-their.md) plan, draft: psm search: find skills with their descriptions, repo facts and audits; and psm's ui plugin
 - [anfs-ccw7p](../items/anfs-ccw7p-evaluate-security-audit-skills-for-the.md) plan, draft: Evaluate: security-audit skills for the policy branch (anfs-m1y4f), psm vs the web
 - [anfs-m1y4f](../items/anfs-m1y4f-policy-what-agents-may-do-at-four-layers.md) plan, draft: Policy: what agents may do, at four layers (kernel, machine, organisation, space), with tests
 - [anfs-zu0n9](../items/anfs-zu0n9-policy-enforced-in-each-agent-harness.md) plan, draft: Policy enforced in each agent harness: anfsd applies the merged policy per harness
