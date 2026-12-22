@@ -35,4 +35,5 @@ The first item's **Needs the person** questions.
 - [anfs-1fws](../items/anfs-1fws-a-design-workflow-for-anfs-tools-handoff.md) idea, ready: A design workflow for ANFS: tools, handoff and chorus
 - [anfs-kc4b](../items/anfs-kc4b-penpot-as-a-pcm-container-stack.md) plan, ready: Penpot as a pcm container (stack/containers/penpot), on Sapphire over the tailnet
 - [anfs-0cdi](../items/anfs-0cdi-answering-an-item-s-questions-from-the.md) idea, draft: Answering an item's questions from the ui (and seeing mockups)
+- [anfs-ca45b](../items/anfs-ca45b-security-architecture-a-small-trusted.md) plan, draft: Security architecture: a small trusted core (ring 0) and userland, enforced by process boundaries
 <!-- /dsm:items -->
