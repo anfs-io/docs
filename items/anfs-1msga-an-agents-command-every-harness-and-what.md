@@ -59,3 +59,19 @@ sandbox lands) or starts on the host first.
 1. "Harness" (the software) and "agent" (a role run on a harness) are the names.
 2. A budget per agent or space is supported, optional (not required to be set).
 3. Auto-starting agents does not wait for OpenShell; OpenShell stays a separate piece of work (anfs-g5i69).
+
+Correction (Claude, 2026-12-23): not a blind spot. units/chorus.md designed it on 2026-12-15:
+decision 12 (chorus wraps the harnesses, owns their hooks, instructions and status line, sees every
+session; the drop-ins of units/harnesses.md), plan 03-harness-layer and 05-agent-tooling (the
+coordinator, the inbox and approvals), deferred to the end of the roadmap and not built. Since
+anfs-hgiui (2026-12-20) dispatch's capability is core: `anfs agent` (runs, rules, show, logs,
+stop, pause, resume) with budgets already (bus status: "0.00 of 5.00 USD spent in 24 h"); on this
+Mac dispatch is paused by hand since 2026-12-16 (`anfs agent resume` is the person's). The
+coordinator exists in part (the role, its lease, `wsm wait`, the hook naming the coordinator);
+starting it does not.
+Open for the person: harness management in core (this item, the person's ask today: an agents
+command in anfs, a catalog kind) superseding chorus's decision 12, or in chorus as designed; and
+whether it joins `anfs agent` (`anfs agent harness ls`, `anfs agent up <space>`) rather than a
+second tool named `agents`.
+Related: units/chorus.md (decisions 12, 16, 18; plans 03, 05), anfs-hgiui, anfs-604g
+(coordinator), anfs-81u2 (the base and the chorus stack: what is left).
