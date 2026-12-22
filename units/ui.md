@@ -35,7 +35,7 @@ reached on localhost and the tailnet only; never outside-facing. Its conventions
 - [anfs-x3638](../items/anfs-x3638-settings-in-the-ui-and-automatic-updates.md) plan, draft: Settings in the ui, and automatic updates of anfs core: a check, a note, Install now or tonight
 - [anfs-87kfs](../items/anfs-87kfs-minitest-everywhere-convert-the-ui-s-and.md) task, draft: Minitest everywhere: convert the ui's and its plugins' RSpec suites, and remove RSpec
 - [anfs-l2j0l](../items/anfs-l2j0l-evaluate-the-ui-s-test-suites-before.md) idea, draft: Evaluate: the ui's test suites before Minitest and the Ruby SDK: what to keep, drop and rewrite
-- [anfs-iwot6](../items/anfs-iwot6-deferred-the-ui-reads-a-snapshot-of-dsm.md) idea, draft: Deferred: the ui reads a snapshot of dsm's index directly (Sequel), if scoped reads are not enough
+- [anfs-iwot6](../items/anfs-iwot6-deferred-the-ui-reads-a-snapshot-of-dsm.md) idea, draft: Deferred: read replicas of dsm's index: one writer per store's host, read-only copies for readers
 - [anfs-1kqgu](../items/anfs-1kqgu-core-ui-s-kinds-row-actions-to-the-roda.md) task, done: core ui's kinds' row actions to the Roda conventions: the verb on the resource, the CSRF token
 - [anfs-1nui0](../items/anfs-1nui0-chorus-ui-item-pages-404-for-5-character.md) bug, done: chorus UI: item pages 404 for 5-character ids (the id route allows 4 only)
 - [anfs-37q5x](../items/anfs-37q5x-anfs-ui-and-the-tenant-console.md) idea, done: anfs-ui and the tenant console: OpenTelemetry to pcm's telemetry stack (evaluation)
