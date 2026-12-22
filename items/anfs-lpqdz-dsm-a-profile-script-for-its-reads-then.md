@@ -3,9 +3,10 @@ type: item
 id: anfs-lpqdz
 title: "dsm: a profile script for its reads, then dsm list's JSON made by SQLite (json_object), not bash"
 kind: plan
-state: ready
+state: done
 unit: chorus
 created: 2026-12-22
+closed: 2026-12-22
 generated: {by: claude-code, at: "2026-12-22T09:02:44+08:00"}
 ---
 
@@ -97,3 +98,9 @@ reads are not slow for their JSON (format 4-160 ms): show reads the files and gi
 log` over the repos, the documents, refs: 3.4 s), questions loads every item from the files (0.55
 s), notice list spends 1.85 s in the store finder (`_nt_tree`: `anfs src ls`, `wsm repo list`,
 uncached): those want the index and the stores' cache, not SQLite's JSON.
+
+## Log
+
+### 2026-12-22
+
+- state: ready → done (claude-code)
