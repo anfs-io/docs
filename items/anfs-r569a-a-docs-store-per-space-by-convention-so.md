@@ -86,3 +86,5 @@ plugin has no organisation pages; its 11 tests pass against this ui).
 - Not done: the rail stays the organisation's (its root space's) inside a sub-space; Admin's
   attention lines keep `/admin/items/<id>?repo=`; a space's row actions still post to
   `/admin/spaces/<id>/<verb>`.
+
+**Decided:** (the person, 2026-12-23) no `?repo=` at all, not even as an override (only moving forward): links inside items and notes may keep it; the ui and dsm do not.
