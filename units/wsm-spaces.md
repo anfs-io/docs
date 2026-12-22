@@ -245,6 +245,7 @@ None left: the draft's four were answered on 2026-10-21 (decisions 13–17).
 - [anfs-jj5e3](../items/anfs-jj5e3-cnfs-s-space-yml-files-are-still-two.md) task, draft: cnfs runs wsm migrate: its space.yml files are two YAML documents and the old shape
 - [anfs-yn1ip](../items/anfs-yn1ip-anfs-src-new-source-templates-and-a.md) plan, draft: anfs src new: source templates and a wizard that sets up a whole organisation (spaces, repos)
 - [anfs-582d5](../items/anfs-582d5-keep-in-view-wsm-moves-a-space-on-disk.md) idea, draft: Keep in view: wsm moves a space on disk and tells others (Claude Code's per-folder state follows)
+- [anfs-vib02](../items/anfs-vib02-donwunder33-its-space-and-docs-store-wsm.md) task, draft: donwunder33: its space and docs store (wsm new, a docs repo, dsm), after organization new
 - [anfs-lkuz](../items/anfs-lkuz-spaces.md) plan, done: Spaces by `space.yml`, path ids, no tracker, one root
 - [anfs-g662](../items/anfs-g662-repo-lib.md) plan, done: `lib/anfs/repo.sh`: one clone at one path, for `anfs src` and `wsm repo`
 - [anfs-w4gw](../items/anfs-w4gw-skills-and-links.md) plan, done: `lib/anfs/skill.sh`, `wsm skill`, and `skills:` and `links:` in `space.yml`

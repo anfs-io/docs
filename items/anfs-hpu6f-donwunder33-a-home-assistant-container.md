@@ -47,5 +47,9 @@ Claude's proposal (not decided):
   which bridges them to Apple Home.
 - Home Assistant's network settings choose which interfaces it uses for discovery.
 
-**Needs the person:** the router and switch (which models: can they tag VLANs and reflect mDNS?), and
-whether any untrusted device must pair with Apple Home directly.
+**Decided:** the network is UniFi; the Pi goes on a switch port carrying tagged VLANs, so it sits on
+both the trusted and the untrusted network (the person, 2026-12-22). UniFi also has an mDNS
+reflector and per-VLAN firewall rules, if a device ever must pair with Apple Home directly.
+
+**Needs the person:** whether any untrusted device must pair with Apple Home directly (else all pair
+to Home Assistant).
