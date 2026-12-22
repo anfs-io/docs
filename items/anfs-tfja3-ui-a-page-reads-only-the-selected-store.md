@@ -80,3 +80,6 @@ summary of those sources (anfs-z4d1u; the person, 2026-12-22).
 | `/` (Home) | 12.9, 13.0, 13.3 | 5.6, 5.6, 6.5 |
 
 (On a quieter machine the first row was 12.5-13.2 before and 5.5-5.9 after.) The ui's reads now, for `/items`: `dsm.store.list`, `wsm.repo.list`, `dsm.counts`, `dsm.list` (was 9 dsm/wsm calls). What a cold page still waits on, none of it dsm's counts: `wsm.repo.list` (1.3 s), `dsm.show` for an item's page (6 s: it reads the files, not the index), `anfs.version` twice (0.8 s each), and `pmm.image.list`, `psm.list` and the rest of the kinds' lists that the ui's first request starts. Warm pages are 20-200 ms either way.
+
+**Decided:** the "Waiting on you" and "Questions" inbox pages cover the same organisations as the
+rail: those with `ui: true` (the person, 2026-12-22).

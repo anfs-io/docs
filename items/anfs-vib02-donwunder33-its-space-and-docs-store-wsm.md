@@ -24,3 +24,6 @@ The person, 2026-12-22: donwunder33 needs a docs store to keep its items (anfs-h
 
 Check first whether one command starts a docs store end to end (wsm, dsm); if none does, that is a
 gap to file: starting a store should be one command, like `anfs organization new`.
+
+Folded into anfs-fdmwe (2026-12-22): dsm and wsm create the space and the docs store in reply to
+`organization.created`. Done when anfs-fdmwe is.

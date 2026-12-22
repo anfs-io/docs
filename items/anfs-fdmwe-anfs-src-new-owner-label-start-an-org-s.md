@@ -44,3 +44,27 @@ placeholder content for now (the person, 2026-12-22).
 
 **Decided:** it is `anfs organization new <label> [<origin>]`, not `anfs src new` (anfs-25m4x's final
 shape, the person, 2026-12-22); it writes `organization.yml`, not `sources.yml`.
+
+## Starting an organisation end to end (the person and Claude, 2026-12-22)
+
+**Decided:** `anfs organization new` starts an organisation; `add` only joins one that exists and
+creates nothing (the person, 2026-12-22).
+
+Proposed by Claude (the person agreed with the shape; the layering below is Claude's reading):
+1. `anfs organization new <name> [<origin>]` does anfs's part (the `.anfs` checkout with
+   `organization.yml`, a placeholder README and `AGENTS.md`; the entry in `organizations.yml`), then
+   announces `organization.created` (name, origin, path) through kernel's callbacks, the mechanism
+   ppm's `package.installed` uses.
+2. Each tool reacts with its own part: wsm creates the organisation's root space; dsm creates its docs
+   store (a `docs` repo, `.anfs/store.yml`, its id, a first unit), named as the space's docs store
+   (anfs-vib02 folds in here). A docs store is dsm's and exists without chorus.
+3. chorus, when installed (extensions), reacts too: it puts the new space under its governance, from
+   what wsm and dsm made. It orchestrates agents' work; it does not own the store. Kernel names
+   neither.
+4. One summary of what was made, ending with what cannot be done yet: creating the GitHub repos
+   (`<org>/.anfs`, `<org>/docs`), the person's step, shown as links; the GitHub App (anfs-bjxsp) can
+   take it over later.
+5. The ui: a "New organization" form calls `organization.new` through the SDK as a job, streaming
+   each tool's output, ending with the summary and the links: the end-to-end test.
+
+Open: always create the space and docs store (Claude: yes, the standard), or a `--no-docs`.
