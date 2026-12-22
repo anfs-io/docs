@@ -276,3 +276,17 @@ github.com/hashicorp/waypoint (archived 2024-01-08); gruntwork.io/blog/terragrun
 opentofu.org/blog/opentofu-1-11-0 (2025-12-09); github.blog/changelog/2025-12-16 (Actions
 pricing) and theregister.com/2025/12/17 (the self-hosted charge postponed). The rest from
 knowledge; Crossplane v2, Score, Kamal 2 and the DigitalOcean App Platform point unverified today.
+
+## Preflight checks as the newcomer's guide (the person, 2026-12-22; proposed, not decided)
+
+Where small blueprints shine: each declares checks that run before its plan, and the ui shows the
+failures as the next step, so the deployment becomes a wizard.
+- "Deploy my site" → static-site needs a zone: no `anfs/dns-zone` deployment for this hostname →
+  "Create your zone first" (a prefilled form).
+- The target needs `CLOUDFLARE_API_TOKEN`: the reference does not resolve → "Create a token with
+  these scopes, put it in your password manager, then continue" (a guide link, the scopes listed).
+  Secure from day one: the key is born in the vault, never pasted into a file.
+- Shape to settle: checks declared in `blueprint.yml` (a dependency on another contract; a
+  credential the target must resolve; a fact such as "the zone is active"), run by `pim check
+  <deployment>`, each failure with its fix as an action link. The same checks give agents and CI
+  a reason to stop that is not a failed plan.
