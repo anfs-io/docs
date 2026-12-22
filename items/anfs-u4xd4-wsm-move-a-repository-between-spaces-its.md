@@ -87,3 +87,12 @@ job worktree `~/work/9s6kb-website` is repaired by the run (its branch 9s6kb is 
   warn (63 characters, as before). shellcheck: nothing new. Not run: the ui's help_contents_test
   (needs the ui's bundle); the guide is linked under Guides as the others are.
 - Not covered by a test: two filesystems (the refusal is a `stat` device compare).
+
+**Decided:** (the person, 2026-12-23, after `wsm repo move website marketing -n` in the e2e run)
+`wsm repo move` works like `mv`:
+1. Silent by default: it acts and prints nothing on success.
+2. `-v` prints each step as it is done (past tense: moved, edited, repaired).
+3. `-n` prints the plan, as now.
+4. No "Move it?" prompt (the move is reversible); `-i` asks first, as `mv -i`.
+5. The "(from the current directory)" notes of the shared scope library print only with `-v` or
+   `-n`, in every tool.
