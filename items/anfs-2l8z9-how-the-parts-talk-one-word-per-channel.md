@@ -225,3 +225,17 @@ Records and other words
     dvm, tsm, nats's `bus.sh`, the schema, AGENTS.md, pmm's `image-transfer.sh` the most). Proposed:
     "this machine" wherever it is the local layer; "host" stays for container and host (pcm, the
     ui's compose), a remote host (cim, pmm) and finding 31.
+
+## Progress (2026-12-22, claude-code)
+
+Branch `2l8z9` in `~/work/2l8z9-{kernel,extensions,anfs,sdk,runtime}`; nothing merged or pushed.
+The decided renames are built (the audit's findings above are not): kernel `8599744`, `d51a5ca`,
+`c665867`; extensions `6ee043d`; anfs `e1ee99c`; sdk `81fee14` (0.51.0-dev.7, the schema from
+the branch's kernel, `dsm.counts` in it); runtime `6126f2b`. Two departures: the column is
+`POSTED_BY` (columns.yml's rule for a word of two; the table shows it as written), and the page's
+worked flow is `anfs organization add`, since `anfs organization new` is not built yet (anfs-fdmwe):
+it is rewritten with `new` when that lands.
+
+Cutover: merge sdk, then kernel, extensions, anfs and runtime; `mv ~/.config/anfs/organizations.yml
+~/.config/anfs/machine.yml`; restart the ui (it reads the vendored SDK and the Home banner's cookie
+is new, so a dismissed banner shows again once).
