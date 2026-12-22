@@ -76,3 +76,16 @@ renaming (the person, 2026-12-22).
 **Decided:** the SDK is in the cut: its OpenRPC schema (`dsm.notice.post`, `anfs.interaction.new`,
 and whatever the audit renames), the generated Ruby client, its own names where the audit finds
 them, a version bump, and the ui's vendored copy re-vendored (the person, 2026-12-22).
+
+**Decided:** also in this cut (the person, 2026-12-22):
+- `~/.config/anfs/organizations.yml` becomes `~/.config/anfs/machine.yml` (top key `organizations:`
+  kept; `policy:` later, anfs-m1y4f): one file per layer, `machine.yml`, `organization.yml`,
+  `space.yml`. Kernel's default becomes the default `machine.yml`, the same shape. The anfs `.env`
+  settings files stay as they are. "machine", not "host": the layer is already called machine
+  (`anfs organization list`/`show`); host is a machine seen from outside (cim).
+- The audit: the event log's "host" scope is this machine's; rename it `machine`.
+- Runtime: `ANFS_CORE_LIB`'s e2e tests find the kernel's library at `distro/` (one line); kernel:
+  wsm's `space.schema.yml` describes `post_merge:` as `{<org>/<source>: [argv...]}`; runtime:
+  `Denied` adds `anfs source add|remove|set` and `anfs organization add|remove|set`, and a test
+  that Claude Code's sandbox keeps `~/.config/anfs` unwritable to a dispatched run (Antigravity's
+  and Pi's gap recorded, not fixed).
