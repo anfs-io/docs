@@ -30,13 +30,20 @@ minute.
    questions, owed notices), each a `count(*)` on that store's index, not the lists.
 4. Which stores the rail's counts cover is a setting: off (the selected store only) by default; on, for
    the stores named. Only those stores are counted, and only they are brought current.
-5. Measure again (the same pages, cold and warm) and record the numbers here. They decide anfs-iwot6.
+5. Every read carries its store's version: the index's `src_head`, a hash of `src_dirty` (both already
+   in its `meta` table, with `schema`), and `indexed_at`, the time it was brought current (new). The
+   counts call returns each store's version too, so the ui reads a store's list again only when its
+   version has changed, and a page can say how current it is.
+6. Measure again (the same pages, cold and warm) and record the numbers here. They decide anfs-iwot6.
 
 **Decided:** scope the reads first and measure; reading dsm's index directly (anfs-iwot6) waits on the
 result (the person, 2026-12-22).
 
 **Decided:** which stores feed the rail's counts is a setting, off by default, turned on for specific
 stores (the person, 2026-12-22).
+
+**Decided:** every read carries a version marker and the time its index was brought current, wanted
+now, not only for replicas (anfs-r8v6b's question 4; the person, 2026-12-22).
 
 ## Open
 
