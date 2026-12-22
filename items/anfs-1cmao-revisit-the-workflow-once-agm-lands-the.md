@@ -203,3 +203,16 @@ check ~/spaces/anfs/kernel/README.md` (once agm is installed) says block and exi
     unit's open items (to units agm and dsm?).
 14. OpenCode and Pi: their guard moves into anfs/opencode and anfs/pi now (step 5), or the guard
     covers Claude Code only until they get full adapters?
+
+**Decided:** (the person, 2026-12-23, the migration plan's 14 questions) agreed with Claude's
+leans on all, except:
+- 9. The chorus stack still has a purpose (nats, anfsd, the ui, the skills: agents at scale), so it
+  is renamed, not deleted; its name is the person's choice (Claude proposed fleet, crew or ops).
+  Its dependency on anfs/system, which no source has, is fixed with the rename.
+- 10. chorus-hello is deleted.
+The leans agreed: 1 keep top-level guard:; 2 off when no layer states one; 3 yes; 4 yes, and a
+guard.skipped event; 5 yes (the terminal grant); 6 yes; 7 yes (the one line says agm skip); 8 the
+Guard section moves as it is now, the Agents section later; 11 the empty 1.0.0; 12 yes; 13 yes to
+all three; 14 move OpenCode's and Pi's guard now.
+The person: Claude is the only agent on this machine; agents need not be so guarded in their
+process, just do the work.
