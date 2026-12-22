@@ -303,3 +303,9 @@ and optional; settings use the same words as the files.
 **Decided:** `ui` is a boolean on an organisation: `ui: true` (the ui shows it: Home, the rail's
 counts), not a map; `{home: true}` was YAGNI. If more is ever needed, it widens into a map then, a
 clean cut (the person, 2026-12-22; supersedes anfs-z4d1u's map).
+
+**Decided:** anfs-io's source labels are `kernel` (repository anfs-io/system) and `extensions`
+(repository anfs-io/stack), not `modules`: "modules" would be the libraries the kernel loads
+(`cli.sh` and the like), if ever. The GitHub repositories keep their names for now, so the label and
+the repository differ: `kernel: {origin: system}`, `extensions: {origin: stack}`; folders and links
+are `sources/anfs/kernel` and `sources/anfs/extensions` (the person, 2026-12-22).
