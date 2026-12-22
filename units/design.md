@@ -36,4 +36,5 @@ The first item's **Needs the person** questions.
 - [anfs-kc4b](../items/anfs-kc4b-penpot-as-a-pcm-container-stack.md) plan, ready: Penpot as a pcm container (stack/containers/penpot), on Sapphire over the tailnet
 - [anfs-0cdi](../items/anfs-0cdi-answering-an-item-s-questions-from-the.md) idea, draft: Answering an item's questions from the ui (and seeing mockups)
 - [anfs-ca45b](../items/anfs-ca45b-security-architecture-a-small-trusted.md) plan, draft: Security architecture: a small trusted core (ring 0) and userland, enforced by process boundaries
+- [anfs-g5i69](../items/anfs-g5i69-evaluate-nvidia-openshell-vs-our-command.md) plan, draft: Evaluate: NVIDIA OpenShell vs our command policy, pmm VMs and pcm boxes (incorporate, lift)
 <!-- /dsm:items -->
