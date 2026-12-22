@@ -57,8 +57,12 @@ Out of scope: three-segment addresses (`<org>/<repo>/<name>`), checkouts under
 and so on. They live only in the machine's `sources.yml`, so every priority is in one file. Tiers, if
 ever needed, get names, not number ranges (the person, 2026-12-22).
 
-Claude's reading of that, for the build (not decided by the person): whether a source is reached only
-by its full name stays its own named key (today's `active: false`), not a priority; a source with no
+**Decided:** whether a source takes part in resolving bare names is its own key, not a priority:
+`resolve: auto` (the default: a bare name, typed or a dependency, may resolve to it) or
+`resolve: explicit` (only `<label>/<name>` reaches it). It replaces `active:`, a clean cut: the
+migration maps `active: false` to `resolve: explicit` (the person, 2026-12-22).
+
+Claude's reading, for the build (not decided by the person): a source with no
 priority comes after every numbered one, in layer order (the machine's, then the organisations', then
 the tool's default) and, within a file, its listed order.
 
