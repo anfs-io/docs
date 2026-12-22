@@ -30,3 +30,8 @@ what I wanted really".
 
 **Decided:** the Help split by reader and a Getting started tutorial are part of this (the person,
 2026-12-22); how the pages are published is anfs-9s6kb's eval.
+
+**Decided:** the skill waits for the framework (the person, 2026-12-22): once anfs-9s6kb's choice
+lands (Starlight recommended), an agent proposes the skill from it (the page shape the framework
+wants, the action links, the sidebar from README), and the person reviews that, rather than listing
+what was wrong before piecemeal.

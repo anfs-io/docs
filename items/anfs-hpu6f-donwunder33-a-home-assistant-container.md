@@ -53,3 +53,21 @@ reflector and per-VLAN firewall rules, if a device ever must pair with Apple Hom
 
 **Needs the person:** whether any untrusted device must pair with Apple Home directly (else all pair
 to Home Assistant).
+
+**Decided:** no device on the untrusted network needs to pair with Apple Home directly (the person,
+2026-12-22).
+
+The Philips Hue Bridge (paired directly with Apple Home today), Claude's research, 2026-12-22: Home
+Assistant's built-in Philips Hue integration talks to the Bridge locally (its v2 API, pushed
+events, no cloud), and the Bridge serves Apple Home and Home Assistant at the same time. Two shapes:
+- A. The Bridge on the untrusted VLAN; Home Assistant (on both VLANs) controls it and shows it to
+  Apple Home through its HomeKit Bridge: one path, the rule kept. Loses Apple's Adaptive Lighting
+  (a Bridge feature only in its own HomeKit pairing); Home Assistant's community Adaptive Lighting
+  integration (HACS) replaces it. The Hue app keeps working for scenes and firmware.
+- B. The Bridge stays on the trusted VLAN, paired with Apple Home as now, and Home Assistant adds it
+  too (Hue left out of HA's HomeKit Bridge, or every light shows twice). Keeps Adaptive Lighting;
+  the Bridge is a trusted device.
+Claude's view: A if the Bridge counts as untrusted (it is a cloud-connected device); else B, the
+least change.
+
+Open: A or B.
