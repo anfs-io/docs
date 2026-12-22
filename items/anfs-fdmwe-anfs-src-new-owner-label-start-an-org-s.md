@@ -41,3 +41,6 @@ placeholder content for now (the person, 2026-12-22).
 ### 2026-12-22
 
 - state: draft → ready (claude-code)
+
+**Decided:** it is `anfs organization new <label> [<origin>]`, not `anfs src new` (anfs-25m4x's final
+shape, the person, 2026-12-22); it writes `organization.yml`, not `sources.yml`.

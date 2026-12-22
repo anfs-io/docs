@@ -119,7 +119,7 @@ Claude's reading, for the build (not decided by the person):
 - a delegated source's checkout is named by its label in the declaration
   (`sources/anfs/core` for anfs-io/system);
 - a source's layer is the lowest that declares it (rjayroach lists itself: layer org).
-## The file shapes (the person, 2026-12-22)
+## The file shapes (the person, 2026-12-22; superseded by the final shape below)
 
 **Decided:** every layer's file has one top-level key, `sources:`, a map keyed by label. In the
 machine's file and the tool's default the keys are organisation labels; in an organisation's
@@ -258,5 +258,44 @@ sources:
 # explicit only: cnfs, rws
 ```
 
-Still open: `priority`, `resolve` and `ui` on the organisation (with `ui` also allowed on a source);
-`clone: false`; `url:` only off GitHub.
+
+## The final shape (the person, 2026-12-22; supersedes the file shapes above)
+
+**Decided:** the files.
+- The machine's `~/.config/anfs/organizations.yml`: one top-level key `organizations:`, a map keyed
+  by organisation label; written only by the commands.
+- The tool's default, inside kernel, read-only, in the same shape: `anfs` with `origin: anfs-io`,
+  `resolve: auto`, sources `kernel` and `modules`.
+- Each organisation's `organization.yml` at the top of its `.anfs` (one organisation, so no wrapper
+  and no origin of its own): `sources:`, a map keyed by source label. It is complete: anfs-io's lists
+  `anfs`, `kernel` and `modules`, though the tool's default also ships the last two. Linked as
+  `~/.config/anfs/organizations/<label>.yml`.
+- Keys on an organisation: `origin` (the GitHub organisation), `resolve`, `priority`, `ui`,
+  `sources`. Keys on a source: `origin` (a repository of the organisation, or a full URL: anything
+  with `:` or `/`), `ref`, `clone` (`false`: declared, not cloned here). Nothing else.
+- `origin` is written only when it differs from the label; the default source is always
+  `anfs: {origin: .anfs}`.
+- `resolve` defaults to `explicit`: a new organisation never answers bare names until
+  `resolve: auto` is stated (the tool's default states it for anfs).
+- Priority, a plain number on the organisation, lower wins; organisations without one follow; the
+  tool's default is last.
+
+**Decided:** the commands. `org` and `src` are spelt out; a label comes first, its origin second
+and optional; settings use the same words as the files.
+
+| Command | Does |
+|---|---|
+| `anfs organization add <label> [<origin>] [--resolve auto] [--priority <n>]` | adds an organisation to `organizations.yml`, clones its `.anfs`, links its `organization.yml` |
+| `anfs organization new <label> [<origin>]` | starts a new organisation's `.anfs` (README, `AGENTS.md`, `organization.yml`, placeholders) and adds it here; never pushes (anfs-fdmwe) |
+| `anfs organization remove <label>` | takes it off this machine |
+| `anfs organization list` | the organisations in bare-name order, with resolve and priority |
+| `anfs organization show [<label>]` | the merged view every tool resolves against, all or one, with a comment naming each value's layer; `--json` without them |
+| `anfs organization set <label> <key> <value>` | `origin`, `resolve`, `priority`, `ui` |
+| `anfs organization migrate` | once: `user.yml` and `system.yml` to `organizations.yml`, the per-organisation folders, the relinks |
+| `anfs source add <org>/<label> [<origin>]` | adds a source to an organisation, on this machine only |
+| `anfs source remove <org>/<label>` | takes a machine-added source off; on a declared one, sets `clone: false` |
+| `anfs source list` | every repository: path, branch, where it stands |
+| `anfs source show <org>/<label>` | one, and what it provides |
+| `anfs source set <org>/<label> <key> <value>` | `origin`, `ref`, `clone` |
+| `anfs source update [<org>/<label>]` | clone what is missing, pull the rest |
+| `anfs source push [<org>/<label>]` | push |
