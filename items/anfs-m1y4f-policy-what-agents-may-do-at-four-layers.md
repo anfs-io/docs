@@ -318,3 +318,5 @@ Dependencies: none of the lift needs a deferred piece. schema.sh has no caller o
 (ponytail round two, 10: wsm validate's `_schema_check` folds into it); the Security page claims
 nothing about schema.sh. Tests run on the lift: schema.bats 10/10; the smoke set's failures
 (settings 1-2, work 1, 4, 13, registry 40-41, isolation 9-10) fail the same on main a73ba94.
+
+**Decided:** (the person, 2026-12-23) merge the lift. Merged and pushed: kernel main d4e7373 (schema.sh fails closed, schema.bats 10/10, the Security page true today). The rest stays on m1y4f, deferred; closing it as not implemented is the person's call later.
