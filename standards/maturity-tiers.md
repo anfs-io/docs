@@ -25,3 +25,5 @@ objective in that tier's words; its items are the work that gets the project the
   beside them; the tiers are for a project whose main question is how mature it is.
 - A unit's objective names the tier and what it means for that project, e.g. "It works: ppm
   script is modular, metadata exists, dependencies resolved from YAML".
+- The tiers grow a thing that is already a tool; whether it should be one at all, or stay a skill,
+  is the anfs-tool skill's test ("0. Is it a tool?", anfs-rcld0).
