@@ -147,3 +147,17 @@ per target from the organisation's vault, never machine-wide (fnox and vsm's par
 Checkpoint for the first build: pim does Terragrunt's part (ordering by dependencies, outputs into
 inputs, placeholders for planning) itself, from our YAML; Terragrunt is not used. If the first build
 re-implements too much of it, reconsider.
+
+**Decided:** what a blueprint declares, and what is read from its OpenTofu (the person,
+2026-12-22): replaces `provider:` above.
+- Read, never written twice: the providers (from `required_providers`), the inputs (`variable`
+  blocks) and outputs (`output` blocks). A blueprint using two providers lists both by itself.
+- Declared: `provides:` names a contract, `categories:`, `description:`.
+- A contract is what every blueprint that provides it must have, whatever the provider: the
+  minimum (static-site: `hostname`, `assets` in; `url` out). An implementation may have more
+  (Cloudflare's `zone_id`). Contracts and the categories are defined per source in
+  `blueprints/contracts.yml` (resolved across sources by address; no new catalog kind).
+- `pim blueprint check` (run by the `pim-blueprints` skill, and at install): `provides:` names a
+  contract that exists, the blueprint's HCL has at least its inputs and outputs, every category is
+  on the list ("did you mean ..." for each). The contract catches drift between implementations
+  (a `hostname` renamed `domain` in one fails the check) rather than making it.
