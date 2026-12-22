@@ -67,4 +67,12 @@ Proposed by Claude (the person agreed with the shape; the layering below is Clau
 5. The ui: a "New organization" form calls `organization.new` through the SDK as a job, streaming
    each tool's output, ending with the summary and the links: the end-to-end test.
 
-Open: always create the space and docs store (Claude: yes, the standard), or a `--no-docs`.
+**Decided:** the GitHub repos are the person's step for now, shown as links; the GitHub App
+(anfs-bjxsp, on the person's list) automates them later. The space and docs store are always
+created, the standard (the person, 2026-12-22).
+
+The person's test, 2026-12-22: throwaway organisations made from the ui, to test the workflow: a new
+organisation, its docs, a pretend app, and how it flows. So the reverse is needed too:
+`anfs organization remove <name> --purge` announces `organization.removed`, and each tool undoes its
+part (dsm the store, wsm the space, chorus its governance), deleting local checkouts only with
+`--purge` and after showing what goes; the GitHub repos stay the person's to delete.
