@@ -254,3 +254,5 @@ Claude (proposed, not decided): the test is whether it is a definition, a record
    extension where one exists (pcm's compose.yml with x-pcm). Known gaps: skills (skill.yml,
    anfs-euh1y); to check: hrm's people/, blueprints, targets. The register checks it.
 5. The anfs-tool skill gets a step after "Is it a tool?": "Where does its data live?".
+
+**Decided:** (the person, 2026-12-23) where a tool's data lives, points 1 to 5 as proposed above; the table goes into the documents where it belongs (the anfs-tool skill, the kernel's resources page).
