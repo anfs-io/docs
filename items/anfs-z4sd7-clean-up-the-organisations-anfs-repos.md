@@ -3,9 +3,10 @@ type: item
 id: anfs-z4sd7
 title: "Clean up the organisations' .anfs repos: old source lists, core/ and stack/ names, also:"
 kind: task
-state: ready
+state: done
 unit: config
 created: 2026-12-22
+closed: 2026-12-22
 generated: {by: claude-code, at: "2026-12-22T12:36:19+08:00"}
 ---
 
@@ -86,3 +87,9 @@ of the `cnfs/cnfs-audit` skills and the `{source: rws}` entry, ppm of `rws/anfs 
 pcm of twenty's `anfs/postgres`, the lgat-solana provision script.
 
 **Decided:** (coordinator) no `./<name>` on these branches: it resolves only once anfs-y7ii0 is built, after the cut. Own-organisation references are written in full (`cnfs/cnfs-audit`, `rws/anfs`, `rws/git`, `rws/ssh`); y7ii0's rewrite turns them into `./` later. Follow-up commits on each branch.
+
+## Log
+
+### 2026-12-22
+
+- state: ready → done (claude-code)
