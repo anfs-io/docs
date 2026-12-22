@@ -104,16 +104,33 @@ is still `<org>/<path>`, not `<org>/<repo>/<name>`: `marketing` is where lgat mo
 the repo's name (the repo could be `lgat-io/mktg` and still mount at `marketing`). That is the
 delegation (anfs-pydub), DNS's zone cut: the org's declaration says which subtree each repo serves.
 
-Claude's proposal (not decided):
-- an org's declaration gives each repo that holds spaces a mount point (`marketing`; default: none,
-  its spaces sit at the org's root);
-- the space tree is checked like a zone: two repos may not serve the same path, and a mount point
-  may not be a space the parent already defines;
-- what a space is (its id) never depends on its path, so moving a subtree to another repo, or
+Below, the person decided the declaration itself is the delegation and a source mounts at its own
+name. What a space is (its id) never depends on its path, so moving a subtree to another repo, or
   remounting it, changes paths but no identity (chorus already uses ids: anfs-w3tnj).
 
 A consequence to confirm: the root space of anfs-io's `anfs` is `anfs` under the new label, so
 `~/spaces/anfs-dev` would become `~/spaces/anfs` unless a space can keep its own path.
+
+**Decided:** the vocabulary (the person, 2026-12-22):
+- organisation: the namespace, one-to-one with a GitHub owner; the machine may label it (`roteoh`
+  for maxcole). An organisation is not a source: it has one or more.
+- source: one repo anfs reads resources from.
+- default source: the organisation's `.anfs` repo, checked out at `sources/<org>/anfs`; the
+  authority that declares the organisation's other sources.
+- delegated source: any other repo the default source declares; "lgat's marketing source" is the
+  repo `marketing`, declared in lgat's `.anfs`, at `sources/lgat/marketing`.
+- address: `<org>/<name>`, for spaces `<org>/<path>`; it never names a source.
+
+**Decided:** a delegated source mounts at its own name: lgat's marketing source serves
+`lgat/marketing/...`. A declaration may give a source a name other than its repo's; that name is
+both what it is called and where it mounts. No separate mount point (the person, 2026-12-22).
+
+**Decided:** the default source's `sources.yml` is the delegation: listing a repo there is what makes
+it a delegated source and gives it its subtree. There is no separate zone-cut mechanism to build;
+what remains of it are checks on that file (two sources may not serve one path; a delegated source's
+name may not be a space or resource the default source defines), run by `anfs src` and lint (the
+person, 2026-12-22). Delegation across organisations (a firm and its clients, anfs-pydub,
+anfs-rrwzu) is not this, and stays open.
 
 **Needs the person:** the choice of model and the four questions after it.
 
@@ -128,6 +145,5 @@ A consequence to confirm: the root space of anfs-io's `anfs` is `anfs` under the
    cut), or a step after it?
 5. Does anfs-6iad (renaming `stack`) then stand on its own, now that the name is no longer in any
    address?
-6. Spaces: mount points in the org's declaration and zone-style checks, as proposed above?
-7. `~/spaces/anfs-dev` becoming `~/spaces/anfs` (the root space follows the org's label), or a
+6. `~/spaces/anfs-dev` becoming `~/spaces/anfs` (the root space follows the org's label), or a
    space keeps a path of its own?
