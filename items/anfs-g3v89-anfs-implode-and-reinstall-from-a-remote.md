@@ -18,3 +18,5 @@ Options to weigh (not decided):
 2. A handover: the agent starts a detached job (tmux or a systemd user unit) that implodes, installs fresh from get.anfs.io / the tap, reinstalls the harness and restarts the session; the agent reconnects in the new install.
 3. A bootstrap harness outside anfs (Claude Code from its own installer) used only for the reinstall.
 What must survive: the harness's binary and login, its Remote Control registration, the session's working folder, ssh access, the tailnet. Proven with a dry run (`-n`) that lists what implode would take and keeps.
+
+4. (the person, 2026-12-22) Drive it from outside: the tailnet stays up, and an agent on another machine connects over ssh, runs `anfs implode`, installs fresh and verifies, then the host's own session is restarted. The person's lean: likely the easiest.
