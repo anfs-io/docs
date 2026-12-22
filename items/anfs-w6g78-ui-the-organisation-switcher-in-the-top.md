@@ -4,6 +4,7 @@ id: anfs-w6g78
 title: "UI: the organisation switcher in the top left, with its spaces beneath (placeholder)"
 kind: idea
 state: draft
+tags: [christmas-2026]
 created: 2026-12-23
 generated: {by: claude-code, at: "2026-12-23T02:40:39+08:00"}
 ---
