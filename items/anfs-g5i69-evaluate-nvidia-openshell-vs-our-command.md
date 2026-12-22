@@ -142,3 +142,87 @@ independent security review." Proposed, not written there.
 **Decided:** (the person, 2026-12-22) yes to all seven recommendations. The spike runs OpenShell in
 podman on the Mac first; if that does not work, on a pmm Debian VM on this Mac; if that does not
 work, on the RPi or node2.
+
+## Spike (2026-12-22)
+
+**Where it ran: option 1, podman on this Mac**, but not by OpenShell's own macOS route. Its Mac
+install (Homebrew: the gateway on the host, the Podman driver against the podman machine) cannot
+work at v0.1.13: the release ships no compute driver for any platform (they moved to
+ai-openshell/desktop, which has no releases; only a v0.1.14-pre.2 deb carries one). So the Linux
+gateway runs **inside the podman machine**, as a pcm container, with the Podman driver built from
+desktop against exactly v0.1.13. Nothing of OpenShell is on the Mac host: no binary, no service.
+
+What it is: `containers/openshell` in the extensions repo, branch `openshell-spike`, worktree
+`~/work/openshell-spike` (commit aaa5d02, not pushed): the gateway and CLI from the v0.1.13
+release (checksum-checked), `openshell-driver-podman` built from desktop `d56d7f0` with its
+OpenShell crates moved to v0.1.13's commit `18fae6bd` (`cargo update --precise`; it compiles
+unchanged), supervisor and sandbox images `quay.io/ai-openshell/{supervisor,sandbox}:0.1.13`; an
+agent image (Debian 13, git, Claude Code 2.1.353 at `/usr/local/bin/claude`, user `agent`); the
+spike's policy, two provider profiles and `spike/job.sh`. `pcm validate` passes; the bats file
+`containers/openshell/tests/resource.bats` passes (5 tests). The gateway is up now (`pcm ps
+openshell`, healthy); no sandboxes left.
+
+| Step | Result | Evidence |
+|---|---|---|
+| Gateway + Podman driver in the podman machine | works | `Connected to Podman cgroup_version=v2 rootless=true`; `openshell status`: 0.1.13, Connected |
+| A sandbox from our own image | works, Ready in ~3 s | workload `network=none`, supervisor beside it; uid 1000, CapEff 0, NoNewPrivs 1, seccomp filters 6 |
+| Landlock | enforced (`hard_requirement`) | `/`, `/etc`, `/usr` not writable or listable; the machine's kernel (6.16, Fedora CoreOS) has Landlock |
+| Egress denied by default | works | only `lo` in the box; `curl https://example.com` and `api.anthropic.com` refused (exit 7); DNS answers synthetic 198.18.x only |
+| Credential by proxy (a dummy bearer, profile bound to postman-echo.com `/headers`, curl only) | works | in the box `SPIKE_TOKEN` is a 54-char `openshell:` placeholder, not the value; the echo server got the real value (sha256 matched); `/get` on the same host 403 `policy_denied`; httpbin.org refused; bash's `/dev/tcp` to the allowed host refused (binary not curl) |
+| Claude Code inside, custom profile `claude-code-oauth` (`CLAUDE_CODE_OAUTH_TOKEN` as `Authorization: Bearer`, api.anthropic.com, `/usr/local/bin/claude` only) | works up to the token | with a dummy token Anthropic answers `401 OAuth access token is invalid` (claude's settings, policy_limits and `/v1/messages` all ALLOWED in the OCSF log); TLS inspection is transparent to claude (OpenShell sets `NODE_EXTRA_CA_CERTS`, `SSL_CERT_FILE`); curl with the same placeholder to api.anthropic.com refused |
+| The job in and out as git bundles | works, 5 s end to end | `job.sh <repo> script`: a bundle of HEAD uploaded, cloned in the box, one commit, `git bundle create base..job` downloaded, `git bundle verify` okay, fetched to `job/<name>`; the box never had the repo's `.git` |
+| A real Claude run on the subscription | **not run: needs the person's setup token** | below |
+| Gateway restart | sandboxes survive | once the credential key is persisted (below) |
+
+What it took (the failures, each fixed in the resource):
+
+1. No driver in v0.1.13: built from source (~10 min of Rust in the podman machine, two jobs and
+   a 1.8 GiB cap so the live services there are not starved; a 4.6 GB build-cache image,
+   `localhost/openshell-driver-build:spike`, stays for rebuilds).
+2. SELinux in the machine denies a container the podman socket: `security_opt: label=disable`
+   (declared under `x-pcm.privileges`), with `network_mode: host` (the supervisors dial the
+   gateway on the machine's loopback).
+3. The driver's control socket cannot be chmod-ed on the Mac's virtiofs share (EINVAL): sockets on
+   a tmpfs (`XDG_STATE_HOME`).
+4. The driver extracts the sandbox binary and hands podman its path as a bind source: the data dir
+   must have the same absolute path in the gateway container and the machine (as dockge does).
+5. That tmpfs also held the credential key-encryption key by default, so a gateway restart made
+   every stored credential unreadable and failed both sandboxes (`encrypted with a different
+   key-encryption key`): `key_encryption_key_path` now with the database.
+6. Upload and download need `ssh` in the CLI's container (`openssh-client`); uploads land only
+   under the workdir (`/sandbox`), not `/tmp`.
+7. pcm: `pcm build` does not set `PCM_PODMAN_SOCKET` (only `up`, `run`, `validate` do), so a
+   resource that mounts the socket fails validation on build; set by hand for the spike. A pcm
+   bug, not yet reported.
+8. OpenShell's profile lint wants `header_name` even for `auth_style: bearer`.
+
+**The macOS story.** On the Mac OpenShell confines nothing of the host, as the evaluation said;
+what it does confine, it confines inside the podman machine's Linux kernel, and that works:
+Landlock, seccomp, `network=none` and the supervisor's proxy all hold there. Its documented Mac
+route (host gateway, Homebrew) is the wrong shape for us anyway: the gateway, its database and
+every stored credential would live on the Mac as the person. In the machine instead, the Mac holds
+only pcm's resource and its data dir (`~/.local/share/pcm/volumes/openshell`: the gateway
+database, PKI, the credential key, `xfer/`); the images (~1 GB, plus the build cache) are in the
+machine. The cost: the 4 GiB machine is shared with the live services (a sandbox pair idles at
+~25 MB, the gateway ~60 MB), and the gateway is unauthenticated on the machine's loopback, so any
+container on the machine's host network could call it (mTLS is the fix before real use). This is
+recommendation 4's option (a) moved into the podman machine, not option (b) (a pmm VM), and it
+was enough: option 2 was not needed.
+
+Not done: the sdk-go sketch for anfsd (the CLI in the container did everything; sdk-go is
+next); policy advisor, prover, mTLS; Sapphire.
+
+What waits on the person, one step: a real subscription run. On the Mac, `claude setup-token`
+(a browser login; it prints a one-year, inference-only token), then, typing the token at the
+prompt, never on a command line:
+
+```sh
+read -rs T && printf %s "$T" | podman exec -i openshell_gateway_1 sh -c \
+  'read -r CLAUDE_CODE_OAUTH_TOKEN; export CLAUDE_CODE_OAUTH_TOKEN
+   openshell provider create --name claude --type claude-code-oauth --credential CLAUDE_CODE_OAUTH_TOKEN'; unset T
+PCM_CONTAINERS_HOME=~/work/openshell-spike/containers \
+  ~/work/openshell-spike/containers/openshell/spike/job.sh <a scratch repo> claude
+```
+
+The token then lives only in the gateway's encrypted store; the box gets a placeholder. The run's
+result (a commit on `job/<name>`, or the error) settles recommendation 3.
