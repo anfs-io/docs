@@ -83,4 +83,6 @@ Branch `z4sd7` in each, worktrees `~/work/z4sd7-<label>`, not pushed or merged. 
 `yq` parses every touched YAML. `cnfs.bats` (temp HOME, PCM_* unset): 108 ok, all skipped
 ("anfs's libraries are not installed"), so it proves nothing here. Only after the cut: wsm install
 of the `cnfs/cnfs-audit` skills and the `{source: rws}` entry, ppm of `rws/anfs rws/git rws/ssh` and `anfs/<n>`,
-pcm of twenty's `anfs/postgres`, the lgat-solana provision script. **Decided:** (coordinator) no `./<name>` on these branches: it resolves only once anfs-y7ii0 is built, after the cut. Own-organisation references are written in full (`cnfs/cnfs-audit`, `rws/anfs`, `rws/git`, `rws/ssh`); y7ii0's rewrite turns them into `./` later. Follow-up commits on each branch.
+pcm of twenty's `anfs/postgres`, the lgat-solana provision script.
+
+**Decided:** (coordinator) no `./<name>` on these branches: it resolves only once anfs-y7ii0 is built, after the cut. Own-organisation references are written in full (`cnfs/cnfs-audit`, `rws/anfs`, `rws/git`, `rws/ssh`); y7ii0's rewrite turns them into `./` later. Follow-up commits on each branch.
