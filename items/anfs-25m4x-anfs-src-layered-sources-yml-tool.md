@@ -1,0 +1,66 @@
+---
+type: item
+id: anfs-25m4x
+title: "anfs src: layered sources.yml (tool default, orgs' files, machine's) replaces user.yml, system.yml"
+kind: plan
+state: draft
+unit: config
+after: [anfs-29jki]
+needs: person
+created: 2026-12-22
+generated: {by: claude-code, at: "2026-12-22T09:32:42+08:00"}
+---
+
+# anfs src: layered sources.yml (tool default, orgs' files, machine's) replaces user.yml, system.yml
+
+The build of what anfs-pydub decided (2026-12-22). A critical refactor: every tool that resolves a
+resource by source reads it, and anfs-tfja3 and anfs-z4d1u need its per-source settings.
+
+## Today
+
+- `~/.config/anfs/user.yml`: your list, edited by `anfs src add/remove/set-url/ssh/set-ref`; on this
+  Mac a link into the person's customization repo (rjayroach's anfs package ships it).
+- `~/.config/anfs/system.yml`: the shipped list (core, stack), a link into core's anfs package.
+- `active: false`: a source reached only by its full name, its layers never installed by a bare name.
+  Read across `distro/lib/anfs/{sources,resolve,resource,config,paths,tool,onboard,service}.sh` and
+  `distro/lib/ppm/software.sh`.
+
+## What (decided in anfs-pydub)
+
+1. Three layers, merged lowest first:
+   1. the tool's default, read-only, from the installed tool itself (anfs-io: core and stack), never a
+      file in `~/.config` (a new release changes it without touching anyone's file);
+   2. each organisation's declaration, `~/.config/anfs/sources/<org>.yml`, linked from that org's
+      `.anfs` checkout; it states `.anfs` as its first repo, then its other repos with their labels;
+   3. the machine's `~/.config/anfs/sources.yml`, which starts empty, is written only by `anfs src`,
+      overrides the layers below, and says which organisations are on this machine, with refs and
+      priorities.
+2. Each repo has an apt-style pin priority, a number, replacing `active:`.
+3. `anfs src add <owner> [label]` adds `<owner>/.anfs` (anfs-pydub, core d48e512) to the machine's
+   file; a URL and a label still override it.
+4. Labels on this machine stay as they are (rjayroach, lgat, cnfs, anfs-dev, rws, core, stack); new
+   labels only on clean installs.
+5. A source's `ui:` map (anfs-z4d1u) is carried in the machine's file and returned by
+   `anfs src list --json`.
+6. `anfs src list --json` carries each source's layer (default, org, machine), priority and `ui:`;
+   the ui's Sources page and the SDK follow.
+7. A migration (`anfs src migrate`, or at the first run): user.yml's entries become the machine's
+   `sources.yml`, `active: false` becomes the full-name-only priority, system.yml and user.yml go.
+   Clean cut, no fallback reading of the old files.
+8. `source.changed` (anfs-29jki) is computed over the merged view.
+
+Out of scope: three-segment addresses (`<org>/<repo>/<name>`), checkouts under
+`~/.local/share/anfs/sources/<org>/<repo>`, delegation by name; each is its own step later.
+
+**Needs the person:** the three questions below.
+
+## Open
+
+1. The pin priority numbers. Proposed (Claude, not decided): 0 or less, full name only (today's
+   `active: false`); core 100; stack 200; a source with none 500; your own organisation 900. Higher
+   wins a bare name.
+2. Where an organisation's declaration sits in its `.anfs` repo (proposed: `sources.yml` at its top)
+   and who links it into `~/.config/anfs/sources/<org>.yml` (proposed: `anfs src`, when the org's
+   `.anfs` is cloned or updated, not a ppm package).
+3. The person's customization repo (rjayroach) ships `user.yml` today: it stops; may the agent change
+   that repo, on a branch the person merges?
