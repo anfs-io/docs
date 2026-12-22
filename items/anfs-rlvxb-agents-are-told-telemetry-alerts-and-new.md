@@ -64,3 +64,9 @@ Proven: anfs-mszto's Log. Open still: 1 (polling as a fallback: not built), 3, a
 servers a dispatched run gets (its action level, anfs-3cvx's "the level is the set of tools").
 
 Log, 2026-12-22: MCP proven from the coordinator session in ~/spaces/anfs (the person approved both servers): glitchtip `get_issue 1` (ANFS-UI-1, Anfs::TelemetryTestError, app.rb test_error!) and grafana `get_tempo_trace 53242492b4dc4f8bdcfc5020dcac63d6` (POST /admin/telemetry/test-error, 500, the exception event with its stack trace, app.rb:558): an agent gets from an alert to the file and line.
+
+**Decided:** (the person, 2026-12-22) which agent acts on `error.created` and `telemetry.alert` is
+configuration, per organisation: it depends on how many agents an organisation runs.
+Open, explained to the person: which MCP servers a dispatched run gets (today none, so a run sent
+to fix an error has only the event's fields, not the GlitchTip issue or the Tempo trace). Claude's
+lean: the dispatch rule names the servers it needs, else the space's declared list.
