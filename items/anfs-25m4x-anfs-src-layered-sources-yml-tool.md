@@ -351,3 +351,22 @@ Left for others (anfs-anre3): lgat-io, cnfs-io, rws-io and maxcole's `.anfs` eac
 user.yml; the runtime's post_merge keys, `land` naming a source by its last segment, and its
 harness rule for `anfs src update`; stack's `instant-prompt.zsh` comment is uncommitted (its band
 hook refuses that file).
+
+## The cut on the Mac (2026-12-22, with the person)
+
+Done in order: sdk, kernel, extensions, anfs merged; `anfs organization migrate` (exit 0); rjayroach,
+then the four `.anfs` cleanups (anfs-anre3) merged; `organization add roteoh maxcole` (refused
+before roteoh's `organization.yml` was merged: the namespace rule, as meant); the space reinstalled
+at `~/spaces/anfs`; anfs-tfja3 rebased and merged. Found, for migrate before the other hosts run it:
+1. `~/.config/anfs/anfs.local.env`'s `ANFS_LIB` kept `sources/core/...`: the toolkit API's launchd
+   job failed to start until it was rewritten. Migrate rewrites no `*.local.env`; it should rewrite
+   any path value into a moved checkout.
+2. A stale `~/spaces/core` (17 Oct, clean) was moved to `~/spaces/anfs/kernel`, where the space's
+   link goes: set aside as `~/spaces/.old-core-space-20261017`. Migrate should not move a space
+   onto a link's place.
+3. The space's old `core` and `stack` links stayed beside `kernel` and `extensions`.
+4. dsm's, rsm's and vrm's help named the store `anfs-dev/docs` (fixed on the tfja3 merge); the
+   tests' fixture ids still do.
+5. Links that were broken before the cut are still broken, repointed (old `anfs-*-manager`,
+   `~/.local/lib.orig`, tsm under extensions): a cleanup.
+6. The ui's poller keeps a list's failure from its start until the next reconcile (300 s).
