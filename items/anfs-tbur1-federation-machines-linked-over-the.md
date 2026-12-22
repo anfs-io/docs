@@ -4,6 +4,7 @@ id: anfs-tbur1
 title: "Federation: machines linked over the tailnet, scoped by organisation, NATS accounts per org"
 kind: idea
 state: draft
+tags: [christmas-2026]
 created: 2026-12-23
 generated: {by: claude-code, at: "2026-12-23T02:49:23+08:00"}
 ---
