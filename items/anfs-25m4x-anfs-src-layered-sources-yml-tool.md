@@ -323,8 +323,8 @@ review, 2026-12-22; the person, 2026-12-22).
 ## Progress: the final shape built (2026-12-22, claude-code)
 
 Branch `25m4x` in `~/work/25m4x-{core,stack,anfs,sdk,rjayroach}`, rebased on main; nothing merged,
-pushed or run on this machine. Core `9523d37`..`485d5a4` (lib and CLI, the tools, the ui, docs, the
-SDK vendored from sdk `855d899`, 0.51.0-dev.6); stack `56c62ad`..`87f46ca`; anfs `bf160e9`;
+pushed or run on this machine. Core `a41c482`..`485d5a4` (lib and CLI, the tools, the ui, docs, the
+SDK vendored from sdk `855d899`, 0.51.0-dev.6); stack `4944096`..`87f46ca`; anfs `0cfbdda`, `bf160e9`;
 rjayroach `5620c03` (organization.yml, `name: rjayroach`; user.yml gone) and `fc9e054`
 (tmuxinator gone).
 
