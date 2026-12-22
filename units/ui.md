@@ -41,6 +41,7 @@ reached on localhost and the tailnet only; never outside-facing. Its conventions
 - [anfs-ky0g6](../items/anfs-ky0g6-ui-organisation-first-switcher-o-org-an.md) plan, draft: ui: organisation-first (switcher, /<org>/<kind>/<name>, an org's Home), System under /admin
 - [anfs-r8v6b](../items/anfs-r8v6b-evaluate-hosted-remote-replicated-sqlite.md) idea, draft: Deferred: hosted/remote/replicated SQLite (D1, Turso, rqlite, LiteFS, Litestream) vs snapshots
 - [anfs-z4d1u](../items/anfs-z4d1u-ui-home-summarises-the-sources-marked-ui.md) idea, draft: ui: Home summarises the sources marked ui: true in sources.yml; a store's pages keep the dropdown
+- [anfs-r569a](../items/anfs-r569a-a-docs-store-per-space-by-convention-so.md) idea, draft: A docs store per space by convention, so ui links need no ?repo= (/anfs/items)
 - [anfs-1kqgu](../items/anfs-1kqgu-core-ui-s-kinds-row-actions-to-the-roda.md) task, done: core ui's kinds' row actions to the Roda conventions: the verb on the resource, the CSRF token
 - [anfs-1nui0](../items/anfs-1nui0-chorus-ui-item-pages-404-for-5-character.md) bug, done: chorus UI: item pages 404 for 5-character ids (the id route allows 4 only)
 - [anfs-37q5x](../items/anfs-37q5x-anfs-ui-and-the-tenant-console.md) idea, done: anfs-ui and the tenant console: OpenTelemetry to pcm's telemetry stack (evaluation)
