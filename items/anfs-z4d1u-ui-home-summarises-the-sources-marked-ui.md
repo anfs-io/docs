@@ -52,3 +52,9 @@ redesign; the person, 2026-12-22.
 **Decided:** with no source flagged, Home shows the store selected in the dropdown (else the first),
 with one line saying how to flag sources in `sources.yml`; the person left this to Claude's judgment,
 2026-12-22.
+
+**Decided:** how the ui gets the flags: on the host, anfs merges the layers, and `anfs src list`
+returns each source's `ui:` map in the row it already returns; the ui reads it through the SDK, never
+by mounting `~/.config/anfs`. Changing a flag from the ui, if it ever does, is an SDK method that
+anfs carries out on the host. The ui pulls (its cached reads, refreshed); a push on `source.changed`
+(anfs-29jki) can come later (the person, 2026-12-22).
