@@ -143,3 +143,14 @@ sources:
    (pasta)? Checked on macOS only.
 
 **Decided:** (the person, 2026-12-22) Open 5 (can a container reach anfsd's loopback receiver at `host.containers.internal` on Debian) is tested in a pmm Debian 13 VM, not on node2: the same VM test bed as anfs-g3v89's remote implode.
+
+Log, 2026-12-22, the cutover (Claude, the person present): the five mszto branches merged (local,
+unpushed); anfsd built from runtime and restarted with ANFSD_HOOKS_PORT=4319 (the trial receiver
+and trial ui stopped); `pcm bind glitchtip --as anfs/ui ... webhook=anfsd`; the ui's four
+settings in its local.env; the ui built and restarted. Proven on the live stack: the live ui's
+test error reached GlitchTip (issue 1, count 2 to 3; a repeat raises no new error.created, by
+design); three test errors raised Grafana's "Server error", which reached the bus through the
+live anfsd as telemetry.alert (14:16Z). MCP from a session in ~/spaces/anfs: GlitchTip's
+get_issue and Grafana's get_tempo_trace both answered. Found: anfs-s9ddq (Grafana's database not
+on a volume: a recreate drops the MCP token), anfs-rq978 (bind and alert-webhook use PATH's anfsd,
+the release, not the bus's dev build: worked around with the dev build first on PATH).
