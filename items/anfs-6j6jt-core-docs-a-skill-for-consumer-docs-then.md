@@ -27,3 +27,6 @@ what I wanted really".
 2. Then an agent, through the skill, audits the changes and the configs (the three files, the
    commands' help, the READMEs) and writes or rewrites the pages; it lists what it would write
    first, and the person picks.
+
+**Decided:** the Help split by reader and a Getting started tutorial are part of this (the person,
+2026-12-22); how the pages are published is anfs-9s6kb's eval.
