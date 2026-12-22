@@ -226,3 +226,31 @@ psm's kind (keys beside SKILL.md), no new kind.
 7. Runtime's denied commands are derived from the commands' grants, before any rename.
 8. Contexts are cxm's own records in each space's store, and cxm registers the kind so the
    catalog and the ui know it.
+
+## Where a tool's data lives (2026-12-23)
+
+The person: if cxm's catalog kind is contexts but stores no contexts there, where do they go (the
+docs store seems right)? What decides whether a tool has a resource, and whether its information
+goes in a resource, a docs store or elsewhere (volume, and whether it is a largely static
+document)? Every resource kind should have a YAML file describing it: a requirement.
+
+Claude (proposed, not decided): the test is whether it is a definition, a record or state.
+- Resource (in a source): a definition, what something is or should be; written deliberately;
+  reusable across spaces and organisations; versioned; a manifest YAML. Packages, images, spaces,
+  agents, skills.
+- Record (in a docs store): what happened or what is known; written by a tool or agent over time;
+  one space; accumulates, dated, a lifecycle; Markdown with front matter (a dsm type). Items,
+  report outputs, notices, contexts.
+- State (on the machine, XDG state): working data; disposable, rebuildable. Leases, caches, the
+  index, run logs.
+1. cxm has both, like reports: a context definition (a resource: what to gather, from where, how
+   often, whom it reports to; in a source or space.yml) and the context (records in the space's
+   docs store). Refines decision 8 above.
+2. The kinds register knows two classes: resource kinds (the catalog, in sources) and record types
+   (dsm types, in stores); the ui knows both.
+3. A tool owns a resource kind only when people author definitions for it; some tools own only
+   records or state. Resource names reserve their URL segment (anfs-r569a).
+4. Every resource kind has one manifest: `<kind>.yml`, or a standard format with an `x-`
+   extension where one exists (pcm's compose.yml with x-pcm). Known gaps: skills (skill.yml,
+   anfs-euh1y); to check: hrm's people/, blueprints, targets. The register checks it.
+5. The anfs-tool skill gets a step after "Is it a tool?": "Where does its data live?".
