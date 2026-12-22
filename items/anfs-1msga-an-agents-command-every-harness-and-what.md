@@ -239,3 +239,10 @@ Example:
         waiting: {notify: person}
         before-edit: {guard: block}
         stop: {run: [{run: cxm gather}]}
+
+**Decided:** (the person, 2026-12-23, agm's open questions)
+- Agent lifecycle events go in the events registry.
+- `anfs bus status` gets an agents row.
+- The Debian bug is fixed: systemd's default kill mode kills the agents when anfsd restarts.
+Deferred until the person is back: `wsm new -i` asking which agents a space runs, and which MCP
+servers a dispatched run gets.
