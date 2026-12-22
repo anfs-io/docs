@@ -256,3 +256,5 @@ Claude (proposed, not decided): the test is whether it is a definition, a record
 5. The anfs-tool skill gets a step after "Is it a tool?": "Where does its data live?".
 
 **Decided:** (the person, 2026-12-23) where a tool's data lives, points 1 to 5 as proposed above; the table goes into the documents where it belongs (the anfs-tool skill, the kernel's resources page).
+
+**Decided:** (the person, 2026-12-23) start the refactor now, agm being merged.
