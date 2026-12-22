@@ -193,3 +193,20 @@ processor, the sidebar and versions plugins' stability".
   https://www.fumadocs.dev/docs.
 - Ours: kernel/docs, kernel/containers/ui (compose.yml, Containerfile, lib/anfs/help.rb),
   ~/spaces/anfs/website (package.json, astro.config.mjs, layouts, global.css).
+
+**Decided:** the person's answers (2026-12-22):
+1. Adopt Starlight, for core/docs public and in the ui.
+2. No Node anywhere in the kernel: core/docs stays plain Markdown in the kernel; the Starlight
+   project (config, plugins, lockfile, the glue) lives in the website repo and reads kernel/docs
+   from a checkout; the ui's image takes the built folder (the ui build), it does not build it.
+3. Current Starlight on current Astro: the website moves from Astro 5 to Astro 7 (move fast).
+4. The newcomer and admin split, simply: one build; the ui (Roda) serves or hides the admin
+   sections (Architecture, Reference) by its mode.
+5. The rest as recommended: the sidebar from README.md, the `unreached` check and the link checker
+   failing the build, Mermaid client-side, no versions at first, the action-link syntax with the
+   CLI command required, Roda serving the folder at `/help`, Node declared with mise in the website
+   repo.
+
+Order: the website side (Astro 7, the Starlight project, both builds, docs.anfs.io) can start now;
+the ui side (`/help` from the built folder, the `~` redirect, the split) after anfs-2l8z9, which is
+changing the ui.
