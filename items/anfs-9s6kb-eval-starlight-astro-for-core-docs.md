@@ -210,3 +210,51 @@ processor, the sidebar and versions plugins' stability".
 Order: the website side (Astro 7, the Starlight project, both builds, docs.anfs.io) can start now;
 the ui side (`/help` from the built folder, the `~` redirect, the split) after anfs-2l8z9, which is
 changing the ui.
+
+## Website build
+
+Built 2026-12-22 on the website repo's branch `9s6kb` (worktree `~/work/9s6kb-website`, commit
+a719519; not merged, not pushed). What is there:
+- The website on Astro 7.5.3 and Tailwind 4.3.5: the same eight pages, pixel-identical in headless
+  Chrome before and after.
+- One npm workspace, one lockfile, Node 26 from `.mise.toml`: the website at the root,
+  `theme/` (`@anfs/theme`: the colours and fonts as CSS custom properties, mapped into Tailwind's
+  theme by the website and into Starlight's by the docs) and `docs-site/` (Starlight 0.43.4,
+  astro-mermaid 2.2.2, starlight-links-validator 0.27.2). Two projects sharing a theme, as
+  recommended in 4.
+- `docs-site` reads core/docs in place from `ANFS_DOCS_DIR` (default: the installed kernel
+  checkout); nothing is copied into the website repo and nothing goes into the kernel. Links out of
+  docs/ (a package's README) go to the file on GitHub, from the checkout's origin or
+  `ANFS_DOCS_WEB`.
+- `ANFS_DOCS_BUILD=public` and `=ui` (`npm run docs:build:public`, `docs:build:ui`; previews on
+  4331 and 4332/help). The sidebar is README.md's sections in its order. The build fails on a page
+  README does not reach, a dead link or anchor (the links validator), front matter, a `:::`
+  directive, and an action link without its CLI command; `npm run docs:test` builds a fixture and
+  each failure (7 tests).
+- Measured on core/docs (14 pages): 2.9 s (public) and 2.7 s (ui) per build, website 1.0 s;
+  `npm ci` 4 s with a warm cache, 401 MB of node_modules. Each build 6.9 MB in about 150 files:
+  Mermaid's lazy chunks most of it, Pagefind 752 KB, the HTML 557 KB.
+- Proved in headless Chrome on both previews: Mermaid renders, search finds pages (under `/help`
+  in the ui build), and an action link is live in `ui` and "In your anfs ui: Containers
+  (`anfs container list`)" in `public` (on a scratch copy of core/docs with one test page: core/docs
+  has no action link yet).
+
+Found on the way, for core/docs (not changed here): two links to `http://localhost:9292`
+(architecture/overview.md, guides/dsm.md) are action links in all but syntax; the link checker is
+told to allow local links until they are converted. The newcomer and admin split (Decided 4) is
+the ui's, not this build's.
+
+What deploying docs.anfs.io needs, for the person:
+1. Hosting: Cloudflare Pages (or Workers static assets) beside anfs.io, as anfs-mu2l plans for the
+   website; any static host serves it (no server code, no redirects needed).
+2. DNS: a `docs` record in the anfs.io zone (anfs-io/infra) pointing at that project, with its
+   certificate.
+3. The build in CI: the website repo's workflow checks out the kernel (anfs-io/system, at main or
+   at a release tag) beside it, with a read token if that repo is private, and runs
+   `ANFS_DOCS_DIR=<checkout>/docs npm run docs:build:public` after `npm ci`; it deploys
+   `docs-site/dist-public/` on merge to main. A change to core/docs should also trigger it (a
+   dispatch from anfs-io/system, or a schedule).
+4. The ui build for the ui's image: CI builds `docs:build:ui` against the same kernel ref the image
+   is built from and publishes `docs-site/dist-ui/` as a release asset (or an artifact) the ui's
+   Containerfile fetches into the folder Roda serves at `/help`; the image never builds it. For the
+   dev ui, a pcm bind hook runs the same build from the local checkouts.
