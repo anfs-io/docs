@@ -300,6 +300,7 @@ None left: the draft's seven were answered on 2026-10-21 (decisions 8–14).
 - [anfs-jw4h](../items/anfs-jw4h-convert-the-two-raspberry-pis-to-yaml.md) task, draft: Convert the two Raspberry Pis to YAML source lists, rws the one active user source
 - [anfs-zm2r](../items/anfs-zm2r-review-sudo-for-organization-users-on.md) idea, draft: Review sudo for organization users on their own machines (passwordless, scoped, or none)
 - [anfs-6622](../items/anfs-6622-pcm-local-env-bats-varlock-test-fails-on.md) bug, draft: pcm-local-env.bats varlock test fails on main: varlock now prints X='local'
+- [anfs-t0r8s](../items/anfs-t0r8s-resource-addresses-once-and-for-all-the.md) idea, draft: Resource addresses once and for all: the organisation as the namespace, repos as storage
 - [anfs-obvd](../items/anfs-obvd-tool-env.md) plan, done: Each tool's `<tool>.env`, one loader, `anfs.conf` gone
 - [anfs-9tgz](../items/anfs-9tgz-config-command.md) plan, done: `<tool> config`: one command group from `lib/anfs/config.sh`, in every tool with settings
 - [anfs-ca1h](../items/anfs-ca1h-work-switch.md) plan, done: `ANFS_WORK=<job>`: a job's code on live data
