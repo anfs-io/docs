@@ -4,6 +4,7 @@ id: anfs-lkb23
 title: "UI: a microphone button that sends speech to a transcription model (Mac and iPhone)"
 kind: idea
 state: draft
+tags: [christmas-2026]
 created: 2026-12-23
 generated: {by: claude-code, at: "2026-12-23T02:57:32+08:00"}
 ---
