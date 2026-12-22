@@ -1,7 +1,7 @@
 ---
 type: research
 date: 2026-12-23
-description: "domain-modeling is a 74-line MIT skill: an inline-updated GLOSSARY.md with Avoid lists, plus ADRs; anfs has no current glossary"
+description: "domain-modeling is a 74-line MIT skill: an inline-updated GLOSSARY.md with Avoid lists, plus ADRs; anfs has decided vocabulary in ten places by audience, no glossary file"
 generated: {by: claude-code, at: "2026-12-23T04:55:01+08:00"}
 ---
 
@@ -105,29 +105,59 @@ glossary is worse than none".
 
 ## 4. anfs's nomenclature today
 
-- No glossary file in the docs store, kernel docs or extensions (`rg -L -il glossary` over
-  `kernel/docs`: nothing). The one `## Glossary` is a 9-row table in
-  [AGENT-NATIVE-OVERVIEW.md](../AGENT-NATIVE-OVERVIEW.md) (space, space id, actor, role, scope,
-  spool, tenant, run, job), written once on 2026-10-24 (`d8e1f40`) for the event bus and not
-  changed since. It lacks organisation, sub-space, source, store, item, unit, harness, agent,
-  blueprint, target, deployment, federation.
-- Terms are decided in items and their prose, each where it came up: chorus's nomenclature
-  (anfs-wcj6, 2026-12-17: "Let's start using the nomenclature"; anfs-yrz1), federation
-  (anfs-tbur1), the catalog vocabulary series (anfs-d0jy, anfs-eo6s, anfs-fxou), `links:`,
-  `files:`, `platforms:` as one vocabulary (anfs-iy80), the stack rename (anfs-6iad, open), the
-  person layer and its context (anfs-3cypa).
-- The closest thing to a glossary that is kept: kernel's
-  `docs/architecture/communication.md` (anfs-2l8z9, done 2026-12-22): one word per channel
-  (callback, event log, bus, toolkit API, signals, hooks) with "we say" verbs and rules
-  ("Publish is the bus's word only"). It is the pattern working, for one cluster.
-- [notes/old-names.md](../notes/old-names.md): a 5-row rename table (old source names), an
-  `_Avoid_` list in another shape.
-- Drift a glossary would catch, counted with `rg -i -c` on 2026-12-23: in the docs store
-  "organisation" 557, "organization" 210 (some are file names: `organization.yml`,
-  `~/.config/anfs/organizations/`); "sub-space" 18, "subspace" 17; kernel docs 61 and 40.
-- dsm FORMAT 2.5 has no glossary type. 2.9.1 lets a store add its own (`docs.types`, with a home:
-  its example is LGAT's `canon`), and the LGAT vault keeps a binding `canon/glossary.md` whose
-  terms cite their sources ([anfs-v19zc](anfs-v19zc-chorus-documents-one-typed-class-beside.research.md)).
-- anfs-3cypa (2026-12-23) gives each organisation and space a context, kept with it, a sub-space's
-  being its own plus its organisation's; the reports own the file. That layering is the shape of
-  `GLOSSARY-MAP.md`: an organisation's terms, and a sub-space's where its words differ.
+Revised 2026-12-23 after the person's correction: the first pass looked for the word "glossary"
+and found none, and missed the terminology the person and Claude decided in documents, by
+audience. There is no single glossary file; there is a lot of decided vocabulary, in ten places.
+
+### 4.1 The audiences are already decided
+
+[anfs-6uzof](anfs-6uzof-core-docs-user-documentation-in-core.md) (2026-12-18, the person's
+correction the same day) splits the documentation by reader, and kernel's `AGENTS.md`
+("Documentation: docs/ is for consumers, anfs-io/docs for builders", changed 2026-12-23), the docs
+store's `README.md` and extensions' `AGENTS.md` repeat it:
+- consumers, the people who use the toolkit: kernel's `docs/`, always current, no history, no item
+  ids, a voice "written for a person with a goal", each tool "introduced in plain words the first
+  time"; its `README.md` sections are the ui's Help in the rail (checked by the ui's
+  `test/help_contents_test.rb`);
+- builders, the people who build or extend anfs: the docs store, with conventions, internals and
+  how it got here (plans, decisions and why);
+- a tool's reference: its package's README, linked, never copied.
+Agents read both, through AGENTS.md, the skills and the chorus brief. The ui's copy has its own
+rule in the ux-design skill (`references/principles.md`, "Words"): name things by what the person
+knows, the domain's words, the same word everywhere.
+
+### 4.2 Where terms are decided, by audience
+
+| Terms | Where | Audience | Current |
+|---|---|---|---|
+| source, the catalog, resource, kind; the kinds (package, container, skill, space, machine, image, role, blueprint, stack) | the catalog unit's D2 (`units/catalog.md#d2`), replacing D1 (2026-12-17); renamed everywhere by the series anfs-r353 ... [anfs-l2q6l](anfs-l2q6l-catalog-vocabulary-g-definitions-become.md) | builders (the decision); consumers in kernel `docs/concepts/sources-and-the-catalog.md` and `resources.md` | yes: 2026-12-22, a clean cut, `git grep` checked |
+| organisation, source, default source, `<org>/<label>` | kernel `docs/concepts/sources-and-the-catalog.md` | consumers | yes (2026-12-22) |
+| Help (the ui's documentation hub, was the Resource hub, `/resources`) | anfs-l2q6l's log, kernel 05931e2: renamed because "resource" became the catalog's word | consumers (the ui) | yes (2026-12-22) |
+| callback, the event log, the bus, the toolkit API, signals, hooks; publish, emit, log, call, request, response, job | kernel `docs/architecture/communication.md` ([anfs-2l8z9](anfs-2l8z9-how-the-parts-talk-one-word-per-channel.md)) | consumers | yes (2026-12-22) |
+| chorus, section, guest section, voice, sitting, section leader, lead, crew | [CHORUS.md](../CHORUS.md) "The words", from anfs-yrz1 (2026-12-17; the item is dropped, its vocabulary kept in CHORUS.md) | builders | 2026-12-18; several terms marked planned |
+| consumer, builder; the docs' kinds (architecture, concepts, guides, reference) | anfs-6uzof, kernel `AGENTS.md`, the store's `README.md` | builders (the rule), consumers (the layout) | yes (2026-12-23) |
+| space, space id, actor, role, scope, spool, tenant, run, job | [AGENT-NATIVE-OVERVIEW.md](../AGENT-NATIVE-OVERVIEW.md) "Glossary" | builders | no: 2026-10-24, never changed |
+| old source names | [notes/old-names.md](../notes/old-names.md) | builders | 2026-12-18 |
+| document types (adr, standard, guide, research, review, ...), item, unit, store, kind, state | dsm `FORMAT.md` 2.9.1 | builders, and consumers of dsm | yes (format 2.5) |
+| federation, target, blueprint as a destination | anfs-tbur1, [anfs-0qri9](anfs-0qri9-ui-navigation-by-purpose-a-spaces.md) | builders | open: "targets" is also pim's word for a deployment destination |
+
+### 4.3 What a glossary would catch
+
+- Collisions across audiences: "job" is an `anfs work` workspace in OVERVIEW's table and "one
+  streaming call" on the dashboard in communication.md; "consumer" is an audience, a NATS
+  JetStream consumer and a pcm bind consumer (kernel `AGENTS.md`); "resource" in its other senses
+  (anfs-l2q6l kept a list); "target" (anfs-0qri9).
+- Drift, counted with `rg -i -c` on 2026-12-23: in the docs store "organisation" 557,
+  "organization" 210 (some are file names: `organization.yml`, `~/.config/anfs/organizations/`);
+  "sub-space" 18, "subspace" 17; kernel docs 61 and 40.
+- Terms the person named that no table defines yet: sub-space, harness, agent, deployment, store
+  (outside FORMAT), item and unit for consumers.
+
+### 4.4 What the format offers
+
+dsm FORMAT 2.5 has no glossary type. 2.9.1 lets a store add its own (`docs.types`, with a home:
+its example is LGAT's `canon`), and the LGAT vault keeps a binding `canon/glossary.md` whose terms
+cite their sources ([anfs-v19zc](anfs-v19zc-chorus-documents-one-typed-class-beside.research.md)).
+anfs-3cypa (2026-12-23) gives each organisation and space a context kept with it, a sub-space's
+being its own plus its organisation's; the reports own that file. That layering is the shape of
+`GLOSSARY-MAP.md`.

@@ -35,102 +35,141 @@ synonyms under `_Avoid_`, nothing about implementation. It challenges a word use
 glossary, sharpens vague ones, tests boundaries with invented scenarios and checks the code. It
 does not interview: `grilling` does, and `grill-with-docs` is the two together. Our install is
 broken: this space declares `grill-with-docs` alone, so its "call grilling and domain-modeling"
-finds neither (lgat/spikes has the same gap, anfs-kk68). anfs has no glossary: a 9-row table in
-AGENT-NATIVE-OVERVIEW.md untouched since 2026-10-24, and terms decided item by item. Lift the
-idea, the format and the moves; write our own skill over dsm rather than adopt or wrap, because
-its paths (a root `GLOSSARY.md` and `docs/adr/` in the working repo) fight the docs store, dsm's
-ADRs and the guard. Adopt `grilling` as is.
+finds neither (lgat/spikes has the same gap, anfs-kk68). anfs has no glossary file, but it has
+much decided vocabulary, and already by audience: consumers read kernel's `docs/` (the catalog's
+words, organisations and sources, the communication words, the ui's Help), builders read the docs
+store (the catalog unit's D2, CHORUS.md's words, FORMAT's types), agents read both (anfs-6uzof).
+What is missing is one place per audience to find a term, a rule that keeps it current, and a
+check. Lift the skill's idea, format and moves into our own skill over dsm; adopt `grilling` as
+is. (Revised 2026-12-23 after the person pointed at the terminology the first pass missed.)
+
+### What exists (detail in the attachment, 4)
+
+| Terms | Where | Audience | Current |
+|---|---|---|---|
+| source, catalog, resource, kind, the kinds (blueprint among them) | catalog unit D2; anfs-l2q6l; kernel `docs/concepts/` | builders; consumers | yes, 2026-12-22 |
+| organisation, default source, `<org>/<label>` | kernel `docs/concepts/sources-and-the-catalog.md` | consumers | yes |
+| Help (was the Resource hub) | anfs-l2q6l, kernel 05931e2 | consumers (the ui) | yes, 2026-12-22 |
+| callback, event log, bus, toolkit API, signals, hooks, and their verbs | kernel `docs/architecture/communication.md` (anfs-2l8z9) | consumers | yes, 2026-12-22 |
+| chorus, section, voice, section leader, lead, crew | CHORUS.md "The words" (anfs-yrz1) | builders | 2026-12-18, partly planned |
+| consumer, builder, the docs' layout | anfs-6uzof, kernel `AGENTS.md`, the store's README | both | yes, 2026-12-23 |
+| space, actor, role, scope, spool, tenant, run, job | AGENT-NATIVE-OVERVIEW.md | builders | no, 2026-10-24 |
+| old names; dsm's types, item, unit, store | notes/old-names.md; dsm FORMAT 2.9.1 | builders | yes |
+| federation, target | anfs-tbur1, anfs-0qri9 | builders | open |
+
+Collisions a glossary would show: "job" (an `anfs work` workspace in OVERVIEW, one streaming call
+in communication.md), "consumer" (an audience, a NATS consumer, a pcm bind consumer), "target"
+(anfs-0qri9 and pim). Drift: "organisation" 557 and "organization" 210 in the store, "sub-space"
+18 and "subspace" 17. Not yet defined: sub-space, harness, agent, deployment.
 
 ### The table
 
 | Area | They | Us (unit, item) | Gap | Verdict | Why |
 |---|---|---|---|---|---|
-| Glossary file and format | `GLOSSARY.md`, `_Avoid_`, 1-2 sentences, domain terms only | none: OVERVIEW's 9 rows (2026-10-24), communication.md for channels (anfs-2l8z9) | large | lift | the format is right and small; ours gets a dsm type and anchors |
-| Inline updates, challenge, sharpen, scenarios, check code | `domain-modeling`'s prompt | terms settled in items (anfs-wcj6, anfs-yrz1, anfs-tbur1, anfs-iy80) | medium | lift | the moves, with dsm as where they land |
-| Multi-context map | `GLOSSARY-MAP.md` | organisation, space, sub-space (anfs-3cypa); stores and cross-store refs (FORMAT 2.11) | small | lift | dsm already knows the stores: the layering is derived, no map file |
-| ADRs | `docs/adr/NNNN`, 1-3 sentences, three-gate bar | `adr/<prefix>-NNN` MADR 4, unit `D<n>` (FORMAT 3) | none | ignore the format, lift the bar | ours is richer; the three gates are a good test for `dsm new doc --type adr` |
-| The interview | `grilling` | the person's numbered questions with a recommendation (project-eval, dsm questions) | small | adopt | writes nothing, MIT, the same shape we use |
+| Glossary file and format | `GLOSSARY.md`, `_Avoid_`, 1-2 sentences, domain terms only | ten tables and pages, by audience, none an index | medium | lift | the format is right; ours gets an audience, a dsm type and anchors |
+| Inline updates, challenge, sharpen, scenarios, check code | `domain-modeling`'s prompt | terms settled in items and unit decisions (catalog D2, anfs-l2q6l, anfs-2l8z9, anfs-yrz1) | small | lift | we do the deciding already; the skill adds the habit and the check |
+| Audiences | one: the team (and the agent) | consumers, builders, agents (anfs-6uzof) | they lack it | ours | a consumer's word and a builder's history belong in different files |
+| Multi-context map | `GLOSSARY-MAP.md` | organisation, space, sub-space (anfs-3cypa); cross-store refs (FORMAT 2.11) | small | lift | dsm knows the stores: the layering is derived, no map file |
+| ADRs | `docs/adr/NNNN`, three-gate bar | `adr/<prefix>-NNN` MADR 4, unit `D<n>` | none | lift the bar only | ours is richer |
+| The interview | `grilling` | numbered questions with a recommendation (project-eval, dsm questions) | small | adopt | writes nothing, MIT, our shape |
 | `grill-with-docs` | grilling + domain-modeling | installed alone in space.yml | broken | fix | it cannot work without its two siblings |
-| Readers (`triage`, `wait-what`, ...) via `docs/agents/domain.md` | use glossary terms, never an avoided one | none | medium | lift | one line in AGENTS.md and the brief: read the store's glossary |
-| Lint | none; size is the known failure (500-3,000 lines) | `dsm lint` | n/a | ours | a shape rule and a vocabulary rule keep it short and used |
+| Readers via `docs/agents/domain.md` | use glossary terms, never an avoided one | AGENTS.md says where docs go, not which words | medium | lift | one line in AGENTS.md and the brief |
+| Lint | none; bloat is the known failure | `dsm lint`; the ui's `help_contents_test.rb` for Help | n/a | ours | shape and vocabulary rules keep it short and used |
 
 ### Ideas to lift
 
 1. The format: one word per concept, what it is in one or two sentences, `Avoid:` synonyms,
-   only the organisation's own terms (FORMAT 2.9, a `glossary` type).
+   only the organisation's own terms; ours adds the audience.
 2. Inline, the moment a term settles, in the commit of the item that settled it (`Dsm-Item:`),
-   so `git log GLOSSARY.md` is the history of the language (as a standard's is, FORMAT 2.9.4).
+   so `git log` of the glossary is the history of the language.
 3. The four moves (challenge, sharpen, scenarios, check the code), plus one they lack: check the
-   store's items, so a term settled in an item is not reopened (their #717).
-4. "Glossary and nothing else": definitions only; the why stays in the item, the term links it.
-5. "An unreviewed, agent-authored glossary is worse than none": an agent proposes a term as a
-   question; the person settles it.
-6. The three-gate bar for ADRs, in the dsm skill's advice on when `dsm new doc --type adr` is due.
+   store's items and unit decisions, so a settled term is not reopened (their #717).
+4. "Glossary and nothing else": definitions only; the why stays in the item or decision.
+5. "An unreviewed, agent-authored glossary is worse than none": an agent proposes, the person
+   settles.
+6. The three-gate bar for ADRs, in the dsm skill's advice on `dsm new doc --type adr`.
 
 ### Our distinct ground, and where we are behind
 
-Ours: a docs store with items, decisions and trailers, so each term can cite where it was decided
-and lint can check both; organisations and sub-spaces as real scopes, so layering needs no map
-file; one word per channel already written for one cluster (communication.md). Behind: no file, no
-type, no rule, and drift a glossary would catch ("organisation" 557 times in the store,
-"organization" 210, some file names; "sub-space" 18, "subspace" 17).
+Ours: audiences decided and enforced (consumer docs current with the code, builder docs with the
+history); vocabulary decided by the person as unit decisions with a rename carried through every
+repo (anfs-l2q6l); a store whose items, decisions and trailers each term can cite; organisations
+and sub-spaces as real scopes. Behind: no index per audience, no type, no rule, a stale table in
+OVERVIEW, the collisions and drift above.
 
 ### Risks
 
-Bloat (upstream's most-reported failure): keep definitions to two sentences and lint it. Agent
-authorship: proposals only, the person settles. Staleness: tied to items by trailer and lint. A
-fork of a fast-moving skill: ours copies only the idea (74 lines, MIT, attribution), so upstream
-churn costs nothing. Upstream needs no service, credentials or network.
+Bloat (upstream's most-reported failure): two sentences a term, linted. Agent authorship:
+proposals only. Staleness: the consumer glossary is under kernel's rule that a change updates
+`docs/` in the same commit; the builder one is tied to items by trailer. Two files drifting apart:
+a term lives in one of them only. A fork of a fast-moving skill: ours copies only the idea (MIT,
+attribution).
 
 **Needs the person:** answer each; "yes to all" takes every recommendation.
 
 1. The broken install: `grill-with-docs` is declared without `grilling` and `domain-modeling`.
-   (a) add `grilling` now, interview only; (b) add both upstream siblings (writes `GLOSSARY.md` and
-   `docs/adr/` in whatever repo it runs in, outside dsm); (c) remove `grill-with-docs`.
-   Recommendation: (a), and `/grilling` used directly; revisit once 4 exists.
-2. anfs's glossary: one `GLOSSARY.md` at the docs store's root, a new document type `glossary` in
-   dsm's FORMAT (kernel, so every store has it; one per store, its home the root), each term a
-   `### <term>` heading (linkable, `GLOSSARY.md#sub-space`), one or two sentences, an `Avoid:` line,
-   and the item or decision that settled it. Seeded from OVERVIEW's table (replaced by a link),
-   communication.md's words (which stays the long form for channels), old-names.md and the decided
-   items. Kernel's `docs/reference/` gets a copy at release for users without the store.
+   (a) add `grilling` now, interview only; (b) add both upstream siblings (they write `GLOSSARY.md`
+   and `docs/adr/` in whatever repo they run in, outside dsm); (c) remove `grill-with-docs`.
+   Recommendation: (a), and `/grilling` used directly; revisit once 5 exists.
+2. Three audiences: a glossary serves the consumer (the end user of anfs, in the docs and the ui),
+   the builder, and agents, who work as both and read both. (a) one glossary, an audience on each
+   term, the consumers' part generated into kernel's docs; (b) one per audience: consumers' terms
+   in kernel `docs/`, builders' in the docs store, agents pointed at both, no third file.
+   Recommendation: (b): consumer docs allow no history and no item ids, the builder glossary needs
+   both (where a term was decided, its old names), and (b) is the split anfs-6uzof made.
+3. The consumers' glossary: kernel `docs/concepts/glossary.md`, listed in `docs/README.md` so Help
+   shows it, in the consumer voice: each term what it is for a person with a goal, one or two
+   sentences, an `Avoid:` line, linking the concept page that explains it (sources-and-the-catalog,
+   communication, the guides). Every word a consumer meets in the docs, the commands' help or the
+   ui: organisation, space, sub-space, source, resource, kind, blueprint, target, deployment,
+   harness, agent, chorus, the docs store, item, unit, Help. Kept current by kernel AGENTS.md's
+   rule (a change that renames updates it in the same commit). Recommendation: yes.
+4. The builders' glossary: `GLOSSARY.md` at the docs store's root, a new dsm document type
+   `glossary` (kernel's FORMAT, one per store): only builders' terms (FORMAT's, chorus's sections
+   and voices, internals), each `### <term>` with one or two sentences, `Avoid:` and old names,
+   and the decision that settled it (`units/catalog.md#d2`, an item); a consumer term is linked to
+   kernel's glossary, never defined twice. Seeded from OVERVIEW's table (replaced by a link),
+   CHORUS.md's words, old-names.md and the catalog's D2; CHORUS.md and communication.md stay the
+   long forms. Recommendation: yes.
+5. Checked: `dsm lint` gains [glossary] (the shape: unique terms, at most two sentences, an avoided
+   word never itself a term, each source resolves, no term in both glossaries) and [vocabulary] (a
+   warning when an open item, a unit, a standard, a guide or a page of a source the store counts,
+   kernel's `docs/` among them, uses an avoided word outside code spans, links and quotes; done
+   items are history, as [retired] treats them); `dsm glossary [term]` reads both; a ui page
+   after the command. Recommendation: yes.
+6. Offering it to organisations: (a) adopt upstream `domain-modeling` as is; (b) wrap it with a
+   `docs/agents/domain.md`; (c) our own skill on its idea, in anfs/extensions beside project-eval,
+   crediting it: the moves of idea 3, asking for each term which audience it is for, writing the
+   right glossary through dsm, decisions through dsm, the interview through `grilling`.
+   Recommendation: (c); (a) and (b) leave its hard-coded paths in charge and know one audience.
+7. Its name: (a) `glossary`; (b) `domain-modeling`, a drop-in, so upstream `grill-with-docs`,
+   `wayfinder` and `triage`, which call it by that name, use ours (anfs-kk68's option (c) then
+   writes into the store). Recommendation: (b), its description saying it is anfs's.
+8. Where an organisation's glossaries live, the same split: its consumers' (the people who use
+   what it makes: LGAT's users, RWS's tenants) in the user docs of its product's source; its
+   builders' in its docs store's root `GLOSSARY.md`; a sub-space's store only the terms that
+   differ, read on top of its organisation's (anfs-3cypa's layering, FORMAT 2.11). An organisation
+   with no user docs yet keeps one glossary in its store, terms marked consumer, moved out later.
    Recommendation: yes.
-3. Kept current and checked: `dsm lint` gains [glossary] (the shape: unique terms, definitions
-   of at most two sentences, an avoided word never itself a term, each source resolves) and
-   [vocabulary] (a warning when an item not done, a unit, a standard or a guide uses an avoided
-   word outside code spans, links and quotes; done items are history, as [retired] treats them);
-   `dsm glossary [term]` reads it; a ui page after the command, per the space's rule. A term is
-   changed in the commit of the item that decides it. Recommendation: yes.
-4. Offering it to organisations: (a) adopt upstream `domain-modeling` as is; (b) wrap it with a
-   `docs/agents/domain.md` pointing it at the store; (c) our own skill on its idea, in
-   anfs/extensions beside project-eval, crediting it: the moves of idea 3, writing the store's
-   glossary through dsm, decisions through dsm (`D<n>`, an ADR, an item's log), the interview
-   through `grilling`. Recommendation: (c); (a) and (b) leave its hard-coded paths in charge.
-5. Its name: (a) `glossary`; (b) `domain-modeling`, a drop-in, so upstream `grill-with-docs`,
-   `wayfinder` and `triage`, which call it by that name, use ours (upstream says a skills.sh copy
-   may be renamed; anfs-kk68's option (c) then writes into the store). Recommendation: (b), its
-   description saying it is anfs's, and no space declaring upstream's.
-6. Where an organisation's glossary lives: its docs store's root `GLOSSARY.md`; a sub-space's store
-   holds only the terms that differ or are its own, read on top of its organisation's (anfs-3cypa's
-   layering; the stores' references, FORMAT 2.11). Recommendation: yes.
-7. The space context file of anfs-3cypa: kept apart from the glossary. The context says what the
-   organisation or space does, and the reports refresh it; the glossary is its words, settled by
-   people, and links nothing back. The context links the glossary; the reports may propose terms
-   as questions, never write them. Recommendation: yes.
-8. Installing it: declared through `space.yml`'s `skills:` (`anfs/domain-modeling`, like
-   `anfs/anfs-tool`) in this space first, then offered at onboarding (anfs-5993) as a first
-   grilling session that seeds the organisation's glossary; the space's AGENTS.md and the chorus
-   brief gain one line: use the store's glossary terms. Recommendation: yes.
-9. The first session for anfs: a grilling over the drift (organisation or organization in prose,
-   sub-space or subspace, and the terms the person named: organisation, space, sub-space, source,
-   harness, agent, blueprint, target, deployment, federation, store, item, unit), file and key names
-   (`organization.yml`) left to a rename item of their own. Recommendation: yes, after 2.
+9. The space context file of anfs-3cypa: kept apart. The context says what the organisation or
+   space does, and the reports refresh it; the glossaries are its words, settled by people. The
+   context links them; the reports may propose terms as questions, never write them.
+   Recommendation: yes.
+10. Installing it: `space.yml`'s `skills:` (`anfs/domain-modeling`, like `anfs/anfs-tool`) in this
+    space first, then offered at onboarding (anfs-5993) as a first session that seeds an
+    organisation's glossaries; the space's AGENTS.md and the chorus brief gain one line: use the
+    glossaries' terms. Recommendation: yes.
+11. The first session for anfs: a grilling over the collisions and drift (job, consumer, target;
+    organisation or organization in prose, sub-space or subspace) and the undefined terms
+    (sub-space, harness, agent, deployment), file and key names (`organization.yml`) left to a
+    rename item of their own. Recommendation: yes, after 3 and 4.
 
 ### Follow-ups proposed (not filed)
 
-- plan, unit docs-cleanup: dsm's `glossary` type, `dsm glossary`, [glossary] and [vocabulary] (2, 3).
-- task, unit docs-cleanup: seed anfs's `GLOSSARY.md`, retire OVERVIEW's table (2, 9).
-- plan, unit harnesses: the anfs `domain-modeling` skill in anfs/extensions (4, 5, 8).
+- task, unit docs-cleanup: kernel's `docs/concepts/glossary.md` for consumers (3).
+- plan, unit docs-cleanup: dsm's `glossary` type, `dsm glossary`, [glossary] and [vocabulary]; seed
+  the store's `GLOSSARY.md`, retire OVERVIEW's table (4, 5).
+- plan, unit harnesses: the anfs `domain-modeling` skill in anfs/extensions (6, 7, 10).
 - task: `grilling` in space.yml's `skills:` (1).
 
 ### Follow
@@ -155,5 +194,8 @@ Read 2026-12-23:
   [#717](https://github.com/mattpocock/skills/issues/717) (open); the repo's API (stars, commits,
   contributors, releases)
 - Ours: `space.yml` (anfs-io/.anfs), `skills-lock.json`, AGENT-NATIVE-OVERVIEW.md, notes/old-names.md,
-  kernel `docs/architecture/communication.md`, dsm FORMAT 2.5 (2.9, 3, 4), anfs-kk68, anfs-3cypa,
-  anfs-v19zc, anfs-2l8z9
+  CHORUS.md, units/catalog.md (D1, D2), the store's README.md; kernel `AGENTS.md` (Documentation),
+  `docs/README.md`, `docs/architecture/communication.md`, `docs/concepts/sources-and-the-catalog.md`,
+  `docs/concepts/resources.md`, commit 05931e2; extensions' `AGENTS.md` and the ux-design skill's
+  `references/principles.md`; dsm FORMAT 2.5 (2.9, 3, 4); anfs-kk68, anfs-3cypa, anfs-6uzof,
+  anfs-l2q6l, anfs-2l8z9, anfs-yrz1, anfs-0qri9, anfs-v19zc
