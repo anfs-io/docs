@@ -82,5 +82,8 @@ at `~/user.yml.orgs-todo`, the person's list of organisations to rename.
 `.anfs` checkout and, beside it, each other repo the org declares (`sources/anfs/.anfs`,
 `sources/anfs/core`, `sources/anfs/stack`), so two organisations' repos of the same name never
 clash (the person, 2026-12-22). The migration moves the checkouts and repoints every link into them.
-Open: the `.anfs` checkout's directory name, `.anfs` (the repo's name, but hidden from `ls`, `rg`
-and `find` by default) or a visible name.
+
+**Decided:** the `.anfs` checkout's directory is `anfs`, visible, not hidden: `sources/<org>/anfs`.
+The name is reserved: no other repo an organisation declares may take it. A two-segment address
+`<org>/<name>` resolves in `sources/<org>/anfs`, for every kind of resource (packages, containers,
+spaces, machines, skills, stacks): the `anfs` part is implied, never typed (the person, 2026-12-22).
