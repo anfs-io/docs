@@ -5,7 +5,7 @@ title: "Bring every org's .anfs up to date (README, AGENTS.md, sources.yml) afte
 kind: task
 state: done
 unit: config
-after: [anfs-25m4x, anfs-fdmwe]
+after: [anfs-25m4x]
 created: 2026-12-22
 closed: 2026-12-22
 generated: {by: claude-code, at: "2026-12-22T10:09:59+08:00"}
