@@ -315,3 +315,12 @@ and cxm uses it; dsm is the document store manager (storing, retrieving, linting
 learn what happened lately. Claude's note (proposed, not confirmed by the person): the code depends one way only,
 cxm → rsm (cxm calls rsm's command, e.g. an activity read with --json, never its internals); rsm
 never calls cxm and reads CONTEXT.md as a document.
+
+**Decided:** (the person, 2026-12-23, the design's questions 2 to 4; 5 and 6 deferred)
+2. Every cxm run is recorded in the event log (when it ran, for auditing); a new context record
+   and a new CONTEXT.md are written only when something changed; git holds the history.
+3. anfsd runs the schedule (already a launchd service on macOS, the one process on Linux too).
+4. The live half of the brief is agm's session-start hook. It does not make rsm or cxm write
+   anything in case an agent starts: at session start it reads a well-established set of
+   documents and state, e.g. CONTEXT.md, the latest report, the repos' state, and the most
+   recent active items (by date; e.g. the top five). Which set exactly is for the build.
