@@ -87,3 +87,35 @@ clash (the person, 2026-12-22). The migration moves the checkouts and repoints e
 The name is reserved: no other repo an organisation declares may take it. A two-segment address
 `<org>/<name>` resolves in `sources/<org>/anfs`, for every kind of resource (packages, containers,
 spaces, machines, skills, stacks): the `anfs` part is implied, never typed (the person, 2026-12-22).
+
+## Progress (2026-12-22, claude-code)
+
+Built on branch `25m4x` in worktrees `~/work/25m4x-{core,stack,anfs,sdk}` and
+`~/work/25m4x-rjayroach` (rjayroach's repo, not pushed); nothing merged, the machine untouched.
+
+- Layers, `resolve:`, priorities, `ui:`, the new `src` commands (set-priority, set-resolve, set-ui,
+  migrate), the events over the merged view: core `c921f01`, the ui and SDK 0.51.0-dev.5 `76243c6`.
+- anfs-t0r8s option C in the same cut: `gitsrc_collect` gives each source an id (`<org>` for an
+  organisation's default source, `<org>/<name>` for a delegated one), checked out at
+  `sources/<org>/anfs` and `sources/<org>/<name>`; resolve.sh's origins are organisations, a name
+  two of an org's sources define is refused with a warning naming both; the default list names
+  its organisation (`org: {label: anfs, url: .../anfs-io/.anfs}`). `core/`, `stack/` references
+  are `anfs/` in every non-test file of core, stack and the anfs repo.
+- `anfs src migrate` relocates too (rename.sh's engine, shared with `anfs src rename`): each flat
+  `sources/<label>` checkout to its place, the spaces root's directory with it, every link under
+  ~/.local, ~/.config, ~/.claude, ~/.agents, the spaces root and the home's dotfile links repointed
+  (relative stays relative, absolute absolute), ppm's trackers (`installed/{core,stack}` into
+  `installed/anfs`), by: labels, claims, stacks records, psm, pmm, the update stamps, and git
+  worktrees repaired. Run again, it moves what is left. `src update` moves an organisation's flat
+  clone into place instead of cloning it again (roteoh). Proved in a temp HOME shaped like this
+  machine.
+
+Claude's reading, for the build (not decided by the person):
+- the tool's own organisation is never explicit after the migration (anfs-dev was
+  `active: false`, but core and stack, now its sources, were reached by bare names);
+- priority and `resolve:` are an organisation's: a delegated source takes its org's;
+- a machine-listed repo that is not an `.anfs` (lgat-io/anfs today) is its organisation's default
+  source all the same, at `sources/<org>/anfs`;
+- a delegated source's checkout is named by its label in the declaration
+  (`sources/anfs/core` for anfs-io/system);
+- a source's layer is the lowest that declares it (rjayroach lists itself: layer org).
