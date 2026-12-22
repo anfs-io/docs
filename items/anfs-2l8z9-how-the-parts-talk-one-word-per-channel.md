@@ -45,7 +45,23 @@ connect; concepts is for the shared vocabulary): the table above, a diagram, one
 (`anfs organization new`: a method called, callbacks invoked, events logged, published to the bus),
 linking `architecture/signals-events-work.md` instead of repeating it. Listed in core/docs's README.
 
-## Open
+**Decided:** records (the person, 2026-12-22):
+- notices are **posted**, not published: `dsm notice post`, its column POSTED BY ("publish" is the
+  bus's only);
+- `anfs interaction note` becomes `anfs interaction new` (`new` creates; "note" is "add a note to",
+  as `anfs report note`);
+- prose says **create** for every record, as the CLI's `new` (no "file an item");
+- the ui's Home notice (anfs-f9uf9) becomes the Home **banner**: a notice is always the register's.
+- Unchanged: ask, answer, wait (questions); state, promote (items); respond, final, withdraw
+  (notices); close, reopen, note, wait (reports).
 
-1. Records: the words for items, questions, notices, reports, interactions (the person: after the
-   others are settled).
+## What the cut touches
+
+Kernel's libraries and every caller; the tools' commands and help (`dsm notice post`, `anfs
+interaction new`); the OpenRPC schema and the generated SDK (`dsm.notice.post`, `anfs.interaction.new`),
+re-vendored into the ui; the ui (the notice panel's form, the Home banner's views and names); the
+skills that name them (dsm, anfs-interactions); core/docs; tests.
+
+**Decided:** this cut comes after anfs-25m4x's switch-over and before the person's end-to-end test
+of `anfs organization new` from the ui (anfs-fdmwe), so that test runs on the final names (the
+person, 2026-12-22).
