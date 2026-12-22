@@ -38,11 +38,17 @@ is happening in them.
 4. The host's own health (Broken, Behind) stays on Home, beside the sources.
 5. The dropdown stays only on a store's pages, where it is now, not in the top bar.
 
-## Open
+**Decided:** the flag is a map that can grow, `ui:` under a source in `sources.yml` (its first key,
+for example `home: true`); the person, 2026-12-22.
 
-1. The flag's name and shape: `ui: true`, or a `ui:` map that can grow (`ui: {home: true}`).
-2. Does the dropdown list every store, or the flagged ones first (or only)?
-3. What "what is happening" means on Home beyond the three attention lists: items that changed state,
-   commits per item, agents' sessions (chorus, later the bus), each source's version and how current
-   it is (anfs-tfja3 step 5).
-4. Home with no source flagged: the selected store only, or a prompt to flag some.
+**Decided:** the dropdown can filter and order stores by values in that `ui:` map; the person,
+2026-12-22.
+
+**Decided:** Home's "what is happening" is sketched as in point 3 and its open question: what we have
+data for now (the attention lists, state changes, commits per item, each source's version and how
+current it is) is built; what we do not yet (agents' sessions) is a placeholder section in the first
+redesign; the person, 2026-12-22.
+
+**Decided:** with no source flagged, Home shows the store selected in the dropdown (else the first),
+with one line saying how to flag sources in `sources.yml`; the person left this to Claude's judgment,
+2026-12-22.
