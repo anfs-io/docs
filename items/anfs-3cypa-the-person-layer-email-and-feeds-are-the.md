@@ -41,3 +41,8 @@ Open: where the person's data lives (on the person's own node, never in an organ
 how the ui knows who is looking (the tailnet identity); what a context is on disk and who may edit
 it; mail through which interface (IMAP, Gmail's API, an MCP server), read only at first.
 Related: anfs-4s9vo (scoping containers and VMs).
+
+**Decided:** (the person, 2026-12-23) the reports own a space's context file: they prompt for it
+the first time and prompt again to refresh it; wsm owns none of it. Claude's note: at `wsm new -i`
+the reports' contributor (the space-sections contract: wsm calls each registered tool for its
+part) is what asks; dsm owns only the file's type in the store.
