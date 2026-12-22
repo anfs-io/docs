@@ -48,8 +48,8 @@ resource by source reads it, and anfs-tfja3 and anfs-z4d1u need its per-source s
    Clean cut, no fallback reading of the old files.
 8. `source.changed` (anfs-29jki) is computed over the merged view.
 
-Out of scope: three-segment addresses (`<org>/<repo>/<name>`), checkouts under
-`~/.local/share/anfs/sources/<org>/<repo>`, delegation by name; each is its own step later.
+Out of scope: three-segment addresses (`<org>/<repo>/<name>`), delegation by name; each is its own
+step later. Checkouts per organisation are in scope (Decided below).
 
 ## Decided
 
@@ -75,3 +75,12 @@ of that organisation, beyond `.anfs`, that are sources. `anfs src` links it to
 `user.yml`), commits there, and sets its origin to `git@github.com:rjayroach/.anfs`; the person
 renames the repo on GitHub and pushes (the person, 2026-12-22). A copy of today's `user.yml` is kept
 at `~/user.yml.orgs-todo`, the person's list of organisations to rename.
+
+**Decided:** the label `anfs-dev` (anfs-io/.anfs) becomes `anfs` (the person, 2026-12-22).
+
+**Decided:** checkouts are per organisation: `~/.local/share/anfs/sources/<org>/` holds the org's
+`.anfs` checkout and, beside it, each other repo the org declares (`sources/anfs/.anfs`,
+`sources/anfs/core`, `sources/anfs/stack`), so two organisations' repos of the same name never
+clash (the person, 2026-12-22). The migration moves the checkouts and repoints every link into them.
+Open: the `.anfs` checkout's directory name, `.anfs` (the repo's name, but hidden from `ls`, `rg`
+and `find` by default) or a visible name.
