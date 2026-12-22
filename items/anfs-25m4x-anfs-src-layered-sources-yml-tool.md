@@ -119,3 +119,144 @@ Claude's reading, for the build (not decided by the person):
 - a delegated source's checkout is named by its label in the declaration
   (`sources/anfs/core` for anfs-io/system);
 - a source's layer is the lowest that declares it (rjayroach lists itself: layer org).
+## The file shapes (the person, 2026-12-22)
+
+**Decided:** every layer's file has one top-level key, `sources:`, a map keyed by label. In the
+machine's file and the tool's default the keys are organisation labels; in an organisation's
+declaration they are source labels. Keys are spelt as upstream (GitHub): `organization:`,
+`repository:`. Each is written only when it differs from the label: `rjayroach` needs no
+`organization:`, a source `kernel` in repository `kernel` needs no `repository:` (`.anfs` always
+differs from its label `anfs`, so it is always written). The person, 2026-12-22.
+
+**Decided:** `anfs src merged` prints the merged view, the one every tool resolves against, as
+YAML (`--json` as JSON), with `--origin` noting which layer each value came from: to see what the
+machine actually reads when something does not resolve (the person, 2026-12-22).
+
+The tool's default (inside kernel, read-only):
+
+```yaml
+sources:
+  anfs:
+    organization: anfs-io
+    sources:
+      kernel: {}
+      modules: {}
+```
+
+anfs-io's declaration (`sources.yml` at the top of anfs-io/.anfs; linked as
+`~/.config/anfs/sources/anfs.yml`):
+
+```yaml
+sources:
+  anfs: {repository: .anfs}
+  kernel: {}
+  modules: {}
+```
+
+lgat's declaration (lgat-io/.anfs):
+
+```yaml
+sources:
+  anfs: {repository: .anfs}
+  marketing: {repository: lgat-marketing}
+  chain: {url: https://gitlab.com/lgat/chain-tools}
+```
+
+The machine's `~/.config/anfs/sources.yml` (written by `anfs src`):
+
+```yaml
+sources:
+  rjayroach:
+    priority: 1
+    ui: {home: true}
+  roteoh:
+    organization: maxcole
+    priority: 2
+    ui: {home: true}
+  lgat:
+    organization: lgat-io
+    priority: 3
+    sources:
+      marketing: {ref: release}
+      chain: {clone: false}
+  cnfs:
+    organization: cnfs-io
+    resolve: explicit
+  rws:
+    organization: rws-io
+    resolve: explicit
+  anfs:
+    sources:
+      anfs: {repository: .anfs}
+      kernel: {ref: main}
+    ui: {home: true}
+```
+
+`anfs src merged --origin` on that machine:
+
+```yaml
+sources:
+  rjayroach:                          # machine
+    organization: rjayroach           # label
+    priority: 1                       # machine
+    resolve: auto                     # default
+    ui: {home: true}                  # machine
+    sources:
+      anfs:                           # rjayroach/.anfs
+        repository: .anfs             # rjayroach/.anfs
+        path: ~/.local/share/anfs/sources/rjayroach/anfs
+  roteoh:
+    organization: maxcole             # machine
+    priority: 2                       # machine
+    resolve: auto                     # default
+    ui: {home: true}                  # machine
+    sources:
+      anfs:
+        repository: .anfs             # maxcole/.anfs
+        path: ~/.local/share/anfs/sources/roteoh/anfs
+  lgat:
+    organization: lgat-io             # machine
+    priority: 3                       # machine
+    resolve: auto                     # default
+    sources:
+      anfs:
+        repository: .anfs             # lgat-io/.anfs
+        path: ~/.local/share/anfs/sources/lgat/anfs
+      marketing:
+        repository: lgat-marketing    # lgat-io/.anfs
+        ref: release                  # machine
+        path: ~/.local/share/anfs/sources/lgat/marketing
+      chain:
+        url: https://gitlab.com/lgat/chain-tools   # lgat-io/.anfs
+        clone: false                  # machine
+  cnfs:
+    organization: cnfs-io             # machine
+    resolve: explicit                 # machine
+    sources:
+      anfs: {repository: .anfs, path: ~/.local/share/anfs/sources/cnfs/anfs}
+  rws:
+    organization: rws-io              # machine
+    resolve: explicit                 # machine
+    sources:
+      anfs: {repository: .anfs, path: ~/.local/share/anfs/sources/rws/anfs}
+  anfs:
+    organization: anfs-io             # tool default
+    resolve: auto                     # default
+    ui: {home: true}                  # machine
+    sources:
+      anfs:
+        repository: .anfs             # machine (a developer's machine)
+        path: ~/.local/share/anfs/sources/anfs/anfs
+      kernel:
+        repository: kernel            # label
+        ref: main                     # machine
+        path: ~/.local/share/anfs/sources/anfs/kernel
+      modules:
+        repository: modules           # label
+        path: ~/.local/share/anfs/sources/anfs/modules
+# bare names: rjayroach, roteoh, lgat, anfs (numbered first, then unnumbered; the tool's default last)
+# explicit only: cnfs, rws
+```
+
+Still open: `priority`, `resolve` and `ui` on the organisation (with `ui` also allowed on a source);
+`clone: false`; `url:` only off GitHub.
