@@ -47,18 +47,26 @@ installer.sh's `_install_check_anfs_min`:
 - `anfs tool check` has an `anfs.min` row: warn when the min is above the anfs the package is
   developed against (the package's own source's release.yml when it is core, else core's).
 
-## Open questions
+## Decisions on the questions
 
-1. After `brew upgrade`, the source `anfs/kernel` still follows the old `ref: v<version>` (anfs
-   setup sets it); should the upgrade also move the ref (`anfs source set anfs/kernel ref
-   v<new>` and `anfs source update`), as the README describes doing by hand? Not done.
-2. On a checkout, `ppm install anfs/anfs` is run before the re-exec, as proposed; other installed
-   packages of the kernel are not reinstalled (`ppm upgrade` does that). Enough?
-3. The tap's version is what brew knows now (`brew update` runs at most daily in `ppm install`);
-   when it is too old ppm says a `brew update` may bring a newer one rather than running it. Run
-   `brew update` there instead?
-4. Found while testing: Homebrew's bash 5.3 on this Mac now and then segfaults in a subshell's
-   setlocale when the environment has no locale (env -i), so `anfs_version_cmp` (its `local
-   LC_ALL=C`) returns nothing and a min check passes silently. The new bats sets LC_ALL=C; the
-   underlying fault is not fixed or reported yet.
+**Decided:** (the person, 2026-12-22) after `brew upgrade`, the source anfs/kernel moves to the new
+release's tag (`anfs source set anfs/kernel ref v<new>`, then `anfs source update anfs/kernel`), so
+packages come from the kernel matching the installed anfs. Built as: when the source follows a
+tag (anfs setup's `ref:`); a source following its branch is left on it.
 
+**Decided:** (the person, 2026-12-22) on a checkout only anfs/anfs is installed again before the
+re-run, and ppm prints `next: ppm upgrade`.
+
+**Decided:** (the person, 2026-12-22) when the tap's formula looks too old: with `-y` ppm runs
+`brew update` and looks again; without `-y` it asks (77 without a terminal).
+
+**Decided:** (the person, 2026-12-22) the version compare fails closed: an empty or unparsable
+result refuses with a clear message instead of letting the package through (`_ppm_version_cmp`;
+a bats test stubs the compare to give nothing).
+
+## Known issue
+
+Homebrew's bash 5.3 on this Mac (macOS 27) now and then segfaults in a subshell's setlocale when
+the environment has no locale (`env -i`): `anfs_version_cmp` (its `local LC_ALL=C`) then returns
+nothing. ppm's min check now refuses on that instead of passing; the anfs-upgrade bats sets
+`LC_ALL=C`. The fault itself is not fixed or reported.
