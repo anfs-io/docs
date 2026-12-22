@@ -33,6 +33,16 @@ for the ui with a search box, to start with.
 - A Skills page (as dsm's plugin, the anfs-ui-page skill): a search box over `psm search` through
   RPC (`--grant read`), the results as a list (name, repo, description, stars, licence, audits,
   installed?), a result's page showing its SKILL.md read only, as untrusted text.
-- Installing from the ui: later, and then as a declaration in a space's `space.yml` (installed by
-  `wsm skill install`), never a bare install; the person approves.
-- Later still: installed skills per space, their state, updates.
+- Installing from the ui, in this item (the person, 2026-12-22): the ui is always inside an
+  organisation (anfs-ky0g6), so a skill goes into one of that organisation's spaces. Install asks
+  which space (the organisation's spaces, from `wsm list` scoped to it, the root space first; the
+  current space preselected when the page was reached from one), then shows what will change: the
+  `space.yml` entry to add (`repo:` and `skills:`), the skill's SKILL.md and file list, its
+  scripts and the tools it asks for. The person confirms; the ui adds the declaration (a write
+  method over RPC, `--grant` write, through wsm, which commits it in the space's source) and runs
+  `wsm skill install` as a job, its progress shown. Never a bare `npx skills add`.
+- Already declared in that space: said, with a link to it; declared in another of the
+  organisation's spaces: said too.
+- Later: installed skills per space, their state, updates, remove.
+
+**Decided:** (the person, 2026-12-22) installing from the ui is in this item: into a space of the current organisation, the person choosing which.
