@@ -25,3 +25,5 @@ Claude (proposed, not decided): yes, as a convention of every tool, not one tool
 5. Part of the tool contract (anfs-x11ls): a tool that writes into a source declares it, and
    `anfs tool check` checks it offers `--commit`.
 Precedent: dsm commits every change it makes.
+
+**Decided:** (the person, 2026-12-23) all five, as proposed above.
