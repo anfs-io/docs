@@ -134,3 +134,17 @@ Open:
 8. After the checklist: start node2's own session again from the kept binary, in a folder outside the sources (`ssh node2 'cd ~/spaces/<space> && systemd-run --user --unit claude-rc claude remote-control'`), and confirm it shows up on the phone. Start the rws-lab machines again if wanted (`ssh node2 pmm up <machine>`).
 9. If the install failed: read `~/.local/state/anfs/implode/node2/<stamp>/run.log`. The install is safe to run again there (`ssh node2 'curl -fsSL https://get.anfs.io | bash'`). The backup gives back the files of before (`scp backup.tgz node2: && ssh node2 'tar -C ~ -xzf ~/backup.tgz <paths>'`). It is not a return to the old install, because the sources are not in it. For that, add `.local/share/anfs` to `ANFS_IMPLODE_BACKUP` before step 6.
 10. Write what broke here and in anfs-d95zx, before sg-main (anfs-z16l3). sg-main still needs its own additions: Tailscale SSH, the dead-man timer, and its pcm data backed up.
+
+**Decided:** (the person, 2026-12-22) the trial is in two phases, before node2, sg-main or this Mac:
+1. Local, on a pmm Debian VM, no Tailscale: install anfs, seed it with mess (uncommitted and
+   unpushed work, stashes, a source clone with local edits, stray XDG folders no package owns,
+   large random files), and an agent inside the VM runs the cleanup commands: the unsaved-work
+   scan warns and implode refuses without `--force`; the XDG leftovers are found and reported;
+   the kept packages survive; the reinstall comes back.
+2. Remote: the same VM on the tailnet, `anfs implode --host` from this Mac: it tests only
+   Tailscale, ssh and the detached job.
+Focus first: executing the implode, keeping the running packages, scanning the garbage, warning
+about anything unpushed. Whether VMs and containers survive comes later. The claude package is
+not kept (the run is driven from elsewhere). After the remote teardown is proven, this Mac is
+imploded and reinstalled with the same tool. Also in the VM: anfs-mszto's Open 5 (a container
+reaching anfsd's receiver at host.containers.internal on Debian).
