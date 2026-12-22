@@ -72,3 +72,53 @@ a token and a membership check on every request do (Claude; the person agreed).
 **Decided:** order: after anfs-25m4x's switch-over and push and anfs-2l8z9's renames, before
 `anfs organization new` and the person's end-to-end test (anfs-fdmwe), which then runs in this ui
 (the person, 2026-12-22).
+
+## Log
+
+2026-12-22 (Claude): built on branch `ky0g6` of anfs-io/system (worktree `~/work/ky0g6-kernel`),
+not merged or pushed. Three commits:
+- `anfs organization add` refuses the ui's top-level words (`GITSRC_RESERVED_ORGS` in
+  `distro/lib/anfs/sources.sh`: about, admin, assets, commands, controllers, help, jobs, new,
+  plugins, restart, up, updates, vendor); organization.bats covers it.
+- ui: every declared organisation at `/<org>`: Home (what waits on you in its stores, its running
+  containers as tiles, its spaces, catalog counts, recent events), `/<org>/spaces` and a space
+  (`/<org>/spaces/<path>`, the root space at `/<org>/spaces/<org>`: its repositories, skills, events,
+  the plugins' sections), `/<org>/events` (about its spaces or a subject in its namespace), and the
+  catalog: packages, containers, images, skills, blueprints, targets, each the shared list page and
+  a page per resource. A blueprint's page shows its contract (description, categories, inputs,
+  outputs) and its implementation folders; a target's its provider and its credentials' names
+  only; read only. The switcher (beside the brand) lists every declared organisation, then New
+  organization (`/new`, a placeholder pointing at `anfs organization add` until anfs-fdmwe's form)
+  and Admin. The cookie `anfs_ui.org` remembers the last one for `/`. The machine's pages moved
+  to `/admin` (Home, System, Events, Spaces, every kind), every internal link with them; no
+  redirects from the old URLs. No `/~/` resolver exists yet (anfs-9s6kb), so none was changed.
+  Plugins may offer pages per organisation (`organization_pages`), with `organization` set.
+- dsm's ui: Items, Documents, Units and the Register at `/<org>/...`, over that organisation's
+  stores only (a store's repository's first segment), every link kept under `/<org>`; Home's
+  attention lines scoped too. Its pages stay at `/items` etc. for every store together.
+
+Tests: ui 388 runs, 0 failures (organizations_test.rb new: the organisations, the catalog, the
+pages; a test holds the ui's reserved list equal to the bash one); dsm plugin 123 runs, 0
+failures; RuboCop clean on both. Headless Chrome against a trial ui from the worktree (port
+9494, read-only): 1440x900 and 390x844, light and dark, over an org's Home, spaces, a space,
+items, events, the six catalog lists, a blueprint, Admin and New; a facet ticked (count and Clear
+change), a header sorted, the filters folded, the phone's sheet opened, the switcher opened; no
+page errors. Screenshots in `~/work/ky0g6-shots/`. Core docs updated (sources-and-the-catalog,
+the dsm guide, signals-events-work) and the ui's README.
+
+Open (not decided):
+1. Plugins' machine-wide pages (`/items`, `/docs`, `/register`, chorus's) stay at the top, and
+   their prefixes are refused as organisation names in the ui (the switcher names one it cannot
+   show). Move them under `/admin`, or keep them?
+2. Blueprints and targets: no core tool lists them, so the ui reads `blueprint.yml` and
+   `target.yml` from the sources' checkouts. The ui's container does not mount the sources yet
+   (compose.yml), so the live ui shows those lists empty with a note until it does, or until a
+   core read exists (anfs-0bw53 is about catalog resources in the kernel). Which?
+3. The root space's URL `/<org>/spaces/<org>` repeats the name; a space named like its
+   organisation's first segment is ambiguous with it.
+4. The rail's counts are machine-wide, so an organisation's rail shows none; per-organisation
+   counts need anfs-tfja3's `dsm counts` over its stores.
+5. Container events name podman's container (no organisation), so an organisation's Events
+   miss them unless their subject carries `<org>/<name>`.
+6. Who owns the reserved list: it is in bash (sources.sh) and in the ui, held equal by a test;
+   a plugin's prefixes are refused only in the ui.
