@@ -5,6 +5,7 @@ title: "ppm list: a SOURCE column, the label of the source a package comes from"
 kind: task
 state: draft
 unit: ppm
+tags: [christmas-2026]
 created: 2026-12-23
 generated: {by: claude-code, at: "2026-12-23T02:51:04+08:00"}
 ---
