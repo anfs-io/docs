@@ -35,3 +35,20 @@ Open: its name and short command; core or an extension; how often it runs and wh
 agent per space: agm's, anfs-1msga, with a budget); how a recommendation is accepted or declined
 (and remembered, so it is not proposed again).
 Related: anfs-2h75h (reports defined by each space), units/workflow.md (plan 01-report).
+
+The person (2026-12-23), more: perhaps `scm` (space context manager), not committed; the names of
+the tool and its resources frame the thinking, so they matter. Walking back a little: reports
+may stay first-class, and context be first-class too, interoperating like the other tools; or
+context be only a skill. The distinction between a skill and a tool: how formalised the process
+should be.
+
+Claude (proposed, not decided): agreed on the test, made sharper: a tool when it owns state
+(files with a schema, records with a lifecycle), runs unattended (a timer, events), is called by
+others (tools, RPC, the ui: a contract), and must be repeatable and auditable; a skill is the
+judgement an agent applies in a session. Good pairs are both (dsm and its skill, pcm and
+pcm-containers, anfs tool and anfs-tool). Context passes all four (a file per space, a schedule,
+read by the feed, ui and reports, recommendations with a lifecycle): a tool, its noticing a skill
+its agent uses. Reports pass too (definitions, dated outputs, delivery up the chain): first-class.
+Two resources interoperating (reports read the context; the context manager takes reports as an
+input), as one tool or two: the naming question. `scm` reads as source control management to
+most developers; the name goes through the glossary's process (anfs-ix0ql).
