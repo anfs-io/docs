@@ -8,7 +8,7 @@ v1_status: "pim's first build (anfs-w6lbp): blueprints, targets, deployments, pl
 
 The "deployment" end of "from dotfiles to deployment": infrastructure made outside this host by
 OpenTofu (a DNS zone, a static site, later Proxmox VMs and cloud accounts). Ansible configures
-hosts; OpenTofu provisions infrastructure. The tool is **`pim`**, the Personal Infrastructure
+hosts; OpenTofu provisions infrastructure. The tool is `pim`, the Personal Infrastructure
 Manager (decided 2026-12-22, anfs-mnbg): it manages the infrastructure it provisions, as pcm
 manages containers; the blueprint is its data. Beside cim (which builds a site's cluster: metal,
 network, services), cim builds it and pim provisions into it, and into clouds. Two tools.
@@ -38,40 +38,42 @@ blueprints/
   categories.yml         # the source's declared categories
 ```
 
-- **The contract is `blueprint.yml`**, beside its implementations: inputs in three tiers
+- The contract is `blueprint.yml`, beside its implementations: inputs in three tiers
   (required: every implementation accepts it, every deployment gives it; optional: every
   implementation accepts it with a default; an implementation's extras, which tie a deployment to
   that provider), outputs the contract guarantees (an implementation may give more). An input may
   be `sensitive: true`: the deployment gives a vault reference, passed as `TF_VAR_<name>` to the
   one tofu process, never in a file.
-- **Read from the HCL, never written twice**: the providers (`required_providers`), the inputs
+- Read from the HCL, never written twice: the providers (`required_providers`), the inputs
   (`variable` blocks) and the outputs (`output` blocks). `pim blueprint check` (run by the
   `pim-blueprints` skill, and at install) tests each implementation folder against the
   `blueprint.yml` beside it, and the categories against the source's list (did you mean).
-- **The target picks the implementation**: a deployment names the blueprint (`anfs/static-site`)
+- The target picks the implementation: a deployment names the blueprint (`anfs/static-site`)
   and a target; the target's provider is the folder. Moving a site between providers changes the
   target line only.
-- **Two providers in one site** (DigitalOcean hosting, Cloudflare DNS) are two deployments wired
+- Two providers in one site (DigitalOcean hosting, Cloudflare DNS) are two deployments wired
   by outputs (a `dns-record` deployment takes the site's `origin`); static-site guarantees
   `origin` beside `url`. One deployment with two targets is the escape hatch, not the pattern.
-- **Inputs are the tfvars**: none written by hand. pim writes `terraform.tfvars.json` in the
+- Inputs are the tfvars: none written by hand. pim writes `terraform.tfvars.json` in the
   deployment's run folder (references such as `site.origin` and relative paths resolved), and a
   generated root module passes them to the blueprint's module, read in place by its local path;
   the provider is configured there, from the target, never in a blueprint.
-- **Dependencies as Terraform's**: a deployment's outputs are another's inputs; each deployment
+- Dependencies as Terraform's: a deployment's outputs are another's inputs; each deployment
   has its own state; pim orders them and wires the outputs (Terragrunt's part, from our YAML;
-  Terragrunt is not used. Checkpoint: if this re-implements too much of it, reconsider).
-- **Credentials are the target's**: `credentials: {NAME: <vault reference>}` in the target
+  Terragrunt is not used. Checkpoint: if this re-implements too much of it, reconsider). No
+  planning placeholders: a deployment whose dependency has no outputs yet waits (scope, 2026-12-22,
+  anfs-rdnl3); no `pim deploy`, `build:` or shippers for now.
+- Credentials are the target's: `credentials: {NAME: <vault reference>}` in the target
   (references are safe in git); pim has fnox resolve exactly that target's references into the
   one tofu process's environment. Nothing machine-wide, never another organisation's run.
-- **Plan, then apply that plan**: `pim plan` saves a plan, `pim apply` applies it as saved,
+- Plan, then apply that plan: `pim plan` saves a plan, `pim apply` applies it as saved,
   refused when the blueprint's commit moved since. State and run logs per deployment, a run lock.
-- **The folder rule**: what belongs to an organisation is `<tool>/<org>/<name>`: pim's state is
+- The folder rule: what belongs to an organisation is `<tool>/<org>/<name>`: pim's state is
   `~/.local/state/pim/<org>/<space path>/<name>/`.
-- **Blueprints are our own thin compositions** of the official providers; a published module only
+- Blueprints are our own thin compositions of the official providers; a published module only
   inside one, where it carries real weight. Small blueprints that depend on each other.
-- **Cloudflare static sites on Workers with static assets**, not Pages.
-- **Apply by hand first**; the end state is agents running it under the policy (anfs-m1y4f),
+- Cloudflare static sites on Workers with static assets, not Pages.
+- Apply by hand first; the end state is agents running it under the policy (anfs-m1y4f),
   production changes as approvals. Where state is kept is a policy key, deferred.
 
 Dropped from the older `pdm` model: provider executables (`pdm.d/<package>/<kind>`), image
@@ -85,19 +87,18 @@ deployment's own `main.tf`, and `.env.schema` for targets and blueprints.
 | `pim blueprint list\|show\|check` | the blueprints in the catalog, each row its implementations; one's contract; the contract checked against each implementation |
 | `pim target list\|show` | the targets: provider, account, the credential names (never a value) |
 | `pim deployment list\|show` | the deployments in the spaces' repositories |
-| `pim plan [<deployment>...]` | in dependency order: the root module and tfvars generated, `tofu init`, `validate`, and `plan -out` when the target's credentials resolve |
+| `pim plan [<deployment>...]` | in dependency order: the root module and tfvars generated, `tofu init`, `validate`, and `plan -out` when the target's credentials resolve; one whose reference has no outputs yet waits |
 | `pim apply [<deployment>...]` | the saved plan, as saved |
 
 ## Open Questions
 
-- **Targets' shape**: the decision's words are `targets/<name>.yml`; the resource standard's part
-  1 is a folder per resource. The first build reads `targets/<name>/target.yml` (anfs-w6lbp, open
-  there).
-- **fnox and vsm's part**: resolving one target's references for one process (the seam in pim is
+- The first build's questions (targets' shape, DigitalOcean from git, account ids as a
+  target's inputs, the reference syntax, the resolver's protocol): open in anfs-w6lbp.
+- fnox and vsm's part: resolving one target's references for one process (the seam in pim is
   ready; the resolver is theirs).
-- **State**: local per deployment in the first build; remote state and its encryption (anfs-2ee4)
+- State: local per deployment in the first build; remote state and its encryption (anfs-2ee4)
   a policy key when taken up.
-- **The older plans** (anfs-nrjj, anfs-cajq, anfs-2hxg: the pdm model): dropped or reshaped for
+- The older plans (anfs-nrjj, anfs-cajq, anfs-2hxg: the pdm model): dropped or reshaped for
   VMs on Proxmox; the person's call.
 
 ## Out of Scope
