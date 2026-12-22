@@ -160,3 +160,34 @@ so they were not written through it.
   `tests/all --changed main`: the failures left are on the base too (tsm's and dsm's summaries,
   psm's floor, ANFS_MACHINE_DEFAULT undocumented, socket's implode, a dvm bus timeout). For the
   ponytail audit next.
+
+## Audits (three, independent, 2026-12-22)
+
+Branch m1y4f at 7035a1f, base 3626042. Reports: `~/work/m1y4f-audits/` (ponytail-audit.md: 1
+critical, 7 high, 6 medium, 6 low; security-audit.md, Cloudflare's, diff mode, code not run: 6
+medium, 1 low; sharp-edges.md, Trail of Bits': 2 critical, 3 high, 4 medium, 3 low; every
+ponytail and sharp-edges finding reproduced by a probe). THREAT-MODEL.md beside them. None was
+given the builder's summary.
+
+Grouped by cause (P ponytail, C Cloudflare, S sharp-edges):
+
+| # | Cause | P | C | S | Fix proposed (Claude) |
+|---|---|---|---|---|---|
+| A | First-words matching on raw argv: options before the subcommand (`git -C . push`, `anfs --json organization add`), aliases (`ppm rm`, `anfs source rm`), the command's own executable (`anfs-inbox`, `git-push`), case on macOS (`SUDO`) | crit 1, high 2-4, med 12 | F4 | crit 1 | Normalise before matching: a tool's global options dropped by its own option table (cli.sh knows anfs tools'; git's from a short list), aliases resolved through cli.sh's alias table, `<tool>-<cmd>` executables mapped, first word compared case-folded where the filesystem folds |
+| B | A command given as one string is always allowed | - | - | crit 2 | The decision function refuses a word with spaces as argv[0] (or splits it, shell-style, and says so); the RPC method takes an array only |
+| C | "Never push to main" cannot hold by argv (`-f`, `HEAD:main`, `+main`, `allow: [git push origin]` lifts it) | - | F6 | high 4 | Say it plainly: the default branch is guarded by the git hook and branch protection (chorus's guard, the GitHub App), not by argv; the policy denies `git push` to agents and a machine may lift it whole; the schema's example and the docs' examples fixed and tested |
+| D | Broken input opens the policy: empty or truncated kernel default, a dangling organisation link, an empty schema, a second `policy:` key or document, YAML aliases past the schema | high 5-6, med 9, 11, 13, low 16 | - | med 8 | Fail closed on every load problem: a file that does not parse, is empty, has two documents or keys, or uses aliases refuses that layer (deny all there), and check says so |
+| E | Where the policy is read from is the caller's to choose: `ANFS_LIB` / `ANFS_WORK` give the kernel default (the agent's own worktree), `XDG_CONFIG_HOME` gives machine.yml; organisation and space files read from live, uncommitted checkouts | high 7 | F1, F2 | med 7 | The kernel default from the installed anfs only (no environment path); machine.yml from a fixed path; organisation and space layers read from the source's committed HEAD (`git show HEAD:...`), never the working tree |
+| F | A space lifts its organisation's deny (builder's recommendation 7) | med 14 | F3 | high 5 | Deny is final below the machine: an organisation's deny is a floor no space lifts (all three recommend it) |
+| G | Gaps in the default: `anfs source push`, `anfs source install`, the `rm` aliases, credential and egress commands | high 8 | F5 | med 9 | Add them; a test that every kernel command changing sources, organisations, spaces or packages is denied, from cli.sh's own command table |
+| H | Rules that can never match pass the schema (globs, `Bash(curl:*)`, a mistyped `group:`) | - | - | high 3 | The schema rejects rule syntax it does not match, and an unknown group |
+| I | Smaller: `allows SPACE sudo -h` prints help and exits 0; `--json` breaks on control characters; an empty word after `anfs` kills the caller; `person` trusted when `ANFS_RUN` is unset; exit codes other than 0/1; space `.` from the working directory | med 10, low 15, 17 | F7 | low 10-12 | Each as the reports say |
+
+Found by one audit only: B (sharp-edges), E's framing as "the caller picks the inputs" (Cloudflare),
+D's YAML aliases and second documents (ponytail), H (sharp-edges).
+The builder's own list for an auditor: the ceiling logic (F, confirmed), fail closed too harsh
+(the audits found the opposite: it fails open on broken input, D), yq quirks (D), aliases and
+wrappers (A, confirmed), the `anfs bus|agent|inbox` words, the old space `policy:` shape (not
+raised by any audit).
+Verdict (Claude): not safe to merge; the design holds, the matching and the loading do not. Fix A
+to I on the branch, then the same three audits again on the fix.
