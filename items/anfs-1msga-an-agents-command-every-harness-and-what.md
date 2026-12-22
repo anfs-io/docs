@@ -92,3 +92,97 @@ Related: units/chorus.md (decisions 12, 16, 18; plans 03, 05), anfs-hgiui, anfs-
 6. Build it now: the CLI, then a ui plugin over RPC, and the SDK re-exported.
 
 **Decided:** (the person, 2026-12-23) herdr first: herdr-core (`hc`) is agm's default session host, its adapter built first; tmux is the fallback (the person moves from tmux to herdr).
+
+## Build (Claude, 2026-12-23)
+
+Branches `agm`, not pushed, not merged: kernel ~/work/agm-kernel (d0ba18d, 9 commits),
+extensions ~/work/agm-extensions (7ee1624, 5), runtime ~/work/agm-runtime (17d34c1, 1), sdk
+~/work/agm-sdk (cc92333, 2). Nothing live was started, changed or resumed; no token spent.
+
+**Phase 1, the model** (kernel, extensions)
+- The catalog kind `agents/` (`agents/<name>/agent.yml`, `anfs catalog list agents`), its schema
+  `~/.local/share/agm/agent.schema.yml` (description, harness, role, instructions, model, skills,
+  mcp, wake, tools, toolkit, run always|event, session interactive|headless, where host,
+  budget_usd).
+- The harness contract: `meta.harness` and `~/.local/lib/agm.d/<pkg>/adapter` (interactive, turn,
+  attach, mcp list, hooks check|sync). claude has an adapter (spend from its status line's
+  `cost.total_cost_usd` in a session, `total_cost_usd` per headless turn); opencode and pi declare
+  `meta.harness` only (no-adapter).
+- The session host contract (`agm help hosts`): `meta.session_host {name, title, priority}` and
+  `agm.d/<pkg>/session-host` (start with an env file, list, status running|idle|blocked|exited|
+  unknown, deliver 0/75/1, attach, logs, stop, events optional), keyed by agm's id as a label.
+  herdr-core (anfs/herdr, priority 20, the default by priority, not by name: the kernel names
+  none) through `hc connect`, `terminal.run` env, `--if idle`, events with resync; tmux (anfs/tmux,
+  10) on agm's own `tmux -L agm`, status unknown and blind delivery. `AGM_SESSION_HOST` overrides.
+- space.yml `agents:` takes `agent:`, `run:`, `session:` (wsm's schema, anfsd's parser).
+- `extensions/agents/coordinator` (claude, run always, interactive, budget 5).
+
+**Phase 2, the CLI** (kernel `packages/agm`, `anfs tool check agm` passing)
+- `agm ls|show`, `harness ls|show`, `host ls`, `sync [-n]`, `check`, `up|down|status [space]`,
+  `attach <space>/<role>`, `__exec` (anfsd's), and anfs agent's commands: `run ls|show|logs|stop`,
+  `rules`, `match`, `unhandled`, `redispatch`, `pause`, `resume`, `paused`. `anfs-agent` removed;
+  anfs inbox, anfs bus, wsm, docs, skills and tests moved to agm. wsm gained `mcp ls|sync`.
+- sync reuses psm sync, wsm skill install, wsm mcp sync and the adapters' hooks; instructions are
+  linked from `AGM_INSTRUCTIONS` (a file of the person's own is left, `replaced`).
+- Claude Code attach: interactive is the session host's attach (herdr/tmux); headless has no
+  running session, so `agm attach` stops it, runs `claude --resume <id>` here, and starts it again.
+- Tests: agm.bats 16, runs.bats 19, wsm mcp.bats 5, anfsd inbox.bats 9 and bus.bats 25, anfs
+  resolve 33, sources 33: all pass. layering: no new hits (its test 8 fails as on main: psm
+  scope.bats, ppm anfs-upgrade.bats, a stale sources.sh entry); isolation.bats 9 and 10 fail on
+  suites agm does not touch (scope.bats in anfs, pcm, ppm; tsm's).
+
+**Phase 3, runtime** (anfsd `internal/resident`)
+- anfsd reads `agm status --json` at start and SIGHUP, starts `agm __exec` (setsid, the run
+  allow-list plus AGM_AGENT_DIR, ANFS_AS; never ANFS_RUN) only after `agm up`; backoff, crashed
+  after 5 ends in 10 min, down, off (`ANFSD_AGENTS=off`, `dispatcher: none`), paused, budget (24 h
+  of `spend.jsonl`, and residents count in the daily ceiling); adopts live agents on restart.
+  Settings ANFSD_AGENTS, ANFSD_AGENTS_TICK, ANFSD_AGM (kernel anfsd.env). `go test ./...`, `go
+  vet` clean; e2e.bats not run.
+
+**Phase 4, the ui plugin** (kernel `packages/agm/ui`, routes all in `AgmUi::Paths`,
+`packages/agm/ui/lib/paths.rb`): agents of a space (`/agents?space=`, `/agents/<space>/<role>`
+with up and down), definitions, harnesses, hosts and drift under /admin, rail entries. Only agm's
+RPC methods. plugin-test 20/20, RuboCop clean, a trial ui (a throwaway dev-image container) in
+Playwright's headless shell 56/56. After r569a only `AGENT` changes (to `/agents/<role>`).
+
+**Phase 5, the SDK**: schema and client regenerated (26 agm methods, wsm.mcp.*, anfs.agent.*
+removed), rake 76 runs 0 failures, RuboCop clean; kernel's vendored SDK refreshed. The temp HOME
+it was exported from: `/private/tmp/claude-501/s/890545998482/scratchpad/sdkhome.sh`.
+
+**End to end** (macOS, temp HOME): `agm __exec` with a stub harness on the real tmux adapter
+(private socket) and the real herdr-core adapter (scratch HC_SESSION, stopped after): started,
+the start prompt and two wake batches delivered, nothing of the caller's env, TERM stopped the
+session and released the lease. It found an env bug in both adapters' wrapper (fixed, 7ee1624).
+anfsd's own supervision was proven with a fake agm (TestRunSupervisesAgents).
+
+**Open** (the person's)
+1. The organisation's default agents (a coordinator by policy, organization.yml) and whether agm
+   up is ever automatic; ANFSD_AGENTS defaults on but nothing starts without `agm up`.
+2. Agent lifecycle events (agent.started, agent.crashed ...) belong in the events registry.
+3. `wsm new -i` asking which agents (the space-sections contract).
+4. Which MCP servers a dispatched run gets (anfs-rlvxb); a resident gets its definition's `mcp:`.
+5. `anfs bus status` has no agents row yet.
+6. On Debian under systemd's default KillMode an anfsd restart kills its residents
+   (KillMode=process or a unit per agent).
+7. After r569a: the reserved-names line for `agents` (r569a's format); the plugin assumes `agents`
+   and `harnesses` stay free as URL words.
+8. anfs/anfs `spaces/space.yml`'s comments still say `anfs agent` (no worktree of it here).
+9. Smoke (a) of anfs-zx2g6, real Claude Code reporting working/idle/blocked to herdr, is the live
+   proof's.
+
+**Debian VM step** (herdr and tmux): in a pmm debian-13 VM, `ppm install anfs/herdr anfs/tmux`,
+`sudo loginctl enable-linger <user>`, `timeout 300 bats packages/herdr/tests/session-host.bats
+</dev/null` (9) and `packages/tmux/tests/session-host.bats` (5); then `systemctl --user
+list-units 'herdr*'` shows none left.
+
+**The live proof** (the person, with Claude)
+1. Review and merge the four `agm` branches; `anfs source update`; `ppm install anfs/agm`
+   (anfsd, herdr, claude upgraded); install the runtime build.
+2. `agm harness ls`, `agm host ls` (herdr-core current), `agm sync -n`, `agm sync`, `agm check`.
+3. In the anfs space.yml: `agents: {coordinator: {agent: anfs/coordinator}}`; `agm ls`, `agm status`.
+4. `agm resume` (dispatch is paused since 2026-12-16), then `agm up anfs`; `agm status anfs`
+   running; `agm attach anfs/coordinator` joins the Claude Code session; `agm run logs
+   anfs/coordinator -f` follows it.
+5. An event the coordinator wakes on (e.g. `anfs report`), delivered when it is idle; the spend
+   in `agm status`; `hc server stop` and back: agm resumes the conversation.
+6. `agm down anfs`; `agm pause` if dispatch should stay paused.
