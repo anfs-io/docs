@@ -56,6 +56,7 @@ allow-list, the telemetry stack.
 - [anfs-sakp8](../items/anfs-sakp8-containers-on-a-mac-can-forge-tailnet.md) bug, draft: Containers on a Mac can forge tailnet identity headers via host.containers.internal
 - [anfs-tm9xz](../items/anfs-tm9xz-evaluate-tsdproxy-vs-anfs-tsbridge-the.md) plan, draft: Evaluate: TSDProxy vs anfs, tsbridge the alternative (incorporate)
 - [anfs-z9lwe](../items/anfs-z9lwe-postgres-valkey-and-glitchtip-publish-on.md) bug, draft: postgres, valkey and glitchtip publish on 0.0.0.0 by default: on a Mac that is the LAN
+- [anfs-mszto](../items/anfs-mszto-observing-the-ui-traces-on-errors-to.md) plan, draft: Observing the ui: traces on, errors to GlitchTip, alerts to an agent that fixes (the loop)
 - [anfs-9m4r](../items/anfs-9m4r-telemetry-dashboards-the-site-provider.md) task, done: telemetry dashboards: the site provider, vendored and pinned dashboards
 - [anfs-ae0v](../items/anfs-ae0v-telemetry-0-4-0-victorialogs-syslog-on.md) plan, done: telemetry 0.4.0: VictoriaLogs, syslog on 1514, the journald endpoint
 - [anfs-wesi](../items/anfs-wesi-telemetry-0-3-0-victoriametrics-the.md) plan, done: telemetry 0.3.0: VictoriaMetrics, the metrics pipeline, Grafana source, bind hook
