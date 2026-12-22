@@ -299,3 +299,7 @@ and optional; settings use the same words as the files.
 | `anfs source set <org>/<label> <key> <value>` | `origin`, `ref`, `clone` |
 | `anfs source update [<org>/<label>]` | clone what is missing, pull the rest |
 | `anfs source push [<org>/<label>]` | push |
+
+**Decided:** `ui` is a boolean on an organisation: `ui: true` (the ui shows it: Home, the rail's
+counts), not a map; `{home: true}` was YAGNI. If more is ever needed, it widens into a map then, a
+clean cut (the person, 2026-12-22; supersedes anfs-z4d1u's map).

@@ -58,3 +58,7 @@ returns each source's `ui:` map in the row it already returns; the ui reads it t
 by mounting `~/.config/anfs`. Changing a flag from the ui, if it ever does, is an SDK method that
 anfs carries out on the host. The ui pulls (its cached reads, refreshed); a push on `source.changed`
 (anfs-29jki) can come later (the person, 2026-12-22).
+
+**Decided:** superseded: the flag is a boolean, `ui: true` on an organisation in
+`~/.config/anfs/organizations.yml` (anfs-25m4x's final shape); a map only if more is ever needed
+(the person, 2026-12-22). The dropdown orders and filters by it and by the organisations' priority.
