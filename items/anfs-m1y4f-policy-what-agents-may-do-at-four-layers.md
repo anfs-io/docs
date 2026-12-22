@@ -320,3 +320,9 @@ nothing about schema.sh. Tests run on the lift: schema.bats 10/10; the smoke set
 (settings 1-2, work 1, 4, 13, registry 40-41, isolation 9-10) fail the same on main a73ba94.
 
 **Decided:** (the person, 2026-12-23) merge the lift. Merged and pushed: kernel main d4e7373 (schema.sh fails closed, schema.bats 10/10, the Security page true today). The rest stays on m1y4f, deferred; closing it as not implemented is the person's call later.
+
+**Decided:** (the person, 2026-12-23) closed as not implemented: the layered command policy cannot
+be enforced while agents run as the person (round two's conclusion). The `m1y4f` branch (local
+only, never pushed), its worktrees and the audit reports are deleted; what was worth keeping is
+merged (kernel d4e7373) and recorded above. Isolation goes on in anfs-g5i69 (OpenShell). The
+process (three independent audits, fix, re-audit, compare) is kept as its own item.
