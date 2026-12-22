@@ -1,7 +1,7 @@
 ---
 type: item
 id: anfs-iwot6
-title: "Deferred: the ui reads a snapshot of dsm's index directly (Sequel), if scoped reads are not enough"
+title: "Deferred: read replicas of dsm's index: one writer per store's host, read-only copies for readers"
 kind: idea
 state: draft
 unit: ui
@@ -10,9 +10,17 @@ created: 2026-12-22
 generated: {by: claude-code, at: "2026-12-22T08:43:49+08:00"}
 ---
 
-# Deferred: the ui reads a snapshot of dsm's index directly (Sequel), if scoped reads are not enough
+# Deferred: read replicas of dsm's index: one writer per store's host, read-only copies for readers
 
 Only if anfs-tfja3's numbers say scoped reads are not enough.
+
+A distributed read replica of a derived database. Each store's index has one writer, dsm on the host
+that holds the store's clone; every other reader (the ui, another host's ui, any client that can live
+with a copy a little behind) reads a read-only replica. Git stays the truth: the index and every
+replica of it can be deleted and built again, so a replica that is lost or behind is never data lost.
+Replication is snapshot shipping (a whole consistent copy, renamed into place), not a stream of
+changes; at 6–20 MB a store that is enough until it is not, and then a streaming replicator
+(Litestream, LiteFS) is the next step, not a design change.
 
 ## Measured (2026-12-22, this Mac, anfs-dev's store, 695 items)
 
