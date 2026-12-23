@@ -6,6 +6,7 @@ kind: task
 state: draft
 unit: ppm
 after: [anfs-k3ehi]
+needs: person
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T02:37:06+08:00"}
 ---
@@ -20,3 +21,21 @@ so the coordinator installs what a merge changed; anfsd and nats flagged by hand
 restart, not only an install).
 
 Why: anfsd's landing decides today what to install after a merge; that is a tool's question.
+
+**Needs the person:** anfsd's lander (runtime `go/internal/land/git.go`, `installs`) flags two
+more things after a merge that are not packages, so `ppm changed` leaves them out: a
+`containers/<name>/` change (`pcm down` and `pcm up` by hand) and a change to anfsd's own source
+(`go/`, rebuild and restart anfsd). Once anfsd's landing goes (anfs-0y7yr), nothing says them.
+Recommendation: containers are pcm's question, `pcm changed <repo> <base>..<head>` in the same
+shape (a task in unit pcm); anfsd's rebuild is one line in the runtime's AGENTS.md, which the
+coordinator reads, and no tool.
+
+## Log
+
+- Built (claude-code, 2026-12-24): `ppm changed <repo> <base>..<head>`, kernel 3b7f03b4
+  (`distro/lib/ppm/changed.sh`, `packages/ppm/tests/changed.bats`, README). The range is what
+  `<head>` changes since its merge base; `<repo>` a source (`anfs/kernel`, or an organisation for
+  its default source) or a directory in its clone or a job's worktree. Each installed package is
+  `install`, `by hand` or `gone`; `--json` adds `source` and `files`; `--grant read`. By hand is
+  the package's own declaration, `meta: {install: {by_hand: <why>}}`, on anfs/anfsd and anfs/nats,
+  not names in ppm. The SDK's generated `ppm.rb` gets the method when it is next regenerated.
