@@ -5,6 +5,7 @@ title: "psm's, pmm's, vrm's, stm's and agm's files read around them: core, wsm, 
 kind: plan
 state: draft
 unit: catalog
+needs: person
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T05:03:31+08:00"}
 ---
