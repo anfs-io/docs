@@ -76,3 +76,12 @@ as `anfs implode` promises, and it should be visible when it is made. Linger fai
 - (claude-code) Left for the coordinator: nats, anfsd and herdr's versions are not bumped, so a
   machine gets anfs/linger at their next version (vrm's, after the release). hc (herdr-core) turns
   linger on itself at run time; anfs records nothing for that, so no remove undoes it.
+- (claude-code) Merged after 0.51.0: kernel `fdl9a` rebased on main 68ae8c2e (ov2uo's merge) with
+  no conflict (9934f632 → 5fbc1940) and merged `--ff-only` into kernel main at 5fbc1940;
+  extensions `fdl9a` was on main already, merged `--ff-only` at aabf3ab. Worktrees and branches
+  removed, nothing pushed. Tests at the rebased heads: linger.bats 10/10, service.bats 11/11,
+  system.bats 13/14 (test 7 fails on main as well: 11/12 there). `ppm validate` over both: 74 ok,
+  27 warn, no fail. `ppm upgrade -y` on this Mac installed anfs/linger 0.1.0-dev.1 (no change on
+  macOS) with nats and anfsd (0.51.0), which restarted the bus; `ppm check` 240 ok, `anfs bus
+  status` ok (the session watch too) but `post-merge core`, an old run's failure (066a667,
+  2026-12-15).
