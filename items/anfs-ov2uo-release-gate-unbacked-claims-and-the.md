@@ -70,6 +70,13 @@ anfs-lwwy7).
    tag) reads the part's last CI run on its branch head and stops on a failure (asked first; `-y`
    tags anyway, recorded in the release's record).
 
+**Decided:** (the person, 2026-12-23) fix 3 is not built: work committed in another organisation's
+repos happens only while anfs is under heavy development; tight boundaries between organisations
+will end it, and soon a commit into another organisation's repo will be flagged with a warning.
+The gate stays as it is; for a heavy development spell it is overridden with a yes: `vrm gate`
+on blocking findings asks to go on (a terminal; `-y` without one), and the release's record
+says it was overridden and which findings, instead of editing `gate.waits` in release.yml.
+
 ## The leftovers of chorus
 
 chorus's work has moved (records to dsm, the guard and skips to agm in anfs-1cmao, reports and the
