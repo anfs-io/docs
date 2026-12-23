@@ -1,0 +1,130 @@
+---
+type: item
+id: anfs-860hm
+title: "dsm owns the docs store: other tools use its commands, never its files; anfs tool check holds it"
+kind: plan
+state: draft
+unit: dsm
+needs: person
+created: 2026-12-24
+generated: {by: claude-code, at: "2026-12-24T04:31:09+08:00"}
+---
+
+# dsm owns the docs store: other tools use its commands, never its files; anfs tool check holds it
+
+The person's principle (2026-12-24): one tool keeps each kind of thing, and every other tool goes
+through its commands, its library's public functions or the toolkit API, never its files. For
+dsm: when it needs a space's facts it filters `wsm ... --json` with jq, never parses space.yml.
+The evaluation, every place, the prototype check's counts:
+[the research](anfs-860hm-dsm-owns-the-docs-store-other-tools-use.research.md).
+
+## Spec
+
+Today 6 tools and 3 skills touch the docs store's files directly, 24 places: anfs bug 8 (core's
+report.sh writes and edits items with its own copy of dsm's id, slug, prefix and front matter
+rules), rsm 5 (dsm's private functions, the store as of a past commit, trailers from git log, its
+report written by hand), wsm 3 (role list, migrate and validate of `stores:`), vrm 2 and cxm 2
+(their release and context documents written by hand), agm 1 (the guard reads `stores:` from
+space.yml); the skills tell agents to set `state:` and write `## Log` lines by hand. dsm, the other
+way, reads space.yml itself in 4 places (stores:, stores.also, notices.demand, the space id),
+works out a space's parent from its id, and reads the event log's files. dsm's ui plugin, cxm
+(apart from its document), the ui, anfsd's sink, the sdk and events are clean.
+
+The worst is anfs bug: two writers of a dsm kind in core (`new`, anfs-6o1zb, and `__sink`,
+anfs-zf3vi), past dsm's own write path, from a layer that may not depend on dsm. Making `anfs bug
+new` write the item itself was the wrong direction: the item is dsm's to make.
+
+When this is done:
+
+- When a tool's code reads or writes another tool's declared files, state or formats, `anfs tool
+  check` and `tests/ownership.sh` shall fail unless `.ownership-allow` lists it with an item.
+- When a report is filed into a docs store, its item shall be made, noted and closed by dsm's
+  commands only; report.sh shall hold no knowledge of `items/`, `.anfs/store.yml` or front matter.
+- When rsm, vrm or cxm write a document, they shall write it with `dsm new doc --from -`.
+- When dsm needs a space's stores, parent or tree, it shall filter `wsm ls --json` or `wsm repo
+  list --json`; no dsm code shall read a space.yml.
+
+## The rule, drafted
+
+For kernel AGENTS.md, a section after Layering:
+
+> ## One tool keeps each kind
+>
+> Every kind of thing has one tool, the kinds register's (`anfs catalog kinds`), which alone reads
+> and writes its files, its state and its formats. Every other tool goes through that tool's
+> commands (`--json`), its library's public functions, or the toolkit API, never the files, even
+> to read them; a tool that needs something the commands do not give asks for the command. People
+> and agents edit a record's prose by hand; its fields change through its tool. Checked by `anfs
+> tool check` and `tests/ownership.sh`; a known debt is a line of `.ownership-allow` with its item.
+
+For the anfs-tool skill (writing a tool), under what needs judgement: "Your tool keeps what its
+package declares (`meta.kinds`, `meta.keeps`, its XDG directories). Another tool's records or
+state are read through that tool's `--json` commands, never its files; if the command you need is
+missing, file it on that tool rather than reading around it. Never hand out a path to your own
+files in `--json` when the caller wants what is in them."
+
+For the builders' glossary, no new word is needed: the kinds register's phrase, "a kind's tool",
+says it, and `owner` is avoided (the consumers' glossary keeps it off organisations, and rsm's
+audience `owner` is a seat). A new term only if the person wants one: "keeper" (Q2).
+
+## Plan
+
+Each step its own job; the check lands first with every hit a listed debt, then the violations go
+one by one, each deleting its `.ownership-allow` lines.
+
+1. The check: `meta.kinds[].files` and `fields`, `meta.keeps` (files, trailers, library's public
+   prefix) declared in dsm's, wsm's, ppm's, pcm's, psm's, agm's and anfsd's package.yml; the XDG
+   directories and private `_functions` derived; `tests/ownership.sh` with `.ownership-allow`
+   seeded by `--print` in kernel and extensions; the `keeps` row in `anfs tool check`; the
+   pre-commit piece. ~400 lines.
+2. The audit's deletions first (anfs-2qwi5: the old shapes, format 1), then dsm's additions:
+   `dsm new item --body - --aka --field --commit`, `dsm log`, lookup by alias, `dsm store show
+   --path`, `dsm new doc --from -`, `dsm list --at <rev>`, `dsm commits`; reads under `--grant
+   read`. ~650 lines. Ranked with the speed work (anfs-2nyqr, anfs-eoeiy): the history reads go
+   through the index.
+3. anfs bug: the item made by dsm, from `report.created` (anfs-9h15d's handlers), or until then one
+   `dsm new item --body - --aka <rid> --commit` call; close and note through `dsm state` and `dsm
+   log`; report.sh's store section (~400 lines) deleted, its tests moved to dsm's.
+4. rsm: commands for R1 to R5; measure the fork cost against the in-process reads.
+5. vrm and cxm: `dsm new doc --from -` for the writes; `dsm show --json` and `dsm doc --json` for
+   the reads (they exist: do these two now).
+6. wsm: `wsm ls --json` gains `parent`, each declared section's value and a change stamp; dsm's
+   stores.sh, notice.sh and index.sh filter it; `wsm role list|show` and the `stores:` migration
+   deleted; agm's guard takes `stores:` from `dsm store spaces --json` (or the same field).
+7. `anfs event ls --after <cursor> --json` for dsm's index; the skills (method.md, bug-fix,
+   project-eval) call `dsm state`, `dsm log`, `dsm search`.
+
+**Needs the person:**
+
+1. Q1: Adopt the rule as drafted above, in kernel AGENTS.md and the anfs-tool skill? Recommended:
+   yes, with the check (step 1) in the same release.
+2. Q2: A word for it? Recommended: none new; say "a kind's tool" as the kinds register does, and
+   never "owner". If you want one, "keeper" (`meta.keeps`), settled through domain-modeling.
+3. Q3: Prose by hand, fields through the tool: people and agents keep editing an item's Spec and
+   body as Markdown, while state, needs, aka and the Log go through dsm's commands? Recommended:
+   yes; tools never write either.
+4. Q4: anfs bug's item: dsm makes it as a handler of `report.created` (anfs-9h15d), anfs bug only
+   records and logs; or anfs bug calls `dsm new item --body - --aka --commit` once? Recommended:
+   the handler as the end state, the one call as the stopgap now; and reverse the item-writing
+   half of anfs-6o1zb and the store half of anfs-zf3vi's sink.
+5. Q5: rsm reads dsm in process for speed: give dsm a small public library (`dsm_*` functions,
+   documented, the underscore ones never called from outside) or commands only? Recommended:
+   commands, and a public library only where a measured read is too slow.
+6. Q6: wsm: `wsm ls --json` gains `parent`, the declared sections' values (stores, notices,
+   agents, ...) and a change stamp, so dsm and agm stop reading space.yml; and `notices:` becomes
+   dsm's declared section? Recommended: yes to all; and delete `wsm role list|show` and the
+   `stores:` migration (nothing in production).
+7. Q7: The documents rsm, vrm and cxm write (report, release, context): through `dsm new doc
+   --type <t> --from -`, though FORMAT.md 2.5 recorded them as those tools' writes? Recommended:
+   yes; FORMAT.md then says each is written through dsm.
+8. Q8: The check: `meta.kinds[].files` plus `meta.keeps` in package.yml as the declaration, and
+   `.ownership-allow` as a ratchet beside `.layering-allow`, failing from day one on new hits only?
+   Recommended: yes; also warn when a tool's `--json` hands out a path to its own manifest
+   (`wsm ls --json`'s `file`), since a path in a variable is what grep cannot see.
+
+## Log
+
+### 2026-12-24
+
+- The evaluation and the prototype check (kernel `3f98a7ae`, runtime `f504cda`, extensions
+  `4107bfe`): the research. No code changed.
