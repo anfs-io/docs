@@ -3,9 +3,10 @@ type: item
 id: anfs-49rxo
 title: "Skills cascade: a skill installed in a space reaches its subspaces, as a setting"
 kind: task
-state: draft
+state: done
 unit: wsm-spaces
 created: 2026-12-24
+closed: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T02:37:36+08:00"}
 ---
 
@@ -25,6 +26,7 @@ a subspace needs its organisation's.
 
 ### 2026-12-24
 
+- state: draft → done (claude-code)
 - built and merged (fast-forward), not pushed (claude-code): kernel aa0e4dfd, on anfs-7lsa5's
   settings.
 - The setting: space.yml's `wsm: {inherit_skills: true|false}` (true by default; wsm's second

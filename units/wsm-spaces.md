@@ -251,7 +251,6 @@ None left: the draft's four were answered on 2026-10-21 (decisions 13–17).
 - [anfs-hsgz6](../items/anfs-hsgz6-wsm-move-the-structure-is-the-meaning.md) idea, draft: wsm move: the structure is the meaning, ids are plumbing (forwarding, repair after a hand mv)
 - [anfs-veglg](../items/anfs-veglg-the-anfs-space-organised-into.md) plan, draft: The anfs space organised into departments: technical and marketing, each with its own skills
 - [anfs-0ty9d](../items/anfs-0ty9d-review-where-skills-belong-in-an.md) idea, draft: Review where skills belong in an organisation's spaces: the root space or a subspace
-- [anfs-49rxo](../items/anfs-49rxo-skills-cascade-a-skill-installed-in-a.md) task, draft: Skills cascade: a skill installed in a space reaches its subspaces, as a setting
 - [anfs-lkuz](../items/anfs-lkuz-spaces.md) plan, done: Spaces by `space.yml`, path ids, no tracker, one root
 - [anfs-g662](../items/anfs-g662-repo-lib.md) plan, done: `lib/anfs/repo.sh`: one clone at one path, for `anfs src` and `wsm repo`
 - [anfs-w4gw](../items/anfs-w4gw-skills-and-links.md) plan, done: `lib/anfs/skill.sh`, `wsm skill`, and `skills:` and `links:` in `space.yml`
@@ -260,6 +259,7 @@ None left: the draft's four were answered on 2026-10-21 (decisions 13–17).
 - [anfs-a14pw](../items/anfs-a14pw-wsm-id-new-writes-id-above-a-leading.md) bug, done: wsm id --new writes id: above a leading ---, leaving space.yml two YAML documents
 - [anfs-mtsyn](../items/anfs-mtsyn-space-repositories-as-sources-source-on.md) plan, done: Space repositories as sources: source: on a repository entry; links: and stores.also removed
 - [anfs-3corl](../items/anfs-3corl-wsm-ls-a-declared-space-never-installed.md) task, done: wsm ls: a declared space never installed here shows '- - no id'; say 'not installed'
+- [anfs-49rxo](../items/anfs-49rxo-skills-cascade-a-skill-installed-in-a.md) task, done: Skills cascade: a skill installed in a space reaches its subspaces, as a setting
 - [anfs-dnde2](../items/anfs-dnde2-wsm-home-move-the-claude-adapter-skips-a.md) bug, done: wsm home move: the claude adapter skips a project folder that is a link, leaving it dangling
 - [anfs-vib02](../items/anfs-vib02-donwunder33-its-space-and-docs-store-wsm.md) task, dropped: donwunder33: its space and docs store (wsm new, a docs repo, dsm), after organization new
 <!-- /dsm:items -->
