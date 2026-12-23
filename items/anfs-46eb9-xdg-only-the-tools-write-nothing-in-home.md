@@ -4,6 +4,7 @@ id: anfs-46eb9
 title: "XDG only: the tools write nothing in home outside XDG; spaces and work move from ~/spaces and ~/work"
 kind: plan
 state: ready
+needs: person
 unit: setup
 after: [anfs-k61py]
 created: 2026-12-23
