@@ -126,3 +126,9 @@ question.
 - A consequence to know: every `anfs organization` or `anfs source` change after a join edits a
   file inside the organisation's source, so that clone has local changes until they are committed
   and pushed (as with the old `.fleet` clone).
+- (claude-code) Merged after 0.51.0: `e1qgw` rebased on kernel main 5fbc1940 (fdl9a's merge) with
+  no conflict (f5124748 → 94ae2cbd; fleet's version is the release's 0.51.0) and merged
+  `--ff-only` into kernel main at 94ae2cbd; the worktree and branch removed, nothing pushed.
+  Tests at the rebased head: packages/fleet/tests/fleet.bats 21/21; `ppm validate` 74 ok, 27 warn,
+  no fail. `ppm upgrade -y` on this Mac re-stowed fleet (0.51.0); `fleet show`: this machine is
+  in no fleet.
