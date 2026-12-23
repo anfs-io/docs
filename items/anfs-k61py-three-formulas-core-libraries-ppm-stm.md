@@ -159,8 +159,8 @@ return. Nothing merges into a main except task 0; nothing is pushed.
 - [x] 1. Core names nothing above it (the kinds register, stacks.sh); ppm copes with mise absent; anfsd's service PATH is a fixed one plus what packages declare, as a setting.
 - [x] 2. Each package's layer marked (core, anfs, common, anfs extensions, fleet extensions); a lint checks a package's layer against what it depends on. Repos do not move.
 - [x] 3. iso, cim, pim, pmm-installers, mise to common; git's and ssh's config marked the person's; herdr in the anfs layer.
-- [ ] 4. The formulas: anfs-core (the libraries, ppm, stm) and anfs (core and the anfs tools; depends on git and herdr), from one release.
-- [ ] 5. The fleet tool as a package: `fleet join` adopts this machine's machine.yml into a `.fleet` repo.
+- [x] 4. The formulas: anfs-core (the libraries, ppm, stm) and anfs (core and the anfs tools; depends on git and herdr), from one release.
+- [x] 5. The fleet tool as a package: `fleet join` adopts this machine's machine.yml into a `.fleet` repo.
 - [ ] 6. The ui (the person, 2026-12-23, widened): a common ui gem beside the bus's SDK; the anfs ui refactored onto it, the fleet's pages (the System page) moved out; the fleet app on the same gem; both show a common tool's pages (pcm, pmm...) only when it is installed (plugins shipped by those packages); both optional packages bringing pcm and podman, telemetry its own package. Branch k61py-ui.
 - [ ] 7. Tested from the branch: a temp HOME on the Mac, a fresh Debian VM (pmm) through each rung of the ladder; then merged, and the person's end-to-end test.
 
@@ -207,6 +207,36 @@ return. Nothing merges into a main except task 0; nothing is pushed.
   `anfs tool check` all ok (5 skips: no rows in an empty HOME, no claims, no kind).
   registry.bats 41/42 and isolation.bats 9 fail on dsm's, tsm's, psm's and others' files, not
   fleet's (fleet's guard link added).
+- The fleet tool folded into `k61py` (claude-code, 2026-12-23): `k61py-fleet` rebased onto kernel
+  `k61py` and fast-forwarded (dde1102), its worktree and branch removed. Marked `layer: fleet`
+  (a15e897); fleet.bats 16 of 16 against this checkout's library.
+- Choices 1–3 built (claude-code, 2026-12-23), not merged, not pushed: extensions 6a44e09: git
+  0.5.0 and ssh 0.3.4 `layer: common` (git brews git, gh, git-filter-repo; ssh is the system's
+  client); the person's git aliases and helpers and nvim's git plugins moved to a new package
+  anfs/rjayroach-git 0.1.0 (`layer: person`, depends on git); claude 0.6.3, pi 0.4.2, opencode
+  0.5.2 depend on agm. Kernel a15e897: the anfs layer may depend on common. `ppm validate` over
+  the three branch checkouts (validate.bats, ANFS_TEST_EXTENSIONS and ANFS_TEST_ANFS): 80
+  packages, no fail, 11 warnings, all "depends on no <layer> package": dev, antigravity, beads,
+  herdr-tui, hermes, omlx, orca (anfs extensions) and tsm, ansible, fnox, node-exporter (fleet
+  extensions). Bats: validate.bats 6/6, git's and ssh's 68/68.
+- Task 4 built (claude-code, 2026-12-23), not merged, not pushed, nothing installed or tapped:
+  kernel 5d666c3, b375775; tap `k61py` 6cedd32 (worktree `~/work/k61py-homebrew-tap`, on the
+  tap's unpushed 1336444). Formula/anfs-core.rb is the former anfs.rb (distro's bin and lib: anfs,
+  ppm, stm, the library), no mise, `link_overwrite` of the old keg's paths; Formula/anfs.rb
+  depends on anfs-core and git and installs distro/share/anfs/setup.d/anfs.yml (stacks:
+  [anfs/system], packages: [anfs/herdr]), which `anfs setup` now reads from
+  `<prefix>/share/anfs/setup.d` (none: the base only). vrm: `formula.file` may be a list, each set
+  to the one tag tarball in one commit; releases/anfs names both. ppm's self-upgrade is
+  `brew upgrade anfs-io/tap/anfs-core` plus anfs when installed (opt/anfs-core); install.sh records
+  both formulas for implode --all. Bats: formula.bats 7/7 (two new: a list, a missing formula),
+  vrm.bats 7/7, setup.bats 18/18 (three new), anfs-upgrade.bats 11/11 (one new),
+  install-brew.bats 5/5 (one new), the tap's tests/formulas.bats 3/3 (both kegs laid out and
+  linked as brew would, from `git archive` of kernel k61py); `brew style` clean on both formulas.
+  Not run: `brew audit` and `brew test` (anfs-io/tap is not tapped here; tapping changes this
+  Mac's Homebrew): task 7's, with the fresh-machine test, written in the tap's README ("Trying the
+  formulas on a fresh machine"). The layering ratchet fails on kernel main and on the branch alike
+  (137 hits, the same set); task 4 adds three allow lines (herdr in the anfs layer's setup file,
+  anfs-k61py).
 
 ## The uis and the bus (2026-12-23)
 
@@ -232,3 +262,34 @@ The agent's questions, answered with the smallest reversible choice consistent w
    packages that bring them.
 Known after the merge: this Mac loses mise's shell activation until `ppm install anfs/mise`; the
 cutover's merge runs it.
+
+## Choices in folding the fleet tool, choices 1–3 and task 4 (Claude's choices, not confirmed by the person, 2026-12-23)
+
+1. The fleet tool's branch was rebased onto `k61py` and fast-forwarded (linear history), not merged.
+2. ssh in extensions held nothing of the person's (his keys and hosts are rjayroach/ssh already):
+   the whole package is common. Its tool is the system's ssh client, no Homebrew openssh, so this
+   Mac's ssh and the 1Password agent stay as they are.
+3. git in extensions is common and brews git too; what was the person's in it (gacp, gmv, gpl,
+   git-status, git-reorg, gh-create-repos; nvim's gitsigns and fugitive with their keys) moved to
+   a new package, anfs/rjayroach-git (layer person), kept in extensions until the person's own
+   extensions repo exists. Its name is a placeholder. After the merge this Mac loses those
+   aliases until `ppm install anfs/rjayroach-git`.
+4. The harnesses that declare agm are the three with an agm adapter: claude, pi, opencode.
+   Antigravity, hermes, omlx, orca, beads and herdr-tui stay warnings, as do the fleet
+   extensions with no fleet tool to depend on yet (tsm, ansible, fnox, node-exporter).
+5. anfs-core is the former anfs formula renamed, the `anfs` command included: setup and the
+   sources are the master command's, which core ships (the person's decision on the wrappers).
+   The anfs formula installs no tool: only the anfs layer's setup file; the layer's tools stay
+   packages, installed by `anfs setup` from the sources.
+6. The anfs layer's setup installs anfs/system (as `anfs setup` did) and anfs/herdr; the agents
+   stack (nats, anfsd, agm) stays opt-in as today. herdr-core has no Homebrew formula, so "the
+   anfs formula depends on herdr" is the setup file naming its package (the vendor's installer).
+7. The setup file lives in core's distro/share/anfs/setup.d, so both formulas come from the one
+   tag tarball and a checkout sets up as anfs (every layer's file); a fleet formula adds its own
+   file there later.
+8. One release, two formulas: vrm's `formula.file` takes a list (same tap, same tarball, one
+   commit), not a list of formula maps.
+9. ppm's upgrade of a Homebrew anfs upgrades anfs-core and, when installed, anfs in one `brew
+   upgrade`; anfs-core's `link_overwrite` takes over the old anfs keg's bin and lib on the first
+   upgrade after the split (to be checked by task 7's upgrade step).
+
