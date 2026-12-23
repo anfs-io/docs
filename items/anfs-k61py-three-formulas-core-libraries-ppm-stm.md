@@ -77,3 +77,23 @@ Linux and its smoke test (anfs-zx2g6, recommendation 5).
 
 **Decided:** fnox is out of the way for this refactoring: the installation procedures are what
 matter (a how-to for an API key); the 1Password ssh agent keeps working.
+
+## More answers (the person, 2026-12-23)
+
+**Decided:** the anfs stack proper is what agents need: dsm, wsm, anfsd (with nats, the events
+and the runtime), agm with herdr, psm, cxm and rsm. pcm and pmm become extension packages: they
+bring podman and qemu, heavy and not required by the agent-native stack.
+
+**Decided:** the ui is optional, an anfs extension that brings pcm and podman (the telemetry
+containers beside it); the CLI does everything, basic reporting and listing included: CLI first.
+The fleet's ui (the System page's content: Tailscale, packages, the node) is likewise an external
+package. Both are Roda apps, so they share a common Ruby toolkit (a gem, beside the bus's SDK)
+for the ui's common functionality (the plugin host, the list and show pages, the RPC client).
+
+**Decided:** everything stays under the anfs organisation. For the cutover the repos stay as
+they are; the formulas (the tap) take what each needs from them; the repos are reorganised
+(cherry-picked, moved) after the dust settles. Answers research questions 1 (layering first,
+repos last) and 12.
+
+**Decided:** breaking this Mac is acceptable (no other machine depends on it); what must keep
+running is the coordinator's session (Claude Code, its hooks, the 1Password ssh agent).
