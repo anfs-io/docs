@@ -110,3 +110,26 @@ packages (nvim, tmux with tpm, mise) are common with reasonable defaults.
 **Decided:** the person's own config (his nvim, tmux's C-a and theme, shell) goes in his own
 extensions repo under his GitHub user, public in case anyone wants it; not in his `.fleet`, which
 holds his fleet. rjayroach has no `.anfs`: he is not an organisation using anfs (not yet).
+
+## The research's questions answered (the person, 2026-12-23)
+
+1–4: answered above (the order; formulas as entry points; the wrappers; rjayroach has no `.anfs`).
+
+**Decided:** 5. dvm and a device's identity: a fleet thing (the details later).
+**Decided:** 6. iso is used by pmm, ventoy and the like: common extensions, with them. git and ssh
+packages go to the person's own extensions repo (Claude's note: anfs itself needs the git binary
+and an ssh client, so the anfs formula depends on git; only the packages' config is personal).
+**Decided:** 7. herdr is a dependency of the anfs formula.
+**Decided:** 8. cim goes to common (by the dependency rule: it needs core only; this replaces "a
+package in fleet extensions" above).
+**Decided:** 9. pim and pmm-installers: common.
+**Decided:** 10. mise to common (perhaps the person's repo); ppm handles mise being absent
+gracefully.
+**Decided:** 11. anfsd's service PATH: a fixed one plus what packages declare, as a setting (the
+person: "I guess"; Claude's recommendation, technical).
+**Decided:** 12. every repo stays a source of the anfs organisation, for now.
+**Decided:** 13. P is for portable; renames are out of scope for this move.
+**Decided:** 14. the fleet tool is `fleet`, for now.
+**Decided:** 15. the core formula is `anfs-core`.
+**Decided:** 16. the fleet-extensions `anfs` package: deferred, not a blocker.
+**Decided:** 17. the layer words and renames after the cutover, as structure and names settle.
