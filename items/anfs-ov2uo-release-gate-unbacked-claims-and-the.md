@@ -141,3 +141,48 @@ The cleanup:
   (recommended: at 2c2da14 the flaky tests are still there). Then `vrm freeze anfs -y`. The exact
   commands, the vrm state step included, are in the session's scratchpad
   `runtime-release/NEXT.md`.
+- The release fixes built (claude-code, 2026-12-23), kernel branch `ov2uo-release` (worktree
+  `~/work/ov2uo-release-kernel`): 17d1bb5a (dsm) and 326d3d48 (vrm), not merged: the
+  coordinator merges after 0.51.0. Fix 3 is not built (the person's decision above).
+  - Fix 1: `packages/dsm/home/.local/lib/anfs.d/dsm/hooks/commit-msg`, dsm's piece of the
+    runner (dsm's `links:` gains `.local/lib/anfs.d/dsm/`). In a repo a store counts (its source
+    or one of its repos, by git common dir, so a job's worktree too: `dsm store list --json`), a
+    message with no `Dsm-Item:` trailer gets a warning on stderr; exit 0 always. Merges and
+    fixup!/squash!/amend! are skipped; no dsm, or a dsm that fails, says nothing.
+  - Fix 2: `skills/dsm/SKILL.md`, "Commits carry the item": one `Dsm-Item:` line per item a
+    commit serves, and the two warnings.
+  - Fix 4: `dsm state <id> done` warns when no commit on a default branch of the space's repos
+    names the item (dsm's own progress, `_fmt_progress`; the store's repo is not counted, as in
+    progress). A warning, not a refusal: work in another organisation's repo is still done.
+  - Fix 5: the artifacts step watches the run the tag started (GitHub's REST API, runs at the
+    tag's commit whose `head_branch` is the tag) and stops at once on a failure, naming the
+    workflow, the first failed job and step, and the run's link; the sums are waited for after
+    it passes, or alone when no run shows in `VRM_RUN_APPEAR` (120 s) or the API cannot be read.
+  - Fix 6: a new first step of each part, `ci`: the last run of each workflow at the commit the
+    cut found on the part's branch. A failure stops the freeze before the part is changed; at a
+    terminal it asks, `-y` tags anyway (outcome `waived`, in the record's steps and its "Gone on
+    past" section). Still running: waited for. None, or another forge: unknown, said.
+  - The gate's yes: `vrm gate` on findings that stop it asks to go on (a terminal; `-y`),
+    outcome `overridden`, the notes written; `vrm freeze` on a stopped gate gates again, so
+    `freeze -y` goes on too. The record's front matter has `gate.override` (by, at, findings)
+    and its body a section "The gate overridden" listing them.
+  - From the log: `vrm head <release> <part> [commit]` records a part's new head (default its
+    branch's now) once the freeze has begun; the commit must hold the one recorded; a step
+    `cut <part> head` says it in the record; it warns when the tag is not on the new head and
+    never moves a tag. freeze's "moved" message names it.
+  - Tests (bats, temp HOME): dsm `hooks.bats` 4 and `write.bats` 9; vrm `ci.bats` 5 (a stub
+    curl answers api.github.com from files, runtime's remote reads as GitHub's and pushes to its
+    bare remote through `pushInsteadOf`), `freeze.bats` 8, `vrm.bats` 7, `bump.bats` 5: 38 ok.
+    `anfs tool check` and the layering check: no new failures (vrm's help-width and dsm's
+    six were failing on main already).
+  - Claude's choice, not confirmed by the person: the commit-msg piece is dsm's, not anfs/anfs's
+    (dsm knows the stores; core's runner still names no piece). The `ci` step reads the cut's
+    commit, not the head at tag time (vrm's own versions and pins commits are not pushed before
+    the tag, so they have no run). vrm now names one forge for its runs, GitHub
+    (`VRM_GITHUB_HOST`, `VRM_GITHUB_API`, `GH_TOKEN` else `GITHUB_TOKEN`); kernel AGENTS.md's
+    "vrm names no forge" now says the sums template names none. Unauthenticated, GitHub allows
+    60 API calls an hour: a run watched for over about 30 minutes at the 30 s interval can meet
+    the limit, and then the freeze falls back to waiting for the sums, saying so. The command is
+    `vrm head`, refused before the freeze begins (`cut -f` is the way there). One existing
+    test changed: `vrm.bats`'s gate test now expects freeze on a stopped gate
+    to gate again and stop ("or -y"), not "the gate has not passed".
