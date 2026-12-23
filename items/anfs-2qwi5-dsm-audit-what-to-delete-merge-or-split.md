@@ -1,0 +1,52 @@
+---
+type: item
+id: anfs-2qwi5
+title: "dsm audit: what to delete, merge or split (ponytail-audit, 2026-12-24)"
+kind: task
+state: draft
+unit: dsm
+needs: person
+created: 2026-12-24
+generated: {by: claude-code, at: "2026-12-24T04:13:30+08:00"}
+---
+
+# dsm audit: what to delete, merge or split (ponytail-audit, 2026-12-24)
+
+The ponytail-audit of dsm (kernel `3b7f03b4`, dsm 0.51.0): `bin/dsm` and `lib/dsm/**`, 11,386
+lines of bash, its 110 tests and FORMAT.md. Read-only; no test run. The ranked report, 19
+findings, migrate.sh's verdict and every chorus name left:
+[the research](anfs-2qwi5-dsm-audit-what-to-delete-merge-or-split.research.md). `show` and
+`lint` are left to the agent moving them onto the index (its 443k-statement finding stands).
+
+Top findings:
+
+- `dsm migrate` loses partitia's progress in appwork and testbed: their repos are read from
+  `chorus.yml`'s `repos:` only while the space has no `stores:`, and it needs `stores:` before
+  dsm finds the store.
+- Five small bugs: an unquoted `DSM_AGENT` breaks front matter; a new item can take a notice's
+  id in anfs/docs; search's temp files have guessable names; `dsm counts` misses `needs:` lists.
+- The tests stub a wsm from before 0.23, so the store finder's real path is barely tested, and
+  about 900 lines of old shapes and format 1 migration (no store uses them) can go once the
+  stubs speak wsm 0.51.
+
+migrate.sh: format 1 to 2 (about 600 lines, and `tests/migrate.bats`) and the space.yml keys
+step go now. Onto dsm's files (steps 1 to 4) stay until partitia moves: partitia is format 2 on
+`chorus.yml`, with 19 units' old markers and 155 `Chorus-Item:` commits, and dsm does not find it
+yet (its space.yml has no `stores:`). `--to 2.1` stays only if partitia's 6 untyped documents are
+to be 2.1. Then the whole file goes. Lean: about -2,300 lines in all, no dependency.
+
+**Needs the person:**
+
+1. Where does partitia's store live? Its `chorus.yml` counts commits in `cnfs/appwork/appwork`
+   and `cnfs/apps/testbed`, other spaces; there is no `cnfs` top space. Name it there (or in
+   partitia's space with those repos as sources) before `dsm migrate`, after finding 1's fix.
+2. Partitia's documents: move them to format 2.1 (`dsm migrate --to 2.1`), or leave the store
+   at 2 (then `--to 2.1` and dsm's 2.0 reading can go too, once anfs and rws are the only ones)?
+3. Approve the order: fix findings 1 to 5; rewrite the test stubs to wsm 0.51 (6); then delete
+   the old read paths (7), the format 1 migration (8), search's no-index path (10), and merge
+   the commit, id, actor and core-copy helpers (3, 9, 13). About 1,100 lines.
+4. `dsm format github` (14): install the forms (anfs-bu4y) or delete the command, its test and
+   FORMAT.md 6.1?
+5. The files path (`DSM_INDEX=off`, 10): once show and lint read the index, keep it as the
+   index's test oracle, or make the index the only reader and test against fixed expectations?
+6. `dsm index stats` (18): keep, or delete with its test?
