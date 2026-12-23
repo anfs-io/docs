@@ -19,14 +19,5 @@ layer gets its own name, the formulas `anfs-agents` and `anfs-fleet` beside `anf
 door's package `anfs/agents`; the core-alone door is made official (`install.sh --core` and a docs
 page); ppm keeps its name. Implemented after the 0.51.0 release.
 
-**Needs the person:**
-
-1. Core's package `anfs/anfs`: renamed `anfs/core` (Claude's recommendation: then no package is
-   named after the umbrella, and `depends: [core]` says what it means), or kept, with only the
-   formulas renamed? The conversation implied the rename; it was not asked outright.
-
-## Log
-
-### 2026-12-23
-
-- state: draft → ready (claude-code)
+**Decided:** core's package `anfs/anfs` is renamed `anfs/core` (the person, 2026-12-23: "Yes,
+agree on that renaming").
