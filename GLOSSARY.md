@@ -80,7 +80,7 @@ The fleet nodes one organisation holds, each a resource of the kind `nodes` in t
 sources (its default source unless a setting names another, such as a private one).
 
 - Avoid: estate, the machine level
-- Old names: the owner's `.fleet` repository (anfs-k61py's design)
+- Old names: the organisation's `.fleet` repository (anfs-k61py's design)
 - Decided: anfs-gu7u9, anfs-e1qgw
 
 ### fleet node

@@ -589,10 +589,11 @@ install is refused ("left alone: HOME is ...", core's anfs_unit_home_ok). Mains 
 0788baa, extensions cd0b7a8, anfs/anfs 34df1c6, sdk 4ddeab8, homebrew-tap 1336444; every k61py
 fast-forwards its main.
 
-0. Record what is there. `ppm list > ~/k61py-before.ppm; stm list > ~/k61py-before.stm; pcm ps >
-   ~/k61py-before.pcm; plutil -extract EnvironmentVariables.PATH raw
-   ~/Library/LaunchAgents/io.anfs.anfsd.plist > ~/k61py-before.path; tailscale serve status >
-   ~/k61py-before.serve`. Check: the five files are there; `anfs bus status` all ok. Back: nothing.
+0. Record what is there, in XDG state (anfs-46eb9: nothing in home outside XDG): `b=~/.local/state/anfs/k61py-before;
+   mkdir -p $b; ppm list > $b/ppm; stm list > $b/stm; pcm ps > $b/pcm; plutil -extract
+   EnvironmentVariables.PATH raw ~/Library/LaunchAgents/io.anfs.anfsd.plist > $b/path; tailscale
+   serve status > $b/serve`. Check: the five files are there; `anfs bus status` all ok. Back:
+   nothing.
 1. Merge: `git -C <repo> merge --ff-only k61py` in `~/.local/share/anfs/sources/anfs/{kernel,
    extensions,anfs}`, `~/spaces/anfs/sdk` and `~/spaces/anfs/homebrew-tap` (the guard: a skip, or
    the person's own shell). At once: anfs, ppm and stm are the branch's (their links point into
@@ -614,7 +615,7 @@ fast-forwards its main.
    psm, wsm, iso, node (Homebrew's node, mise's node.toml gone), pcm and pmm (their ui plugins),
    1password, claude 0.6.3, chorus, fnox, git 0.5.0, go, opencode, pi, ruby, rust, ssh 0.3.4, herdr
    0.7.0 and dev 0.7.0, whose bats is Homebrew's: `brew install bats-core`, the one Homebrew
-   change (mise's npm:bats goes with node.toml). Check: `ppm list` against ~/k61py-before.ppm, each
+   change (mise's npm:bats goes with node.toml). Check: `ppm list` against ~/.local/state/anfs/k61py-before/ppm, each
    at its k61py version; `ppm validate`: no fail (11 warnings); `command -v bats` is
    /opt/homebrew/bin/bats; `find -L ~/.config ~/.local/bin -maxdepth 4 -type l` lists nothing. Back:
    step 1's way back, `ppm upgrade`, `brew uninstall bats-core`.
@@ -625,7 +626,7 @@ fast-forwards its main.
    nothing; the two others claim what runs: pcm, anfsd, the containers unchanged). `stm install
    telemetry` would record the stack over the running telemetry and glitchtip, but what pcm does to
    a running container there was not tested: leave it, or run it and check `pcm ps`. Check: `fleet
-   show` says no fleet; `pcm ps` against ~/k61py-before.pcm unchanged. Back: `ppm
+   show` says no fleet; `pcm ps` against ~/.local/state/anfs/k61py-before/pcm unchanged. Back: `ppm
    remove anfs/fleet anfs/ui anfs/telemetry`; `stm remove telemetry` would stop the containers:
    use `ppm remove` only.
 7. anfsd's PATH (restarts anfsd: the bus's shipper and session watch pause; the coordinator's
@@ -640,7 +641,7 @@ fast-forwards its main.
    `ppm install -r anfs/anfs` alone while anfsd runs, which would load io.anfs.rpc on the same
    port). Check: the plist's PATH is the new one; `anfs bus status` all ok, session watch ok; an
    `agm send` to the coordinator arrives. Back: `anfs config set ANFS_SERVICE_PATH="$(cat
-   ~/k61py-before.path)"`, `ppm install -r anfs/anfsd`.
+   ~/.local/state/anfs/k61py-before/path)"`, `ppm install -r anfs/anfsd`.
 8. The anfs ui, replaced (its code is the branch's since step 1; pcm's and pmm's pages are their
    packages' plugins since step 4): add `ANFS_UI_FLEET_URL=https://roberts-macbook-pro.beardie-kardashev.ts.net:9393`
    to `~/.config/pcm/containers/ui/local.env` (after step 10, or /admin/system leads nowhere), then
@@ -657,7 +658,7 @@ fast-forwards its main.
    `stm remove fleet-ui`.
 10. The tailnet (the person's lines): `tailscale serve --bg --https=9393 http://127.0.0.1:9393` for
     the fleet's ui; `/` (9292), `/grafana` (8080) and :8443 (19292) stay as they are. Check:
-    `tailscale serve status` against ~/k61py-before.serve has :9393 more; the phone opens both.
+    `tailscale serve status` against ~/.local/state/anfs/k61py-before/serve has :9393 more; the phone opens both.
     Back: `tailscale serve --https=9393 off`.
 11. The fleet, when rjayroach/.fleet exists (a repo the person makes; not part of the merge):
     `fleet join rjayroach` (or `--origin <url>`), `--commit`. Check: `ls -l

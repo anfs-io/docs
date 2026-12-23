@@ -6,6 +6,7 @@ kind: plan
 state: ready
 unit: setup
 after: [anfs-k61py]
+needs: person
 created: 2026-12-23
 generated: {by: claude-code, at: "2026-12-23T22:13:19+08:00"}
 ---
@@ -74,3 +75,47 @@ namespace a person or a group holds, organisation; "owner" goes into the glossar
 fleet's design moves to it with anfs-e1qgw. `.anfs` is the organisation's default source and a
 private repo one more source: no "control repository". `organizations/`, `owners/` and one folder
 per organisation holding both were weighed and not taken.
+
+### 2026-12-24
+
+- Built on branch `46eb9` (claude-code): kernel (off main 56a07d21) and extensions (off main
+  dfb0613). The inventory: [24 paths](anfs-46eb9-xdg-only-the-tools-write-nothing-in-home.inventory.md),
+  7 ours (6 moved here, anfsd's plan display left for runtime), 17 another program's.
+- The defaults: `WSM_SPACES_HOME` `$XDG_DATA_HOME/anfs/spaces` (paths.sh's `anfs_spaces_home`, which
+  wsm, agm's guard, dsm's stores, events and rename call), `ANFS_WORK_HOME` `$XDG_DATA_HOME/anfs/work`
+  (work.sh's `anfs_work_home`); ovm's vaults `$XDG_DATA_HOME/ovm/vaults`, remotefs's mounts
+  `$XDG_DATA_HOME/remotefs/mnt`; the k61py runbook's step 0 writes `~/.local/state/anfs/k61py-before/`.
+  `anfs implode` keeps the two homes when they hold anything. Tested: a fresh machine's install and
+  job leave nothing in home outside XDG (wsm home.bats, agm work.bats).
+- The move: `wsm home ls|path|move [spaces|work] [--to DIR] [--back] [-n] [-v] [-i]`. One rename
+  per home, then the links in and into it, every git worktree (`git worktree repair`), the jobs'
+  `.job.yml`, wsm's, agm's and anfsd's records, each harness adapter's
+  (`~/.local/lib/wsm.d/<package>/home plan|move <old> <new>`: the claude package's renames Claude
+  Code's project directories and `~/.claude.json`'s keys); recorded in `$WSM_STATE_HOME/home.moves`,
+  `--back` reads it. Tested in a temp HOME with real worktrees (a job's, one by hand of a source,
+  one elsewhere): wsm home.bats 8, claude home.bats 3.
+- The docs: kernel docs/guides/move-your-spaces.md (new), the overview, dsm and reorganise guides,
+  the READMEs, AGENTS.md; "owner" under organisation's Avoid in the consumers' glossary and out of
+  the docs and the builders' glossary; "control repository" was nowhere.
+- Claude's choice, not confirmed by the person: one command moves both homes, `wsm home move`
+  (each names the other; `anfs work` is gone and agm has no third level), the work home's place
+  only its environment's or the default (no `--to`: it is env only).
+- Claude's choice, not confirmed by the person: a machine whose files are still at `~/spaces`
+  (wsm's links in it) or `~/work` (a `.job.yml`), with nothing at the new place, keeps using them,
+  read only, until moved; this Mac needed no setting written.
+- Claude's choice, not confirmed by the person: the shell snippet's export is marked
+  (`WSM_SPACES_HOME_SHELL`) and read as no setting, as is an export of a `~/spaces` that is gone, so
+  a shell or herdr opened before the move still finds the spaces.
+- Claude's choice, not confirmed by the person: ovm's `~/vaults` and remotefs's `~/mnt` follow the
+  same rule (old place while it holds them); each moves by a `mv`, no command.
+- Left: anfsd's plan shows `$HOME/work/<job>` when `ANFS_WORK_HOME` is unset (runtime,
+  go/cmd/anfsd/commands.go:444; display only); `~/.inputrc` and `~/.gemrc` could move to XDG
+  config (`INPUTRC`, `GEMRC`).
+
+**Needs the person:** move this Mac, after the branches are merged and `anfs source update` has
+run: close the Claude Code sessions (it rewrites `~/.claude.json`), then in a new shell
+`env -u WSM_SPACES_HOME wsm home move -n`, then `env -u WSM_SPACES_HOME wsm home move`; open new
+shells and restart herdr. Then `mkdir -p ~/.local/state/anfs/k61py-before && for f in ~/k61py-before.*;
+do mv "$f" ~/.local/state/anfs/k61py-before/"${f##*.}"; done`; optional `ln -s ~/.local/share/anfs/spaces ~/spaces`.
+`wsm home move --back` undoes the move. `~/mnt` stays remotefs's while it is there: with nothing
+mounted (`remotefs ls`), `mkdir -p ~/.local/share/remotefs && mv ~/mnt ~/.local/share/remotefs/mnt`.
