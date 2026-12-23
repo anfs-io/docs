@@ -42,6 +42,7 @@ reached on localhost and the tailnet only; never outside-facing. Its conventions
 - [anfs-ky0g6](../items/anfs-ky0g6-ui-organisation-first-switcher-o-org-an.md) plan, draft: ui: organisation-first (switcher, /<org>/<kind>/<name>, an org's Home), System under /admin
 - [anfs-r8v6b](../items/anfs-r8v6b-evaluate-hosted-remote-replicated-sqlite.md) idea, draft: Deferred: hosted/remote/replicated SQLite (D1, Turso, rqlite, LiteFS, Litestream) vs snapshots
 - [anfs-z4d1u](../items/anfs-z4d1u-ui-home-summarises-the-sources-marked-ui.md) idea, draft: ui: Home summarises the sources marked ui: true in sources.yml; a store's pages keep the dropdown
+- [anfs-0ha10](../items/anfs-0ha10-one-ui-anfs-ui-a-common-package-with.md) plan, draft: One ui: anfs/ui a common package with core's pages; anfs, fleet, pcm and pmm add plugins
 - [anfs-6blk7](../items/anfs-6blk7-system-the-machine-s-page-what-else.md) task, draft: System, the machine's page: what else belongs on it, from what the CLI already reads
 - [anfs-r569a](../items/anfs-r569a-a-docs-store-per-space-by-convention-so.md) idea, draft: A docs store per space by convention, so ui links need no ?repo= (/anfs/items)
 - [anfs-rgori](../items/anfs-rgori-resident-rpc-in-anfsd-one-server-method.md) task, draft: Resident RPC in anfsd: one server, method table from the OpenRPC schema, persistent connections
