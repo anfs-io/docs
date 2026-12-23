@@ -65,3 +65,12 @@ every machine runs the same way. The move is the person's `wsm` commands.
 ### 2026-12-23
 
 - state: draft → ready (claude-code)
+
+**Decided:** (the person, 2026-12-23) the folder is named for what is at its top level,
+organisations, not spaces: each child is an organisation, holding its root space and the spaces
+under it. Claude's proposal, not yet confirmed: `$XDG_DATA_HOME/anfs/organizations/<org>/...`,
+spelt as the code spells it (`anfs organization`, `~/.config/anfs/organizations/<org>.yml`), not
+the abbreviation `orgs`. `WSM_SPACES_HOME` keeps its name: it is where the spaces are, however the
+folder is named. One wrinkle to settle in the build: the sources' clones are per organisation too
+(`$XDG_DATA_HOME/anfs/sources/<org>/<label>`), so two folders are keyed by organisation; merging
+them (`organizations/<org>/sources/`) is a bigger change, left out unless the person wants it.
