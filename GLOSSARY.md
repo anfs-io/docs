@@ -51,8 +51,8 @@ A stack package's side of a contract, which core discovers and never names.
 
 ### fleet
 
-The fleet nodes one owner holds, declared in that organisation's `.fleet` repository, beside its
-`.anfs`; where the nodes' configuration, their tailnets, secrets backends and federation live.
+The fleet nodes one owner holds, declared in the owner's `.fleet` repository; the owner is an
+account (a person or an organisation), not necessarily an anfs organisation.
 
 - Avoid: estate, the machine level
 - Decided: anfs-gu7u9

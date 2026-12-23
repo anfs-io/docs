@@ -94,3 +94,7 @@ glossary until the fleet's tool ships). A cluster's physical nodes (RWS's Proxmo
 by cim) are its fleet's nodes: the fleet lists every physical box, and cim's site refers to them
 (replacing the proposal to list the cim site rather than its nodes). A lab's nodes, pmm VMs, are
 not fleet nodes.
+
+**Decided:** (the person, 2026-12-23) a fleet's owner is an account (a person or an
+organisation), not necessarily an anfs organisation: rjayroach owns a fleet and has no `.anfs`.
+How a person's own extensions repo is found (named by their fleet, or added by hand) is deferred.
