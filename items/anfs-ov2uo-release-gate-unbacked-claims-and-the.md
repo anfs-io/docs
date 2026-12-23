@@ -228,3 +228,106 @@ The cleanup:
   freeze.bats, vrm.bats and bump.bats 26/26. `ppm validate`: 73 ok, 27 warn, no fail. `ppm
   upgrade -y` on this Mac re-stowed dsm and vrm (0.51.0); `ppm check` 240 ok; `anfs bus status`
   ok but `post-merge core`, failed at 066a667 (2026-12-15), an old run.
+- The chorus cleanup built (claude-code, 2026-12-24), branches `ov2uo-chorus`, not merged: kernel
+  e6c08291 (worktree `~/work/ov2uo-chorus-kernel`), extensions e27f6f6
+  (`~/work/ov2uo-chorus-extensions`), anfs/anfs 0c837d8 (`~/work/ov2uo-chorus-anfs`), this store
+  ddeae10 (`~/work/ov2uo-chorus-docs`: the text, and anfs-hgiui done).
+  - What still ran through chorus on this Mac (chorus 0.37.4, by manual and stack:anfs/chorus):
+    `~/.claude/settings.json`'s SessionStart and PreToolUse handlers running
+    `~/.local/lib/chorus/claude/hook`: session-start wrote CHORUS_AGENT, DSM_AGENT, DSM_SESSION
+    into CLAUDE_ENV_FILE and printed `chorus brief`; pre-edit ran `chorus check` and was the only
+    live guard (agm's before-edit handler is installed beside it but allows everything: the anfs
+    and rws spaces still state the old top-level `guard:`, which only chorus reads; `agm guard
+    check ~/spaces/anfs/kernel/README.md` says not governed, `chorus check` says blocked).
+    OpenCode's `plugins/chorus.ts` and Pi's `extensions/chorus.ts` beside agm's `agm-guard.ts`.
+    The links `~/.local/bin/chorus`, `~/.local/lib/chorus`, `~/.config/chorus/chorus.env`, the
+    20-tools snippet; `~/.config/chorus` (chorus.local.env with CHORUS_UI_URL only, which dsm
+    has as DSM_UI_URL already; hubs.d and repos.d: 13 dangling links into the old
+    `~/.local/share/ppm`); `~/.cache/chorus`, `~/.local/state/chorus`; the skills chorus and
+    chorus-hello (manual), the stack record anfs/chorus (nats, anfsd, the ui container, the skills
+    anfs-ui-page, orient, project-eval). Nothing calls chorus's commands any more but its three adapters.
+  - Where each went: AGM_AGENT, DSM_AGENT and DSM_SESSION are written by agm's start hook already
+    (anfs/claude 0.6.3). The brief: agm's start hook, whose shipped default now reads `agm guard
+    show` (the level, the repos covered, a live skip) before CONTEXT.md and `cxm show` (kernel);
+    the rest of what the brief said is the agm and dsm skills'. The guard: agm's before-edit hook,
+    live once `wsm migrate` moves each space's `guard:`. `chorus check`: `agm guard check`.
+    `chorus skip`: `agm skip`. The records verbs, lint, store: dsm's (chorus 1.0.0 has no tool).
+    The skills: agm's and dsm's hold what the chorus skill taught (checked line by line); chorus
+    and chorus-hello deleted, the coordinator loads agm's. The stack: core's agents and ui.
+  - chorus 1.0.0 (from 1d244ad on chorus-1.0, rebased and reworked): install.sh only. Its
+    pre_remove refuses (`-f`: anyway, said) until agm guards in chorus's place: agm installed,
+    `agm check` with no user-scope hooks row missing, outdated or failed and no guard row missing
+    or invalid, and no installed space (`wsm ls --all --json`'s files) with a top-level `guard:`.
+    post_remove: chorus's Claude Code handlers out (everyone else's kept; the file goes when
+    empty), OpenCode's and Pi's chorus.ts links out, the old notify and timer services, then
+    `~/.config/chorus` as it was before chorus: CHORUS_LEVEL, CHORUS_UI_URL, CHORUS_NOTIFY_CMD
+    copied to agm's, dsm's, anfs's local env once each when that tool has none, chorus.local.env
+    deleted when it holds only CHORUS_ lines and comments, dangling links deleted, empty
+    directories deleted, anything else left and named; `~/.cache/chorus` deleted; the state left,
+    said. post_install (an upgrade over 0.x) does the harness part with the same refusal.
+  - ppm (kernel): `unstow_package` skipped the tracker's links when the package's source has no
+    `home/` any more, so `ppm remove` of an emptied version left its old links dangling (proven
+    by the new records.bats test, failing before the fix).
+  - The guard's test, end to end (extensions packages/chorus/tests/guard.bats, temp HOME): the real
+    wsm installs a space from a local organisation with the old `guard: {level: block}` and a
+    real clone; settings.json holds chorus 0.x's handlers (its hook gone, as after the merge) and
+    anfs/claude's, written by its real settings writer; each PreToolUse handler is run as Claude
+    Code runs it. Before the migration: chorus's missing, agm's nothing, pre_remove refuses naming
+    the space.yml. After the real `wsm migrate`: agm's denies and `agm guard check` exits 1;
+    pre_remove passes; after post_remove only agm's handler is left and it denies; on a branch it
+    allows. Tests: chorus install.bats 7/7, guard.bats 1/1; claude guard.bats 4/4; extensions
+    agents.bats 4/4; agm hooks.bats and guard.bats 22/22; ppm records.bats 30/30, upgrade.bats
+    23/23, backup.bats 25/25. ppm move.bats fails 3, 4 and 7 on main too (not this change).
+  - The text: kernel (AGENTS.md, overview, security, reference, psm, wsm, the ui README, comments),
+    extensions (AGENTS.md, README, pde, obsidian), anfs/anfs (spaces/AGENTS.md, space.yml's first
+    comment, the lifecycle test), this store (README, COMMANDS, BACKLOG, GLOSSARY, DELIVERABLE, two
+    standards, units ui and setup; units chorus and workflow open with a superseded note). History
+    (decisions, logs, notes, reports, release notes, FORMAT.md's changelog) as written; tests'
+    sample data naming chorus, layering.sh's STACK_TOOLS and CHORUS.md's community kept.
+  - Claude's choice, not confirmed by the person: chorus 1.0.0 is removed directly (its remove
+    does everything; no upgrade step needed). Its state directory is kept (history), its cache
+    deleted. The brief's guard part is `agm guard show` in agm's shipped start hook, for every
+    space (0.5 s here; "Level: none" where no guard is stated). The chorus and workflow units keep
+    their states (active, idea), with the superseded note; the chorus unit's open items (about
+    30) are not moved to agm and dsm yet. anfs-1cmao is closed at the merge, not before (dsm
+    refuses done while its commits are on a branch). space.yml's guard: is moved by `wsm
+    migrate` (the person's command), not by hand on the branch.
+  - Rebase: against `mku3m`, kernel, anfs/anfs and this store merge clean; extensions conflicts
+    in AGENTS.md (take ov2uo's: its Stacks paragraph is gone) and packages/chorus/package.yml
+    (take ov2uo's, with mku3m's `layer: agents-extensions`).
+  - The live runbook, in order (the coordinator's, but step 3, the person's; each step's check,
+    then its way back):
+    1. Merge kernel ov2uo-chorus (ff, after the rebase). Check: `agm hook run start --json --dir
+       ~/spaces/anfs | jq -r .text | head -2` begins "Space: anfs". Back: `git revert` the merge's
+       commit in the clone.
+    2. Merge anfs/anfs ov2uo-chorus (text only). Check: `git -C ~/spaces/anfs/anfs log -1`. Back:
+       `git revert`.
+    3. The person: `wsm migrate -n anfs`, then `wsm migrate --commit anfs`; the same for rws (its
+       diff moves only guard:; anfs's also turns dispatch: into rules:, which anfsd v0.51.0
+       reads, and drops the comment above guard:). Check: `agm guard check
+       ~/spaces/anfs/kernel/README.md` says block and exits 1; `agm check` shows a guard row ok
+       for anfs and rws; in a new Claude Code session an edit to kernel/README.md on main is
+       denied by "agm guard". Back: `git revert` the migrate's commit in each source (chorus
+       guards again).
+    4. Back up what the remove changes: `mkdir -p ~/.local/state/anfs/ov2uo-backup && cp -a
+       ~/.claude/settings.json ~/.config/chorus ~/.local/state/anfs/ov2uo-backup/`. Then merge
+       extensions ov2uo-chorus, and at once do 5 (merged, chorus's links dangle: its Claude Code
+       handlers fail as missing files, which Claude Code shows and does not block on). Check:
+       `ppm list | grep chorus` says 0.37.4 installed, 1.0.0 latest. Back: `git revert` the
+       merge's commit.
+    5. `stm install agents ui` (they take over nats, anfsd, agm and the running ui container:
+       check `pcm ps` shows anfs/ui up, not restarted), `stm remove chorus` (lets go of its
+       claims; keeps what agents and ui hold), `ppm remove anfs/chorus` (its pre_remove refuses
+       until 3 holds), `psm remove anfs/chorus anfs/chorus-hello`, `psm install anfs/agm` if the
+       agents stack did not link it. Check: `jq -r '.. | .command? // empty'
+       ~/.claude/settings.json | grep -c chorus` is 0; `ls ~/.local/bin/chorus ~/.local/lib/chorus
+       ~/.config/chorus ~/.cache/chorus` all missing; `ls ~/.config/opencode/plugins
+       ~/.pi/agent/extensions` show agm-guard.ts only; `stm list`, `ppm list`, `psm list` name no
+       chorus; `printf '{"cwd":"%s","tool_input":{"file_path":"%s/kernel/README.md"}}' ~/spaces/anfs
+       ~/spaces/anfs | ~/.local/lib/agm.d/claude/hook before-edit` prints a deny; `psm list` still
+       has anfs-ui-page and project-eval (else `wsm install anfs` links them, the space's skills).
+       Back: `git revert` the extensions merge, `ppm install anfs/chorus` (0.37.4 writes its hooks
+       again), `stm install chorus`, `psm install anfs/chorus`, and `cp -a` the backup's chorus
+       directory to `~/.config/chorus`.
+    6. `dsm state anfs-1cmao done --note "chorus emptied and removed: anfs-ov2uo"`. Check: `dsm show
+       anfs-1cmao` says done.
