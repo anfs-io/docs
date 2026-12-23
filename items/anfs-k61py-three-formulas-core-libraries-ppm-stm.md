@@ -163,3 +163,6 @@ coordinator's session is protected before the rest merges.
   pre-edit deny only on deny/block with the runner's exit 1 and its whole JSON object. Bats:
   claude/tests/failsafe.bats (9), chorus/tests/failsafe.bats (4), hook.bats's listen test; hook.bats's
   four `silent_everywhere` tests fail on main too ("mcp" in the session dir), not this change.
+- Task 0 merged into extensions main alone (the person, 2026-12-23): `k61py-hooks` cd0b7a8,
+  `git merge --ff-only` (exit 0), main = cd0b7a8, not pushed; `k61py` rebased on it. The live hooks
+  (links into the clone) now fail open; checked: chorus's and agm's pre-edit exit 0 here.
