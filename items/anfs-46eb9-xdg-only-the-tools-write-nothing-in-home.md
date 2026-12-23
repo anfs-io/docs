@@ -3,10 +3,9 @@ type: item
 id: anfs-46eb9
 title: "XDG only: the tools write nothing in home outside XDG; spaces and work move from ~/spaces and ~/work"
 kind: plan
-state: draft
+state: ready
 unit: setup
 after: [anfs-k61py]
-needs: person
 created: 2026-12-23
 generated: {by: claude-code, at: "2026-12-23T22:13:19+08:00"}
 ---
@@ -54,11 +53,15 @@ be using anyway.
 - `anfs setup` says nothing about it: the default needs no word; `wsm cd` is what its next lines
   point to.
 
-**Needs the person:**
+**Decided:** (the person, 2026-12-23) the job worktrees keep their own setting,
+`ANFS_WORK_HOME` (default `$XDG_DATA_HOME/anfs/work`), so the spaces' home holds only spaces.
 
-1. The work worktrees: their own setting as now (`ANFS_WORK_HOME`), or inside the spaces home
-   (`<spaces>/.work`), one choice for both? (Claude's recommendation: their own setting, so the
-   spaces' home holds only spaces.)
-2. This Mac: keep `~/spaces` and `~/work` through its settings (`WSM_SPACES_HOME`,
-   `ANFS_WORK_HOME`), or move them to the XDG defaults (the person's `wsm` commands) and keep
-   links? (Claude's recommendation: keep them set for now; move after the restructure's e2e.)
+**Decided:** (the person, 2026-12-23) this Mac keeps `~/spaces` and `~/work` for now, set in its
+settings; they move to the XDG defaults within a day (by 2026-12-24), as part of the cleanup, so
+every machine runs the same way. The move is the person's `wsm` commands.
+
+## Log
+
+### 2026-12-23
+
+- state: draft → ready (claude-code)
