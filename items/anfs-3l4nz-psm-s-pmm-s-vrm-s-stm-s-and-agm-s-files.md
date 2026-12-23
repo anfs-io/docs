@@ -39,3 +39,33 @@ When this is done:
 
 - Made by anfs-860hm step 1 (the check, kernel 0e5c9235, extensions 56bf855): the smaller keepers'
   debts.
+- Paid 17 of the 19 lines (kernel e5c654b2, extensions 0264a17), one commit a caller:
+  - pcm's `legacy/` deleted (5 lines).
+  - skill.sh's `.meta.skills`: a false positive (a package.yml's meta key, not space.yml's
+    `skills:` section); the scanner's section rule leaves `.meta.<key>` out (ownership.bats).
+  - fleet node show: a node's machine.yml is core's machine list, not a pmm machine (same file
+    name); read by core's `gitsrc_read_list`.
+  - stacks.sh's stack rename: psm's claims by `psm __reclaim <old> <new>`.
+  - rename.sh (`anfs organization migrate`): psm's skills and pmm's machines by `psm __relocate` and
+    `pmm __relocate` over rename.sh's public `anfs_relocate_args`/`anfs_relocate_edit`,
+    `ANFS_RN_ID`/`ANFS_RN_PATHS` (lib/ppm/relocate.sh moved onto them too); a failed step now
+    keeps the old name's link, so a second run finishes.
+  - cli.sh and version.sh: anfs's version is core's own `distro/lib/anfs/VERSION` (the path an
+    install already has); vrm keeps it in step: a part's `version_file:` (release.yml's core part),
+    written by bump and freeze. distro/bin/anfs, tool.sh, upgrade.sh and ppm/anfs.sh read it too.
+  - wsm: home move through `agm __home_move`; validate and policy ls through `agm __section_check`
+    (stdin: wsm ls's sections; one call for every space, ~30 ms); migrate's guard steps deleted
+    (no space here needed them); `wsm skill show` through `psm __skill_md <dir>`.
+  - Tests: psm skills, pmm machine, core organization/version/rpc/upgrade, stm rename, ppm
+    anfs-upgrade/door-formulas, vrm bump/freeze/vrm, wsm home/move/validate/sections/skills/roles/
+    sources/list, agm guard/hooks/agm, fleet, tests/ownership.bats: 389 ok, 0 failed. `anfs tool
+    check`: no new fail. `anfs --version` and `wsm validate`/`policy ls` timed: no slower but
+    `wsm validate <space>` (+30-55 ms: the one agm call).
+- **Needs the person:** rsm's facts.sh `git log -p -- '*package.yml' '*stack.yml'` (the versions a
+  window's commits changed) is git history, which stm (and ppm) do not keep and have no command
+  for. Recommend: a false positive: the scanner leaves out a manifest named only as a git pathspec
+  (the same line holds anfs-y7xwg's ppm:packages, so settled for both together).
+- **Needs the person:** rpi-imager's `image.yml` is its own profile file, not pmm's image manifest
+  (a false positive of the name). Recommend: rename it `profile.yml` in rpi-imager (the example
+  and the docs), and `mv ~/.config/rpi-imager/roc/image.yml ~/.config/rpi-imager/roc/profile.yml`
+  by hand; then the line goes.
