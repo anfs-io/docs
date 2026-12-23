@@ -22,3 +22,14 @@ dangling link removed.
 The fix: the adapter's plan follows a project folder that is a link: the link is re-made under the
 new name, pointing at the renamed target (relative), and `--back` restores both; a test with a
 linked project folder.
+
+## Log
+
+- Fixed (claude-code, 2026-12-24), merged to extensions main (ff), not pushed: extensions e3182b9.
+  The adapter (`packages/claude/home/.local/lib/wsm.d/claude/home`) moves the real project
+  directories, then the links: a link for `<old>` or below is re-made under the new name pointing
+  at its target's new name (relative, the name alone; a target outside projects kept as it was),
+  a link elsewhere whose target moved is re-pointed, chains follow, a taken new name keeps the link
+  (said) but re-pointed; `--back` (the move reversed) restores both. Tests:
+  `packages/claude/tests/home.bats` (5 ok; the 2 new fail on the old adapter). Kernel's
+  `tests/home.bats` uses a fake adapter, the contract unchanged: not needed.
