@@ -13,7 +13,7 @@ generated: {by: claude-code, at: "2026-12-23T02:27:12+08:00"}
 
 The person's idea (2026-12-23), as Claude summarised it back:
 
-Containers (pcm) and VMs (pmm) need a scope: the host, an organisation, a space or a sub-space.
+Containers (pcm) and VMs (pmm) need a scope: the host, an organisation, a space or a subspace.
 Today all are host-scoped: one instance each, data under `~/.local/share/pcm`, mounts at fixed
 host paths; nothing knows an organisation or a space.
 

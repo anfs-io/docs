@@ -26,7 +26,7 @@ resolves the organisation (and space) the directory is in (wsm already finds the
 directory is in), and every tool uses it, as completion and cd now share code (anfs-0bw53).
 
 Open: which commands scope (lists only, or also e.g. `ppm install`'s default organisation); a
-sub-space's folder: scope to the space, or to its organisation; the default for the setting.
+subspace's folder: scope to the space, or to its organisation; the default for the setting.
 Related: anfs-4s9vo (scoping containers and VMs), anfs-tbur1 (federation per organisation).
 
 **Decided:** (the person, 2026-12-23) the restructure of the anfs space waits for this: inside ~/spaces/anfs, `wsm new marketing` creates anfs/marketing (a bare name resolves against the directory). Claude's addition (proposed): inside a sub-space, a bare name is a child of it; a name with `/` is as today; the same resolution for wsm's commands taking one SPACE. The person runs it as the end-to-end test.

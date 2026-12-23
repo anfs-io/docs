@@ -69,7 +69,7 @@ in communication.md), "consumer" (an audience, a NATS consumer, a pcm bind consu
 | Glossary file and format | `GLOSSARY.md`, `_Avoid_`, 1-2 sentences, domain terms only | ten tables and pages, by audience, none an index | medium | lift | the format is right; ours gets an audience, a dsm type and anchors |
 | Inline updates, challenge, sharpen, scenarios, check code | `domain-modeling`'s prompt | terms settled in items and unit decisions (catalog D2, anfs-l2q6l, anfs-2l8z9, anfs-yrz1) | small | lift | we do the deciding already; the skill adds the habit and the check |
 | Audiences | one: the team (and the agent) | consumers, builders, agents (anfs-6uzof) | they lack it | ours | a consumer's word and a builder's history belong in different files |
-| Multi-context map | `GLOSSARY-MAP.md` | organisation, space, sub-space (anfs-3cypa); cross-store refs (FORMAT 2.11) | small | lift | dsm knows the stores: the layering is derived, no map file |
+| Multi-context map | `GLOSSARY-MAP.md` | organisation, space, subspace (anfs-3cypa); cross-store refs (FORMAT 2.11) | small | lift | dsm knows the stores: the layering is derived, no map file |
 | ADRs | `docs/adr/NNNN`, three-gate bar | `adr/<prefix>-NNN` MADR 4, unit `D<n>` | none | lift the bar only | ours is richer |
 | The interview | `grilling` | numbered questions with a recommendation (project-eval, dsm questions) | small | adopt | writes nothing, MIT, our shape |
 | `grill-with-docs` | grilling + domain-modeling | installed alone in space.yml | broken | fix | it cannot work without its two siblings |
@@ -94,7 +94,7 @@ in communication.md), "consumer" (an audience, a NATS consumer, a pcm bind consu
 Ours: audiences decided and enforced (consumer docs current with the code, builder docs with the
 history); vocabulary decided by the person as unit decisions with a rename carried through every
 repo (anfs-l2q6l); a store whose items, decisions and trailers each term can cite; organisations
-and sub-spaces as real scopes. Behind: no index per audience, no type, no rule, a stale table in
+and subspaces as real scopes. Behind: no index per audience, no type, no rule, a stale table in
 OVERVIEW, the collisions and drift above.
 
 ### Risks
@@ -121,7 +121,7 @@ attribution).
    shows it, in the consumer voice: each term what it is for a person with a goal, one or two
    sentences, an `Avoid:` line, linking the concept page that explains it (sources-and-the-catalog,
    communication, the guides). Every word a consumer meets in the docs, the commands' help or the
-   ui: organisation, space, sub-space, source, resource, kind, blueprint, target, deployment,
+   ui: organisation, space, subspace, source, resource, kind, blueprint, target, deployment,
    harness, agent, chorus, the docs store, item, unit, Help. Kept current by kernel AGENTS.md's
    rule (a change that renames updates it in the same commit). Recommendation: yes.
 4. The builders' glossary: `GLOSSARY.md` at the docs store's root, a new dsm document type
@@ -147,7 +147,7 @@ attribution).
    writes into the store). Recommendation: (b), its description saying it is anfs's.
 8. Where an organisation's glossaries live, the same split: its consumers' (the people who use
    what it makes: LGAT's users, RWS's tenants) in the user docs of its product's source; its
-   builders' in its docs store's root `GLOSSARY.md`; a sub-space's store only the terms that
+   builders' in its docs store's root `GLOSSARY.md`; a subspace's store only the terms that
    differ, read on top of its organisation's (anfs-3cypa's layering, FORMAT 2.11). An organisation
    with no user docs yet keeps one glossary in its store, terms marked consumer, moved out later.
    Recommendation: yes.

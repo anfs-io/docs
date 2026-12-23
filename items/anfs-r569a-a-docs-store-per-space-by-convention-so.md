@@ -14,14 +14,14 @@ generated: {by: claude-code, at: "2026-12-23T03:58:48+08:00"}
 
 The person's idea (2026-12-23), from the link `/anfs/items?repo=anfs/docs&tags=christmas-2026`:
 
-1. A standard: every space, the default space and each sub-space, has its own docs store. E.g.
-   Roteoh: the default space; finance; clients, with a sub-space per client: a store each. Many
+1. A standard: every space, the default space and each subspace, has its own docs store. E.g.
+   Roteoh: the default space; finance; clients, with a subspace per client: a store each. Many
    repositories and SQLite indexes (sprawl), but each fast to search and index.
-2. The ui's links follow from it: `/anfs/items` is the default space's store; a sub-space's is its
+2. The ui's links follow from it: `/anfs/items` is the default space's store; a subspace's is its
    path. `?repo=` is not needed when the convention says which store.
 
 Claude's reply (proposed, not decided):
-- Links: `/<org>/items` is the default space's store, `/<org>/spaces/<path>/items` a sub-space's
+- Links: `/<org>/items` is the default space's store, `/<org>/spaces/<path>/items` a subspace's
   (the `/spaces/` segment stays: reserved-names keeps a space named "items" from colliding with
   the page). `?repo=` exists because a space could hold more than one store; with the convention
   (a space's store is its `docs` repo) the page knows it from the path, and `?repo=` is an
@@ -30,15 +30,15 @@ Claude's reply (proposed, not decided):
   with that client or its consultant without exposing the other clients or finance. The sprawl
   is cheap (an index is a few MB; dsm already reads up the tree: `--up`, the ui's Store facet).
   The cost is repositories to create (the person's) and clone. So: the default space's store is
-  the minimum spec (anfs-5993); a sub-space chooses: its own store (a real team or boundary:
+  the minimum spec (anfs-5993); a subspace chooses: its own store (a real team or boundary:
   marketing, finance, a client) or a unit in its parent's store; the wizard asks.
-Open: the default when the wizard creates a sub-space; how a sub-space using its parent's store is
+Open: the default when the wizard creates a subspace; how a subspace using its parent's store is
 addressed in the ui; repo naming on GitHub (e.g. `<org>/<space>-docs`).
 Related: anfs-5993 (minimum spec, the wizard), anfs-ky0g6 (the org-first ui), anfs-0km6l
 (epics), anfs-veglg (organising spaces), anfs-3cypa (a space's context file lives in its store).
 
 **Decided:** (the person, 2026-12-23)
-1. Whether a new sub-space gets its own docs store or uses its parent's is policy per
+1. Whether a new subspace gets its own docs store or uses its parent's is policy per
    organisation: configuration, in space.yml, which dsm reads; so dsm (and the ui) know when a
    space's store is the one above it, and the links stay as they are.
 2. The ui's paths are `/<org>/<space>/<resource>`, with a sub-resource after it when needed: e.g.
