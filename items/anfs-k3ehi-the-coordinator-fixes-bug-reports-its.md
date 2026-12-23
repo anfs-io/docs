@@ -47,24 +47,25 @@ stubbed brew in a temp HOME, as `packages/ppm/tests/upgrade.bats` already does.
 
 Before: a new Claude Code session at the root (`wsm cd anfs`, then `claude`), started after
 `wsm install anfs` linked `bug-fix` into the space, so it loads the skill; `wsm lease holder
-coordinator` names it. anfsd up (`anfs bus status`): its sink writes the report's item. The fix
-rules are off, so no event run starts.
+coordinator` names it. This Mac's `ANFS_REPORT_TO` is the anfs docs store (`anfs config get
+ANFS_REPORT_TO`: `~/.local/share/anfs/spaces/anfs/docs/BACKLOG.md`, set once: anfs-6o1zb's
+question), so a report filed here is the store's item and wakes this space's coordinator. anfsd
+up (`anfs bus status`): its sink commits the report's item. The fix rules are off, so no event
+run starts.
 
-1. File it, from a second terminal inside the space. `ANFS_REPORT_TO` points into the docs
-   store for this one command: the machine's (`anfs.local.env`) is
-   `~/.local/state/anfs/reports/reports.md`, in no space, so its `report.created` would go to the
-   machine scope and wake no coordinator (anfs-6o1zb fixes that).
+1. File it, from a second terminal inside the space.
 
    ```bash
    cd ~/.local/share/anfs/spaces/anfs
-   ANFS_REPORT_TO=~/.local/share/anfs/spaces/anfs/docs/BACKLOG.md anfs bug new --package anfs/ppm \
+   anfs bug new --package anfs/ppm \
      --title "ppm upgrade marks a cask failed when brew upgrade exited 0" \
      --expected "a cask brew upgraded with exit 0 is upgraded, with a note when brew outdated still lists it (anfs-ugff)" \
      --actual "orca 1.4.240 -> 1.4.310 on Sapphire, 2026-12-16: failed ... brew upgrade exited 0; ppm upgrade exit 1" \
      --steps "brew stubbed: upgrade --cask orca exits 0, outdated --cask still lists orca; ppm upgrade"
    ```
 
-   You see: the id (`r-20261224-<n>`); a new bug item in `dsm list --kind=bug` (`report:` the id).
+   You see: the id (`r-20261224-<n>`); a new bug item in `dsm list --kind=bug` (`report:` the id),
+   made by `new` itself; `report.created`'s data names it (`item`, anfs-6o1zb).
 2. The coordinator wakes with `report.created` (your root session's next input). It reads the
    report, finds anfs-ugff, and says `<id>: fixing it in job fix-<id>`; then `agm work new
    fix-<id> kernel` (`agm work ls` shows it).
@@ -84,7 +85,7 @@ rules are off, so no event run starts.
    no event run; push is yours (`anfs source push`).
 
 Not woken: `wsm event ls --type report.created` in the space (none: the report went elsewhere,
-`ANFS_REPORT_TO`), `wsm lease holder coordinator` (another session holds it).
+`anfs config get ANFS_REPORT_TO`), `wsm lease holder coordinator` (another session holds it).
 
 ## Log
 
@@ -103,3 +104,7 @@ Not woken: `wsm event ls --type report.created` in the space (none: the report w
   changed set 161 passed, 11 failed, all in files that do not read the two docs and fail the
   same on main (settings.bats 1-2 and cd.bats 9-10 rerun there: same failures). The proof's
   runbook above, anfs-ugff its bug.
+- The runbook's step 1 files with the machine's `ANFS_REPORT_TO`, no longer one set for the command
+  (claude-code, 2026-12-24): anfs-6o1zb's item in `report.created` (kernel c70167c8) and the
+  sink's commit in the kernel (anfs-zf3vi); the machine's value pointing at the anfs docs store is
+  anfs-6o1zb's question, in Before.
