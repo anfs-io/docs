@@ -48,6 +48,8 @@ adds its own plugin (fleet's cim among them). The fleet ui app is no longer a th
 Whether anfs or fleet, as concepts, need framing pages of their own (and what would provide
 them) is for an agent's evaluation.
 
+The evaluation: [research](anfs-0ha10-one-ui-anfs-ui-a-common-package-with.research.md).
+
 **Needs the person:**
 
 1. How core's app runs without pcm and podman (a core package may depend on core only):
