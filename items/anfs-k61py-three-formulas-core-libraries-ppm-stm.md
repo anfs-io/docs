@@ -60,3 +60,20 @@ contract (the kinds register, the generated help, the dispatch to tools, setup),
    package apart from the person's tmux config), or does agm drop tmux now that herdr is its host?
 3. The master tool's library in core, with anfs and fleet as two wrappers: yes?
 4. The names (formulas, repos, source labels), through the glossary.
+
+## Answers (the person, 2026-12-23)
+
+**Decided:** cim is a package in fleet extensions.
+
+**Decided:** herdr-core is agm's session host; agm's tmux adapter goes (tmux stays the person's
+terminal tool, in fleet extensions). Leaning in, as with podman and qemu. Claude agreed: herdr
+gives status with reasons from outside any harness, delivery only when idle, events, kept
+terminals and labels; tmux gives none. The cost: agents on Debian servers wait for anfs/herdr on
+Linux and its smoke test (anfs-zx2g6, recommendation 5).
+
+**Decided:** core ships the master tool's library and contract; anfs and fleet are two wrappers.
+
+**Decided:** the names through the glossary.
+
+**Decided:** fnox is out of the way for this refactoring: the installation procedures are what
+matter (a how-to for an API key); the 1Password ssh agent keeps working.
