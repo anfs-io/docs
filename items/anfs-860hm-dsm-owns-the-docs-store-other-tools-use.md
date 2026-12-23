@@ -126,6 +126,28 @@ one by one, each deleting its `.ownership-allow` lines.
 
 ### 2026-12-24
 
+- Step 6, wsm's side, and agm's reads landed, on Q6's recommendation (kernel `f5661a59`,
+  extensions `7a563f5`, sdk `3f071b9`). `wsm ls --json` and `wsm show --json` gain `parent` (the
+  nearest space above, null at a root), `sections` (`stores`, `notices`, `agents`, `approvals`,
+  `access`, `dispatcher`, `rules`, `post_merge`, `reports`, `context`, `people` as written, the
+  documents merged, a key absent when the file has none) and `stamp` (the space.yml's git blob
+  hash); every old key stays. One yq and one `git hash-object --stdin-paths` for all the spaces,
+  started before ls reads the rest and read after it, `--json` only: `wsm ls --all --json` 0.68 to
+  0.72 s before, 0.69 to 0.74 s after (13 spaces, `--time`, interleaved; plain `wsm ls` unchanged).
+  agm reads no space.yml now: the guard's discovery (A1: `agents.hooks` and `stores:`), the hooks'
+  cascade, `agm guard show`'s layers, the declared agents and an agent's entry all filter `wsm ls
+  --json`'s `sections`; its `.ownership-allow` line (guard.sh's `dsm:section`) removed. The SDK's
+  schema and stubs regenerated (`bundle exec rake`: 81 runs, RuboCop clean). Tests: list.bats 21
+  (4 new: parent at a root and a subspace, sections with stores and two documents, the stamp
+  changing with the file, show's three), manage.bats 39, agm's suites 120 (one new: the guard from
+  `sections`, the file empty), claude's guard.bats 5; the whole wsm suite 283 of 286 before the
+  key lists were updated, its one other failure (coordinator.bats 1, `WSM_SPACES_HOME` from wsm.sh)
+  failing on main too; `tests/ownership.sh` clean; `anfs tool check` wsm and agm no new fail.
+  Not done: dsm's reads (D1 to D5: its stores.sh, notice.sh and index.sh filter `sections`, after
+  the dsm-speed work), `notices:` as dsm's declared section, and deleting `wsm role list|show` and
+  the `stores:` migration (the person's to confirm, Q6); runtime's `space` package and the ui's
+  space page still parse a space.yml themselves (they could take `sections` the same way).
+
 - Step 1 landed (kernel `0e5c9235`, extensions `56bf855`), on Q1, Q2 and Q8's recommendations: the
   rule in core AGENTS.md ("One tool keeps each kind", after Layering) and the anfs-tool skill ("What
   it keeps"), no new word. The declarations in package.yml: `meta.kinds[].files` and `fields`
