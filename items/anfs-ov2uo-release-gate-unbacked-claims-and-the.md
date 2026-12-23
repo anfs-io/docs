@@ -315,11 +315,11 @@ The cleanup:
        handlers fail as missing files, which Claude Code shows and does not block on). Check:
        `ppm list | grep chorus` says 0.37.4 installed, 1.0.0 latest. Back: `git revert` the
        merge's commit.
-    5. `stm install agents ui` (they take over nats, anfsd, agm and the running ui container:
+    5. `stm install bus ui` (they take over nats, anfsd, agm and the running ui container:
        check `pcm ps` shows anfs/ui up, not restarted), `stm remove chorus` (lets go of its
-       claims; keeps what agents and ui hold), `ppm remove anfs/chorus` (its pre_remove refuses
+       claims; keeps what bus and ui hold), `ppm remove anfs/chorus` (its pre_remove refuses
        until 3 holds), `psm remove anfs/chorus anfs/chorus-hello`, `psm install anfs/agm` if the
-       agents stack did not link it. Check: `jq -r '.. | .command? // empty'
+       bus stack did not link it. Check: `jq -r '.. | .command? // empty'
        ~/.claude/settings.json | grep -c chorus` is 0; `ls ~/.local/bin/chorus ~/.local/lib/chorus
        ~/.config/chorus ~/.cache/chorus` all missing; `ls ~/.config/opencode/plugins
        ~/.pi/agent/extensions` show agm-guard.ts only; `stm list`, `ppm list`, `psm list` name no
