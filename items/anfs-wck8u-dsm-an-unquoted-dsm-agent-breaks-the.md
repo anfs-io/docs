@@ -3,9 +3,10 @@ type: item
 id: anfs-wck8u
 title: "dsm: an unquoted DSM_AGENT breaks the generated: line of the front matter it writes"
 kind: bug
-state: draft
+state: done
 unit: dsm
 created: 2026-12-24
+closed: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T05:40:06+08:00"}
 ---
 
@@ -20,3 +21,9 @@ unchecked, so `DSM_AGENT="claude, opus"` made `opus` a key and a `#` cut the lin
 When DSM_AGENT is not an actor's name (letters, digits and `_.:@/+-`), dsm shall refuse the
 write (64) and write nothing. One `_dsm_actor` and one `_dsm_generated` in `dsm.sh`, used by the
 four writers, `_fmt_actor`, `_nt_by` and `_qa_by`.
+
+## Log
+
+### 2026-12-24
+
+- state: draft → done (claude-code): merged in kernel 8d8ca98b

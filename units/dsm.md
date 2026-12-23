@@ -42,6 +42,6 @@ Its open items came here from the units they were filed under before dsm had its
 - [anfs-dbsak](../items/anfs-dbsak-dsm-counts-an-item-whose-needs-is-a-list.md) bug, draft: dsm counts: an item whose needs: is a list holding person is not counted as waiting on the person
 - [anfs-dtfmd](../items/anfs-dtfmd-dsm-search-its-sql-goes-to-a-guessable.md) bug, draft: dsm search: its SQL goes to a guessable /tmp name the sqlite3 shell then runs
 - [anfs-gdn12](../items/anfs-gdn12-dsm-a-new-item-can-take-a-notice-s-id-in.md) bug, draft: dsm: a new item can take a notice's id in a store that is also the register (anfs/docs)
-- [anfs-wck8u](../items/anfs-wck8u-dsm-an-unquoted-dsm-agent-breaks-the.md) bug, draft: dsm: an unquoted DSM_AGENT breaks the generated: line of the front matter it writes
 - [anfs-9v6kv](../items/anfs-9v6kv-dsm-at-scale-show-answers-from-the-index.md) task, done: dsm at scale: show answers from the index, lint reads it; the curve at 1k, 5k and 20k items
+- [anfs-wck8u](../items/anfs-wck8u-dsm-an-unquoted-dsm-agent-breaks-the.md) bug, done: dsm: an unquoted DSM_AGENT breaks the generated: line of the front matter it writes
 <!-- /dsm:items -->
