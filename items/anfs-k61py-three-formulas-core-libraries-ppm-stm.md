@@ -186,7 +186,7 @@ return. Nothing merges into a main except task 0; nothing is pushed.
   without mise names what it skipped and how; anfs/node is Homebrew's node, bats moved to
   anfs/anfs's dev (brew bats-core). Tasks 2-3: `meta: {layer: ...}` on every package of the three
   repos; `ppm validate [pkg...]` (lib/ppm/validate.sh) checks the layer against the dependencies.
-  Today: 3 fails, all on the person's ssh/git (1password, cim, pikvm depend on ssh; firstmate on
+  Today: 4 fails, all on the person's ssh/git (1password, cim, pikvm depend on ssh; firstmate on
   git), and warns for the harnesses (they depend only on mise, no anfs tool). Not marked: the ui
   and telemetry (containers, no package.yml: their layer needs a key, x-pcm's, or task 6's ui
   gem). Bats: validate.bats 6, service-path.bats 6, stacks.bats 47, rpc.bats 44, config.bats 21,
