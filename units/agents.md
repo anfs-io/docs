@@ -84,6 +84,7 @@ and 04. 01 only writes the log and reads it, in the format 02 ships as is.
 - [anfs-bk802](../items/anfs-bk802-psm-search-find-skills-with-their.md) plan, draft: psm search: find skills with their descriptions, repo facts and audits; and psm's ui plugin
 - [anfs-ccw7p](../items/anfs-ccw7p-evaluate-security-audit-skills-for-the.md) plan, draft: Evaluate: security-audit skills for the policy branch (anfs-m1y4f), psm vs the web
 - [anfs-zu0n9](../items/anfs-zu0n9-policy-enforced-in-each-agent-harness.md) plan, draft: Policy enforced in each agent harness: anfsd applies the merged policy per harness
+- [anfs-ne9ln](../items/anfs-ne9ln-a-help-sweep-ran-a-bare-agm-resume-a.md) bug, draft: A help sweep ran a bare agm resume: a command that changes the machine ran without asking
 - [anfs-r43pk](../items/anfs-r43pk-a-space-governs-its-own-repositories-a.md) bug, draft: A space governs its own repositories: a sub-space's guard is delegated to its own space.yml
 - [anfs-0xhf](../items/anfs-0xhf-stack-go.md) plan, done: Log: agents/00-stack-go
 - [anfs-fg1v](../items/anfs-fg1v-events.md) plan, done: events: space ids, the log, `events ls`, and the report's events
