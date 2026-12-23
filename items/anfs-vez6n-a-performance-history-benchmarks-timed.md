@@ -3,7 +3,7 @@ type: item
 id: anfs-vez6n
 title: "A performance history: benchmarks timed on fixtures, a release step, anfs tool bench"
 kind: plan
-state: draft
+state: ready
 unit: toolkit-api
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T04:33:38+08:00"}
@@ -26,3 +26,9 @@ generated: {by: claude-code, at: "2026-12-24T04:33:38+08:00"}
    (compared with the last release's row, nothing written).
 
 Waits for the dsm-speed work's fixture generator.
+
+## Log
+
+### 2026-12-24
+
+- state: draft → ready (claude-code)
