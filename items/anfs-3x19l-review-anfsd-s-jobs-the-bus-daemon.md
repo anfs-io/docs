@@ -27,3 +27,20 @@ dispatches a subagent to fix it, records the work with dsm (the store), and rsm 
 later: the way the coordinator works on tasks in a session today, with the tools themselves.
 
 The review, with its recommendations: [the research](anfs-3x19l-review-anfsd-s-jobs-the-bus-daemon.research.md).
+
+**Decided:** (the person, 2026-12-24) yes to the research's recommendations 1-12 and both
+questions' defaults (wakes stay on `wsm wait` now, the bus later with anfs-xfuc; the coordinator's
+subagent works with the coordinator's permissions, fenced headless work through agm filed as an
+idea), the migration in its order (step 11.1 done: the fix rules and `post_merge` off, anfs/anfs
+425cb94, 9d771a8), and messages as the direction for reports: addressed messages between spaces'
+coordinators, routed by package to its organisation, a bug one type; a diagnostics command stays;
+`agm interaction` folds in; designed in its own item after this one's steps.
+
+**Decided:** (the person, 2026-12-24) recommendation 4 revised: the skill is `bug-fix`, portable,
+named for what it does (no "anfs"): reproduce minimally in a temp HOME, fix with a test, the suite,
+commit on the job's branch, the four verdicts; an organisation's specifics (its suites, its docs)
+stay in its own AGENTS.md, which the skill points to. It ships in the extensions catalog (layer
+agents-extensions) beside the other workflow skills (the audits), installed into a space by
+`space.yml`'s `skills:`. Skills cascade down as a setting (a subspace inherits its parent's, up to
+the root space); how skills are best placed in subspaces is a review of its own (e.g. `bug-fix`
+belongs in LGAT's technical subspace, not its root space).
