@@ -33,6 +33,7 @@ upgrade` themselves; `ppm upgrade` now brings it up to date.
 - [anfs-3fhvz](../items/anfs-3fhvz-ppm-package-categories-from-a-declared.md) task, draft: ppm: package categories from a declared list, with did-you-mean (a typo makes a new category today)
 - [anfs-flywa](../items/anfs-flywa-ppm-when-a-package-needs-a-newer-anfs.md) plan, draft: ppm: when a package needs a newer anfs, offer the upgrade and do it (-y: no question)
 - [anfs-v6pqg](../items/anfs-v6pqg-ppm-a-renamed-package-replaces-so-anfs.md) plan, draft: ppm: a renamed package (replaces:), so anfs/tailscale becomes anfs/tsm without losing its cask
+- [anfs-fdl9a](../items/anfs-fdl9a-anfs-linger-systemd-s-linger-as-a.md) task, draft: anfs/linger: systemd's linger as a package, shown in the plan and undone by remove and implode
 - [anfs-wvjlo](../items/anfs-wvjlo-ppm-list-a-source-column-the-label-of.md) task, draft: ppm list: a SOURCE column, the label of the source a package comes from
 - [anfs-pf70](../items/anfs-pf70-ppm-upgrade-wants-json-for-anfsd.md) task, done: ppm upgrade wants --json for anfsd
 - [anfs-imju](../items/anfs-imju-upgrade.md) plan, done: ppm upgrade
