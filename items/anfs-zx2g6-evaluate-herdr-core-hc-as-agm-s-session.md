@@ -144,6 +144,31 @@ running as the person can type into any agent. herdr-core's also runs commands a
       `HC_SESSION=anfs`; whether the Herdr app shows another session than `default` is not yet
       known.
 
+   **The herdr spike** (Claude, 2026-12-23; anfs-1msga "The herdr spike"; kernel 0143727,
+   extensions 2e09303, events 2522e71). Two Claude Codes (haiku) in a scratch space `anfs/spike`
+   (a scratch WSM_SPACES_HOME, a scratch core) messaged each other with `agm send`: the writer
+   asked the coordinator for a colour through Bash, the coordinator answered "blue" with `agm send`,
+   the writer said it; each message on the bus as `agent.message` (from, to, text, delivered). A
+   message sent while the writer ran `sleep 8` was queued (outbox) and went in at its idle through
+   `agm session watch` (`agent.delivered`). Herdr's idle against Claude's own Stop hook: 6 of 6
+   turns matched, hc's `done` 8 to 10 ms after the hook, none missed or extra. `hc machine`: a
+   second core added as a machine (`hc machine add --via 'env ... sh -c' --name box2`) lists its
+   terminals in the first core's `terminal.list` by label (`box2/t1`, name and labels kept), its
+   events come through one subscription, and `agm session ls` and `agm send` reached it by its
+   friendly name. **Pi was not run**: its keys come from fnox (`pi` is a shell function), and
+   `zsh -lic pi` in a terminal waited on `fnox get` (the person's unlock) even with the person's
+   fnox session variables; stopped at once. The person runs that part.
+
+   More shortfalls, from the spike:
+   7. Names are unique per core, not across machines: two machines may each hold a terminal of
+      one name (agm's random suffix makes it unlikely; a name lookup takes the first).
+   8. A remote terminal's `cwd` is the other machine's: `agm session watch` runs hooks in that
+      directory here (wrong machine). The adapter cannot start on another machine yet (no `--on`).
+   9. No queue: a send to a busy or blocked terminal is refused, never held; agm's outbox holds it
+      and `agm session watch` (a process someone must keep running: anfsd later) delivers it.
+   10. No record of what was sent or delivered: the bus's `agent.message`.
+   11. `hc connect` starts a core on demand: any `agm session ls` starts the `anfs` core.
+
 5. Debian: extend anfs/herdr to Linux servers (the vendor installer is already cross-platform; add
    the linger check) and run the same smoke test in a pmm VM, since coordinators on servers are the
    point of agm.

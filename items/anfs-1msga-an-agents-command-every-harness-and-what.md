@@ -388,3 +388,11 @@ person's `agm resume`.
   agm attach by friendly name; refused outside the spaces), extensions 23d424f (herdr 0.5.0: one
   core `HC_SESSION=anfs`, the `claude` template; tmux 0.3.0: labels as `@agm_<key>`, "~hc" in
   resurrect). Smoke tests (a) to (f) passed: anfs-zx2g6, recommendation 4, with herdr's shortfalls.
+- The herdr spike built (Claude): kernel 0143727 (agm send: agent.message on the bus, delivered
+  only while idle, else queued and delivered at the next idle by agm session watch, which also
+  runs the idle, waiting and stop hooks from the host's events; agm session read|wait; the start
+  hook from agm for a harness that does not run it; session new --shell; the agm skill's peers
+  section), extensions 2e09303 (herdr 0.6.0: wait, watch, deliver --wait, AGM_SESSION_NAME; tmux
+  0.3.1), events 2522e71 (agent.message, agent.delivered). Tested with two Claudes; Pi waits on
+  the person (fnox's keys); results and shortfalls in anfs-zx2g6. Not built: anfsd keeping agm
+  session watch running.
