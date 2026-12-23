@@ -18,3 +18,11 @@ The person (2026-12-23), a placeholder; details to follow from the person:
 cnfs's own items for the engine belong in cnfs's docs store (agents here do not write to
 ~/spaces/cnfs); this item is anfs's side: what the SDK must offer the engine.
 Related: anfs-cxtv9 (Partitia and AppWork as projects in cnfs's technical space).
+
+2026-12-23: the person asked for the engine to be built now, by an agent working in cnfs's partitia
+repo (an exception to agents here not editing ~/spaces/cnfs, for this task only): gem
+`partitia-anfs` (`Partitia::Anfs`) on the anfs Ruby SDK, partitia's conventions (RSpec, `cnfs
+engine check`), merged into partitia's main locally, not pushed (the person reviews and pushes).
+anfs-g61vs's questions, unanswered, taken as Claude's choices for the person to review: same host
+first; verbs in the order spaces, records, reports, people; no events yet. What the SDK lacks is
+reported here, not changed in anfs's repos by that agent.
