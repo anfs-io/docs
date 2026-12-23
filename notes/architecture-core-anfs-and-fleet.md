@@ -26,16 +26,24 @@ flowchart TB
   core["core: the shared libraries, ppm, stm<br/>(the master tool's library, the RPC)"]
   anfs["anfs: dsm, wsm, anfsd and the bus,<br/>agm with herdr, psm, cxm, rsm"]
   fleet["fleet: fleet nodes, .fleet repos,<br/>joining, federation"]
-  anfsx["anfs extensions: harnesses, agents,<br/>the ui, telemetry, pcm, pmm"]
-  fleetx["fleet extensions: cim, tsm, fnox, 1Password,<br/>Ansible, mise, tmux, nvim, the fleet ui"]
+  common["common extensions: pcm, pmm, pim and blueprints,<br/>telemetry, the ui gem, nvim, tmux, mise"]
+  anfsx["anfs extensions: harnesses, agents,<br/>chorus, the anfs ui"]
+  fleetx["fleet extensions: cim, ctm, tsm, fnox,<br/>1Password, Ansible, the fleet ui"]
+  person["a person's own extensions<br/>(their config, under their own account)"]
   anfs --> core
   fleet --> core
-  anfsx --> core
-  fleetx --> core
+  common --> core
+  anfsx --> anfs
+  fleetx --> fleet
+  person --> common
 ```
 
-Every arrow points at core. Nothing depends on anfs or fleet being installed: a package depends on
-core, or on other packages, never on a way in.
+A package's repo follows what it depends on: core only, common; an anfs tool, anfs extensions;
+the fleet tool, fleet extensions. A person's config (nvim, tmux's bindings, the shell) is layered
+over the common packages from their own repo.
+
+Nothing in common depends on anfs or fleet being installed, so it works whichever way a person came
+in.
 
 ## The layers
 
@@ -43,9 +51,11 @@ core, or on other packages, never on a way in.
 |---|---|---|
 | core | the shared libraries, ppm (packages: needed to get anything going), stm (stacks: both layers above add resources that combine into stacks), the master tool's library and its contract (the kinds register, the generated help, handing commands to tools, setup), the RPC | everyone |
 | anfs | what agents need: dsm (the docs store), wsm (organisations and spaces), anfsd with nats and the events, agm with herdr (sessions, hooks, messaging), psm (skills, endemic to agents), cxm (contexts), rsm (reports) | a person running agents, on a laptop or a server |
-| anfs extensions | optional agent things: the harnesses (claude, opencode, pi), agent definitions, the ui, telemetry (GlitchTip, Grafana), pcm and podman, pmm and qemu | whoever wants them |
+| common extensions | on core only, for either layer: pcm and podman, pmm and qemu, pim and its blueprints, telemetry (GlitchTip, Grafana), the shared ui gem, generic nvim, tmux and mise with plain defaults | whoever wants them |
+| anfs extensions | on an anfs tool: the harnesses (claude, opencode, pi), agent definitions, chorus, the anfs ui | whoever wants them |
 | fleet | the fleet tool: a fleet's nodes and its `.fleet` repo, joining a node, federation between fleets | an owner of machines |
-| fleet extensions | the node and the person: cim (Proxmox clusters), tsm (Tailscale), fnox, 1Password, Ansible, mise and the languages, the shell setup, tmux, nvim, the fleet's ui | an owner, for their nodes |
+| fleet extensions | on the fleet tool: cim (Proxmox clusters), ctm, tsm (Tailscale), fnox, 1Password, Ansible, the fleet's ui | an owner, for their nodes |
+| a person's own extensions | their config over the common packages, in their own repo (the person's: under his GitHub user) | that person |
 
 `anfs` and `fleet` are each a thin wrapper over core's master-tool library, with its own register
 of tools; a tool fleet turns out to need moves into core when it does.
