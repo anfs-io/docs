@@ -45,7 +45,7 @@ Core owns the care of a machine, each layer adding its part, because a machine w
 the policy lives in `machine.yml` (core's file of the machine); a new machine never installs on
 its own: it behaves like macOS, telling the person an update is ready (and what it brings),
 downloading it ahead when the policy allows, and installing only when the person says (now, or in
-the window tonight). The ui's part of it: anfs-7xq2p's core pages (the machine, its updates),
+the window tonight). The ui's part of it: anfs-0ha10's core pages (the machine, its updates),
 calling `anfs upgrade` through RPC (CLI first).
 
 ## Log
