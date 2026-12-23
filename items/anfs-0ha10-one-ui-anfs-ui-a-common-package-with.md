@@ -3,8 +3,7 @@ type: item
 id: anfs-0ha10
 title: "One ui: anfs/ui a common package with core's pages; anfs, fleet, pcm and pmm add plugins"
 kind: plan
-state: draft
-needs: person
+state: ready
 unit: ui
 after: [anfs-k61py]
 created: 2026-12-23
@@ -63,6 +62,17 @@ is the evaluation's to argue. The styling follows the anfs-console test app (cnf
 `~/work/cnfs-testbed/anfs-console`, its screenshots in `docs/screenshots`), which looks much
 better than the shipping app.
 
-**Needs the person:** the evaluation's second round answers: what running natively makes possible
-and what it exposes; the menu's structure and a dashboard for each collection (core, fleet, anfs),
-and who provides them; adopting anfs-console's styling.
+**Decided:** (the person, 2026-12-24) the evaluation's Round 2: (1) native: no mounts, ports or
+image, restart in-process, one new action through the CLI that opens the person's terminal or
+editor on this computer (refused from other devices), writes limited to the person's own login
+(anfs-qu9s8's policy); (2) collections: each layer's door package (`anfs/core`, `anfs/agents`,
+`anfs/fleet`) declares its collection in its package.yml, which gives it its menu section and its
+dashboard, its members from each package's layer mark, the dashboards built from existing
+commands; (3) styling: anfs-console's look in three steps (its colour tokens, the labelled
+sidebar, each page's parts as the page moves to its plugin), the phone's bottom tab bar kept.
+
+## Log
+
+### 2026-12-24
+
+- state: draft → ready (claude-code)
