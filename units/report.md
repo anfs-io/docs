@@ -30,6 +30,7 @@ nothing else: it never picks the destination and never calls `gh` itself. Plan 0
 - [anfs-koj0a](../items/anfs-koj0a-evaluate-llm-as-a-judge-practice-and.md) idea, draft: Evaluate: LLM-as-a-judge practice and tools, Jev included, for scoring our reports (lift, integrate)
 - [anfs-xhvlj](../items/anfs-xhvlj-evaluate-changelog-release-notes-and.md) idea, draft: Evaluate: changelog, release-notes and docs-drift practice vs our claim, evidence, reconcile process
 - [anfs-esvxe](../items/anfs-esvxe-rsm-reports-as-source-definitions-the.md) plan, draft: rsm: reports as source resources, the reconcile process, scores and a judge, in core
+- [anfs-ov2uo](../items/anfs-ov2uo-release-gate-unbacked-claims-and-the.md) plan, draft: Release gate: unbacked claims, and the leftovers of chorus
 - [anfs-7ez6](../items/anfs-7ez6-anfs-report.md) plan, done: `anfs report`: an issue with its diagnostics, filed where the machine says
 - [anfs-40k7](../items/anfs-40k7-wsm-repo-push-accept-a-space-spec-cnfs.md) bug, done: wsm repo push: accept a space spec (cnfs/) like repo list; hint for a bare id with no repositories
 - [anfs-hiw7](../items/anfs-hiw7-pcm-provision-deprovision-run-a-service.md) bug, done: pcm provision/deprovision: run a service's provision hooks for a consumer that isn't a pcm…
