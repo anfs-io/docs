@@ -159,6 +159,19 @@ running as the person can type into any agent. herdr-core's also runs commands a
    `zsh -lic pi` in a terminal waited on `fnox get` (the person's unlock) even with the person's
    fnox session variables; stopped at once. The person runs that part.
 
+   **OpenCode instead of Pi** (the person, 2026-12-23): the real binary by its path
+   (`opencode` 2.6.6, not the fnox wrapper, no API key in its environment), started by the adapter
+   beside a Claude (haiku) in `anfs/spike`. It fell back to OpenCode Zen's free model ("Big
+   Pickle") and answered "hello world". Both directions through `agm send`: Claude asked OpenCode
+   for a fruit, OpenCode answered "apple" with `agm send` through its bash tool; OpenCode asked
+   Claude for an animal, Claude answered "cat". A message sent while OpenCode ran `sleep 10` was
+   queued and went in at its idle (`agent.delivered`). hc's status for OpenCode: 6 turns on its
+   screen, 6 working-to-idle changes and 6 `turn` events; OpenCode goes straight to `idle` (no
+   `done`), so `hc send --if idle` takes it after a turn. Claude, alongside: 5 Stop hooks, 5
+   `done`. Found: OpenCode starts a background `opencode serve --service` (and its pty daemon)
+   that outlives its terminal (parent launchd); killing the terminal does not end it, so agm's stop
+   must (killed by hand here).
+
    More shortfalls, from the spike:
    7. Names are unique per core, not across machines: two machines may each hold a terminal of
       one name (agm's random suffix makes it unlikely; a name lookup takes the first).
@@ -168,6 +181,8 @@ running as the person can type into any agent. herdr-core's also runs commands a
       and `agm session watch` (a process someone must keep running: anfsd later) delivers it.
    10. No record of what was sent or delivered: the bus's `agent.message`.
    11. `hc connect` starts a core on demand: any `agm session ls` starts the `anfs` core.
+   12. A program's own daemons escape the terminal: OpenCode's `opencode serve --service` lives on
+       after `hc kill` (hc ends the terminal's process group only).
 
 5. Debian: extend anfs/herdr to Linux servers (the vendor installer is already cross-platform; add
    the linger check) and run the same smoke test in a pmm VM, since coordinators on servers are the

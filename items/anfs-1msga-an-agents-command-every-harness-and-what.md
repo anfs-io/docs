@@ -396,3 +396,7 @@ person's `agm resume`.
   0.3.1), events 2522e71 (agent.message, agent.delivered). Tested with two Claudes; Pi waits on
   the person (fnox's keys); results and shortfalls in anfs-zx2g6. Not built: anfsd keeping agm
   session watch running.
+- OpenCode in place of Pi (Claude): the real binary with no key, on OpenCode Zen's free model;
+  Claude and OpenCode messaged each other both ways with agm send, a queued message went in at
+  OpenCode's idle, hc's idle matched its 6 turns; its `opencode serve` outlives the terminal
+  (anfs-zx2g6, shortfall 12).
