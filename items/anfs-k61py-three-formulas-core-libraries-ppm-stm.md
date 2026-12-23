@@ -337,6 +337,34 @@ return. Nothing merges into a main except task 0; nothing is pushed.
     Sentry DSN's errors reaching GlitchTip (no error raised), `brew test`/`audit` on macOS (needs a
     tap on this Mac's Homebrew).
 
+- Task 7, two fixes before the merge (claude-code, 2026-12-23), on k61py, not merged, not pushed.
+  Heads: kernel 1d69952, extensions 95836ad, sdk 80ddc66, homebrew-tap e634e90 and anfs/anfs
+  9815352 unchanged.
+  - The fleet's ui's stale fleet after `fleet leave` (sdk 80ddc66, kernel cb0ed2c): a read again
+    whose answer is the tool's error forgets the value it would replace, so the next ask reads
+    afresh; only an unreachable API (`Result#unreachable?`: no code, no exit) keeps the old value
+    served. A write from a terminal cannot tell the container (no bus, no mount of
+    ~/.config/anfs), so the read again is the signal: `fleet leave` shows within READ_TTL (15 s)
+    and a request, not STALE_TTL. A first read's error is still not kept. Both apps vendor the
+    toolkit at 80ddc66. Tests: the toolkit 72 runs (two new: the tool's error forgets, the
+    unreachable API keeps; the first fails without the fix), anfs's ui 379, the fleet's ui 24,
+    dsm/ui, agm/ui, chorus/ui, pcm/ui, pmm/ui against each; RuboCop clean.
+  - Units from a HOME other than the user's own (kernel 1d69952, extensions 95836ad): paths.sh's
+    `anfs_unit_home_ok` refuses the system's launchctl or systemctl when HOME is not the password
+    database's home of the user (a stub on PATH passes, as every suite's does). service.sh (anfsd,
+    nats, node-exporter, bitwarden) asks it before load (exit 1), stop, remove (the file still
+    deleted) and kill; rpc.sh before the socket's install (exit 1, the files written; anfs/anfs's
+    post_install fails), unload and daemon-reload; chorus's old timer cleanup too. Not a
+    label-path check: this Mac's io.anfs.rpc is not loaded (anfsd is resident), so the temp HOME's
+    bootstrap would have loaded a new one on 47100, which no check of a loaded label's plist
+    catches. Left as they are: podman's `systemctl --user enable podman.socket` (Linux, the
+    vendor's unit, idempotent) and herdr's vendor installer (not run on the Mac). Bats in temp
+    HOMEs: unit-home.bats 9/9 (seven fail without the fix), service 10, socket 15/17, rpc 44,
+    anfsd 10, bus 27, nats 19, setup 18, service-path 6, node-exporter 3, bitwarden 19, chorus
+    hooks 11/12. Failing before the change too: socket.bats's two implode tests (ppm implode finds
+    no machine.yml), system.bats 7, upgrade-leftovers 3, setup-repo-layer 3, isolation 9-10,
+    chorus hooks' chorus-notify test.
+
 ## The uis and the bus (2026-12-23)
 
 The person asked how the fleet ui talks to the tools without the bus. Proposal (Claude, not
@@ -467,8 +495,10 @@ person runs it; nothing of it has been run. This Mac runs anfs from the kernel s
 (`~/.local/bin/{anfs,ppm,stm}` link to `~/.local/share/anfs/sources/anfs/kernel/distro/bin`,
 ANFS_LIB its distro/lib/anfs): it has no anfs formula, so there is no formula swap here, and
 anfs-io/tap is not tapped. anfsd is a source build (ANFSD_BIN in anfsd.local.env), which a
-reinstall keeps. The coordinator's hooks do not change on the branch (claude 0.6.3 and chorus
-0.37.4 change package.yml only), and fail open since task 0. Mains before (the way back): kernel
+reinstall keeps. The coordinator's hooks do not change on the branch (claude 0.6.3 changes
+package.yml only, chorus 0.37.4 that and its old timer's cleanup), and fail open since task 0.
+Every install below runs in the person's own shell: from a HOME other than theirs a service's
+install is refused ("left alone: HOME is ...", core's anfs_unit_home_ok). Mains before (the way back): kernel
 0788baa, extensions cd0b7a8, anfs/anfs 34df1c6, sdk 4ddeab8, homebrew-tap 1336444; every k61py
 fast-forwards its main.
 
@@ -546,7 +576,8 @@ fast-forwards its main.
     `fleet join rjayroach` (or `--origin <url>`), `--commit`. Check: `ls -l
     ~/.config/anfs/machine.yml` a link into `~/.local/share/fleet/rjayroach/nodes/<node>`; `anfs
     organization list` as before; `fleet show`, `fleet node list`; the fleet's ui's Home shows it
-    (within 15 s, or after a restart if it was open before: the stale read above). Back: `fleet
-    leave`.
+    (at its next read: a first read's error is never kept). Back: `fleet leave`; the fleet's ui
+    says "in no fleet" within 15 s (a read again that the tool answers with its error replaces
+    what it showed).
 12. Last checks: `anfs bus status`; `agm session ls`; `wsm list`; `dsm lint` in ~/spaces/anfs/docs;
     a new terminal has mise, claude and the git aliases; agm's and chorus's pre-edit hooks exit 0.
