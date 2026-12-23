@@ -22,10 +22,10 @@ this one.
    "one publisher per layer" become organisations (the word now; the setting's rename is a follow-up
    item).
 2. host: a computer running anfs, the bus's word for its role (alone, hub or leaf); fleet node
-   stays the fleet's word (the builders' glossary, anfs-gu7u9); device goes into Avoid (a leaf).
+   stays the fleet's word (the builders' glossary, anfs-gu7u9); "device" goes into Avoid (a leaf).
 3. consumer (the bus's): a named reader of a stream that keeps its place, in the builders'
    glossary, in the pattern of "stack (the layer)", since "consumers'" is a glossary's audience.
-4. The dashboard's job (one streaming call) becomes task; agm work's job keeps "job".
+4. "The dashboard's job" (one streaming call) becomes task; agm work's job keeps "job".
 
 **Decided:** (the person, 2026-12-24) "the bus" keeps its present meaning (NATS carrying the event
 log) until the anfsd review (anfs-3x19l) decides on messages.
