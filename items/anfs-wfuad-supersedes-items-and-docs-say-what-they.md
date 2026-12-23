@@ -4,7 +4,7 @@ id: anfs-wfuad
 title: "supersedes: items and docs say what they replace, lint holds both ends, the ui links them"
 kind: plan
 state: ready
-unit: chorus
+unit: dsm
 created: 2026-12-19
 generated: {by: claude-code, at: "2026-12-19T12:42:50+08:00"}
 ---

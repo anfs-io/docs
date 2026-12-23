@@ -4,7 +4,7 @@ id: anfs-sezza
 title: "Start on a ready item: the ui's button wakes the coordinating session, as an approval typed in chat"
 kind: plan
 state: draft
-unit: chorus
+unit: agm
 after: [anfs-nvjor]
 created: 2026-12-19
 generated: {by: claude-code, at: "2026-12-19T13:03:59+08:00"}

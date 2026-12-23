@@ -4,7 +4,7 @@ id: anfs-e79i2
 title: "Register question.asked and question.answered in anfs-io/events' type registry"
 kind: task
 state: draft
-unit: chorus
+unit: dsm
 created: 2026-12-19
 generated: {by: claude-code, at: "2026-12-19T13:23:26+08:00"}
 ---

@@ -4,7 +4,7 @@ id: anfs-m2a6
 title: "Review: the agent workflow end to end (chorus and the bus)"
 kind: plan
 state: draft
-unit: chorus
+unit: agents
 priority: 0
 needs: person
 created: 2026-12-16

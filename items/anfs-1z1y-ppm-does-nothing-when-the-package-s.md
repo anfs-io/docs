@@ -4,7 +4,7 @@ id: anfs-1z1y
 title: "ppm: `remove` does nothing when the package's directory is gone from its source"
 kind: bug
 state: draft
-unit: chorus
+unit: ppm
 created: 2026-12-12
 ---
 

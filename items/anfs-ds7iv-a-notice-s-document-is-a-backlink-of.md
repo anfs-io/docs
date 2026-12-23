@@ -4,7 +4,7 @@ id: anfs-ds7iv
 title: "A notice's document is a backlink of that document; the ui's document page lists its references"
 kind: task
 state: draft
-unit: chorus
+unit: dsm
 created: 2026-12-19
 generated: {by: claude-code, at: "2026-12-19T19:59:38+08:00"}
 ---

@@ -4,7 +4,7 @@ id: anfs-z66h
 title: "chorus import gh <issue>: an issue filed with the forms becomes an item (issue:)"
 kind: idea
 state: draft
-unit: chorus
+unit: dsm
 created: 2026-12-15
 generated: {by: claude-code, at: "2026-12-15T19:36:47+08:00"}
 ---

@@ -244,6 +244,7 @@ None left: the draft's four were answered on 2026-10-21 (decisions 13–17).
 - [anfs-u4xd4](../items/anfs-u4xd4-wsm-move-a-repository-between-spaces-its.md) task, ready: wsm: move a repository between spaces, its clone and local work with it (no wsm repo move)
 - [anfs-18cb](../items/anfs-18cb-forms-for-the-person-s-config-files.md) plan, draft: Forms for the person's config files: space.yml first, from a schema that validates and asks
 - [anfs-jj5e3](../items/anfs-jj5e3-cnfs-s-space-yml-files-are-still-two.md) task, draft: cnfs runs wsm migrate: its space.yml files are two YAML documents and the old shape
+- [anfs-pvkbg](../items/anfs-pvkbg-extension-keys-x-tool-which-anfs-files.md) idea, draft: space.yml's top-level keys are resources, each read by one tool (not x-<tool>, not tool names)
 - [anfs-yn1ip](../items/anfs-yn1ip-anfs-src-new-source-templates-and-a.md) plan, draft: anfs src new: source templates and a wizard that sets up a whole organisation (spaces, repos)
 - [anfs-582d5](../items/anfs-582d5-keep-in-view-wsm-moves-a-space-on-disk.md) idea, draft: Keep in view: wsm moves a space on disk and tells others (Claude Code's per-folder state follows)
 - [anfs-hsgz6](../items/anfs-hsgz6-wsm-move-the-structure-is-the-meaning.md) idea, draft: wsm move: the structure is the meaning, ids are plumbing (forwarding, repair after a hand mv)

@@ -4,7 +4,7 @@ id: anfs-8qa9
 title: "What to take from swamp-club (evaluated 2026-12-16)"
 kind: idea
 state: draft
-unit: chorus
+unit: agents
 created: 2026-12-16
 generated: {by: claude-code, at: "2026-12-16T02:36:56+08:00"}
 ---

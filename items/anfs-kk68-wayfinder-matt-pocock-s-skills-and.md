@@ -4,7 +4,7 @@ id: anfs-kk68
 title: "Wayfinder (Matt Pocock's skills) and chorus: integrate, take inspiration, import"
 kind: idea
 state: draft
-unit: chorus
+unit: dsm
 needs: person
 tags: [ref/mattpocock-skills, lgat]
 created: 2026-12-16

@@ -4,7 +4,7 @@ id: anfs-939eo
 title: "chorus index: awk over every path hits ARG_MAX past ~8k files (links, tasks, needs lost)"
 kind: bug
 state: ready
-unit: chorus
+unit: dsm
 created: 2026-12-19
 generated: {by: claude-code, at: "2026-12-19T23:19:34+08:00"}
 ---

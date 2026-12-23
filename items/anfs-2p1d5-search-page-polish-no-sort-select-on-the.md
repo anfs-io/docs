@@ -4,7 +4,7 @@ id: anfs-2p1d5
 title: "Search page polish: no Sort select on the phone when no column sorts; doc paths wrap in Ref"
 kind: task
 state: draft
-unit: chorus
+unit: ui
 created: 2026-12-19
 generated: {by: claude-code, at: "2026-12-19T18:34:37+08:00"}
 ---

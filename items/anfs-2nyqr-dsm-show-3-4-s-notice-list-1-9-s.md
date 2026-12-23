@@ -4,7 +4,7 @@ id: anfs-2nyqr
 title: "dsm show (3.4 s), notice list (1.9 s), questions (0.6 s): read from the index and the store cache"
 kind: plan
 state: ready
-unit: chorus
+unit: dsm
 after: [anfs-lpqdz]
 created: 2026-12-22
 generated: {by: claude-code, at: "2026-12-22T09:37:10+08:00"}

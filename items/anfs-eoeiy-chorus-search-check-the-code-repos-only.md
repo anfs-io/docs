@@ -4,7 +4,7 @@ id: anfs-eoeiy
 title: "chorus search: check the code repos only when commits are read; a prefix index if needed"
 kind: task
 state: draft
-unit: chorus
+unit: dsm
 created: 2026-12-20
 generated: {by: claude-code, at: "2026-12-20T06:52:01+08:00"}
 ---

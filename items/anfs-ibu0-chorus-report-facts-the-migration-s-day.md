@@ -4,7 +4,7 @@ id: anfs-ibu0
 title: "chorus report facts: the migration's day lists every item as added"
 kind: idea
 state: draft
-unit: chorus
+unit: report
 created: 2026-12-15
 generated: {by: claude-code, at: "2026-12-15T19:36:49+08:00"}
 ---

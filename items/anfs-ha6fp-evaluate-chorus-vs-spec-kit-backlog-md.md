@@ -4,7 +4,7 @@ id: anfs-ha6fp
 title: "Evaluate: chorus vs Spec Kit, Backlog.md, beads, Linear, again (gaps, compatibility, deps)"
 kind: plan
 state: draft
-unit: chorus
+unit: dsm
 needs: person
 created: 2026-12-19
 generated: {by: claude-code, at: "2026-12-19T20:34:06+08:00"}

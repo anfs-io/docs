@@ -4,7 +4,7 @@ id: anfs-yka2u
 title: "cnfs: run wsm migrate and dsm migrate on its spaces and docs stores (dsm 0.1.0, chorus 0.34.0)"
 kind: task
 state: ready
-unit: chorus
+unit: dsm
 created: 2026-12-20
 ---
 

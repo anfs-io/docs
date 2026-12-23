@@ -4,7 +4,7 @@ id: anfs-kb4x
 title: "Nothing parses a package's `package.yml` before ppm does"
 kind: idea
 state: draft
-unit: chorus
+unit: ppm
 created: 2026-12-11
 ---
 

@@ -62,7 +62,10 @@ and 04. 01 only writes the log and reads it, in the format 02 ships as is.
 - [anfs-ug6j](../items/anfs-ug6j-verify-under-load.md) bug, draft: verify: under load
 - [anfs-wh85](../items/anfs-wh85-runs-file-reports-by-event.md) idea, draft: Runs file reports by event
 - [anfs-shvh](../items/anfs-shvh-asks-between-spaces-then-decision.md) plan, draft: Asks between spaces, then decision dialogues
+- [anfs-81u2](../items/anfs-81u2-the-base-and-the-stack-what-is-left.md) task, draft: The base and the `chorus` stack: what is left
 - [anfs-jn9z](../items/anfs-jn9z-core-anfsd-inbox-bats-the-toolkit-api.md) bug, draft: core anfsd inbox.bats: the toolkit API test fails on main
+- [anfs-8qa9](../items/anfs-8qa9-what-to-take-from-swamp-club-evaluated.md) idea, draft: What to take from swamp-club (evaluated 2026-12-16)
+- [anfs-m2a6](../items/anfs-m2a6-review-the-agent-workflow-end-to-end.md) plan, draft: Review: the agent workflow end to end (chorus and the bus)
 - [anfs-xfuc](../items/anfs-xfuc-always-on-agents-per-host-a-resident.md) plan, draft: Always-on agents per host: a resident daemon wakes headless runs; a lead reaches hosts over the bus
 - [anfs-7vre](../items/anfs-7vre-anfsd-s-unavailable-reason-for-job-still.md) bug, draft: anfsd's unavailable reason for job: still names anfs-dev/dev
 - [anfs-aq89](../items/anfs-aq89-survey-the-chorus-named-agent-projects.md) plan, draft: Survey: the Chorus-named agent projects (and close kin) vs anfs and chorus

@@ -4,7 +4,7 @@ id: anfs-81u2
 title: "The base and the `chorus` stack: what is left"
 kind: task
 state: draft
-unit: chorus
+unit: agents
 tags: [toolkit]
 created: 2026-12-15
 ---

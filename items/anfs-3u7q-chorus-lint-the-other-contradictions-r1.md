@@ -4,7 +4,7 @@ id: anfs-3u7q
 title: "chorus lint: the other contradictions R1 names (commits for a draft item; merged, no log)"
 kind: idea
 state: draft
-unit: chorus
+unit: dsm
 created: 2026-12-15
 generated: {by: claude-code, at: "2026-12-15T19:36:49+08:00"}
 ---

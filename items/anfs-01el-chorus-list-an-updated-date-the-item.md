@@ -4,7 +4,7 @@ id: anfs-01el
 title: "chorus list: an updated date (the item file's last commit), for the ui's Updated column"
 kind: idea
 state: draft
-unit: chorus
+unit: dsm
 created: 2026-12-16
 generated: {by: claude-code, at: "2026-12-16T09:46:31+08:00"}
 ---

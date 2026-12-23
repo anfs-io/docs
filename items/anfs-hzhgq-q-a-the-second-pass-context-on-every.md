@@ -4,7 +4,7 @@ id: anfs-hzhgq
 title: "Q&A, the second pass: context on every question, discuss wakes the asker, a UX rethink"
 kind: plan
 state: draft
-unit: chorus
+unit: dsm
 created: 2026-12-19
 generated: {by: claude-code, at: "2026-12-19T13:35:09+08:00"}
 ---

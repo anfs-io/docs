@@ -19,6 +19,7 @@ reached on localhost and the tailnet only; never outside-facing. Its conventions
 - [anfs-hcn1g](../items/anfs-hcn1g-ui-dev-reload-an-edit-to-views-events-rb.md) bug, draft: ui dev reload: an edit to views/events.rb breaks pages until a restart (no Views::FilterSidebar)
 - [anfs-mt33x](../items/anfs-mt33x-ui-questions-from-anfs-kygen-the-pager.md) task, draft: UI questions from anfs-kygen: the pager, the header's counts, Commands' place, chorus's 'Activity'
 - [anfs-2n5v5](../items/anfs-2n5v5-ui-in-its-container-shows-the-host-s.md) bug, draft: ui in its container shows the host's home as /Users/..., never ~ (Dir.home is the container's)
+- [anfs-2p1d5](../items/anfs-2p1d5-search-page-polish-no-sort-select-on-the.md) task, draft: Search page polish: no Sort select on the phone when no column sorts; doc paths wrap in Ref
 - [anfs-3u87v](../items/anfs-3u87v-ui-auth-tailscale-identity-passkeys.md) idea, draft: ui auth (Tailscale identity, passkeys later) and a browser CLI for agents (chrome-devtools-axi)
 - [anfs-447lz](../items/anfs-447lz-deferred-lexxy-lexical-as-the-ui-s.md) idea, draft: Deferred: Lexxy (Lexical) as the ui's editor for item bodies, answers and notes
 - [anfs-56vab](../items/anfs-56vab-the-ui-s-observe-rail-links-to-grafana.md) plan, draft: The ui's Observe: rail links to Grafana, deep links from hosts, events and traces, Home tiles

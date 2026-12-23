@@ -26,6 +26,8 @@ upgrade` themselves; `ppm upgrade` now brings it up to date.
 - [anfs-ugff](../items/anfs-ugff-ppm-upgrade-marks-a-cask-failed-when.md) bug, ready: ppm upgrade marks a cask failed when brew upgrade exited 0
 - [anfs-aj0e](../items/anfs-aj0e-stack-the-audit-s-three-small-cleanups.md) idea, ready: Stack: the audit's three small cleanups
 - [anfs-g4nx](../items/anfs-g4nx-stack-nfs-system-sudo-a-backup-of-etc.md) bug, ready: stack/nfs: _system_sudo, a backup of /etc/exports, remove hooks, the file names
+- [anfs-kb4x](../items/anfs-kb4x-nothing-parses-a-package-s-before-ppm.md) idea, draft: Nothing parses a package's `package.yml` before ppm does
+- [anfs-1z1y](../items/anfs-1z1y-ppm-does-nothing-when-the-package-s.md) bug, draft: ppm: `remove` does nothing when the package's directory is gone from its source
 - [anfs-z2pw](../items/anfs-z2pw-ppm-s-order-for-a-layered-name-both.md) idea, draft: ppm's order for a layered name both named and depended on
 - [anfs-46ip](../items/anfs-46ip-herdr-s-upgrade-check-could-say-it-is.md) idea, draft: herdr's upgrade_check could say it is current
 - [anfs-pwpn](../items/anfs-pwpn-anfs-ui-a-software-kind.md) idea, draft: anfs-ui: a Software kind

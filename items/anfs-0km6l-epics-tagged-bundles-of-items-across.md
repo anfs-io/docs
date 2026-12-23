@@ -4,7 +4,7 @@ id: anfs-0km6l
 title: "Epics: tagged bundles of items across units, tiled in the ui; first, christmas-2026"
 kind: idea
 state: draft
-unit: chorus
+unit: dsm
 tags: [christmas-2026]
 created: 2026-12-23
 generated: {by: claude-code, at: "2026-12-23T03:53:08+08:00"}

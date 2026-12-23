@@ -4,7 +4,7 @@ id: anfs-l8leg
 title: "Session summaries: closing an item records its decisions and rejected options, harness-neutral"
 kind: plan
 state: draft
-unit: chorus
+unit: dsm
 created: 2026-12-19
 generated: {by: claude-code, at: "2026-12-19T12:42:51+08:00"}
 ---

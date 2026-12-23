@@ -4,7 +4,7 @@ id: anfs-lqyu
 title: "What the first managed unit showed"
 kind: idea
 state: draft
-unit: chorus
+unit: agm
 created: 2026-12-12
 ---
 
