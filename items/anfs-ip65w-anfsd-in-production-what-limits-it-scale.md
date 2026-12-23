@@ -37,3 +37,7 @@ milestone (anfs-djez2). The research's recommendations taken:
    anfs-hau7f, anfs-nbnay, anfs-1pu8y, anfs-n6t6q, anfs-3djxi.
 4. anfs-ceeb re-scoped after anfs-u8krt (a line in its log).
 5. anfs-qu9s8 and anfs-i7wc before any host not the person's joins a hub: a line on anfs-djez2.
+
+## Log
+
+- From anfs-3x19l (its recommendation 12, the person's Decided of 2026-12-24): anfsd loses event runs (anfs-0y7yr), so item 10 (anfs-nbnay, event log retention) shrinks: no runs/ to prune, only the log and what anfsd keeps; recommendation 5's anfs-i7wc (boxed dispatched runs) becomes the fenced-work idea, anfs-rbutu (fenced headless work through agm) (claude-code)
