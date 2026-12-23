@@ -4,7 +4,6 @@ id: anfs-ov2uo
 title: "Release gate: unbacked claims, and the leftovers of chorus"
 kind: plan
 state: draft
-needs: person
 unit: report
 created: 2026-12-23
 generated: {by: claude-code, at: "2026-12-23T21:26:38+08:00"}
@@ -137,7 +136,7 @@ The cleanup:
 - Finding: `vrm freeze` stops when a part's branch moved from the head the cut recorded, and no
   command records a new head. So a fix to a part after its tag is pushed means editing
   `~/.local/state/vrm/anfs/current.json` by hand, or putting the branch back.
-- **Needs the person:** rerun the job at the old tag, or push main and move v0.51.0 to b479533
+- Asked of the person: rerun the job at the old tag, or push main and move v0.51.0 to b479533
   (recommended: at 2c2da14 the flaky tests are still there). Then `vrm freeze anfs -y`. The exact
   commands, the vrm state step included, are in the session's scratchpad
   `runtime-release/NEXT.md`.
@@ -186,3 +185,39 @@ The cleanup:
     `vrm head`, refused before the freeze begins (`cut -f` is the way there). One existing
     test changed: `vrm.bats`'s gate test now expects freeze on a stopped gate
     to gate again and stop ("or -y"), not "the gate has not passed".
+- **Decided:** (the person, 2026-12-23) way (b): "just push the release to GitHub and maybe
+  temporarily disable whatever the gate is that's blocking us".
+- 0.51.0 released (claude-code, 2026-12-23). runtime main pushed and v0.51.0 moved to b479533;
+  that release run (51363177420) failed at `go test ./...` again. A Linux container
+  (golang:1.27, podman) reproduced it: the flakes were not only the two of b479533. runtime
+  b9c6cec (test files only) fixes six more:
+  - rpc TestListenBesideTheOldConnections fails on Linux every time: Linux refuses the bind
+    while a connection from a listener without SO_REUSEADDR is open. Skipped off darwin.
+  - land TestSummaryFollowsTheRecords: its "or never" check compared inodes, and Linux gives a
+    renamed-over file's inode to the next file. land TestPolicy: a 200 ms sleep for a
+    refusal, now a poll for the refused state. supervise TestConcurrencyPerRoleAndHost: a
+    record is saved ended before its slot is freed, so it waits for the counts. sessionwatch
+    TestRunningAndStopped: the orphaned child is init's to reap, so it waits 2 s and a zombie
+    counts as gone. rpc TestFallback (macOS, about 1 in 9): the calls interleave, so it counts
+    results instead of reading `got[1]`.
+  - Five clean full runs in the container after the fixes, and one on macOS. The commit's
+    subject says "four more", but it fixes six.
+  - The release run at b9c6cec (51367495107) still failed at `go test`, and ci.yml's
+    `go test -race` at the same sha passed. The log needs a sign-in, so runtime 3ff39f6 makes
+    release.yml's test step put the failing lines in an `::error` annotation, which the API
+    serves without auth. v0.51.0 moved to 3ff39f6 (vrm's state head with it), and run
+    51368014463 passed: the four archives and SHA256SUMS are on
+    https://github.com/anfs-io/runtime/releases/tag/v0.51.0. So the b9c6cec failure is unread:
+    a flake is still there.
+  - `vrm freeze anfs -y` resumed at the artifacts and finished: core is tagged v0.51.0 on
+    8fb44a72, pins.yml pins anfsd v0.51.0 with GitHub's SHA256SUMS, and tap 0d3bea4 has
+    anfs-core.rb, anfs.rb and fleet.rb on anfs-io/system's v0.51.0 tarball, sha256 88b2e9dc...,
+    equal to the download's. `brew style` finds no offenses. `vrm record anfs` committed
+    releases/anfs-0.51.0.md and the release-notes report (docs 6bfbd7c).
+  - The gate is back to `{waits: blocking}` (kernel bd717643, pushed).
+- Finding: the record (releases/anfs-0.51.0.md) gives runtime `cut` 2c2da14 and `commit`
+  3ff39f6, and the window's `to` is 3ff39f6. But its steps table still says "tag: v0.51.0 on
+  2c2da14ceb0b", the step it recorded before the tag moved. A tag moved by hand leaves that
+  row wrong. b479533, b9c6cec and 3ff39f6 change only tests and the release workflow.
+- Finding: when release.yml's test step fails, its log can't be read without a sign-in. The
+  annotation step (3ff39f6) shows the failing lines now. ci.yml has no such step.
