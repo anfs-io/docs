@@ -137,7 +137,6 @@ chorus stack").
 - [anfs-g3v89](../items/anfs-g3v89-anfs-implode-and-reinstall-from-a-remote.md) plan, draft: anfs implode and reinstall from a remote agent, without losing the agent doing it
 - [anfs-uay60](../items/anfs-uay60-milestone-organisations-as-code-anfs.md) plan, draft: Milestone: organisations as code: .anfs records, delegation, references, work across organisations
 - [anfs-z16l3](../items/anfs-z16l3-clean-install-on-sg-main-the-backplane.md) plan, draft: Clean install on sg-main (the backplane, RPi 500, remote): the same, once node2 is proven
-- [anfs-gnla6](../items/anfs-gnla6-anfs-setup-runs-stm-but-the-formula-does.md) bug, draft: anfs setup runs stm, but the formula does not install stm: a fresh brew install's setup fails
 - [anfs-dkhj](../items/anfs-dkhj-interactive.md) plan, done: `-i, --interactive` on every command
 - [anfs-1ha4](../items/anfs-1ha4-git-account.md) plan, done: `git account` and `ssh-key`: the first onboarding step as commands
 - [anfs-eysi](../items/anfs-eysi-revisit.md) plan, done: onboarding, revisited
@@ -145,4 +144,5 @@ chorus stack").
 - [anfs-7otf](../items/anfs-7otf-links-the-sources-it-would-clone-from-a.md) task, done: `install.sh --sources DIR` links the sources it would clone from `DIR/<alias>`; a source whose…
 - [anfs-mzgt](../items/anfs-mzgt-pcm-anfs-tests-failing-on-main-before.md) bug, done: pcm/anfs tests failing on main before machines/03
 - [anfs-d29d](../items/anfs-d29d-no-sudo-anfs-install-system-exit-69.md) bug, done: no-sudo anfs install system: exit 69, misleading; exit 77 and the sudo ask must reach install.sh
+- [anfs-gnla6](../items/anfs-gnla6-anfs-setup-runs-stm-but-the-formula-does.md) bug, done: anfs setup runs stm, but the formula does not install stm: a fresh brew install's setup fails
 <!-- /dsm:items -->
