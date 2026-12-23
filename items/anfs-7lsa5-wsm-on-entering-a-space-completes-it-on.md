@@ -3,7 +3,7 @@ type: item
 id: anfs-7lsa5
 title: "wsm on entering a space completes it: on_enter auto, ask or off, a setting that cascades"
 kind: plan
-state: draft
+state: ready
 unit: wsm-spaces
 after: [anfs-46eb9]
 created: 2026-12-24
@@ -28,3 +28,9 @@ that space. A setting (it inherits; any space may change it): `wsm: {on_enter: a
   it only adds what is missing or re-applies what changed.
 
 **Decided:** (the person, 2026-12-24) the default is `ask`.
+
+## Log
+
+### 2026-12-24
+
+- state: draft → ready (claude-code)
