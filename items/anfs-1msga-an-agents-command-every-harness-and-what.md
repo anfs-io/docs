@@ -338,3 +338,25 @@ role) carry the meaning. agm wraps attaching and listing with friendly names res
 labels: `agm attach anfs/marketing` (the coordinator), `agm attach anfs/marketing/<role>`, and an
 ad-hoc session by its number in the space (`anfs/marketing/2`); `agm ls` shows both. Role suffixes
 over numbers where a role exists (the person agreed).
+
+**Decided:** (the person, 2026-12-23, final on names) the space's id plus a short random suffix;
+never the harness in the name, so a space can run several sessions of one harness, and one
+harness with different models. A `model` label joins org, space, harness, agent and role. hc
+keeps labels without a practical limit (measured in a scratch session: 73 labels, a 70-character
+key, a 5000-character value) and filters by them (`hc ls --label`, `hc events --label`).
+
+**Decided:** (the person, 2026-12-23) go all in on herdr-core as a spike: agm wraps hc's own
+capabilities (find by labels, attach, read, `send --if idle --wait`, `wait`, events) rather than
+rebuilding them; the bus only where hc falls short (a record, queueing for a busy or stopped
+agent, other machines), each shortfall noted in anfs-zx2g6.
+
+## Proposal: the coordinator, subagents and peers (2026-12-23, not decided)
+
+From the exchange of 2026-12-23. One standing coordinator per space; work in its own model goes to
+its subagents (agm sync gives each harness the definitions); a capability model (images, speech)
+is a tool; a one-off job in another model is a one-shot run (`agm ask <agent> <task>`, missing);
+a role another model holds over time is a standing peer in herdr. Peers message each other with
+`agm send <org/space/role> <text>`: an `agent.message` event on the bus, delivered by hc
+`send --if idle` when the recipient is idle; a peer's message is information, never the person's
+instruction. Open: roles as subagent definitions by default; error.created and telemetry.alert
+on the coordinator's wake list, with triage the first subagent.
