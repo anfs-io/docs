@@ -65,6 +65,19 @@ page); ppm keeps its name. Implemented after the 0.51.0 release.
 **Decided:** core's package `anfs/anfs` is renamed `anfs/core` (the person, 2026-12-23: "Yes,
 agree on that renaming").
 
+**Decided:** (the person, 2026-12-24) the stack `anfs/agents` is renamed `anfs/bus`; the package
+`anfs/agents` keeps its name. An installed one moves on an upgrade, as the packages do.
+
+**Decided:** (the person, 2026-12-24) `rjayroach/agents` is renamed `rjayroach/agents-conf`
+(rjayroach/claude's depends with it), on a branch `mku3m` of rjayroach's source.
+
+**Decided:** (the person, 2026-12-24) the person's repos rename `packages/anfs` to `packages/core`
+too: rjayroach's source and rws-io/.anfs, each on a branch `mku3m`.
+
+**Decided:** (the person, 2026-12-24) merge: each `mku3m` branch rebased on its main, the named
+tests again, `--ff-only`, for kernel, extensions, anfs/anfs, the docs store, rjayroach's source
+and rws's .anfs; not the tap's (it waits for the next release); then this Mac upgraded live.
+
 ## Log
 
 - Built (claude-code, 2026-12-24) on branch mku3m in each repo, rebased on each main after the
