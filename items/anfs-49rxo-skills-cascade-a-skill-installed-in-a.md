@@ -20,3 +20,29 @@ subspace's own skill stays its own; removing it from the parent takes it from th
 
 Why: `bug-fix` (anfs-k3ehi) and the other workflow skills are installed by `skills:`; a coordinator in
 a subspace needs its organisation's.
+
+## Log
+
+### 2026-12-24
+
+- built and merged (fast-forward), not pushed (claude-code): kernel aa0e4dfd, on anfs-7lsa5's
+  settings.
+- The setting: space.yml's `wsm: {inherit_skills: true|false}` (true by default; wsm's second
+  setting, the cascade as `on_enter`'s, no machine layer). A space's skills (`_skill_rows`) are its
+  own and, while it inherits, its parent's as that one has them, up to the root space or the first
+  that does not (`_skill_chain`); each skill once; an inherited entry that cannot be is left out
+  quietly (its own space says it).
+- Installed in the subspace's own directory at its install or entering (anfs-7lsa5), never by
+  the parent's install: `wsm ls` says the subspace is incomplete (`N skill links missing`) until
+  then. A link into a source's `skills/` that no space of the chain declares any more goes then
+  (`_skill_undeclared`, one readlink a place; `wsm ls`: `N skill links no longer declared`); a link
+  or copy of the person's stays. `wsm skill ls --json` adds `from`, the space that states each.
+- Effect here once entered: the anfs root space's skills reach anfs/marketing (`wsm ls` says it is
+  incomplete, 7 skill links missing; its next `wsm cd` or session start links them). Whether they
+  belong there is anfs-0ty9d's review.
+- Tests: skills.bats (30: the old "a child does not run its parent's" now the cascade, and four
+  new: a root's skill reaching two levels down and a subspace adding its own; a subspace turning it
+  off, below it inheriting that, one below stating true again; a dropped skill leaving the
+  subspace by entering and by install; an added one linked by entering), install, list, enter,
+  validate: all pass. `anfs tool check packages/wsm`: no new fail, help-time unchanged; `wsm ls
+  --all` here +50 ms (the inherited links checked).
