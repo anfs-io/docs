@@ -20,3 +20,5 @@ documents. Two questions, for curiosity and for the user docs:
 2. Its structure and its voice (friendly, a conversation) for the end-user docs (the Astro site):
    what is worth taking, and how accurate it still is. The rest of the generated docs will be
    mostly technical how-tos.
+
+Research: [ans against anfs today, and its structure and tone for the user docs](anfs-tvg2n-ans-mar-2026-how-close-anfs-came-to-its.research.md).
