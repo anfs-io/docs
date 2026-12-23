@@ -69,3 +69,22 @@ machine's `~/.config/anfs/machine.yml` becomes a link to its entry, written by c
    agents and ui), so a machine is rebuilt from its entry (with lab as code, anfs-j0v8).
 8. Moving now: which of rjayroach/.anfs's packages are the machine's (fnox's config, tailscale,
    ssh) and move to rjayroach/.fleet.
+
+## Answers (the person, 2026-12-23)
+
+**Decided:** the word: pmm's `machine.yml` stays (in anfs, a machine is a virtual machine); in a
+fleet, a machine is the physical one. `~/.config/anfs/machine.yml` moves into the fleet's repo.
+(Claude flagged that one word for two concepts goes against the glossary's one term per concept;
+the glossary records both meanings with their contexts.)
+
+**Decided:** a machine is in exactly one fleet; it may join several tailnets on behalf of the
+organisations it hosts. One operator works on it: on the Mac rjayroach, the default user; on
+RWS's machines whoever manages them, mostly Ansible configuring them remotely. Keep it simple.
+
+**Decided:** the fleet's tool joins a machine to its fleet. A machine is identified by an id
+within its fleet; host-level identities (its tailnet host and the like, hopefully few) are
+attributes of its entry.
+
+**Decided:** the bootstrap secret is one credential per machine, for its secrets backend (with
+1Password, a service account's token, for example). Mechanisms later: the concept first, since
+the fleet is the key to federating machines, and to third parties on behalf of an organisation.
