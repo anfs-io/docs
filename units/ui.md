@@ -1,12 +1,12 @@
 ---
 type: unit
 id: ui
-objective: "One anfs web app for the operator: the anfs ui and the plugins its tools ship (chorus, cim, ctm), built to one set of conventions"
+objective: "One anfs web app for the operator: the anfs ui and the plugins its tools ship (dsm, agm, cim, ctm), built to one set of conventions"
 state: active
 ---
 
-The anfs ui (core `containers/ui`, Roda and Phlex) and its plugins: chorus's pages (stack
-`packages/chorus/ui`), and cim's and ctm's to come (anfs-7gf9c). One app, for the single operator,
+The anfs ui (core `containers/ui`, Roda and Phlex) and its plugins: dsm's pages and agm's
+sections (core `packages/dsm/ui`, `packages/agm/ui`; chorus's before anfs-1cmao), and cim's and ctm's to come (anfs-7gf9c). One app, for the single operator,
 reached on localhost and the tailnet only; never outside-facing. Its conventions are the standard
 `standards/roda-apps.md`; its telemetry is OpenTelemetry traces (anfs-37q5x).
 

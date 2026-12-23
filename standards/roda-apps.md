@@ -14,7 +14,7 @@ For builders of anfs: how anfs's web apps are written. (Consumers' documentation
 
 anfs's web apps are [Roda](https://roda.jeremyevans.net) apps with [Phlex](https://www.phlex.fun)
 views: the dashboard ([core/ui](https://github.com/anfs-io/system/blob/main/containers/ui/README.md)), the pages packages add to it as
-plugins (chorus's Items pages), and the tenant console to come. This page is how a new route,
+plugins (dsm's Items pages), and the tenant console to come. This page is how a new route,
 page or app is written. Each plugin named here is Roda's own; its page in
 [Roda's documentation](https://roda.jeremyevans.net/documentation.html) has the detail.
 
@@ -38,7 +38,7 @@ the resource itself, with the HTTP verb that says what they do.
 - A show page shows the resource and what belongs to it. A unit's page holds its description,
   its items and its feature catalog as sections, and links to `/items?unit=<unit>` for the full,
   filterable list.
-- Filters and views are query parameters on the index (`/items?state=ready&unit=chorus`): the URL
+- Filters and views are query parameters on the index (`/items?state=ready&unit=ui`): the URL
   is the view, so it can be shared and bookmarked.
 
 ## One file per top-level resource: `hash_branches`
@@ -99,8 +99,8 @@ another plugin has is refused at load:
 
 ```ruby
 Anfs::Plugin.define("items", label: "Items") do
-  matcher :item_id, /(#{ChorusUi::ID_PATTERN})/
-  matcher :unit, /(#{ChorusUi::UNIT_PATTERN})/
+  matcher :item_id, /(#{DsmUi::ID_PATTERN})/
+  matcher :unit, /(#{DsmUi::UNIT_PATTERN})/
   routes { |r| r.is(:item_id) { |id| ... } }
 end
 ```
@@ -126,7 +126,7 @@ Build every URL from one definition per resource, never by string interpolation 
 ```ruby
 plugin :path
 path(:item) { |id| "/items/#{id}" }       # item_path("anfs-7k3q")
-path(:unit) { |unit| "/units/#{unit}" }   # unit_path("chorus")
+path(:unit) { |unit| "/units/#{unit}" }   # unit_path("ui")
 path(Item) { |item| "/items/#{item.id}" } # path(item)
 ```
 
@@ -134,7 +134,7 @@ The path and the matcher are the two halves of one route: change them together.
 
 Roda's path methods are the app's instance methods, so a view reaches them through the app. In
 anfs-ui every component a route returns is rendered with the app as its Phlex context
-(`view.call(context: { app: self })`), and a view calls `context[:app].item_path(id)` (chorus's
+(`view.call(context: { app: self })`), and a view calls `context[:app].item_path(id)` (dsm's
 views: `paths.item_path(id)`, `def paths = context.fetch(:app)`). A plugin declares its paths in
 its `define` block (`path(:item) { |id| "/items/#{id}" }`, registered as Roda's), and what it
 builds outside a request (Home's lines) uses the same blocks as `paths.item_path(id)` on the plugin.
@@ -177,7 +177,7 @@ skill `anfs-ui-page` (core's `skills/`) is the how-to.
 The rules it keeps: on a desktop the list and the filters are panes that each scroll on their own
 in a fixed page; the filters fold away; the header holds the title, the count and Clear. A list's
 extras are the parts' hooks (`text`, `admitted?`, `records`, `before`, `summary:`), not a
-copy. `spec/list_page_spec.rb` is the worked example; Events and chorus's Items are the real ones.
+copy. `spec/list_page_spec.rb` is the worked example; Events and dsm's Items are the real ones.
 
 ## The rail: sections and a plugin's `nav`
 
@@ -220,7 +220,7 @@ weakens CSRF protection, so when it is used, the CSRF check reads the overridden
 
 In anfs-ui a write runs a tool's command as a job (the Activity page lists it), through the
 toolkit API. The route maps the verb on the resource onto that job: `PATCH /items/:id` with
-`state=done` runs `chorus state <id> done`. The argv is built from typed, checked parameters,
+`state=done` runs `dsm state <id> done`. The argv is built from typed, checked parameters,
 never from a string.
 
 ```ruby
@@ -231,7 +231,7 @@ r.is :item_id do |id|
 end
 
 # what each write runs: the action's block gets the params with subject (the id); nil is a 422
-action("state") { |params| ["chorus", "state", params["subject"], params["state"]] if ... }
+action("state") { |params| ["dsm", "state", params["subject"], params["state"]] if ... }
 ```
 
 The plugin's `action` blocks stay the mechanism, and `plugin_act(verb, subject)` (core/ui) is

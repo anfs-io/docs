@@ -33,7 +33,7 @@ to. Core never names the stack layer, a harness or a stack tool.
 ### stack (the layer)
 
 The layer anfs/extensions holds: the harnesses, their adapters and the tools above core, such as
-chorus and cim; it may use core.
+cim and ovm; it may use core.
 
 - Old names: the ai, pde, pdt and utils sources, the stack source (anfs-io/stack)
 - See: [old names](notes/old-names.md)

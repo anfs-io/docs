@@ -8,6 +8,10 @@ v1_status: "placeholder 2026-12-15 (chorus decision 20): holds the report plan m
 
 # workflow (name open)
 
+Superseded (anfs-1cmao, anfs-ov2uo, 2026-12-23): the workflow package was never built; its pieces
+are agm's (the guard, jobs: `agm work`), dsm's (units, items, findings, the trailer) and rsm's
+(reports). What follows is history, as written.
+
 The second of the two things the chorus revision of 2026-12-15 separated (`units/chorus.md`,
 decisions 14 and 20): chorus is the agent layer (the harnesses, the gate, the bus's view of every
 session); **the workflow package** is a way of working a scope installs. Until the person names it

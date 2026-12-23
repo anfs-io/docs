@@ -39,7 +39,7 @@ This repository is for **builders**, the people who build or extend [anfs](https
 - [AGENT-NATIVE-REVIEW.md](AGENT-NATIVE-REVIEW.md): a review of that plan and its first implementation, with recommendations.
 - [ROADMAP.md](ROADMAP.md): the master checklist for the toolkit: images, one API, deployment, in order.
 - [ROADMAP-apps.md](ROADMAP-apps.md): the second roadmap: apps, infrastructure, components.
-- [items/](items/): every piece of work, one file each: plans, bugs, ideas and tasks (`chorus list`, `chorus list --unit <unit>`, `chorus show <id>`). What was BACKLOG.md is here; [MIGRATION.md](MIGRATION.md) maps the old paths and entries to their ids.
+- [items/](items/): every piece of work, one file each: plans, bugs, ideas and tasks (`dsm list`, `dsm list --unit <unit>`, `dsm show <id>`). What was BACKLOG.md is here; [MIGRATION.md](MIGRATION.md) maps the old paths and entries to their ids.
 
 ### Directories
 
@@ -47,17 +47,17 @@ This repository is for **builders**, the people who build or extend [anfs](https
 - [notes/](notes/): evaluations and one-off investigations: [orchestrators](notes/orchestrators-eval.md), [ONCE and ingress](notes/once-eval.md), [shell snippet order](notes/shell-sort.md), [package debug mode](notes/dev-debug.md), [herdr and the bus](notes/herdr-eval.md), [old names](notes/old-names.md), [what will make development go faster](notes/dev-speed.md).
 - [standards/](standards/): the rules builders follow, each owned by a unit: [Roda apps: conventions](standards/roda-apps.md).
 - [adr/](adr/): architecture decision records, named `<package>-NNN-<title>.md`: [op-001 remote credential forwarding](adr/op-001-remote-credential-forwarding.md).
-- [dev-process/](dev-process/README.md): how anfs itself is developed: chorus, the dev loop, the handoff between sessions.
+- [dev-process/](dev-process/README.md): how anfs itself is developed: the tracking format, the dev loop, the handoff between sessions.
 - [reviews/](reviews/): reviews of the environment the toolkit runs in: [Claude Code settings](reviews/claude-settings.md).
 
 ## Repository layout
 
-The docs are in chorus format 2.1 (documents typed in their front matter: `chorus docs`, `chorus decisions`): stack's
-[packages/chorus/FORMAT.md](https://github.com/anfs-io/stack/blob/main/packages/chorus/FORMAT.md)
-holds the rules, and `chorus lint` checks them.
+The docs are a dsm docs store, format 2 (documents typed in their front matter: `dsm docs`, `dsm decisions`): core's
+[packages/dsm/FORMAT.md](https://github.com/anfs-io/core/blob/main/packages/dsm/FORMAT.md)
+holds the rules, and `dsm lint` checks them.
 
 ```
-units/<unit>.md     a unit: objective, state, decisions (### D<n>.), its items (generated: chorus units sync)
+units/<unit>.md     a unit: objective, state, decisions (### D<n>.), its items (generated: dsm units sync)
 items/<id>-<slug>.md  a piece of work: kind plan, bug, idea or task; state draft, ready, done, dropped;
                     the body is its spec, its log under ## Log or in <id>-<slug>.log.md
 MIGRATION.md        format 1's paths and BACKLOG entries, and their ids
@@ -68,9 +68,10 @@ dev-process/        how anfs itself is developed: the tracking format, the dev l
 ```
 
 Ids are `anfs-<base36>` (`anfs-7k3q`), random and permanent; an item made from a format 1 plan
-keeps its old name in `aka:` (`chorus show machines/09` finds it). Whether an item is active or
-merged comes from git: every commit for it carries the trailer `Chorus-Item: <id>`. New work:
-`chorus new item --kind <kind> --unit <unit> <title>`; commit only your paths
+keeps its old name in `aka:` (`dsm show machines/09` finds it). Whether an item is active or
+merged comes from git: every commit for it carries the trailer `Dsm-Item: <id>` (one line per item;
+commits from before dsm, `Chorus-Item:`, through `.anfs/commits-map.tsv`). New work:
+`dsm new item --kind <kind> --unit <unit> <title>`; commit only your paths
 (`git commit --only -- <paths>`).
 
 Docs written before the repos merged use old names: see [notes/old-names.md](notes/old-names.md).
