@@ -32,3 +32,29 @@ Waits for the dsm-speed work's fixture generator.
 ### 2026-12-24
 
 - state: draft → ready (claude-code)
+- built (claude-code), kernel@75672612, anfs@10f26aa, merged to main (not pushed):
+  - the set: core's `lib/anfs/bench.sh`: each package's tools' `-h` (the best wall-clock of N,
+    anfs tool check's help-time, now `_tc_best`) and what a package's `bench/run` prints (its
+    tools timed with their own `--time` on fixtures of known size; contract `bench/run -r RUNS
+    -d FIXTURES [-s SIZES]`, rows `benchmark TAB size TAB ms`). dsm's: `bench/scale --ms`, show,
+    list and search at 1k/5k/20k items, lint at 1k/5k (20k lint is a minute a run). wsm's:
+    `wsm ls` on 10 and 100 installed spaces. Fixtures kept in `~/.cache/anfs/bench`, made
+    again when their generator changes.
+  - the history: `releases/anfs/perf.tsv` (vrm keeps it: `meta.keeps.files.perf`), `vrm perf
+    <release> [--last] [--host=H]`; seeded with 0.52.0-dev's 31 rows on mac-arm64, marked as
+    the baseline (a `#` line).
+  - the release step: `perf: {}` in release.yml; the gate times the set of the part holding the
+    resource, compares with the last release's rows of this host (warn +20%, fail +100%, under
+    10 ms ok), fails stop it unless `--perf-why`; timings kept for a gate again
+    (`--perf-again`); the freeze's `perf` step appends (never rewrites); notes and record get
+    the table. Built in vrm, not as a `steps:` plugin (no plugin contract yet: anfs-s1gc3).
+  - `anfs tool bench [package|source dir...]` (anfs/dev): the set against `vrm perf anfs
+    --last`, nothing written; exit 1 on a fail.
+  - tests: vrm `tests/perf.bats` (5), dev `tests/bench.bats` (5); vrm's, dev's tool.bats and
+    dsm's scale.bats pass; ownership 0; anfs tool check: no new fail.
+  - time: a full run with fixtures made 96 s; the first (making the 20k store, the machine at
+    load 5-6) 9.5 min.
+  - next: spaces and packages generators beyond wsm ls (ppm list on N installed packages);
+    anfsd's tools' `-h` need anfs/nats's library in the temp HOME (skipped with a warning);
+    a 20k lint benchmark if lint matters at that size; the first release to run the step is
+    0.52.0.
