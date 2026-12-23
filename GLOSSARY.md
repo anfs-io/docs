@@ -47,6 +47,24 @@ a package's `meta:` key or an extension point.
 
 A stack package's side of a contract, which core discovers and never names.
 
+## Fleets
+
+### fleet
+
+The fleet nodes one owner holds, declared in that organisation's `.fleet` repository, beside its
+`.anfs`; where the nodes' configuration, their tailnets, secrets backends and federation live.
+
+- Avoid: estate, the machine level
+- Decided: anfs-gu7u9
+
+### fleet node
+
+A physical computer in a fleet: one owner, one operator, an id within its fleet, and an entry in
+the fleet's repository that says what anfs runs on it; a cluster's physical nodes are its fleet's.
+
+- Avoid: machine (pmm's virtual machine), host, node on its own
+- Decided: anfs-gu7u9
+
 ## Where data lives
 
 ### record
