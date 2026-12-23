@@ -43,4 +43,13 @@ on a machine after `anfs implode`, so it needs nothing of anfs (plain bash, macO
 - On this Mac, report only (`bash sweep.sh`, exit 1): 424 found, 410 to move aside: 5 launchd agents (anfsd, bitwarden, nats, node-exporter, ui), 78 folders (among them `~/.local/share/anfs/sources`, `~/.cache/anfs` 1.8G, `~/.local/share/pmm` 20.9G, `~/.local/share/pcm` 548M, `~/.cache/pim` 1.9G, chorus's two), anfs's 8 lines in `~/.claude/settings.json`, 326 links (134 dangling; 105 in `~/.local/state/mise/tracked-configs`, 45 in `~/.local/bin` among them the five `anfs-*-manager` old names, 45 in `~/.config/sh/20-tools`, `~/.zshenv`, `~/.bashrc`, `~/.claude/CLAUDE.md`, `~/.agents/AGENTS.md` into the old `~/.local/share/ppm`). 14 said only: 9 pcm containers (postgres, valkey, telemetry's six, openshell, glitchtip), `dev-net`, 4 pmm tart machines. Kept, not reported: 9 folders and 12 links of ssh, 1password, tmux, tsm and agents-conf. Yours: `~/.local/share/anfs/spaces` and `work`. No tap or formula here: this Mac runs anfs from the kernel's checkout. A live install shows everything as found, as it should.
 - The layering ratchet flags the stack's names sweep.sh must know with no anfs to ask: they are in `.layering-allow` under this item.
 
-**Needs the person:** (1) sweep.sh's `.layering-allow` lines name this item, but nothing makes them go away while the script stands alone: keep them as they are, or have a release generate sweep.sh's names from the packages? (2) anfs/claude is not kept by implode (your 2026-12-22 decision), so sweep reports anfs's hooks in `~/.claude/settings.json` and the harness's links as leftovers: right? (3) pcm's volumes and pmm's tart machines are only said, never moved (they are data implode keeps): right, or should `--clean` export and remove them too?
+**Decided:** (the person, 2026-12-24) (2) yes: anfs/claude is not kept, so its hooks and links are leftovers (one that survives an implode is implode's bug). (3) yes: pcm's volumes and pmm's machines are said, never moved; the report prints the command that removes each.
+
+**Needs the person:** (1) sweep.sh names the stack's leftovers, which core may not (`.layering-allow` lines that never go): (a) keep them; (b) each package declares its leftovers in its meta and the release builds them into the published sweep.sh, core's source naming nothing; (c) patterns only (`io.anfs.*`, `anfs-*`), missing what is not named anfs. Claude recommends (b), with (c) as the backstop.
+
+## Backed out (Claude, 2026-12-24)
+
+The person had not meant the implode work to land, and is not sure implode's new feature is
+needed. sweep.sh builds on its keep list (meta.implode), so it came out of main with it: both are
+on the local branch `implode` in kernel (sweep's commits included), `implode` in extensions and in
+rjayroach/anfs; main is as before them. Not pushed.

@@ -172,3 +172,10 @@ The three `implode` branches are rebased on today's main and fast-forwarded into
 - Ported: `--host` upgrades the anfs formulas the host has (`brew list --full-name` under `anfs-io/tap`: anfs-core and its doors), else installs the agents door; the unsaved-work scan reads the spaces' home from `anfs_spaces_home` and the old `~/spaces` too.
 - rjayroach/agents is agents-conf's stub since anfs-mku3m, so the keep moved to `agents-conf`. Kept on main: anfs/tsm, anfs/ssh, anfs/1password, anfs/tmux, rjayroach/agents-conf. anfs/claude is not kept (4df5a16); its `verify` stays.
 - Tests run (named bats, temp HOME): `ppm/tests/keep.bats` 7/7, `core/tests/implode-host.bats` 11/11, `pcm/tests/implode.bats` 4/4 and pmm's implode tests 3/3 (`ANFS_TESTS_PMM_PCM=1`, stubbed), `ppm/tests/list.bats` 19/19, `core/tests/system.bats` 21/22. Its one failure, "anfs setup: the last step is stm install system", fails on main as it was too (`_setup_toolkit` no longer runs `stm install system` there): not this work's. `tests/layering.bats` 8 fails on main for stale `.layering-allow` lines; the implode files no longer add hits to it.
+
+## Backed out (Claude, 2026-12-24)
+
+The person had not meant these branches to be merged yet ("I'm not sure we need that feature"):
+backed out of main (not pushed) and kept on the local branches `implode` in kernel (with
+anfs-ignk0's sweep.sh on top), extensions and rjayroach/anfs, rebased on today's main. Whether
+the feature is wanted is the person's.
