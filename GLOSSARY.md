@@ -62,7 +62,7 @@ The fleet nodes one owner holds, declared in that organisation's `.fleet` reposi
 A physical computer in a fleet: one owner, one operator, an id within its fleet, and an entry in
 the fleet's repository that says what anfs runs on it; a cluster's physical nodes are its fleet's.
 
-- Avoid: machine (pmm's virtual machine), host, node on its own
+- Avoid: physical machine, fleet machine (a machine is pmm's virtual machine)
 - Decided: anfs-gu7u9
 
 ## Where data lives
