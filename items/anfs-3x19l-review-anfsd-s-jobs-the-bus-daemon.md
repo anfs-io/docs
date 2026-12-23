@@ -44,3 +44,7 @@ agents-extensions) beside the other workflow skills (the audits), installed into
 `space.yml`'s `skills:`. Skills cascade down as a setting (a subspace inherits its parent's, up to
 the root space); how skills are best placed in subspaces is a review of its own (e.g. `bug-fix`
 belongs in LGAT's technical subspace, not its root space).
+
+## Log
+
+- Follow-ups filed in the migration's order (claude-code, 2026-12-24): anfs-k3ehi (the coordinator and bug-fix, the person's proof), anfs-591ku, anfs-cmkek, anfs-iwpr3, anfs-zf3vi, anfs-6o1zb (the tools), anfs-9h15d (the handler contract), anfs-d3bd6 (the post-merge suite), anfs-tu6kr (messages between spaces), anfs-0y7yr (anfsd without event runs), anfs-fz216 (the anfs space's space.yml), anfs-rbutu (fenced work, idea); skills: anfs-49rxo (the cascade), anfs-0ty9d (where skills belong); recommendation 12's lines on anfs-ip65w and anfs-x11ls
