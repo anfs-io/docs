@@ -1,0 +1,71 @@
+---
+type: item
+id: anfs-gu7u9
+title: "Fleets: a .fleet repo per owner, the machines an organisation owns and what anfs runs on each"
+kind: plan
+state: draft
+unit: platform
+created: 2026-12-23
+generated: {by: claude-code, at: "2026-12-23T10:29:56+08:00"}
+---
+
+# Fleets: a .fleet repo per owner, the machines an organisation owns and what anfs runs on each
+
+The person, 2026-12-23: the machine-level configuration (this machine's organisations and their
+policies, `~/.config/anfs/machine.yml`) belongs to a layer above organisations, concerned with all
+the machines that run anfs; it should have a repository. The change of perspective: not "I, the
+user, configure this machine", but the machine's own level, where Tailscale and the password
+manager operate.
+
+## What is true now
+
+- `~/.config/anfs/machine.yml` (the organisations, their origins and priorities) is in no repo;
+  `organizations/*.yml` are links into each organisation's `.anfs` source.
+- rjayroach is an organisation (priority 1) whose source mixes the person (nvim, the theme,
+  dotfiles) with this machine (fnox and the password manager, Tailscale, ssh).
+- Facts between machines live nowhere: the bus's leaf link to Sapphire has failed auth all day on
+  a stale value in one machine's `nats.local.env`.
+
+## Decided (the person, 2026-12-23)
+
+**Decided:** a fleet is the machines one owner holds, declared in that organisation's `.fleet`
+repo, beside its `.anfs` (the standard for agent-native organisations); one repo for the whole
+fleet. Owners now: rjayroach (the laptops) and rws (its cluster); roteoh and lgat later, if ever.
+
+**Decided:** rjayroach wears two hats: the fleet's owner (rjayroach/.fleet) and a person, whose
+own packages (nvim and the rest, rjayroach/.anfs) go onto any machine of any fleet he works on,
+with his package manager.
+
+**Decided:** no overlap with cim: cim provisions and manages Proxmox clusters. A fleet may invoke
+cim for its cluster (how depends on RWS); RWS's fleet uses cim for its cluster.
+
+**Decided:** federation (the buses of two fleets, a cluster's and a laptop's) is decided at the
+fleet level.
+
+## Proposal (Claude, 2026-12-23, not decided)
+
+A fleet repo: the fleet's own file (its tailnet, which bus is the hub and which are leaves, the
+federations with other fleets, defaults for its machines) and `machines/<name>.yml` (a machine's
+role, OS, the organisations it hosts and their order, its secrets backend, its tailnet node and
+serves, its bus links, its agents and budget). References only, never a secret's value. A
+machine's `~/.config/anfs/machine.yml` becomes a link to its entry, written by commands with
+`--commit`; tsm, fnox and anfsd read the machine's entry. The cascade gains the fleet at its top.
+
+## Open questions
+
+1. A machine is in exactly one fleet (its owner's), and any number of people work on it?
+2. Joining: how a new machine learns its fleet and its entry (`<command> join
+   rjayroach/roberts-mbp` at install; its identity: hostname, or an id written at join)?
+3. The word: pmm already has `machine.yml` (a VM resource, the machines unit), and anfs has
+   `~/.config/anfs/machine.yml`; a fleet's `machines/` would be a third meaning. Through the
+   glossary (domain-modeling): fleet, and what a fleet's member is called.
+4. The tool: a kernel tool for fleets (the concept and its file format in the kernel; tsm, fnox
+   and cim extensions read it), and its name.
+5. The bootstrap secret: a machine needs one credential to reach its secrets backend before
+   anything else (with the OpenBao items).
+6. Federation's shape: what both fleets declare for a bus link (and a shared tailnet, or nodes
+   shared between tailnets).
+7. A fleet's machines as code: the stacks each machine role installs (a server: agents; a laptop:
+   agents and ui), so a machine is rebuilt from its entry (with lab as code, anfs-j0v8).
+8. Moving now: which of rjayroach/.anfs's packages are the machine's (fnox's config, tailscale,
+   ssh) and move to rjayroach/.fleet.
