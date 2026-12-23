@@ -258,3 +258,9 @@ Claude (proposed, not decided): the test is whether it is a definition, a record
 **Decided:** (the person, 2026-12-23) where a tool's data lives, points 1 to 5 as proposed above; the table goes into the documents where it belongs (the anfs-tool skill, the kernel's resources page).
 
 **Decided:** (the person, 2026-12-23) start the refactor now, agm being merged.
+
+## Log
+
+### 2026-12-23
+
+- step 1, the kinds register, merged (kernel ac90473, 2e9a29a; extensions 550d340): core's kinds in lib/anfs/kinds, a package's in package.yml meta: kinds (agm, dsm, hrm, rsm, vrm, dvm, pim); anfs_tool_dir, source show's counts, the catalog (`anfs catalog list [kind...]`, every resource kind; `anfs catalog kinds`), reserved names, the ui's reserved words and generic catalog pages read it; `anfs tool check`'s kinds row; ppm list --meta gives a list of maps as JSON (claude-code)
