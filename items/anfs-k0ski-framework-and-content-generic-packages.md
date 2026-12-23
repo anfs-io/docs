@@ -5,6 +5,7 @@ title: "Framework and content: generic packages set up drop-in folders, opinions
 kind: plan
 state: draft
 unit: shell-frameworks
+after: [anfs-k61py]
 created: 2026-12-23
 generated: {by: claude-code, at: "2026-12-23T22:29:28+08:00"}
 ---
