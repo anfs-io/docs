@@ -127,14 +127,14 @@ and rws's .anfs; not the tap's (it waits for the next release); then this Mac up
 - The order to merge: the tap's branch goes live only with the release whose tag carries kernel's
   (its formulas install setup.d/agents.yml, which v0.51.0's tarball lacks): merge it before that
   release's formula step, never ahead of the kernel.
-- **Needs the person:** rename packages/anfs to packages/core in your own repos (rjayroach/anfs,
+- Asked the person (answered 2026-12-24, the Decided lines): rename packages/anfs to packages/core in your own repos (rjayroach/anfs,
   rws/anfs: `git mv packages/anfs packages/core`, commit, then `ppm upgrade`); until then ppm says
   so on each upgrade.
-- **Needs the person:** rjayroach's `agents` package (your AGENTS.md files) shares its bare name
+- Asked the person (answered 2026-12-24, the Decided lines): rjayroach's `agents` package (your AGENTS.md files) shares its bare name
   with anfs/agents: rjayroach/claude's `depends: [agents]` now also pulls in anfs/agents (on a
   Homebrew machine, the anfs-agents formula and its setup). Rename yours, or depend on
   rjayroach/agents.
-- **Needs the person:** the stack anfs/agents (stacks/agents: the bus and agm) and the package
+- Asked the person (answered 2026-12-24, the Decided lines): the stack anfs/agents (stacks/agents: the bus and agm) and the package
   anfs/agents share an address; `stm` and `ppm` keep them apart, a person reading `anfs/agents`
   may not. A rename of the stack is an item of its own.
 
