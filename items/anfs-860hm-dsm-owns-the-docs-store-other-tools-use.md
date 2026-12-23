@@ -126,6 +126,31 @@ one by one, each deleting its `.ownership-allow` lines.
 
 ### 2026-12-24
 
+- Step 1 landed (kernel `0e5c9235`, extensions `56bf855`), on Q1, Q2 and Q8's recommendations: the
+  rule in core AGENTS.md ("One tool keeps each kind", after Layering) and the anfs-tool skill ("What
+  it keeps"), no new word. The declarations in package.yml: `meta.kinds[].files` and `fields`
+  (dsm's items, units, docs, register), a resource kind's manifest, `meta.keeps` (state, files,
+  trailers, library, tool) for dsm, wsm, ppm, pcm, agm, anfsd, nats, cxm, psm, pmm, rsm, vrm, hrm,
+  fleet, dvm, iso, pim and core's event log. `lib/anfs/ownership.sh` (the rules and the scan: git
+  grep -F on each rule's needle, then awk; comments, messages, help with `<placeholders>`, a
+  package's own manifest, docs and tests left out), `tests/ownership.sh` (the ratchet, the shape of
+  layering.sh: `--cached`, `--print`, paths; a stale line said, a line with no item fails) and
+  `anfs tool check`'s `keeps` row (the same scan on one package; a warn when a kind's tool hands
+  out `file` in a list's or detail's --json: dsm, wsm, rsm, hrm, dvm today). `.ownership-allow`
+  seeded with every hit: kernel 65, extensions 5; by tool ppm 23, dsm 17, psm 8, anfsd 6, pmm 3,
+  nats 3, anfs (the event log) 3, wsm 2, vrm 2, agm 2, stm 1. The docs store's are this item's
+  (20, each naming its step); the rest are anfs-y7xwg (ppm, 20), anfs-72pd1 (anfsd, nats and the
+  event log, 11) and anfs-3l4nz (psm, pmm, vrm, stm, agm, 19). One is not a store's:
+  `upgrade.sh`'s read of the kernel's `docs/releases/*.md`, which the docs glob cannot tell apart.
+  Not seen, as the research said: paths in variables (dsm's and agm's space.yml reads, vrm's and
+  rsm's writes by a path from JSON). Tests: `bats tests/ownership.bats` 10 of 10 (a planted hit
+  of each rule fails, an allowed one passes, a fixed hit's removed line passes, the keeps row, both
+  checkouts clean); `source.bats -f 'catalog kinds'`, `fleet.bats -f 'nodes is a kind'`,
+  `list.bats -f 'list --meta'` pass. `layering.bats`'s real-checkout test fails on main as before
+  (292 hits either way, none in these files). Not done: the pre-commit piece (core's hook running
+  `tests/ownership.sh --cached`, as for layering), left for its own job while others work in
+  kernel tonight.
+
 - The person (2026-12-24): the check lands with today's violations, then agents fix them without
   waiting ("You don't have to wait for me on that"). The agents proceed on the recommendations
   above; the questions stay open for the person to confirm or revise. No new glossary word.

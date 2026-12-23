@@ -92,6 +92,7 @@ and 04. 01 only writes the log and reads it, in the format 02 ships as is.
 - [anfs-30w1u](../items/anfs-30w1u-anfsd-reads-each-space-s-own-approvals.md) bug, draft: anfsd reads each space's own approvals only: inherit them, tightening only, as the policy rule says
 - [anfs-3x19l](../items/anfs-3x19l-review-anfsd-s-jobs-the-bus-daemon.md) task, draft: Review anfsd's jobs: the bus daemon against the work it took on before agm, dsm, rsm and fleet
 - [anfs-591ku](../items/anfs-591ku-agm-work-merge-fast-forward-a-job-into.md) task, draft: agm work merge: fast-forward a job into its sources' main, checked, with source.updated
+- [anfs-72pd1](../items/anfs-72pd1-anfsd-s-and-nats-s-state-read-around.md) plan, draft: anfsd's and nats's state read around them: agm, wsm, anfs bug, anfs-bus, the ui, a hook
 - [anfs-9h15d](../items/anfs-9h15d-handlers-on-the-bus-a-package-declares.md) plan, draft: Handlers on the bus: a package declares the events or clock it takes; anfsd runs its command
 - [anfs-fz216](../items/anfs-fz216-the-anfs-space-s-report-flow-on-the.md) task, draft: The anfs space's report flow on the coordinator: fix rules, maintainer, prompts/, post_merge removed
 - [anfs-hau7f](../items/anfs-hau7f-the-shipper-drains-a-backlog-at-one.md) bug, draft: The shipper drains a backlog at one scope's rate: batches taken fairly across scopes

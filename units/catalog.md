@@ -209,6 +209,7 @@ resource) stays as it is.
 - [anfs-y3w6q](../items/anfs-y3w6q-evaluate-microsoft-apm-vs-anfs-package.md) plan, draft: Evaluate: Microsoft APM vs anfs package, psm and the harness adapters (gaps, lift, incorporate)
 - [anfs-eg9ko](../items/anfs-eg9ko-pin-and-upgrade-channels-the-machine-s.md) plan, draft: Pin and upgrade: channels, the machine's pins, anfs upgrade, and the ui's automatic-upgrade switch
 - [anfs-pydub](../items/anfs-pydub-one-organisation-one-repo-anfs-dev-and.md) plan, draft: One organisation, one repo: anfs-dev and anfs-admin merge into anfs-io/.anfs
+- [anfs-3l4nz](../items/anfs-3l4nz-psm-s-pmm-s-vrm-s-stm-s-and-agm-s-files.md) plan, draft: psm's, pmm's, vrm's, stm's and agm's files read around them: core, wsm, fleet, rsm, rpi-imager
 - [anfs-xjqse](../items/anfs-xjqse-sources-in-a-space-and-at-the-machine.md) idea, draft: Sources in a space and at the machine: the words and space.yml's keys, after XDG and node settings
 - [anfs-3yf4](../items/anfs-3yf4-inventory.md) plan, done: inventory
 - [anfs-8hpd](../items/anfs-8hpd-cleanup.md) plan, done: Cleanup after the inventory
