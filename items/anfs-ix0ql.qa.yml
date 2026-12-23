@@ -1,0 +1,39 @@
+# The questions of anfs-ix0ql and their answers (FORMAT.md 2.10). Written by dsm ask and
+# dsm answer (the ui's answer panel is dsm answer): not by hand.
+type: qa
+item: anfs-ix0ql
+rounds:
+  - round: 1
+    asked_by:
+      harness: claude-code
+      session: bb8e0cfc-1831-4b46-bed3-4b5fc5cabbe4
+    asked_at: "2026-12-23T08:02:30+08:00"
+    questions:
+      - id: Q1
+        prompt: job means an anfs work workspace (~/work/<job>, dispatch's job:) and, on the dashboard, the tracker of one streaming call. Which keeps the word?
+        type: select
+        options:
+          - 'The workspace: job is a consumers'' term; the dashboard says streaming call; the API''s word (recommended)'
+          - 'The dashboard''s tracker: the workspace becomes a workspace'
+          - Both; always qualified (an anfs work job; a dashboard job)
+        state: open
+      - id: Q2
+        prompt: consumer means the audience (anfs-6uzof), a NATS JetStream consumer and a pcm bind consumer. Which keeps the word?
+        type: select
+        options:
+          - The audience; NATS's always a JetStream consumer (a vendor's word; in neither glossary); pcm's becomes client (recommended)
+          - The audience; and pcm keeps bind consumer; always qualified
+          - 'Neither: the audience becomes user; pcm and NATS keep consumer'
+        state: open
+      - id: Q3
+        prompt: target means pim's and the catalog's targets/ (an account at a provider and how to reach it) and anfs-0qri9's Infrastructure Targets (the tailnet's other hosts). Which keeps the word?
+        type: select
+        options:
+          - 'pim''s: a consumers'' term beside blueprint and deployment; the ui lists hosts as Machines; a host is a target once a blueprint deploys to it (recommended)'
+          - 'One idea: a target is anywhere a blueprint can deploy to; hosts included now'
+          - The ui's hosts; pim's becomes account
+        state: open
+      - id: Q4
+        prompt: 'The seeding found more words with two meanings: stack (a kind, the layer), chorus (the package, every agent), guide (a consumers'' page, a builders'' document type), state (an item''s intent, a machine''s working data), role (an actor''s role, the roles/ kind, an agent''s role). Qualify them in the builders'' glossary for now (stack (the layer)) and grill each in a round of its own?'
+        type: bool
+        state: open
