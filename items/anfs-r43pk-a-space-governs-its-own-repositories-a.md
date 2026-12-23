@@ -40,12 +40,15 @@ them. The current behaviour is a bug.
 4. "delegate" into the glossaries (the domain-modeling skill): a sub-space is delegated its own
    repositories' rules.
 
+**Decided:** (the person, 2026-12-24) a sub-space inherits: one that states nothing gets
+everything from its parent space, and so on up to the root space. Only what a space names
+(its own repositories) stops at the boundary.
+
 **Needs the person:**
 
-1. Inheritance: a sub-space that states no guard still inherits the level from above (anfs's
-   `block` covers marketing's repos until marketing says otherwise), and only `except` stops at
-   the boundary (Claude's recommendation: safe by default, and the sub-space can always say
-   otherwise). Or nothing crosses the boundary: a sub-space that states no guard is not governed?
-2. The same rule for the other things a parent names in a sub-space (stores:, a rule's job
+1. The same rule for the other things a parent names in a sub-space (stores:, a rule's job
    repos, links), or the guard alone in this item (Claude's recommendation: the guard here, an
    audit of the others written on this item for the next)?
+2. The words for spaces within spaces (root space, sub-space, parent space, inherit, delegate,
+   and which inherited settings a sub-space must keep and which it may change), settled here
+   through the domain-modeling skill.
