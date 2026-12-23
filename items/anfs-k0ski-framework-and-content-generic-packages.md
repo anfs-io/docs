@@ -130,3 +130,11 @@ layered-package conflict found during anfs-k61py).
    `~/.config/git/config` as the person's `<org>/git` package (it could keep
    `config.d/20-<org>.conf` instead); kernel's AGENTS.md names "anfs/nvim's `viall`" (rjayroach/nvim's
    now).
+
+**Decided:** (the person, 2026-12-24) on the choices: lsp and treesitter stay in the nvim
+framework without their keys; ripgrep's and git's ignore files stay in the frameworks; the ssh
+colours are the person's (they move from anfs/ghostty to rjayroach/ghostty); `EDITOR=nvim` is the
+person's (content, as built); content packages share the framework's name (priority layers them:
+`ppm install tmux` installs anfs/tmux and rjayroach/tmux). zsh, bash and cli are marked `common`
+(a layer mark: they stay in anfs-io/stack). Still open: the index file approach for git and
+ghostty.
