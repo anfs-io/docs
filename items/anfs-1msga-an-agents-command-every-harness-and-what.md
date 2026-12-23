@@ -310,3 +310,23 @@ One command; nothing else runs a hook:
     person's call, not built.
   - The runner is the place to add one: a scheduled entry is `agm hook run <event>` called by
     anfsd's schedule.
+
+## Session names and labels in herdr-core (2026-12-23)
+
+**Decided:** (the person, 2026-12-23; Claude's refinements agreed in the same exchange as asked)
+1. One herdr-core session for everything anfs runs: `HC_SESSION=anfs`.
+2. A terminal's name comes from its space: the space's name in wsm (its path under
+   WSM_SPACES_HOME: org, then the space's path), slashes to hyphens: anfs/marketing →
+   `anfs-marketing`. agm asks wsm (the scope library) for the space, never computes from paths or
+   assumes ~/spaces, so moving WSM_SPACES_HOME breaks nothing.
+3. The coordinator takes the bare name; another agent with a role in space.yml gets the role as
+   suffix (`anfs-marketing-writer`); an ad-hoc session with no role gets the lowest free number
+   (`-1`, `-2`), reused once that terminal ends.
+4. Labels: `org` (the first segment), `space` (the rest of the path), `harness`, `agent` (the
+   definition, when one), `role` (when one).
+5. herdr's 32-character limit: shorten the middle and add a short hash; labels carry the full
+   values, so filtering never depends on the name.
+6. Sessions only in an organisation's spaces: agm refuses to start one outside the spaces tree.
+7. agm ships an hc template for Claude (kept, --outlive-parent if the smoke test shows it is
+   needed, named and labelled as above), so an ad-hoc `hc run claude` in a space is named and
+   labelled the same way; the tmux package adds "~hc" to resurrect's processes. No tmux helper.
