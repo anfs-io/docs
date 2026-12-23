@@ -3,10 +3,9 @@ type: item
 id: anfs-c1d9b
 title: "Machine care in core: an upgrade policy in machine.yml, a timer, hooks for the layers"
 kind: plan
-state: draft
+state: ready
 unit: setup
 after: [anfs-k61py]
-needs: person
 created: 2026-12-23
 generated: {by: claude-code, at: "2026-12-23T22:50:31+08:00"}
 ---
@@ -42,10 +41,15 @@ Core owns the care of a machine, each layer adding its part, because a machine w
 - The base is deterministic, a timer, no model: a machine with core alone has no agent. A later
   anfs addition: an agent that looks into a failed upgrade and files `anfs bug`.
 
-**Needs the person:**
+**Decided:** (the person, 2026-12-23) core owns machine care, with hooks for the layers above;
+the policy lives in `machine.yml` (core's file of the machine); a new machine never installs on
+its own: it behaves like macOS, telling the person an update is ready (and what it brings),
+downloading it ahead when the policy allows, and installing only when the person says (now, or in
+the window tonight). The ui's part of it: anfs-7xq2p's core pages (the machine, its updates),
+calling `anfs upgrade` through RPC (CLI first).
 
-1. Core owns machine care, with hooks for anfs and fleet (Claude's recommendation), rather than
-   fleet or anfs alone?
-2. The policy in `machine.yml` (the machine's file, adopted by fleet), not a file of its own?
-3. The default for a new machine: watch and tell the person, upgrading only when asked (Claude's
-   recommendation), or automatic in a nightly window?
+## Log
+
+### 2026-12-23
+
+- state: draft → ready (claude-code)
