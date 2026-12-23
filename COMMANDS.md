@@ -70,10 +70,10 @@ anfs source install lgat     # its packages, containers, machines, skills and sp
 stm install lgat/rails    # or one stack: the resources its stack.yml declares
 ```
 
-**Scale up** (several machines, agents run for you): the `agents` stack adds the bus (NATS and anfsd, as your services: events on NATS, agent dispatch, the inbox) and agm (the agents, their harnesses, a space's lifecycle hooks and its guard); the `ui` stack adds the dashboard running at http://localhost:9292:
+**Scale up** (several machines, agents run for you): the `bus` stack adds the bus (NATS and anfsd, as your services: events on NATS, agent dispatch, the inbox) and agm (the agents, their harnesses, a space's lifecycle hooks and its guard); the `ui` stack adds the dashboard running at http://localhost:9292:
 
 ```bash
-stm install agents ui     # stm remove ui, stm remove agents take them away again
+stm install bus ui        # stm remove ui, stm remove bus take them away again
 anfs bus status
 ```
 

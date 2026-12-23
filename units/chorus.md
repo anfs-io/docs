@@ -12,7 +12,7 @@ Superseded (anfs-1cmao, anfs-ov2uo, 2026-12-23): chorus is emptied and its name 
 pieces have owners: the records are dsm's (anfs-hgiui), the guard, skips and a session's start are
 agm's lifecycle hooks (`agm help guard`, `agm help hooks`), the reports rsm's, dispatch and notify
 anfsd's, the harness adapters anfs/claude's, anfs/opencode's and anfs/pi's, the stack core's
-`agents` and `ui`. What follows is history, as written. Its open items are to move to the units of
+`bus` and `ui` (the agents stack until anfs-mku3m). What follows is history, as written. Its open items are to move to the units of
 their owners (agm, dsm; the person's lean of 2026-12-23, question 13 of anfs-1cmao).
 
 From the review of the chorus format (`dev-process/README.md`, Thread 1, 2026-12-11). The format
