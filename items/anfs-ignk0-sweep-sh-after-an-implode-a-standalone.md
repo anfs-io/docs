@@ -6,6 +6,7 @@ kind: task
 state: draft
 unit: setup
 after: [anfs-g3v89]
+needs: person
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T02:52:58+08:00"}
 ---
@@ -31,3 +32,15 @@ on a machine after `anfs implode`, so it needs nothing of anfs (plain bash, macO
 - Tested in a temp HOME with each kind planted (report, clean, restore); on this Mac, report only.
 - Lands with anfs-g3v89's unmerged `implode` branches (the scan before, `anfs implode -n`,
   `--force`): the first half of the same test on Sapphire.
+
+## Built (Claude, 2026-12-24)
+
+`sweep.sh` is at the kernel's root on main (f28a818, 3a20e13), tests in `packages/core/tests/sweep.bats` (11/11, run by `/bin/bash` 3.2), README "Removing It All". Not pushed.
+
+- The report (default, `-n`): anfs's tools' folders (XDG and `~/.local/lib/<tool>`, `<tool>.d`), the old names (chorus, pvm), `io.anfs.*` launchd agents, `anfs-*` and `anfsd` systemd user units, the tap and its formulas and casks, anfs's lines in Claude Code's `settings.json`, links into the sources, the package root, the old ppm layout or a tool's folder (XDG, `~/.local/bin`, `~/.local/lib`, `~/.claude`, `~/.agents`, `~/.pi`, `~/.codex`, `~`), dangling or not, `~/k61py-before.*`, `~/anfs-implode`, `~/mnt` and remotefs's mount folder. Said only, with what to run: pcm's containers (label `io.pcm.id`), their projects' volumes, snapshots, `dev-net`, pmm's running and tart machines, a mount, linger (Linux), a loaded agent with no plist, what install.sh brought. Exit 1 when it finds anything.
+- Not leftovers: the kept packages (ssh, 1password, tmux, tsm, agents-conf, and any with a record in `~/.local/state/ppm/kept`), their folders, their links (a link into `packages/<kept>/` becomes a copy at implode) and the records' copies. The person's data, said and never moved: the spaces' and work homes (XDG and old, and `WSM_SPACES_HOME`/`ANFS_WORK_HOME` from the environment) and the vaults (`~/vaults`, ovm's XDG vaults).
+- `--clean` asks at a terminal (`/dev/tty` when piped; none: exit 77; `-y` skips), unloads a loaded agent (`launchctl bootout`) and disables and stops a unit before its file moves, takes anfs's entries out of `settings.json` with jq (the file as it was in the sweep), moves each finding to `~/anfs-sweep-<stamp>/files/<path>`, uninstalls the tap's formulas and untaps last; `index.tsv` says what was done to each. A running pmm machine keeps pmm's folders where they are. `--restore <dir>` taps and installs again, puts each file back (never over one that is there again: it says so, exit 1), loads, enables and starts what was, and puts `settings.json` back only if it is as the sweep left it.
+- On this Mac, report only (`bash sweep.sh`, exit 1): 424 found, 410 to move aside: 5 launchd agents (anfsd, bitwarden, nats, node-exporter, ui), 78 folders (among them `~/.local/share/anfs/sources`, `~/.cache/anfs` 1.8G, `~/.local/share/pmm` 20.9G, `~/.local/share/pcm` 548M, `~/.cache/pim` 1.9G, chorus's two), anfs's 8 lines in `~/.claude/settings.json`, 326 links (134 dangling; 105 in `~/.local/state/mise/tracked-configs`, 45 in `~/.local/bin` among them the five `anfs-*-manager` old names, 45 in `~/.config/sh/20-tools`, `~/.zshenv`, `~/.bashrc`, `~/.claude/CLAUDE.md`, `~/.agents/AGENTS.md` into the old `~/.local/share/ppm`). 14 said only: 9 pcm containers (postgres, valkey, telemetry's six, openshell, glitchtip), `dev-net`, 4 pmm tart machines. Kept, not reported: 9 folders and 12 links of ssh, 1password, tmux, tsm and agents-conf. Yours: `~/.local/share/anfs/spaces` and `work`. No tap or formula here: this Mac runs anfs from the kernel's checkout. A live install shows everything as found, as it should.
+- The layering ratchet flags the stack's names sweep.sh must know with no anfs to ask: they are in `.layering-allow` under this item.
+
+**Needs the person:** (1) sweep.sh's `.layering-allow` lines name this item, but nothing makes them go away while the script stands alone: keep them as they are, or have a release generate sweep.sh's names from the packages? (2) anfs/claude is not kept by implode (your 2026-12-22 decision), so sweep reports anfs's hooks in `~/.claude/settings.json` and the harness's links as leftovers: right? (3) pcm's volumes and pmm's tart machines are only said, never moved (they are data implode keeps): right, or should `--clean` export and remove them too?
