@@ -103,8 +103,28 @@ calling `anfs upgrade` through RPC (CLI first).
   tests/layering.bats 8, and `anfs tool check agm`'s help-levels (`-h` 43/40).
 - Related: anfs-eg9ko (draft) plans a ui "automatic-upgrade switch"; this item's Decided says a
   machine never installs on its own.
+- Merged (claude-code): kernel branch `c1d9b` rebased on main (904f6d16, the renames of
+  anfs-mku3m, then 731f9019, the glossary) and fast-forwarded: kernel main at 853a8fcc, not
+  pushed; the worktree and the branch removed. The conflict: packages/anfs/tests/upgrade.bats is
+  packages/core/tests/upgrade.bats (its paths into packages/core); anfs/updates' tests link
+  core's setup_suite.bash and load core's helpers; anfs/updates declares `depends: [anfs/core]`
+  (layer core). Tests in a temp HOME: core upgrade.bats 15, updates.bats 4, agm upgrade.bats 7,
+  callbacks.bats 19, service.bats 11, runs.bats 19, notify.bats 5, rpc-declared.bats 13, agm.bats
+  27: 120 ok, 0 failed; `ppm validate` no fail (anfs/updates ok, core).
+- On this Mac: `ppm upgrade -y` had nothing to upgrade (73 packages current: no version changed,
+  so agm's install.sh did not run and `agm __upgrade` is not registered as an upgrade callback
+  here); `ppm check` 240 of 240 ok; `anfs bus status` ok but post-merge core (failed at 066a667,
+  2026-12-15, as before); `anfs upgrade -n` nothing to upgrade, as last fetched. anfs/updates
+  not installed.
+- Finding: this Mac's dispatch is not paused. It was found so before this merge changed
+  anything. anfsd's log still shows the pause by hand (since 2026-12-16) at
+  2026-12-23T01:25Z and no pause from 02:14Z on; at 01:52Z (09:52 local) a help sweep of agm's
+  commands ran `agm pause`, `agm resume -h` then a bare `agm resume` on the real state (the log:
+  bare `agm up` and `agm down` too, around 01:51Z). Not paused again by Claude.
 
 **Needs the person:** should anfs/updates be in the system stack, so every new machine has the
 timer (told what is ready, never installed unasked), or stay opt-in (`ppm install
 anfs/updates`)? And should the bash segfault be filed (`anfs bug`) with the fix in core: LANG
 in the services' environment (service.sh) and in the test helpers?
+And should this Mac's dispatch be paused again (`agm pause`), and the sweep that ran a bare
+`agm resume` (`anfs tool check agm`'s help levels, it seems) be filed (`anfs bug`)?
