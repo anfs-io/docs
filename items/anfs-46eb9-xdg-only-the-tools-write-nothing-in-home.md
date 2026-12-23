@@ -66,11 +66,16 @@ every machine runs the same way. The move is the person's `wsm` commands.
 
 - state: draft → ready (claude-code)
 
-**Decided:** (the person, 2026-12-23) the folder is named for what is at its top level,
-organisations, not spaces: each child is an organisation, holding its root space and the spaces
-under it. Claude's proposal, not yet confirmed: `$XDG_DATA_HOME/anfs/organizations/<org>/...`,
-spelt as the code spells it (`anfs organization`, `~/.config/anfs/organizations/<org>.yml`), not
-the abbreviation `orgs`. `WSM_SPACES_HOME` keeps its name: it is where the spaces are, however the
-folder is named. One wrinkle to settle in the build: the sources' clones are per organisation too
-(`$XDG_DATA_HOME/anfs/sources/<org>/<label>`), so two folders are keyed by organisation; merging
-them (`organizations/<org>/sources/`) is a bigger change, left out unless the person wants it.
+**Needs the person:**
+
+3. The folder's name (raised by the person, 2026-12-23: "it should be orgs or organizations rather
+   than spaces", then "it's actually owner ... and .anfs and .anfs private ... so like a control
+   repository"). The facts: each top-level folder is an organisation's root space (`~/spaces/anfs`
+   has its `space.yml`), the spaces under it below; the repositories are not in it (the sources'
+   clones are `$XDG_DATA_HOME/anfs/sources/<org>/<label>`, `.anfs` and a private one alike).
+   Claude's recommendation: name both folders for their kind with the organisation first,
+   `sources/<org>/<label>` and `spaces/<org>/<space>`; one word, organisation, for the namespace a
+   person or a group holds ("owner" into the glossary's Avoid, fleet's design moving to it with
+   anfs-e1qgw); `.anfs` keeps the existing term, the organisation's default source, and a private
+   repo is one more source (no "control repository"). Or `organizations/<org>/...`, as first
+   proposed.
