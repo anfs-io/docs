@@ -3,9 +3,10 @@ type: item
 id: anfs-gdn12
 title: "dsm: a new item can take a notice's id in a store that is also the register (anfs/docs)"
 kind: bug
-state: draft
+state: done
 unit: dsm
 created: 2026-12-24
+closed: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T05:40:06+08:00"}
 ---
 
@@ -21,3 +22,9 @@ id makers also sized ids differently.
 When dsm makes an item's or a notice's id, it shall make neither an existing item's nor a
 notice's id: one `_fmt_new_id [prefix]` checks `items/`, `notices/` and `MIGRATION.md`, sized by
 items and notices together; `notice post` calls it with the register's prefix.
+
+## Log
+
+### 2026-12-24
+
+- state: draft → done (claude-code): merged in kernel 6026949d
