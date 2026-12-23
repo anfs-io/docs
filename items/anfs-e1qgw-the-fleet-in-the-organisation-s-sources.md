@@ -3,7 +3,7 @@ type: item
 id: anfs-e1qgw
 title: "The fleet in the organisation's sources: .anfs by default, nodes a kind, private sources"
 kind: plan
-state: draft
+state: ready
 unit: machines
 after: [anfs-k61py]
 created: 2026-12-23
@@ -84,3 +84,9 @@ sources:
 
 Access to a private source (an ssh or deploy key, the bootstrap secret) stays anfs-gu7u9's
 question.
+
+## Log
+
+### 2026-12-23
+
+- state: draft → ready (claude-code)
