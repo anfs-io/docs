@@ -1,0 +1,92 @@
+---
+type: item
+id: anfs-ov2uo
+title: "Release gate: unbacked claims, and the leftovers of chorus"
+kind: plan
+state: draft
+unit: report
+created: 2026-12-23
+generated: {by: claude-code, at: "2026-12-23T21:26:38+08:00"}
+---
+
+# Release gate: unbacked claims, and the leftovers of chorus
+
+Found by the 0.51.0 release's gate (`vrm gate anfs`, 2026-12-23), which stopped on four blocking
+`claim` findings. The person chose to waive the gate once for 0.51.0 (`gate.waits: none` for that
+freeze, then back to `blocking`) and to file this for the fix.
+
+## What the gate found
+
+rsm's reconcile (`packages/rsm/home/.local/lib/rsm/report.sh`, `claim`) asks of every item done in
+the window for one commit, in the release's repos, whose trailer names it. Four items are done,
+and their work is real, but no such commit exists:
+
+1. anfs-t0r8s (organisations as the namespace): built in kernel 99479fb8, whose only trailer is
+   `Dsm-Item: anfs-25m4x` (the message names t0r8s).
+2. anfs-gnla6 (setup needs stm): fixed in homebrew-tap 1336444, trailer `Dsm-Item: anfs-zx2g6`;
+   then superseded by anfs-core in anfs-k61py. The tap is not a window repo either.
+3. anfs-anre3 and anfs-z4sd7 (every organisation's `.anfs` brought up to date): done in
+   lgat-io/.anfs 42f385b, cnfs-io/.anfs 22c6871, rws-io/.anfs fea348f and maxcole/.anfs da0d340,
+   repos the gate never reads. z4sd7 lists them in its text.
+
+Minor findings of the same run: 23 commits with no trailer (kernel bf43288b 2de628fb e2eaefd7
+50c6a11f f093f60a 20c78235 d90c17ff 899dfe89; extensions bec110e 18a9b12 1342270 6b3c1a4; anfs
+88791e8 7493714; docs 0d1a608 9213d18 c15b283 fb776b9 cfee2d0 05584d2 90894bb 0e5b251 5fc5400),
+and 5 items shipped with no document changed (anfs-1whd, anfs-2bqah, anfs-4uh9n, anfs-avjd,
+anfs-lwwy7).
+
+## The causes
+
+- A slip of the workflow: a commit that serves two items carries one trailer. rsm already reads
+  every `Dsm-Item:` line of a commit (`lib/rsm/facts.sh`, `_RS_JQ_EVIDENCE`), so a second trailer
+  would have backed t0r8s and gnla6.
+- A blind spot of the gate: work in a repo outside the release's parts (another organisation's
+  `.anfs`, the tap). The store's `commits-map.tsv` (`DSM_MAP_FILE`) maps commits from before dsm,
+  in the store's own repo only.
+- No check at commit time: the untrailered commits accumulate until release day.
+
+## The fixes for good
+
+1. At commit time: core's git hook runner (kernel AGENTS.md "Git hooks") gets a commit-msg piece
+   that warns, in a repo a space governs, when a commit has no `Dsm-Item:` (a warning: never a
+   refusal, a hook fails open).
+2. The rule, written where agents read it: the dsm skill says one `Dsm-Item:` line per item a
+   commit serves.
+3. Evidence from elsewhere: `commits-map.tsv` takes `<repo> <sha> <item>` rows for any repo (a
+   command writes them: `dsm attach <item> <repo> <sha>`), and rsm reads them as evidence; or rsm
+   reads an item's own list of commits. One of the two, the person to choose.
+4. Before release day: `dsm state <id> done` warns when no commit backs the item yet, and rsm's
+   reconcile runs on a schedule (a space's report), so the gate meets no surprise.
+
+## The leftovers of chorus
+
+chorus's work has moved (records to dsm, the guard and skips to agm in anfs-1cmao, reports and the
+reconcile to rsm, dispatch and notify to anfsd, commit checks to core's git hooks), but chorus is
+still installed and running (inventory of 2026-12-23):
+
+- The package anfs/chorus 0.37.4 in extensions (layer marked in anfs-k61py), installed on this
+  Mac; extensions' stack `chorus`.
+- Its hooks in `~/.claude/settings.json` (`~/.local/lib/chorus/claude/hook`, twice), and its
+  brief at every session's start ("chorus: this is anfs ... which chorus manages", "Only the person
+  runs chorus skip", where the skip is `agm skip` now); the opencode and pi adapters.
+- Its commands: `check`, `brief`, `skip`, `hook`, `store`, `lint`, and about twenty records verbs
+  that pass through to dsm "for a while".
+- Its skills, `chorus` and `chorus-hello`, installed and loaded by agents.
+- `~/.config/chorus` (chorus.env, chorus.local.env, hubs.d, repos.d; several of them dangling links
+  from the old `~/.local/share/ppm` sources).
+- The text that names it: 29 files in kernel, 48 in extensions, 5 in anfs/anfs, 30 in this store,
+  among them the spaces' AGENTS.md ("the `chorus` skill", "chorus guards both").
+- Its items still open: anfs-hgiui (draft) and anfs-1cmao (draft, active).
+
+The cleanup:
+
+1. Each command still used moves to its owner, or goes: the brief to agm's session start, `check`
+   to `agm guard check`, `skip` to `agm skip` (already there), the records verbs gone (dsm's).
+2. `ppm remove anfs/chorus` undoes everything the package did (kernel AGENTS.md "Every change to
+   the machine is shown and reversible"): its hooks out of each harness's settings, its links,
+   `~/.config/chorus` restored as it was before; the stack `chorus` removed.
+3. The skills: what the chorus skill still teaches moves into the dsm and agm skills; both chorus
+   skills retired (`psm` removes them).
+4. The text: every mention that describes chorus as current is rewritten to its owner; history
+   (logs, decisions, old items) stays as written.
+5. anfs-hgiui and anfs-1cmao closed (done or dropped) with a pointer here.
