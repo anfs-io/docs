@@ -1,7 +1,7 @@
 ---
 type: item
 id: anfs-dd5r
-title: "chorus-net: hosts keep themselves in sync when a package moves"
+title: "anfs-net: hosts keep themselves in sync when a package moves"
 kind: idea
 state: draft
 unit: remote-agents
@@ -9,7 +9,7 @@ created: 2026-12-16
 generated: {by: claude-code, at: "2026-12-16T02:11:06+08:00"}
 ---
 
-# chorus-net: hosts keep themselves in sync when a package moves
+# anfs-net: hosts keep themselves in sync when a package moves
 
 ## Spec
 

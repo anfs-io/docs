@@ -1,7 +1,7 @@
 ---
 type: item
 id: anfs-939eo
-title: "chorus index: awk over every path hits ARG_MAX past ~8k files (links, tasks, needs lost)"
+title: "dsm index: awk over every path hits ARG_MAX past ~8k files (links, tasks, needs lost)"
 kind: bug
 state: ready
 unit: dsm
@@ -9,7 +9,7 @@ created: 2026-12-19
 generated: {by: claude-code, at: "2026-12-19T23:19:34+08:00"}
 ---
 
-# chorus index: awk over every path hits ARG_MAX past ~8k files (links, tasks, needs lost)
+# dsm index: awk over every path hits ARG_MAX past ~8k files (links, tasks, needs lost)
 
 Found in the search benchmark ([anfs-h6hz7](anfs-h6hz7-benchmark-chorus-search-the-sqlite-fts5.md)), on copies of anfs-dev at 10x (8.7k files) and 100x (86.5k).
 The index's build passes every path as arguments to one awk: index.sh:646

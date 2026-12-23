@@ -23,7 +23,7 @@ nothing else: it never picks the destination and never calls `gh` itself. Plan 0
 - [anfs-xgsl](../items/anfs-xgsl-anfs-report-check-fails-on-a-fresh-base.md) idea, ready: anfs report check fails on a fresh base install: gh is not in the base
 - [anfs-g5v2](../items/anfs-g5v2-for-a-github-issue-closed-without-a.md) idea, draft: `anfs report status` for a GitHub issue closed without a `Fixed in` comment says `fixed`; `closed`…
 - [anfs-530r](../items/anfs-530r-anfs-report-files-to-github-with-the-bug.md) idea, draft: anfs report files to GitHub with the bug form's headings
-- [anfs-ibu0](../items/anfs-ibu0-chorus-report-facts-the-migration-s-day.md) idea, draft: chorus report facts: the migration's day lists every item as added
+- [anfs-ibu0](../items/anfs-ibu0-chorus-report-facts-the-migration-s-day.md) idea, draft: rsm's facts: the migration's day lists every item as added
 - [anfs-t8fn](../items/anfs-t8fn-the-report-s-github-facts-parse-issues.md) idea, draft: The report's GitHub facts parse issues by the forms' headings, deduped by issue:
 - [anfs-oqlu](../items/anfs-oqlu-publishing-and-news-project-agnostic.md) idea, draft: Publishing and news, project-agnostic: anfs, cnfs and lgat as the first three
 - [anfs-z8v5](../items/anfs-z8v5-anfs-io-s-features-from-the-reports.md) idea, draft: anfs.io's features from the reports, published by an agent

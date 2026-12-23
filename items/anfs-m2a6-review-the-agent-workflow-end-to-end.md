@@ -1,7 +1,7 @@
 ---
 type: item
 id: anfs-m2a6
-title: "Review: the agent workflow end to end (chorus and the bus)"
+title: "Review: the agent workflow end to end (agm and the bus)"
 kind: plan
 state: draft
 unit: agents
@@ -11,7 +11,7 @@ created: 2026-12-16
 generated: {by: claude-code, at: "2026-12-16T11:46:24+08:00"}
 ---
 
-# Review: the agent workflow end to end (chorus and the bus)
+# Review: the agent workflow end to end (agm and the bus)
 
 **Needs the person:** decide the numbered questions at the end (reply with the numbers you
 change; the rest go as recommended). Then the proposed items are created in the order below and

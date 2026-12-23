@@ -94,7 +94,7 @@ To write after tsm/01. Likely:
 - [anfs-wliw](../items/anfs-wliw-one-bus-after-remote-agents-03.md) task, draft: One bus, after remote-agents/03
 - [anfs-basy](../items/anfs-basy-a-message-between-agents-or-hosts-over.md) idea, draft: a message between agents or hosts over the bus
 - [anfs-ceeb](../items/anfs-ceeb-owners-on-the-tailnet-and-the-bus-tags.md) plan, draft: Owners on the tailnet and the bus: tags and NATS accounts per owner, a shared agents account
-- [anfs-dd5r](../items/anfs-dd5r-chorus-net-hosts-keep-themselves-in-sync.md) idea, draft: chorus-net: hosts keep themselves in sync when a package moves
+- [anfs-dd5r](../items/anfs-dd5r-chorus-net-hosts-keep-themselves-in-sync.md) idea, draft: anfs-net: hosts keep themselves in sync when a package moves
 - [anfs-1ny19](../items/anfs-1ny19-the-hub-moves-without-re-joins-a-join.md) plan, draft: The hub moves without re-joins: a join names the hub's role, and the hub on an always-on host
 - [anfs-1pu8y](../items/anfs-1pu8y-layer-publisher-users-scoped-by-space.md) task, draft: Layer publisher users scoped by space: cnfs publishes into cnfs's spaces only, never anfs-dev
 - [anfs-5g2cf](../items/anfs-5g2cf-the-hub-attests-host-an-event-sourced.md) task, draft: The hub attests host: an event sourced from a leaf's stream is that leaf's, whatever it says

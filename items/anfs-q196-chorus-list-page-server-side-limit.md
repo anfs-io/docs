@@ -1,7 +1,7 @@
 ---
 type: item
 id: anfs-q196
-title: "chorus list: page server-side (--limit/--offset) with git's progress read only for the rows returned"
+title: "dsm list: page server-side (--limit/--offset) with git's progress read only for the rows returned"
 kind: idea
 state: draft
 unit: toolkit-api
@@ -9,7 +9,7 @@ created: 2026-12-16
 generated: {by: claude-code, at: "2026-12-16T09:04:51+08:00"}
 ---
 
-# chorus list: page server-side (--limit/--offset) with git's progress read only for the rows returned
+# dsm list: page server-side (--limit/--offset) with git's progress read only for the rows returned
 
 Found by anfs-i1rk (anfs-ui pages its lists with pagy). `chorus list` has no limit or offset, so
 the Items plugin reads the whole list and pages it itself. Adding `--limit/--offset` alone would

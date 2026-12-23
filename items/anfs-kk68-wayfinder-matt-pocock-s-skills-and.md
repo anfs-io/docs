@@ -1,7 +1,7 @@
 ---
 type: item
 id: anfs-kk68
-title: "Wayfinder (Matt Pocock's skills) and chorus: integrate, take inspiration, import"
+title: "Wayfinder (Matt Pocock's skills) and dsm: integrate, take inspiration, import"
 kind: idea
 state: draft
 unit: dsm
@@ -11,7 +11,7 @@ created: 2026-12-16
 generated: {by: claude-code, at: "2026-12-16T06:04:51+08:00"}
 ---
 
-# Wayfinder (Matt Pocock's skills) and chorus: integrate, take inspiration, import
+# Wayfinder (Matt Pocock's skills) and dsm: integrate, take inspiration, import
 
 ## Spec
 

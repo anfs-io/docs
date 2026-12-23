@@ -1,14 +1,14 @@
 ---
 type: item
 id: anfs-yka2u
-title: "cnfs: run wsm migrate and dsm migrate on its spaces and docs stores (dsm 0.1.0, chorus 0.34.0)"
+title: "cnfs: run wsm migrate and dsm migrate on its spaces and docs stores (dsm 0.1.0)"
 kind: task
 state: ready
 unit: dsm
 created: 2026-12-20
 ---
 
-# cnfs: run wsm migrate and dsm migrate on its spaces and docs stores (dsm 0.1.0, chorus 0.34.0)
+# cnfs: run wsm migrate and dsm migrate on its spaces and docs stores (dsm 0.1.0)
 
 The records moved to dsm in core (anfs-hgiui, phase 2a: core/dsm 0.1.0, wsm 0.24.0, stack/chorus
 0.34.0). A docs store now keeps its own settings in `.anfs/store.yml` beside `.anfs/id`, and its

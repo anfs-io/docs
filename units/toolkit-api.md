@@ -156,7 +156,7 @@ Plans: `../items/anfs-tz42-rpc.md`, `02-socket`; then anfs-ui's client (plan 04,
 - [anfs-4ojg](../items/anfs-4ojg-anfs-ui-who-may-write-from-the-tailnet.md) idea, draft: anfs-ui: who may write from the tailnet (phone read-only?)
 - [anfs-lm04](../items/anfs-lm04-ui-plugins-in-a-shipped-image-versions.md) task, draft: ui plugins in a shipped image: versions, styles, remote hosts
 - [anfs-pu32](../items/anfs-pu32-news-what-the-podcasts-say-gathered-once.md) idea, draft: News: what the podcasts say, gathered once, shown in the ui
-- [anfs-q196](../items/anfs-q196-chorus-list-page-server-side-limit.md) idea, draft: chorus list: page server-side (--limit/--offset) with git's progress read only for the rows returned
+- [anfs-q196](../items/anfs-q196-chorus-list-page-server-side-limit.md) idea, draft: dsm list: page server-side (--limit/--offset) with git's progress read only for the rows returned
 - [anfs-xfws](../items/anfs-xfws-anfs-ui-detail-pages-for-a-package-a.md) idea, draft: anfs-ui: detail pages for a package, a container, a machine, an event (with breadcrumbs)
 - [anfs-zj4i](../items/anfs-zj4i-reports-and-hosts-in-the-ui-the-first.md) idea, draft: Reports and hosts in the ui: the first operational views
 - [anfs-2ywq](../items/anfs-2ywq-ui-dashboard-create-a-space-add-skills.md) plan, draft: ui dashboard: create a space, add skills, see the agents working

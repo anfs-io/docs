@@ -1,7 +1,7 @@
 ---
 type: item
 id: anfs-5dab
-title: "chorus 0.14 fixes from cnfs's conversion (appwork's feedback)"
+title: "dsm: the fixes from cnfs's conversion to format 2 (appwork's feedback)"
 kind: task
 state: ready
 unit: dsm
@@ -9,7 +9,7 @@ created: 2026-12-16
 generated: {by: claude-code, at: "2026-12-16T06:50:04+08:00"}
 ---
 
-# chorus 0.14 fixes from cnfs's conversion (appwork's feedback)
+# dsm: the fixes from cnfs's conversion to format 2 (appwork's feedback)
 
 ## Spec
 

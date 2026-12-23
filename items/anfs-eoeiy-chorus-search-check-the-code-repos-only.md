@@ -1,7 +1,7 @@
 ---
 type: item
 id: anfs-eoeiy
-title: "chorus search: check the code repos only when commits are read; a prefix index if needed"
+title: "dsm search: check the code repos only when commits are read; a prefix index if needed"
 kind: task
 state: draft
 unit: dsm
@@ -9,7 +9,7 @@ created: 2026-12-20
 generated: {by: claude-code, at: "2026-12-20T06:52:01+08:00"}
 ---
 
-# chorus search: check the code repos only when commits are read; a prefix index if needed
+# dsm search: check the code repos only when commits are read; a prefix index if needed
 
 The two conditional steps of [anfs-k5trr](anfs-k5trr-chorus-search-snippets-for-the-top-rows.md),
 left when it was built (chorus 0.32.0, stack@814fcc2). After it, a search on anfs-dev is ~220 ms

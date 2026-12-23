@@ -1,7 +1,7 @@
 ---
 type: item
 id: anfs-ha6fp
-title: "Evaluate: chorus vs Spec Kit, Backlog.md, beads, Linear, again (gaps, compatibility, deps)"
+title: "Evaluate: dsm vs Spec Kit, Backlog.md, beads, Linear, again (gaps, compatibility, deps)"
 kind: plan
 state: draft
 unit: dsm
@@ -15,7 +15,7 @@ refs:
   - anfs-s148
 ---
 
-# Evaluate: chorus vs Spec Kit, Backlog.md, beads, Linear, again (gaps, compatibility, deps)
+# Evaluate: dsm vs Spec Kit, Backlog.md, beads, Linear, again (gaps, compatibility, deps)
 
 ## Spec
 

@@ -1,7 +1,7 @@
 ---
 type: item
 id: anfs-1fws
-title: "A design workflow for ANFS: tools, handoff and chorus"
+title: "A design workflow for ANFS: tools, handoff and the records"
 kind: idea
 state: ready
 unit: design
@@ -10,7 +10,7 @@ tags: [design]
 generated: {by: claude-code, at: "2026-12-16T09:33:21+08:00"}
 ---
 
-# A design workflow for ANFS: tools, handoff and chorus
+# A design workflow for ANFS: tools, handoff and the records
 
 Read the recommendation, then answer the 12 questions at the end (reply with
 the numbers you change; the rest stand as recommended).

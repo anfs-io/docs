@@ -1,7 +1,7 @@
 ---
 type: item
 id: anfs-mt33x
-title: "UI questions from anfs-kygen: the pager, the header's counts, Commands' place, chorus's 'Activity'"
+title: "UI questions from anfs-kygen: the pager, the header's counts, Commands' place, the old 'Activity'"
 kind: task
 state: draft
 unit: ui
@@ -10,7 +10,7 @@ created: 2026-12-18
 generated: {by: claude-code, at: "2026-12-18T16:43:35+08:00"}
 ---
 
-# UI questions from anfs-kygen: the pager, the header's counts, Commands' place, chorus's 'Activity'
+# UI questions from anfs-kygen: the pager, the header's counts, Commands' place, the old 'Activity'
 
 **Needs the person:** 
 
