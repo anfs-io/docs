@@ -1,0 +1,62 @@
+---
+type: item
+id: anfs-k61py
+title: "Three formulas: core (libraries, ppm, stm), anfs and fleet, each with an extensions repo"
+kind: plan
+state: draft
+unit: platform
+created: 2026-12-23
+generated: {by: claude-code, at: "2026-12-23T11:08:20+08:00"}
+---
+
+# Three formulas: core (libraries, ppm, stm), anfs and fleet, each with an extensions repo
+
+From the exchange of 2026-12-23, after the fleets item (anfs-gu7u9).
+
+## Decided (the person, 2026-12-23)
+
+**Decided:** three formulas. **core** (today's anfs formula, renamed): the shared libraries,
+ppm (packages are needed to get anything going) and stm (both layers above add resources that
+combine into stacks; stm is agnostic). **anfs**: everything else of today's kernel, psm included
+(skills are endemic to agents), with the **anfs extensions** repo for optional agent things (the
+harnesses, the agents). **fleet**: the fleet tool, on core, with the **fleet extensions** repo:
+the personal and machine things (nvim, tmux, zsh and the like; cim; tsm, fnox, 1Password,
+Ansible) and an `anfs` package, so a fleet installs anfs like any other package.
+
+**Decided:** the ways in: a random user runs the anfs installer (core and anfs, a default
+machine.yml and organisations) and never meets fleet; the person installs fleet, whose
+rjayroach/.fleet puts nvim, tmux and anfs on his nodes; RWS installs fleet and provisions its
+cluster with cim.
+
+**Decided:** fleets have no spaces and no virtual machines (a cluster runs Proxmox and its VMs in
+a VPC, nothing else). A tool fleet turns out to need moves from anfs into core, when needed.
+
+**Decided:** straddling packages: tmux to fleet extensions (a personal tool); herdr stays with
+anfs (endemic to the agent-native stack); nvim and the rest are the person's, through his fleet.
+
+**Decided:** an anfs user's harness API key is theirs to provide (the person, Ansible on a
+cluster, an end user): a how-to, no mechanism in anfs beyond today's.
+
+**Decided:** joining a fleet adopts the machine's existing machine.yml into the fleet's repo.
+
+**Decided:** rjayroach moves to his fleet (rjayroach/.fleet) and needs no `.anfs` of his own:
+his work happens in organisations (roteoh, anfs, cnfs); his agents' parts go.
+
+**Decided:** the repos and sources are renamed for the new layout (wsm's repo move and the
+labels make it cheap); names settled in the glossary first.
+
+## Proposal (Claude, 2026-12-23, not decided)
+
+The person's question: could anfs and fleet be the same thin wrapper by two names? After
+anfs-x11ls, `anfs` is already mostly that: its Tools section is generated from the kinds
+register, its commands are the tools'. So core could ship the master tool's library and its
+contract (the kinds register, the generated help, the dispatch to tools, setup), and `anfs` and
+`fleet` are two small wrappers over it, each with its own register.
+
+## Open
+
+1. cim: a package in fleet extensions (only cluster fleets need it), or in the fleet formula?
+2. tmux carries agm's tmux session host: does the adapter stay in anfs extensions (a small
+   package apart from the person's tmux config), or does agm drop tmux now that herdr is its host?
+3. The master tool's library in core, with anfs and fleet as two wrappers: yes?
+4. The names (formulas, repos, source labels), through the glossary.
