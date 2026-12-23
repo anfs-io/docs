@@ -175,3 +175,17 @@ return. Nothing merges into a main except task 0; nothing is pushed.
 - Task 0 merged into extensions main alone (the person, 2026-12-23): `k61py-hooks` cd0b7a8,
   `git merge --ff-only` (exit 0), main = cd0b7a8, not pushed; `k61py` rebased on it. The live hooks
   (links into the clone) now fail open; checked: chorus's and agm's pre-edit exit 0 here.
+- Task 5 built (claude-code, 2026-12-23) on kernel branch `k61py-fleet` (from `k61py`, rebased on
+  its 5c09286), worktree `~/work/k61py-fleet-kernel`, b42960f; not merged, not pushed, not
+  installed. New package `packages/fleet` (fleet 0.1.0-dev.1): `fleet join <owner>[/<node>]
+  [--origin] [-n] [--commit]`, `leave [-n]`, `show`, `path`, `node list`, `node show [<node>]`,
+  `config`; its design and the twelve choices for the person's review in the
+  [fleet design](anfs-k61py-three-formulas-core-libraries-ppm-stm.fleet.md). Differences from the
+  design as written: `leave` takes no `--commit` (it changes no source); `node list`'s columns are
+  NODE OS ARCH HOST SINCE, this node `this` in `--json` only; core's columns.yml gains the row word
+  NODE (its one core change). Tests: `packages/fleet/tests/fleet.bats` 16 of 16 in temp HOMEs with
+  a bare repo as the fleet's origin (join into an empty repo, `--commit`, no machine.yml, `anfs
+  organization set` through the link, rejoin, a second machine, a rebuilt node, leave, refusals);
+  `anfs tool check` all ok (5 skips: no rows in an empty HOME, no claims, no kind).
+  registry.bats 41/42 and isolation.bats 9 fail on dsm's, tsm's, psm's and others' files, not
+  fleet's (fleet's guard link added).
