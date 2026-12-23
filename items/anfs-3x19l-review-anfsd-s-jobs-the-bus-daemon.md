@@ -25,3 +25,5 @@ legacy from the first kitchen-sink build. Who fixes a bug report: the coordinato
 anfsd with the event; from its context (its AGENTS.md, its skills, the tools at its disposal) it
 dispatches a subagent to fix it, records the work with dsm (the store), and rsm reports on it
 later: the way the coordinator works on tasks in a session today, with the tools themselves.
+
+The review, with its recommendations: [the research](anfs-3x19l-review-anfsd-s-jobs-the-bus-daemon.research.md).
