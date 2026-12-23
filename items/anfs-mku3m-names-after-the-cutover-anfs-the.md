@@ -6,7 +6,6 @@ kind: plan
 state: ready
 unit: setup
 after: [anfs-k61py]
-needs: person
 created: 2026-12-23
 generated: {by: claude-code, at: "2026-12-23T21:43:40+08:00"}
 ---
@@ -138,3 +137,26 @@ and rws's .anfs; not the tap's (it waits for the next release); then this Mac up
 - **Needs the person:** the stack anfs/agents (stacks/agents: the bus and agm) and the package
   anfs/agents share an address; `stm` and `ppm` keep them apart, a person reading `anfs/agents`
   may not. A rename of the stack is an item of its own.
+
+### 2026-12-24: the person's answers built, merged, this Mac upgraded
+
+- The three questions above are answered (the Decided lines): the stack is `anfs/bus`, rjayroach's
+  package `agents-conf`, the person's repos' `packages/core`.
+- The stack rename: core's table `STACK_RENAMED` (lib/anfs/stacks.sh, `stack_tidy_renamed`), not
+  a stub stack (an older stm refuses a stack.yml key it does not know). It moves the record, every
+  `from:`, and the trackers' and psm skills' `by: stack:anfs/agents`. stm runs it before install and
+  remove, and ppm upgrade's tidy runs it through `stm __tidy` (packages/stm/tests/rename.bats).
+- A bare name's rename now applies only to layers above the stub's source:
+  rjayroach's stub `agents` would otherwise have named core's `anfs/agents` (ppm rename.bats test 4).
+- Claude's choice, not confirmed by the person: rjayroach/agents stays as a stub
+  (`meta.renamed: agents-conf`), to be removed once every machine of the person's has upgraded.
+- Merged `--ff-only` (exit 0 each): kernel 5d0fac82, extensions dfb0613, anfs/anfs 2a62c3d, the docs
+  store 7522055, rjayroach's source 513ec9d, rws's .anfs 078849a. Not pushed: the coordinator pushes.
+- The tap's branch `mku3m` (~/work/mku3m-homebrew-tap, 144767d) is not merged: it waits for the next
+  release (the renamed formulas need that tarball's setup.d/agents.yml).
+- This Mac, `ppm upgrade -y`: anfs/anfs → anfs/core (7 links), rjayroach/agents →
+  rjayroach/agents-conf (3), rjayroach/anfs → rjayroach/core (1), rws/anfs → rws/core.
+  Then "Nothing to upgrade" (73 packages). `ppm check` 240/240 ok; the bus, anfsd and dispatch ok.
+  The agents stack was not installed here, so no stack moved.
+- anfs-ov2uo's ov2uo-chorus branches are rebased on these mains with the stack name fixed; its
+  runbook step 5 is `stm install bus ui` (cd06577).
