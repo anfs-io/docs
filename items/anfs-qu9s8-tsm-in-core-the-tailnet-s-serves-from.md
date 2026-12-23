@@ -1,0 +1,51 @@
+---
+type: item
+id: anfs-qu9s8
+title: "tsm in core: the tailnet's serves from the CLI and a ui plugin, a secure configuration checked"
+kind: plan
+state: draft
+unit: tsm
+after: [anfs-0ha10]
+needs: person
+created: 2026-12-23
+generated: {by: claude-code, at: "2026-12-23T23:31:42+08:00"}
+---
+
+# tsm in core: the tailnet's serves from the CLI and a ui plugin, a secure configuration checked
+
+
+After the 0.51.0 release. Raised by anfs-0ha10's evaluation (Round 2, point 1): every device on
+the tailnet can run the ui's writes through `tailscale serve` today; the person's tailnet policy is
+allow-all.
+
+**Decided:** (the person, 2026-12-23) the tailnet belongs to core's collection: an individual
+connects their phone and their development machine. tsm (today layer fleet-extensions) moves
+there, and provides a ui plugin that changes what the machine serves through tsm, so the person
+does not go to Tailscale's admin console for it. tsm offers a secure configuration and warns on
+anything outside it, in its CLI first, then in the ui.
+
+## Proposal (Claude's)
+
+- Serves: `tsm serve` lists, adds and removes this machine's serves (the local `tailscale` CLI:
+  no admin login is needed to serve from one's own node); the plugin shows them and calls those
+  commands through RPC. Agents never run `tailscale serve/up/set` or `tsm serve apply` themselves
+  (the standing rule): the person's command, or the person's click in the ui.
+- A check, `tsm check`: warns on Funnel on (public internet), an app behind a serve that also
+  listens beyond 127.0.0.1 or the tailnet address, a write-capable app served with no identity
+  check, an allow-all policy (when the policy can be read), a node key about to expire. Its rows
+  in the ui's machine page, as `anfs bus status`'s are.
+- Identity: `tailscale serve` adds the visitor's login to proxied requests (`Tailscale-User-Login`,
+  to verify on this tailnet); the ui-kit allows writes only to the logins a setting lists (default:
+  the person's own), reads to any of the tailnet's users; a request with no login (another way
+  in) gets reads only.
+- The admin API, optional: the policy and devices through Tailscale's API with an access token or
+  OAuth client held by the secrets manager (never in a file of ours): `tsm policy show`, `check`,
+  later `apply` with a diff, asked first, the previous policy kept for `tsm policy revert`
+  (reversible).
+
+**Needs the person:**
+
+1. The admin API in scope (policy and devices without the console), reading first and writing
+   later with a diff and a revert (Claude's recommendation), or the local CLI only?
+2. The ui's writes: only the logins a setting lists, the person's own by default (Claude's
+   recommendation)?
