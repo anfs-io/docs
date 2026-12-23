@@ -4,6 +4,7 @@ id: anfs-c1d9b
 title: "Machine care in core: an upgrade policy in machine.yml, a timer, hooks for the layers"
 kind: plan
 state: ready
+needs: person
 unit: setup
 after: [anfs-k61py]
 created: 2026-12-23
@@ -53,3 +54,57 @@ calling `anfs upgrade` through RPC (CLI first).
 ### 2026-12-23
 
 - state: draft → ready (claude-code)
+
+### 2026-12-24
+
+- Built (claude-code), CLI first, no ui: kernel branch `c1d9b` at 783cb892 (one commit off main
+  94ae2cbd; not merged). `anfs upgrade` (lib/anfs/upgrade.sh): the check and what each thing
+  brings, `-n` the plan, `--now`, `--tonight` once in the window, `--cancel`, `--policy` and
+  `--set`; the events `upgrade.available`, `started`, `completed`, `failed`, `rolled-back`; the
+  timer as the package anfs/updates (layer core); the before and after callbacks, with the anfs
+  layer's hooks in anfs/agm (`agm __upgrade`). Docs: kernel AGENTS.md "Machine care",
+  docs/guides/upgrades.md. Tests: packages/anfs/tests/upgrade.bats (15),
+  packages/updates/tests/updates.bats (4), packages/agm/tests/upgrade.bats (7), one more in
+  callbacks.bats; stubs for brew, git upstreams, launchctl, systemctl, anfsd, `anfs bus`.
+- Claude's choice, not confirmed by the person: one command with flags (`--now`, `--tonight`,
+  `--cancel`, `-n`, `--policy`, `--set KEY=VALUE`) rather than a group, so `anfs upgrade` alone
+  is the check.
+- Claude's choice, not confirmed by the person: the policy's defaults are `check: daily`,
+  `download: false`, `window: "03:00"` (two hours; `HH:MM-HH:MM` for another span), `notify:
+  true`; a value that is not valid, or an unknown key, is warned about and its default used.
+- Claude's choice, not confirmed by the person: the check runs `brew update` (only when this
+  user owns Homebrew) so the tap's new formula is seen; a download is `brew fetch` of anfs's
+  formulas; the sources are fetched by `anfs source list --fetch`.
+- Claude's choice, not confirmed by the person: the way back on a failure is automatic for what
+  can go back: each source that moved back to its commit (its ref set back, or `git reset
+  --keep` when it is clean, so every commit it had is still in it; one with changes of its own is
+  kept and its command said), then each package whose version changed installed again (`ppm
+  install -r`). Homebrew has no downgrade: a formula upgraded stays (the old kegs kept with
+  `HOMEBREW_NO_INSTALL_CLEANUP`), and the source core stays at its tag with it.
+- Claude's choice, not confirmed by the person: the timer runs every 15 minutes; a window
+  missed (the machine asleep) moves to the next night instead of running at the wake.
+- Claude's choice, not confirmed by the person: the events' subject is the host's short name
+  (for the fleet ui), the run's id in their data; no `drained` event (agm's hook says it on its
+  output).
+- Claude's choice, not confirmed by the person: a before hook that fails stops the upgrade
+  before anything changed; agm's drain waits for runs in state `working` only, at most
+  `AGM_DRAIN_TIMEOUT` (1800 s); its after hook restarts anfsd only when the binary changed and
+  the same process still runs (an upgrade that reinstalled anfs/anfsd restarted it already).
+- Claude's choice, not confirmed by the person: anfs/updates is in no stack: a machine has the
+  timer once `ppm install anfs/updates` is run.
+- Finding: Homebrew's bash 5.3.20 on macOS segfaults (exit 139), in roughly one process in ten,
+  in every subshell whose function unwinds a `local LC_ALL=C` when neither LANG nor LC_ALL is
+  set: `$(anfs_version_cmp ...)` then answers nothing. That is every launchd agent's and systemd
+  unit's environment (service.sh writes PATH, HOME and XDG only) and every `env -i` test.
+  `anfs upgrade` exports `LANG=C` when none is set; the rest of core is not guarded (ppm's
+  version checks, schedule.sh, the services' environment).
+- Seen on main, not from this change: settings.bats 1 and 2 (undocumented settings),
+  isolation.bats 9 and 10 (resolve.bats, scope.bats; cxm and tsm with no guard),
+  tests/layering.bats 8, and `anfs tool check agm`'s help-levels (`-h` 43/40).
+- Related: anfs-eg9ko (draft) plans a ui "automatic-upgrade switch"; this item's Decided says a
+  machine never installs on its own.
+
+**Needs the person:** should anfs/updates be in the system stack, so every new machine has the
+timer (told what is ready, never installed unasked), or stay opt-in (`ppm install
+anfs/updates`)? And should the bash segfault be filed (`anfs bug`) with the fix in core: LANG
+in the services' environment (service.sh) and in the test helpers?
