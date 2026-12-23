@@ -3,10 +3,9 @@ type: item
 id: anfs-ewjz8
 title: "Fleet upgrades: a release on the bus, staggered across nodes, each node's state in the fleet ui"
 kind: plan
-state: draft
+state: ready
 unit: machines
 after: [anfs-c1d9b]
-needs: person
 created: 2026-12-23
 generated: {by: claude-code, at: "2026-12-23T22:50:32+08:00"}
 ---
@@ -32,6 +31,23 @@ finishing what runs, with telemetry.
   draining, upgrading, healthy, rolled back), from the events.
 - Related: anfs-gu7u9 (federation), anfs-e1qgw (the fleet in the organisation's sources).
 
-**Needs the person:**
+**Decided:** (the person, 2026-12-23) no automatic canary or staggering ("not too clever"); the
+breaking change is what matters:
 
-1. A staggered rollout with a canary, or every node in its own window independently?
+- A release says whether it is breaking: vrm marks it (at `vrm cut`, e.g. `--breaking`, kept in
+  the release's record, its notes and `release.frozen`'s data).
+- A release that is not breaking: each node by its own policy (anfs-c1d9b: told, installed only
+  when the person says).
+- A breaking release: no node upgrades alone. A node asked to says the fleet's release is
+  breaking and its nodes upgrade together, and asks "are you sure?" (`-y` for a deliberate one).
+- The fleet's manager (the person) organises it, by hand: a fleet command sends a stand-down to
+  every node over the bus (each finishes the work running, then pauses: anfs-c1d9b's drain), the
+  fleet ui shows who has stood down, then a second command sends the upgrade to all at once, and
+  each node resumes after its health check (only a pause the stand-down made).
+- The nodes are told of a breaking release when it appears, with what breaks (the notes).
+
+## Log
+
+### 2026-12-23
+
+- state: draft → ready (claude-code)

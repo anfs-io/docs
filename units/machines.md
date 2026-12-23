@@ -103,6 +103,7 @@ project networks); cloud-init; agents driving machines; `space.yml` `containers:
 - [anfs-rztt](../items/anfs-rztt-pmm-shell-with-quoted-words-hint-at-pmm.md) idea, ready: pmm shell -- with quoted words: hint at pmm exec
 - [anfs-zf0q](../items/anfs-zf0q-pmm-snapshot-list-doesn-t-see-a-project.md) bug, ready: pmm snapshot list doesn't see a project tart machine's snapshots
 - [anfs-e1qgw](../items/anfs-e1qgw-the-fleet-in-the-organisation-s-sources.md) plan, ready: The fleet in the organisation's sources: .anfs by default, nodes a kind, private sources
+- [anfs-ewjz8](../items/anfs-ewjz8-fleet-upgrades-a-release-on-the-bus.md) plan, ready: Fleet upgrades: a release on the bus, staggered across nodes, each node's state in the fleet ui
 - [anfs-49dn](../items/anfs-49dn-pcm-projects-what-07-left.md) idea, draft: pcm projects: what 07 left
 - [anfs-iu9f](../items/anfs-iu9f-space-yml-s-map-form-still-used-so-kept.md) idea, draft: space.yml's `skills:` map form: still used, so kept by machines/08
 - [anfs-p53b](../items/anfs-p53b-pmm-after-machines-09.md) task, draft: pmm, after machines/09
@@ -113,7 +114,6 @@ project networks); cloud-init; agents driving machines; `space.yml` `containers:
 - [anfs-tm7e](../items/anfs-tm7e-a-pmm-machines-skill-define-and-run-vms.md) idea, draft: A pmm-machines skill: define and run VMs (pmm.yml), beside pmm-images
 - [anfs-xau0](../items/anfs-xau0-catalog-vocabulary-d-the-roles-kind-pmm.md) plan, draft: Catalog vocabulary (d): the roles/ kind, pmm's .yml Ansible provisioner, cim's roles moved
 - [anfs-6zwvq](../items/anfs-6zwvq-pmm-network-install-refuses-a-project-s.md) bug, draft: pmm network install refuses a project's own network: a dns change needs a machine started
-- [anfs-ewjz8](../items/anfs-ewjz8-fleet-upgrades-a-release-on-the-bus.md) plan, draft: Fleet upgrades: a release on the bus, staggered across nodes, each node's state in the fleet ui
 - [anfs-kwfi](../items/anfs-kwfi-machine-files.md) plan, done: machine files
 - [anfs-sx8k](../items/anfs-sx8k-cli-parity.md) plan, done: pcm and pmm: the commands they share
 - [anfs-6p3i](../items/anfs-6p3i-pmm-anfs-provisioner-sources-host-writes.md) bug, done: pmm anfs provisioner (sources: host) writes user.list as a file; a source's anfs layer shipping…
