@@ -31,7 +31,7 @@ anfs-ceeb, anfs-2ywq (the agents-working view shows sections and voices), comman
 (`chorus sections`). No mass renaming.
 
 The structure (the chorus id, sections, voices, identity, several choruses on a tailnet) is
-[CHORUS.md](../CHORUS.md) (anfs-wcj6); its question 1 proposes a voice be the named agent, a
+[CHORUS.md](https://github.com/anfs-io/docs/blob/40ccd2307c184aace1a2d10b3d4b764b9da33461/CHORUS.md) (anfs-wcj6); its question 1 proposes a voice be the named agent, a
 session one sitting of it.
 
 ## Log

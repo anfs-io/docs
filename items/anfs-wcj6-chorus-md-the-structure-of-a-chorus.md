@@ -20,7 +20,7 @@ in Markdown in the ANFS root repository: a chorus.md where we start documenting 
 decided: an agent's identity is (agent, host, space), in chorus terms (voice, section, space),
 separate from its connection (anfs-aq89, anfs-s148 T001).
 
-Docs only. [CHORUS.md](../CHORUS.md): the words (anfs-yrz1), the chorus as the unit of community
+Docs only. [CHORUS.md](https://github.com/anfs-io/docs/blob/40ccd2307c184aace1a2d10b3d4b764b9da33461/CHORUS.md): the words (anfs-yrz1), the chorus as the unit of community
 (its id, what belongs to it, several choruses on a tailnet, relating anfs-ceeb's owners), identity
 mapped onto today's event fields, subjects and accounts, roles (section leader, lead, crew,
 dispatched runs), joining and leaving, three Mermaid diagrams (rendered with mermaid-cli).

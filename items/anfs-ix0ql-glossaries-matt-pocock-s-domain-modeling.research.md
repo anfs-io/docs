@@ -134,7 +134,7 @@ knows, the domain's words, the same word everywhere.
 | organisation, source, default source, `<org>/<label>` | kernel `docs/concepts/sources-and-the-catalog.md` | consumers | yes (2026-12-22) |
 | Help (the ui's documentation hub, was the Resource hub, `/resources`) | anfs-l2q6l's log, kernel 05931e2: renamed because "resource" became the catalog's word | consumers (the ui) | yes (2026-12-22) |
 | callback, the event log, the bus, the toolkit API, signals, hooks; publish, emit, log, call, request, response, job | kernel `docs/architecture/communication.md` ([anfs-2l8z9](anfs-2l8z9-how-the-parts-talk-one-word-per-channel.md)) | consumers | yes (2026-12-22) |
-| chorus, section, guest section, voice, sitting, section leader, lead, crew | [CHORUS.md](../CHORUS.md) "The words", from anfs-yrz1 (2026-12-17; the item is dropped, its vocabulary kept in CHORUS.md) | builders | 2026-12-18; several terms marked planned |
+| chorus, section, guest section, voice, sitting, section leader, lead, crew | [CHORUS.md](https://github.com/anfs-io/docs/blob/40ccd2307c184aace1a2d10b3d4b764b9da33461/CHORUS.md) "The words", from anfs-yrz1 (2026-12-17; the item is dropped, its vocabulary kept in CHORUS.md) | builders | 2026-12-18; several terms marked planned |
 | consumer, builder; the docs' kinds (architecture, concepts, guides, reference) | anfs-6uzof, kernel `AGENTS.md`, the store's `README.md` | builders (the rule), consumers (the layout) | yes (2026-12-23) |
 | space, space id, actor, role, scope, spool, tenant, run, job | [AGENT-NATIVE-OVERVIEW.md](../AGENT-NATIVE-OVERVIEW.md) "Glossary" | builders | no: 2026-10-24, never changed |
 | old source names | [notes/old-names.md](../notes/old-names.md) | builders | 2026-12-18 |

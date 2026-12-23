@@ -35,7 +35,6 @@ This repository is for **builders**, the people who build or extend [anfs](https
 ### Direction and plans
 
 - [AGENT-NATIVE.md](AGENT-NATIVE.md): what the A in ANFS means: the primitives agents get (work items, events, identity and inbox, dispatch, grants, supervision), principles and decisions.
-- [CHORUS.md](CHORUS.md): the chorus, every agent on every machine as one community: its words (section, voice, section leader, lead), its id, identity, roles, several choruses on a tailnet.
 - [AGENT-NATIVE-REVIEW.md](AGENT-NATIVE-REVIEW.md): a review of that plan and its first implementation, with recommendations.
 - [ROADMAP.md](ROADMAP.md): the master checklist for the toolkit: images, one API, deployment, in order.
 - [ROADMAP-apps.md](ROADMAP-apps.md): the second roadmap: apps, infrastructure, components.
