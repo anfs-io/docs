@@ -141,6 +141,9 @@ person: "I guess"; Claude's recommendation, technical).
 then the person tests it end to end on this Mac. Repos stay where they are; moves and renames
 come after.
 
+**Decided:** (the person, 2026-12-23) task 0, the hooks, merges early and alone, so the
+coordinator's session is protected before the rest merges.
+
 ## Tasks
 
 - [x] 0. The coordinator's hooks (agm's, chorus's, wsm's) pass on any internal error and deny only on a guard's decision.
