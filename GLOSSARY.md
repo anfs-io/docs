@@ -120,7 +120,8 @@ one exists (pcm's `compose.yml` with `x-pcm`).
 The five layers a setting or a hook is read through, the later winning: the machine's defaults,
 the organisation, the ancestor spaces, the space, the machine's overrides.
 
-- Decided: anfs-1msga, anfs-5pzvj
+- Decided: anfs-1msga, anfs-5pzvj, anfs-r43pk
+- See: the consumers' inherit and policy (kernel docs/concepts/glossary.md)
 
 ## Agents at work
 
@@ -232,7 +233,7 @@ A store's items' id prefix, which is also its name.
 
 ### tree
 
-The repositories whose commits count for a store's items: its space's, and those of child spaces
+The repositories whose commits count for a store's items: its space's, and those of subspaces
 with no store of their own.
 
 - Decided: anfs-49apq, anfs-mtsyn
