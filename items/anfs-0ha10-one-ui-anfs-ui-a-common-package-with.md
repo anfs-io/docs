@@ -50,9 +50,19 @@ them) is for an agent's evaluation.
 
 The evaluation: [research](anfs-0ha10-one-ui-anfs-ui-a-common-package-with.research.md).
 
-**Needs the person:**
+**Decided:** (the person, 2026-12-23) core's app runs natively and depends on Ruby (Homebrew's,
+the package's dependency). The container way is kept, on hold: no further development on it,
+marked deprecated, not removed yet, while the person spends time with the native app (much of
+what was built was shaped by running in podman).
 
-1. How core's app runs without pcm and podman (a core package may depend on core only):
-   natively, Ruby from Homebrew as its package's dependency and a launchd or systemd service like
-   anfsd, or another way; the evaluation recommends.
-2. The framing for anfs and for fleet, if any: the evaluation recommends.
+**Decided:** (the person, 2026-12-23) not only plugins dropped into a menu: a collection has its
+own framing. With fleet installed and anfs not, the menu shows Fleet as a section with its tools'
+plugins as its entries; anfs likewise, and perhaps an anfs dashboard summarising them; core's
+collection too. What provides a collection's section and dashboard (not its tools, not core's app)
+is the evaluation's to argue. The styling follows the anfs-console test app (cnfs testbed,
+`~/work/cnfs-testbed/anfs-console`, its screenshots in `docs/screenshots`), which looks much
+better than the shipping app.
+
+**Needs the person:** the evaluation's second round answers: what running natively makes possible
+and what it exposes; the menu's structure and a dashboard for each collection (core, fleet, anfs),
+and who provides them; adopting anfs-console's styling.
