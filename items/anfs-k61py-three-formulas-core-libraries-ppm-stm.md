@@ -669,3 +669,8 @@ fast-forwards its main.
     what it showed).
 12. Last checks: `anfs bus status`; `agm session ls`; `wsm list`; `dsm lint` in ~/spaces/anfs/docs;
     a new terminal has mise, claude and the git aliases; agm's and chorus's pre-edit hooks exit 0.
+
+**Decided:** (the person, 2026-12-24) no hurry for the next release: it is cut only when every
+change in flight has landed (the XDG move, chorus's removal, the one ui, the anfsd refactor
+anfs-3x19l's items, the framework and content split, and the rest), then Sapphire is installed
+from it in one go. Sapphire stays out while the large changes continue.
