@@ -161,7 +161,7 @@ return. Nothing merges into a main except task 0; nothing is pushed.
 - [ ] 3. iso, cim, pim, pmm-installers, mise to common; git's and ssh's config marked the person's; herdr in the anfs layer.
 - [ ] 4. The formulas: anfs-core (the libraries, ppm, stm) and anfs (core and the anfs tools; depends on git and herdr), from one release.
 - [ ] 5. The fleet tool as a package: `fleet join` adopts this machine's machine.yml into a `.fleet` repo.
-- [ ] 6. The ui and telemetry optional packages, bringing pcm and podman.
+- [ ] 6. The ui (the person, 2026-12-23, widened): a common ui gem beside the bus's SDK; the anfs ui refactored onto it, the fleet's pages (the System page) moved out; the fleet app on the same gem; both show a common tool's pages (pcm, pmm...) only when it is installed (plugins shipped by those packages); both optional packages bringing pcm and podman, telemetry its own package. Branch k61py-ui.
 - [ ] 7. Tested from the branch: a temp HOME on the Mac, a fresh Debian VM (pmm) through each rung of the ladder; then merged, and the person's end-to-end test.
 
 ## Log
@@ -189,3 +189,11 @@ return. Nothing merges into a main except task 0; nothing is pushed.
   `anfs tool check` all ok (5 skips: no rows in an empty HOME, no claims, no kind).
   registry.bats 41/42 and isolation.bats 9 fail on dsm's, tsm's, psm's and others' files, not
   fleet's (fleet's guard link added).
+
+## The uis and the bus (2026-12-23)
+
+The person asked how the fleet ui talks to the tools without the bus. Proposal (Claude, not
+decided): through the RPC, not the bus: `anfs rpc` (core; launchd's io.anfs.rpc, a process per
+connection) serves the method table with no anfsd or NATS; anfsd's resident RPC is a faster server
+of the same protocol. The bus and NATS stay anfs's; pages fed by events appear only when it is
+installed. Events are written to the local spool by core's library either way; anfsd ships them.
