@@ -17,8 +17,8 @@ differ, the items win. What is still open is listed at the end.
 
 ## The idea
 
-A small **core** that installs things; everything else is a **package** on it. **anfs** (running
-agents) and **fleet** (owning machines) are two ways in over the same core. Since every capability
+A small core that installs things; everything else is a package on it. anfs (running
+agents) and fleet (owning machines) are two ways in over the same core. Since every capability
 is a package, the order a person adopts them in does not matter: the machine ends up the same.
 
 ```mermaid
@@ -41,37 +41,37 @@ core, or on other packages, never on a way in.
 
 | Layer | What it holds | Who needs it |
 |---|---|---|
-| **core** | the shared libraries, ppm (packages: needed to get anything going), stm (stacks: both layers above add resources that combine into stacks), the master tool's library and its contract (the kinds register, the generated help, handing commands to tools, setup), the RPC | everyone |
-| **anfs** | what agents need: dsm (the docs store), wsm (organisations and spaces), anfsd with nats and the events, agm with herdr (sessions, hooks, messaging), psm (skills, endemic to agents), cxm (contexts), rsm (reports) | a person running agents, on a laptop or a server |
-| **anfs extensions** | optional agent things: the harnesses (claude, opencode, pi), agent definitions, the ui, telemetry (GlitchTip, Grafana), pcm and podman, pmm and qemu | whoever wants them |
-| **fleet** | the fleet tool: a fleet's nodes and its `.fleet` repo, joining a node, federation between fleets | an owner of machines |
-| **fleet extensions** | the node and the person: cim (Proxmox clusters), tsm (Tailscale), fnox, 1Password, Ansible, mise and the languages, the shell setup, tmux, nvim, the fleet's ui | an owner, for their nodes |
+| core | the shared libraries, ppm (packages: needed to get anything going), stm (stacks: both layers above add resources that combine into stacks), the master tool's library and its contract (the kinds register, the generated help, handing commands to tools, setup), the RPC | everyone |
+| anfs | what agents need: dsm (the docs store), wsm (organisations and spaces), anfsd with nats and the events, agm with herdr (sessions, hooks, messaging), psm (skills, endemic to agents), cxm (contexts), rsm (reports) | a person running agents, on a laptop or a server |
+| anfs extensions | optional agent things: the harnesses (claude, opencode, pi), agent definitions, the ui, telemetry (GlitchTip, Grafana), pcm and podman, pmm and qemu | whoever wants them |
+| fleet | the fleet tool: a fleet's nodes and its `.fleet` repo, joining a node, federation between fleets | an owner of machines |
+| fleet extensions | the node and the person: cim (Proxmox clusters), tsm (Tailscale), fnox, 1Password, Ansible, mise and the languages, the shell setup, tmux, nvim, the fleet's ui | an owner, for their nodes |
 
 `anfs` and `fleet` are each a thin wrapper over core's master-tool library, with its own register
 of tools; a tool fleet turns out to need moves into core when it does.
 
 ## Two rules
 
-- **CLI first.** Every capability is a command first; a ui only shows it (its plugins call the CLI
+- CLI first. Every capability is a command first; a ui only shows it (its plugins call the CLI
   over RPC, never their own logic). Both uis are optional packages, Roda apps on a shared Ruby
   toolkit (a gem, beside the bus's SDK), each layer adding its own pages: anfs's spaces, items,
   agents and bus; fleet's nodes, Tailscale, packages and secrets backends.
-- **Core names nothing above it.** Core never names a harness, an extension or a tool of anfs or
+- Core names nothing above it. Core never names a harness, an extension or a tool of anfs or
   fleet; each layer adapts to core's contracts.
 
 ## The ladder
 
 Each step is one more package on what is there; none is required.
 
-1. **anfs**: the installer. Core and anfs, a default `machine.yml` and organisations, the CLI.
+1. anfs: the installer. Core and anfs, a default `machine.yml` and organisations, the CLI.
    Spaces, the docs store, the bus, agents in herdr. A harness of the person's choosing; its API key
    is the person's to provide (a how-to).
-2. **The ui**: `stm install ui` (it brings pcm and podman). Everything the CLI shows, in a browser.
-3. **Telemetry**: GlitchTip and Grafana beside the ui; errors and alerts become events on the bus,
+2. The ui: `stm install ui` (it brings pcm and podman). Everything the CLI shows, in a browser.
+3. Telemetry: GlitchTip and Grafana beside the ui; errors and alerts become events on the bus,
    which wake a space's coordinator.
-4. **Fleet**: more than one machine. `ppm install fleet` from anfs, or the fleet installer first.
+4. Fleet: more than one machine. `ppm install fleet` from anfs, or the fleet installer first.
    Joining adopts the machine's existing `machine.yml` into the fleet's repo.
-5. **A cluster**: cim from fleet extensions, for an owner with Proxmox metal (RWS).
+5. A cluster: cim from fleet extensions, for an owner with Proxmox metal (RWS).
 
 The other way in: an owner installs fleet first, and fleet installs anfs on the nodes that run
 agents, alongside the person's own tools. Either way the node is the same.
@@ -79,7 +79,7 @@ agents, alongside the person's own tools. Either way the node is the same.
 ## Inside anfs: agents
 
 - A space is where agents work; organisations hold spaces, declared in their `.anfs` source.
-- One **coordinator** per space, standing, in herdr-core: it reacts to the space's events and hands
+- One coordinator per space, standing, in herdr-core: it reacts to the space's events and hands
   work to its subagents. Another model is another agent: a one-off job is a one-shot run, a role
   held over time a standing peer.
 - herdr-core is the only session host: one per machine, session `anfs`; a terminal's name is the
@@ -92,9 +92,9 @@ agents, alongside the person's own tools. Either way the node is the same.
 
 ## Inside fleet: machines
 
-- A **fleet** is the fleet nodes one owner holds, declared in that organisation's `.fleet` repo,
+- A fleet is the fleet nodes one owner holds, declared in that organisation's `.fleet` repo,
   beside its `.anfs`. rjayroach's fleet holds his laptops; RWS's its cluster.
-- A **fleet node** is a physical computer: one owner, one operator (a person, or Ansible), an id
+- A fleet node is a physical computer: one owner, one operator (a person, or Ansible), an id
   within its fleet, host-level identities (its tailnet node) as attributes. A cluster's physical
   nodes are its fleet's nodes; a lab's pmm VMs are not.
 - A node's entry says what anfs runs on it, its secrets backend, its tailnets, its bus links. One
