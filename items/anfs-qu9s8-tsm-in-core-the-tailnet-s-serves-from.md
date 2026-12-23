@@ -3,10 +3,9 @@ type: item
 id: anfs-qu9s8
 title: "tsm in core: the tailnet's serves from the CLI and a ui plugin, a secure configuration checked"
 kind: plan
-state: draft
+state: ready
 unit: tsm
 after: [anfs-0ha10]
-needs: person
 created: 2026-12-23
 generated: {by: claude-code, at: "2026-12-23T23:31:42+08:00"}
 ---
@@ -43,9 +42,15 @@ anything outside it, in its CLI first, then in the ui.
   later `apply` with a diff, asked first, the previous policy kept for `tsm policy revert`
   (reversible).
 
-**Needs the person:**
+**Decided:** (the person, 2026-12-23) the checks are policy, not code: tsm ships a small policy
+file (tsm's settings, the defaults tight) whose keys loosen or tighten each one (Funnel allowed or
+not, apps behind a serve bound to 127.0.0.1 or the tailnet address only, writes only with an
+identity, the logins allowed to write, a key's expiry warning), and `tsm check` reads it: a
+finding is anything outside it. The ui's writes are limited to the logins that policy lists, the
+person's own by default. The admin API is out of this item's scope (a later item, when wanted).
 
-1. The admin API in scope (policy and devices without the console), reading first and writing
-   later with a diff and a revert (Claude's recommendation), or the local CLI only?
-2. The ui's writes: only the logins a setting lists, the person's own by default (Claude's
-   recommendation)?
+## Log
+
+### 2026-12-23
+
+- state: draft → ready (claude-code)
