@@ -94,6 +94,7 @@ and 04. 01 only writes the log and reads it, in the format 02 ships as is.
 - [anfs-nbnay](../items/anfs-nbnay-event-log-retention-month-files-archived.md) plan, draft: Event log retention: month files archived past a window, runs/ and anfsd's records pruned (F8)
 - [anfs-ne9ln](../items/anfs-ne9ln-a-help-sweep-ran-a-bare-agm-resume-a.md) bug, draft: A help sweep ran a bare agm resume: a command that changes the machine ran without asking
 - [anfs-r43pk](../items/anfs-r43pk-a-space-governs-its-own-repositories-a.md) bug, draft: A space governs its own repositories: a subspace's guard is delegated to its own space.yml
+- [anfs-udzpy](../items/anfs-udzpy-the-bus-s-words-glossaries-how-the-parts.md) task, draft: The bus's words: glossaries, How the parts talk, and the renames they ask for
 - [anfs-0xhf](../items/anfs-0xhf-stack-go.md) plan, done: Log: agents/00-stack-go
 - [anfs-fg1v](../items/anfs-fg1v-events.md) plan, done: events: space ids, the log, `events ls`, and the report's events
 - [anfs-syxu](../items/anfs-syxu-bus.md) plan, done: the bus: core/nats, the shipper, `anfs bus`
