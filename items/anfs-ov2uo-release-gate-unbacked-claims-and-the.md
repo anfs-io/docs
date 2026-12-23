@@ -4,6 +4,7 @@ id: anfs-ov2uo
 title: "Release gate: unbacked claims, and the leftovers of chorus"
 kind: plan
 state: draft
+needs: person
 unit: report
 created: 2026-12-23
 generated: {by: claude-code, at: "2026-12-23T21:26:38+08:00"}
@@ -101,3 +102,35 @@ The cleanup:
 4. The text: every mention that describes chorus as current is rewritten to its owner; history
    (logs, decisions, old items) stays as written.
 5. anfs-hgiui and anfs-1cmao closed (done or dropped) with a pointer here.
+
+## Log
+
+- runtime's artifacts (claude-code, 2026-12-23): `vrm freeze anfs` stopped at runtime's artifacts.
+  The release run (51343982894) on v0.51.0 (2c2da14) failed at `go test ./...`. main's CI
+  (51243828011, same sha, `go test -race ./...`) failed in the same step earlier. Its log needs
+  `gh auth`, so the cause there is inferred, not read. Two flaky tests, fixed in runtime b479533
+  (test files only; on local main, not pushed):
+  - `internal/land`: four checks read an approval's `Settled` right after waiting for the run's
+    state (TestMergeThenInstall, TestAutoAndSkippedInstall, TestRefused, the manual request's
+    test). But `finishDone` writes settle last, on purpose: anfs inbox waits for it. Under the
+    full suite's load the read came first. The rig's `settled(id)` now polls for it.
+  - TestOutcomeClosed named `head[:7]` in its verdict. About 1 in 27 commits has an all-digit
+    short sha (here 8976302), which `CommitOf` takes for a number, so the close had no
+    `--commit`. The test names the full sha now. This one showed up under `-race -count=20`.
+  - With the fix: `go test ./...` passed 4 times, `go test -race ./...` passed, `go test -race
+    -count=20 ./internal/land` passed (before the second fix it failed once in 20 runs), and the
+    e2e bats gave 7 ok and 1 skip (notify: no `ANFS_CORE_LIB`). gofmt and vet are clean.
+  - The four archives and `SHA256SUMS` are built locally as release.yml builds them. These are
+    not the sums to pin: tar and gzip differ from the runner's.
+- Finding for the fixes: the freeze tags and pushes each part without asking whether that
+  part's CI passed at the commit it tags. runtime main's CI had already failed at 2c2da14 an hour
+  before the tag, and the release workflow ran the same tests again and failed. A fix: before
+  the tag step, the freeze (or the gate) reads the part's CI status for the head, refusing on a
+  failure and saying so when the status is unknown.
+- Finding: `vrm freeze` stops when a part's branch moved from the head the cut recorded, and no
+  command records a new head. So a fix to a part after its tag is pushed means editing
+  `~/.local/state/vrm/anfs/current.json` by hand, or putting the branch back.
+- **Needs the person:** rerun the job at the old tag, or push main and move v0.51.0 to b479533
+  (recommended: at 2c2da14 the flaky tests are still there). Then `vrm freeze anfs -y`. The exact
+  commands, the vrm state step included, are in the session's scratchpad
+  `runtime-release/NEXT.md`.
