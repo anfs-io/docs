@@ -17,6 +17,9 @@ for the agents implementing the plan. **The code was read, not run**: no tests, 
   1. bring real agent monitoring into the anfs substrate;
   2. let the layers above (cnfs, then lgat) design around a bus while they develop;
   3. one day move to real production platforms that `anfsd` neither governs nor runs.
+- 2026-12-24: for an organisation's own hosts this framing no longer holds: anfsd is their
+  runtime (AGENT-NATIVE-OVERVIEW.md §1, anfs-ip65w's research, the milestone anfs-djez2). For
+  the products' customers it holds. This review stays as written.
 - It must stay **flexible**, so the person and the code can both evolve it.
 - anfs is a **composable toolkit** (ppm, pcm, pmm, wsm, ...) in which tools that come along
   (Pi Durable, Jev, beads, Firstmate, herdr, whatever comes next) have a natural home. A **space**

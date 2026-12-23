@@ -20,7 +20,7 @@ A one-page map of the agents work, written 2026-10-24. It summarizes [AGENT-NATI
 
 **anfs ships mechanisms; workflows are tenants.** Everything that *does* something with events (the dispatcher, the report sink, the podman follower, anfs-ui) is a tenant using only those public conventions, with no more privilege than a third-party tool would have. Acceptance test: turn off anfsd's dispatcher for one space, let another tool run that space end to end, change no core code.
 
-**It is a dev-environment tool.** `anfsd` never goes to production. What higher layers (cnfs, lgat, RWS) inherit is the **contract**: the envelope and the actor/space model, published as a standalone spec. In production they implement it on their own infrastructure.
+anfsd runs an organisation's own hosts; it is never in a product's customer path. On the hosts an organisation owns (its people's machines, its servers, a product company's ops hosts, units/operations.md shape 4), `anfsd` is the runtime: the bus, a hub and its devices, dispatch, the inbox. Until the items of the milestone anfs-djez2 are done (anfs-ip65w's research), it runs one person's hosts only. What the products (cnfs, LGAT, RWS) inherit for their customers is the contract: the envelope and the actor and space model (anfs-io/events); they implement it on their own infrastructure (2.4). No organisation and no product is in production yet (2026-12-24): anfs, cnfs, LGAT and RWS are all in development, a proving ground, with no backports and no legacy compatibility; the products' side of 2.4 is their target design.
 
 ### Status
 
@@ -130,7 +130,7 @@ One line of the spool, as shipped:
 - Thin: at most 4096 bytes. An event says what changed; detail is read from the item.
 - Planned: `data` as any JSON object (05 revision), `traceparent` for tracing, the actor stamped by anfsd for runs (02d) and attested by the publisher in production.
 
-### 2.4 Dev vs production
+### 2.4 An organisation's hosts vs a product's production
 
 ```mermaid
 flowchart TB
