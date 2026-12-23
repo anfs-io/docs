@@ -164,6 +164,8 @@ Plans: `../items/anfs-tz42-rpc.md`, `02-socket`; then anfs-ui's client (plan 04,
 - [anfs-rrmp](../items/anfs-rrmp-skills-search-in-the-ui-skills-sh-s.md) idea, draft: Skills search in the ui: skills.sh's registry as a searchable list, installed through psm
 - [anfs-73dj6](../items/anfs-73dj6-evaluate-sdks-for-the-toolkit-api-ruby.md) idea, draft: Evaluate: SDKs for the toolkit API (Ruby, Python, TypeScript) from one schema derived from cli_cmd
 - [anfs-g61vs](../items/anfs-g61vs-partitia-s-engine-on-anfs-cnfs-uses-anfs.md) idea, draft: Partitia's engine on anfs: cnfs uses anfs's tools through one contract, so a business runs on them
+- [anfs-5hcvl](../items/anfs-5hcvl-sdk-and-api-gaps-from-partitia-anfs-not.md) task, draft: SDK and API gaps from partitia-anfs: not-found, typed writes, actor, speed, exec env, gem server
+- [anfs-j9lhn](../items/anfs-j9lhn-cnfs-s-tool-sources-local-lib-anfs-which.md) bug, draft: cnfs's tool sources ~/.local/lib/anfs, which core no longer installs: cnfs does not run
 - [anfs-l9ep](../items/anfs-l9ep-ui-in-core.md) plan, done: ui-in-core — log
 - [anfs-tz42](../items/anfs-tz42-rpc.md) plan, done: `anfs rpc`: the toolkit's API as a filter
 - [anfs-smnb](../items/anfs-smnb-socket.md) plan, done: The socket: `anfs rpc` reachable from containers, and pcm's grant
