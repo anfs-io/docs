@@ -37,4 +37,5 @@ Its open items came here from the units they were filed under before dsm had its
 - [anfs-eoeiy](../items/anfs-eoeiy-chorus-search-check-the-code-repos-only.md) task, draft: dsm search: check the code repos only when commits are read; a prefix index if needed
 - [anfs-0km6l](../items/anfs-0km6l-epics-tagged-bundles-of-items-across.md) idea, draft: Epics: tagged bundles of items across units, tiled in the ui; first, christmas-2026
 - [anfs-z0xaj](../items/anfs-z0xaj-dsm-notice-reads-from-the-index-and-the.md) task, draft: dsm notice reads from the index and the store finder's cached tree, not wsm each read
+- [anfs-2qwi5](../items/anfs-2qwi5-dsm-audit-what-to-delete-merge-or-split.md) task, draft: dsm audit: what to delete, merge or split (ponytail-audit, 2026-12-24)
 <!-- /dsm:items -->
