@@ -6,6 +6,7 @@ kind: plan
 state: ready
 unit: shell-frameworks
 after: [anfs-k61py]
+needs: person
 created: 2026-12-23
 generated: {by: claude-code, at: "2026-12-23T22:29:28+08:00"}
 ---
@@ -72,3 +73,60 @@ layered-package conflict found during anfs-k61py).
 ### 2026-12-23
 
 - state: draft → ready (claude-code)
+
+### 2026-12-24
+
+- Built (claude-code), on branch `k0ski`: extensions `56aa9be` (worktree `~/work/k0ski-extensions`),
+  rjayroach's source `5289365` (`~/work/k0ski-rjayroach`). Nothing merged, pushed or installed.
+- The inventory (Spec 1) and the proof (Spec 3):
+  [the findings](anfs-k0ski-framework-and-content-generic-packages.findings.md).
+- Framework (Spec 2), layer `common`: anfs/tmux (`tmux.conf` declares tpm, reads
+  `conf.d/*.conf`, runs tpm), anfs/nvim (`init.lua` requires `lua/config/*.lua` before lazy's
+  plugins; `lsp.lua` and `treesitter.lua` stay, keyless), anfs/git (one include first in your
+  own `~/.config/git/config`, of `config.d.index`, which it writes after every ppm run; recorded
+  and taken back on remove, as anfs/ssh's Include), anfs/ghostty (the same index through
+  `config-file`). anfs/zsh loses `bindkey -v`, `ag`, `zconf`, `lcd`. anfs/ssh and anfs/mise were
+  frameworks already.
+- Content (Spec 3), layer `person`, each `depends:` on its framework by full name and writes only
+  into its folders: rjayroach/tmux, rjayroach/nvim (with avante's fnox key and the walkthrough
+  README), rjayroach/git (its old `~/.config/git/config` is now `config.d/20-rjayroach.conf`, and
+  anfs/rjayroach-git is folded in: `replaces: [anfs/rjayroach-git]`, the extensions package
+  removed), rjayroach/ghostty, rjayroach/zsh.
+- The proof: before and after identical for tmux (721 lines), nvim (143) and ghostty; git the
+  same eight values plus its two include lines; each framework alone is stock but for its plugin
+  manager; removing the content gives the framework back exactly. Tests and `ppm validate`
+  pass (the findings list them).
+- Fixed on the way: `bash/tests/portable.bats`'s gacp case linked anfs/git, which has had no gacp
+  since anfs-k61py (it failed on main); it links rjayroach/git's now.
+- Claude's choice, not confirmed by the person: (1) git and Ghostty include no folder, so their
+  framework writes an index of `config.d/` (`config.d.index`) after every ppm run, from a ppm
+  callback (anfs/fnox's pattern); git's main file stays the person's, because `git config
+  --global` writes it. (2) anfs/nvim keeps `lsp.lua` and `treesitter.lua` (Mason, lspconfig,
+  nvim-treesitter): the language packages' extension point; their keys moved out. (3) ripgrep
+  and the global `ignore` stay in the frameworks. (4) Ghostty's ssh integration, the per-host
+  colours and `sshg-profiles.conf` stay in anfs/ghostty. (5) `EDITOR=nvim` is content. (6) Content
+  packages share the framework's name (rjayroach/tmux beside anfs/tmux): a bare `ppm install tmux`
+  installs both layers where rjayroach resolves `auto`, as on this machine.
+- Not done: Spec 4 (a private source) and Spec 6 (the consumers' page); bash, cli, oh-my-zsh,
+  oh-my-bash, hammerspoon, ruby's dotfiles and herdr-tui are listed in the findings, not split.
+
+**Needs the person:**
+
+1. Before installing on this machine: rws/git (installed, a copy of rjayroach/git's old file)
+   ships `~/.config/git/config`. Once rjayroach/git no longer does, rws/git's link takes the
+   path, and anfs/git's include would be written through it into the rws clone. Remove rws/git
+   (`ppm remove rws/git`), or give it `config.d/20-rws.conf`, first; then `ppm install git tmux
+   nvim ghostty zsh` brings both layers of each.
+2. rjayroach's packages that are private by nature, to move to a private source of the
+   organisation (left where they are): fnox (its `secrets.toml`, not opened), host (the
+   Brewfiles, `reminders-to-md`), ssh (`authorized_keys`, `ForwardAgent`), tsm (tailscale's
+   config and its fnox file), pjm (its questions, `never-send`, config); likely vsm too (its
+   accounts and vaults). Public: tmux, nvim, git, ghostty, zsh, agents, claude.
+3. anfs/zsh, anfs/bash and anfs/cli are marked `person` (anfs-k61py: "the shells"); with their
+   opinions out they are frameworks. Mark them `common` (cli's aliases and `.inputrc`'s vi mode
+   then move to rjayroach), or keep them `person`?
+4. The six choices above.
+5. Follow-ups outside this branch: anfs/git's setup step `publish` still keeps a loose
+   `~/.config/git/config` as the person's `<org>/git` package (it could keep
+   `config.d/20-<org>.conf` instead); kernel's AGENTS.md names "anfs/nvim's `viall`" (rjayroach/nvim's
+   now).
