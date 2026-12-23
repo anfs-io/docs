@@ -90,3 +90,39 @@ question.
 ### 2026-12-23
 
 - state: draft → ready (claude-code)
+- Built on kernel branch `e1qgw` (f5124748, worktree ~/work/e1qgw-kernel; not merged: the
+  0.51.0 freeze): fleet reads its nodes from every source of its organisation (resolve.sh's
+  `anfs_sources nodes`); its own clone, `--origin`, `fleet.yml` and its git code are gone; `nodes`
+  declared in the fleet package's `meta.kinds` (`anfs catalog list nodes` counts them); a node in
+  two sources an error naming both (`node list`, `join`, `node show`); `join` asks before writing
+  into a public repository (`-y`); `show` and `node list` take an organisation and say which of
+  its sources this machine cannot see; "owner" replaced by organisation in fleet's help, README
+  and the fleet ui (which shows each node's source); the consumers' docs (`sources-and-the-catalog.md`,
+  "Private sources") describe private sources as a pattern of organisations. Spec 1-8 done.
+- Tests: `packages/fleet/tests/fleet.bats`, 21 of 21 (two sources, public and private, in a temp
+  HOME, bare origins as GitHub, the real anfs cloning them; a node in both; a node without the
+  private source; join's warning; leave; `anfs implode` with the fleet joined); `anfs tool check
+  packages/fleet` clean; fleet-ui's rake 24 runs, rubocop clean.
+- Which source join writes: the source that already holds the node's entry, else `--source`, else
+  the setting `FLEET_SOURCE` (fleet.local.env, a label), else the default source. Claude's choice,
+  not confirmed by the person: a fleet setting, not a `fleet:` key in `organization.yml` (core's
+  format then names no fleet, and a private source's name need not be written in the public repo).
+- Whether a repository is public: GitHub's REST API, unauthenticated (`FLEET_GITHUB_API`,
+  `FLEET_GITHUB_TIMEOUT`): `private: false` is public, 404 is private, a local directory is
+  private; anything else (another host, no network, the rate limit) cannot tell, and asks too.
+  Claude's choice, not confirmed by the person.
+- `join` needs the organisation on this machine (`next: anfs organization add <org>`) rather than
+  adding it itself; `fleet.yml` dropped (the organisation is the fleet's name); reads take an
+  organisation (`fleet show acme`, `fleet node list acme`, `fleet node show acme/n1`) so a machine
+  outside the fleet can look. Claude's choices, not confirmed by the person.
+- `leave` with the entry gone restores `machine.yml.before-fleet`, else a machine.yml of no
+  organisations; `anfs implode` needs nothing of fleet's (it removes `~/.config/anfs` and the
+  sources: the machine as before anfs, the pushed entry kept in the repository). Claude's choice,
+  not confirmed by the person: no `fleet implode`.
+- Not built: `fleet move` (the nodes from `.anfs` to a private source, with history, through
+  `lib/anfs/move.sh`); until then leave, move by git, join. The builders' glossary's "fleet" and
+  "fleet node" now say the organisation's sources; "owner" into the glossary's Avoid stays
+  anfs-46eb9's. The package's version is not bumped (the release's).
+- A consequence to know: every `anfs organization` or `anfs source` change after a join edits a
+  file inside the organisation's source, so that clone has local changes until they are committed
+  and pushed (as with the old `.fleet` clone).

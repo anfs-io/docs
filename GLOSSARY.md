@@ -51,19 +51,21 @@ A stack package's side of a contract, which core discovers and never names.
 
 ### fleet
 
-The fleet nodes one owner holds, declared in the owner's `.fleet` repository; the owner is an
-account (a person or an organisation), not necessarily an anfs organisation.
+The fleet nodes one organisation holds, each a resource of the kind `nodes` in the organisation's
+sources (its default source unless a setting names another, such as a private one).
 
 - Avoid: estate, the machine level
-- Decided: anfs-gu7u9
+- Old names: the owner's `.fleet` repository (anfs-k61py's design)
+- Decided: anfs-gu7u9, anfs-e1qgw
 
 ### fleet node
 
-A physical computer in a fleet: one owner, one operator, an id within its fleet, and an entry in
-the fleet's repository that says what anfs runs on it; a cluster's physical nodes are its fleet's.
+A physical computer in a fleet: one organisation, one operator, an id within its fleet, and an
+entry in one of the organisation's sources that says what anfs runs on it; a cluster's physical
+nodes are its fleet's.
 
 - Avoid: physical machine, fleet machine (a machine is pmm's virtual machine)
-- Decided: anfs-gu7u9
+- Decided: anfs-gu7u9, anfs-e1qgw
 
 ## Where data lives
 

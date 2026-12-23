@@ -7,6 +7,11 @@ generated: {by: claude-code, at: "2026-12-23T12:40:00+08:00"}
 
 # Design: the fleet tool (task 5)
 
+> Replaced in part by [anfs-e1qgw](anfs-e1qgw-the-fleet-in-the-organisation-s-sources.md) (decided
+> by the person, 2026-12-23): the fleet lives in its organisation's sources, not a separate
+> `<owner>/.fleet` repository with its own clone; nodes are a kind; there is no `fleet.yml`.
+> Questions 1, 3 and 9 below are answered there; the rest of this design stands.
+
 For [anfs-k61py](anfs-k61py-three-formulas-core-libraries-ppm-stm.md), task 5, with
 [anfs-gu7u9](anfs-gu7u9-fleets-a-fleet-repo-per-owner-the.md) and the
 [architecture note](../notes/architecture-core-anfs-and-fleet.md). Written against the direction of
