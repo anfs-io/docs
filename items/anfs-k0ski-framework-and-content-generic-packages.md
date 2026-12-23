@@ -3,7 +3,7 @@ type: item
 id: anfs-k0ski
 title: "Framework and content: generic packages set up drop-in folders, opinions move to an example source"
 kind: plan
-state: draft
+state: ready
 unit: shell-frameworks
 after: [anfs-k61py]
 created: 2026-12-23
@@ -66,3 +66,9 @@ layered-package conflict found during anfs-k61py).
    on top changes it; removing the content package restores stock.
 6. The consumers' docs: a page on the pattern (a framework package, your content, the example
    source to start from).
+
+## Log
+
+### 2026-12-23
+
+- state: draft → ready (claude-code)
