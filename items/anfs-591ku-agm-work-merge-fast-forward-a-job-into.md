@@ -6,7 +6,6 @@ kind: task
 state: draft
 unit: agents
 after: [anfs-k3ehi]
-needs: person
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T02:37:06+08:00"}
 ---
@@ -22,14 +21,7 @@ stays the person's.
 
 Why: landing is the work, not the bus's; the coordinator lands a fix with the tools.
 
-**Needs the person:** `agm work merge` reads no `approvals:` policy (that is anfs-iwpr3's, the
-inbox in agm): whoever runs it merges. The bug-fix skill tells the coordinator to run it only
-under `merge: auto` and otherwise to give the person the line, but anfs/coordinator's `tools:`
-allow `Bash(agm work merge:*)`, so until anfs-iwpr3 the fence is the skill's word alone.
-Recommendation: take `Bash(agm work merge:*)` out of anfs/coordinator's `tools:` until anfs-iwpr3,
-so the harness's permission prompt is the person's approval in an interactive session.
-Also not ported, for anfs-iwpr3's request: the lander's list of the `space.yml` keys a merge
-changes, shown with the approval.
+**Decided:** (the person, 2026-12-24) the coordinator's tools lose `Bash(agm work merge:*)` until `agm work merge` reads `approvals:` (anfs-iwpr3): the permission prompt is the person's approval. Done (extensions, not pushed).
 
 ## Log
 
