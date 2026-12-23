@@ -52,6 +52,7 @@ in the doing is the input to chorus's plans 03 and 04.
 - [anfs-k0ski](../items/anfs-k0ski-framework-and-content-generic-packages.md) plan, ready: Framework and content: generic packages set up drop-in folders, opinions move to an example source
 - [anfs-lwx6](../items/anfs-lwx6-bash-from-shell-frameworks-03-s-log.md) idea, draft: bash, from shell-frameworks/03's log
 - [anfs-ncdo](../items/anfs-ncdo-stack-zsh-s-aliases-for-bash.md) idea, draft: stack/zsh's `30-ui` aliases for bash
+- [anfs-p1yzv](../items/anfs-p1yzv-core-s-cd-bats-fails-on-main-its-probe.md) bug, draft: core's cd.bats fails on main: its probe sources packages/anfs/, where _anfs_cd is not
 - [anfs-08jy](../items/anfs-08jy-oh-my-zsh.md) plan, done: plain zsh stands alone; oh-my-zsh and p10k become stack/oh-my-zsh
 - [anfs-jg01](../items/anfs-jg01-portable.md) plan, done: portable by default: one file per package in `sh/`, per-shell files only where they must be
 - [anfs-l64j](../items/anfs-l64j-stack-bash-a-non-interactive-login-shell.md) bug, done: stack/bash: a non-interactive login shell loses ~/.local/bin
