@@ -61,6 +61,7 @@ allow-list, the telemetry stack.
 - [anfs-rlvxb](../items/anfs-rlvxb-agents-are-told-telemetry-alerts-and-new.md) plan, draft: Agents are told: telemetry alerts and new GlitchTip issues become events an agent acts on
 - [anfs-rq978](../items/anfs-rq978-glitchtip-bind-and-telemetry-alert.md) bug, draft: glitchtip bind and telemetry alert-webhook call anfsd from PATH, not the build the bus runs
 - [anfs-s9ddq](../items/anfs-s9ddq-telemetry-grafana-s-database-is-not-on-a.md) bug, draft: telemetry: Grafana's database is not on a volume, so a recreate drops tokens and alert state
+- [anfs-yb6ke](../items/anfs-yb6ke-anfs-bus-restart-anfsd-said-restarted.md) bug, draft: anfs bus restart anfsd said restarted, but anfsd stayed stopped until anfs bus start
 - [anfs-9m4r](../items/anfs-9m4r-telemetry-dashboards-the-site-provider.md) task, done: telemetry dashboards: the site provider, vendored and pinned dashboards
 - [anfs-ae0v](../items/anfs-ae0v-telemetry-0-4-0-victorialogs-syslog-on.md) plan, done: telemetry 0.4.0: VictoriaLogs, syslog on 1514, the journald endpoint
 - [anfs-wesi](../items/anfs-wesi-telemetry-0-3-0-victoriametrics-the.md) plan, done: telemetry 0.3.0: VictoriaMetrics, the metrics pipeline, Grafana source, bind hook
