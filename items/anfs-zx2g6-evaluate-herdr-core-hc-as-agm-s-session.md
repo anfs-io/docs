@@ -182,7 +182,11 @@ running as the person can type into any agent. herdr-core's also runs commands a
    10. No record of what was sent or delivered: the bus's `agent.message`.
    11. `hc connect` starts a core on demand: any `agm session ls` starts the `anfs` core.
    12. A program's own daemons escape the terminal: OpenCode's `opencode serve --service` lives on
-       after `hc kill` (hc ends the terminal's process group only).
+       after `hc kill` (hc ends the terminal's process group only). Fixed in agm (kernel 07bee73):
+       what a session starts carries AGM_SESSION_NAME (daemons too, reparented or not), so `agm
+       session stop`, `agm up`'s TERM trap and `agm session watch` at an exit end every process
+       with it (TERM, then KILL); harness-neutral, nothing in the opencode package. Checked with a
+       fake that double-forks and setsids, and the real OpenCode (serve and pty daemon ended).
 
 5. Debian: extend anfs/herdr to Linux servers (the vendor installer is already cross-platform; add
    the linger check) and run the same smoke test in a pmm VM, since coordinators on servers are the

@@ -400,3 +400,5 @@ person's `agm resume`.
   Claude and OpenCode messaged each other both ways with agm send, a queued message went in at
   OpenCode's idle, hc's idle matched its 6 turns; its `opencode serve` outlives the terminal
   (anfs-zx2g6, shortfall 12).
+- Shortfall 12 fixed (Claude): kernel 07bee73, agm 0.51.0-dev.10: agm session stop, and every
+  session end, ends what the session started, found by AGM_SESSION_NAME (anfs-zx2g6).
