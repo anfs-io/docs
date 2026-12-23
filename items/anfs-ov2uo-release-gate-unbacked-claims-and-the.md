@@ -58,6 +58,17 @@ anfs-lwwy7).
 4. Before release day: `dsm state <id> done` warns when no commit backs the item yet, and rsm's
    reconcile runs on a schedule (a space's report), so the gate meets no surprise.
 
+5. The release waits on what it watches, not on a URL: today `vrm freeze` polls a part's release
+   asset (`releases_to.sums`) every 30 s for `VRM_WAIT_TIMEOUT` (3600 s). In 0.51.0, runtime's
+   workflow failed after 71 s (13:28:46 to 13:29:57 UTC) and the freeze waited the full hour for a
+   file that never came. vrm watches the workflow run the tag started instead (GitHub's API shows
+   its status without a login for a public repo) and stops at once when it fails, naming the
+   failing job and step and the run's link; the asset is waited for only after the run succeeds.
+6. Each part's CI is green before vrm tags it: runtime main's own CI had failed (run
+   51243828011, 04:06 UTC) before the release tagged it. The gate (or `freeze`, before each
+   tag) reads the part's last CI run on its branch head and stops on a failure (asked first; `-y`
+   tags anyway, recorded in the release's record).
+
 ## The leftovers of chorus
 
 chorus's work has moved (records to dsm, the guard and skips to agm in anfs-1cmao, reports and the
