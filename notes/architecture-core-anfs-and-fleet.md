@@ -60,7 +60,7 @@ in.
 `anfs` and `fleet` are each a thin wrapper over core's master-tool library, with its own register
 of tools; a tool fleet turns out to need moves into core when it does.
 
-## Two rules
+## Three rules
 
 - CLI first. Every capability is a command first; a ui only shows it (its plugins call the CLI
   over RPC, never their own logic). Both uis are optional packages, Roda apps on a shared Ruby
@@ -68,6 +68,13 @@ of tools; a tool fleet turns out to need moves into core when it does.
   agents and bus; fleet's nodes, Tailscale, packages and secrets backends.
 - Core names nothing above it. Core never names a harness, an extension or a tool of anfs or
   fleet; each layer adapts to core's contracts.
+- Every change to the machine is shown and reversible (the person, 2026-12-23). Any change
+  anfs or fleet makes to a person's settings has its reverse, in the package that made it and in
+  `anfs implode`, which restores what was there before and nothing more. It is made by a package,
+  so the install's plan, `ppm list` and its summary show it, and one remove undoes it; never as
+  a side effect of another install, never at run time. A door is a package for the same reason:
+  installing fleet from anfs, or anfs from fleet, is a package's install, and its remove undoes
+  it. Linger is the first case moved to a package (anfs-fdl9a); kernel's AGENTS.md has the rule.
 
 ## The ladder
 
