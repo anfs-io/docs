@@ -19,3 +19,15 @@ core keeps a link at the old path for tools outside anfs (a contract it never st
 tool finds the library as anfs's own tools do (ANFS_LIB, else beside `anfs`). The fix in cnfs is
 cnfs's (agents here do not edit ~/spaces/cnfs); the contract is anfs's: say it in core's tool
 docs (the anfs-tool skill) so the next tool outside anfs gets it right.
+
+## Log
+
+### 2026-12-23
+
+- cnfs's half fixed (claude-code), in cnfs/anfs b0a3a8e on branch `anfs-j9lhn-lib`, ff-merged into
+  its local main, not pushed: `packages/rails/home/.local/bin/cnfs` finds the library as pcm does
+  (ANFS_LIB, else `<prefix>/lib/anfs` beside the `anfs` on PATH, its links followed, else the old
+  `~/.local/lib/anfs`); its bats suite finds it the same way (ANFS_TEST_LIB first): 108 of 108,
+  none skipped. `cnfs --version`, `cnfs engine list` and `cnfs new` run on this Mac.
+- Left: anfs's half, the contract said in the anfs-tool skill (core's AGENTS.md has it, "Where the
+  library is"; the skill does not mention ANFS_LIB).
