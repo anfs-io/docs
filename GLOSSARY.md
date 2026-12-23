@@ -117,8 +117,9 @@ one exists (pcm's `compose.yml` with `x-pcm`).
 
 ### cascade
 
-The five layers a setting or a hook is read through, the later winning: the machine's defaults,
-the organisation, the ancestor spaces, the space, the machine's overrides.
+The five layers a setting or a hook is read through, the later winning (a policy only where it
+is stricter): the machine's defaults, the organisation, the ancestor spaces, the space, the
+machine's overrides.
 
 - Decided: anfs-1msga, anfs-5pzvj, anfs-r43pk
 - See: the consumers' inherit and policy (kernel docs/concepts/glossary.md)
