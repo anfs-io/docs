@@ -41,7 +41,16 @@ anfs, fleet and every tool only add plugins.
   is `stm remove fleet-ui` (the way back recorded), and the Mac's runbook says so.
 - Names follow anfs-mku3m (the umbrella keeps `anfs/ui`).
 
+**Decided:** (the person, 2026-12-23) one app, provided by core: the framework and its menu, no
+pages of its own. Core adds plugins for what it owns: packages (with stacks and sources) and the
+node's management (its `machine.yml`, its updates: anfs-c1d9b). Every tool of anfs and of fleet
+adds its own plugin (fleet's cim among them). The fleet ui app is no longer a thing: it goes.
+Whether anfs or fleet, as concepts, need framing pages of their own (and what would provide
+them) is for an agent's evaluation.
+
 **Needs the person:**
 
-1. One app with plugins, the fleet ui folded in as fleet's plugin (Claude's recommendation)?
-2. Its layer `common` (it needs pcm and podman), not `core`?
+1. How core's app runs without pcm and podman (a core package may depend on core only):
+   natively, Ruby from Homebrew as its package's dependency and a launchd or systemd service like
+   anfsd, or another way; the evaluation recommends.
+2. The framing for anfs and for fleet, if any: the evaluation recommends.
