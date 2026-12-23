@@ -121,7 +121,7 @@ Open, deferred with the item (not answered):
    pursued.
 6. Is a cloud account for any of this acceptable at all, or is the stack self-hosted only?
    Recommendation: self-hosted only; this evaluation assumes it.
-7. Which readers in the next year hold no clone and cannot hold a file (a phone ui, a leaf device)? That
+7. Which readers in the next year hold no clone and cannot hold a file (a phone ui, a leaf)? That
    decides whether B is needed soon or only later.
 
 ### Follow-ups proposed (not filed)

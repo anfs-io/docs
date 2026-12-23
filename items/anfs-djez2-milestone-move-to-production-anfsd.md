@@ -19,7 +19,7 @@ this milestone, to work towards, not started now.
 ## The goal
 
 anfsd runs an organisation's own hosts for real (meaning A of anfs-ip65w: fleet nodes, a hub and
-the devices joined to it, dispatch, the inbox, the bus), for more than one person's hosts. It is
+the leaves joined to it, dispatch, the inbox, the bus), for more than one person's hosts. It is
 never in a product's customer path (meaning B): the products keep their decision
 (AGENT-NATIVE-REVIEW.md §7, anfs-3cvx 3). Why, and what limits it today: [the research](anfs-ip65w-anfsd-in-production-what-limits-it-scale.research.md).
 
@@ -45,7 +45,7 @@ Already filed and part of it: anfs-ceeb (owner accounts, TLS on the leaf listene
 re-scoped after anfs-u8krt), anfs-xfuc (anfsd as a system service under its own user),
 anfs-ca45b (ring 0 under its own identity), anfs-ewjz8 (fleet upgrades over the bus).
 
-Before any device not the person's joins a hub, land anfs-qu9s8 (the ui's writes only for the
+Before any host not the person's joins a hub, land anfs-qu9s8 (the ui's writes only for the
 logins tsm's policy lists) and anfs-i7wc (runs not as the person on the host): they close the two
 widest existing gaps (the research's recommendation 5).
 

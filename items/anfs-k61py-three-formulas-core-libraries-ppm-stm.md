@@ -115,7 +115,7 @@ holds his fleet. rjayroach has no `.anfs`: he is not an organisation using anfs 
 
 1–4: answered above (the order; formulas as entry points; the wrappers; rjayroach has no `.anfs`).
 
-**Decided:** 5. dvm and a device's identity: a fleet thing (the details later).
+**Decided:** 5. dvm and a host's identity: a fleet thing (the details later).
 **Decided:** 6. iso is used by pmm, ventoy and the like: common extensions, with them. git and ssh
 packages go to the person's own extensions repo (Claude's note: anfs itself needs the git binary
 and an ssh client, so the anfs formula depends on git; only the packages' config is personal).

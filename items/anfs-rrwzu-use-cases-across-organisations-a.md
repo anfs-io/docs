@@ -16,14 +16,14 @@ The person, 2026-12-22, two use cases for anfs-pydub's delegation and references
 
 ## 1. Roteoh on LGAT's bus
 
-LGAT's `.anfs` has spaces and declares a device that joins its tailnet and gives Roteoh access, so
+LGAT's `.anfs` has spaces and declares a host that joins its tailnet and gives Roteoh access, so
 Roteoh's agents collaborate with LGAT's over the bus.
 
 Holds, with what is already designed:
-- The record: the device is Roteoh's (in Roteoh's `.anfs`); LGAT's `.anfs` references it and
+- The record: the host is Roteoh's (in Roteoh's `.anfs`); LGAT's `.anfs` references it and
   states the grant (anfs-pydub's case 2: a reference, not a copy).
 - The network: the owner of the resource shares it. LGAT shares its hub to Roteoh (node sharing,
-  or a tagged node on LGAT's Headscale, which has no sharing between servers); Roteoh's devices
+  or a tagged node on LGAT's Headscale, which has no sharing between servers); Roteoh's hosts
   dial in. The grant opens one port (the bus, 4222/7422), nothing else.
 - The bus: Roteoh's hub connects as a leaf node to LGAT's, bound to a `roteoh` account on LGAT's
   side that imports only the subjects granted (requests, reports for Roteoh); Roteoh's agents never

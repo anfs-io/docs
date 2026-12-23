@@ -20,7 +20,7 @@ proposed (Claude, 2026-12-21).
 ## Spec
 
 The person, 2026-12-21: packaging anfs as a Homebrew tap "reframes in my mind just what the heck is
-ANFS". Some of it is really anfs (the core tools, the bus, devices, spaces); some grew from the
+ANFS". Some of it is really anfs (the core tools, the bus, hosts, spaces); some grew from the
 original ppm (Homebrew assumed, a way of doing dotfiles and linking into HOME); stack carries a lot
 of content (gh, zsh, ssh, 1Password, Tailscale settings) with assumptions about the tools we use,
 which "does not seem to make sense for something installed as a package"; the sources are core and
@@ -656,7 +656,7 @@ priority; a clean install is `anfs src add rjayroach` and an install (a personal
 ppm stays the engine, as decided. Noted with it, not decided:
 - what anyone else could use goes to stack, not a personal `.anfs`;
 - open: the priority between a person's source and an organisation's when one must win (a
-  security setting on a joined device);
+  security setting on a joined host);
 - a person's packages never go in an organisation's `.anfs`; their person record does;
 - open: whether a personal `.anfs` is public or private;
 - with no "personal" tool beside it, `anfs package` alone could later replace the ppm name (not

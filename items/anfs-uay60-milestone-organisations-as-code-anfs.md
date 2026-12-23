@@ -18,7 +18,7 @@ now: its prerequisites come first.
 ## The goal
 
 Every organisation is defined by one repo, `<org>/.anfs`, the authoritative record that
-bootstraps it and declares its resources, people, devices and spaces; names under it are
+bootstraps it and declares its resources, people, hosts and spaces; names under it are
 delegated DNS-style to other repos; organisations reference each other's records and grant one
 another narrow access over the tailnet and the bus. Two use cases prove it end to end
 (anfs-rrwzu): a consultancy (Roteoh) working on a client's (LGAT's) bus, and a monitoring service
@@ -34,7 +34,7 @@ one organisation runs for others.
    written; a space moved on disk with notice (anfs-582d5).
 3. Delegation and references (anfs-pydub's use cases 1-7): the delegation table, what the tools
    check, references across organisations, policy a delegate cannot override.
-4. People and devices as records (anfs-vbp1v, anfs-ox8dn hrm, anfs-pz4sy's tiers), the IdP as the
+4. People and hosts as records (anfs-vbp1v, anfs-ox8dn hrm, anfs-pz4sy's tiers), the IdP as the
    source of identities at scale (anfs-g0fl, authentik).
 5. Automation as the organisation (anfs-bjxsp: one GitHub App per organisation; anfs-4tfzx: git as
    a core tool with forge plugins, https and the credential helper).

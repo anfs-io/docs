@@ -282,5 +282,5 @@ account design is wrong.
 
 - (claude-code) Re-scoped after anfs-u8krt (anfs-ip65w's research, recommendation 4, taken by the
   person): its leaf half (accounts per leaf, bcrypt leaf passwords, F8) is superseded by dvm's
-  device accounts on nkeys. What stays here: owner accounts, the shared `agents` account, TLS on
+  leaf accounts on nkeys. What stays here: owner accounts, the shared `agents` account, TLS on
   the leaf listener, and the tailnet's owner tags. Part of the milestone anfs-djez2.

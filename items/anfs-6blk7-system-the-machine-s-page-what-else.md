@@ -54,7 +54,7 @@ Surveyed on this Mac, 2026-12-23. "Read" is the command behind it; "to add" mean
 | Machines | the VMs running on this machine, their addresses | `pmm ls` | Already the Machines card; the same cut: what runs here |
 | Network | the tailnet addresses served from here (the ui, Grafana, a VM's ui) | `tsm serve ls` | Already in Open on your phone (the ui's own, the rest folded); a Network section would list all |
 | Agents | dispatch's pause, the hosts (herdr-core, tmux) and harnesses (claude ok; opencode, pi no adapter) | `agm status`, `agm host ls`, `agm harness ls` (agm's ui plugin has a page of them) | Whether agents can run here. A row and a link to agm's page, not a copy |
-| Device | this machine's record and its joins to a hub | `anfs device` (dvm; not installed here) | Identity: which device this is, to the hub. Empty until dvm is installed |
+| Host | this machine's record and its joins to a hub | `anfs device` (dvm; not installed here) | Identity: which host this is, to the hub. Empty until dvm is installed |
 | Footprint | what the toolkit put on this machine | to add: `anfs implode --dry-run` (its scan, nothing removed); today `implode` has only `--yes` and `--all` | Rare: a link, not a row |
 
 ## Proposed layout
@@ -72,7 +72,7 @@ Ordered sections; each a row of a table unless said.
 5. Software (rows): anfs's version and newer, sources dirty or unpushed.
 6. Open on your phone, Help (as now).
 7. The catalog: the kind cards and the sources matrix, moved below, or off to Catalog (links).
-8. Footprint, device (links).
+8. Footprint, host (links).
 
 ## Questions for the person
 

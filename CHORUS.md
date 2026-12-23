@@ -82,7 +82,7 @@ flowchart TB
   configured with another id refuses to record and `anfs bus status`'s link row fails. **Planned.**
 - **What belongs to it**: the hub and its JetStream domain; every leaf bound to it; the spaces
   whose events reach its `ANFS`; the owners' accounts on the hub and the shared `agents` account
-  (anfs-ceeb); its leads. A section belongs to **one chorus at a time**, as a device is in one
+  (anfs-ceeb); its leads. A section belongs to **one chorus at a time**, as a host is in one
   tailnet at a time.
 
 ### Several choruses on one tailnet (proposed)

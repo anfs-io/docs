@@ -13,9 +13,9 @@ generated: {by: claude-code, at: "2026-12-22T02:46:38+08:00"}
 
 **Decided:** the person, 2026-12-22: an organisation and the repo that defines it are one-to-one.
 Every GitHub organisation has one repo named `anfs` (`<org>/anfs`): the authoritative record to
-bootstrap the organisation and define it and all its resources (people, devices, spaces,
+bootstrap the organisation and define it and all its resources (people, hosts, spaces,
 packages, containers, images, blueprints...). A repo no longer stands for a person or an operator:
-with people and devices in it, it stands for the organisation. For anfs-io this means
+with people and hosts in it, it stands for the organisation. For anfs-io this means
 `anfs-io/dev-anfs` and `anfs-io/admin-anfs` merge into one repo, renamed `anfs-io/anfs`.
 
 ## Today
@@ -296,7 +296,7 @@ marketing team's repo is then a repository of the `marketing` space (`~/spaces/<
 every repo declaring spaces under its own name, needs the clash rule (a repo's name and a `.anfs`
 space's name never equal), checked at `anfs src add`, across repos owned by different people.
 
-The person, 2026-12-22, on "only `.anfs` declares spaces": then what of people and devices? It is
+The person, 2026-12-22, on "only `.anfs` declares spaces": then what of people and hosts? It is
 fine for a small organisation, but at 10,000 people nothing can be delegated: a 400-person
 marketing team does everything through `.anfs` instead of its own repo with its own spaces.
 Perhaps the reverse (`.anfs` declares no spaces, every other repo does)? Not settled: to keep
@@ -314,9 +314,9 @@ a delegate is authoritative inside its subtree and nowhere else.
 - No clash is possible: a repo can declare only under names delegated to it, and the tools check
   it. "Only `.anfs` declares spaces" and "`.anfs` declares none" are the two ends of this.
 - Resources need none of it: their addresses already carry the repo (`<org>/<repo>/<name>`).
-- People and devices: identities are organisation-wide (one person in two teams must be one
+- People and hosts: identities are organisation-wide (one person in two teams must be one
   record), so a delegated team holds its members and seats, not separate identities. At thousands
-  of people the source of identities is the IdP (authentik, Google Workspace) and the device
+  of people the source of identities is the IdP (authentik, Google Workspace) and the host
   manager, not files in git; the records in a repo then name and reference them.
 
 **Decided:** the person, 2026-12-22: delegation by name is the model (DNS-style, above): `.anfs`
@@ -332,7 +332,7 @@ Use cases to test it (the person and Claude, 2026-12-22):
    repo, or the reverse); outsiders' seats (anfs-pz4sy's tiers); at the engagement's end the
    delegation is removed, or the repo transferred to the client and the delegation follows it.
 4. Roteoh, a consultancy inside its clients' organisations (stretch, the person's own case): one
-   person and one laptop in several organisations; a device is the person's (their own `.anfs`),
+   person and one laptop in several organisations; a host is the person's (their own `.anfs`),
    and each organisation references it rather than owning a copy.
 5. RWS and its tenants, LGAT first (stretch): resources owned by one organisation (RWS's hosts)
    run another's workloads (LGAT's); a reference across organisations, not a delegated name.

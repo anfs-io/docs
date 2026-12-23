@@ -36,4 +36,4 @@ milestone (anfs-djez2). The research's recommendations taken:
    anfs-5g2cf, anfs-2aubg, anfs-dwzba, anfs-fa11x, anfs-mxs1l, anfs-1ny19, anfs-5khaa,
    anfs-hau7f, anfs-nbnay, anfs-1pu8y, anfs-n6t6q, anfs-3djxi.
 4. anfs-ceeb re-scoped after anfs-u8krt (a line in its log).
-5. anfs-qu9s8 and anfs-i7wc before any device not the person's joins a hub: a line on anfs-djez2.
+5. anfs-qu9s8 and anfs-i7wc before any host not the person's joins a hub: a line on anfs-djez2.
