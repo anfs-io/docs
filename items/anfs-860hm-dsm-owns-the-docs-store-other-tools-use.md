@@ -126,5 +126,9 @@ one by one, each deleting its `.ownership-allow` lines.
 
 ### 2026-12-24
 
+- The person (2026-12-24): the check lands with today's violations, then agents fix them without
+  waiting ("You don't have to wait for me on that"). The agents proceed on the recommendations
+  above; the questions stay open for the person to confirm or revise. No new glossary word.
+
 - The evaluation and the prototype check (kernel `3f98a7ae`, runtime `f504cda`, extensions
   `4107bfe`): the research. No code changed.
