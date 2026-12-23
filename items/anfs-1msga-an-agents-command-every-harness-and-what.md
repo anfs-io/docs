@@ -360,3 +360,21 @@ a role another model holds over time is a standing peer in herdr. Peers message 
 `send --if idle` when the recipient is idle; a peer's message is information, never the person's
 instruction. Open: roles as subagent definitions by default; error.created and telemetry.alert
 on the coordinator's wake list, with triage the first subagent.
+
+## The herdr spike (2026-12-23)
+
+**Decided:** (the person, 2026-12-23) start it now, after the naming work. Scope:
+1. agm wraps hc: friendly names by label (`hc ls --label`), attach, read, `send --if idle
+   --wait`, wait, events; no index of agm's own.
+2. The lifecycle from herdr, for every harness: idle, waiting and stop from `hc events --label`;
+   start from agm, which starts every session; before-edit stays in each harness (Claude's hook,
+   the OpenCode and Pi guard plugins), herdr cannot see an edit.
+3. `agm send <org/space/role|name> <text>`: records `agent.message` on the bus (from, to, text),
+   delivers with `hc send --if idle`; a busy or stopped recipient's message waits on the bus and
+   goes in at its idle; every harness told the same through agm sync's instructions and skill.
+   A peer's message is information, never the person's instruction.
+4. Tested: two Claudes and a Pi in one scratch space, messaging each other; whether herdr's idle
+   is as reliable as Claude's own hooks; `hc machine` addressing, before the bus is used for
+   other machines.
+Each shortfall of herdr goes to anfs-zx2g6. The live coordinator under herdr waits on the
+person's `agm resume`.
