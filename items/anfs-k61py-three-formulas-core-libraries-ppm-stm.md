@@ -143,7 +143,7 @@ come after.
 
 ## Tasks
 
-- [ ] 0. The coordinator's hooks (agm's, chorus's, wsm's) pass on any internal error and deny only on a guard's decision.
+- [x] 0. The coordinator's hooks (agm's, chorus's, wsm's) pass on any internal error and deny only on a guard's decision.
 - [ ] 1. Core names nothing above it (the kinds register, stacks.sh); ppm copes with mise absent; anfsd's service PATH is a fixed one plus what packages declare, as a setting.
 - [ ] 2. Each package's layer marked (core, anfs, common, anfs extensions, fleet extensions); a lint checks a package's layer against what it depends on. Repos do not move.
 - [ ] 3. iso, cim, pim, pmm-installers, mise to common; git's and ssh's config marked the person's; herdr in the anfs layer.
@@ -151,3 +151,12 @@ come after.
 - [ ] 5. The fleet tool as a package: `fleet join` adopts this machine's machine.yml into a `.fleet` repo.
 - [ ] 6. The ui and telemetry optional packages, bringing pcm and podman.
 - [ ] 7. Tested from the branch: a temp HOME on the Mac, a fresh Debian VM (pmm) through each rung of the ladder; then merged, and the person's end-to-end test.
+
+## Log
+
+- Task 0 built (claude-code, 2026-12-23) on branch k61py, not merged, not pushed: extensions cd0b7a8
+  (claude 0.6.1, chorus 0.37.4; its own commit, mergeable ahead alone). Each hook's EXIT trap turns
+  any status but its chosen one into 0 (wsm's listen keeps wsm wait's 2); agm's and chorus's
+  pre-edit deny only on deny/block with the runner's exit 1 and its whole JSON object. Bats:
+  claude/tests/failsafe.bats (9), chorus/tests/failsafe.bats (4), hook.bats's listen test; hook.bats's
+  four `silent_everywhere` tests fail on main too ("mcp" in the session dir), not this change.
