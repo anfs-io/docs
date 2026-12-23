@@ -157,3 +157,45 @@ sidebar, each page's parts as the page moves to its plugin), the phone's bottom 
   - (3) Homebrew's Ruby is installed by `ppm install anfs/ui` itself (brew: [ruby]).
   - (4) tsm has no policy yet (anfs-qu9s8). Until it has one, the writers are ANFS_UI_WRITERS,
     empty by default.
+- Switch-over run on this Mac (claude-code, the person's go, 2026-12-24). Saved state, plan and
+  outputs in ~/work/0ha10-state/.
+  1. State saved (before-*.txt). Before: the ui container answered 500 on every page
+     (Errno::ENOENT /plugins/anfs/chorus/views, since chorus's removal), so the tailnet's /admin
+     answered 500 too; fleet-ui on 9393 answered 200.
+  2. `pcm down ui`: 9292 refused. The container is not created, and no stack holds it: the ui
+     stack (the container way, on hold) is not installed, chorus's stack is gone.
+  3. Sources: kernel's main already has the merge (15befe8a..3ce358c4); not pulled.
+  4. `ppm install -n anfs/ui` (plan-ppm-install-ui.txt): links ~/.config/anfs-ui/anfs-ui.env and
+     ~/.local/bin/anfs-ui, a launchd agent io.anfs.ui on Homebrew's Ruby at 127.0.0.1:9292, its
+     gems in ~/.local/share/anfs-ui/bundle. The plan does not say `brew: ruby`, though the install
+     brewed it. `ppm install anfs/ui`: 0.51.0 → 0.52.0-dev.1, Homebrew's ruby 4.0.10 installed,
+     held by the person's install (by: manual). /admin and each collection's Overview answer 200;
+     the sidebar has Agents, Fleet (Overview, Nodes) and Core. Screenshot:
+     ~/work/0ha10-shots/live/admin-desk.png (Playwright's headless shell).
+  5. Tailnet: /admin answered 403 (the Host guard: the container's ANFS_UI_HOSTS was in pcm's
+     local.env). `anfs ui config set ANFS_UI_HOSTS=roberts-macbook-pro.beardie-kardashev.ts.net`,
+     `anfs ui restart`: https://roberts-macbook-pro.beardie-kardashev.ts.net/admin answers 200
+     through the existing serve, unchanged. ANFS_UI_WRITERS is empty (the default): no writes
+     from the tailnet.
+  6. `stm remove -y fleet-ui`: the fleet-ui container and package gone, everything else kept
+     (still asked for by system and bus). Nothing listens on 9393; glitchtip, postgres, telemetry
+     and valkey still run.
+  7. `anfs ui status` exit 0, answering; `ppm check` 238 paths ok; `anfs bus status` ok (the
+     pause stays; post-merge core's failure is the 2026-12-15 one).
+- Found, in the native app (not fixed: no commits in the repos):
+  - launchd gives the service no LANG, so Ruby's default external encoding is US-ASCII: at start
+    EventLog#load raises Encoding::InvalidByteSequenceError, and the packages read fails the same
+    way, so Core's Packages page shows 0 and its skeleton. The fix: `export LANG="${LANG:-en_US.UTF-8}"`
+    (or RUBYOPT=-EUTF-8) in anfs-ui's __serve, or LANG in the unit's environment.
+  - `ppm install -n` leaves the package's declared brew formulas out of its plan.
+  - The container's other settings are not carried over: ANFS_UI_OTLP_ENDPOINT (now
+    127.0.0.1:4318, not host.containers.internal), ANFS_UI_SENTRY_DSN, ANFS_UI_GRAFANA_URL and
+    ANFS_UI_GLITCHTIP_URL are unset in anfs-ui.local.env.
+  - anfs/pcm's holders still list dep:anfs/ui (the container package's old depends).
+- **Needs the person:**
+  - (5) The LANG fix above, in kernel's anfs-ui, then `anfs ui restart`.
+  - (6) Telemetry's settings for the native app, if wanted: `anfs ui config set
+    ANFS_UI_OTLP_ENDPOINT=http://127.0.0.1:4318 ANFS_UI_GRAFANA_URL=... ANFS_UI_GLITCHTIP_URL=...`
+    and the DSN, from ~/.config/pcm/containers/ui/local.env.
+  - (7) The tailnet's writers, with tsm's policy (tomorrow, the person's plan). The tailnet's
+    :9393 refuses connections now: no serve to take away there.
