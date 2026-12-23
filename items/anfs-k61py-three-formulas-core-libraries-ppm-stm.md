@@ -268,6 +268,74 @@ return. Nothing merges into a main except task 0; nothing is pushed.
   the tools (dsm/ui's tests hold them). Known: TelemetryRequestLogTest fails now and then with
   another test's log record first, on k61py too; the layering ratchet fails on k61py (141 hits)
   and on k61py-ui (138: the vendored copies skipped, three debts paid, none new).
+- Task 7, first part (claude-code, 2026-12-23): the cutover tested from the branches on fresh
+  machines, not merged, not pushed. Heads after the fixes: kernel 9971e36, extensions 79ec002,
+  anfs/anfs 9815352 (unchanged), homebrew-tap e634e90, sdk k61py 93c042a (made from k61py-ui);
+  k61py-ui folded into k61py by fast-forward in kernel (0d663ba) and extensions (5e5e3cf), its
+  worktrees and branches removed, sdk's worktree now `~/work/k61py-sdk`. Two pmm VMs from
+  anfs/debian-13 (arm64, Debian 13.8, Homebrew 7.0.22; destroyed after), the tap copy's formulas on
+  a `git archive` of kernel k61py, the sources clones of the three branches (`--sources`).
+  - Rung 1, broke and fixed: (1) `install.sh --tap` stopped at Homebrew 7's "Refusing to load
+    formula anfs-io/tap/anfs-core from untrusted tap" (only the formula named is trusted):
+    install.sh and ppm's brew upgrade trust the tap first (kernel 8415fd1; install-brew.bats 5/5,
+    anfs-upgrade.bats 11/11). (2) `brew audit --strict`: `pkgshare` for anfs's setup file (tap
+    7704d6e; formulas.bats 3/3, brew style clean). Then all yes: brew has anfs and anfs-core and no
+    mise, `brew test` and `brew audit --strict` pass, `brew doctor` clean, anfs/ppm/stm 0.51.0,
+    anfs/system and anfs/herdr (hc 0.1.23) installed by setup; a space (`wsm new`, a docs
+    repository), `dsm new item` twice, `dsm lint` clean; `stm install anfs/agents`, `anfs bus status`
+    all ok but session watch (the pinned anfsd v0.50.0 predates it: a release's pin, not the
+    branch); `ppm install anfs/opencode` brought anfs/mise (brew mise); `agm session new opencode`
+    (no key, Big Pickle), `agm send` delivered at idle and it answered "hello world", `agm session
+    stop -y` ended its serve; `ppm validate` 69 ok, 11 warnings (the known ones), no fail.
+  - Core alone (a fresh VM, `brew install anfs-io/tap/anfs-core`, `anfs setup`): brew has anfs-core,
+    jq, yq only; the base packages, no anfs/system, no wsm/dsm/agm/hc; `ppm install anfs/pcm`
+    (podman, varlock) and `pcm up valkey` ran healthy, `pcm down` stopped it.
+  - Upgrade: the tap's main formula (one `anfs`, 1336444, depends on mise) on a tarball of kernel
+    main as 0.50.0, installed by main's install.sh, with a space, an item, anfs/agm and an
+    organisation priority; then the tap copy and `brew upgrade anfs-io/tap/anfs`: refused the same
+    way (untrusted anfs-core) until `brew trust anfs-io/tap` (the tap's README says so now, e634e90);
+    then anfs-core 0.51.0 linked over the old keg's bin/anfs, bin/stm, lib/anfs (link_overwrite), the
+    0.50.0 keg cleaned up, `brew doctor` clean. Sources to k61py, `anfs setup` again (added
+    anfs/herdr), `ppm upgrade` (node, psm, wsm): every package, stack, space, item, organisation
+    setting, source and skill before is there after; mise stays brewed.
+  - Fleet (in the VM, a bare repo): `ppm install anfs/fleet`, `fleet join demo --origin ...
+    --commit`: machine.yml (none before: anfs setup writes none) written into nodes/deb and linked
+    back; `anfs organization set` wrote through the link; `fleet show`, `fleet node list` right.
+    Fixed: `join -n` said it would move a machine.yml that was not there (kernel 8f5ccc3, fleet
+    0.1.0-dev.2; fleet.bats 16/16).
+  - The uis (second VM): `stm install ui` stopped at "unknown key 'containers'": stm learns a kind
+    from the packages a stack names, and pcm came only as anfs/ui's dependency; fixed by naming
+    anfs/pcm in the ui, fleet-ui and telemetry stacks (kernel 9971e36, extensions 79ec002;
+    system.bats 12/12). pcm refused fleet-ui: its container.yml's description had an unquoted ": "
+    (no YAML map); quoted (fleet-ui 0.1.1). `stm install telemetry` was refused for its `stacks:
+    [anfs/system]` (kernel's, a higher-priority source: stm allows a stack's own source or a lower
+    one; chorus's and cim-lab's stacks fail the same way on main and on this Mac): telemetry 0.1.1
+    depends on no stack. Then: anfs's ui on :9292, 12 pages 200 (/admin, items, agents, events,
+    harnesses, skills, packages, stacks, sources, spaces, containers, /anfs, /help) with the tools'
+    data through RPC; Containers shown with pcm, Images and Machines 404 and out of the rail until
+    `ppm install anfs/pmm`, then shown after `pcm down ui && pcm up ui` (not before: plugins are
+    mounted at the container's start). The fleet's ui on :9393: /, /nodes, /nodes/deb 200, Home the
+    fleet and this node, the rail Containers, Images, Machines, Packages, Sources, Telemetry.
+    `ANFS_UI_FLEET_URL` in the ui's local.env: /admin/system 302 to the fleet's ui. Telemetry:
+    Grafana, the collector, Tempo, VictoriaLogs and VictoriaMetrics, GlitchTip on postgres and
+    valkey all up; the ui's OTLP endpoint and `pcm bind glitchtip` DSN set as the README says: its
+    request log in VictoriaLogs (`service.name:"anfs-ui"`), GlitchTip 200.
+  - Found, not fixed (the ui toolkit's, sdk ui-kit's ReadCache): after `fleet leave` the fleet's ui
+    still showed the fleet past 40 s: a revalidation that fails (fleet show's exit 1, "in no
+    fleet") is never stored, so the last good read is served up to STALE_TTL (10 minutes). A tool's
+    answer that is an error should replace the stale value; only an unreachable API should keep it.
+  - This Mac in a temp HOME (env -i; the branch clones as `--sources`; stubs for brew, read-only,
+    launchctl, systemctl and sudo, which refuse and log; no mise on PATH): `anfs setup --base`, `stm
+    install anfs/system` (no brew change needed), a space and its docs repository, `dsm new item`,
+    `dsm lint` clean, `ppm validate` 69 ok/11 warn, `ppm install anfs/fleet` and `fleet join` with
+    `anfs organization set` through the link, `fleet leave -n`. With mise absent `ppm install
+    anfs/python` installed the package and said which tools it did not install and how. The stub
+    caught `launchctl bootstrap gui/501 .../io.anfs.rpc.plist`: a temp HOME on a Mac shares the
+    person's launchd domain, so an unstubbed test install would have replaced the live io.anfs.rpc
+    label. herdr, the bus, agm and the uis not run on the Mac (they would start services there).
+  - Not run: the ui rungs on the Mac (they share its podman and the live containers' names), the
+    Sentry DSN's errors reaching GlitchTip (no error raised), `brew test`/`audit` on macOS (needs a
+    tap on this Mac's Homebrew).
 
 ## The uis and the bus (2026-12-23)
 
@@ -372,3 +440,113 @@ them pushed or copied first. On a machine with core and pcm (podman, varlock) fr
   `podman run --rm -v "$PWD":/app:ro -v "$PWD/../..":/core:ro -e ANFS_UI_DOCS_DIR=/core/docs
   localhost/anfs-ui:dev bundle exec rake`; in `containers/fleet-ui` the same without the docs;
   a plugin's: `bin/plugin-test <plugin dir>` from either; the toolkit's: sdk `ui-kit/bin/test`.
+
+## Choices in task 7's first part (Claude's choices, not confirmed by the person, 2026-12-23)
+
+1. "The old released formula": none was ever released (the tap's v0.51.0 has a zero sha256), so the
+   upgrade started from the tap's main (1336444, the pre-split formula with the held stm commit) on
+   a tarball of kernel main as 0.50.0, installed by main's install.sh.
+2. install.sh and ppm's upgrade trust the whole tap (`brew trust anfs-io/tap`), as ppm already does
+   for a package's tap-qualified formula; the pre-split upgrade is documented, not automated (the
+   old ppm cannot be changed).
+3. The container stacks name anfs/pcm rather than stm learning kinds through dependencies; the
+   telemetry stack drops its anfs/system dependency rather than stm's source-priority rule
+   changing. chorus's and cim-lab's stacks (the same failure, on main) left as they are.
+4. fleet-ui's container.yml and the stacks bumped (fleet-ui 0.1.1, ui 0.2.1, fleet-ui stack 0.1.1,
+   telemetry 0.1.1); fleet 0.1.0-dev.2.
+5. On the Mac, setup ran `--base` then `stm install anfs/system` (no herdr: its vendor installer and
+   hc may start launchd jobs in the person's domain).
+6. The ReadCache's stale read after a failed revalidation is recorded, not fixed: it is the ui
+   toolkit's design (sdk), and the fix's line (a tool's error against an unreachable API) is the
+   ui's owner's to draw.
+
+## The Mac's cutover runbook
+
+What the merge changes on this Mac, in order, each step with its check and the way back. The
+person runs it; nothing of it has been run. This Mac runs anfs from the kernel source
+(`~/.local/bin/{anfs,ppm,stm}` link to `~/.local/share/anfs/sources/anfs/kernel/distro/bin`,
+ANFS_LIB its distro/lib/anfs): it has no anfs formula, so there is no formula swap here, and
+anfs-io/tap is not tapped. anfsd is a source build (ANFSD_BIN in anfsd.local.env), which a
+reinstall keeps. The coordinator's hooks do not change on the branch (claude 0.6.3 and chorus
+0.37.4 change package.yml only), and fail open since task 0. Mains before (the way back): kernel
+0788baa, extensions cd0b7a8, anfs/anfs 34df1c6, sdk 4ddeab8, homebrew-tap 1336444; every k61py
+fast-forwards its main.
+
+0. Record what is there. `ppm list > ~/k61py-before.ppm; stm list > ~/k61py-before.stm; pcm ps >
+   ~/k61py-before.pcm; plutil -extract EnvironmentVariables.PATH raw
+   ~/Library/LaunchAgents/io.anfs.anfsd.plist > ~/k61py-before.path; tailscale serve status >
+   ~/k61py-before.serve`. Check: the five files are there; `anfs bus status` all ok. Back: nothing.
+1. Merge: `git -C <repo> merge --ff-only k61py` in `~/.local/share/anfs/sources/anfs/{kernel,
+   extensions,anfs}`, `~/spaces/anfs/sdk` and `~/spaces/anfs/homebrew-tap` (the guard: a skip, or
+   the person's own shell). At once: anfs, ppm and stm are the branch's (their links point into
+   kernel); the ui container's /app changes on disk (the running Puma keeps the old code until step
+   8); four links dangle: `~/.config/sh/00-env/mise.sh` and `20-tools/mise.sh` (ppm's, now
+   anfs/mise's), `~/.config/mise/conf.d/node.toml` and `~/.config/sh/20-tools/node.sh` (anfs/node is
+   Homebrew's node now); `~/.config/sh/20-tools/git.sh` loses the person's aliases (now
+   anfs/rjayroach-git's). A new shell has no mise activation until step 3; the coordinator's running
+   session is not affected. Check: `git -C <repo> log -1 --oneline` is each k61py head; `anfs
+   --version` 0.51.0-dev.7; `find -L ~/.config -maxdepth 4 -type l` lists those four. Back: `git -C
+   <repo> reset --keep <main before>` in each, then `ppm upgrade`.
+2. The kinds: `anfs catalog kinds` (core's kinds file names packages and stacks only; pcm, pmm, psm,
+   wsm and iso declare theirs). Check: `stm show ui` reads (no "unknown key"); `anfs -h` lists the
+   tools as before. Back: the same command after step 1's way back.
+3. mise: `ppm install anfs/mise` (Homebrew's mise is installed: no brew change). Check: in a new
+   zsh, `mise --version`, `command -v claude pi opencode` resolve; no mise link dangles. Back: `ppm
+   remove anfs/mise`.
+4. The changed packages: `ppm upgrade -y`. Re-stows the installed ones whose version moved: ppm,
+   psm, wsm, iso, node (Homebrew's node, mise's node.toml gone), pcm and pmm (their ui plugins),
+   1password, claude 0.6.3, chorus, fnox, git 0.5.0, go, opencode, pi, ruby, rust, ssh 0.3.4, herdr
+   0.7.0 and dev 0.7.0, whose bats is Homebrew's: `brew install bats-core`, the one Homebrew
+   change (mise's npm:bats goes with node.toml). Check: `ppm list` against ~/k61py-before.ppm, each
+   at its k61py version; `ppm validate`: no fail (11 warnings); `command -v bats` is
+   /opt/homebrew/bin/bats; `find -L ~/.config ~/.local/bin -maxdepth 4 -type l` lists nothing. Back:
+   step 1's way back, `ppm upgrade`, `brew uninstall bats-core`.
+5. The person's git: `ppm install anfs/rjayroach-git` (gacp, gmv, gpl, git-status, git-reorg,
+   gh-create-repos; nvim's gitsigns and fugitive). Check: a new shell's `type gacp`; nvim's
+   :Gitsigns. Back: `ppm remove anfs/rjayroach-git`.
+6. The new packages: `ppm install anfs/fleet anfs/ui anfs/telemetry` (the fleet tool, joined to
+   nothing; the two others claim what runs: pcm, anfsd, the containers unchanged). `stm install
+   telemetry` would record the stack over the running telemetry and glitchtip, but what pcm does to
+   a running container there was not tested: leave it, or run it and check `pcm ps`. Check: `fleet
+   show` says no fleet; `pcm ps` against ~/k61py-before.pcm unchanged. Back: `ppm
+   remove anfs/fleet anfs/ui anfs/telemetry`; `stm remove telemetry` would stop the containers:
+   use `ppm remove` only.
+7. anfsd's PATH (restarts anfsd: the bus's shipper and session watch pause; the coordinator's
+   session runs on). `anfs config list` now has ANFS_SERVICE_PATH (empty: the fixed PATH, the
+   package bin, ~/.local/bin, core's distro/bin, /opt/homebrew/bin and sbin, /usr/local/bin,
+   /usr/bin, /bin, /usr/sbin, /sbin, plus what packages declare: ~/.local/share/mise/shims for
+   claude, pi and opencode). Today's captured PATH has more, which anfsd's runs lose: ~/.avm/bin,
+   solana's, ~/.cargo/bin, ~/.local/share/gems/bin, ~/.local/share/go/bin, Ghostty's, mise's install
+   dirs (the shims cover them) and a Claude rm-guard dir. If a dispatch rule needs one: `anfs config
+   set ANFS_SERVICE_PATH=<the list>`. Then `ppm install -r anfs/anfsd` (rewrites and reloads
+   io.anfs.anfsd; anfsd keeps serving the RPC on 127.0.0.1:47100, so io.anfs.rpc stays out: never
+   `ppm install -r anfs/anfs` alone while anfsd runs, which would load io.anfs.rpc on the same
+   port). Check: the plist's PATH is the new one; `anfs bus status` all ok, session watch ok; an
+   `agm send` to the coordinator arrives. Back: `anfs config set ANFS_SERVICE_PATH="$(cat
+   ~/k61py-before.path)"`, `ppm install -r anfs/anfsd`.
+8. The anfs ui, replaced (its code is the branch's since step 1; pcm's and pmm's pages are their
+   packages' plugins since step 4): add `ANFS_UI_FLEET_URL=https://roberts-macbook-pro.beardie-kardashev.ts.net:9393`
+   to `~/.config/pcm/containers/ui/local.env` (after step 10, or /admin/system leads nowhere), then
+   `pcm down ui && pcm up ui`. Check: http://127.0.0.1:9292/admin 200; the rail has Containers,
+   Images, Machines and Toolkit (System gone: /admin/system 302 to the fleet's ui, Telemetry at
+   /admin/telemetry, the old address redirected); a `/<org>/items/<id>` link opens; `pcm logs ui`
+   clean; Grafana's Explore shows `service.name:"anfs-ui"` again. Back: step 1's way back, then
+   `pcm down ui && pcm up ui`.
+9. The fleet's ui, new: `stm install fleet-ui` (anfs/pcm, anfs/fleet-ui, the container on
+   127.0.0.1:9393; builds localhost/anfs-fleet-ui:dev the first time), then
+   `ANFS_FLEET_UI_HOSTS=roberts-macbook-pro.beardie-kardashev.ts.net` in
+   `~/.config/pcm/containers/fleet-ui/local.env` and `pcm down fleet-ui && pcm up fleet-ui`. Check:
+   http://127.0.0.1:9393/ 200 (Home says how to join), /nodes 200, Open on your phone there. Back:
+   `stm remove fleet-ui`.
+10. The tailnet (the person's lines): `tailscale serve --bg --https=9393 http://127.0.0.1:9393` for
+    the fleet's ui; `/` (9292), `/grafana` (8080) and :8443 (19292) stay as they are. Check:
+    `tailscale serve status` against ~/k61py-before.serve has :9393 more; the phone opens both.
+    Back: `tailscale serve --https=9393 off`.
+11. The fleet, when rjayroach/.fleet exists (a repo the person makes; not part of the merge):
+    `fleet join rjayroach` (or `--origin <url>`), `--commit`. Check: `ls -l
+    ~/.config/anfs/machine.yml` a link into `~/.local/share/fleet/rjayroach/nodes/<node>`; `anfs
+    organization list` as before; `fleet show`, `fleet node list`; the fleet's ui's Home shows it
+    (within 15 s, or after a restart if it was open before: the stale read above). Back: `fleet
+    leave`.
+12. Last checks: `anfs bus status`; `agm session ls`; `wsm list`; `dsm lint` in ~/spaces/anfs/docs;
+    a new terminal has mise, claude and the git aliases; agm's and chorus's pre-edit hooks exit 0.
