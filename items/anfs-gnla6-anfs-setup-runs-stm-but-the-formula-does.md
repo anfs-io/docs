@@ -30,3 +30,8 @@ release: the formula installs stm with core, or setup installs it first.
 Fixed: homebrew-tap 1336444, the anfs formula installs stm (with core, as anfs-k61py decided: core
 is the libraries, ppm and stm). The tap's separate stm formula (branch x11ls-stm) is redundant and
 is not to be merged.
+
+2026-12-23: kernel, extensions, anfs/anfs, runtime, events, sdk and docs pushed; the tap's
+1336444 held back: the formula's url is still the v0.51.0 tag, which has no distro/bin/stm, so
+pushing it would break `brew install anfs` until a release ships stm. Push it with that release
+(its url and sha256 bumped by vrm).
