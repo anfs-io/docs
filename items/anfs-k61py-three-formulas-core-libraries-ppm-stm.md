@@ -156,9 +156,9 @@ return. Nothing merges into a main except task 0; nothing is pushed.
 ## Tasks
 
 - [x] 0. The coordinator's hooks (agm's, chorus's, wsm's) pass on any internal error and deny only on a guard's decision.
-- [ ] 1. Core names nothing above it (the kinds register, stacks.sh); ppm copes with mise absent; anfsd's service PATH is a fixed one plus what packages declare, as a setting.
-- [ ] 2. Each package's layer marked (core, anfs, common, anfs extensions, fleet extensions); a lint checks a package's layer against what it depends on. Repos do not move.
-- [ ] 3. iso, cim, pim, pmm-installers, mise to common; git's and ssh's config marked the person's; herdr in the anfs layer.
+- [x] 1. Core names nothing above it (the kinds register, stacks.sh); ppm copes with mise absent; anfsd's service PATH is a fixed one plus what packages declare, as a setting.
+- [x] 2. Each package's layer marked (core, anfs, common, anfs extensions, fleet extensions); a lint checks a package's layer against what it depends on. Repos do not move.
+- [x] 3. iso, cim, pim, pmm-installers, mise to common; git's and ssh's config marked the person's; herdr in the anfs layer.
 - [ ] 4. The formulas: anfs-core (the libraries, ppm, stm) and anfs (core and the anfs tools; depends on git and herdr), from one release.
 - [ ] 5. The fleet tool as a package: `fleet join` adopts this machine's machine.yml into a `.fleet` repo.
 - [ ] 6. The ui (the person, 2026-12-23, widened): a common ui gem beside the bus's SDK; the anfs ui refactored onto it, the fleet's pages (the System page) moved out; the fleet app on the same gem; both show a common tool's pages (pcm, pmm...) only when it is installed (plugins shipped by those packages); both optional packages bringing pcm and podman, telemetry its own package. Branch k61py-ui.
@@ -175,6 +175,24 @@ return. Nothing merges into a main except task 0; nothing is pushed.
 - Task 0 merged into extensions main alone (the person, 2026-12-23): `k61py-hooks` cd0b7a8,
   `git merge --ff-only` (exit 0), main = cd0b7a8, not pushed; `k61py` rebased on it. The live hooks
   (links into the clone) now fail open; checked: chorus's and agm's pre-edit exit 0 here.
+- Tasks 1-3 built (claude-code, 2026-12-23) on branch `k61py`, not merged, not pushed, not
+  installed: kernel 5c09286, 5b87cbf, ea08222, e9f78ca; extensions 6d07da2, 43abbe9; anfs/anfs
+  546af14, 9815352. Task 1: core's kinds file names packages and stacks only; pcm, pmm, psm, wsm
+  and iso declare theirs in meta.kinds (order:, stack: for stm's claims, status verbs, supported
+  check, have list); stacks.sh and ANFS_TOOLS come from the declarations. anfs_service_path is a
+  fixed PATH (setting ANFS_SERVICE_PATH) plus installed packages' meta.service_path (claude, pi,
+  opencode, firstmate: mise's shims). mise left core: new common package anfs/mise (extensions,
+  replaces anfs/ppm's mise.sh files), `depends: mise` on the 14 packages with a mise toml, ppm
+  without mise names what it skipped and how; anfs/node is Homebrew's node, bats moved to
+  anfs/anfs's dev (brew bats-core). Tasks 2-3: `meta: {layer: ...}` on every package of the three
+  repos; `ppm validate [pkg...]` (lib/ppm/validate.sh) checks the layer against the dependencies.
+  Today: 3 fails, all on the person's ssh/git (1password, cim, pikvm depend on ssh; firstmate on
+  git), and warns for the harnesses (they depend only on mise, no anfs tool). Not marked: the ui
+  and telemetry (containers, no package.yml: their layer needs a key, x-pcm's, or task 6's ui
+  gem). Bats: validate.bats 6, service-path.bats 6, stacks.bats 47, rpc.bats 44, config.bats 21,
+  socket/registry/settings fail only as on main; the layering ratchet adds nothing (mise ignored:
+  ppm's backend). A test of mine once wrote the real ~/.local/state/anfs/kinds/declared (rebuilt
+  by `anfs catalog kinds` at once; seed_kinds now refuses outside the test's temp dir).
 - Task 5 built (claude-code, 2026-12-23) on kernel branch `k61py-fleet` (from `k61py`, rebased on
   its 5c09286), worktree `~/work/k61py-fleet-kernel`, b42960f; not merged, not pushed, not
   installed. New package `packages/fleet` (fleet 0.1.0-dev.1): `fleet join <owner>[/<node>]
