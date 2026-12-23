@@ -58,3 +58,54 @@ the glossary's word is true.
 1. The same rule for the other things a parent names in a sub-space (stores:, a rule's job
    repos, links), or the guard alone in this item (Claude's recommendation: the guard here, an
    audit of the others written on this item for the next)?
+2. approvals: is a policy in `lib/anfs/policies`, but anfsd reads each space's own `approvals:`
+   (no cascade): a looser one than a space above is an error in `wsm validate`, not held to by
+   anfsd. Build the cascade in anfsd (runtime: the stricter step stands, a subspace that states
+   nothing inherits), as a new item (Claude's recommendation)?
+3. The builders' cascade (GLOSSARY.md) says "the later winning": for a policy the stricter wins.
+   Change it to "the later winning, but a policy, which a later layer only tightens" (the
+   domain-modeling skill, yours to settle)?
+
+## Log
+
+2026-12-24 (Claude): built on branch `r43pk`, not merged or pushed: kernel `~/work/r43pk-kernel`
+(733552de, 35c39393, ad128c2e, 992b8488, 56a07d21, on main 853a8fcc), anfs/anfs
+`~/work/r43pk-anfs` (5a3ac8d), the docs store `~/work/r43pk-docs` (501a7f5).
+- Delegation: a guard's `except` names the stating space's own repositories (a bare name, or its
+  own id). An id of another space's repository is left out of the guard (the rest of it stands, so
+  the repository is guarded by its own space's cascade) and said: `agm guard show` (errors, naming
+  the subspace whose space.yml states it, "wsm migrate"), `agm guard ls`, `agm check` (invalid),
+  `wsm validate` (an error). `wsm migrate` moves each such id into the space it names, by its
+  name (`_mg_delegate`: keys created as needed, a `guard: <level>` made `{level, except}`), `-n`
+  the diffs, `--commit` each source; a `role: reference` goes into the space's own except now.
+- Policies tighten only: `lib/anfs/policies` is the one place (`<path> <values, loosest first>
+  <by>`): the guard's level (off warn block, agm) and approvals' merge, install, push (auto
+  person, by none yet). layers.sh has the `tighten` rule (`anfs_layers_policies`, `--default`,
+  `--override`, `ANFS_LAYERS_LOOSE`). A subspace's looser level is not applied: the stricter
+  stands, `agm guard show` (Loosened) and `wsm validate` (a warning) name the layer that tried.
+  The machine's overrides (hooks.override.yml, AGM_HOOKS=off, AGM_HOOKS_OFF, AGM_GUARD_LEVEL) loosen
+  and `agm guard show` says so (Override: the person's escape). tsm's checks have no key in a
+  space.yml today; the update policy (machine.yml's `updates:`, anfs-c1d9b) has no space layer:
+  neither is in the file, which says so.
+- Live: anfs/anfs's branch drops `anfs/marketing/ans` from the anfs space's except and gives
+  anfs/marketing `agents.hooks.before-edit.guard: {except: [ans]}`. Merge it with the kernel's: the
+  new kernel with today's anfs space.yml blocks ans (the id left out) and `wsm validate anfs` errs.
+- The words: 19 lines in the kernel (AGENTS.md, READMEs, FORMAT.md, wsm's comments and schema, a
+  skill, the ui's invalid message), the overview's spaces section (root space, parent space,
+  subspace, inherit, delegate, setting, policy, the person's example), 24 lines in 10 open items
+  and units; `dsm lint --info` 44 findings to 20, the 20 left in history (dated sections, Log,
+  Built, Decided, g85i's review, wsm-spaces' decisions). The ui's code and tests keep theirs.
+- Tests: agm guard.bats (3 new: a subspace's off, warn and before-edit: off under block still
+  block; its own except allows; a parent naming it is left out and said) and hooks.bats, core
+  layers.bats (tighten, policies), wsm roles.bats (migrate's delegation, -n, --commit; validate's),
+  validate.bats, sources.bats: 68 ok after the rebase.
+- Claude's choice, not confirmed by the person: tightening binds the space layers only (the
+  machine's defaults bind no space); a delegated except is left out, not the whole guard skipped;
+  `before-edit: off` is the guard's level off; a space's own id in except is its own; each space
+  says its own loosening (one below inherits silently); migrate leaves an id whose space is none
+  here, or whose before-edit is off, as it is (said); the overview's example has marketing/ a
+  subspace and technical/ a directory; kernel comments carried with the help.
+- Question 1's audit (the other things a parent names below it): `stores:` names the space's own
+  repositories by name; a rule's `job.repos` names sources or the space's own; `links:` is gone;
+  `notices` names spaces, not repositories. As their readers document them (not traced in the
+  code), none reaches into a subspace: the guard was the one leak.
