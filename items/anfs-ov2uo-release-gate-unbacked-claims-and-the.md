@@ -221,3 +221,10 @@ The cleanup:
   row wrong. b479533, b9c6cec and 3ff39f6 change only tests and the release workflow.
 - Finding: when release.yml's test step fails, its log can't be read without a sign-in. The
   annotation step (3ff39f6) shows the failing lines now. ci.yml has no such step.
+- The release fixes merged (claude-code, 2026-12-23), after 0.51.0: `ov2uo-release` rebased on
+  kernel main bd717643 with no conflict (17d1bb5a → d483046a dsm, 326d3d48 → 68ae8c2e vrm) and
+  merged `--ff-only` into kernel main at 68ae8c2e; the worktree and branch removed, nothing
+  pushed. Tests at the rebased head: dsm hooks.bats and write.bats 12/12; vrm ci.bats,
+  freeze.bats, vrm.bats and bump.bats 26/26. `ppm validate`: 73 ok, 27 warn, no fail. `ppm
+  upgrade -y` on this Mac re-stowed dsm and vrm (0.51.0); `ppm check` 240 ok; `anfs bus status`
+  ok but `post-merge core`, failed at 066a667 (2026-12-15), an old run.
