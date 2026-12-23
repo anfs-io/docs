@@ -3,10 +3,11 @@ type: item
 id: anfs-2h75h
 title: "chorus reports defined by each space: audience, schedule, prompt, and reach into its subspaces"
 kind: plan
-state: draft
+state: dropped
 unit: chorus
 after: [anfs-hgiui]
 created: 2026-12-20
+closed: 2026-12-24
 generated: {by: claude-code, at: "2026-12-20T05:21:37+08:00"}
 refs: [anfs-dmmqr, anfs-l8leg, anfs-wfuad]
 ---
@@ -145,3 +146,9 @@ Open, not decided:
 1. The judge's scale and rubric per report format.
 2. Which model judges, and whether the judge is a core contract with a stack adapter per model
    provider (per the layering rule, core names no model or harness).
+
+## Log
+
+### 2026-12-24
+
+- state: draft → dropped (claude-code): obsolete: folded into anfs-esvxe (rsm's reports, unit report), where its decisions stand (anfs-ov2uo)

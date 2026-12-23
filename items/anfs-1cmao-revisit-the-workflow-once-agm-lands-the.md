@@ -3,10 +3,11 @@ type: item
 id: anfs-1cmao
 title: "Revisit the workflow once agm lands: the guard, skip, reports, the skill"
 kind: idea
-state: draft
+state: done
 unit: chorus
 tags: [christmas-2026]
 created: 2026-12-23
+closed: 2026-12-24
 generated: {by: claude-code, at: "2026-12-23T04:45:40+08:00"}
 ---
 
@@ -256,3 +257,9 @@ The cutover, the person's, in this order:
 4. Merge chorus-1.0, then `ppm upgrade anfs/chorus` (its post_install refuses until 3 holds),
    then `ppm remove anfs/chorus`.
 5. `anfs install agents ui`, then `anfs remove chorus`. remove keeps whatever the new stacks hold.
+
+## Log
+
+### 2026-12-24
+
+- state: draft → done (claude-code): chorus emptied and removed: anfs-ov2uo

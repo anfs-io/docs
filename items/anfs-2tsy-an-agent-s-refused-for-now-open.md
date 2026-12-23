@@ -3,9 +3,10 @@ type: item
 id: anfs-2tsy
 title: "An agent's `chorus skip`: refused for now, open"
 kind: idea
-state: draft
+state: done
 unit: chorus
 created: 2026-12-11
+closed: 2026-12-24
 ---
 
 # An agent's `chorus skip`: refused for now, open
@@ -15,3 +16,9 @@ refuses with 77 when `CHORUS_AGENT` is set (the adapters set it). Open: whether 
 rule for good, or an agent may ask through the person's inbox (agents/04's approvals) instead
 of telling the person in the conversation; and that it guards a willing agent only (unsetting
 the variable gets past it).
+
+## Log
+
+### 2026-12-24
+
+- state: draft → done (claude-code): agm skip is the person's: its terminal grant refuses an agent (anfs-1cmao question 5); chorus skip is gone (anfs-ov2uo)

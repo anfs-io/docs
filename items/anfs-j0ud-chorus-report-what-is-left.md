@@ -3,10 +3,11 @@ type: item
 id: anfs-j0ud
 title: "chorus report: what is left"
 kind: task
-state: draft
+state: dropped
 unit: chorus
 needs: person
 created: 2026-12-15
+closed: 2026-12-24
 ---
 
 # chorus report: what is left
@@ -40,3 +41,9 @@ created: 2026-12-15
   timer is `chorus timer`; when the workflow package exists it is that package's.
 - **chorus's older multi-line command summaries lose their details** (done) Done (chorus
   0.6.0): a blank line after each first line; `help.bats` holds the rule.
+
+## Log
+
+### 2026-12-24
+
+- state: draft → dropped (claude-code): obsolete: the reports are rsm's; its schedules run under anfsd (anfs-qn379) and the judge is anfs-esvxe's (anfs-ov2uo)
