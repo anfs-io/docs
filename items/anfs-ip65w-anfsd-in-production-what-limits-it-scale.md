@@ -21,3 +21,5 @@ items to secure it, beside the ones that exist)?
 Two meanings of production to keep apart: anfsd running an organisation's own machines and
 agents for real (the fleet, Sapphire, the hub), and anfsd inside a product's production serving
 its tenants (cnfs, LGAT, RWS).
+
+The evaluation, with its recommendations: [the research](anfs-ip65w-anfsd-in-production-what-limits-it-scale.research.md).
