@@ -13,18 +13,19 @@ Every command and option here is from the tools' own `--help`. When in doubt, as
 
 | Tool | Also | What it manages |
 | --- | --- | --- |
-| `anfs` | | Sources (the git repos every tool reads), stacks, onboarding, events, bug reports, settings, the log |
+| `anfs` | | Sources (the git repos every tool reads), setup, events, bug reports, settings, the log |
 | `ppm` | `anfs package` | Packages: software and dotfiles |
 | `pcm` | `anfs container` | Containers: podman compose services |
 | `pmm` | `anfs machine` | Virtual machines, their images and networks |
 | `psm` | `anfs skill` | Agent skills, synced to every installed agent |
 | `wsm` | `anfs space` | Spaces: where agents and people work; leases and listeners |
+| `stm` | `anfs stack` | Stacks: resources installed and removed together |
+| `iso` | `anfs iso` | ISOs: the catalog and the store pmm and ventoy use (anfs/iso) |
+| `agm` | `anfs agent` | Agents, their harnesses and sessions; dispatched runs and rules; jobs (`agm work`) |
 | `anfs bus` | | NATS and anfsd, the daemon that ships events and dispatches agents |
-| `anfs agents` | | Dispatched agent runs and the rules that start them |
 | `anfs inbox` | | What waits on you: approvals and unhandled work |
-| `anfs work` | | Jobs: git worktrees on a branch, where agents (and you) work in isolation |
 
-`anfs bus`, `anfs agents` and `anfs inbox` come with the `core/anfsd` package, which the `chorus` stack installs (`anfs install chorus`): the base install has none of them. `anfs work` and `anfs hooks` come with the `dev` package of the `anfs-dev` source (tooling for working on anfs itself). `anfs` lists the ones installed under "From packages".
+`anfs -h`'s Tools are the kinds register's (anfs-x11ls): each tool that owns a resource kind, under its noun, so an installed package that declares a kind (hrm's people: `anfs person`) is there too. `anfs bus` and `anfs inbox` come with the `anfs/anfsd` package, which the `chorus` stack installs (`stm install chorus`): the base install has none of them. `anfs tool`, `anfs callback` and `anfs hook` come with `anfs/dev`, the builder package (the anfs/anfs source's; `ppm install anfs/dev`). `anfs` lists the ones installed under "From packages".
 
 ### Options every tool takes
 
@@ -42,7 +43,7 @@ Most tools also have `config <list|get|set|unset>` (settings in `~/.config/<tool
 
 ### Names: `name` or `source/name`
 
-A package, service, machine, image or skill is named `name` or `source/name`. A plain name resolves to the highest-priority source that has it; `source/name` picks one. `anfs src list` shows the sources in priority order. A space is named by its id (`anfs-dev`, `lgat/tech`); a prefix ending in `/` (`lgat/`) means every space under it.
+A package, service, machine, image or skill is named `name` or `source/name`. A plain name resolves to the highest-priority source that has it; `source/name` picks one. `anfs source list` shows the sources in priority order. A space is named by its id (`anfs-dev`, `lgat/tech`); a prefix ending in `/` (`lgat/`) means every space under it.
 
 ## Set up a machine
 
@@ -52,9 +53,10 @@ Install the toolkit (as your normal user, not root), open a new shell, then make
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/anfs-io/system/refs/heads/main/install.sh | bash
-anfs onboard              # packages to install, your git identity, an ssh key, GitHub, your own repo
-anfs src list             # the sources, in priority order, and what each provides
-anfs ls                   # the stacks every source offers, and which are installed
+anfs setup               # the install made yours, then (at a terminal) your steps: packages, your
+                         # git identity, an ssh key, GitHub, your own repo
+anfs source list         # the sources, in priority order, and what each provides
+stm ls                   # the stacks every source offers, and which are installed
 ```
 
 On Debian use `wget -qO- <url> | bash`. The installer puts `anfs` and `ppm` on your PATH and installs the base, the `system` stack (`pcm`, `psm`, `wsm` and what they run on): nothing that runs in the background.
@@ -62,24 +64,24 @@ On Debian use `wget -qO- <url> | bash`. The installer puts `anfs` and `ppm` on y
 **Add an organization's source** and install what it holds:
 
 ```bash
-anfs src add git@github.com:lgat/lgat-anfs.git lgat
-anfs src update lgat
-anfs src install lgat     # its packages, containers, machines, skills and spaces, in that order
-anfs install lgat/rails   # or one stack: the resources its stack.yml declares
+anfs source add git@github.com:lgat/lgat-anfs.git lgat
+anfs source update lgat
+anfs source install lgat     # its packages, containers, machines, skills and spaces, in that order
+stm install lgat/rails    # or one stack: the resources its stack.yml declares
 ```
 
 **Scale up** (several machines, agents run for you): the `chorus` stack adds the bus (NATS and anfsd, as your services: events on NATS, agent dispatch, the inbox), the dashboard running at http://localhost:9292, and chorus:
 
 ```bash
-anfs install chorus       # the stack/chorus stack; anfs remove chorus takes it away again
+stm install chorus        # the chorus stack; stm remove chorus takes it away again
 anfs bus status
 ```
 
-Without it nothing is lost: every tool writes its events to the log files (`anfs events ls`), and anfsd ships their history when it first starts. The dashboard depends on the bus: `pcm up ui` installs core/nats and core/anfsd with it.
+Without it nothing is lost: every tool writes its events to the log files (`anfs event ls`), and anfsd ships their history when it first starts. The dashboard depends on the bus: `pcm up ui` installs core/nats and core/anfsd with it.
 
-**What you should see:** `anfs onboard --check` lists each step and exits 0 when nothing is left to do. `anfs src list` shows one row per source: alias, status (`clean`, `dirty`, `unpushed`), URL, list (`user` or `system`) and what it provides (`packages containers machines skills spaces stacks`). `anfs bus status` shows every row `ok`.
+**What you should see:** `anfs setup --check` lists each step and exits 0 when nothing is left to do. `anfs source list` shows one row per source: alias, status (`clean`, `dirty`, `unpushed`), URL, list (`user` or `system`) and what it provides (`packages containers machines skills spaces stacks`). `anfs bus status` shows every row `ok`.
 
-`anfs onboard` takes `--repo REPO` (`local`, `new`, or a git URL) for your own repo, the `user` source, which goes to the top of the list so your files override shared ones. A second machine is then one command: pass `--repo <url>` to the installer.
+`anfs setup` takes `--repo REPO` (`local`, `new`, or a git URL); `anfs setup --steps` (or a step named, `--check`, `--collect`, `--answers`) is the steps only, without the install, for your own repo, the `user` source, which goes to the top of the list so your files override shared ones. A second machine is then one command: pass `--repo <url>` to the installer.
 
 ## Install and update packages
 
@@ -96,12 +98,12 @@ ppm install zsh tmux nvim git
 **Update:** pull your sources, then install again what you want refreshed.
 
 ```bash
-anfs src update           # pulls every source; skips one with uncommitted changes
+anfs source update           # pulls every source; skips one with uncommitted changes
 ppm install nvim          # re-applies the package (declared software, hooks, links)
-ppm install core/ppm      # how ppm updates itself; anfs install system for the whole toolkit
+ppm install anfs/ppm      # how ppm updates itself; stm install system for the whole toolkit
 ```
 
-Package files are symlinks into the source checkouts, so most edits arrive with `anfs src update` alone. `ppm install` also pulls sources older than `ANFS_UPDATE_CACHE_DURATION` (24 hours by default).
+Package files are symlinks into the source checkouts, so most edits arrive with `anfs source update` alone. `ppm install` also pulls sources older than `ANFS_UPDATE_CACHE_DURATION` (24 hours by default).
 
 **Remove:** `ppm remove <package>` takes the package and the software ppm installed for it.
 
@@ -166,66 +168,66 @@ wsm id                    # the space's id, which the event log is filed under
 A **job** is `~/work/<job>/`: a git worktree per repo, all on the branch `<job>`.
 
 ```bash
-anfs work new fix-pcm-logs core            # worktree of core on a new branch fix-pcm-logs
-anfs work ls                               # JOB BRANCH REPOS STATUS NUMBER
-anfs work run fix-pcm-logs core -- packages/anfs/tests/all   # run with the job's isolation variables
+agm work new fix-pcm-logs core            # worktree of core on a new branch fix-pcm-logs
+agm work ls                               # JOB BRANCH REPOS STATUS NUMBER
+agm work run fix-pcm-logs core -- packages/anfs/tests/all   # run with the job's isolation variables
 ANFS_WORK=fix-pcm-logs pcm ls              # try the job's copy of a tool on live data
-anfs work rm fix-pcm-logs                  # once merged: worktrees, merged branches, the directory
+agm work rm fix-pcm-logs                  # once merged: worktrees, merged branches, the directory
 ```
 
-`anfs work rm` refuses a dirty worktree or a branch with commits not in main.
+`agm work rm` refuses a dirty worktree or a branch with commits not in main.
 
 **Dispatched runs.** A space's `space.yml` can say which event starts which agent (`agents:`, `dispatch:`). anfsd then starts the agent CLI in a job of its own and supervises it:
 
 ```bash
-anfs agents rules                          # RULE STATUS SPACE ON AS HARNESS
-anfs agents match --type report.filed --space anfs-dev --data package=core/pcm   # what would happen; starts nothing
-anfs agents ls                             # RUN STATUS RULE ROLE SPACE HARNESS JOB AGE
-anfs agents logs -f <run>                  # its output as text
-anfs agents stop <run>
+agm rules                                 # RULE STATUS SPACE ON AS HARNESS
+agm match --type report.filed --space anfs-dev --data package=core/pcm   # what would happen; starts nothing
+agm run ls                                # RUN STATUS RULE ROLE SPACE HARNESS JOB AGE
+agm run logs -f <run>                      # its output as text
+agm run stop <run>
 ```
 
-**What you should see:** in `anfs agents ls`, a run goes `submitted`, `working`, then `completed`, `failed` or `canceled`. A run that lands its work shows its step, like `working (verify)` or `auth-required (merge)`: it waits on you in the inbox. `anfs agents ls --unhandled` lists events a rule turned away for its queue or rate.
+**What you should see:** in `agm run ls`, a run goes `submitted`, `working`, then `completed`, `failed` or `canceled`. A run that lands its work shows its step, like `working (verify)` or `auth-required (merge)`: it waits on you in the inbox. `agm unhandled` lists events a rule turned away for its queue or rate.
 
 ## Report a bug and follow it
 
 **When:** an anfs tool (anfs, ppm, pcm, pmm, psm, wsm, or a stack tool) does something wrong. Not for bugs in your own project. Agents do this through the `anfs-bug-report` skill.
 
 ```bash
-anfs report check                          # can this machine file one? one ok/fail row per item
-anfs report --package core/pcm --title "pcm up hangs without its network" \
+anfs bug check                          # can this machine file one? one ok/fail row per item
+anfs bug --package core/pcm --title "pcm up hangs without its network" \
   --expected "an error naming the network" --actual "hangs; exit 130" --steps "pcm up x"
-anfs report status r-20261024-1            # open, fixed (not here yet) or available
-anfs report wait r-20261024-1              # returns when the fix is on this machine
+anfs bug status r-20261024-1            # open, fixed (not here yet) or available
+anfs bug wait r-20261024-1              # returns when the fix is on this machine
 ```
 
-The report goes where `ANFS_REPORT_TO` says: a GitHub issue on the owning repo, or a file of your own (a `BACKLOG.md`). It carries diagnostics (versions, each source's commit, the log's failures). `-n` prints it without filing; `anfs report diag` prints the diagnostics alone.
+The report goes where `ANFS_REPORT_TO` says: a GitHub issue on the owning repo, or a file of your own (a `BACKLOG.md`). It carries diagnostics (versions, each source's commit, the log's failures). `-n` prints it without filing; `anfs bug diag` prints the diagnostics alone.
 
-Run `anfs report wait` in the background: it waits on events (`report.closed`, `source.updated`), not a timer. If the fix is merged but not here, `anfs src update` brings it.
+Run `anfs bug wait` in the background: it waits on events (`report.closed`, `source.updated`), not a timer. If the fix is merged but not here, `anfs source update` brings it.
 
-Whoever merges the fix closes it: `anfs report close <id> --commit <sha>`. Under a dispatch rule with `land:`, anfsd closes it after you approve the landing, or by itself when the agent says it was already fixed or is not a bug. `anfs report close <id> --reason TEXT` closes one with no fix (status `closed`); `anfs report reopen <id>` opens a wrong close again.
+Whoever merges the fix closes it: `anfs bug close <id> --commit <sha>`. Under a dispatch rule with `land:`, anfsd closes it after you approve the landing, or by itself when the agent says it was already fixed or is not a bug. `anfs bug close <id> --reason TEXT` closes one with no fix (status `closed`); `anfs bug reopen <id>` opens a wrong close again.
 
-After each merge into core's main, anfsd runs core's full suite on main in the background (a space's `post_merge:`; anfs-dev's names core). A failure files a report against the first failing file's package, which the space's dispatch rule picks up; the same tests failing again on a later commit add a note to that report (`anfs report note <id> --body-file -`) rather than filing another. `anfs bus status` shows the last result per source (`post-merge core`), and `~/.local/state/anfsd/post-merge/core/<commit>/output.log` the whole run.
+After each merge into core's main, anfsd runs core's full suite on main in the background (a space's `post_merge:`; anfs-dev's names core). A failure files a report against the first failing file's package, which the space's dispatch rule picks up; the same tests failing again on a later commit add a note to that report (`anfs bug note <id> --body-file -`) rather than filing another. `anfs bus status` shows the last result per source (`post-merge core`), and `~/.local/state/anfsd/post-merge/core/<commit>/output.log` the whole run.
 
-`anfs report ls [--open]` (coming): list the reports, or only the open ones.
+`anfs bug ls [--status=open]`: the reports, or only the open ones.
 
-**What you should see:** `anfs report` prints the id (`r-20261024-1`, or `owner/repo#42`). `anfs report status` exits 0 only for `available`. `anfs report show <id>` prints the report.
+**What you should see:** `anfs bug` prints the id (`r-20261024-1`, or `owner/repo#42`). `anfs bug status` exits 0 only for `available`. `anfs bug show <id>` prints the report.
 
 ## Note an interaction between layers
 
 **When:** an agent (or you) meets a case where a structured exchange between agents or layers would have paid for its tokens: a workaround for what another layer should offer, a design question that crosses layers, you relaying messages between sessions or tools, a report that is really a design question, a contract that changed underneath, a guess at another layer's intent. Agents do this through the `anfs-interactions` skill; the contract between layers is shaped later from these cases.
 
 ```bash
-anfs interaction note --kind relay --layers anfs,claude-desktop \
+agm interaction new --kind relay --layers anfs,claude-desktop \
   --what "the bus design went through me between anfs-dev and Claude Desktop" \
   --cost "6 relays over 2 days" --rot high --link docs/notes/agents/bus.md
-anfs interaction ls                         # AT SPACE KIND LAYERS ROT WHAT, then N candidates
-anfs interaction ls --since 7d --layer cnfs
+agm interaction ls                          # AT SPACE KIND LAYERS ROT WHAT, then N candidates
+agm interaction ls --since 7d --layer cnfs
 ```
 
-`--kind` is `ask`, `dialogue`, `relay`, `workaround` or `other`; `--rot` is `high`, `medium` or `low`. The space and role it is run from and the Claude Code session are recorded with it. Each note is one line in `~/.local/state/anfs/interactions/<YYYY-MM>.jsonl`. In a dispatched run the note is printed, not written.
+`--kind` is `ask`, `dialogue`, `relay`, `workaround` or `other`; `--rot` is `high`, `medium` or `low`. The space and role it is run from and the Claude Code session are recorded with it. Each note is one line in `~/.local/state/agm/interactions/<YYYY-MM>.jsonl`. In a dispatched run the note is printed, not written.
 
-**What you should see:** `note` prints `noted <id> in ~/.local/state/anfs/interactions/<month>.jsonl`. `ls` ends with the count, `N candidates`.
+**What you should see:** `note` prints `noted <id> in ~/.local/state/agm/interactions/<month>.jsonl`. `ls` ends with the count, `N candidates`.
 
 ## Approve what agents did (inbox)
 
@@ -247,7 +249,7 @@ anfs inbox refuse --reason "wrong fix" <id>
 
 **Work you did by hand:** `anfs inbox request --job <job> merge` asks for a merge (or `install`, `push`) of a job you worked in yourself, so it lands the same way.
 
-**What you should see:** `anfs inbox ls` prints nothing when nothing waits; `anfs inbox ls -a` shows the last 30 days, answered and dismissed too. After `approve`, the run moves on: `anfs agents ls` shows the next step, and the report closes once the fix is installed.
+**What you should see:** `anfs inbox ls` prints nothing when nothing waits; `anfs inbox ls -a` shows the last 30 days, answered and dismissed too. After `approve`, the run moves on: `agm run ls` shows the next step, and the report closes once the fix is installed.
 
 ## Watch the bus and events
 
@@ -258,9 +260,9 @@ Every tool appends events to a log per space (`~/.local/state/anfs/events/`). an
 ```bash
 anfs bus status                            # nats, jetstream, anfsd, shipper, recorder, dispatch, harnesses, podman, notify, inbox, post-merge
 wsm events ls                              # the space you are in
-anfs events ls -f                          # every space, as it happens
-anfs events ls --type 'package.*' --since 1h
-anfs events ls --type 'container.*' -f     # containers, as podman reports them
+anfs event ls -f                          # every space, as it happens
+anfs event ls --type 'package.*' --since 1h
+anfs event ls --type 'container.*' -f     # containers, as podman reports them
 ```
 
 Filters: `--type`, `--subject`, `--since`, `--by` (the actor), `--after <id>`. `-f --once` waits for the first match and exits, which is how a script or agent waits for one event:
@@ -269,7 +271,7 @@ Filters: `--type`, `--subject`, `--since`, `--by` (the actor), `--after <id>`. `
 wsm events ls -f --once --type report.closed --subject r-20261024-1
 ```
 
-For NATS itself: `anfs bus nats -- stream info ANFS`, or `anfs bus nats -- sub 'anfs.>'` to watch every message. `anfs events validate` checks the log against the event spec ([anfs-io/events](https://github.com/anfs-io/events)).
+For NATS itself: `anfs bus nats -- stream info ANFS`, or `anfs bus nats -- sub 'anfs.>'` to watch every message. `anfs event validate` checks the log against the event spec ([anfs-io/events](https://github.com/anfs-io/events)).
 
 **What you should see:** each event row is `EVENT SUBJECT SPACE BY`: time and type, its subject (a report id, a package, a run), the space, and the actor (`claude:2e9431a0`, `shell:rob`, `anfsd`, `podman`). `anfs bus status` exits 1 when a row is not `ok`; podman `away`, notify `off` and items waiting are not failures.
 
@@ -319,10 +321,10 @@ More places to look:
 - **A space is `partial` or `invalid`:** `wsm ls <space> --json` lists each file and link with its state. `wsm install -n` says what install would do; `-f` moves what is in the way aside.
 - **A package will not install:** `ppm install -n <package>` lists what would be linked, kept or in the way; `ppm deps <package>` its dependency tree.
 - **A container resource is refused:** `pcm validate <service>`; for machines, `pmm validate` and `pmm image validate`.
-- **A dispatch rule does not fire:** `anfs agents rules` (status and reason with `--json`), then `anfs agents match` with the event to see why. `anfs bus reload` rereads the rules.
+- **A dispatch rule does not fire:** `agm rules` (status and reason with `--json`), then `agm match` with the event to see why. `anfs bus reload` rereads the rules.
 - **Skills missing for an agent:** `psm ls` (`ok`, `partial`, `missing`), then `psm sync`.
-- **Listeners between tools:** `anfs callbacks` shows who listens to which tool's events, `ok` or `stale`.
-- **It is a bug in the tool:** `anfs report`, above.
+- **Listeners between tools:** `anfs callback list` (anfs/dev) shows who listens to which tool's events, `ok` or `stale`.
+- **It is a bug in the tool:** `anfs bug`, above.
 
 ## Reference
 
@@ -332,38 +334,29 @@ One line per command. Options are on each command's `--help`.
 
 | Command | Purpose |
 | --- | --- |
-| `anfs src list` | The sources in priority order: status, and what each provides |
-| `anfs src add [--top] <url> [alias]` | Add a source to your list, and clone it |
-| `anfs src remove <source>` | Take a source off your list |
-| `anfs src update [source...]` | Clone missing sources and pull the others |
-| `anfs src push [--all] [source...]` | Push each source's current branch to its upstream (once more by itself after the pre-push hook's `bumped: push again`) |
-| `anfs src ssh [source]` | Switch GitHub HTTPS sources to SSH |
-| `anfs src install <source>...` | Install everything a source holds |
-| `anfs list` | Every stack in every source: STACK STATUS VERSION |
-| `anfs show <stack>` | A stack's resources, in install order, with their status |
-| `anfs install [--build] <stack>...` | Install stacks, their dependencies first |
-| `anfs remove <stack>...` | Undo what a stack's install put here |
-| `anfs path <stack>` | Print a stack's directory |
-| `anfs onboard [--check] [step...]` | Make a fresh install yours, step by step |
-| `anfs iso <list\|show\|pull\|add\|remove\|path\|prune>` | Install ISOs: the entries in sources' `isos/isos.yml`, and the shared store |
-| `anfs events list` | The event log of every space and the host |
-| `anfs events validate` | Check the event log against the event spec |
-| `anfs report [new] ...` | File a bug report in an anfs tool, and print its id |
-| `anfs report check` | Can this machine file a report |
-| `anfs report diag` | Print the diagnostics block only |
-| `anfs report status <id>` | open, closed, fixed or available |
-| `anfs report show <id>` | Print a report |
-| `anfs report wait <id>` | Wait until the fix is available here |
-| `anfs report close --commit <sha> <id>` | Record the fixing commit and close |
-| `anfs report close --reason TEXT <id>` | Close with no fix (not a bug) |
-| `anfs report reopen [--reason TEXT] <id>` | Open a closed report again |
-| `anfs report note --body-file F <id>` | Add a note to a report (`-` reads stdin) |
-| `anfs report ls [--open]` | List reports (coming) |
-| `anfs interaction note --kind K --layers A,B --what T` | Note a candidate for a structured exchange between layers |
-| `anfs interaction ls [--since WHEN] [--kind K] [--layer L]` | The candidates noted, newest last |
+| `anfs source list` | The sources in priority order: status, and what each provides |
+| `anfs source add [--top] <url> [alias]` | Add a source to your list, and clone it |
+| `anfs source remove <source>` | Take a source off your list |
+| `anfs source update [source...]` | Clone missing sources and pull the others |
+| `anfs source push [--all] [source...]` | Push each source's current branch to its upstream (once more by itself after the pre-push hook's `bumped: push again`) |
+| `anfs source ssh [source]` | Switch GitHub HTTPS sources to SSH |
+| `anfs source install <source>...` | Install everything a source holds |
+| `anfs setup [--steps] [--check] [step...]` | Make the installed anfs yours: the install, then (at a terminal, or -y) your steps |
+| `anfs event list` | The event log of every space and the host |
+| `anfs event validate` | Check the event log against the event spec |
+| `anfs bug [new] ...` | File a bug report in an anfs tool, and print its id |
+| `anfs bug check` | Can this machine file a report |
+| `anfs bug diag` | Print the diagnostics block only |
+| `anfs bug status <id>` | open, closed, fixed or available |
+| `anfs bug show <id>` | Print a report |
+| `anfs bug wait <id>` | Wait until the fix is available here |
+| `anfs bug close --commit <sha> <id>` | Record the fixing commit and close |
+| `anfs bug close --reason TEXT <id>` | Close with no fix (not a bug) |
+| `anfs bug reopen [--reason TEXT] <id>` | Open a closed report again |
+| `anfs bug note --body-file F <id>` | Add a note to a report (`-` reads stdin) |
+| `anfs bug list [--status=S]` | The reports: BUG STATUS PACKAGE TITLE AGE |
 | `anfs config <list\|get\|set\|unset>` | Settings in `~/.config/anfs` |
 | `anfs log [-f] [tool]` | Print the log every tool writes |
-| `anfs callbacks [tool]` | Who listens to which tool's events |
 | `anfs rpc` | The toolkit's API: JSON requests on stdin, answers on stdout |
 | `anfs implode [--all]` | Remove everything the toolkit put on this machine |
 
@@ -379,17 +372,36 @@ One line per command. Options are on each command's `--help`.
 | `anfs bus logs [-f] [service]` | The services' log |
 | `anfs bus nats -- <args>` | The nats CLI as the admin user |
 
-### anfs agents
+### stm (anfs stack)
 
 | Command | Purpose |
 | --- | --- |
-| `anfs agents list [-a] [-u] [spec]` | The runs (`--unhandled`: events a rule turned away) |
-| `anfs agents show <run>` | A run: its record, its event, its command line, its job |
-| `anfs agents logs [-f] <run>` | A run's output as text |
-| `anfs agents stop [run]` | Stop a run |
-| `anfs agents rules [spec]` | The installed spaces' dispatch rules |
-| `anfs agents match ...` | What each rule would do with an event; starts nothing |
-| `anfs agents redispatch [--again] [--note TEXT] <event> [rule]` | A run for an event after all |
+| `stm list` | Every stack in every source: STACK STATUS VERSION |
+| `stm show <stack>` | A stack's resources, in install order, with their status |
+| `stm install [--build] <stack>...` | Install stacks, their dependencies first |
+| `stm remove <stack>...` | Undo what a stack's install put here |
+| `stm path <stack>` | Print a stack's directory |
+
+### iso (anfs/iso)
+
+| Command | Purpose |
+| --- | --- |
+| `iso <list\|show\|pull\|add\|remove\|path\|prune>` | ISOs: the entries in sources' `isos/isos.yml`, and the shared store |
+
+### agm: runs, jobs and interactions
+
+| Command | Purpose |
+| --- | --- |
+| `agm run list [spec]` | The runs anfsd's dispatch started |
+| `agm run show <run>` | A run: its record, its event, its command line, its job |
+| `agm run logs [-f] <run>` | A run's output as text |
+| `agm run stop [run]` | Stop a run |
+| `agm unhandled` | The events a rule turned away for its queue or rate |
+| `agm rules [spec]` | The installed spaces' dispatch rules |
+| `agm match ...` | What each rule would do with an event; starts nothing |
+| `agm redispatch [--again] [--note TEXT] <event> [rule]` | A run for an event after all |
+| `agm interaction new --kind K --layers A,B --what T` | A candidate for a structured exchange between layers |
+| `agm interaction list [--since WHEN] [--kind K] [--layer L]` | The candidates, newest last |
 
 ### anfs inbox
 
@@ -403,27 +415,28 @@ One line per command. Options are on each command's `--help`.
 | `anfs inbox redispatch [--note TEXT] <id>...` | Unhandled work: run it after all, the note in its prompt |
 | `anfs inbox dismiss [--reason TEXT] <id>...` | Unhandled work: nobody will handle it |
 
-### anfs work
+### agm work
 
 | Command | Purpose |
 | --- | --- |
-| `anfs work new [--from REF] <job> [repo...]` | A job: a worktree of each repo on a new branch |
-| `anfs work add <job> <repo>...` | Another repo joins a job |
-| `anfs work list` | Every job and its status |
-| `anfs work show <job>` | One job: worktrees, commits ahead, dirty or not |
-| `anfs work path <job> [repo]` | Print the job's directory, or one worktree |
-| `anfs work cd <job> [repo]` | Go there (shell function) |
-| `anfs work env <job>` | The job's isolation variables as export lines |
-| `anfs work run <job> [repo] -- <cmd>...` | Run a command with the job's variables |
-| `anfs work remove <job>` | Remove the worktrees, merged branches and directory |
+| `agm work new [--from REF] <job> [repo...]` | A job: a worktree of each repo on a new branch |
+| `agm work add <job> <repo>...` | Another repo joins a job |
+| `agm work list` | Every job and its status |
+| `agm work show <job>` | One job: worktrees, commits ahead, dirty or not |
+| `agm work path <job> [repo]` | Print the job's directory, or one worktree |
+| `agm work cd <job> [repo]` | Go there (shell function) |
+| `agm work env <job>` | The job's isolation variables as export lines |
+| `agm work run <job> [repo] -- <cmd>...` | Run a command with the job's variables |
+| `agm work remove <job>` | Remove the worktrees, merged branches and directory |
 
-### anfs hooks
+### anfs/dev: anfs tool, anfs callback, anfs hook (a builder's)
 
 | Command | Purpose |
 | --- | --- |
-| `anfs hooks status [source...]` | Which repos have the git hooks (pre-commit: the manifests; pre-push: the version bumps) |
-| `anfs hooks install [source...]` | Point each repo's `core.hooksPath` at them |
-| `anfs hooks uninstall [source...]` | Unset it again |
+| `anfs tool new <name>` | A new tool to the standard |
+| `anfs tool check <package>...` | Tools against the standard's mechanical rules |
+| `anfs callback list [tool]` | Who listens to which tool's callbacks |
+| `anfs hook status\|install\|uninstall [repo...]` | Repos wired to core's git hook runner (`core.hooksPath`) |
 
 ### ppm
 
