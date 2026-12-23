@@ -101,6 +101,49 @@ running as the person can type into any agent. herdr-core's also runs commands a
    --if idle` to an idle Claude Code starts a turn, and to a blocked one is refused; (c) `hc events`
    shows `status` and `finished` for it; (d) `env` reaches the program; (e) after `hc server stop`
    and `start`, a `--keep` Claude terminal returns as a shell and agm's restart path works.
+   **Run** (Claude, 2026-12-23, hc 0.1.23, a scratch core `HC_SESSION=anfs-smoke` with scratch XDG
+   directories and its own socket; real Claude Code on haiku, about $0.02; kernel 4700ac2,
+   extensions 23d424f):
+   - (a) yes: Claude started by the adapter (`terminal.run`, agm's env file and the claude adapter's
+     interactive argv) reports `blocked` (kind `permission`, msg "trust this folder" at its trust
+     dialog; "approve Bash: date >> stamp.txt" in manual mode), `working`, `idle`, and `done` after a
+     turn. In the person's default permission mode (auto) a Bash command never blocks.
+   - (b) yes, with a catch: `hc send --if idle --wait` to an idle Claude started a turn and returned
+     its end (`started: true`, `reason: status`); to a blocked one it is refused (kind `blocked`,
+     exit 9, nothing typed) and the adapter's deliver says 75. The catch: after a turn Claude is
+     `done` (ended, unseen), and `--if idle` refuses `done` (`status_mismatch`, exit 10) until
+     someone looks at it or it is pressed (esc gave `idle`). The adapter sends to `done` without
+     the condition; a caller using hc directly must do the same.
+   - (c) yes: `hc events --json --label org=smoke` showed created, status (blocked, idle, working,
+     done), turn, and finished at the core's stop.
+   - (d) yes: the env file's variables reach claude (`ps eww`: FOO, AGM_AGENT_DIR, ANFS_COORDINATOR),
+     and the core's own (its scratch XDG_CONFIG_HOME) do not.
+   - (e) yes: after `hc server stop` and `start` (of the scratch core only) a `--keep` Claude
+     terminal came back as zsh in its folder (`claude --continue` there carried on the
+     conversation); agm's terminal (no keep) was finished (status exited), and agm's restart path,
+     the claude adapter's interactive again (`--resume <id>`) started by the adapter under the same
+     name, showed the earlier conversation.
+   - (f) yes, it ends: a terminal started with `hc run --bg` from a terminal's shell ends when that
+     shell exits (finished, with it); `--outlive-parent` or `--no-parent` keep it. agm's adapter
+     starts every terminal with `outlive_parent`, and the `claude` template's agm session is not the
+     template terminal's child.
+   - Found on the way: a terminal whose argv[0] is a bare `claude` is taken by hc for the template
+     named `claude`, so the template that runs `agm session new claude` started itself again (in the
+     scratch core, stopped at once). agm and the adapter now start a program by its path.
+
+   **Shortfalls of herdr-core for agm** (the spike's list; the bus where it falls short):
+   1. `--if idle` refuses `done`: a sender must treat `done` as idle itself.
+   2. No rename: a terminal's name is fixed at `terminal.run`, so a template cannot name its
+      terminal; the `claude` template starts a second terminal (agm session new) and ends.
+   3. A template's task (the first message) is lost when the template's command starts another
+      terminal: it is sent to the template's own terminal, which has ended.
+   4. A bare argv[0] that names a template runs the template (above).
+   5. Events are a live subscription: nothing is replayed after a disconnect (a record of what
+      happened is the bus's).
+   6. Sessions: `hc`, the picker and `hc attach` reach the `anfs` core only with
+      `HC_SESSION=anfs`; whether the Herdr app shows another session than `default` is not yet
+      known.
+
 5. Debian: extend anfs/herdr to Linux servers (the vendor installer is already cross-platform; add
    the linger check) and run the same smoke test in a pmm VM, since coordinators on servers are the
    point of agm.

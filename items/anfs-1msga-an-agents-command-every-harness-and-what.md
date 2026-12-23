@@ -378,3 +378,13 @@ on the coordinator's wake list, with triage the first subagent.
    other machines.
 Each shortfall of herdr goes to anfs-zx2g6. The live coordinator under herdr waits on the
 person's `agm resume`.
+
+## Log
+
+### 2026-12-23
+
+- Names and labels built (Claude): kernel 4700ac2 (agm: names the space's id plus random, labels
+  org, space, harness, agent, role, model, found by the host's label filter; agm session ls|new,
+  agm attach by friendly name; refused outside the spaces), extensions 23d424f (herdr 0.5.0: one
+  core `HC_SESSION=anfs`, the `claude` template; tmux 0.3.0: labels as `@agm_<key>`, "~hc" in
+  resurrect). Smoke tests (a) to (f) passed: anfs-zx2g6, recommendation 4, with herdr's shortfalls.
