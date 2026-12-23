@@ -3,9 +3,10 @@ type: item
 id: anfs-vez6n
 title: "A performance history: benchmarks timed on fixtures, a release step, anfs tool bench"
 kind: plan
-state: ready
+state: done
 unit: toolkit-api
 created: 2026-12-24
+closed: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T04:33:38+08:00"}
 ---
 
@@ -31,6 +32,7 @@ Waits for the dsm-speed work's fixture generator.
 
 ### 2026-12-24
 
+- state: ready → done (claude-code)
 - state: draft → ready (claude-code)
 - built (claude-code), kernel@75672612, anfs@10f26aa, merged to main (not pushed):
   - the set: core's `lib/anfs/bench.sh`: each package's tools' `-h` (the best wall-clock of N,
