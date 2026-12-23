@@ -133,3 +133,21 @@ person: "I guess"; Claude's recommendation, technical).
 **Decided:** 15. the core formula is `anfs-core`.
 **Decided:** 16. the fleet-extensions `anfs` package: deferred, not a blocker.
 **Decided:** 17. the layer words and renames after the cutover, as structure and names settle.
+
+## The cutover (the person, 2026-12-23)
+
+**Decided:** all the work on one branch, `k61py`, in worktrees of every repo it touches
+(`~/work/k61py-<repo>`); nothing merges into a main until everything is refactored and tested;
+then the person tests it end to end on this Mac. Repos stay where they are; moves and renames
+come after.
+
+## Tasks
+
+- [ ] 0. The coordinator's hooks (agm's, chorus's, wsm's) pass on any internal error and deny only on a guard's decision.
+- [ ] 1. Core names nothing above it (the kinds register, stacks.sh); ppm copes with mise absent; anfsd's service PATH is a fixed one plus what packages declare, as a setting.
+- [ ] 2. Each package's layer marked (core, anfs, common, anfs extensions, fleet extensions); a lint checks a package's layer against what it depends on. Repos do not move.
+- [ ] 3. iso, cim, pim, pmm-installers, mise to common; git's and ssh's config marked the person's; herdr in the anfs layer.
+- [ ] 4. The formulas: anfs-core (the libraries, ppm, stm) and anfs (core and the anfs tools; depends on git and herdr), from one release.
+- [ ] 5. The fleet tool as a package: `fleet join` adopts this machine's machine.yml into a `.fleet` repo.
+- [ ] 6. The ui and telemetry optional packages, bringing pcm and podman.
+- [ ] 7. Tested from the branch: a temp HOME on the Mac, a fresh Debian VM (pmm) through each rung of the ladder; then merged, and the person's end-to-end test.
