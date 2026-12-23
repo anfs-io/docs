@@ -4,6 +4,7 @@ id: anfs-0ha10
 title: "One ui: anfs/ui a common package with core's pages; anfs, fleet, pcm and pmm add plugins"
 kind: plan
 state: draft
+needs: person
 unit: ui
 after: [anfs-k61py]
 created: 2026-12-23
