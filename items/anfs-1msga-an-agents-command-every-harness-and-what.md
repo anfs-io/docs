@@ -402,3 +402,7 @@ person's `agm resume`.
   (anfs-zx2g6, shortfall 12).
 - Shortfall 12 fixed (Claude): kernel 07bee73, agm 0.51.0-dev.10: agm session stop, and every
   session end, ends what the session started, found by AGM_SESSION_NAME (anfs-zx2g6).
+- anfs-k61py's two answers built (Claude): anfsd keeps agm session watch running (runtime 2c2da14,
+  kernel eef4a9f: ANFSD_WATCH, anfs bus status's session watch row, one watch a machine; the herdr
+  host's watch never starts a stopped core), checked live: a bare hc kill swept a daemon; agm's tmux
+  session host removed (extensions 734e916; tmux.conf untouched).
