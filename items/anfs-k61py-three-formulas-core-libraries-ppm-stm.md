@@ -374,6 +374,45 @@ return. Nothing merges into a main except task 0; nothing is pushed.
   session watch, anfsd alone on 47100 (io.anfs.rpc not loaded), the plist's fixed PATH, the anfs
   ui's rail (Containers, Images, Machines, Toolkit), /admin/system 302 to :9393, the fleet ui 200
   with the tailnet host. Steps 10 (the person's serve) and 11 (fleet join) not run.
+- The fleet door built (claude-code, 2026-12-23), on branch `fleet-door` (worktrees
+  ~/work/fleet-door-kernel, ~/work/fleet-door-homebrew-tap), rebased on kernel main a55e23c0; not
+  merged, not pushed. Heads: kernel 9d3e32c1, homebrew-tap 2e608d4; extensions not needed.
+  - Setup file and formula: core's distro/share/anfs/setup.d/fleet.yml (packages: [anfs/fleet]);
+    the tap's Formula/fleet.rb (depends on anfs-core and git, installs only that file into
+    share/anfs/setup.d, same tag tarball, caveats and test as anfs.rb); vrm's formula.file for
+    anfs lists it third. `brew style` clean on the three formulas.
+  - install.sh `--fleet` (or ANFS_INSTALL_FLEET=1): the fleet formula instead of anfs's, then `anfs
+    setup`; records `formulas=fleet anfs-core` for implode --all. The default is unchanged. A new
+    `--help` names both doors and the other door's package; still bash 3.2.
+  - The fleet door from anfs: anfs/fleet's package.yml has `brew: [anfs-io/tap/fleet]`. ppm treats
+    anfs's own formulas (anfs-core, anfs, fleet) in a package's brew: as brewable only where this
+    anfs is Homebrew's (lib/ppm/anfs.sh, ppm_anfs_brew_own); from a checkout, as on this Mac, it
+    leaves them out with a note and the install goes on. `ppm software list` shows no missing row
+    for them. The anfs upgrade upgrades the fleet formula too, when it is installed.
+  - The anfs door from fleet: anfs/anfs-temp (kernel packages/anfs-temp, layer anfs): `brew:
+    [anfs-io/tap/anfs]`, and its post_install runs the stacks and packages the anfs layer's setup
+    file names (stm install anfs/system, ppm install anfs/herdr), as `anfs setup` does. It installs
+    only what is missing and records it in ~/.local/state/anfs/anfs-temp. pre_remove removes
+    exactly that, last first. A reinstall and ppm's implode leave it alone. For the rule that every
+    change is shown and reversible (kernel main a55e23c0), ppm gained `install_check`, an optional
+    read-only hook like upgrade_check: `ppm install -n` shows each line it prints as a `hook` line.
+    anfs-temp's lists the stack and herdr; checked in a temp HOME with the worktree as the source.
+    `ppm validate` (temp HOME, the worktree and extensions): 73 ok, 10 warnings, exit 0.
+  - Tests, every one in a temp dir under the scratchpad, with the PCM_ variables unset and
+    ANFS_TEST_UNSET=CLAUDE, brew, launchctl and systemctl stubbed: setup.bats 21 (four new: fleet
+    alone, anfs alone, both in either order, through _setup_layers and _setup_toolkit),
+    install-brew.bats 8 (three new: install_anfs with the fleet formula, main's door choice,
+    --help under /bin/bash 3.2), anfs-temp.bats 10 (new), ppm door-formulas.bats 6 (new: the
+    filter, a checkout leaves the formula out, a Homebrew keg brews it, software list, the plan's
+    hook lines), the tap's formulas.bats 5 (two new: fleet alone, both doors in either order). Also
+    run, all passing: ppm's other suites (anfs-upgrade 11, root 8, software 13, upgrade 23, plan 4,
+    layered-deps 21, records 29, validate 7 with 1 skip, and the rest), fleet 16, vrm formula 7,
+    stm stacks 47. These fail on main too: move.bats 3, 4 and 7; isolation.bats 9 and 10 (resolve,
+    scope and tsm suites; cxm and tsm with no guard); layering.bats 8, whose hits are the same as
+    main's.
+  - Not run: a real `install.sh --fleet` and `ppm install anfs/anfs-temp` (task 7's fresh-machine
+    rung, README step 4 in the tap); `brew audit`/`brew test` of fleet (the tap is not tapped on this
+    Mac); anfs-temp's nested stm and ppm runs against the real tools (the stubs stand in for them).
 
 ## The uis and the bus (2026-12-23)
 
@@ -497,6 +536,44 @@ them pushed or copied first. On a machine with core and pcm (podman, varlock) fr
 6. The ReadCache's stale read after a failed revalidation is recorded, not fixed: it is the ui
    toolkit's design (sdk), and the fix's line (a tool's error against an unreachable API) is the
    ui's owner's to draw.
+
+## The fleet door (the person, 2026-12-23)
+
+**Decided:** (the person, 2026-12-23) two front doors, anfs and fleet, over core. Each has a
+formula (anfs-io/tap/anfs, anfs-io/tap/fleet) and an install script path that installs Homebrew
+and that door (`install.sh`, `install.sh --fleet`). The other door is then a package (`ppm install
+anfs/fleet` from anfs, `ppm install anfs/anfs-temp` from fleet), so either order ends with the same
+machine. anfs-temp is the person's name, temporary until the rename after the cutover.
+
+Sapphire's path (macOS, a leaf): `install.sh --fleet`, then `ppm install anfs/anfs-temp`. The
+first installs Homebrew, the fleet formula (with anfs-core) and runs `anfs setup`: the base
+packages and anfs/fleet. The second brews the anfs formula and installs the anfs layer (the
+anfs/system stack and anfs/herdr), which is what `install.sh` alone leaves. `ppm install -n
+anfs/anfs-temp` shows both first.
+
+## Choices in the fleet door (Claude's choices, not confirmed by the person, 2026-12-23)
+
+1. fleet.rb installs its file into share/anfs/setup.d, not its pkgshare (share/fleet): the
+   directory is every layer's, and `anfs setup` reads only that one.
+2. A checkout's setup now installs anfs/fleet too. This follows task 4's choice 7: a checkout has
+   every layer's file, so `anfs setup` from a checkout (`--dev`) sets up both doors. On this Mac
+   anfs/fleet is installed already (runbook step 6).
+3. The skip rule is "brewed only where this anfs is Homebrew's" (ppm_anfs_how: brew), not "the tap
+   is tapped". A tapped tap on a checkout machine would still put a second anfs on PATH, and the
+   checkout already has the setup files. It covers all three of anfs's formulas.
+4. PPM_ANFS_ABOVE lists the fleet formula, so the anfs upgrade (`meta.anfs.min`) upgrades anfs-core,
+   anfs and fleet together, whichever of them are installed.
+5. anfs-temp's mechanism is its install hook reading the anfs layer's setup file, not `depends:`.
+   That keeps one list (setup.d/anfs.yml, the list `anfs setup` reads), and it gives what depends
+   cannot: stm's record of anfs/system and the stack's skills. It is reversible through its own
+   record and never removes what was there before.
+6. `install_check`, a new optional read-only ppm hook (AGENTS.md, "install.sh Hooks"), is how
+   `ppm install -n` shows what a hook will change. Before the anfs formula is brewed, anfs-temp's
+   reads core's source's copy of the setup file.
+7. anfs-temp lives in kernel's packages/ beside anfs/fleet (its layer is anfs) and starts at
+   0.1.0-dev.1. Its post_install says what it did with user_notice, which shows under -q too.
+8. install.sh takes ANFS_INSTALL_FLEET=1 as well as `--fleet`, as every other option has a
+   variable; `--help` is new.
 
 ## The Mac's cutover runbook
 
