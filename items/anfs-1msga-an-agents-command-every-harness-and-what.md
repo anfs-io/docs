@@ -246,3 +246,67 @@ Example:
 - The Debian bug is fixed: systemd's default kill mode kills the agents when anfsd restarts.
 Deferred until the person is back: `wsm new -i` asking which agents a space runs, and which MCP
 servers a dispatched run gets.
+
+## Lifecycle hooks: built (Claude, 2026-12-23)
+
+Kernel 4acc49c and its follow-up (lib/agm/hooks.sh, `agm help hooks`), extensions (anfs/claude
+0.6.0, anfs/opencode 0.5.0, anfs/pi 0.4.0), runtime (`agents.hooks` is no role).
+
+- The shape is the decided one: `agents.hooks.<event>` is a map of actions, or `off`. The guard is
+  `before-edit: {guard: block}`, or `{guard: {level: block, except: [events]}}` for its except
+  list. `before-edit` takes only `guard`, and `guard` goes only in `before-edit`. `run` takes a
+  command or a list of them; `read` takes files (relative to the space's directory) and
+  `{run: <command>}`.
+- The five layers:
+  - the machine's defaults: agm's shipped `~/.config/agm/hooks.yml`, then the machine's own
+    `hooks.local.yml`;
+  - the organisation;
+  - each ancestor;
+  - the space;
+  - the machine's overrides: `hooks.override.yml`, `AGM_HOOKS=off`, `AGM_HOOKS_OFF="<event> ..."`,
+    and `AGM_GUARD_LEVEL`.
+
+  A list overrides the one below it. The guard's `except` is the one union. `agm hook show
+  <space>` names each value's layer.
+- The machine default for `start` (cxm, anfs-rcld0) is `{read: [CONTEXT.md, {run: cxm show
+  --json}], limit: 8k}`. A space that declares its own `start.read` replaces that list.
+- `wsm migrate` moves the old top-level `guard:` into `agents.hooks.before-edit.guard`, and `wsm
+  validate` warns about the old key. Chorus reads the old key, so the person runs `wsm migrate`
+  after `agm sync` (the cutover).
+
+### The runner's interface (for cxm and every other caller)
+
+One command; nothing else runs a hook:
+
+    agm hook run <event> [--space S | --dir D] [--json] [-- <path>]
+
+- The space is `--space`, else the deepest installed space holding `--dir` (or the current
+  directory). In no space, the answer is empty and the exit is 0.
+- The actions run from the space's directory. Read grant.
+- `--json` returns:
+
+      {event, space, dir, decision, reason, text,
+       actions: [{action, from, status, detail}]}
+
+  - `decision` is `deny` (before-edit's guard blocks; exit 1), `note` (text for the agent), or
+    `none`.
+  - `text` is what the event adds to the session: `read`'s output, capped at the event's `limit`
+    (default `AGM_HOOK_LIMIT`, 8k).
+  - Each action's `status` is one of `ok`, `refused`, `failed`, `truncated`, `unsupported` or
+    `off`. `from` is the layer that stated the action.
+- Without `--json`, the command prints the text.
+- `run`, and `read`'s `{run:}`, run only an anfs tool's command whose `<tool> __grant <words>` is
+  `read`. Anything else is refused, and the refusal is recorded as the action's status. The
+  event's runs share `AGM_HOOK_TIMEOUT` seconds (default 10).
+- `deliver` and `notify` are recorded as `unsupported`: the runner does not run them. They belong
+  to the harness adapter (the coordinator's wake) and to the session host.
+- A harness lists the events its adapter runs in `meta.harness.hooks.events`: Claude Code has
+  start and before-edit; opencode and pi have before-edit. `agm check` reports any declared event
+  a harness cannot run, as `unsupported`; this does not fail the check.
+- For cxm:
+  - `stop: {run: [cxm gather]}` is refused, because `cxm gather` takes the write grant. Gathering
+    stays with anfsd's schedule (`cxm gather --due`).
+  - To make a `stop` or scheduled entry write, the runner needs a grant of its own. That is the
+    person's call, not built.
+  - The runner is the place to add one: a scheduled entry is `agm hook run <event>` called by
+    anfsd's schedule.
