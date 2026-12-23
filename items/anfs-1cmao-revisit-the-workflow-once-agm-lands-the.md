@@ -218,3 +218,41 @@ The person: Claude is the only agent on this machine; agents need not be so guar
 process, just do the work.
 
 **Decided:** (the person, 2026-12-23) the stack is named `agents` (for now): nats, anfsd, agm, and the skills agm, dsm and orient; the ui container and the skills anfs-ui-page and project-eval leave it.
+
+## Phase B: built (Claude, 2026-12-23)
+
+Built as lifecycle hooks (anfs-1msga): the guard is the before-edit hook's `guard`, the brief is
+the start hook reading cxm's CONTEXT.md and `cxm show`. Merged to the clones' main:
+
+- kernel: agm guard, skip, hook (list, show, run), its ui's Guard and Hooks sections; the skills
+  agm (new) and dsm (the records half of chorus's, Reports, references/method.md); the `agents`
+  stack (nats, anfsd, agm; the skills agm, dsm, orient) and the `ui` stack (`stacks: [anfs/agents]`,
+  anfs/ui running), both core's, so the anfs/system dependency resolves; guides/agents.md in
+  place of guides/chorus.md.
+- extensions: claude 0.6.0, opencode 0.5.0, pi 0.4.0 (agm's hooks through `agm hook run`).
+- runtime: `hooks` under `agents:` is no role. sdk: the guard, skip and hook methods.
+- anfs/anfs: the anfs space declares anfs-ui-page and project-eval.
+- events: `guard.skipped`.
+
+The ui is a stack of its own, not standalone: one command installs it with the bus it needs, and
+`anfs remove ui` leaves the agents stack.
+
+Not merged: extensions' branch `chorus-1.0` (worktree ~/work/chorus-1). It holds chorus 1.0.0
+(install.sh only), takes out the chorus and chorus-hello skills and the chorus stack, and has the
+coordinator load the agm skill. Merging it deletes chorus 0.x's hook from the live tree, so it is
+merged after the cutover.
+
+The cutover, the person's, in this order:
+
+1. `ppm install anfs/agm anfs/claude anfs/opencode anfs/pi`, then `agm sync`. agm's handlers go in
+   beside chorus's. agm allows every edit until a space states its guard in the new place, so
+   chorus still guards.
+2. `wsm migrate anfs` and `wsm migrate rws`: guard: moves to agents.hooks.before-edit.guard. agm
+   guards from then on, and chorus stops (it reads only the old key). Check `wsm migrate -n
+   anfs` first: it also turns the space's dispatch: into rules:, and anfs's space.yml says to keep
+   dispatch: while anfsd is older than v0.9.0.
+3. `agm check`: the hooks and guard rows are ok. Then `agm hook run before-edit --json --
+   ~/spaces/anfs/kernel/README.md` gives decision deny and exits 1.
+4. Merge chorus-1.0, then `ppm upgrade anfs/chorus` (its post_install refuses until 3 holds),
+   then `ppm remove anfs/chorus`.
+5. `anfs install agents ui`, then `anfs remove chorus`. remove keeps whatever the new stacks hold.
