@@ -161,7 +161,7 @@ return. Nothing merges into a main except task 0; nothing is pushed.
 - [x] 3. iso, cim, pim, pmm-installers, mise to common; git's and ssh's config marked the person's; herdr in the anfs layer.
 - [x] 4. The formulas: anfs-core (the libraries, ppm, stm) and anfs (core and the anfs tools; depends on git and herdr), from one release.
 - [x] 5. The fleet tool as a package: `fleet join` adopts this machine's machine.yml into a `.fleet` repo.
-- [ ] 6. The ui (the person, 2026-12-23, widened): a common ui gem beside the bus's SDK; the anfs ui refactored onto it, the fleet's pages (the System page) moved out; the fleet app on the same gem; both show a common tool's pages (pcm, pmm...) only when it is installed (plugins shipped by those packages); both optional packages bringing pcm and podman, telemetry its own package. Branch k61py-ui.
+- [x] 6. The ui (the person, 2026-12-23, widened): a common ui gem beside the bus's SDK; the anfs ui refactored onto it, the fleet's pages (the System page) moved out; the fleet app on the same gem; both show a common tool's pages (pcm, pmm...) only when it is installed (plugins shipped by those packages); both optional packages bringing pcm and podman, telemetry its own package. Branch k61py-ui.
 - [ ] 7. Tested from the branch: a temp HOME on the Mac, a fresh Debian VM (pmm) through each rung of the ladder; then merged, and the person's end-to-end test.
 
 ## Log
@@ -238,6 +238,37 @@ return. Nothing merges into a main except task 0; nothing is pushed.
   (137 hits, the same set); task 4 adds three allow lines (herdr in the anfs layer's setup file,
   anfs-k61py).
 
+- Task 6 built (claude-code, 2026-12-23) on branches k61py-ui, not merged, not pushed: sdk
+  93c042a (from sdk main 4ddeab8: sdk has no k61py), kernel 0d663ba (on k61py 8f5ccc3),
+  extensions 5e5e3cf (on k61py 6a44e09). The toolkit is the gem anfs-ui-kit in sdk's `ui-kit/`:
+  the Roda plugin (guards, CSP, static files, page updates, a plugin's assets, restart,
+  Telemetry, error pages, row actions), the plugin host and loader (a plugin may declare kinds),
+  the kinds register and core's kinds (sources, stacks, packages), the RPC client on the SDK
+  (either server: `anfs rpc` per connection or anfsd's; its README says so and
+  rpc_servers_test holds both), the lister (no bus), the list and show parts, the Shell layout and
+  the rail, the theme and scripts, telemetry, the tests' support; 70 tests and RuboCop clean, the
+  scripts' 58 under node. Each app vendors it (`bin/vendor-ui-kit`, as the SDK). anfs's ui keeps
+  spaces, items, agents, the bus, reports, contexts; System left for the fleet's ui
+  (`/admin/system` goes to ANFS_UI_FLEET_URL, else Admin; Telemetry is `/admin/telemetry`, the
+  old address 301/308); the person's links (`/<org>/items/<id>`, no ?repo=) unchanged. pcm's
+  Containers and pmm's Images and Machines are their packages' plugins (`packages/{pcm,pmm}/ui`,
+  meta `ui.plugin` and `fleet.plugin`): installed, shown; absent, hidden. The fleet's ui is
+  `containers/fleet-ui` (anfs/fleet-ui, port 9393): Home is System's content with the node
+  (`fleet show`), then `/nodes` and `/nodes/<node>` (`fleet node list|show`, read by name: the
+  SDK does not type them yet), core's kinds and the plugins' over RPC alone. Packages: anfs/ui
+  (anfs-extensions; pcm, anfsd), anfs/fleet-ui (fleet-extensions; pcm, fleet), anfs/telemetry
+  (extensions, common; pcm); stacks ui 0.2.0, fleet-ui, telemetry; `ppm validate` passes over the
+  three worktrees. Tests in the dev image: anfs's ui 379 runs (442 before: 64 moved to the
+  toolkit, the System and phone tests to the fleet's), the fleet's ui 24, dsm/ui 128, agm/ui 27,
+  chorus/ui 11, pcm/ui 4 and pmm/ui 3 against each ui; RuboCop clean everywhere. Headless check
+  (Playwright's headless shell, containers k61py-ui-check :29292 and k61py-fleet-ui-check :19393
+  from anfs-ui:dev, no tools reachable, stopped after): 14 pages at 1280 and 390 px, no console
+  error; it found the fleet's ui needing Puma's threads (config/puma.rb) and no updates on /nodes,
+  both fixed. Not checked in a browser: an organisation's pages (`/anfs/items/<id>`), which need
+  the tools (dsm/ui's tests hold them). Known: TelemetryRequestLogTest fails now and then with
+  another test's log record first, on k61py too; the layering ratchet fails on k61py (141 hits)
+  and on k61py-ui (138: the vendored copies skipped, three debts paid, none new).
+
 ## The uis and the bus (2026-12-23)
 
 The person asked how the fleet ui talks to the tools without the bus. Proposal (Claude, not
@@ -293,3 +324,51 @@ cutover's merge runs it.
    upgrade`; anfs-core's `link_overwrite` takes over the old anfs keg's bin and lib on the first
    upgrade after the split (to be checked by task 7's upgrade step).
 
+## Choices in task 6, the uis (Claude's choices, not confirmed by the person, 2026-12-23)
+
+1. The toolkit's name is anfs-ui-kit, in sdk's `ui-kit/` beside `ruby/`; sdk's branch k61py-ui
+   starts at sdk main (sdk has no k61py).
+2. The apps vendor it (`bin/vendor-ui-kit <sdk> <ref>`, `vendor/anfs-ui-kit/VENDORED`) as they
+   vendor the SDK: no gem install, no image rebuild. Its gemspec is there for later.
+3. The constants stay `Anfs::` and `Views::`, so dsm's, agm's and chorus's plugins change nothing;
+   each app says what it is through `Anfs::UIKit.configure` (name, brand, service, top, plugins
+   variable). Inside a container both apps read the `ANFS_UI_*` names (the toolkit's contract);
+   outside, the fleet's ui's settings are `ANFS_FLEET_UI_*`.
+4. A plugin may declare kinds (`kind key: ...`), its own in the register; pcm's and pmm's kinds
+   moved to their plugins. Core's kinds (sources, stacks, packages) are the toolkit's, and each
+   app registers the ones it shows. A plugin of kinds alone has no rail entry of its own.
+5. anfs's ui's top place System is Toolkit (its menu: anfs's kinds, Telemetry, Help); Telemetry
+   moved to `/admin/telemetry`; `/admin/system` goes to ANFS_UI_FLEET_URL when set, else Admin, and
+   Home shows "Fleet ›" then. Packages stay in anfs's ui too (core's kind); the fleet's ui shows
+   them as well.
+6. Open on your phone (tsm serve list, the QR code) moved with System to the fleet's Home; anfs's
+   Home has no phone line now.
+7. The fleet's ui: pages at the top (no /admin, no organisations), port 9393, `toolkit: write`
+   (rows' Install, Remove, Up, Down, local only), plugins through `fleet.plugin`
+   (ANFS_FLEET_PLUGINS), the same Containerfile and Gemfile as anfs's ui (one set of gems, trimmed
+   later), the whole toolkit vendored (mermaid included; `--without public/vendor/mermaid` is
+   there to drop it). It reads fleet's methods by name until the SDK is generated with them.
+   No secrets backends page yet: the fleet's design puts `secrets:` in a node's entry later.
+8. The layering ratchet skips `containers/*/vendor/**` (the vendored SDK and toolkit, checked in
+   sdk's own repo), as it skipped the ui's vendored SDK.
+
+## Trying the uis from the branch (for task 7)
+
+The branches are local (k61py-ui in sdk, kernel, extensions; not pushed): a fresh machine needs
+them pushed or copied first. On a machine with core and pcm (podman, varlock) from k61py:
+
+- anfs's ui: `ppm install anfs/ui` (brings pcm and anfsd, which brings nats), or `stm install ui`;
+  then `pcm up ui` (builds localhost/anfs-ui:dev the first time) and open http://localhost:9292.
+  Items, Documents and the Register come with anfs/dsm installed, Agents with anfs/agm, the
+  chorus pages with chorus; Containers with anfs/pcm, Images and Machines with anfs/pmm.
+- The fleet's ui: `ppm install anfs/fleet-ui` (brings pcm and fleet), or `stm install fleet-ui`;
+  `fleet join <owner>` for its Home's fleet (without, Home says how); then `pcm up fleet-ui` and
+  open http://localhost:9393. It needs no anfsd and no NATS: `anfs rpc` (io.anfs.rpc) is enough.
+- The link between them: `ANFS_UI_FLEET_URL=http://localhost:9393` in
+  `~/.config/pcm/containers/ui/local.env`, then `pcm down ui && pcm up ui`.
+- Telemetry (extensions): `stm install telemetry` (anfs/telemetry, GlitchTip), then the uis'
+  `*_OTLP_ENDPOINT` and `*_SENTRY_DSN` settings (README: Telemetry).
+- Their tests, in anfs's ui's dev image: in kernel `containers/ui`,
+  `podman run --rm -v "$PWD":/app:ro -v "$PWD/../..":/core:ro -e ANFS_UI_DOCS_DIR=/core/docs
+  localhost/anfs-ui:dev bundle exec rake`; in `containers/fleet-ui` the same without the docs;
+  a plugin's: `bin/plugin-test <plugin dir>` from either; the toolkit's: sdk `ui-kit/bin/test`.
