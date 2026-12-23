@@ -7,6 +7,7 @@ state: draft
 unit: agents
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T02:36:24+08:00"}
+needs: person
 ---
 
 # The coordinator fixes bug reports: its tools, its instructions, the bug-fix skill's brief
@@ -33,3 +34,72 @@ its wake is unchanged.
 
 Why: anfsd is the bus (the first Decided): the bug-fix flow is legacy from its first build, and
 the work belongs to the coordinator and the tools.
+
+## The proof: a runbook for the person
+
+**Needs the person:** one real report, end to end, in your session at the space's root. Nothing
+below was filed or started by an agent.
+
+The bug: anfs-ugff, `ppm upgrade` marks a cask failed when `brew upgrade` exited 0 (kernel,
+`distro/lib/ppm/upgrade.sh`: what `brew outdated` still lists after the batch counts as failed,
+whatever brew's exit). Small, in one file, still there on main (83f0589), and reproduced with a
+stubbed brew in a temp HOME, as `packages/ppm/tests/upgrade.bats` already does.
+
+Before: a new Claude Code session at the root (`wsm cd anfs`, then `claude`), started after
+`wsm install anfs` linked `bug-fix` into the space, so it loads the skill; `wsm lease holder
+coordinator` names it. anfsd up (`anfs bus status`): its sink writes the report's item. The fix
+rules are off, so no event run starts.
+
+1. File it, from a second terminal inside the space. `ANFS_REPORT_TO` points into the docs
+   store for this one command: the machine's (`anfs.local.env`) is
+   `~/.local/state/anfs/reports/reports.md`, in no space, so its `report.created` would go to the
+   machine scope and wake no coordinator (anfs-6o1zb fixes that).
+
+   ```bash
+   cd ~/.local/share/anfs/spaces/anfs
+   ANFS_REPORT_TO=~/.local/share/anfs/spaces/anfs/docs/BACKLOG.md anfs bug new --package anfs/ppm \
+     --title "ppm upgrade marks a cask failed when brew upgrade exited 0" \
+     --expected "a cask brew upgraded with exit 0 is upgraded, with a note when brew outdated still lists it (anfs-ugff)" \
+     --actual "orca 1.4.240 -> 1.4.310 on Sapphire, 2026-12-16: failed ... brew upgrade exited 0; ppm upgrade exit 1" \
+     --steps "brew stubbed: upgrade --cask orca exits 0, outdated --cask still lists orca; ppm upgrade"
+   ```
+
+   You see: the id (`r-20261224-<n>`); a new bug item in `dsm list --kind=bug` (`report:` the id).
+2. The coordinator wakes with `report.created` (your root session's next input). It reads the
+   report, finds anfs-ugff, and says `<id>: fixing it in job fix-<id>`; then `agm work new
+   fix-<id> kernel` (`agm work ls` shows it).
+3. Its subagent (an Agent call in that session): a brew stub in the job's TMPDIR, a test in
+   `packages/ppm/tests/upgrade.bats`, the fix, the changed suite
+   (`packages/core/tests/all --changed main --rerun --no-timing`, its last line quoted), a
+   commit on `fix-<id>` naming the report, and `VERDICT: fixed: ...`. Another verdict is a
+   result too: what the coordinator does with it is the skill's Part 1, step 5.
+4. The coordinator checks: the commits, the suite run once more in the job, a line in the
+   report item's Log; then `anfs inbox ask merge --job fix-<id>`.
+5. You: `anfs inbox` (STEP merge), `anfs inbox show <request> --diff`, `anfs inbox approve
+   <request>` (`merged kernel <a>..<b> (fast-forward)`). ppm runs from the source: no install.
+6. The coordinator, woken by the approval's events (or told by you, "merged"): `anfs bug close
+   <id> --commit <b> --source anfs/kernel`, `dsm state anfs-ugff done --note ...`, `agm work rm
+   fix-<id>`, and one line to you.
+7. Check: `anfs bug status <id>` is `available`; the report's item is done; `agm run ls` shows
+   no event run; push is yours (`anfs source push`).
+
+Not woken: `wsm event ls --type report.created` in the space (none: the report went elsewhere,
+`ANFS_REPORT_TO`), `wsm lease holder coordinator` (another session holds it).
+
+## Log
+
+- Built (claude-code, 2026-12-24), merged to main, not pushed: extensions 952287a (the skill
+  `skills/bug-fix/SKILL.md`, two parts: the coordinator's steps and the subagent's brief from
+  `prompts/report-created.md`; anfs/coordinator: Agent, Edit, Write, `agm work`, git add and
+  commit, `dsm`, `anfs bug show|note|close`, `agm work merge` for when it exists, the skill, and
+  on report.created the bug-fix skill in its instructions), anfs/anfs e381c9e (`skills:` gets
+  `anfs/bug-fix`; the space's AGENTS.md: a report is the coordinator's, where a fix's suite is),
+  kernel 31ce042d (Testing: "A fix's suite", the changed set in the job; the reference lists the
+  extensions' skills). `wsm install anfs` linked `bug-fix` into the space (`.claude/skills`,
+  `.agents/skills`: 2 links made). `spaces/prompts/` stays: anfsd reads `prompt_file:` when it
+  parses the rules, the disabled ones too (runtime `space.go`); anfs-fz216 removes both.
+  Tests: agents.bats 4/4 on main; psm install of `anfs/bug-fix` in a temp HOME linked it; `wsm
+  validate` ok and `wsm skill show anfs/bug-fix` resolved it, on a temp copy; the kernel's
+  changed set 161 passed, 11 failed, all in files that do not read the two docs and fail the
+  same on main (settings.bats 1-2 and cd.bats 9-10 rerun there: same failures). The proof's
+  runbook above, anfs-ugff its bug.
