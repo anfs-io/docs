@@ -147,6 +147,12 @@ coordinator's session is protected before the rest merges.
 **Decided:** (the person, 2026-12-23) no release until after the cutover; the tap's held
 commit (stm in the formula, anfs-gnla6) goes out with that release.
 
+**Decided:** (the person, 2026-12-23, going AFK for several hours) the work goes on without
+asking: the fleet tool is designed and built first (branch k61py-fleet), then the rest; each
+question an agent meets is answered with the smallest reversible choice consistent with the
+decisions here, and recorded as Claude's choice, not confirmed by the person, for review on
+return. Nothing merges into a main except task 0; nothing is pushed.
+
 ## Tasks
 
 - [x] 0. The coordinator's hooks (agm's, chorus's, wsm's) pass on any internal error and deny only on a guard's decision.
