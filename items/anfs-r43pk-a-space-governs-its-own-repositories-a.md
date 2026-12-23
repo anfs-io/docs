@@ -44,11 +44,17 @@ them. The current behaviour is a bug.
 everything from its parent space, and so on up to the root space. Only what a space names
 (its own repositories) stops at the boundary.
 
+**Decided:** (the person, 2026-12-24) the words, Unix's directory words for spaces: root space,
+parent space (the nearest space above: a directory between with no `space.yml` is a directory, not
+a space), subspace (one word, as subdirectory), inherit, delegate; a setting a subspace may change
+freely, a policy it may tighten and never loosen (the guard's level, approvals, tsm's checks, the
+update policy). Cascade stays the builders' word for the mechanism, linking the consumers' inherit
+and policy. Written in kernel 731f9019 (consumers') and the docs store's GLOSSARY.md. Policy's
+tighten-only is not built yet: today a subspace may loosen anything, so this item builds it before
+the glossary's word is true.
+
 **Needs the person:**
 
 1. The same rule for the other things a parent names in a sub-space (stores:, a rule's job
    repos, links), or the guard alone in this item (Claude's recommendation: the guard here, an
    audit of the others written on this item for the next)?
-2. The words for spaces within spaces (root space, sub-space, parent space, inherit, delegate,
-   and which inherited settings a sub-space must keep and which it may change), settled here
-   through the domain-modeling skill.
