@@ -97,8 +97,11 @@ To write after tsm/01. Likely:
 - [anfs-dd5r](../items/anfs-dd5r-chorus-net-hosts-keep-themselves-in-sync.md) idea, draft: chorus-net: hosts keep themselves in sync when a package moves
 - [anfs-1ny19](../items/anfs-1ny19-the-hub-moves-without-re-joins-a-join.md) plan, draft: The hub moves without re-joins: a join names the hub's role, and the hub on an always-on host
 - [anfs-1pu8y](../items/anfs-1pu8y-layer-publisher-users-scoped-by-space.md) task, draft: Layer publisher users scoped by space: cnfs publishes into cnfs's spaces only, never anfs-dev
-- [anfs-5g2cf](../items/anfs-5g2cf-the-hub-attests-host-an-event-sourced.md) task, draft: The hub attests host: an event sourced from a device's stream is that device's, whatever it says
-- [anfs-5khaa](../items/anfs-5khaa-fleet-version-skew-a-hub-and-a-device.md) task, draft: Fleet version skew: a hub and a device one release apart, tested; an incompatible join refused
+- [anfs-5g2cf](../items/anfs-5g2cf-the-hub-attests-host-an-event-sourced.md) task, draft: The hub attests host: an event sourced from a leaf's stream is that leaf's, whatever it says
+- [anfs-5khaa](../items/anfs-5khaa-fleet-version-skew-a-hub-and-a-device.md) task, draft: Fleet version skew: a hub and a leaf one release apart, tested; an incompatible join refused
+- [anfs-m5qb3](../items/anfs-m5qb3-dvm-s-device-in-code-the-anfs-device.md) task, draft: dvm's device in code: the anfs device command, the devices/ kind, DEVICE_<device> accounts, keys
+- [anfs-niugp](../items/anfs-niugp-the-runtime-readme-s-words-host-and-leaf.md) task, draft: The runtime README's words: host and leaf for device, organisation for layer, logs for emits
+- [anfs-s8jzv](../items/anfs-s8jzv-rename-anfs-bus-layers-and-the-bus-s.md) task, draft: Rename ANFS_BUS_LAYERS and the bus's other "layer" words in code and the event spec to organisation
 - [anfs-ytxbm](../items/anfs-ytxbm-a-hub-at-default-limits-takes-one-device.md) bug, draft: A hub at default limits takes one device: each staging stream reserves 1 GiB of JetStream's 2 GiB
 - [anfs-koe9](../items/anfs-koe9-herdr-laptop.md) plan, done: herdr on the laptop, with the three harnesses
 - [anfs-9i7j](../items/anfs-9i7j-chorus-notify-other-hosts-approval.md) idea, done: chorus-notify: other hosts' approval.requested and run.resolved, without doubling
