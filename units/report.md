@@ -31,6 +31,8 @@ nothing else: it never picks the destination and never calls `gh` itself. Plan 0
 - [anfs-xhvlj](../items/anfs-xhvlj-evaluate-changelog-release-notes-and.md) idea, draft: Evaluate: changelog, release-notes and docs-drift practice vs our claim, evidence, reconcile process
 - [anfs-esvxe](../items/anfs-esvxe-rsm-reports-as-source-definitions-the.md) plan, draft: rsm: reports as source resources, the reconcile process, scores and a judge, in core
 - [anfs-ov2uo](../items/anfs-ov2uo-release-gate-unbacked-claims-and-the.md) plan, draft: Release gate: unbacked claims, and the leftovers of chorus
+- [anfs-6o1zb](../items/anfs-6o1zb-report-created-carries-its-item-and-a.md) task, draft: report.created carries its item, and a report filed in no space reaches the owning space
+- [anfs-zf3vi](../items/anfs-zf3vi-anfs-bug-sink-commits-what-it-renders.md) task, draft: anfs bug __sink commits what it renders (commit.sh), so anfsd's report sink only delivers
 - [anfs-7ez6](../items/anfs-7ez6-anfs-report.md) plan, done: `anfs report`: an issue with its diagnostics, filed where the machine says
 - [anfs-40k7](../items/anfs-40k7-wsm-repo-push-accept-a-space-spec-cnfs.md) bug, done: wsm repo push: accept a space spec (cnfs/) like repo list; hint for a bare id with no repositories
 - [anfs-hiw7](../items/anfs-hiw7-pcm-provision-deprovision-run-a-service.md) bug, done: pcm provision/deprovision: run a service's provision hooks for a consumer that isn't a pcm…

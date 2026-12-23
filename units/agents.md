@@ -84,16 +84,24 @@ and 04. 01 only writes the log and reads it, in the format 02 ships as is.
 - [anfs-bk802](../items/anfs-bk802-psm-search-find-skills-with-their.md) plan, draft: psm search: find skills with their descriptions, repo facts and audits; and psm's ui plugin
 - [anfs-ccw7p](../items/anfs-ccw7p-evaluate-security-audit-skills-for-the.md) plan, draft: Evaluate: security-audit skills for the policy branch (anfs-m1y4f), psm vs the web
 - [anfs-zu0n9](../items/anfs-zu0n9-policy-enforced-in-each-agent-harness.md) plan, draft: Policy enforced in each agent harness: anfsd applies the merged policy per harness
+- [anfs-0y7yr](../items/anfs-0y7yr-anfsd-without-event-runs-the-run.md) plan, draft: anfsd without event runs: the run supervisor, outcomes, landing and harnesses removed
 - [anfs-2aubg](../items/anfs-2aubg-anfs-event-ls-in-go-a-million-lines-in.md) plan, draft: anfs event ls in Go: a million lines in seconds, and -f --once without reading the month first
 - [anfs-30w1u](../items/anfs-30w1u-anfsd-reads-each-space-s-own-approvals.md) bug, draft: anfsd reads each space's own approvals only: inherit them, tightening only, as the policy rule says
 - [anfs-3x19l](../items/anfs-3x19l-review-anfsd-s-jobs-the-bus-daemon.md) task, draft: Review anfsd's jobs: the bus daemon against the work it took on before agm, dsm, rsm and fleet
+- [anfs-591ku](../items/anfs-591ku-agm-work-merge-fast-forward-a-job-into.md) task, draft: agm work merge: fast-forward a job into its sources' main, checked, with source.updated
+- [anfs-9h15d](../items/anfs-9h15d-handlers-on-the-bus-a-package-declares.md) plan, draft: Handlers on the bus: a package declares the events or clock it takes; anfsd runs its command
+- [anfs-fz216](../items/anfs-fz216-the-anfs-space-s-report-flow-on-the.md) task, draft: The anfs space's report flow on the coordinator: fix rules, maintainer, prompts/, post_merge removed
 - [anfs-hau7f](../items/anfs-hau7f-the-shipper-drains-a-backlog-at-one.md) bug, draft: The shipper drains a backlog at one scope's rate: batches taken fairly across scopes
 - [anfs-ip65w](../items/anfs-ip65w-anfsd-in-production-what-limits-it-scale.md) task, draft: anfsd in production: what limits it (scale, security, operations) and the items to make it ready
+- [anfs-iwpr3](../items/anfs-iwpr3-the-inbox-and-approvals-in-agm-requests.md) plan, draft: The inbox and approvals in agm: requests by the tools, performed by the CLI that answers
+- [anfs-k3ehi](../items/anfs-k3ehi-the-coordinator-fixes-bug-reports-its.md) task, draft: The coordinator fixes bug reports: its tools, its instructions, the bug-fix skill's brief
 - [anfs-mxs1l](../items/anfs-mxs1l-backup-and-restore-of-a-host-s-anfs.md) plan, draft: Backup and restore of a host's anfs state: the log, anfsd's records, the bus's users; a drill
 - [anfs-n6t6q](../items/anfs-n6t6q-audit-an-off-host-append-only-copy-of.md) plan, draft: Audit: an off-host, append-only copy of each host's event log; a rewritten month file detected
 - [anfs-nbnay](../items/anfs-nbnay-event-log-retention-month-files-archived.md) plan, draft: Event log retention: month files archived past a window, runs/ and anfsd's records pruned (F8)
 - [anfs-ne9ln](../items/anfs-ne9ln-a-help-sweep-ran-a-bare-agm-resume-a.md) bug, draft: A help sweep ran a bare agm resume: a command that changes the machine ran without asking
 - [anfs-r43pk](../items/anfs-r43pk-a-space-governs-its-own-repositories-a.md) bug, draft: A space governs its own repositories: a subspace's guard is delegated to its own space.yml
+- [anfs-rbutu](../items/anfs-rbutu-fenced-headless-work-through-agm-a-job-s.md) idea, draft: Fenced headless work through agm: a job's agent in the adapter's turn, the 02d fence kept
+- [anfs-tu6kr](../items/anfs-tu6kr-messages-between-spaces-addressed-to-a.md) plan, draft: Messages between spaces: addressed to a space's coordinator, routed by package; a bug one type
 - [anfs-udzpy](../items/anfs-udzpy-the-bus-s-words-glossaries-how-the-parts.md) task, draft: The bus's words: glossaries, How the parts talk, and the renames they ask for
 - [anfs-0xhf](../items/anfs-0xhf-stack-go.md) plan, done: Log: agents/00-stack-go
 - [anfs-fg1v](../items/anfs-fg1v-events.md) plan, done: events: space ids, the log, `events ls`, and the report's events
