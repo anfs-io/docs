@@ -50,3 +50,9 @@ to be 2.1. Then the whole file goes. Lean: about -2,300 lines in all, no depende
 5. The files path (`DSM_INDEX=off`, 10): once show and lint read the index, keep it as the
    index's test oracle, or make the index the only reader and test against fixed expectations?
 6. `dsm index stats` (18): keep, or delete with its test?
+
+## Log
+
+### 2026-12-24
+
+- The four bugs fixed (kernel, each with a test that failed before): an unquoted DSM_AGENT breaking front matter (8d8ca98b, anfs-wck8u), an item taking a notice's id (6026949d, anfs-gdn12), search's guessable /tmp names, now mktemp under dsm's cache (b3017c65, anfs-dtfmd), dsm counts missing needs: lists (e3887d72, anfs-dbsak; search.bats's schema line, 85baa1e3). Each its own bug item, done. The audit's deletions are left: the person picks those.
