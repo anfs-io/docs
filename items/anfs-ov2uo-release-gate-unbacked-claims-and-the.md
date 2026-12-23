@@ -331,3 +331,72 @@ The cleanup:
        directory to `~/.config/chorus`.
     6. `dsm state anfs-1cmao done --note "chorus emptied and removed: anfs-ov2uo"`. Check: `dsm show
        anfs-1cmao` says done.
+- **Decided:** (the person, 2026-12-24) "chorus is eliminated from the vocabulary going forward."
+  Its jobs moved long ago (records to dsm; the guard, skips and hooks to agm; reports to rsm;
+  dispatch and notify to anfsd). The go for this round: merge ov2uo-chorus, run the live runbook
+  on this Mac, delete the package and its code, clear the docs store (CHORUS.md, the glossary's
+  chorus section, the unit and its open items) and sweep every current mention, merging kernel's
+  and extensions' `no-chorus` branches.
+- chorus eliminated (claude-code, 2026-12-24). Each step checked before the next; after every
+  live step `agm guard check README.md` in ~/spaces/anfs/kernel exited 1 (block) and in a branch
+  worktree 0.
+  - Merged: extensions ov2uo-chorus rebased on main (one conflict, packages/chorus/README.md,
+    ov2uo's taken) to df1e6a7 and 1341026; chorus install.bats 7, guard.bats 1, claude
+    guard.bats 4, agents.bats 4: 16/16; `--ff-only` exit 0. The store's ov2uo-chorus rebased
+    clean (5c115d2, a81ed40, 1e0e7fa), `dsm lint` 0 errors, `--ff-only` exit 0. The four
+    ov2uo-chorus worktrees and branches removed (kernel's and anfs/anfs's were merged already),
+    and extensions' superseded chorus-1.0 (1d244ad, ~/work/chorus-1), whose commit named
+    anfs-1cmao and kept it from done.
+  - Live, in order. Backup first: `~/.local/state/anfs/ov2uo-backup/` (settings.json, chorus/).
+    `stm list` showed bus and ui not installed and the chorus stack's record still holding the
+    ui container, orient and anfs-ui-page alone: `stm remove chorus` would have run `pcm remove
+    anfs/ui`. `stm install bus -y`: claims only (all 15 there), plus the skill agm linked; ui
+    not installed, because its status step runs `pcm up ui`, which podman-compose recreates when
+    the config hash moved (a ui restart). `STACK_REMOVE_KEEP='containers|anfs/ui' stm remove -y
+    chorus`: claims let go, nothing removed but the user-scope anfs-ui-page link (the space links
+    its own), the ui container kept running (`pcm ps`: up 6 hours). ppm has no `-n`: `ppm remove
+    anfs/chorus </dev/null` printed its plan ("About to remove: anfs/chorus") and stopped at the
+    confirm (77). `ppm remove -y anfs/chorus`: "Took chorus's Claude Code hooks out of
+    ~/.claude/settings.json (agm's guard and start hooks are there)", OpenCode's and Pi's
+    chorus.ts out, "Took ~/.config/chorus away (as it was before chorus)", the state left
+    (history). `psm remove -y anfs/chorus anfs/chorus-hello`: chorus-hello unlinked, chorus kept
+    for the stack's claim stm had skipped ("already gone": its source missing); `psm remove -y
+    --by stack:anfs/chorus anfs/chorus` unlinked it. Checks: no chorus command in settings.json;
+    ~/.local/bin/chorus, ~/.local/lib/chorus, ~/.config/chorus, ~/.cache/chorus gone; opencode
+    and pi hold agm-guard.ts only; `stm list`, `ppm list`, `psm list` and every record name no
+    chorus; agm's before-edit hook denies kernel/README.md on main. The full output is in the
+    session's scratchpad (no-chorus/log/live.log).
+  - Deleted: packages/chorus (extensions a77ebac), the text (2fea489, f847911: AGENTS.md,
+    README, obsidian, herdr-tui, 1password, firstmate, claude, opencode, pi, telemetry,
+    project-eval); `ppm validate` 76 ok, 28 warn, no fail. Kernel 7 commits (ed8ea3d7 to
+    1de76dc2): comments and AGENTS.md, layering (chorus out of STACK_TOOLS, 23 allow lines), the
+    tests' sample data (rpc-declared 13/13, rpc 44/44, events 36/36, pcm plugins 6/6 and
+    packages 12/12, agm guard 17/17 and hooks 7/7, dsm glossary 9/9 and store-migrate 5/5;
+    system.bats 6 and 10, upgrade-leftovers 1-3, rail_test's Toolkit test and app_test's helper
+    fail on main too); merged `--ff-only`. anfs/anfs 61f0841 (dev's lifecycle test),
+    rjayroach/anfs 9faf993 (agents-conf AGENTS.md: "a space agm guards"). rws-io/.anfs already
+    said "guarded by agm" (48917d8).
+  - This store: CHORUS.md deleted (four old items link its last version, 40ccd23); the
+    glossary's chorus section removed: section, guest section, voice, sitting, section leader,
+    lead and crew were chorus's only (nothing in agm, dsm, wsm, anfsd or the ui uses them so;
+    "voice", "lead", "section" appear only as plain English), none moved; agm and dsm added, chorus
+    their Old names (the trailer's old name moved into dsm's). Units agm and dsm made (anfs-1cmao
+    question 13); the chorus unit's 40 open items: 22 to dsm, 4 to agm, 3 to agents, 1 to report,
+    2 to ppm, 1 to ui, 1 to wsm-spaces; done anfs-1cmao, anfs-2tsy, anfs-krd7m; dropped
+    anfs-2h75h, anfs-gc63c, anfs-j0ud (reasons in their logs). The unit is `dropped`, history
+    kept. 18 open items retitled to the commands' owners. README, COMMANDS, DELIVERABLE,
+    AGENT-NATIVE, ROADMAP and seven units' current text rewritten.
+  - What `rg -i -w chorus` still finds, all history or data: kernel's release notes (0-50,
+    0-51), dsm's FORMAT.md changelog and the old file and trailer names dsm migrate reads
+    (`chorus.yml`, `Chorus-Item:`: FORMAT.md 248 and 895, README, dsm.sh's DSM_OLD_FILE and
+    DSM_OLD_TOOL, store-migrate.bats and helper.bash); in this store, items, logs, reports,
+    releases, notes, dev-process's Thread 1, MIGRATION.md, the chorus and workflow units, the
+    units' generated lists (done items' titles, file slugs), the glossary's two Old names, and the
+    outside "Chorus" projects anfs-aq89 and anfs-s148 surveyed. Extensions, anfs/anfs, the
+    person's source and rws-io/.anfs: nothing.
+  - Claude's choice, not confirmed by the person: the ui stack not installed (the container runs,
+    held by no stack: `stm install ui` when a ui restart is fine); STACK_REMOVE_KEEP used to keep
+    the container; anfs-ui-page's user-scope link removed (the anfs space links it); dsm's
+    migrate of old stores kept (its names are data in other organisations' history); the chorus
+    unit `dropped` (the format has no archived state; done is derived); the chorus-1.0 branch
+    deleted.
