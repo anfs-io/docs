@@ -191,6 +191,50 @@ running as the person can type into any agent. herdr-core's also runs commands a
 5. Debian: extend anfs/herdr to Linux servers (the vendor installer is already cross-platform; add
    the linger check) and run the same smoke test in a pmm VM, since coordinators on servers are the
    point of agm.
+   **Run** (Claude, 2026-12-23, a pmm VM from anfs/debian-13, arm64, 4 CPUs, 6 GB; hc 0.1.23,
+   OpenCode 2.6.6 by its path from mise's install, no key, no fnox: OpenCode Zen's free "Big
+   Pickle"; destroyed after). Installed as a Debian user would: kernel's install.sh (Homebrew, its
+   apt prerequisites, the anfs formula, `anfs setup`) with the host's sources and a local tap of the
+   formula (`--tap`: the tap repo is private and v0.51.0 is unreleased), then `ppm install
+   anfs/herdr anfs/agm anfs/opencode`.
+   - Broke, fixed: (1) the formula did not install `stm`, which `anfs setup` runs (anfs-gnla6):
+     homebrew-tap 1336444 installs `distro/bin/stm`. (2) Every adapter was "no-adapter": a fresh
+     machine's package root is `~/.local/share/anfs/extensions` (anfs setup), agm looked only in
+     `~/.local/lib/agm.d`: kernel 57bd940, agm finds adapters in the package root too
+     (anfs_lib_dir). (3) `agm session stop` and the sweep printed a line per other user's
+     `/proc/<pid>/environ`: skipped silently (57bd940). (4) The linger check: herdr's
+     session-host `check` (loginctl's Linger, or no systemd user manager; never the core) and
+     agm check's host row (57bd940, extensions d8f2344, herdr 0.7.0); `ppm install` says when
+     linger is off. (5) shell.bats needed zsh, which Debian lacks: zsh's parts skip (d8f2344).
+   - Tests on Debian: packages/herdr/tests 46 ok (session-host.bats 15 against the real core),
+     agm.bats 27 ok; on the Mac the same.
+   - Smoke, all yes: an OpenCode session from `agm session new opencode` reported working and
+     idle (hc's `agent: opencode`), answered "hello world"; `agm send` delivered at idle, and a
+     message sent while it ran `sleep 15` was queued and went in at its idle (`agm session
+     watch`); a second OpenCode asked the first for a fruit through `agm send` in its bash tool
+     and got "apple" back the same way; after `hc server stop`/`start` the `--keep` terminal came
+     back as bash in its folder, the others finished; with linger on, the core (same pid) and an
+     OpenCode ran on through a logout of every SSH session (20 s, past systemd's 10 s stop delay);
+     with linger off (`sudo loginctl disable-linger`) the core and every terminal ended with the
+     last logout; `agm session stop` ended OpenCode's `opencode serve --service` (and its pty
+     daemon) with it.
+
+   **Shortfalls of herdr-core on Linux** (more of the list above):
+   13. hc turns linger on itself: each core start runs `loginctl enable-linger --no-ask-password`
+       ("hc: turned on linger for pmm"), which Debian 13's polkit allows a user for themselves: a
+       system setting changed without asking. Where polkit refuses, it says to run the sudo line.
+   14. `keeps_running_after_logout` (server.status, hello) is read at the core's start: after
+       `disable-linger` it still said true, so a check must ask loginctl, not the core.
+   15. Each HC_SESSION ever started leaves a `hc-shutdown-<hash>.service` (oneshot, active
+       exited) in the user manager until it stops; the plan's check `systemctl --user list-units
+       'herdr*'` looks for the wrong name (`hc-serve-*`, `hc-hold-*`, `hc-shutdown-*`).
+   16. A core's environment: an ad-hoc session (no env file) got the PATH of the shell that first
+       started the core, so agm on it was reachable; a core started by a non-login service would
+       not have the package root's bin (agm's long-running agents pass their env file, so they do).
+   - Not herdr's, found on the way: mise's npm backend installed `npm:bats` (anfs/node) without
+     its executable on Debian (apt's bats 1.11 used instead); on Linux `hc kill` alone ended
+     OpenCode's serve this time (a child of the TUI, not re-parented as on macOS), the sweep
+     covered the rest.
 6. Keep anfs/herdr's minimum pin and `updates: notify`: herdr-core is 0.1.x, weekly releases
    (0.1.10 on 2026-10-23 to 0.1.23 on 2026-12-01, commits daily since), protocol "preview",
    checksummed by an HTTPS manifest only (the macOS bundle is code-signed). The adapter checks

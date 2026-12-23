@@ -406,3 +406,7 @@ person's `agm resume`.
   kernel eef4a9f: ANFSD_WATCH, anfs bus status's session watch row, one watch a machine; the herdr
   host's watch never starts a stopped core), checked live: a bare hc kill swept a daemon; agm's tmux
   session host removed (extensions 734e916; tmux.conf untouched).
+- Debian (anfs-zx2g6 recommendation 5, Claude): herdr and agm proved in a pmm debian-13 VM with
+  OpenCode's free model, every smoke test yes; fixed on the way: kernel 57bd940 and 0788baa (agm
+  0.51.0-dev.12: adapters in the package root, agm check's session host row, a quiet sweep),
+  extensions d8f2344 (herdr 0.7.0: the linger check), homebrew-tap 1336444 (stm in the formula).
