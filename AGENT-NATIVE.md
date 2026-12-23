@@ -174,7 +174,7 @@ was stuck on.
    Everything else is a tenant that uses only those public conventions: anfsd's own dispatcher,
    report sink and podman follower included, with no more privilege than Firstmate, beads or a Pi
    Durable worker would have. The risk this guards against is anfsd accreting workflow opinions
-   until it is chorus again. **Acceptance test:** turn off anfsd's dispatcher for one space and
+   until it is a workflow engine again. **Acceptance test:** turn off anfsd's dispatcher for one space and
    let another tool handle that space end to end, with no change to core.
 
 ## How tools join
@@ -234,7 +234,7 @@ inbox with no human or session in the middle except where an approval is declare
 ## Decided (the person, 2026-10-23)
 
 - **A space is where agents work together; a human is invited in.** The direction of travel of
-  chorus ("inviting agents into the space"), now in anfs. The space is the unit of everything
+  the earlier agent project ("inviting agents into the space"), now in anfs. The space is the unit of everything
   above: identity, topics, inbox, grants, dispatch, approvals.
 - **Actor and role are separate, but only in the event log for now.** Every event records who
   acted and as what in separate fields (CloudEvents extensions `actor`, `actorspace`, `actorrole`;

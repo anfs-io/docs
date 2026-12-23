@@ -6,7 +6,7 @@ state: active
 ---
 
 The anfs ui (core `containers/ui`, Roda and Phlex) and its plugins: dsm's pages and agm's
-sections (core `packages/dsm/ui`, `packages/agm/ui`; chorus's before anfs-1cmao), and cim's and ctm's to come (anfs-7gf9c). One app, for the single operator,
+sections (core `packages/dsm/ui`, `packages/agm/ui`), and cim's and ctm's to come (anfs-7gf9c). One app, for the single operator,
 reached on localhost and the tailnet only; never outside-facing. Its conventions are the standard
 `standards/roda-apps.md`; its telemetry is OpenTelemetry traces (anfs-37q5x).
 

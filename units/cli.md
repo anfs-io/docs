@@ -35,7 +35,7 @@ Depends on: nothing. Runs as its own job beside `../items/anfs-ps91-move.md`, on
    `ANFS_COLOR`; `-h` short and `--help` long everywhere. Measure that help stays fast.
 4. **`04-summary-and-next`** (to write): cim's `status` shape (each row's STATUS, a one-line summary
    of the counts, the NEXT command that takes a row on, then the one next thing overall) as a
-   shared convention in cli.sh/table.sh, adopted by the tools with a `status` (vsm, chorus, ppm,
+   shared convention in cli.sh/table.sh, adopted by the tools with a `status` (vsm, ppm,
    pcm, wsm …), so every `status` reads the same and tells you what to run.
 5. **`05-interactive`** (to write): `-i, --interactive` is built (setup/01: cli.sh asks for missing
    arguments, then options; exit 77 without a terminal; 64 with `-y`), but its by-hand checks were

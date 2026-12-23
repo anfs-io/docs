@@ -7,7 +7,7 @@ generated: {by: claude-code, at: "2026-12-16T09:33:00+08:00"}
 ---
 
 How design is done in an ANFS project: the tools a person or a designer draws in, the handoff to
-code (tokens, the component kit, mockups), and how chorus carries it (attachments, the person's
+code (tokens, the component kit, mockups), and how dsm carries it (attachments, the person's
 review, the skills agents follow). Started after anfs-ui's iterations (anfs-xhlj, anfs-6vcb) felt
 basic: the person chose from text, not pictures, and nobody compared the result to a reference.
 
@@ -24,7 +24,7 @@ The first item's **Needs the person** questions.
 ## Completion criteria
 
 - A pilot (one anfs-ui page) went through the workflow end to end, and its retrospective is in its item.
-- The workflow is written into chorus (FORMAT.md, the ui, the ux-design skill) and used by default
+- The workflow is written into dsm (FORMAT.md, the ui, the ux-design skill) and used by default
   for any new screen or redesign.
 - A designer joining can start from a documented canvas, kit and token pipeline, without a
   migration.

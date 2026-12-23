@@ -102,13 +102,12 @@ machine with no browser, and is what the dashboard's forms are made from.
    person finds today's onboarding not well implemented. Its plan has what changed since 01–05
    were written.
 
-## Later: scaling up (chorus decision 20, 2026-12-15)
+## Later: scaling up (the person, 2026-12-15)
 
 The install is now a base (`core/system`, no background process) and, for scaling up, core's
-`bus` stack (the bus, anfsd, agm) and `ui` stack (the dashboard; chorus's stack before
-anfs-1cmao). Onboarding may ask about it ("more than one machine, or agents working for you?" →
-`stm install bus ui`); not designed yet (BACKLOG, "The base and the
-chorus stack").
+`bus` stack (the bus, anfsd, agm) and `ui` stack (the dashboard). Onboarding may ask about it ("more than one machine, or agents working for you?" →
+`stm install bus ui`); not designed yet (anfs-81u2, "The base and the
+`bus` stack").
 
 ## Input to the space-setup rewrite
 

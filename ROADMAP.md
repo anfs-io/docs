@@ -21,8 +21,8 @@ table below it says what each unit is; the plans say how.
 
 **Order (with the person, 2026-12-15; replaces 2026-12-14's):** finish the main tools first, then
 move to VMs for the final development and test of onboarding and tailscale on an isolated machine.
-**Top (the person, 2026-12-16): the queue in the ui.** `items/anfs-skck-a-linear-style-ui-over-chorus-items-for.md`:
-chorus format fixes and its write path, then a first cut of the ui's plugin seam with the Items
+**Top (the person, 2026-12-16): the queue in the ui.** anfs-skck:
+the format's fixes and its write path, then a first cut of the ui's plugin seam with the Items
 plugin (a Linear-style view of the queue: list, board, item page, waiting on you). Before the
 order below.
 
@@ -30,8 +30,8 @@ order below.
 2. ~~**vsm: Bitwarden** (`vsm/05`): the vsm plugin and the real `bw` integration~~ (done
    2026-12-15: stack 12c839b 5aa601f, vsm 0.8.0, bitwarden 0.3.0; log.md). Live login/unlock
    tested by the person: the steps are log.md's "Live test".
-3. **Smaller items**: wsm→psm passing `--by space:<id>` (moved to chorus, 2026-12-15: it comes
-   with psm's space scope, `units/chorus.md` decision 15);
+3. **Smaller items**: wsm→psm passing `--by space:<id>` (it comes
+   with psm's space scope);
    `residue-remove.sh`; ~~ppm remove restoring stale backups and psm's spurious note on a gone
    package~~ (done 2026-12-15: core a03c420, ppm 0.11.1, psm 0.5.2; BACKLOG).
 4. **pmm / machines** (`units/machines.md`): 04's open commands, profiles as YAML, the machine file
@@ -59,21 +59,20 @@ order below.
    that only renames. First candidates: vsm (fnox and the OS keychain; `items/anfs-1sw5-simplify.md`), pmm
    (against Lima and tart, more so after cloud-init), ppm's dotfiles half (against chezmoi, stow,
    home-manager). Likely to pass: pcm, psm, cim. And what 1-5 taught.
-7. **chorus**, as revised 2026-12-15 (`units/chorus.md` decisions 12-20). **M8's first slice moved
+7. **The agent layer**, as revised 2026-12-15, then built as agm, dsm and rsm (anfs-1msga,
+   anfs-hgiui, anfs-1cmao). **M8's first slice moved
    ahead** (the person, 2026-12-15): ~~`items/anfs-l00k-one-bus.md`~~ (built 2026-12-15, not pushed;
    log.md).
    - It gives two Macs one bus: NATS leaf nodes as a star, `host` on every event (spec 1.3.0),
-     `chorus notify` and `anfs report show --host`.
+     anfsd's notify and `anfs report show --host`.
    - The two-server test passed on this Mac.
    - The live test on the two Macs, and anfsd v0.5.0's release, wait for the person (the plan,
      "Needs the person").
 
-   The rest of chorus: the user-level agent
-   layer, built on the VMs: psm's space scope, then 03 harness layer, 04 workflow, 05 agent
-   tooling moved in, 06 status, 07 next and note, 08 status line. ~~Decision 20, the base and the
-   `chorus` stack~~ (done 2026-12-15, ahead of the rest: core cce5b7b, anfs 0.28.0, core/system
-   0.2.0, pcm 0.13.0, ui 0.4.0; stack af71f22): the base runs no background process, `anfs
-   install chorus` scales up; the report plan moved to the workflow package (`units/workflow.md`).
+   The rest of the agent layer is agm's lifecycle hooks and guard, dsm's records and rsm's
+   reports (`units/agm.md`, `units/dsm.md`, `units/report.md`). ~~The base and the scaling-up
+   stack~~ (done 2026-12-15: core cce5b7b, anfs 0.28.0, core/system 0.2.0, pcm 0.13.0, ui 0.4.0;
+   stack af71f22): the base runs no background process, `stm install bus ui` scales up.
 8. **cim and ctm** (`notes/cim-eval.md`, 2026-12-15): settle the cim / ctm / deploy / metal
    boundary (after reading backplane's cim docs), cim to anfs's conventions with its apply bug and
    fingerprints, the node and cluster plays, then ctm's contract and ctm.
@@ -81,23 +80,14 @@ order below.
    (stack 990fac5, cim 0.5.0; `notes/cim-eval.md` "Done"); the boundary, the plays and ctm wait
    for the person.
 
-- [ ] `chorus` (`units/chorus.md`, from `dev-process/README.md` Thread 1): chorus becomes an
-      agent-first project manager in `stack/chorus`, outside the projects it manages
-  - [x] `items/anfs-ko1r-guard.md` — merged and installed 2026-12-11 (see `log.md`): projects, `chorus check`/`brief`/`skip`, the Claude
-        Code adapter, the skill, chorus out of obsidian (git hooks: 03)
-  - [x] `items/anfs-bl0i-harnesses.md` — merged and installed 2026-12-11 (with 02b, see `log.md`): the OpenCode and Pi adapters
-  - [x] decision 20 (2026-12-15): the base (`core/system`, no background process) and the
-        `chorus` stack (`stack/stacks/chorus`: the bus, the dashboard, chorus); see `units/chorus.md`
-  - [ ] revised 2026-12-15 (the agent layer; the workflow apart; anfs's agent tooling moves in):
-        psm's space scope, then `03-harness-layer`, `04-workflow`, `05-agent-tooling`,
-        `06-status`, `07-next-and-note`, `08-statusline`
-  - Paused 2026-12-11 after 02: chorus is used on the next two units first; what goes wrong
-    there shapes 03 and 04
+- [x] the agent layer (from `dev-process/README.md` Thread 1): the guard and its harness adapters
+      (anfs-ko1r, anfs-bl0i, 2026-12-11), the base and the scaling-up stack (2026-12-15), then agm,
+      dsm and rsm (anfs-1msga, anfs-hgiui, anfs-1cmao, anfs-ov2uo); `units/agm.md`, `units/dsm.md`
 - [x] stack/opencode and stack/pi pinned to their majors (2, 1); pi's `ANTHROPIC_API_KEY` from fnox
       (rjayroach/pi's `pi.toml`, the item avante uses) (2026-12-11). Pi's default provider is set
       after the person's first 1Password approval
 - [x] `shell-frameworks` (`units/shell-frameworks.md`): stack/oh-my-zsh out of stack/zsh,
-      stack/oh-my-bash on stack/bash; the first unit chorus manages in use. Decided 2026-12-11:
+      stack/oh-my-bash on stack/bash; the first unit under the guard in use. Decided 2026-12-11:
       p10k goes with oh-my-zsh; every zsh and bash file works without a framework
   - [x] `items/anfs-08jy-oh-my-zsh.md` — merged and installed 2026-12-12: plain zsh stands alone;
         stack/oh-my-zsh with p10k; history in `$XDG_STATE_HOME/zsh/history`
@@ -128,7 +118,7 @@ order below.
 - [ ] `docs-cleanup` (`units/docs-cleanup.md`): anfs-dev's docs true again, the untracked work
       since 2026-10-24 brought in
 - [ ] `harnesses` (`units/harnesses.md`): drop-in instructions, hooks and status line per harness,
-      owned by each harness's package; chorus/07 after it
+      owned by each harness's package
 
 ### Then: tooling
 

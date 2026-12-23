@@ -1,14 +1,14 @@
 ---
 type: unit
 id: harnesses
-objective: "Every coding-agent harness anfs installs can be extended by dropping a file into a directory — instructions, hooks or extensions, the status line — so any package (chorus, the person's own layer) adds to a harness without owning its config files"
+objective: "Every coding-agent harness anfs installs can be extended by dropping a file into a directory — instructions, hooks or extensions, the status line — so any package (agm's hooks, the person's own layer) adds to a harness without owning its config files"
 state: active
 v1_status: "decided 2026-12-11 with the person; plans to write"
 ---
 
-> **Folded into chorus (2026-12-15, `units/chorus.md` decision 12):** chorus is the one manager
-> of the harnesses' drop-ins, as psm is of skills; packages hand their files to chorus. The drop-in
-> kinds and bands below still hold.
+> **Now agm's (anfs-1msga, anfs-1cmao):** agm's lifecycle hooks are what each harness's adapter
+> runs (`agm help harnesses`); the drop-in kinds and bands below still hold. What follows is
+> history, as written.
 
 # harnesses
 

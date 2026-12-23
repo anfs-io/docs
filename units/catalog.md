@@ -71,7 +71,7 @@ one resolution, and "where did this come from" is always a file to open.
    definition pointing at its repo (`skills/<name>/skill.yml: {from: npx:mattpocock/skills}`), not
    psm's own `~/.config/psm/*.yml`; psm records what it installed. A space's `skills:` names skills
    (which may point at a remote), not npx repos directly.
-6. **Stack tools' own config is not a resource** (vsm, ovm, cim, chorus...): fine as it is; vsm
+6. **Stack tools' own config is not a resource** (vsm, ovm, cim...): fine as it is; vsm
    writing into a source checkout is flagged for vsm's review (secrets/04).
 7. **A cleanup plan**: the doc/code mismatches and pre-anfs leftovers the inventory lists.
 

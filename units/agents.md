@@ -6,8 +6,8 @@ state: active
 v1_status: "decided 2026-10-23 (AGENT-NATIVE.md, \"Decided\"); 01 merged 2026-10-23; 02 and 03 merged 2026-10-23; 03 accepted 2026-10-24; plan 04 written 2026-10-23 for review; plan 05 written 2026-10-23 for review; review 2026-10-24 (AGENT-NATIVE-REVIEW.md): 02d planned, 04 amended, 05 revised; 02d merged and installed 2026-10-24; 05a (events repo, local, untagged) and 05b merged and installed 2026-10-24, stream recreated in the new subject shape; plan 06 written 2026-10-24 for review"
 ---
 
-> **Moving to chorus (2026-12-15, `units/chorus.md` decision 16):** dispatch (02b), the inbox and
-> approvals (04) and the coordinator (06) become chorus's, opt-in; the event log, NATS, anfsd's
+> **Not moved (2026-12-15's plan, undone by anfs-1msga and anfs-1cmao):** dispatch (02b), the inbox and
+> approvals (04) and the coordinator (06) stay anfsd's and agm's; the event log, NATS, anfsd's
 > shipper, recorder and podman follower, the spec (05) and space ids stay anfs's mechanisms
 > (principle 9). wsm stops writing a space's `.claude/settings.json`.
 
