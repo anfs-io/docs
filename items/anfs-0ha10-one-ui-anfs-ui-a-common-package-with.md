@@ -48,7 +48,7 @@ adds its own plugin (fleet's cim among them). The fleet ui app is no longer a th
 Whether anfs or fleet, as concepts, need framing pages of their own (and what would provide
 them) is for an agent's evaluation.
 
-The evaluation: [research](anfs-0ha10-one-ui-anfs-ui-a-common-package-with.research.md).
+The evaluation: [research](anfs-0ha10-one-ui-anfs-ui-a-common-package-with.research.md) (rounds 1 and 2).
 
 **Decided:** (the person, 2026-12-23) core's app runs natively and depends on Ruby (Homebrew's,
 the package's dependency). The container way is kept, on hold: no further development on it,

@@ -1,7 +1,7 @@
 ---
 type: research
 date: 2026-12-23
-description: "Core's app runs natively (Homebrew's Ruby, a user service on core's service.sh, its own bundle); plugins come from ppm's meta; no framing pages; the menu by task; the fleet ui goes first"
+description: "Core's app runs natively on Homebrew's Ruby with plugins from ppm's meta; round 2: a terminal hand-off and owner-only tailnet writes, collections declared by their door packages, anfs-console's look in three steps"
 generated: {by: claude-code, at: "2026-12-23T23:04:08+08:00"}
 ---
 
@@ -361,3 +361,231 @@ layer's.
 4. No framing pages for anfs and fleet (3), and the menu by task with the sections of 4?
 5. "This computer" for the section, through the domain-modeling skill?
 6. The ui and fleet-ui stacks dropped, `ppm install anfs/ui` the ladder's step?
+
+## Round 2 (2026-12-23)
+
+After the person's two further decisions (native, depending on Ruby, the container way on hold;
+a collection has its own framing, and the styling follows anfs-console). Round 1's
+recommendation 3 (no framing pages) is withdrawn; its recommendation 4 (sections by task) is
+replaced by 2 below. Read for this round: anfs-console in the cnfs testbed (README, `app/components`
+shell, rail, status, its Tailwind entry and tokens, its `config/initializers/partitia_ui.rb`, its
+`docs/screenshots`; read only), the toolkit's `assets/app.tailwind.css`, `public/app.css`,
+`lib/views/{shell,rail}.rb`, `lib/anfs/ui_kit/roda.rb`'s guards, `lib/anfs/notify.sh`, agm's
+`attach` declaration, `anfs -h` and `fleet -h`. Screenshots of the shipping app, taken with
+Playwright's headless shell against http://127.0.0.1:9292 (GET only, 1280 x 900 and 390 x 844,
+light and dark): `~/work/0ha10-shots/` (beside the other `~/work/*-shots`, not in the docs store);
+anfs-console's are `~/work/cnfs-testbed/anfs-console/docs/screenshots/`.
+
+### 1. Native: what it opens, what it exposes
+
+Recommendation 1: take what native gives the app itself now (no mounts, ports or image; the
+restart in-process; the real peer address; speed), add one new kind of action, the hand-off to
+the person's terminal and editor on this computer, through the CLI; keep "the ui only calls the CLI
+through RPC" for everything else; and close the exposure that is there today, the tailnet serve,
+with identity from Tailscale's headers.
+
+What changes in the app itself, from the code:
+
+1. Mounts and their allow-list go: compose.yml's four `x-pcm.allow_mounts` (the NATS reader's
+   password, the event log, core's docs, reserved-names) become paths the app reads; pcm's
+   override and `ANFS_UI_PLUGINS` go (round 1, 2).
+2. No ports or forwarders: Puma binds `ANFS_UI_BIND:ANFS_UI_PORT` itself; no gvproxy between the app
+   and the RPC socket, no `host.containers.internal` (the bus URL, the OTLP endpoint, the DSN).
+3. The restart is the process's own (Puma's), not `anfs.detach` of `pcm down ui` then `pcm up ui`
+   (`Anfs::Restart`, `Anfs::Stale.restart`, `Views::Failure.restart` and `.rebuild`: the stale
+   banner's "Restarting..." and its three-minute fallback text go). No image to rebuild after a
+   Gemfile change: `bundle install` and a restart.
+4. Styles: Tailwind's `--watch` hears edits on macOS (the podman machine never did), so
+   `Anfs::Styles.refresh`'s rebuild on a page, when a source is newer, can go.
+5. The guard sees the real peer. In a container every request came from podman's forwarder, so
+   `may_act?` (roda.rb) trusts whatever is published on loopback (`opts[:local_only]`). Natively
+   `REMOTE_ADDR` is the browser's, so "local" means this computer (with the serve's caveat below).
+6. Speed: each RPC call no longer crosses gvproxy and the podman VM, and the event log is read
+   from disk instead of a virtiofs mount [unverified: not measured].
+
+The new kind of action, a hand-off (built as commands first, then buttons):
+
+7. Today a command that needs a terminal is error 77 and the page says "Run this in a terminal:
+   <command>" (`agm attach`, `agm skip end`, `tsm join`, a confirm without `yes`, sudo). A core
+   command, say `anfs terminal -- <argv>` (the name to settle), opens the person's terminal (their
+   `TERMINAL` setting: Ghostty here; `open -na` on macOS, `$TERMINAL -e` on Linux) running that argv
+   in their login shell: their environment (mise's shims, the 1Password ssh agent, `gh`'s auth),
+   which no service has. The page's 77 becomes a button: "Attach" on an agent's row (agm attach in
+   herdr-core), "Run in a terminal" on a refused write.
+8. `anfs open <path>` (a source's, a space's or a store's file, nothing else: the path checked as
+   Help's are) in the person's editor (`VISUAL`, in that terminal for nvim) or the system's opener:
+   "Edit" on an item, a document, a package's package.yml, a space's space.yml; "Open the
+   directory" on a space (a terminal at its directory).
+9. Both are a new grant, `desktop`: a command that needs this computer's screen. The API serves it
+   only to a caller that says the request came from this computer's browser (the app does, from
+   the peer address and no Tailscale identity), never to anfsd's dispatched runs, and refuses it
+   from the phone. A browser on the tailnet sees no such button.
+
+What native does not change (said so the expectations are right):
+
+10. Git and ssh: Push and every other write still run through `anfs rpc` (stdin `/dev/null`, the
+    RPC agent's environment), container or not. Whether the 1Password agent signs is the RPC
+    service's environment (`SSH_AUTH_SOCK` in its unit, a setting as `ANFS_SERVICE_PATH` is), not
+    the app's; the hand-off (7) is the way for anything interactive.
+11. Notifications: core has them (`anfs notify`, anfsd's notify sink for a space's rules). The app
+    need not post any: the browser's own notifications (a tab open) at most, later.
+12. Reading files directly (a store's markdown instead of `dsm show`) would be faster, but it puts
+    logic in the ui: the rule stays.
+
+What it exposes, and the mitigations:
+
+13. The serve is the exposure that matters, and it is there today. `tailscale serve` proxies `/`
+    to 127.0.0.1:9292, so a tailnet request reaches the app from loopback: in the container,
+    published on loopback, `may_act?` is true for every request; natively `REMOTE_ADDR` is
+    127.0.0.1 for them too. Either way every device on the tailnet can install, remove, push and
+    stop. Mitigation: the serve adds `Tailscale-User-Login` to a tailnet request [unverified: the
+    header's presence for `serve`, not funnel, was not checked here]: a request carrying it is
+    remote, whatever its address, and may act only when the login is in `ANFS_UI_OWNERS` (the
+    person's own login by default, asked at install); one with it and the address not loopback is
+    refused. No hand-off (9) for a remote request, ever.
+14. Full access, no login: an exploitable bug in the app, a plugin or a gem runs as the person
+    (their ssh keys, their tokens), where in the container it reached the mounts and the RPC grant.
+    The RPC grant was never the limit for actions (a write grant runs any write as the person), so
+    what is new is code execution in the app's process. Mitigations: loopback by default; the
+    owners check (13); Rack's host check (as now, against DNS rebinding) and CSRF and same origin
+    (as now); on Linux the unit's `NoNewPrivileges`, `PrivateTmp`, `ProtectSystem=strict` and
+    `InaccessiblePaths=%h/.ssh %h/.gnupg` [unverified in user units]; on macOS none practical.
+15. Plugin trust: a plugin is a package the person installed, whose hooks run as them already, so
+    the trust is not new; what is new is that nothing stops a plugin reading or running anything.
+    Mitigations: round 1's RuboCop cop in plugin-test (no `File.write`, `system`, backticks,
+    `IO.popen`, `Open3`, `Socket` in a plugin), and the loader taking plugins from the organisation's
+    sources only (as now: ppm's installed packages).
+16. The bundle: gems from rubygems.org, frozen by the lock; `bundler-audit` in the app's checks
+    (the console runs it).
+
+### 2. Collections: the menu, their dashboards, who provides them
+
+Recommendation 2: a collection is declared by its layer's door package, in its package.yml
+(`meta: {ui: {collection: ...}}`, data, no code); its members are the packages of the layers it
+names, by their `meta.layer` (already declared on every package and checked by `ppm validate`);
+its dashboard is the framework's page, composed of its members' summaries and its door's status
+command. The doors: `anfs/core` for core (renamed from anfs/anfs, anfs-mku3m), `anfs/agents` for
+the agents layer (today anfs/anfs-temp), `anfs/fleet` for fleet.
+
+The menu (anfs-console's sidebar, 3): Home on its own; one labelled section per installed
+collection, in the collections' order; each section's first entry its dashboard ("Overview"), then
+its members' plugins' entries, a plugin's children its submenu (navs with children, as today: Items
+with Board, Waiting on you, Questions; counts as badges); Help in the foot.
+
+| Collection | Door (declares it) | Layers (members) | Section, in order |
+|---|---|---|---|
+| agents | anfs/agents | anfs, anfs-extensions | first, labelled with the organisation inside one (as the anfs ui's Work and anfs-console's "ANFS" are); Spaces, Items, Documents, Register, Agents, Skills, chorus's |
+| fleet | anfs/fleet | fleet, fleet-extensions | second: Fleet, Nodes, Tailnet (tsm), clusters (cim) |
+| core | anfs/core | core, common | last: This computer (its updates), Packages, Stacks, Sources, Organisations, the Catalog, Containers (pcm), Images and Machines (pmm), Telemetry, Events |
+
+- Absent: a collection whose door is not installed has no section. With fleet and not anfs, the
+  menu is Home, Fleet, This computer (the person's example); with core alone, Home and This
+  computer. A plugin whose collection's door is absent (tsm installed without fleet: `ppm
+  validate`'s warning) shows in core's section under a "More" group, never lost.
+- Ordering: the collection's `order` (agents 10, fleet 20, core 90); within a section the
+  plugins' `order` (a nav's, default its package's name), the dashboard first.
+- Home: across the collections, what needs the person (each plugin's attentions, as now), above
+  each installed collection's tiles in one row: the dashboards' headlines.
+
+A collection's dashboard, from commands (CLI first: a figure no read gives is a command before it
+is a tile):
+
+| Dashboard | Summarises | From |
+|---|---|---|
+| core (This computer) | the version and whether an update is ready; packages installed, outdated, broken; sources dirty, unpushed, behind; stacks; the last day's warnings and errors; containers running (pcm's summary, when installed) | `anfs.version`; anfs-c1d9b's check (`anfs upgrade --check`, to build); `ppm list`; `anfs source list`; `stm list`; `anfs event ls --since 1d --severity warn+`; pcm's plugin. Today's Admin Home's Broken and Behind blocks (screenshot `admin-desk-light.png`) are this. |
+| agents (per organisation) | waiting on you, questions, spaces and their coordinators, agents running and what they spent, the bus, latest reports | dsm's counts (`dsm list`, `dsm question`), `wsm list`, `wsm lease list`, `agm status`, `anfs bus status`, `anfs inbox`, rsm's reports: anfs-console's Home (`home-desktop.png`: four tiles, then Waiting on you, Questions, Spaces, Latest reports) |
+| fleet | this node and its owner, the nodes (version, last upgrade, state), the rollout, the tailnet | `fleet show`, `fleet node list` (each node's version and state from anfs-ewjz8's events), `tsm status` and `tsm serve list` |
+
+A door's own `status` command (`anfs status`, an `anfs agents status`, `fleet status`) is added
+when a headline needs logic of its own (an update ready, a rollout's state), never computed in the
+page.
+
+Who provides it, the options:
+
+| Option | For | Against |
+|---|---|---|
+| A. The door package, a declaration in its package.yml (recommended) | The door is already what "the layer is installed" means (a door is a package: the architecture's rule 3); installed, the section appears, removed, it goes; data only: no tool's plugin, no core app code names a layer; members by `meta.layer`, which exists and is checked | anfs/fleet is both the fleet tool and its door, so fleet's declaration sits in a tool's package (as data, not in its plugin); the anfs door's install path must install anfs/agents too (below) |
+| B. The door package's own ui plugin (pages in Ruby) | A dashboard can be anything | Pages with no command beneath (the agents door has no tool); three dashboards built three ways |
+| C. A new key on each plugin (`meta.ui.collection: fleet`) | Explicit | Every package says what `meta.layer` says already; nothing declares the collection itself (its label, order) |
+| D. A new kind (`collections/<name>/collection.yml` in a source) | Declarative, organisation-wide | A resource with no package to install or remove it: shown and reversible only through a stack; one more kind for three entries |
+| E. The layer's setup file (`share/anfs/setup.d/<layer>.yml`, the formula's) | One file per door already | Installed by Homebrew, not ppm: no `ppm list`, no remove; core alone has no such file |
+| F. The ui package (core's app) holding the three | Simple | Core names the layers above it: the rule broken |
+
+What A needs:
+
+1. The declaration: `meta: {ui: {collection: {key: fleet, label: Fleet, icon: fleet, order: 20,
+   layers: [fleet, fleet-extensions], status: [fleet, show]}}}`; ppm's `--meta ui.collection`
+   lists them (round 1's resolved list beside `ui.plugin`); `ppm validate` checks that a layer
+   belongs to one collection.
+2. A door on every path: today `install.sh` (the anfs door) sets up the anfs layer without
+   anfs/anfs-temp, which only the fleet-first path installs. Either way in must end with the same
+   machine (the architecture's idea), so the anfs layer's setup file installs anfs/agents on both
+   paths (anfs-mku3m's rename is the moment). Core's door is anfs/core, on every machine.
+3. The words: the section's label for core's collection ("This computer": round 1, 7.5) and for the
+   agents collection outside an organisation, through the domain-modeling skill.
+
+### 3. Styling: anfs-console's look in anfs-ui-kit
+
+Recommendation 3: adopt it in three steps, tokens, then the shell, then the page parts, each
+shippable alone; ruby_ui (the gem the toolkit has, 1.6) has every component anfs-console uses,
+Sidebar included, so the work is the toolkit's views and the retirement of app.css, not a new stack.
+
+What differs (screenshots: the console's `home-desktop.png`, `items-desktop-dark.png`,
+`rail-sheet-phone.png`; the shipping app's `org-home-desk-light.png`, `admin-desk-light.png`,
+`items-desk-dark.png`, `packages-desk-light.png`, `items-phone-light.png`):
+
+| | anfs-console | The shipping app |
+|---|---|---|
+| The menu | RubyUI's Sidebar: labelled entries, a group label (the organisation), submenus with count badges, the brand block, collapsible to icons (a cookie), a Sheet on a phone, Help in the foot | `Views::Rail`: icons only, separators for sections, no labels (tooltips), three kinds with no icon drawn as dots; on a phone a bottom tab bar (Admin or Home, Work, Toolkit or Catalog, Events) |
+| Tokens | shadcn's neutral (oklch), light and `.dark`, `--warning` and `--success` darkened for 4.5:1, `--radius` 0.625rem, the sidebar's own tokens | app.css's own variables (`light-dark()`, a warm grey page, an indigo accent), mapped onto ruby_ui's names in `assets/app.tailwind.css`; Tailwind with no preflight beside app.css (475 lines, 148 rules) |
+| A page's head | crumbs, an eyebrow, the title, one line of what it is, the count right, a status badge | a title and a help mark (Packages), or tabs (Items); no description |
+| A dashboard | stat tiles (Card: label, icon, number, "of N"), then cards of rows with "View all" and "N more" | cards of rows ("Waiting on you 57"); then the space's sections inline; containers as cards |
+| Status | one component, an icon and a word (`Components::Status`) | per kind (`statuses:`), the same icons; a badge that collides with the state's word in a narrow cell ("Draft blocked idea", `items-desk-dark.png`) |
+| Phone | the sidebar as a sheet; a table of two columns | the tab bar; two-line rows with more on them (arguably better: keep it, 3.4) |
+
+The steps:
+
+1. Tokens (small): the console's token block (partitia-ui's `tokens.css`: `:root`, `.dark`, `@theme
+   inline`) replaces the mapping in `assets/app.tailwind.css`; app.css's variables become aliases of
+   the tokens (`--surface: var(--background)`, `--text: var(--foreground)`, `--accent:
+   var(--primary)`, ...) so the pages app.css still styles take the new look at once. Dark: keep
+   the system's by default and the toggle's class (`.dark`, `.light`), as now; the console's
+   variant (`&:is(.dark *)`) is the same class. Check every tone at 4.5:1 in both (the ux-design
+   skill's check), as the console did for warning and success.
+2. The shell (medium): `Views::Shell` on `SidebarWrapper`, `Sidebar(collapsible: :icon)` and
+   `SidebarInset`; `Views::Rail` drawing one `SidebarGroup` per collection (2) with
+   `SidebarMenuButton`s, `SidebarMenuSub` for a plugin's children and `SidebarMenuBadge` for counts;
+   the trigger, the organisation picker (`DropdownMenu`), the search and the theme toggle in the top
+   bar; ruby_ui's sidebar Stimulus controller copied into `public/controllers/ruby_ui/` (the gem
+   ships the components, not their controllers: the toolkit already copies combobox's, dropdown
+   menu's, theme toggle's, toggle's). The plugins change nothing: their navs feed the rail as now.
+   Every kind gets an icon (no more dots).
+3. The page parts (the bulk): a page head part (crumbs, eyebrow, title, description, count, status)
+   in `Views::ListPage` and the show pages; `Views::Panel` on `Card`; a stat tile part for the
+   dashboards; one Status part; `Empty` and `Skeleton` for empty lists and lazy panels; Markdown on
+   Tailwind's typography with the console's `prose-anfs` (the standalone Tailwind binary bundles
+   the typography plugin [unverified for tailwindcss-ruby 4.3]). Then app.css's rules go as their
+   last users move, and Tailwind's preflight is turned on when none is left.
+4. Phone width: the sidebar's Sheet for the menu, and the bottom tab bar kept for the collections'
+   dashboards and Home (four places, one tap: the person's choice to make on the phone); list rows
+   stay two-line.
+
+Cost: the views to touch are the toolkit's (2,764 lines), the app's own pages (3,084, most of which
+move to plugins anyway: round 1, 4), the fleet ui's (552, going), and the plugins' (dsm's 4,254,
+agm's 1,197, chorus's, pcm's and pmm's under 200). Steps 1 and 2 touch the toolkit alone and change
+every page's look; step 3 is per page and per plugin, best done as each page moves to its plugin
+(round 1's migration), not as a pass of its own. The tests: the toolkit's and the app's view tests
+assert on structure more than classes [unverified: not counted], and the headless check (1280 and
+390 px, light and dark, no console error) runs after each step with the screenshots beside these.
+
+**Needs the person:**
+
+7. The hand-off (`anfs terminal`, `anfs open`, a `desktop` grant served to this computer's
+   browser only): build it, after the native app?
+8. The tailnet's writes: only the logins in `ANFS_UI_OWNERS` may act (today every tailnet device
+   may), from Tailscale's identity header?
+9. Collections declared by their door packages (option A), members by `meta.layer`, and anfs/agents
+   installed by both doors?
+10. The order of the collections (agents, fleet, core) and the phone's bottom tab bar kept beside
+    the sheet?
+11. The styling in the three steps, the page parts done as each page moves to its plugin?
