@@ -355,3 +355,7 @@ events d2e9943. Nothing was run against the real spaces; no space has a `context
 - For the start hook: CONTEXT.md is at `cxm path <space>` (beside space.yml in the source, linked
   into the space); `cxm show --json` has the facts (`facts.store.recent`: the five newest open
   items; `needs_person`; `activity.items`; `reports`: the latest of each entry).
+
+The schedule and the agent (anfs-qn379, 2026-12-23): anfsd runs cxm's declared job
+(`cxm gather --due -a --commit`, every 15m); extensions `agents/context-keeper` writes the summary
+on `context.gathered` with `changed: true`; the kernel skill `cxm`. No space enabled (question 6).
