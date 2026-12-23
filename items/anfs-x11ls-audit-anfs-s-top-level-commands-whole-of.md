@@ -264,3 +264,4 @@ Claude (proposed, not decided): the test is whether it is a definition, a record
 ### 2026-12-23
 
 - step 1, the kinds register, merged (kernel ac90473, 2e9a29a; extensions 550d340): core's kinds in lib/anfs/kinds, a package's in package.yml meta: kinds (agm, dsm, hrm, rsm, vrm, dvm, pim); anfs_tool_dir, source show's counts, the catalog (`anfs catalog list [kind...]`, every resource kind; `anfs catalog kinds`), reserved names, the ui's reserved words and generic catalog pages read it; `anfs tool check`'s kinds row; ppm list --meta gives a list of maps as JSON (claude-code)
+- step 2, the denials derived from the grants, merged (runtime 29a6df4, kernel eabff76): harness.Never plus every command whose grant is not read (rpc.Table.Writes, the forwarders too through __rpctable's new aliases), less the rule's tools:; live once anfsd is rebuilt (claude-code)
