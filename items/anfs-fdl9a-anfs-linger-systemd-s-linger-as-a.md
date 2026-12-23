@@ -38,3 +38,41 @@ as `anfs implode` promises, and it should be visible when it is made. Linger fai
 4. `ANFS_LINGER=false` still leaves it alone. `anfs bus status`'s linger row is unchanged.
 5. Tests: bats with a loginctl stub (on before, off before, refused, opted out; install then
    remove; implode), in a temp HOME.
+
+## Log
+
+### 2026-12-23
+
+- (claude-code) Built on branch `fdl9a`, not merged (the release freeze; the coordinator merges):
+  kernel@9934f632 (~/work/fdl9a-kernel), extensions@aabf3ab (~/work/fdl9a-extensions).
+  - `packages/linger` (layer common, 0.1.0-dev.1): `install_check` (the plan's hook line when it
+    would turn linger on), `post_install` → `anfs_service_linger`, `post_remove` →
+    `anfs_service_linger_off` (new, `lib/anfs/service.sh`): off only when the record says
+    `enabled`, the same tries with `disable-linger`, else `sudo loginctl disable-linger <user>`;
+    the record goes once it is off, a refusal keeps it. A reinstall (`keep_tracker`) changes
+    nothing; ppm's implode does run it.
+  - `anfs implode`: a plan line, and after ppm's implode `anfs_service_linger_off` for a record no
+    package undid (a machine whose nats turned linger on before this package).
+  - nats, anfsd (kernel) and herdr (extensions) `depends: [..., linger]`. `anfs bus status`'s row
+    unchanged; `ANFS_LINGER=false` leaves it alone both ways.
+  - `anfs_service_load` with no user manager yet now also waits when linger is on already (the
+    package's install, just before: su -l), not only when it turned it on itself.
+  - Tests: packages/linger/tests/linger.bats 10/10; packages/anfs/tests/service.bats 11/11 (one
+    new); packages/anfs/tests/system.bats 13/14, two new implode tests pass, and test 7 (`anfs
+    setup: the last step is stm install system`) fails on main as well. `ppm validate` over the
+    two worktrees: 74 ok, 11 warn, no fail; `ppm install -n anfs/anfsd` (Linux, loginctl stubbed)
+    shows `Install anfs/linger` with its hook line.
+- (claude-code) Claude's choice, not confirmed by the person: anfs/linger has no `platforms:`
+  (every platform, its hooks do nothing on macOS) rather than `platforms: [linux]`, because ppm's
+  `depends:` is one list for every platform and a dependency this machine does not support stops
+  the install (installer.sh: "not supported on macos"). So on macOS it is in the plan and `ppm
+  list` with no change. The alternative is ppm skipping a dependency whose platforms exclude this
+  machine, a change to resolution.
+- (claude-code) Claude's choice, not confirmed by the person: layer `common` (any user service's,
+  the anfs layer's and the fleet's), not `core` (which would add it to the core formula).
+- (claude-code) Claude's choice, not confirmed by the person: with `ANFS_LINGER=false` the remove
+  leaves linger on even when the record says anfs turned it on (the person manages it), and keeps
+  the record.
+- (claude-code) Left for the coordinator: nats, anfsd and herdr's versions are not bumped, so a
+  machine gets anfs/linger at their next version (vrm's, after the release). hc (herdr-core) turns
+  linger on itself at run time; anfs records nothing for that, so no remove undoes it.
