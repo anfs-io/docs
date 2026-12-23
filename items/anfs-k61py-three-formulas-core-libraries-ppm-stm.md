@@ -364,6 +364,16 @@ return. Nothing merges into a main except task 0; nothing is pushed.
     hooks 11/12. Failing before the change too: socket.bats's two implode tests (ppm implode finds
     no machine.yml), system.bats 7, upgrade-leftovers 3, setup-repo-layer 3, isolation 9-10,
     chorus hooks' chorus-notify test.
+- Runbook steps 0-9 run on this Mac (claude-code, 2026-12-23, the person's go). Mains
+  fast-forwarded: kernel 1d69952, extensions 95836ad, anfs/anfs 9815352, sdk 80ddc66, tap e634e90
+  (none pushed). Found: `ppm validate` failed 16 packages of rjayroach, lgat, cnfs and rws (no layer
+  mark); kernel f-merged a fix, another organisation's unmarked package warns "no layer: unchecked"
+  (validate.bats 7, 1 skip): 72 ok, 27 warnings, exit 0. Step 9's local.env folder did not exist
+  (now in the runbook). The pre-anfs ~/.local/share/ppm sources and the old anfs-*-manager names
+  leave 30 dangling links, from before the cutover, left alone. Checks passed: bus all ok with the
+  session watch, anfsd alone on 47100 (io.anfs.rpc not loaded), the plist's fixed PATH, the anfs
+  ui's rail (Containers, Images, Machines, Toolkit), /admin/system 302 to :9393, the fleet ui 200
+  with the tailnet host. Steps 10 (the person's serve) and 11 (fleet join) not run.
 
 ## The uis and the bus (2026-12-23)
 
@@ -565,7 +575,7 @@ fast-forwards its main.
 9. The fleet's ui, new: `stm install fleet-ui` (anfs/pcm, anfs/fleet-ui, the container on
    127.0.0.1:9393; builds localhost/anfs-fleet-ui:dev the first time), then
    `ANFS_FLEET_UI_HOSTS=roberts-macbook-pro.beardie-kardashev.ts.net` in
-   `~/.config/pcm/containers/fleet-ui/local.env` and `pcm down fleet-ui && pcm up fleet-ui`. Check:
+   `~/.config/pcm/containers/fleet-ui/local.env` (its folder made first: nothing makes it) and `pcm down fleet-ui && pcm up fleet-ui`. Check:
    http://127.0.0.1:9393/ 200 (Home says how to join), /nodes 200, Open on your phone there. Back:
    `stm remove fleet-ui`.
 10. The tailnet (the person's lines): `tailscale serve --bg --https=9393 http://127.0.0.1:9393` for
