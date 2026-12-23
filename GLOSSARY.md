@@ -241,58 +241,25 @@ declared for it in a space's `agents: hooks:` (`read`, `run`, `deliver`, `notify
 
 - Decided: anfs-1msga
 
-## The chorus
+### agm
 
-### section
+The agent manager, anfs/agm: the agents a space defines, their sessions, and the lifecycle hooks
+every harness runs. Its guard stops an edit on a governed repository's default branch, and only
+the person skips it.
 
-A machine, as part of the chorus: its agents sit together on one host.
-
-- Decided: anfs-yrz1
-- See: [CHORUS.md](CHORUS.md)
-
-### guest section
-
-A temporary machine, such as a VM or a borrowed box, that joins the chorus and leaves it.
-
-- Decided: anfs-yrz1
-- See: [CHORUS.md](CHORUS.md)
-
-### voice
-
-A named agent: a role in a space, on a section.
-
-- Decided: anfs-yrz1
-- See: [CHORUS.md](CHORUS.md)
-
-### sitting
-
-One session or run of a voice.
-
-- Decided: anfs-yrz1
-- See: [CHORUS.md](CHORUS.md)
-
-### section leader
-
-A machine's resident agent: anfsd today.
-
-- Decided: anfs-yrz1
-- See: [CHORUS.md](CHORUS.md)
-
-### lead
-
-A space's lead: the one agent to talk to about that space.
-
-- Decided: anfs-yrz1
-- See: [CHORUS.md](CHORUS.md)
-
-### crew
-
-The voices acting for a lead: its subagents, or another machine's session working on its message.
-
-- Decided: anfs-yrz1
-- See: [CHORUS.md](CHORUS.md)
+- Old names: chorus (the guard, the skips and a session's brief, until anfs-1cmao)
+- Decided: anfs-1cmao, anfs-ov2uo
 
 ## The docs store's format
+
+### dsm
+
+The docs store manager, anfs/dsm: a space's records (items, units, documents, questions and
+notices) in its docs store, and `dsm lint` over them. It reads an item's progress from the
+commits whose trailer names it.
+
+- Old names: chorus (the records' commands, until anfs-hgiui; the trailer was Chorus-Item)
+- Decided: anfs-hgiui, anfs-ov2uo
 
 ### format
 
@@ -315,8 +282,6 @@ with no store of their own.
 ### trailer
 
 `Dsm-Item: <id>` on a commit: how an item's progress is known from git.
-
-- Old names: Chorus-Item
 
 ### marker
 
