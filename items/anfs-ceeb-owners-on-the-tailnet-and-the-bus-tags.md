@@ -277,3 +277,10 @@ account design is wrong.
   JetStream, so the hub's own stream must move (F3). No code, no config, no tailnet change.
 - 2026-12-16: the cross-owner prefix is now `anfs.agents.from.>` (was `agents.from.>`), keeping
   `agents.>` free for Synadia's NATS Agent Protocol (anfs-3cvx, decided).
+
+### 2026-12-24
+
+- (claude-code) Re-scoped after anfs-u8krt (anfs-ip65w's research, recommendation 4, taken by the
+  person): its leaf half (accounts per leaf, bcrypt leaf passwords, F8) is superseded by dvm's
+  device accounts on nkeys. What stays here: owner accounts, the shared `agents` account, TLS on
+  the leaf listener, and the tailnet's owner tags. Part of the milestone anfs-djez2.
