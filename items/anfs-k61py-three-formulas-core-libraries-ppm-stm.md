@@ -144,6 +144,9 @@ come after.
 **Decided:** (the person, 2026-12-23) task 0, the hooks, merges early and alone, so the
 coordinator's session is protected before the rest merges.
 
+**Decided:** (the person, 2026-12-23) no release until after the cutover; the tap's held
+commit (stm in the formula, anfs-gnla6) goes out with that release.
+
 ## Tasks
 
 - [x] 0. The coordinator's hooks (agm's, chorus's, wsm's) pass on any internal error and deny only on a guard's decision.
