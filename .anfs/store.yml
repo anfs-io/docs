@@ -2,3 +2,7 @@
 # prefix, its documents' homes and types, its planned repos, what each priority means, its format.
 prefix: anfs
 format: "2.1"
+# The glossaries (FORMAT.md 2.13): an avoided word in open work is info here until the open
+# items that name the old words are done (dsm lint --info lists them)
+glossary:
+  vocabulary: info

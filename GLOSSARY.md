@@ -1,0 +1,247 @@
+---
+type: glossary
+title: Glossary
+description: "The builders' words for anfs, one per concept, with where each was settled and its old names; the consumers' words are kernel's docs/concepts/glossary.md"
+---
+
+# Glossary
+
+For builders of anfs: the words of its internals, its format and its workflow, one per concept,
+with where each was settled. A word a person using anfs meets (source, resource, kind, space,
+item, unit, the bus, Help, ...) is in the consumers' glossary, kernel's
+[`docs/concepts/glossary.md`](https://github.com/anfs-io/system/blob/main/docs/concepts/glossary.md),
+and never defined twice. A term is settled by the person: an agent proposes it and writes it here
+in the commit of the item that settled it (FORMAT.md 2.13; the `domain-modeling` skill).
+
+## Audiences and layers
+
+### builder
+
+A person who builds or extends anfs, who reads the docs store: its conventions, internals, plans
+and decisions.
+
+- Decided: anfs-6uzof
+
+### core
+
+The layer anfs/kernel holds: the tools, their libraries and the contracts the layer above adapts
+to. Core never names the stack layer, a harness or a stack tool.
+
+- Old names: the anfs source, the core source (anfs-io/system)
+- See: [old names](notes/old-names.md)
+
+### stack (the layer)
+
+The layer anfs/extensions holds: the harnesses, their adapters and the tools above core, such as
+chorus and cim; it may use core.
+
+- Old names: the ai, pde, pdt and utils sources, the stack source (anfs-io/stack)
+- See: [old names](notes/old-names.md)
+
+### contract
+
+What core defines and a stack package provides the other side of: an event type, a file format,
+a package's `meta:` key or an extension point.
+
+### adapter
+
+A stack package's side of a contract, which core discovers and never names.
+
+## Where data lives
+
+### record
+
+What happened or what is known, written over time by a tool or an agent into a docs store: items,
+reports' output, notices, contexts.
+
+- Decided: anfs-x11ls
+
+### state
+
+Working data on a machine (its XDG state): disposable and rebuildable, such as leases, caches, an
+index or a run's log.
+
+- Decided: anfs-x11ls
+
+### manifest
+
+A resource kind's one YAML file, `<kind>.yml`, or a standard format with an `x-` extension where
+one exists (pcm's `compose.yml` with `x-pcm`).
+
+- Decided: anfs-x11ls
+
+### cascade
+
+The five layers a setting or a hook is read through, the later winning: the machine's defaults,
+the organisation, the ancestor spaces, the space, the machine's overrides.
+
+- Decided: anfs-1msga, anfs-5pzvj
+
+## Agents at work
+
+### space id
+
+A space's stable id, ten characters of `a-z0-9` (`id:` in its `space.yml`): it never changes,
+survives `wsm move`, and files the space's events.
+
+### actor
+
+Who acted, `<kind>[:<name>]` on every event: `claude:2e9431a0`, `shell:rob`, `anfsd`.
+
+
+### scope
+
+The second token of an event's subject (`anfs.<scope>.…`): a space's id, or `host` for this
+machine's events.
+
+### spool
+
+The JSONL files an event log is kept in, under `~/.local/state/anfs/events/<scope>/`: the way in
+and the permanent record.
+
+### tenant
+
+Anything that acts on the bus by its public conventions alone, anfsd's own dispatcher included.
+
+### run
+
+One agent execution that dispatch started, with a record under anfsd's state and `run.*` events.
+
+### coordinator
+
+The agent session that holds a space's coordinator role and is woken by its events; a space
+without one inherits its nearest ancestor's, or has none.
+
+- Decided: anfs-1msga
+
+### lifecycle hook
+
+A point of an agent session (`start`, `idle`, `waiting`, `before-edit`, `stop`) and the actions
+declared for it in a space's `agents: hooks:` (`read`, `run`, `deliver`, `notify`, `guard`).
+
+- Decided: anfs-1msga
+
+## The chorus
+
+### section
+
+A machine, as part of the chorus: its agents sit together on one host.
+
+- Decided: anfs-yrz1
+- See: [CHORUS.md](CHORUS.md)
+
+### guest section
+
+A temporary machine, such as a VM or a borrowed box, that joins the chorus and leaves it.
+
+- Decided: anfs-yrz1
+- See: [CHORUS.md](CHORUS.md)
+
+### voice
+
+A named agent: a role in a space, on a section.
+
+- Decided: anfs-yrz1
+- See: [CHORUS.md](CHORUS.md)
+
+### sitting
+
+One session or run of a voice.
+
+- Decided: anfs-yrz1
+- See: [CHORUS.md](CHORUS.md)
+
+### section leader
+
+A machine's resident agent: anfsd today.
+
+- Decided: anfs-yrz1
+- See: [CHORUS.md](CHORUS.md)
+
+### lead
+
+A space's lead: the one agent to talk to about that space.
+
+- Decided: anfs-yrz1
+- See: [CHORUS.md](CHORUS.md)
+
+### crew
+
+The voices acting for a lead: its subagents, or another machine's session working on its message.
+
+- Decided: anfs-yrz1
+- See: [CHORUS.md](CHORUS.md)
+
+## The docs store's format
+
+### format
+
+The rules a docs store follows, FORMAT.md in anfs/dsm, its version declared in the store's
+`.anfs/store.yml`.
+
+- Decided: anfs-v19zc
+
+### prefix
+
+A store's items' id prefix, which is also its name.
+
+### tree
+
+The repositories whose commits count for a store's items: its space's, and those of child spaces
+with no store of their own.
+
+- Decided: anfs-49apq, anfs-mtsyn
+
+### trailer
+
+`Dsm-Item: <id>` on a commit: how an item's progress is known from git.
+
+- Old names: Chorus-Item
+
+### marker
+
+One of the three bold labels allowed at a line's start in an item or a unit: Needs the person,
+Blocked by, Decided.
+
+### attachment
+
+A file beside an item's or a unit's own, named for it: its research, a review, its findings, its
+log.
+
+### snapshot
+
+A document written once, dated, then read-only: research, a review or findings.
+
+- Decided: anfs-v19zc
+
+### ADR
+
+A decision that crosses units, layers or projects, in `adr/` (MADR 4), its body frozen once
+accepted.
+
+- Decided: anfs-v19zc
+
+### standard
+
+A living rule builders follow, in `standards/`, owned by its unit.
+
+- Decided: anfs-v19zc
+
+### research
+
+An evaluation, a survey or a comparison of things outside ours, attached to its item.
+
+- Decided: anfs-v19zc
+
+### review
+
+An assessment of something of ours, attached to its item.
+
+- Decided: anfs-v19zc
+
+### glossary
+
+A store's words, one per concept, for one audience: `GLOSSARY.md` for builders, a page of the
+user docs for consumers.
+
+- Decided: anfs-ix0ql

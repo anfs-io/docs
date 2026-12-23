@@ -279,14 +279,7 @@ An emitter for Obsidian: note and vault change events, principle 6 (real event s
 
 ## Glossary
 
-| Term | Meaning |
-|---|---|
-| space | a directory with a `space.yml`: where agents and the person work; holds repos, skills, rules, policy |
-| space id | stable 10-char id (`id:` in `space.yml`), never changes, survives `wsm move`; events are stored and addressed by it |
-| actor | who acted: `<kind>[:<name>]`, e.g. `claude:2e9431a0`, `shell:rob`, `anfsd`, `podman` |
-| role | what the actor acted as (`maintainer`); separate from the actor, recorded in `actorrole` |
-| scope | the second subject token (`anfs.<scope>.…`): a space id, or `host` for host-level events |
-| spool | the JSONL files under `~/.local/state/anfs/events/<scope>/`; the way in and the permanent record |
-| tenant | anything that acts on the bus using only public conventions, anfsd's own dispatcher included |
-| run | one dispatched agent execution, with a record under anfsd's state and `run.*` events |
-| job | an isolated `anfs work` workspace (worktrees on a branch) where a run does its work |
+The words are in the glossaries now, one per audience (anfs-ix0ql): the builders' in
+[GLOSSARY.md](GLOSSARY.md) (space id, actor, scope, spool, tenant, run, ...), the consumers' in
+kernel's `docs/concepts/glossary.md` (space, source, resource, ...). The old table's "role" and
+"job" each have a second meaning elsewhere, and wait on the person's answers there.

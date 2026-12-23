@@ -201,3 +201,39 @@ Read 2026-12-23:
   anfs-l2q6l, anfs-2l8z9, anfs-yrz1, anfs-0qri9, anfs-v19zc
 
 **Decided:** (the person, 2026-12-23) the revised recommendation, all five points: one glossary per audience (consumers in kernel docs/concepts/glossary.md, shown in Help; builders in a GLOSSARY.md, a new dsm type), dsm lint checks for each, add grilling, our own domain-modeling skill, organisations follow the same split. Start now.
+
+## Built (2026-12-23)
+
+- The consumers' glossary: kernel `docs/concepts/glossary.md`, listed in `docs/README.md`'s
+  Concepts (so Help shows it), its last section saying organisations follow the same split.
+- The builders' glossary: [GLOSSARY.md](../GLOSSARY.md), dsm's type `glossary` (FORMAT.md 2.13);
+  OVERVIEW's table retired into a link. Each term in one of the two.
+- `dsm lint`: [glossary] (the shape) and [vocabulary] (an avoided word in open work and the
+  consumers' docs), its severity `glossary.vocabulary`; this store sets it to `info` (8 findings:
+  open items naming "Resource hub"), `dsm lint --info` lists them.
+- `grilling` and `anfs/domain-modeling` declared in the anfs space's `space.yml`; the person runs
+  `wsm skill install`. Our `domain-modeling` is extensions' `skills/domain-modeling`.
+- Left out of both glossaries until the questions below are answered: job, consumer, target, and
+  the second meanings the seeding found (stack, chorus, guide, state, role); still to grill (11):
+  organisation or organization in prose, sub-space or subspace, harness, agent and deployment
+  for builders.
+
+## The overlaps (questions Q1 to Q4)
+
+1. **job**: an `anfs work` workspace (OVERVIEW, `~/work/<job>`, dispatch's `job:`, overview.md's
+   "in a job of its own") and, on the dashboard, the tracker of one streaming call
+   (communication.md). Proposed: job is the workspace (a consumers' term: they meet `anfs work`
+   and dispatch); the dashboard's is a "streaming call", the API's word already.
+2. **consumer**: the audience (anfs-6uzof), a NATS JetStream consumer, a pcm bind consumer
+   ("Binding a consumer outside pcm"). Proposed: consumer is the audience (builders' glossary);
+   NATS's is always "a JetStream consumer", a vendor's word in neither glossary; pcm's becomes
+   "client" (a program outside pcm that binds to a service).
+3. **target**: pim's and the catalog's `targets/` (a place, an account at a provider, and how to
+   reach it) and anfs-0qri9's Infrastructure "Targets" (the tailnet's other hosts). Proposed:
+   target is pim's (a consumers' term, beside blueprint and deployment); the ui lists the hosts
+   as Machines, and a host is a target only once a blueprint can deploy to it.
+4. **The others the seeding found**: stack (a kind, and the layer), chorus (the package, and every
+   agent on every machine), guide (a consumers' page, and a builders' document type), state (an
+   item's intent, and a machine's working data), role (what an actor acted as, the `roles/` kind,
+   an agent's role in a space). Proposed: qualified headings in the builders' glossary for now
+   ("stack (the layer)"), each one a grilling round of its own (11).
