@@ -32,5 +32,6 @@ Related ideas: anfs-z8v5 (features from the reports, published by an agent), anf
 - [anfs-jvis](../items/anfs-jvis-anfs-io-privacy-respecting-site.md) idea, draft: anfs.io: privacy-respecting site analytics
 - [anfs-x7fl](../items/anfs-x7fl-anfs-io-light-and-dark-themes.md) idea, draft: anfs.io: light and dark themes
 - [anfs-w6knb](../items/anfs-w6knb-marketing-ideas-the-person-s-running.md) plan, draft: Marketing ideas: the person's running list (collected as found)
+- [anfs-tvg2n](../items/anfs-tvg2n-ans-mar-2026-how-close-anfs-came-to-its.md) task, draft: ans (Mar 2026): how close anfs came to its first vision, and what its docs' voice offers
 - [anfs-h0i9](../items/anfs-h0i9-website-repo-its-planning-files-into.md) plan, done: website repo: its planning files into chorus
 <!-- /dsm:items -->
