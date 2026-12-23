@@ -4,7 +4,6 @@ id: anfs-46eb9
 title: "XDG only: the tools write nothing in home outside XDG; spaces and work move from ~/spaces and ~/work"
 kind: plan
 state: ready
-needs: person
 unit: setup
 after: [anfs-k61py]
 created: 2026-12-23
@@ -67,16 +66,11 @@ every machine runs the same way. The move is the person's `wsm` commands.
 
 - state: draft → ready (claude-code)
 
-**Needs the person:**
-
-3. The folder's name (raised by the person, 2026-12-23: "it should be orgs or organizations rather
-   than spaces", then "it's actually owner ... and .anfs and .anfs private ... so like a control
-   repository"). The facts: each top-level folder is an organisation's root space (`~/spaces/anfs`
-   has its `space.yml`), the spaces under it below; the repositories are not in it (the sources'
-   clones are `$XDG_DATA_HOME/anfs/sources/<org>/<label>`, `.anfs` and a private one alike).
-   Claude's recommendation: name both folders for their kind with the organisation first,
-   `sources/<org>/<label>` and `spaces/<org>/<space>`; one word, organisation, for the namespace a
-   person or a group holds ("owner" into the glossary's Avoid, fleet's design moving to it with
-   anfs-e1qgw); `.anfs` keeps the existing term, the organisation's default source, and a private
-   repo is one more source (no "control repository"). Or `organizations/<org>/...`, as first
-   proposed.
+**Decided:** (the person, 2026-12-23: "Option 1, I totally agree. That's the right way") both
+folders are named for their kind, the organisation first, and mirror each other:
+`$XDG_DATA_HOME/anfs/sources/<org>/<label>` (as now) and `$XDG_DATA_HOME/anfs/spaces/<org>/<space>`
+(the organisation's root space at `spaces/<org>`, its sub-spaces below). One word for the
+namespace a person or a group holds, organisation; "owner" goes into the glossary's Avoid, and
+fleet's design moves to it with anfs-e1qgw. `.anfs` is the organisation's default source and a
+private repo one more source: no "control repository". `organizations/`, `owners/` and one folder
+per organisation holding both were weighed and not taken.
