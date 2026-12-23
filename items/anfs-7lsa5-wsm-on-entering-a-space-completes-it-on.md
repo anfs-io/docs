@@ -4,6 +4,7 @@ id: anfs-7lsa5
 title: "wsm on entering a space completes it: on_enter auto, ask or off, a setting that cascades"
 kind: plan
 state: draft
+needs: person
 unit: wsm-spaces
 after: [anfs-46eb9]
 created: 2026-12-24
