@@ -3,10 +3,11 @@ type: item
 id: anfs-hgiui
 title: "Split chorus: records become dsm in core; notify and dispatch are core; chorus keeps the workflow"
 kind: plan
-state: draft
+state: done
 unit: chorus
 after: [anfs-kkeka]
 created: 2026-12-19
+closed: 2026-12-23
 generated: {by: claude-code, at: "2026-12-19T17:22:39+08:00"}
 refs: [anfs-4ysxi, anfs-jk4ju, anfs-4gg9e, anfs-hwzjc, anfs-7xlta, anfs-dlj3o, anfs-rre5u, anfs-ijkp, anfs-ng2d, anfs-jj5e3, anfs-iu9f, anfs-e79i2, anfs-xgekb, anfs-0l2b, anfs-2erw, anfs-9i7j, anfs-5nld, anfs-18cb, anfs-f03d, anfs-604g, anfs-pvkbg, anfs-2h75h, anfs-w3tnj, anfs-ici0c, anfs-j33t]
 ---
@@ -142,3 +143,9 @@ Plan when taken up:
    stack@ed6275a: stacks/chorus 0.6.0): core/skills/dsm, the chorus skill trimmed to the workflow,
    orient and project-eval on dsm; core/docs's dsm guide, the chorus guide trimmed, README's
    sections; core AGENTS.md's Development section on dsm (anfs-ng2d).
+
+## Log
+
+### 2026-12-23
+
+- state: draft → done (claude-code): its plan is built (dsm, core's notify, anfsd's dispatch); what was left of chorus is anfs-ov2uo's cleanup
