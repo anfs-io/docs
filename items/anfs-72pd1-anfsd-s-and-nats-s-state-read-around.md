@@ -5,6 +5,7 @@ title: "anfsd's and nats's state read around them: agm, wsm, anfs bug, anfs-bus,
 kind: plan
 state: draft
 unit: agents
+needs: person
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T05:03:35+08:00"}
 ---
@@ -32,9 +33,66 @@ When this is done:
   `:anfsd:`, `:nats:` or `:anfs:events` line, unless the item that removes it is a contract (a
   mount the ui is given, declared by its keeper).
 
+**Needs the person:**
+
+1. agm and anfsd (`bin/agm`, `lib/agm/runs.sh`: 20 hits). agm writes anfsd's control files
+   (`agents/<id>/<role>/up|down`, `paused`, `redispatch/`) and reads its records (`runs/*/run.json`,
+   `out.log`, `prompt.md`, `agents/*/state.json`, `anfsd.pid`): anfs-1msga moved anfs agent's
+   commands into agm, and the rule now sends them through anfsd's. Recommended: now, a library of
+   the anfsd package (`home/.local/lib/anfsd/`, `meta.keeps.library`) whose public functions do the
+   operations rather than hand out paths (`anfsd_paused`, `anfsd_pause`, `anfsd_resume`,
+   `anfsd_agent_wish <id> <role> up|down <by>`, `anfsd_agent_state`, `anfsd_runs` as TSV,
+   `anfsd_run_read <id> record|event|prompt|log`, `anfsd_redispatch_request`), which agm sources: a
+   library, not commands, because anfsd reads `agm status --json` at each start and SIGHUP and
+   agm's run commands read every record. It needs `ppm install anfs/anfsd` once to link
+   `lib/anfsd` (that restarts anfsd: yours). Later, the same in Go (`anfsd run ls|show --json`,
+   `anfsd pause|resume`, `anfsd agent up|down`): one parser, but a release and a restart before agm
+   can switch. The pid reads can use `anfs bus status anfsd --json`'s pid (below) either way.
+2. wsm home move (`bin/wsm`): it rewrites anfsd's state files that name a moved path (agm's too:
+   anfs-3l4nz). Which contract a keeper's records join a home move by? Recommended: the home
+   adapter wsm already runs for harnesses (`wsm.d/<package>/home plan|move <old> <new>`), for any
+   package; anfsd's adapter calls anfsd's own code (`anfs bus __home plan|move`), since a `wsm.d/`
+   drop-in counts as wsm's code. Or a `home.moved` event each keeper handles (anfs-9h15d's
+   handlers). Either is a new link: `ppm install anfs/anfsd` once.
+3. The ui's compose.yml (2 lines): it mounts nats's reader credentials and the event log. The Spec
+   keeps them as a contract, a mount the ui is given, declared by its keeper. Recommended: the
+   declaration in the keepers' package.yml (nats: `users/reader`, core: the event log, each naming
+   the container given it) and `ownership.sh` skipping a declared mount in that container's
+   compose.yml; the other way, the ui reads both through the toolkit API (`anfs event ls` and a
+   follow over rpc, the reader's credentials from an `anfs bus` read) and mounts nothing. Your
+   call on the declaration's shape; until then the lines stay.
+
 ## Log
 
 ### 2026-12-24
 
 - Made by anfs-860hm step 1 (the check, kernel 0e5c9235, extensions 56bf855): its anfsd, nats and
   event log debts.
+
+- Six of the 11 lines gone (kernel `b0abd614`..`d09f25be`, extensions `b956e2e`), one commit per
+  caller:
+  - `anfs-bus:anfs:events`: the shipper row reads the log through core's new
+    `anfs_event_backlog` (a shipper's offsets on stdin; what they leave unread per scope). A
+    library function, not a command: it counts bytes and lines past anfsd's cursor map, where
+    `anfs event ls` would parse every pending event. `anfs bus --time status shipper`: 58 ms
+    (the row alone, below; the whole status was 3.0 s either way).
+  - `anfs-bus:nats:state`: nats's bus.sh publishes `anfs_bus_link_text`, `anfs_bus_link_seen`,
+    `anfs_bus_nats_shape` (was anfs-bus's `_bus_leaf_shape`) and `ANFS_BUS_NATS_SETTINGS` (for
+    messages).
+  - `bus.sh:anfsd:state`: the anfsd unit's log and its 0700 state directory are set by anfs/anfsd's
+    own code (anfs bus, its install) before `anfs_bus_anfsd_unit`; bus.sh keeps the unit's shape.
+  - `report.sh:anfsd:state` and `report.sh:nats:state`: anfs bug asks `anfs bus status anfsd nats
+    --json` once a command. anfs bus status gained: service names alone read only their rows
+    (0.1 s, was 3 s), and `--json`'s `pid` (anfsd's row, while it runs) and `role` (nats's row:
+    hub, leaf or alone). report.bats stubs anfs bus.
+  - `claude/hook:anfsd:state`: the inbox line from the new `anfs inbox summary` (`--grant read`;
+    `--json` is anfsd's summary line as kept, answered before the other libraries load: 15 ms).
+    Slower: the prompt hook 39 ms before, 55 ms after (20 runs each): one fork of anfsd's command
+    is the price of not reading its file; a library would need `lib/anfsd` linked first.
+- Left (5): agm's two, wsm's, the ui's two: the decisions above. No false positive among the 11.
+- Tests: `bus.bats` 29 (one new: names alone, pid, role), `inbox.bats` 10 (one new: summary),
+  `anfsd.bats`, `nats.bats`, dvm's `bus.bats`, `report.bats` 53, `ownership.bats` 10, claude's
+  `hook.bats` 22: all pass but `inbox.bats`'s show and `hook.bats` 19 to 22, which fail the same
+  on main (an `mcp` directory left among a session's files). `anfs tool check` anfsd, nats, core,
+  claude: no new fail (anfsd's 6 as on main). `tests/ownership.sh` 0 on both checkouts. Merged
+  `--ff-only`; nothing to reinstall.
