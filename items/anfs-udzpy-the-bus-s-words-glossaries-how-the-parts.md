@@ -18,8 +18,8 @@ this one.
 
 **Decided:** (the person, 2026-12-24)
 
-1. On the bus, an organisation is an organisation, never a "layer": `ANFS_BUS_LAYERS` and "one
-   publisher per layer" become organisations (the word now; the setting's rename is a follow-up
+1. On the bus, an organisation is an organisation, never a "layer": `ANFS_BUS_LAYERS` and
+   "one publisher per layer" become organisations (the word now; the setting's rename is a follow-up
    item).
 2. host: a computer running anfs, the bus's word for its role (alone, hub or leaf); fleet node
    stays the fleet's word (the builders' glossary, anfs-gu7u9); device goes into Avoid (a leaf).

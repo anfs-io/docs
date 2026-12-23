@@ -16,7 +16,7 @@ the person's review. **Revised 2026-10-24** after `AGENT-NATIVE-REVIEW.md` (F2, 
 §9.1, §11) and the person's decisions on it (reviewed with Claude Desktop): the envelope opens to
 the other layers (any `io.<layer>`, per-layer sources, a documented space-id rule, `data` any JSON
 object), direct NATS publishing becomes a first-class way in beside the spool (a recorder keeps the
-files complete; a publisher user per layer), production attests the actor (`actorclaimed`),
+files complete; a publisher user per organisation), production attests the actor (`actorclaimed`),
 `traceparent`/`tracestate` and run usage are reserved, and the conformance fixtures live in the
 spec repo. Code and spool re-checked at the same commits. **Open questions answered
 2026-10-24** (all as recommended, with three changes): subjects take one shape for every layer,
