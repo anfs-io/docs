@@ -215,3 +215,20 @@ decided): through the RPC, not the bus: `anfs rpc` (core; launchd's io.anfs.rpc,
 connection) serves the method table with no anfsd or NATS; anfsd's resident RPC is a faster server
 of the same protocol. The bus and NATS stay anfs's; pages fed by events appear only when it is
 installed. Events are written to the local spool by core's library either way; anfsd ships them.
+
+## Choices after tasks 1–3 (Claude's choices, not confirmed by the person, 2026-12-23)
+
+The agent's questions, answered with the smallest reversible choice consistent with the decisions:
+1. git and ssh: a generic package each in common (installs the tool, plain defaults), the
+   person's config layered over them from his own repo; 1password, cim, pikvm and firstmate depend
+   on the common ones. (The person decided git's and ssh's config is his; anfs needs the tools.)
+2. The anfs layer may depend on common (anfs's ui needs pcm; herdr's install needs nothing above
+   core): allowed directions are common → core; anfs → core, common; anfs extensions → anfs,
+   common, core; fleet and fleet extensions likewise; core → nothing.
+3. A package in an extensions repo that depends on no tool of its layer stays a warning; the
+   harnesses declare agm (their adapters are agm's), which clears theirs.
+4. mise stays ignored by the check as ppm's own backend.
+5. The ui and telemetry containers are marked by task 6 (the ui work, branch k61py-ui), as
+   packages that bring them.
+Known after the merge: this Mac loses mise's shell activation until `ppm install anfs/mise`; the
+cutover's merge runs it.
