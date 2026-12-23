@@ -3,10 +3,11 @@ type: item
 id: anfs-dnde2
 title: "wsm home move: the claude adapter skips a project folder that is a link, leaving it dangling"
 kind: bug
-state: draft
+state: done
 unit: wsm-spaces
 after: [anfs-46eb9]
 created: 2026-12-24
+closed: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T03:18:09+08:00"}
 ---
 
@@ -24,6 +25,10 @@ new name, pointing at the renamed target (relative), and `--back` restores both;
 linked project folder.
 
 ## Log
+
+### 2026-12-24
+
+- state: draft → done (claude-code): merged in extensions e3182b9
 
 - Fixed (claude-code, 2026-12-24), merged to extensions main (ff), not pushed: extensions e3182b9.
   The adapter (`packages/claude/home/.local/lib/wsm.d/claude/home`) moves the real project
