@@ -126,6 +126,31 @@ one by one, each deleting its `.ownership-allow` lines.
 
 ### 2026-12-24
 
+- dsm's side landed (kernel ea72b7e7, c8ae675b, bf8c9b02, 39025233, 24f4be53, 3adec5ec; extensions cd04a1e), on the recommendations (Q3, Q4, Q5, Q7).
+    - The commands, each `--grant`ed, tested (commands.bats): `dsm new item --body - --aka --field
+      --commit -m --trailer` (73 on an alias taken), `dsm log <id> <text> [--more]`, an item found by
+      its alias (aka, report: folded in; index schema 9), `dsm store show --path`, `dsm new doc --from
+      - --name --replace --commit` (types report, release, context), `dsm list --at <rev>` and `dsm
+      unit list --at`, `dsm commits [--since --until --item]`, `dsm show --front-matter`.
+    - anfs bug: a docs store's report is dsm's item through those commands; report.sh's copy of dsm's
+      format (about 235 lines) gone, the sink's store half commits nothing (dsm does); the runtime's
+      sink is unchanged. dsm is optional (`command -v dsm`; none: the plain file or GitHub, as
+      before). Layering: dsm is not a term of tests/layering.sh (kernel, layer agents), so
+      `.layering-allow` cannot carry the line; the optional call with core's tests stubbing dsm
+      (report.bats) is the shape.
+    - vrm's release record and cxm's context record are written with `dsm new doc --type <t> --from
+      -` and read with `dsm doc` and `dsm show --front-matter`; skills method.md, bug-fix and
+      project-eval use dsm log, dsm state, dsm unit list and dsm search, not the files.
+    - D1 to D5: dsm reads no space.yml; stores:, parent, notices.demand and the space id come from one
+      `wsm ls --json` a process (its `sections`, `parent`, `id`).
+    - `.ownership-allow` lines removed: report.sh's two (one left, a false positive: anfs bug's own
+      "closed: <reason>" Status), vrm's two, cxm's two, notice.sh's and index.sh's wsm:spaces.
+    - Left: rsm (R1 to R5: its report's path is needed before it is written, `dsm new doc -n` or
+      similar; `_rs_units` needs the waits' line numbers), its eight lines; upgrade.sh's (not a
+      store's), index.sh's anfs:events (step 7), wsm's dsm:section (own-wsm's).
+    - bench/scale 1k, median of 5 (s), before (2829767b) and after (3adec5ec): show 0.489 / 0.416,
+      show.json 0.566 / 0.471, list 0.444 / 0.422, list.json 0.216 / 0.207, search 0.160 / 0.152,
+      lint 1.802 / 1.606, lint.again 1.780 / 1.599.
 - Step 6, wsm's side, and agm's reads landed, on Q6's recommendation (kernel `f5661a59`,
   extensions `7a563f5`, sdk `3f071b9`). `wsm ls --json` and `wsm show --json` gain `parent` (the
   nearest space above, null at a root), `sections` (`stores`, `notices`, `agents`, `approvals`,
