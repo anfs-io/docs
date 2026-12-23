@@ -330,3 +330,11 @@ One command; nothing else runs a hook:
 7. agm ships an hc template for Claude (kept, --outlive-parent if the smoke test shows it is
    needed, named and labelled as above), so an ad-hoc `hc run claude` in a space is named and
    labelled the same way; the tmux package adds "~hc" to resurrect's processes. No tmux helper.
+
+**Decided:** (the person, 2026-12-23, replacing points 2, 3 and 5 above) a herdr terminal's name
+is for machines: the space's wsm id plus a short random suffix (`hw276xomqt-k3f9`), always within
+herdr's 32 characters, never abbreviated, never clashing. The labels (org, space, harness, agent,
+role) carry the meaning. agm wraps attaching and listing with friendly names resolved through the
+labels: `agm attach anfs/marketing` (the coordinator), `agm attach anfs/marketing/<role>`, and an
+ad-hoc session by its number in the space (`anfs/marketing/2`); `agm ls` shows both. Role suffixes
+over numbers where a role exists (the person agreed).
