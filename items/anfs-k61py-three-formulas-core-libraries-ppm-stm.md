@@ -97,3 +97,16 @@ repos last) and 12.
 
 **Decided:** breaking this Mac is acceptable (no other machine depends on it); what must keep
 running is the coordinator's session (Claude Code, its hooks, the 1Password ssh agent).
+
+## Extensions repos (the person, 2026-12-23)
+
+**Decided:** three extensions repos, a package's repo following what it depends on: common
+extensions (core only, either layer uses it: pcm, pmm, pim and its blueprints, the telemetry
+containers, the shared ui gem), anfs extensions (an anfs tool: the harnesses, agent definitions,
+chorus, the anfs ui's plugins), fleet extensions (the fleet tool: cim, ctm, the fleet ui's
+plugins, a node's setup: tsm, fnox, 1Password, Ansible). A lint checks the placement. Generic
+packages (nvim, tmux with tpm, mise) are common with reasonable defaults.
+
+**Decided:** the person's own config (his nvim, tmux's C-a and theme, shell) goes in his own
+extensions repo under his GitHub user, public in case anyone wants it; not in his `.fleet`, which
+holds his fleet. rjayroach has no `.anfs`: he is not an organisation using anfs (not yet).
