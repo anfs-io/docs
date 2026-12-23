@@ -84,6 +84,7 @@ and 04. 01 only writes the log and reads it, in the format 02 ships as is.
 - [anfs-bk802](../items/anfs-bk802-psm-search-find-skills-with-their.md) plan, draft: psm search: find skills with their descriptions, repo facts and audits; and psm's ui plugin
 - [anfs-ccw7p](../items/anfs-ccw7p-evaluate-security-audit-skills-for-the.md) plan, draft: Evaluate: security-audit skills for the policy branch (anfs-m1y4f), psm vs the web
 - [anfs-zu0n9](../items/anfs-zu0n9-policy-enforced-in-each-agent-harness.md) plan, draft: Policy enforced in each agent harness: anfsd applies the merged policy per harness
+- [anfs-30w1u](../items/anfs-30w1u-anfsd-reads-each-space-s-own-approvals.md) bug, draft: anfsd reads each space's own approvals only: inherit them, tightening only, as the policy rule says
 - [anfs-ip65w](../items/anfs-ip65w-anfsd-in-production-what-limits-it-scale.md) task, draft: anfsd in production: what limits it (scale, security, operations) and the items to make it ready
 - [anfs-ne9ln](../items/anfs-ne9ln-a-help-sweep-ran-a-bare-agm-resume-a.md) bug, draft: A help sweep ran a bare agm resume: a command that changes the machine ran without asking
 - [anfs-r43pk](../items/anfs-r43pk-a-space-governs-its-own-repositories-a.md) bug, draft: A space governs its own repositories: a subspace's guard is delegated to its own space.yml
