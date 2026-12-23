@@ -38,6 +38,31 @@ chorus and cim; it may use core.
 - Old names: the ai, pde, pdt and utils sources, the stack source (anfs-io/stack)
 - See: [old names](notes/old-names.md)
 
+### core's package
+
+anfs/core: what of core goes in a home (`anfs.env`, the shell helpers, the git hook pieces); a
+person's own source layers over it with a `core` package.
+
+- Old names: anfs/anfs (the package; the source anfs/anfs keeps its name)
+- Decided: anfs-mku3m
+
+### layer mark
+
+A package's `meta.layer`, which `ppm validate` checks its dependencies against: `core`, `agents`,
+`common`, `agents-extensions`, `fleet`, `fleet-extensions` or `person`.
+
+- Avoid: the anfs layer, the anfs-extensions layer
+- Old names: anfs, anfs-extensions (the marks; validate still reads them, with a warning)
+- Decided: anfs-k61py, anfs-mku3m
+
+### rename stub
+
+The package left at a renamed package's old name for a release or more, `meta.renamed` and a
+dependency on the new name only, through which an older ppm upgrades and this one folds the old
+name's records into the new one.
+
+- Decided: anfs-mku3m
+
 ### contract
 
 What core defines and a stack package provides the other side of: an event type, a file format,
