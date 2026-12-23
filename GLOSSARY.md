@@ -92,6 +92,79 @@ nodes are its fleet's.
 - Avoid: physical machine, fleet machine (a machine is pmm's virtual machine)
 - Decided: anfs-gu7u9, anfs-e1qgw
 
+## The bus
+
+The parts of the bus inside anfsd and NATS. The bus itself, anfsd, host, hub, leaf and join are
+the consumers' words (kernel's `docs/concepts/glossary.md`, "How the parts talk").
+
+### stream
+
+A named, bounded store of messages in NATS JetStream: `ANFS` holds the events for programs (90
+days, at most 1 GiB), the event log's files staying the complete record.
+
+- Decided: anfs-udzpy
+- See: anfs/nats's README (kernel `packages/nats/README.md`)
+
+### subject
+
+The name a message is published under, `anfs.<scope>.<type without io.>`
+(`anfs.<space id>.anfs.report.created`), which consumers, a publisher's permissions and a hub's
+filters match.
+
+- Decided: anfs-udzpy
+- See: the event spec (anfs-io/events SPEC.md, "Subjects on NATS")
+
+### consumer (the bus's)
+
+A named reader of a stream that keeps its place, so a reader that was away catches up: anfsd's
+`anfsd-recorder`, `anfsd-dispatch` and `anfsd-notify`, the ui's `ui`.
+
+- Decided: anfs-udzpy
+- See: the runtime's README (anfs-io/runtime)
+
+### shipper
+
+anfsd's part that tails the event log's files and publishes each new line, as it is, to the
+stream `ANFS`, once (`Nats-Msg-Id` the event's id).
+
+- Decided: anfs-udzpy
+- See: the runtime's README (anfs-io/runtime)
+
+### recorder
+
+anfsd's part that writes into the event log, through its consumer, the events that reached the
+bus another way (a publisher's, a leaf's, a hub's), as `<scope>/<YYYY-MM>.bus.jsonl`.
+
+- Decided: anfs-udzpy
+- See: the runtime's README (anfs-io/runtime)
+
+### publisher
+
+An organisation's own NATS user, which publishes its events to the bus directly, on its own
+subjects only (`anfs.*.<organisation>.>`); `ANFS_BUS_LAYERS` names them.
+
+- Avoid: publisher per layer, publisher user per layer, the layer's publisher, the layer's user
+- Decided: anfs-udzpy
+- See: anfs/nats's README (kernel `packages/nats/README.md`)
+
+### account
+
+A NATS account on a hub, a namespace of users and subjects: the hub's own (`HOST`) and one for
+each leaf with an active join (`DEVICE_<name>`), nothing crossing between them but what one
+exports and the other imports.
+
+- Decided: anfs-udzpy
+- See: anfs/nats's README (kernel `packages/nats/README.md`)
+
+### staging stream
+
+A stream on a hub that holds one leaf's `ANFS` as the hub sources it (`ANFS_SRC_<name>`, kept for
+the duplicate window, at most `ANFSD_STAGING_MAX_BYTES`), from which the hub's `ANFS` takes only
+that leaf's spaces.
+
+- Decided: anfs-udzpy
+- See: the runtime's README (anfs-io/runtime)
+
 ## Where data lives
 
 ### record
