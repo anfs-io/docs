@@ -3,9 +3,10 @@ type: item
 id: anfs-dbsak
 title: "dsm counts: an item whose needs: is a list holding person is not counted as waiting on the person"
 kind: bug
-state: draft
+state: done
 unit: dsm
 created: 2026-12-24
+closed: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T05:40:07+08:00"}
 ---
 
@@ -20,3 +21,9 @@ anfs-abcd]` was not counted, while lint counts it.
 
 When an item's `needs:` is a list holding `person`, `dsm counts` and `dsm list --needs person`
 shall count and list it, from the index and from the files.
+
+## Log
+
+### 2026-12-24
+
+- state: draft → done (claude-code): merged in kernel e3887d72
