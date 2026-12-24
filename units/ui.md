@@ -48,6 +48,7 @@ reached on localhost and the tailnet only; never outside-facing. Its conventions
 - [anfs-r569a](../items/anfs-r569a-a-docs-store-per-space-by-convention-so.md) idea, draft: A docs store per space by convention, so ui links need no ?repo= (/anfs/items)
 - [anfs-rgori](../items/anfs-rgori-resident-rpc-in-anfsd-one-server-method.md) task, draft: Resident RPC in anfsd: one server, method table from the OpenRPC schema, persistent connections
 - [anfs-z1jkv](../items/anfs-z1jkv-items-page-and-home-where-the-time-goes.md) task, draft: Items page and Home: where the time goes (RPC spawns, uncached wsm show, not facet counts)
+- [anfs-02x3x](../items/anfs-02x3x-the-ui-framework-on-the-rebuilt-sdk-anfs.md) task, draft: The ui framework on the rebuilt SDK: anfs-ui, the ui-kit and fleet-ui on its typed results
 - [anfs-6i0px](../items/anfs-6i0px-anfs-ui-restart-unloads-the-launchd.md) bug, draft: anfs ui restart unloads the launchd agent, then cannot load it again, leaving 9292 down
 - [anfs-9w6ck](../items/anfs-9w6ck-fleet-ui-breaks-on-the-regenerated-sdk.md) bug, draft: fleet-ui breaks on the regenerated SDK: views index typed results as hashes
 - [anfs-q0464](../items/anfs-q0464-the-dashboard-s-job-becomes-task-in-the.md) task, draft: The dashboard's job becomes task in the ui: Anfs::Jobs, its pages, labels and the old /jobs routes
