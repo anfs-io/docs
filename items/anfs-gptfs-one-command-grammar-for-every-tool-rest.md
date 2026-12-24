@@ -444,6 +444,12 @@ The jobs, with what each adds to its renames:
 
 ### 2026-12-24
 
+- tsm's job landed: kernel 54ab5239, 2d26138c; sdk da5e7a6
+  tsm: CLI_NOUN=node (node join|apply|status|render|show, typed as before); set → apply; show → render (-n declared, --changes: render writes nothing, so -n prints the same; its grant is write, the verb's); info → show; prereqs → `tsm help prereqs` (the manual setup, a topic) and `tsm validate installed` (rows: config, credential, tags, operator). State kinds tailnet-nodes, tailnet-serves. RPC: tsm.node.*, tsm.validate.installed; tsm.serve.list (anfs-ui's) unchanged. grammar, kinds ok (settings fail and the description warn are main's). Tests, in a sandbox-exec profile that hides /Applications/Tailscale.app and /usr/local/bin/tailscale and denies IP network: tsm.bats and tailnet.bats 61 ok; ownership, layering, calls; SDK 85 ok; fleet-ui 24 ok; fleet plugin 4 ok; ui 396 at its baseline (11 failures, 5 errors, as on main). No headless check: the one page tsm feeds reads tsm.serve.list, unchanged. sdk da5e7a6; kernel 54ab5239, 2d26138c (vendored).
+
+  Before the sandbox: two unsandboxed `anfs tool validate` runs on packages/tsm (main's and the job's) ran tsm serve list and the -n previews with this machine's real tailscale found by absolute path (tsm's darwin.sh looks in /Applications/Tailscale.app): reads only (tailscale serve status, status, version), nothing joined, set or served.
+
+  **Needs the person:** `render` is a write verb with -n (lib/anfs/verbs) and tsm render writes nothing: its -n is the same as without. Recommendation: keep render (the item's decision) and accept the -n no-op; the other is a read verb for generated text, a change to the verbs table.
 - iso's job landed: kernel 1dcc5d40, extensions 0246962
   iso: get alias gone; catalog add → catalog create; catalog update → catalog pull; src list|path|cd → source list|path|cd (the shell function too). pull and catalog pull take -n (tests). The command declarations moved from core's lib/anfs/iso.sh (anfs_iso_cli) to anfs/iso's lib/iso/cli.sh (iso_cli): validate can read them, every row ok (it failed 'libraries' before). State kinds iso-catalog, iso-sources. ventoy (extensions 0246962), pmm's messages, the skills follow. Tests: iso.bats 37 ok; ventoy.bats 37 of 39 (4, 8 fail on main too); pmm image-validate 10 ok; ownership, layering, calls. anfs/iso reinstalled here (ppm install: one link, ~/.local/lib/iso/cli.sh) so the live iso finds its commands.
 - vrm's job landed: kernel e12775a2
