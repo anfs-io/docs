@@ -28,3 +28,5 @@ The design, to settle:
 2. Agent state as last-message-per-subject on the ANFS stream (no new bucket), rather than a KV bucket: yes?
 3. The pause is durable on the bus alone (the flag file goes), once a test proves a pause sent while anfsd is stopped holds after its start: yes?
 4. Order: after the REST grammar is decided, before anfsd's Go commands (anfs-72pd1's later step, now not needed): yes?
+
+**Decided:** (the person, 2026-12-25) anfsd's remaining migration folds into this item and herdr (anfs-t1eky), one design not three: anfs-9h15d (handlers on the bus: a package declares the events or clock it takes, anfsd runs its command) is this item's callbacks; anfs-0y7yr (anfsd without event runs) and anfs-rbutu (fenced headless work through agm) are herdr's. anfs-fz216's remainder goes with the space.yml migration (anfs-98gdy); anfs-d3bd6 (the suite after a merge as the developer package's handler) waits for the developer package's name (anfs-lgdqk).
