@@ -38,3 +38,5 @@ Worked well (keep): Area cells checked against the unit's `area/` tags, Slug cel
 Also seen: a repo named in `repos:` because a ROADMAP plans work there (cnfs/apps/showcase) puts
 it under the guard's block on that host; that is the format working, but `planned:` vs `repos:`
 guidance belongs in CONVERTING.md.
+
+Dropped by the person (2026-12-24, the triage of the ready items): fixes from cnfs's format-2 conversion: Written against chorus 0.14 (project add, brief, CONVERTING.md, gone); item 5 done.
