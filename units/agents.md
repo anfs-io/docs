@@ -78,7 +78,7 @@ and 04. 01 only writes the log and reads it, in the format 02 ships as is.
 - [anfs-jk4ju](../items/anfs-jk4ju-release-anfsd-v0-8-1-policy-approvals.md) task, draft: anfsd reads approvals: at the top of space.yml only: drop runtime@27565cf's policy.approvals
 - [anfs-mm0od](../items/anfs-mm0od-deferred-retroactive-policy-changes.md) idea, draft: Deferred: retroactive policy changes (redacting what was already readable)
 - [anfs-6g8un](../items/anfs-6g8un-layering-debts-where-core-names-stack-or.md) plan, draft: Layering debts: where core names stack or a harness, each with the core contract and stack adapter
-- [anfs-b5z1z](../items/anfs-b5z1z-owner-agents-per-space-the-ui-talks-to-a.md) plan, draft: Owner agents per space: the ui talks to a space's coordinator over the bus, a button starts one
+- [anfs-b5z1z](../items/anfs-b5z1z-owner-agents-per-space-the-ui-talks-to-a.md) plan, draft: A coordinator per space: the ui talks to it over the bus, a button starts one
 - [anfs-umsto](../items/anfs-umsto-harness-sign-in-detect-an-expiring.md) plan, draft: Harness sign-in: detect an expiring Claude Code login, sign in from the ui without a terminal
 - [anfs-xqfz8](../items/anfs-xqfz8-release-anfsd-v0-10-0-and-move-core.md) task, draft: Release anfsd v0.10.0 and move core/anfsd's pin; then anfs-dev's notify: person rules
 - [anfs-zzmqe](../items/anfs-zzmqe-a-second-human-co-creates-consultant-by.md) plan, draft: A second human co-creates: consultant by default, employee and trusted as presets

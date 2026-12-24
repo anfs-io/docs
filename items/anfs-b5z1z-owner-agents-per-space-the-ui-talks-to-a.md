@@ -1,14 +1,14 @@
 ---
 type: item
 id: anfs-b5z1z
-title: "Owner agents per space: the ui talks to a space's coordinator over the bus, a button starts one"
+title: "A coordinator per space: the ui talks to it over the bus, a button starts one"
 kind: plan
 state: draft
 unit: agents
 created: 2026-12-20
 generated: {by: claude-code, at: "2026-12-20T14:35:12+08:00"}
 ---
-# Owner agents per space: the ui talks to a space's coordinator over the bus, a button starts one
+# A coordinator per space: the ui talks to it over the bus, a button starts one
 
 From the person (2026-12-20), out of anfs-hzhgq's chat-on-the-question: a space's questions are
 best answered by the agent responsible for the space, which holds its context and uses subagents

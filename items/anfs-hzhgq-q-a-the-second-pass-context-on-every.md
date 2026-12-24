@@ -39,7 +39,7 @@ dependency rather than a deferred idea.
 
 Open, not decided:
 
-1. Who is on the other end (anfs-b5z1z proposes the space's owner agent): a fresh model call from the ui (anfs-d7ph7's ruby_llm, core), or the
+1. Who is on the other end (anfs-b5z1z proposes the space's coordinator): a fresh model call from the ui (anfs-d7ph7's ruby_llm, core), or the
    agent that asked, resumed in its own session (harness-specific, so a stack adapter behind a
    core contract, per the layering rule)?
 2. Does a chat's transcript stay with the item (beside the `.qa.yml`), or only its outcome?
