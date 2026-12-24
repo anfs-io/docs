@@ -170,6 +170,7 @@ Plans: `../items/anfs-tz42-rpc.md`, `02-socket`; then anfs-ui's client (plan 04,
 - [anfs-dwzba](../items/anfs-dwzba-a-write-through-rpc-says-who-the-ui-s.md) task, draft: A write through RPC says who: the ui's viewer in each call, and in approval.given's actor
 - [anfs-ebmdf](../items/anfs-ebmdf-commands-that-write-where-they-should.md) task, draft: Commands that write where they should print: a writes audit of kernel and extensions (2026-12-25)
 - [anfs-fzo46](../items/anfs-fzo46-retire-anfs-dev-builder-commands-to-the.md) plan, draft: Retire anfs/dev: builder commands to the kernel, bench to vrm, boxes deleted, e2e to tests/
+- [anfs-g2buy](../items/anfs-g2buy-a-validate-family-in-every-tool-tool.md) plan, draft: A validate family in every tool: <tool> validate <kind>|config|installed, one row shape for all
 - [anfs-qf7y4](../items/anfs-qf7y4-each-tool-keeps-its-own-sqlite-index-of.md) idea, draft: Each tool keeps its own SQLite index of its records, as dsm does, if a command gets slow
 - [anfs-l9ep](../items/anfs-l9ep-ui-in-core.md) plan, done: ui-in-core — log
 - [anfs-tz42](../items/anfs-tz42-rpc.md) plan, done: `anfs rpc`: the toolkit's API as a filter
