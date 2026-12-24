@@ -18,3 +18,5 @@ of txtx-cli panics at crates/txtx-supervisor-ui/build.rs:40:18 (NotFound): the d
 against the pinned tag's Cargo.toml. Log: the VM's ~/.local/state/pmm/logs/machine-lgat-solana/provision.log.
 
 **Log:** 2026-12-16: fixed in stack 9e188cb (txtx 0.1.1, `--no-default-features --features cli`); solana-spike's by-hand build with the same flags on linux-arm64 (v0.5.2): ok, 264 s. Not yet pushed.
+
+Closed done by the coordinator (2026-12-24, triage of the ready items): Done: extensions 9e188cb (txtx 0.1.1).
