@@ -66,10 +66,12 @@ reviews/            reviews of tools and settings around the toolkit
 dev-process/        how anfs itself is developed: the tracking format, the dev loop (README.md)
 ```
 
-Ids are `anfs-<base36>` (`anfs-7k3q`), random and permanent; an item made from a format 1 plan
-keeps its old name in `aka:` (`dsm show machines/09` finds it). Whether an item is active or
-merged comes from git: every commit for it carries the trailer `Dsm-Item: <id>` (one line per item;
-commits from before dsm, under the old trailer, through `.anfs/commits-map.tsv`). New work:
+Ids are `anfs-<base36>` (`anfs-7k3q`), random and permanent. An open item also has an alias, one
+plain word (`falcon`) taken wherever its id is, and said for it (`falcon Q3`); an item made from a
+format 1 plan keeps its old name there too (`alias:`: `dsm show machines/09` finds it). Whether
+an item is active or merged comes from git: every commit for it carries the trailer `Dsm-Item:
+<id>` (one line per item; commits from before dsm, under the old trailer, through
+`.anfs/commits-map.tsv`). New work:
 `dsm new item --kind <kind> --unit <unit> <title>`; commit only your paths
 (`git commit --only -- <paths>`).
 

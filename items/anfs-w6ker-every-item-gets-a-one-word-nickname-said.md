@@ -8,7 +8,7 @@ created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T17:49:03+08:00"}
 ---
 
-# Every item gets a one-word nickname, said by voice and taken wherever an id is
+# Every item gets a one-word alias, said by voice and taken wherever an id is
 
 The person (2026-12-24): every item gets an alias, one word (Docker names its containers with two), so a conversation can name an item by voice ("on falcon, question 3, yes") instead of spelling five odd characters. The coordinator and agents refer to items by their alias when talking to the person.
 
