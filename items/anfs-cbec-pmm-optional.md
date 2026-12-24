@@ -61,3 +61,5 @@ core/pmm`.
 - [ ] `bats packages/anfs/tests </dev/null`
 - [ ] `roundtrip debian`: no `pmm`, no `qemu-system-*` after the default install; both after
       `ppm install core/pmm`; clean diff after implode
+
+Dropped by the person (2026-12-24, the triage of the ready items): Superseded 2026-10-19 by the stacks unit.
