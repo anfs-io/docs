@@ -5,7 +5,6 @@ title: "A validate family in every tool: <tool> validate <kind>|config|installed
 kind: plan
 state: draft
 unit: toolkit-api
-needs: person
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T10:14:24+08:00"}
 ---
@@ -239,7 +238,7 @@ target`; `iso validate`; `anfs validate source` and `installed`; `pcm validate i
 4. `vrm gate` and `anfs validate` on the family; the skills (anfs-tool, pcm-containers,
    pmm-images, dsm, anfs-bug-report) name the new commands.
 
-**Needs the person:**
+Asked (answered below):
 
 1. Q1: The words: `validate` for what is written and what was put here, `status` for a running
    thing now, `test` for exercising a live thing, `check` only for a verdict on an action about
@@ -276,3 +275,5 @@ target`; `iso validate`; `anfs validate source` and `installed`; `pcm validate i
     the hook runner, then one job a tool deleting its old command, no aliases? Recommended: yes.
 
 **Decided:** (the person, 2026-12-25) questions 1 to 5 as recommended: `validate` the one verb for validation (`status` a running thing now, `test` exercising a live thing, `check` only a verdict on an action about to happen); the family from core's cli.sh (`validate <kind>`, `validate config`, `validate installed`, `anfs validate`); one output (THING RULE STATUS DETAIL, `--json`, exit 0/1, `--strict`, never writes); `validate <kind>` static; `anfs tool check` becomes `anfs tool validate`, the manifest's rows from `ppm validate package <dir> --json`, and `git check <hook>` keeps its name, calling each tool's `validate <kind> --staged`. Questions 6 to 11 are open.
+
+**Decided:** (the person, 2026-12-25) questions 6 to 11 as recommended: `dsm lint` becomes `dsm validate` (`dsm verify` stays); `wsm validate space` asks each section's tool; the release gate composes the family and keeps only its reconcile and perf rows; cim's `verify` becomes `test`, plus `cim validate site`; `vsm status` splits into `vsm validate` and `status`; the order of the plan as written, no aliases.
