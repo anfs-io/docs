@@ -29,3 +29,10 @@ send --to SPACE`; filters, `--json` and paging as every list. One entry is a mes
 to give, work nobody handled, a report, a note between coordinators); the space is its address,
 the coordinator or the person its reader, NATS only carries it. `anfs inbox` goes. Not "queue"
 (it implies order, and the word is the bus's), not "inbox" (a place, not the thing in it).
+
+The word: "message" goes into the consumers' glossary (kernel docs/concepts/glossary.md, How the
+parts talk) in the same commit as the docs that first use it, when `agm message` lands: that
+glossary says only what is true now. Draft: "message: something sent to a space's coordinator or
+to you that may ask for an answer: an approval to give, work nobody handled, a report, a note
+from another space. `agm message ls` lists them. Avoid: inbox, queue." The notification entry
+("A message telling you of something") is then reworded so the word keeps one meaning.
