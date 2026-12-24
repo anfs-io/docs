@@ -3,8 +3,9 @@ type: item
 id: anfs-68da4
 title: "anfs ui restart unloads the ui and cannot load it again from a non-GUI shell"
 kind: bug
-state: draft
+state: done
 created: 2026-12-24
+closed: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T16:23:46+08:00"}
 ---
 
@@ -33,3 +34,9 @@ rpc.sh's agent. Linux unchanged (`systemctl --user restart` is one step).
 Test: packages/core/tests/service.bats, three macOS tests with launchctl a stub on PATH (a job
 4s slow to exit; one launchd never loads again; not loaded and refused); the first failed before
 with the report's message and passes after.
+
+## Log
+
+### 2026-12-24
+
+- state: draft → done (claude-code)
