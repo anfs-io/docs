@@ -3,9 +3,10 @@ type: item
 id: anfs-5dab
 title: "dsm: the fixes from cnfs's conversion to format 2 (appwork's feedback)"
 kind: task
-state: ready
+state: dropped
 unit: dsm
 created: 2026-12-16
+closed: 2026-12-24
 generated: {by: claude-code, at: "2026-12-16T06:50:04+08:00"}
 ---
 
@@ -40,3 +41,9 @@ it under the guard's block on that host; that is the format working, but `planne
 guidance belongs in CONVERTING.md.
 
 Dropped by the person (2026-12-24, the triage of the ready items): fixes from cnfs's format-2 conversion: Written against chorus 0.14 (project add, brief, CONVERTING.md, gone); item 5 done.
+
+## Log
+
+### 2026-12-24
+
+- state: ready → dropped (claude-code)
