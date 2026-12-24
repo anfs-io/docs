@@ -3,10 +3,11 @@ type: item
 id: anfs-2nyqr
 title: "dsm show (3.4 s), notice list (1.9 s), questions (0.6 s): read from the index and the store cache"
 kind: plan
-state: ready
+state: done
 unit: dsm
 after: [anfs-lpqdz]
 created: 2026-12-22
+closed: 2026-12-24
 generated: {by: claude-code, at: "2026-12-22T09:37:10+08:00"}
 ---
 
@@ -46,6 +47,7 @@ After: the branch's dsm, its own cache.
 
 ### 2026-12-24
 
+- state: ready → done (claude-code)
 - kernel@3121db42: `dsm question` (and `dsm wait`'s rows) from the index's questions table,
   joined to its items; an id or old name found as `dsm show` finds it (`_idx_show_find`). The
   index keeps a question's options and value as JSON (schema 12: a bool stays a bool). The
@@ -56,4 +58,3 @@ After: the branch's dsm, its own cache.
   git status, for-each-ref, the event log's sizes) and startup (~120 ms). The timing comparison
   (the anfs ui against cnfs testbed's anfs-console, anfs-gptfs Q18) has not been run: nothing
   here to check against yet.
-
