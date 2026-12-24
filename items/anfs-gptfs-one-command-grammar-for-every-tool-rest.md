@@ -444,6 +444,8 @@ The jobs, with what each adds to its renames:
 
 ### 2026-12-24
 
+- dvm's job landed: kernel af5b6695
+  dvm: CLI_NOUN=device (device list|show|invite|join|approve|revoke, typed as before). invite, join, approve, revoke take -n (pull and check, say what they would write; no write, push, key or bus/tailnet apply) and declare --changes; a test covers invite, approve, revoke -n. grammar ok. Tests: dvm.bats 13 of 14 (12, 'anfs device is dvm', fails on main too); ownership, layering, calls; bus.bats not run (a NATS server). No rpc: no SDK change.
 - hrm's job landed: kernel c2c58559
   hrm: CLI_NOUN=person (person list|show|create, typed hrm ls, hrm show, hrm create); seats → seat list; seat → seat create; unseat → seat remove (-n); whoami → hrm show (no person: you); resolve → hrm show --identity (the person's detail plus identity and kind; --json's record key is now person). State kind seats. grammar, kinds rows ok. Tests: hrm's 4 suites (28 ok); dvm.bats (only the known 11 fails); ownership, layering, calls. hrm has no rpc: no SDK change, no ui page.
 - cxm's job landed: kernel 61d2ad5f's merge, sdk 121e24c
