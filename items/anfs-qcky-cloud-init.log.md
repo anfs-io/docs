@@ -67,3 +67,27 @@ READMEs.
 - amd64 not booted (no amd64 host); its sums are pinned and checked.
 - The person's `happy` is on the old core/debian-13 build (now `debian-13-netinst`'s content):
   it stays there until `pmm reset happy`, which would move it to the cloud image.
+
+# Log: the macOS half (kernel 837a0479, anfs c4ea171), 2026-12-24
+
+Worked in worktrees (`~/.local/share/anfs/work/pmm-qcky-{kernel,anfs}`, branch `pmm-qcky`) from
+kernel 1a66d966 and anfs 3cf8a89, fast-forwarded into main; not pushed; worktrees and branches
+removed. No real tart VM was started.
+
+- cloudinit.sh's "macOS half": `PMM_TART_KEYS`, `tart_user_data_script` (a POSIX sh script over
+  `TART_UD_LIB`'s `ud_*` functions; values base64 or `shq`-quoted), `tart_first_boot` (in
+  `_up_tart`, after ssh answers as the image's user and before `_tart_link_volumes`; output in the
+  machine's `user-data.log`; never fails the up), `tart_seed_make` (machine_create: state.yml
+  `user_data: pending`). `user_data_problems` warns per skipped key on a tart machine.
+- Docs: `pmm help user-data`, kernel AGENTS.md (the macOS half), the pmm-images skill.
+- anfs: the image plain (no steps, user admin), the machine's user_data, test.sh (vanilla),
+  README, AGENTS.md (the four macOS differences: the first two are the machine's user_data now).
+- Tests: user-data.bats 3 tests (validate's warnings; the script under sh with stubs; the
+  first-up flow, once, not after a snapshot's reset, again after a reset onto the build); the
+  user-data, tart and provision suites pass but the one failing on main too (user-data.bats
+  "validate: the header": the validate table's shape).
+- An incident: the first draft of the script test ran with the host's PATH, and its `packages:
+  [jq, ...]` ran the host's real `brew install jq` (jq 1.8.2 installed at 18:23; nothing else
+  changed in the Cellar). The test now runs with stubs for sudo, brew and stat first, checks each
+  stub is the one found, and `UD_BREWS` points away from /opt/homebrew. Undo on the host: `brew
+  uninstall jq` (the person's).

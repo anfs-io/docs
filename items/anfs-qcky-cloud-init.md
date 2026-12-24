@@ -8,7 +8,8 @@ unit: machines
 aka: [machines/09]
 created: 2026-12-15
 objective: "A machine's first boot described in cloud-init (`user_data:`), run natively by qemu guests (a NoCloud seed) and as a documented subset over ssh on macOS guests; images become plain and the test specifics move to the test machines' files"
-v1_status: "Linux half done 2026-12-15 (core 86e17ae, pmm 0.9.0, qemu 0.1.3; log.md); macOS half not started (BACKLOG)"
+v1_status: "Linux half done 2026-12-15 (core 86e17ae, pmm 0.9.0, qemu 0.1.3; log.md); macOS half built 2026-12-24 (kernel 837a0479, anfs c4ea171), its real tart run the person's"
+needs: person
 ---
 
 # 09 — cloud-init
@@ -98,3 +99,27 @@ The fourth of the pmm plans (`../units/machines.md`, decided 2026-12-15). Draft;
 3. **The macOS subset**: is users + keys + `write_files` + `runcmd` + brew enough for the onboarding
    test, and who supplies the first admin password (tart's vanilla image has `admin/admin`)?
 4. **The macOS 27 base** (02's by-hand step): before or with this plan?
+
+## The macOS half (2026-12-24)
+
+Built, with no real VM (kernel 837a0479, anfs c4ea171; the log's last section):
+
+- **pmm**: `user_data:` on a tart machine is applied by pmm over ssh at its first up (create, a
+  reset onto the build; not a snapshot's reset), as root through the stock account's sudo, before
+  the volumes are linked: `users` (sysadminctl; `groups: admin` an admin, `plain_text_passwd` else
+  a random one; let in by ssh), `ssh_authorized_keys`, `write_files`, `packages` (the guest's
+  Homebrew, as its owner; none: skipped) and `runcmd`. pmm's login is the first of `users:`, with
+  the image's key (open point 3: the first admin password is the stock image's `admin/admin`,
+  `user.bootstrap`, which runs it). Other keys are skipped and `validate` warns about each.
+- **anfs**: `images/anfs-test-macos` is plain (no steps, 0.3.0); `machines/anfs-test-macos`
+  (0.3.0) holds the test users, sudo's timestamp, `/etc/gitconfig` and `/src`
+  (`/etc/synthetic.conf`, realized at once by `apfs.util -t`) as its `user_data`.
+- **Tests**: user-data.bats (the script under sh with macOS's account tools, sudo and brew
+  stubbed; the first-up flow on the tart stub).
+
+**Needs the person:** the real tart run on this Mac: `pmm image build anfs-test-macos` (a new
+build: the image changed), then `tests/roundtrip-macos`. What it proves that no stub can:
+sysadminctl as root over ssh makes `owner` an admin who logs in with the key; `apfs.util -t` makes
+`/src` without a reboot, so the volumes link under it; `user-data.log` shows every step ok. Rec:
+run it; if `/src` is missing until a reboot, add `power_state` (a reboot) to the subset rather than
+back into the image.
