@@ -21,7 +21,7 @@ restart, not only an install).
 
 Why: anfsd's landing decides today what to install after a merge; that is a tool's question.
 
-**Needs the person:** anfsd's lander (runtime `go/internal/land/git.go`, `installs`) flags two
+Asked (answered below): anfsd's lander (runtime `go/internal/land/git.go`, `installs`) flags two
 more things after a merge that are not packages, so `ppm changed` leaves them out: a
 `containers/<name>/` change (`pcm down` and `pcm up` by hand) and a change to anfsd's own source
 (`go/`, rebuild and restart anfsd). Once anfsd's landing goes (anfs-0y7yr), nothing says them.
