@@ -3,9 +3,10 @@ type: item
 id: anfs-ugcc
 title: "stack/zsh sets PATH only in .zshrc: a login non-interactive zsh finds no anfs"
 kind: bug
-state: ready
+state: done
 unit: shell-frameworks
 created: 2026-12-16
+closed: 2026-12-24
 generated: {by: claude-code, at: "2026-12-16T01:55:10+08:00"}
 ---
 
@@ -19,6 +20,10 @@ PATH in `.zshrc` only. Fix: PATH (and what tools need to be found) in `.zshenv` 
 interactive parts staying in `.zshrc`; check bash's equivalent (`.bash_profile`/`.bashrc`) too.
 
 ## Log
+
+### 2026-12-24
+
+- state: ready → done (claude-code)
 
 - 2026-12-24: done (extensions 9b4c041 and 6bf9694, zsh 0.6.0; kernel 99f60ec3, AGENTS.md's
   shell rules). The base environment and anfs's line moved from `.zshrc` to `.base.zsh`; the new
