@@ -3,9 +3,10 @@ type: item
 id: anfs-7dsj
 title: "macOS machines don't grow APFS after disk: grows the tart disk"
 kind: bug
-state: ready
+state: done
 unit: machines
 created: 2026-12-15
+closed: 2026-12-24
 generated: {by: claude-code, at: "2026-12-15T20:24:26+08:00"}
 ---
 
@@ -29,7 +30,18 @@ say "not enough disk space" when the CLT install fails for that reason.
 
 ## Log
 
+### 2026-12-24
+
+- state: ready → done (claude-code)
+
 - 2026-12-15: after `pmm reset` with `disk: 80G`, the macOS 27 guest had already grown its APFS
   container (disk4 on disk1s2: 74.1 GB of 80 GB) with nothing run by hand; the disk is `disk1`, not
   `disk0`. So the APFS step is not needed on macOS 27 (check 26 before dropping it); what remains:
   anfs-test-macos's default disk (60G+) and install.sh naming "not enough disk space".
+- 2026-12-24: done. The APFS step is dropped: the image's base is macOS 27
+  (macos-golden-gate-vanilla:27.2), which grows its container itself, so 26 needs no check.
+  anfs 3cf8a89: `machines/anfs-test-macos` has `disk: 80G` (0.2.2). kernel 9545932f:
+  install.sh says a failed Homebrew installer, and when PackageKit's "not enough space" is in
+  the install log since the installer started (`ANFS_CLT_LOG`, /var/log/install.log) it says
+  "not enough disk space for the Xcode Command Line Tools (N GB free on /...)". Test in
+  install-brew.bats. Not run on a real Mac guest (the person's, with anfs-qcky's tart run).
