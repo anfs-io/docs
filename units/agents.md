@@ -59,6 +59,7 @@ and 04. 01 only writes the log and reads it, in the format 02 ships as is.
 - [anfs-604g](../items/anfs-604g-coordinator.md) plan, ready: a coordinator per space: `wsm lease`, `wsm listen`, Claude hooks, notifications
 - [anfs-ho9n](../items/anfs-ho9n-core-ui-s-default-host-port-9292-clashes.md) bug, ready: core/ui's default host port 9292 clashes with gemstash
 - [anfs-f03d](../items/anfs-f03d-dispatch-on-end-to-end-budgets-a-pause.md) plan, ready: dispatch on, end to end: budgets, a pause flag, a breaker, TRACEPARENT, systemd units
+- [anfs-t1eky](../items/anfs-t1eky-runs-on-any-harness-anfsd-runs-declared.md) plan, ready: Runs on any harness: anfsd runs declared work; agm pairs each harness's adapter with herdr's host
 - [anfs-ug6j](../items/anfs-ug6j-verify-under-load.md) bug, draft: verify: under load
 - [anfs-wh85](../items/anfs-wh85-runs-file-reports-by-event.md) idea, draft: Runs file reports by event
 - [anfs-shvh](../items/anfs-shvh-asks-between-spaces-then-decision.md) plan, draft: Asks between spaces, then decision dialogues
@@ -94,6 +95,7 @@ and 04. 01 only writes the log and reads it, in the format 02 ships as is.
 - [anfs-3x19l](../items/anfs-3x19l-review-anfsd-s-jobs-the-bus-daemon.md) task, draft: Review anfsd's jobs: the bus daemon against the work it took on before agm, dsm, rsm and fleet
 - [anfs-591ku](../items/anfs-591ku-agm-work-merge-fast-forward-a-job-into.md) task, draft: agm work merge: fast-forward a job into its sources' main, checked, with source.updated
 - [anfs-72pd1](../items/anfs-72pd1-anfsd-s-and-nats-s-state-read-around.md) plan, draft: anfsd's and nats's state read around them: agm, wsm, anfs bug, anfs-bus, the ui, a hook
+- [anfs-97sld](../items/anfs-97sld-runs-through-herdr-can-reach-herdr-core.md) bug, draft: Runs through herdr can reach herdr-core's socket: no HC_* in a run, the socket among its secrets
 - [anfs-9h15d](../items/anfs-9h15d-handlers-on-the-bus-a-package-declares.md) plan, draft: Handlers on the bus: a package declares the events or clock it takes; anfsd runs its command
 - [anfs-fz216](../items/anfs-fz216-the-anfs-space-s-report-flow-on-the.md) task, draft: The anfs space's report flow on the coordinator: fix rules, maintainer, prompts/, post_merge removed
 - [anfs-hau7f](../items/anfs-hau7f-the-shipper-drains-a-backlog-at-one.md) bug, draft: The shipper drains a backlog at one scope's rate: batches taken fairly across scopes
@@ -107,7 +109,6 @@ and 04. 01 only writes the log and reads it, in the format 02 ships as is.
 - [anfs-ne9ln](../items/anfs-ne9ln-a-help-sweep-ran-a-bare-agm-resume-a.md) bug, draft: A help sweep ran a bare agm resume: a command that changes the machine ran without asking
 - [anfs-r43pk](../items/anfs-r43pk-a-space-governs-its-own-repositories-a.md) bug, draft: A space governs its own repositories: a subspace's guard is delegated to its own space.yml
 - [anfs-rbutu](../items/anfs-rbutu-fenced-headless-work-through-agm-a-job-s.md) idea, draft: Fenced headless work through agm: a job's agent in the adapter's turn, the 02d fence kept
-- [anfs-t1eky](../items/anfs-t1eky-runs-on-any-harness-anfsd-runs-declared.md) plan, draft: Runs on any harness: anfsd runs declared work; agm pairs each harness's adapter with herdr's host
 - [anfs-tu6kr](../items/anfs-tu6kr-messages-between-spaces-addressed-to-a.md) plan, draft: Messages between spaces: addressed to a space's coordinator, routed by package; a bug one type
 - [anfs-udzpy](../items/anfs-udzpy-the-bus-s-words-glossaries-how-the-parts.md) task, draft: The bus's words: glossaries, How the parts talk, and the renames they ask for
 - [anfs-wro23](../items/anfs-wro23-glossary-review-coordinator-harness.md) task, draft: Glossary review: coordinator, harness, agent, capability, role and the other agents' words
