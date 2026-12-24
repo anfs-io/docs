@@ -177,3 +177,9 @@ Asked (answered below):
    plan to one machine.
 
 **Decided:** (the person, 2026-12-25) questions 1, 2, 3, 5 and 6 as recommended: anfsd runs a declared command for a dispatched run, agm's run command pairing the harness package's adapter (extended with run, usage, summary, render and login, moved from runtime's `internal/harness`) with the session host, no anfsd adapter; that command declared by agm's package and read by anfsd with the other declarations (after anfs-1e99h); dispatched runs headless in a session-host terminal, watched live, stepped into by resuming; a plain-process session host beside herdr's, so herdr is how runs are watched, never needed to run them; remote runs a later item. This answers anfs-6g8un question 5. Question 4 (the sandbox and herdr-core's socket) is deferred until this is implemented: anfs-97sld; until it is settled, dispatched runs use the plain-process host.
+
+## Log
+
+### 2026-12-24
+
+- Research on plugins in herdr ([anfs-t1eky-herdr-plugins.research.md](anfs-t1eky-herdr-plugins.research.md), claude-code): herdr-core has no plugin system (labels, documents, events, templates only); the Herdr app has JS mods; FirstMate ships a backend, not a plugin (the community's Captain's Deck and two app mods are). Recommended: `herdr.space`/`herdr.tab` labels on agm's sessions, then an anfs mod calling only anfs's commands; `~/.config/herdr-app/`, `~/.config/herdr/` and herdr-core's templates join anfs-97sld's list. Nothing decided.
