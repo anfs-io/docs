@@ -21,3 +21,5 @@ Docs written before the repos merged use the old names. Unfinished units have be
 | setup file `setup.d/anfs.yml` (anfs-mku3m) | `setup.d/agents.yml` |
 | stack `anfs/agents` (anfs-mku3m) | `anfs/bus`, `stacks/bus` (the package `anfs/agents` keeps its name) |
 | rjayroach's package `agents` (anfs-mku3m) | `rjayroach/agents-conf` |
+| `chorus`, `stack/chorus` (the agent layer; `units/chorus.md`, dropped; anfs-1cmao, anfs-ov2uo, anfs-yf77n) | its pieces' owners: the records dsm (anfs-hgiui); the guard, skips and a session's start agm's lifecycle hooks; reports rsm; dispatch and notify anfsd; the harness adapters anfs/claude, anfs/opencode, anfs/pi; the `chorus` stack core's `bus` and `ui` |
+| trailer `Chorus-Item:`, chorus format 2 | `Dsm-Item:`, format 2 (dsm's FORMAT.md) |

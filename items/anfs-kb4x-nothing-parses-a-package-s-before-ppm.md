@@ -10,5 +10,5 @@ created: 2026-12-11
 
 # Nothing parses a package's `package.yml` before ppm does
 
-**Nothing parses a package's `package.yml` before ppm does**: chorus 0.1.0 shipped one that was
+**Nothing parses a package's `package.yml` before ppm does**: `chorus` 0.1.0 shipped one that was
 not YAML (`cd12759`). A check in stack's tests or the validator (dev-process Thread 2).

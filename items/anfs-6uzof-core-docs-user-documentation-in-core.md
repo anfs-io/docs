@@ -55,7 +55,7 @@ Written now (core@9ba80bb, core@518534e):
 |---|---|
 | `docs/README.md` | the index |
 | `docs/architecture/overview.md` | sources, kinds and tools, stacks, spaces, the event log and the bus, the toolkit API, agents, XDG |
-| `docs/architecture/signals-events-work.md` | telemetry -> the bus -> chorus items; alerting as it is (none yet); who is the sensor. From anfs-37q5x's research, section 6 |
+| `docs/architecture/signals-events-work.md` | telemetry -> the bus -> dsm items; alerting as it is (none yet); who is the sensor. From anfs-37q5x's research, section 6 |
 | `docs/concepts/sources-and-the-catalog.md` | the source lists, the lookup rule, layering, your repo, stacks (anfs-vkaq's vocabulary) |
 | `docs/guides/home-lab.md` | `cim-lab`, a cim site, real metal or a pmm lab, the layers, pcm services |
 | `docs/guides/chorus.md` | install, the docs repo in a space, `chorus project add`, items, the brief and the guard, the ui |
@@ -72,8 +72,8 @@ Still to write:
   binding, ingress, upgrades).
 - [ ] T004 `docs/guides/images-and-machines.md`: an image of your own (`from:`, provision steps,
   test), machines from it, a pmm.yml project, export, push and pull.
-- [ ] T005 `docs/guides/agents.md`: agents working for you: the chorus stack, space roles,
-  dispatch rules, approvals and `anfs inbox`, `anfs report`.
+- [ ] T005 `docs/guides/agents.md`: agents working for you: core's `bus` and `ui` stacks,
+  space roles, dispatch rules, approvals and `anfs inbox`, `anfs report`.
 - [ ] T006 `docs/architecture/the-bus.md`: hosts, hub and leaves, the stream, the recorder,
   publishing from another layer (from core/nats's and core/anfsd's READMEs and AGENTS.md).
 - [ ] T007 `docs/architecture/dashboard.md`: anfs-ui, the toolkit API, plugins.
@@ -91,7 +91,7 @@ and forms, route_csrf, type_routing/json, error handling, telemetry, auth), chec
 tool standard now in core's AGENTS.md and the `anfs-tool` skill), when the person agrees; until
 then `notes/`.
 
-Related, not this item: anfs-n5llj (the chorus ui's routes to the Roda conventions page);
+Related, not this item: anfs-n5llj (dsm's ui plugin's routes to the Roda conventions page);
 anfs-772j and anfs-vg36 (the shared Roda base, the tenant console: they follow the same page);
 the tutorial unit (one story through the toolkit: its home may be `docs/` when it is written);
 anfs-3fgrt (a cim site's own README, generated: a different document).
@@ -101,16 +101,17 @@ anfs-3fgrt (a cim site's own README, generated: a different document).
 ### 2026-12-19
 
 - core@457ce44: each guide opens with the reader's situation, what they will have and what they
-  need, then the tools in plain words (the person, reading the Resource hub); the chorus guide
-  rewritten for docs stores through spaces, next, search and the register; architecture and
-  concepts openings in plain words; the voice recorded in core AGENTS.md's Documentation section.
+  need, then the tools in plain words (the person, reading the Resource hub); the `chorus.md` guide
+  (now `dsm.md`) rewritten for docs stores through spaces, next, search and the register;
+  architecture and concepts openings in plain words; the voice recorded in core AGENTS.md's
+  Documentation section.
 
 ### 2026-12-18
 
 - Searched for earlier work: no item asks for core/docs (none filed 2026-12-15 to 12-18 found by
   title or body). Related and referenced above: docs-cleanup (this unit), tutorial, anfs-37q5x
   (its research's section 6 is the signals page), anfs-vkaq (the catalog's diagram and words),
-  anfs-wcj6 (CHORUS.md, which stays here: it is the chorus's design), anfs-3fgrt. The website's
+  anfs-wcj6 (`CHORUS.md`, deleted 2026-12-24), anfs-3fgrt. The website's
   architecture pages (anfs-admin/website) are the public pitch: linked from `docs/README.md`, not
   copied. None is fulfilled by this work.
 - core@9ba80bb: `docs/` with the eight pages above, the README's Documentation table (and pmm,

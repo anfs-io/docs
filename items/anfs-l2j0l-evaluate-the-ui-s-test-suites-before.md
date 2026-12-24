@@ -13,7 +13,7 @@ generated: {by: claude-code, at: "2026-12-21T11:11:30+08:00"}
 For anfs-87kfs (RSpec to Minitest) and step (c) of anfs-73dj6 (the ui on the Ruby SDK, the gem
 vendored): what the ui's three suites test, how much of that the SDK and the tools' own tests now
 hold, and what the ui should test once it talks to the API through the gem. Read at core@ccc6d3e,
-stack (chorus ui) and sdk@57363b1. Code unchanged.
+stack (`chorus`'s ui, now agm's) and sdk@57363b1. Code unchanged.
 
 **Decided:** (the person, 2026-12-21) Ruby tests are built-in Minitest only.
 
@@ -68,7 +68,7 @@ Why 118: it is the biggest plugin (4,063 lines: plugin.rb, 10 lib files, 12 view
 controllers), the ui's whole Work place, and each page repeats the shared list's behaviours
 (filters, sort, pages, the project carried in every link) because they are dsm's wiring of them.
 
-chorus's ui (3): one space_section (the guard), 120 lines in all; three page tests: own store,
+`chorus`'s ui (3; its guard section is agm's ui's now): one space_section (the guard), 120 lines in all; three page tests: own store,
 inherited, none.
 
 Transport or the tools' own behaviour, which the SDK (35 tests: transports, token, errors by
@@ -76,7 +76,7 @@ code, streams, `Output#line`, a live read-only run) and the tools' bats tests no
 of 370** (rpc_spec 13 of 15, cli_spec 7, kinds' command strings 1, the AGENTS.md status check 1,
 jobs' process-running 2). `Anfs::RPC.line` is `Anfs::SDK::Output#line` word for word, and its
 test (rpc_spec "shows an action's JSON lines") is the SDK's `test_output_lines_as_the_tool_prints_them`.
-The other **~346 test the ui's own behaviour**; dsm's 118 and chorus's 3 are all the plugins' own.
+The other **~346 test the ui's own behaviour**; dsm's 118 and `chorus`'s 3 are all the plugins' own.
 
 ## 2. How tied each group is to the way the ui talks to the API now
 
@@ -96,9 +96,9 @@ The other **~346 test the ui's own behaviour**; dsm's 118 and chorus's 3 are all
 - **Unaffected (~240):** pages from `store_with(ROWS)`, facets, pager, sort, markdown, rail,
   crumbs, styles, telemetry, stale, events, the bus.
 - **Plugins (121):** if a plugin keeps `read(tool, *argv)` and `action` → argv (the SDK has
-  `anfs.run`, `client.anfs.run(argv:)`), nothing in dsm's or chorus's specs changes: only
+  `anfs.run`, `client.anfs.run(argv:)`), nothing in dsm's or `chorus`'s specs changes: only
   plugin_helper's insides. If plugins move to the typed methods (`client.dsm.list(repo:)`;
-  chorus, a stack tool, by `client.call("chorus.store.show", ...)`), every fixture key (about 70
+  `chorus`, a stack tool, by `client.call("chorus.store.show", ...)`), every fixture key (about 70
   across the 7 spec files) is rewritten from an argv to a method and params, the HTML assertions
   unchanged. That is a decision of the plugin contract, not of the tests (question 1).
 
@@ -123,7 +123,7 @@ The other **~346 test the ui's own behaviour**; dsm's 118 and chorus's 3 are all
   them.
 - **Gaps:** no test of the ui against a live anfs at all (the SDK has 7); no check that the
   recorded fixtures still match what the tools print (the SDK's schema has a result schema for 78
-  of 260 methods, so it cannot yet); chorus: a failed `chorus store show` (an older chorus, not
+  of 260 methods, so it cannot yet); `chorus`: a failed `chorus store show` (an older `chorus`, not
   opened to rpc) leaving no section, "this machine's CHORUS_LEVEL" (level_from not file), "no
   repository here" (no repos), and an empty level are untested, and `ChorusUi::Guard.of` is pure
   and has no unit test; dsm: its JS (items_controller's keys, the palette) and lib/texts.rb's age
@@ -153,14 +153,14 @@ The other **~346 test the ui's own behaviour**; dsm's 118 and chorus's 3 are all
 Size: converting everything as it is is 491 examples, ~7,250 lines, ~1,400 expectations (574
 `eq`, 523 `include`/`not_to include`, 98 `match`) to rewrite as asserts, then ~110 of them and all
 of plugin_helper rewritten again at the gem move and 22 thrown away. The mix below ends at about
-**440 tests** (core ~315, dsm ~115, chorus ~8, plus 6-8 seam and 4-6 live): the same coverage,
+**440 tests** (core ~315, dsm ~115, `chorus` ~8, plus 6-8 seam and 4-6 live): the same coverage,
 half the wall time (poller and sockets gone), the transport left to the SDK. A rewrite from
 nothing would lose the ~346 examples that state the ui's behaviour as the person agreed it; not
 worth it.
 
 ## Recommendations (Claude, proposed)
 
-1. **A mix, not a rewrite:** convert the ~240 unaffected examples and dsm's and chorus's as they
+1. **A mix, not a rewrite:** convert the ~240 unaffected examples and dsm's and `chorus`'s as they
    are; drop rpc_spec and cli_spec at the gem move (the SDK holds them); rewrite the ~110 tied ones
    on the seam fake; merge the ~30 near-duplicates; drop the removal tests.
 2. **Order, step one (anfs-87kfs):** convert to Minitest and, in the same step, move every fake
@@ -171,7 +171,7 @@ worth it.
    rpc.rb, rpc_spec and cli_spec, add the 6-8 seam tests; Restart and About on the SDK's errors.
    Only the seam and its tests change; every page and plugin test passes unchanged, which is the
    proof the move kept behaviour.
-4. **Step three:** the live checks, the chorus gaps (4 tests, `Guard.of` as a unit), the dev
+4. **Step three:** the live checks, the `chorus` ui's gaps (4 tests, `Guard.of` as a unit; agm's ui now), the dev
    image's nats-server and node so nothing stays pending.
 5. Questions for the person: (Q1) do plugins keep `read(tool, *argv)` and argv actions over
    `anfs.run`, or move to the SDK's typed methods (and `client.call` for a stack tool's)? It sets
@@ -188,7 +188,7 @@ its container, the `exec:` pipe to `anfs rpc` on the host); its own way of runni
 ## Delivered: the plan, both stages (2026-12-21)
 
 Stage one is anfs-87kfs's (core@2fee41f, stack@59d6b9a). Stage two, core@84c4baa and stack@697e9d8
-(chorus 0.37.0), merged to main; not pushed:
+(`chorus` 0.37.0), merged to main; not pushed:
 
 - The SDK is vendored at `containers/ui/vendor/anfs-sdk` from sdk@da39c14 (0.51.0-dev.1, schema
   0.51.0-dev.1; `VENDORED` records it), re-vendored after the schema re-export landed;
@@ -204,7 +204,7 @@ Stage one is anfs-87kfs's (core@2fee41f, stack@59d6b9a). Stage two, core@84c4baa
   and params. rpc_test and the old cli_test are gone (the gem's); the seam's 8 tests and 5 live
   checks (`test/live_test.rb`, under the read grant; `ANFS_UI_LIVE=0` or no anfs skips) added.
 - Counts: ui 370 (8 pending) before, 373 after stage one, 360 now (355 run, 5 live skipped without
-  an anfs; all 5 pass against this Mac's listener); dsm 118, 116; chorus 3, 11. RuboCop clean;
+  an anfs; all 5 pass against this Mac's listener); dsm 118, 116; `chorus` 3, 11. RuboCop clean;
   layering clean with no new allow lines (two paid); the headless check (Chrome, 1440x900 and
   390x844, light and dark; Home, Items, an item, a space, Packages, Register, System; a facet and a
   sort on Items) against a trial copy on the read grant: no errors.
@@ -257,7 +257,7 @@ merged to the sdk's main; core@f0e0810 merged to main; not pushed:
 - Tests: the SDK's `rake` 51 runs, RuboCop clean (request_test, fake_test new); the ui 360 (5 live
   skipped), RuboCop clean, its 5 live checks pass against this Mac's listener (one run of the
   ppm.list stream check failed once and passed on the next three: a live timing, not this change);
-  dsm's plugin 116, chorus's 11; layering clean, no new allow lines.
+  dsm's plugin 116, `chorus`'s 11; layering clean, no new allow lines.
 - The live ui needs only a restart (`pcm down ui && pcm up ui`): the source is mounted, the image
   and Gemfile did not change.
 

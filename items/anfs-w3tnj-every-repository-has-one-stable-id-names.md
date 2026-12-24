@@ -25,7 +25,7 @@ changes, readability by `LABEL=` and the `/dev/disk/by-id` / `by-label` links.
 - **Labels for people:** `core`, `stack`, `anfs-dev/runtime` stay as what you type and see, and
   as directory names; unique on a machine (checked), renamable freely; a tool resolves a label to
   the id and records the id.
-- **Tools store ids:** install records and trackers (ppm, psm), chorus's governed repos and
+- **Tools store ids:** install records and trackers (ppm, psm), agm's guarded repos, dsm's
   indexes, references across stores, the event log. Hand-written config may use labels.
 - **Paths stay readable:** clones keep label-named directories; a by-id view (links named by id)
   is for tools.
@@ -52,7 +52,7 @@ Deferred by the person (2026-12-19) until the id strategy is decided; not urgent
 Discussing anfs-pydub's move of spaces under `~/spaces/<org>/`: what would break is everything that
 names a space or a repo by its label or its path instead of an id. Spaces already have generated
 ids (anfs-dev's `tkj76y3nfx`), but repo ids are built from labels (`<source>/<space>/<repo>`, e.g.
-`lgat/next/docs`, `anfs-dev/docs`), and chorus's governed repos, the ui's `?repo=` links, `dsm
+`lgat/next/docs`, `anfs-dev/docs`), and agm's guarded repos, the ui's `?repo=` links, `dsm
 --repo`, agents' briefs and cnfs's instructions use those labels or absolute paths. The person:
 references should use the id, with paths relative to the organisation (or the space's id), since
 names change. Proposed for when this item is taken up (not decided):
@@ -63,6 +63,6 @@ names change. Proposed for when this item is taken up (not decided):
 - labels stay for people to type and read; tools resolve them to ids and store the ids.
 
 The person, 2026-12-22: will ids show up in what the person reads? Answer (Claude): no. Ids live in
-files the tools write and read (references in space.yml, chorus's settings, the sources files);
+files the tools write and read (references in space.yml, agm's settings, the sources files);
 prose, reports, briefs and the ui show labels, resolved by the tools. Item ids (`anfs-pydub`) stay
 as they are: short, and already what people quote.

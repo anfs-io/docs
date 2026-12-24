@@ -47,7 +47,7 @@ read-only shared toolchains, and its network allowlist for agents.
 
 ## Sequencing (the person, 2026-12-16)
 
-**Decided:** after cnfs's conversion to chorus, this is next, for LGAT's Solana work. Order:
+**Decided:** after cnfs's conversion to format 2, this is next, for LGAT's Solana work. Order:
 0. **The VM bugs found by the Debian ui trial (anfs-c0gi's Log)** as a batch first: anfs-njkz,
    anfs-l64j, anfs-5if9, anfs-fn05, anfs-p81v, anfs-2y2l, anfs-zwoc. Two of them report success on
    failure (p81v, 2y2l): a dev VM must not be built on tools that lie about it.

@@ -12,7 +12,7 @@ v1_status: "decided 2026-12-11 with the person; plans to write"
 
 # harnesses
 
-From the chorus review (`units/chorus.md`, decision 10). Today each package that extends a harness
+From the review of the agent layer (`units/chorus.md`, decision 10). Today each package that extends a harness
 writes into the harness's own files: stack/claude and stack/chorus both merge hooks into
 `~/.claude/settings.json`, each owning its handlers by their command path; the person's
 `rjayroach/claude` owns `~/.claude/CLAUDE.md` whole; Claude Code's one status line belongs to
@@ -23,7 +23,7 @@ stack/claude. A third owner means a third merger, and the status line cannot be 
 1. **The harness's package owns the contract.** stack/claude, stack/opencode, stack/pi each make
    their harness extensible by drop-in, setting up whatever the harness needs for it (a generated
    file, a config entry), at install. Packages that extend a harness drop files; they never write
-   the harness's own config. chorus is one such package, not the owner of the contract.
+   the harness's own config. agm is one such package, not the owner of the contract.
 2. **Three kinds of drop-in**, per harness, where the harness supports them:
    - **instructions**: markdown the agent reads at the start (the person's `80-user.md` replaces
      owning `CLAUDE.md` whole);
@@ -55,18 +55,18 @@ stack/claude. A third owner means a third merger, and the status line cannot be 
    Partly answered by remote-agents/01 (2026-12-12, its log, fact 4). herdr-core writes nothing
    into the harnesses: each agent reports its own state through OSC 7501. Only the old TUI's
    `herdr integration install` writes there. Tested in a temp HOME, it merges into Claude Code's
-   `settings.json`, keeping stack/claude's and chorus's entries, and its uninstall takes out only
+   `settings.json`, keeping the other packages' entries, and its uninstall takes out only
    its own. The optional `units/herdr-tui.md` carries the rest.
 
 ## Plans
 
-To write, in order: `01-claude` (instructions, settings, status line; stack/chorus and
-rjayroach/claude onto it), `02-opencode-pi`. Then chorus/07 is a drop-in file.
+To write, in order: `01-claude` (instructions, settings, status line; agm's hooks and
+rjayroach/claude onto it), `02-opencode-pi`.
 
 ## Completion Criteria
 
 - No package but the harness's own writes a harness config file.
-- The person's instructions, chorus's brief and hooks, and the status line segments are each a file
+- The person's instructions, agm's lifecycle hooks, and the status line segments are each a file
   dropped in, and removing the package removes the file and nothing else.
 
 ## Items

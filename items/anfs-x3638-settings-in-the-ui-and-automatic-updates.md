@@ -186,7 +186,7 @@ a busy host, never a migration of the person's repos.
 
 All core: `anfs update` and its state (core/anfs), the timer (service.sh), the settings
 (anfs.env), the page and banner (core/ui), the drain (anfsd: runtime, core's dependency), the
-event types (events). No stack tool, no harness, no chorus. What core cannot see (a terminal, a
+event types (events). No stack tool, no harness. What core cannot see (a terminal, a
 harness's session) comes in through a declared contract (`meta: {busy:}`), filled by stack, as
 the ui's plugins are (core AGENTS.md "Layering").
 

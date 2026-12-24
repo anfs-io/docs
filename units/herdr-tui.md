@@ -25,7 +25,7 @@ TUI (`HERDR_ENV`, `HERDR_SOCKET_PATH`, `HERDR_PANE_ID`).
   herdr's names), and for every installed harness on its own install. Harness packages stay
   herdr-agnostic.
 - Checked in remote-agents/01's facts (`items/anfs-koe9-herdr-laptop.log.md`, fact 4): the
-  Claude install appends one `SessionStart` entry and keeps stack/claude's and chorus's hooks;
+  Claude install appends one `SessionStart` entry and keeps the other packages' hooks;
   reinstalling is byte-identical; uninstall restores everything but opencode's `cli.json` (left `{}`).
 - Interplay with the harnesses drop-in contract: `units/harnesses.md`, open question 4.
 

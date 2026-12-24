@@ -24,7 +24,7 @@ for the agents implementing the plan. **The code was read, not run**: no tests, 
 - anfs is a **composable toolkit** (ppm, pcm, pmm, wsm, ...) in which tools that come along
   (Pi Durable, Jev, beads, Firstmate, herdr, whatever comes next) have a natural home. A **space**
   assumes little: it hosts repos, skills and agents, and leaves dev workflows to the tools the space
-  brings in. It is a lightweight successor to chorus, which is shelved.
+  brings in.
 
 Everything below is judged against that framing. Production-grade concerns are noted only where they
 shape the *contract* that higher layers will inherit.
@@ -35,8 +35,8 @@ shape the *contract* that higher layers will inherit.
   per-space approvals and the layering rule are the right calls.
 - The implementation is careful. The shipper, the spool cursors and run adoption are better than
   first drafts usually are.
-- **The main risk is not the bus. It is `anfsd` accreting workflow opinions until it becomes chorus
-  again.** Rule to adopt: **anfs ships mechanisms; workflows are tenants.**
+- **The main risk is not the bus. It is `anfsd` accreting workflow opinions until it becomes a
+  workflow tool itself.** Rule to adopt: **anfs ships mechanisms; workflows are tenants.**
 - What CNFS and LGAT should design around is the **contract** (the envelope, plus the actor and
   space model), never `anfsd`. `anfsd` is the local proving ground for that contract.
 - Possible tagline: *"Spaces for agents. A bus between them. Everything else is a package."*

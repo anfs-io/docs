@@ -15,9 +15,9 @@ generated: {by: claude-code, at: "2026-12-16T06:50:04+08:00"}
 
 cnfs converted to format 2 on 2026-12-16 (appwork, ~/spaces/cnfs/cnfs-dev/docs on Sapphire, item
 cnfs-6gmi: 16 units, catalogs crm 77 / marketing 94 / social 93 / bookings 124 rows, 43 items).
-Its feedback on chorus 0.14.0, to fix:
-1. `chorus project add` in a fresh docs repo writes chorus.yml but not `items/` and `units/`, so
-   `chorus new item` then fails ("not a chorus source"). Create them (or the guide says so).
+Its feedback on `chorus` 0.14.0 (its records now dsm's), to fix:
+1. `chorus project add` in a fresh docs repo writes `chorus.yml` but not `items/` and `units/`, so
+   `chorus new item` then fails ("`not a chorus source`"). Create them (or the guide says so).
 2. CONVERTING.md's step order fights `[lint: link]`: step 2's units link to `.features.md` (step 3)
    and `.progress.md` (step 6), errors until those exist. Reorder, or say lint is expected red
    until step 6.

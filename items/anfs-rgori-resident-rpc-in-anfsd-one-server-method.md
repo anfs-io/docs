@@ -27,8 +27,7 @@ errors. What changes is who answers a line:
 
 - **The method table** is loaded once, in the background, from the CLI: `anfs __rpctable`
   (plumbing) prints `rpc.discover`'s OpenRPC document (the one the SDK's
-  `schema/anfs.openrpc.json` is exported from: core's tools and the declared ones, chorus
-  included) with each tool's executable (`anfs_tool_bin`) and the files whose change makes it
+  `schema/anfs.openrpc.json` is exported from: core's tools and the declared ones) with each tool's executable (`anfs_tool_bin`) and the files whose change makes it
   stale (the tools' executables, ppm's tracker, cli.sh and methods.sh). Read again when one of
   those changed (a stat, at most every 5 s, on a request; no timer) and on SIGHUP. The schema
   file itself is not used: it is not vendored in the kernel (only the generated Ruby is) and

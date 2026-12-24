@@ -23,7 +23,7 @@ Research only; nothing built.
 
 - The ui runs in a container with its source and every mount **read-only**
   (core/containers/ui/compose.yml). It writes nothing itself: a write is a tool verb run through
-  the toolkit API (`anfs rpc`), allowed by the package's `meta.rpc.write` (chorus's package.yml),
+  the toolkit API (`anfs rpc`), allowed by the package's `meta.rpc.write` (dsm's package.yml),
   called from a plugin's `action` as a **job** (`plugin_act`, plugin_routes.rb). A job answers
   with a flash and, when it ends, a Turbo morph of the page.
 - A write from another machine (the phone) is refused unless `ANFS_UI_REMOTE_ACTIONS=1` (app.rb
@@ -31,21 +31,21 @@ Research only; nothing built.
 - CSP `default-src 'self'`, an importmap with a nonce, Stimulus controllers in public/controllers,
   vendored ESM in public/vendor (Stimulus, Turbo, Mermaid). No service worker. The manifest is
   `display: standalone`.
-- Chorus FORMAT 2.9.1: a `type: note` under `notes/` is a "loose" document; the Documents pages
-  already list and render it, and `chorus search` finds it.
+- FORMAT.md 2.9.1 (dsm): a `type: note` under `notes/` is a "loose" document; the Documents pages
+  already list and render it, and `dsm search` finds it.
 
 ## Recommendation
 
 **1. The file.** A configured path, defaulting to `notes/inbox.md` in this docs store (anfs-dev
 docs), `type: note`, `title: Inbox`. Plain markdown below the front matter, which the editor
-never shows. The gain: agents see it with `chorus search` and `chorus show`, so "turn my walk notes
+never shows. The gain: agents see it with `dsm search` and `dsm show`, so "turn my walk notes
 into items" is one ask, and it renders in Documents for free. If it should be private, point the
 setting at a file in a personal repo (an Obsidian vault on the Mac works too, as long as it is a
 git repo); the tool does not care which.
 
 **2. Who writes it.** A small stack package, `notes`: a tool with `show <name> --json` (text,
 blob sha) and `save <name> --base <sha> --text <text>`, and a ui plugin (one page), the shape of
-stack/packages/chorus. `meta.rpc: {read: [show], write: [save]}`. One gap in core: a plugin's
+kernel/packages/dsm. `meta.rpc: {read: [show], write: [save]}`. One gap in core: a plugin's
 write today is a job that ends in a morph; a save needs a **synchronous** answer (the new sha, or
 a conflict) and no refresh under the cursor. Add a plugin "call" (rpc, JSON answer) beside
 `plugin_act`, with the same checks (origin, CSRF, may_act?). That is the one core change.

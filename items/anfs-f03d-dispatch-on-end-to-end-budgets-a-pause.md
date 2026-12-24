@@ -47,10 +47,10 @@ No space's files were changed.
 
 ### Scope (the coordinator, 2026-12-17)
 
-anfs-m2a6 may move dispatch *rules* (policy) to chorus while the mechanism stays in anfs. So the
+anfs-m2a6 may move dispatch *rules* (policy) to agm while the mechanism stays in anfs. So the
 `dispatch:` format is not redesigned nor moved here; the mechanism stays independent of where
 rules are read from: the one seam is `dispatch.Dispatcher.Load` (`func(ctx) ([]*space.Space,
-error)`, today `wsm ls --json` + each `space.yml`); a chorus loader would be another function
+error)`, today `wsm ls --json` + each `space.yml`); an agm loader would be another function
 there. Budgets, pause, breaker, units and the trace live in the supervisor and read nothing of
 the rules' source.
 

@@ -19,11 +19,11 @@ refs:
 
 ## Spec
 
-The person, 2026-12-19: re-evaluate chorus as it now stands against the tools it was designed to
+The person, 2026-12-19: re-evaluate dsm as it now stands against the tools it was designed to
 stay compatible with (FORMAT.md 6, from the original evaluation
 [notes/doc-structure-review.md](../notes/doc-structure-review.md), 2026-12-15): where it hits and
 misses, the gaps ("beads' dependency graphs on tickets" in particular: `after:`, blocked-by, the
-ready queue; is a graph view, a critical path or a `ready` computation worth having), where chorus
+ready queue; is a graph view, a critical path or a `ready` computation worth having), where dsm
 is ahead, compatibility as it stands, and per tool adopt, integrate, lift or ignore.
 Focus: gaps, lift, incorporate. The research, with the numbers and sources:
 [anfs-ha6fp-evaluate-chorus-vs-spec-kit-backlog-md.research.md](anfs-ha6fp-evaluate-chorus-vs-spec-kit-backlog-md.research.md).
@@ -32,9 +32,9 @@ Focus: gaps, lift, incorporate. The research, with the numbers and sources:
 
 **Verdict.** Nothing to adopt, and format 2.3 needs no redesign: every concept the tools added
 since 2026-12-15 already has a place in it, or a derived equivalent that is better (progress from
-trailers beats beads' PR gates and Backlog.md's written history). But chorus is now **behind on
+trailers beats beads' PR gates and Backlog.md's written history). But dsm is now **behind on
 the dependency graph**: beads, Backlog.md 2.0 and Kiro all derive what can start from the
-dependencies, and chorus does not. 18 of this store's 123 `ready` items wait on an open item, 3
+dependencies, and dsm does not. 18 of this store's 123 `ready` items wait on an open item, 3
 `done` items have an open `after`, and nothing shows either. Lift that (a derived blocked flag, a
 startable queue, cycle and done-but-blocked lint, a text and Mermaid graph, depth and "unblocks N";
 no duration-based critical path). Keep compatibility as a format rule and refresh FORMAT 6, but
@@ -44,9 +44,9 @@ GitHub and Jira itself.
 
 | Area | They | Us (unit, item) | Gap | Verdict | Why |
 |---|---|---|---|---|---|
-| Ready queue | beads `bd ready`; Backlog.md `--ready` | `state: ready` written; nothing reads `after` (chorus, plan 07 `chorus next` unbuilt) | large | lift | 1 in 7 "ready" items here is blocked |
+| Ready queue | beads `bd ready`; Backlog.md `--ready` | `state: ready` written; nothing reads `after` (dsm, plan 07 `dsm next` unbuilt) | large | lift | 1 in 7 "ready" items here is blocked |
 | Graph view | `bd graph` layers, `dep tree --format mermaid`; Backlog.md Flow; Kiro waves | Blocked by / Blocks links on the item page (anfs-skck) | medium | lift | text and Mermaid; layers show what runs in parallel |
-| Critical path | Backlog.md depth and `downstreamCount`; none weighted | none | small | lift (depth, unblocks N only) | no estimates in chorus; weighting would be invented |
+| Critical path | Backlog.md depth and `downstreamCount`; none weighted | none | small | lift (depth, unblocks N only) | no estimates in dsm; weighting would be invented |
 | Graph lint | beads refuses cycles at write | `[lint: ref]`, `[lint: blocked]` | small | lift | no cycle check; done-with-open-after unflagged |
 | Cross-store deps | beads `external:<project>:<capability>` | `after` same store; refs across stores (anfs-ivt4w) | medium | lift | the org tree makes it the next need |
 | Claims | beads `--claim` leases; Backlog.md `--take-over` | `assignee` field (anfs-s148 T007) | medium | lift (as planned) | parallel agents |
@@ -57,19 +57,19 @@ GitHub and Jira itself.
 | Harness breadth | beads ~20, Spec Kit many | 3 (Claude Code, OpenCode, Pi) | medium | watch | add when a harness is used |
 | Adapters | beads syncs 6 trackers; Spec Kit extensions mirror Linear, Jira | none (anfs-941c, anfs-9lut) | by design | integrate on demand | decision 17; formats churning |
 
-**Ideas to lift**, each landing in chorus (stack/chorus, FORMAT.md):
+**Ideas to lift**, each landing in dsm (FORMAT.md):
 
 1. **Derived `blocked`** (`blocked_by`: the open items of its `after`; a missing or ambiguous id is
    never satisfied) in `list`/`show --json`, the index, the ui's List and Board; `--unblocked`. From
    beads and Backlog.md.
-2. **`chorus next`**: startable items (ready, not blocked), by priority, then by how much each
+2. **`dsm next`**: startable items (ready, not blocked), by priority, then by how much each
    unblocks. Plan 07 of units/chorus.md; replaces "pick from `--state ready`".
 3. **`[lint: cycle]`** (error) and **`[lint: after]`** (warning: a done item with an open `after`).
-4. **`chorus graph [<id>|--unit u] [--mermaid]`** and the tree both ways in `chorus show`: direct
+4. **`dsm graph [<id>|--unit u] [--mermaid]`** and the tree both ways in `dsm show`: direct
    and transitive, `(cycle)` marks, layers; the ui renders the Mermaid on the item and unit pages.
 5. **Depth and unblocks N** as derived keys (Backlog.md's step and downstreamCount): no Gantt.
 6. **Cross-store `after`** through 2.11's references, read from the other store's index.
-7. **Promote an answer**: `chorus answer ... --decide` writes the answer as a unit's `D<n>` (or an
+7. **Promote an answer**: `dsm answer ... --decide` writes the answer as a unit's `D<n>` (or an
    ADR) and links the question (Backlog.md's promote-answer). For anfs-hzhgq.
 8. **Claim leases** stay anfs-s148 T007, unchanged.
 
@@ -88,8 +88,8 @@ taken from search results).
 
 **Needs the person:**
 
-1. Build the derived ready queue now (ideas 1-3: `blocked`, `chorus next`, the two lint rules), as
-   one plan item in chorus? Options: now; after the Q&A second pass (anfs-hzhgq); later.
+1. Build the derived ready queue now (ideas 1-3: `blocked`, `dsm next`, the two lint rules), as
+   one plan item in dsm? Options: now; after the Q&A second pass (anfs-hzhgq); later.
    Recommendation: now; it is small and fixes 18 misleading `ready` items today.
 2. The graph view (ideas 4-5): text and Mermaid in the CLI and the ui, depth and "unblocks N", and
    no duration-weighted critical path? Recommendation: yes, after 1.
@@ -107,16 +107,16 @@ taken from search results).
 
 **Follow-ups proposed** (not filed):
 
-- plan, chorus: the derived ready queue: `blocked`, `--unblocked`, `chorus next`, `[lint: cycle]`, `[lint: after]` (Q1).
-- plan, chorus: `chorus graph` and the dependency tree in `show` and the ui, depth and unblocks N (Q2).
-- plan, chorus: `after` across stores (Q3).
-- task, chorus: FORMAT 6 refreshed for Backlog.md 2.0, beads 1.4, GitHub dependencies, OKF `x-` (Q4).
-- task, chorus: a note on stderr when a multi-word `chorus search` phrase finds nothing (not a bug: one quoted argument is one FTS5 phrase, as documented).
-- task, chorus: `chorus questions` reads the index (README's Questions row still says "the index once anfs-adru2 lands"; adru2 indexed the questions, `format/qa.sh` still reads the files).
+- plan, dsm: the derived ready queue: `blocked`, `--unblocked`, `dsm next`, `[lint: cycle]`, `[lint: after]` (Q1).
+- plan, dsm: `dsm graph` and the dependency tree in `show` and the ui, depth and unblocks N (Q2).
+- plan, dsm: `after` across stores (Q3).
+- task, dsm: FORMAT 6 refreshed for Backlog.md 2.0, beads 1.4, GitHub dependencies, OKF `x-` (Q4).
+- task, dsm: a note on stderr when a multi-word `dsm search` phrase finds nothing (not a bug: one quoted argument is one FTS5 phrase, as documented).
+- task, dsm: `dsm question` reads the index (README's Questions row still says "the index once anfs-adru2 lands"; adru2 indexed the questions, `format/qa.sh` still reads the files).
 
-**Follow** (for anfs-pu32, proposed): follow Backlog.md: convergent with chorus (Q&A inbox,
+**Follow** (for anfs-pu32, proposed): follow Backlog.md: convergent with dsm (Q&A inbox,
 workspaces, CLI over MCP); watch its 2.x format and Flow.
 
 **Sources**: in the research attachment (read 2026-12-19).
 
-**Decided:** by the person (2026-12-19): yes to questions 1-8 as recommended. Built by anfs-ha6fp's follow-up agent: the derived ready queue (blocked, `chorus next`, cycle and after lint), the graph view, the empty-search hint, cross-store `after:`, FORMAT 6 updated (no adapters). beads export first if an adapter is ever wanted; Linear watched only. Promote-an-answer goes with anfs-hzhgq.
+**Decided:** by the person (2026-12-19): yes to questions 1-8 as recommended. Built by anfs-ha6fp's follow-up agent: the derived ready queue (blocked, `chorus next`, now `dsm next`, cycle and after lint), the graph view, the empty-search hint, cross-store `after:`, FORMAT 6 updated (no adapters). beads export first if an adapter is ever wanted; Linear watched only. Promote-an-answer goes with anfs-hzhgq.

@@ -23,8 +23,8 @@ ctm, the tenant operator (a tenant's slice of a cim site: its network leg, token
 runs in it), is not built: it is named in cim's files and settled as a layer in
 [notes/cim-eval.md](../notes/cim-eval.md); its contract with cim is
 [anfs-4wig](anfs-4wig-ctm-s-contract-with-cim-what-a-tenant.md) (draft). The ui takes plugins from
-packages (`meta: {ui: {plugin: <dir>}}`, core `containers/ui/README.md` "Plugins"; stack/chorus's
-Items is the one there is). So: ctm's package ships a ui plugin, its pages a tenant's state (its
+packages (`meta: {ui: {plugin: <dir>}}`, core `containers/ui/README.md` "Plugins"; dsm's
+Items is one). So: ctm's package ships a ui plugin, its pages a tenant's state (its
 network, quotas, deployments) read from ctm's `--json` lists, and its actions ctm's commands.
 
 ## Depends on

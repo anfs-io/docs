@@ -21,7 +21,7 @@ Explore before making it a standard across the toolkit. What differs:
 - **Who writes it.** space.yml: the person or an operator, by hand, per space. package.yml: a
   package's author, once, shipped with the code.
 - **What the extra section is for.** space.yml's: settings for an opt-in tool layered above that
-  acts on the space (chorus: the guard, rules, reports). package.yml's `meta:` (`ui`, `rpc`, `vsm`):
+  acts on the space (agm: the guard; anfsd: rules; rsm: reports). package.yml's `meta:` (`ui`, `rpc`, `vsm`):
   the package declaring what it provides to a host tool (a ui plugin, rpc verbs, a backend), read
   by core tools, so a capability declaration more than another tool's settings; a typed key
   (`provides:`) may name it better than `meta:` or `x-`.
@@ -41,8 +41,8 @@ describes the space, and the format is the contract, not the tool.
 | `skills` | psm | |
 | `stores` | dsm | which repo is `docs`, which `register` (absent: the parent's) |
 | `notices` | dsm | who may demand what (was `policy.notices`) |
-| `guard` | chorus | `level`, `except` (was `role: reference`), `also` (beyond the tree) |
-| `reports` | chorus | anfs-2h75h |
+| `guard` | agm | `level`, `except` (was `role: reference`), `also` (beyond the tree) |
+| `reports` | rsm | anfs-2h75h |
 | `rules` | anfsd | dispatch and notifications (`on:`, `wake:` or `notify:`) |
 | `approvals` | anfsd | |
 

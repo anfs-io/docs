@@ -86,7 +86,7 @@ errors.
   `approvals:`; the API's detach.
 - `architecture/signals-events-work.md`: `rules:` for dispatch; the alerting plan (a developers'
   note, already anfs-soew's) out.
-- `README.md`: dsm is in the base and chorus is the workflow; dispatch is `rules:`; notifications
+- `README.md`: dsm is in the base and agm is the workflow; dispatch is `rules:`; notifications
   off by default; following the release; the What's new and guides rows.
 - packages: anfs (refs; `anfs rpc` and detach), anfsd (`rules:`, v0.50.0), ppm (semver
   outdated), ui (About; the hub's sections). AGENTS.md: the plugin example is dsm's.

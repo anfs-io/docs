@@ -201,8 +201,8 @@ removed.
   - the bootstrap record has `formulas=anfs`;
   - `anfs --version` and `ppm --version` give 0.51.0-dev.2, `anfs package list` shows 6
     packages, and `brew test anfs-io/tap/anfs` passes.
-- **This Mac**: after the merge, a new zsh login shell runs `anfs --version`, `dsm list`, `wsm
-  ls`, `chorus brief` and `vrm show anfs`. `vrm cut anfs -n` ends "would set formula:
+- **This Mac**: after the merge, a new zsh login shell runs `anfs --version`, `dsm list`,
+  `wsm ls`, `chorus brief` and `vrm show anfs`. `vrm cut anfs -n` ends "would set formula:
   anfs-io/homebrew-tap Formula/anfs.rb to https://github.com/anfs-io/system/archive/refs/tags/v0.51.0.tar.gz".
 - **The real release**, the person's, from ~/spaces/anfs-dev/docs: `vrm cut anfs && vrm gate anfs
   && vrm freeze anfs && vrm record anfs`. The tap must be on GitHub first: its local main tracks

@@ -29,12 +29,12 @@ than remembered, and machines that can be brought in line after big changes with
 | `tool-dev-efficiency.md` | why writing an anfs tool costs an agent so much; scaffold (`ppm tool new`), validator (`ppm tool validate`), an `anfs-tools` skill, splitting core AGENTS.md |
 | `tool-compliance-review.md` | auditing the existing tools against the conventions, made cheap by the validator |
 
-## Thread 1 (first): review the chorus format
+## Thread 1 (first): review the docs format
 
-The person wants to start here. The format is 18 months old, from when they first worked with
+The person wanted to start here. The format was 18 months old, from when they first worked with
 agents; review it before building more on it.
 
-What it was (format 1; replaced on 2026-12-15 by chorus format 2, `../README.md` and
+What it was (format 1; replaced on 2026-12-15 by format 2, dsm's FORMAT.md, and
 [the review](../notes/doc-structure-review.md)):
 
 - `units/<unit>.md`: frontmatter `objective`, `status`; the unit's case, decisions, completion
@@ -42,8 +42,8 @@ What it was (format 1; replaced on 2026-12-15 by chorus format 2, `../README.md`
 - `ROADMAP.md`: the master checklist, in order, ticked as plans finish. `BACKLOG.md`: ideas not yet
   units. `notes/`: evaluations and investigations. `adr/`: decisions, `<package>-NNN-<title>.md`.
   `reviews/`.
-- stack/obsidian's `chorus` command lists units and plans by their frontmatter; ovm manages the
-  vaults the docs live in.
+- stack/obsidian listed units and plans by their frontmatter; ovm manages the vaults the docs
+  lived in.
 - `anfs work` (anfs-dev/dev) runs a job in worktrees of the sources it touches and merges it.
 
 What went wrong in the session that wrote this (2026-12-11), as evidence, not blame:
@@ -57,78 +57,12 @@ What went wrong in the session that wrote this (2026-12-11), as evidence, not bl
 - Findings that matter later lived only in the conversation (listed under "Loose ends" below).
 - `ROADMAP.md` and the unit files are long prose; status is easy to let drift.
 
-### Direction (2026-12-11, with the person; not yet decided in detail)
+### Where it went
 
-Now a unit: [`units/chorus.md`](../units/chorus.md), plan 01 written. What follows is how it got there.
-
-The review turned into this: **chorus becomes its own tool, an agent-first project manager**, as
-Jira or GitHub issues are for people, built from skills and hooks for agents. Not a format inside
-anfs-dev.
-
-- **Outside the projects it manages.** A project never depends on chorus and does not know it is
-  managed: no chorus file in a code repo, no `chorus:` key in `space.yml` (other tools may manage
-  spaces too). What chorus knows of a project is in chorus's own config (e.g.
-  `~/.config/chorus/projects/<name>.yml`): where its tracker is, which code paths it governs, how
-  strict to be (`warn` or `block`).
-- **The tracker is git and markdown**, as `anfs-io/docs` already is for anfs: a project ~ the
-  tracker repo plus the code it governs, epic ~ unit, issue ~ plan, workflow state ~ the plan's
-  `status:`, comments ~ the log, Jira's dev panel ~ which branch or job carries a plan.
-- **Any kind of project**: a Ruby engine, a bash tool held to anfs's conventions, anfs core.
-  Language and toolkit agnostic.
-- **The point is the agent's awareness.** Whatever directory a session starts in, when it touches
-  a governed path the agent knows chorus manages that project and works its way: a user-scope
-  hook asks `chorus check <path>` (by the path changed, not the starting directory), a skill
-  carries the method, a git hook is the backstop; a status line shows the person the active plan
-  or "no plan"; a logged way out (`chorus skip "<reason>"`) instead of turning it off.
-- **Worktrees are an option per project**, in the project's chorus config: this project works in
-  jobs of worktrees, that one does not. `anfs work`'s general half (worktrees of several repos on
-  one branch, `.job.yml`, list/show/remove refusing unmerged work) may move up into chorus; its
-  anfs half (source aliases, pmm sockets and ssh ports, `ANFS_WORK`) stays anfs-dev's, supplied
-  as that project's config. Open.
-- **The starting point:** `chorus` today is bash in `stack/packages/obsidian` (`ls`, `show`
-  frontmatter, `tests/chorus.bats`); the Ruby chorus is deprecated. It leaves obsidian for its
-  own package: **`stack/chorus`** (decided 2026-12-11, to keep it simple; no package requires it),
-  `chorus` in `~/.local/bin`.
-
-- **Across harnesses** (decided 2026-12-11): Claude Code, OpenCode and Pi for now, everything in
-  `stack/chorus`. The rules live once in `chorus` (`chorus check <path>`, `chorus brief [<dir>]`,
-  harness-neutral, bats-tested); per harness a thin adapter that only translates its events (Claude
-  Code: shell hooks, SessionStart and PreToolUse; OpenCode and Pi: a plugin), installed only where
-  that harness is; the skill through anfs's skill install (every installed harness); a git
-  pre-commit hook and a pointer in each harness's user instructions as the floor for any harness.
-  Claude Code's `settings.json` is shared the way stack/claude already shares it: each owner merges
-  in and takes out only the handlers whose command is its own adapter, keeping everyone else's, so
-  chorus writes its own without going through stack/claude. Open: the status line, of which Claude
-  Code has one (stack/claude's): a `chorus statusline` segment composed into it, or stack/claude's
-  line calling segments of other tools.
-
-- **Two things, one tool** (2026-12-11, after plan 02): chorus manages the installed harnesses
-  (not orchestrating them) through a drop-in contract each harness's package provides
-  (`units/harnesses.md`), and brings project management into each of them through it. Chorus is
-  then paused and used: `units/shell-frameworks.md`, then `units/docs-cleanup.md`.
-
-Open beside the six questions below: where chorus ends and anfs's agent layer (dispatch, inbox,
-approvals, coordinator) begins (proposed: anfs runs agents, chorus says what work exists and its
-state; neither depends on the other); and why not GitHub issues (proposed: plans are long design
-docs, plain files an agent reads cheaply and offline, and enforcement is part of the tool).
-
-Evidence found in the review: the tracking stopped on 2026-10-24 while 149 commits followed in
-core, stack and anfs-dev; unit `status:` lines are prose and several read `pending` for merged
-work (`machine-images`, `cli`, `dev-source`); `~/.claude/CLAUDE.md` links into a pre-anfs ppm path
-and is dangling, so no user-scope instructions load on this Mac.
-
-Questions for the review:
-
-1. What is a unit for, and is the unit/plan/log split still the right grain? Should an ADR always
-   have a unit, or can an ADR's Migration section be the plan?
-2. Where does status live so it cannot drift: frontmatter only, the ROADMAP checklist, or derived
-   (`chorus` reading frontmatter, git log)?
-3. How does a session find the current work without reading ROADMAP.md whole? (A short index, or
-   `chorus` output an agent can read.)
-4. Where do findings go mid-session, cheaply (BACKLOG.md, a unit's log, `anfs report`)?
-5. How does `anfs work` fit: is every change a job, or only multi-repo ones? What stops a session
-   from committing to the live checkouts?
-6. What does an agent read first? (A skill, `docs/AGENTS.md`, a space's CLAUDE.md.)
+Done. The records are dsm's (items, units, documents, `dsm lint`, the `Dsm-Item:` trailer), the
+guard, the skips and a session's start agm's lifecycle hooks, the reports rsm's, dispatch and
+notify anfsd's. The questions this thread asked (the grain of the work, where status lives, how a
+session finds the work, where findings go) are answered in dsm's FORMAT.md and the `dsm` skill.
 
 ## Thread 2: make the conventions mechanical ("dev-loop")
 

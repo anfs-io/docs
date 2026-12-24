@@ -46,14 +46,14 @@ The person (2026-12-19): agreed, all six, in the suggested order. Point 3 is anf
 
 ### 2026-12-19
 
-Points 1 and 2 done: core@58827c1 (ui 0.25.0), stack@13e7998 (chorus 0.23.0, needs core/ui 0.25).
+Points 1 and 2 done: core@58827c1 (ui 0.25.0), stack@13e7998 (`chorus` 0.23.0, needs core/ui 0.25).
 
 - **The rail opens on hover** after 150 ms into a labelled menu over the page (fixed, 56 to 240 px,
   no reflow), at once with the keyboard's focus; leaving closes it after 300 ms, taking the focus
   out at once; Esc closes it and holds it until the pointer or the focus leaves. No pin. Tooltips
   stay for the narrow icons (held after Esc; no JS) and are off while it is open or about to open,
   so none flashes before the menu. `public/rail.js` (node tests), `rail_controller.js`, `app.css`.
-- **Sections**: Home on its own; Work (Items, Documents: chorus's entries); Toolkit (every kind:
+- **Sections**: Home on its own; Work (Items, Documents: dsm's entries); Toolkit (every kind:
   Packages, Containers, Images, Machines, Sources, Stacks, Repositories, Skills, Spaces); a
   plugin's own section after Toolkit; Observe (Events, System, with Open on your phone under it).
   Narrow, a rule between sections; open, their headings.

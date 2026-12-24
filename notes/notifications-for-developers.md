@@ -2,7 +2,7 @@
 type: note
 title: "Notifications, for developers"
 description: "Notifications are core's: anfs notify delivers, anfsd's notify: person rules choose, the hub tells of every host's; how to change and test them."
-unit: chorus
+unit: agents
 items: [anfs-hgiui, anfs-9i7j]
 ---
 
@@ -15,7 +15,7 @@ signals-events-work ("Notifications") and core/anfsd's README.
 
 | Part | Where | Why there |
 | --- | --- | --- |
-| Delivery | core/anfs: `anfs notify [--group G] [--from W] [-n] [--json] -- <title> <message>` (`lib/anfs/notify.sh`) | One notifier for every caller (anfsd, `chorus report --notify`, a script), daemon or not; its settings are `ANFS_NOTIFY*` in anfs.env |
+| Delivery | core/anfs: `anfs notify [--group G] [--from W] [-n] [--json] -- <title> <message>` (`lib/anfs/notify.sh`) | One notifier for every caller (anfsd, a tool, a script), daemon or not; its settings are `ANFS_NOTIFY*` in anfs.env |
 | Which events | anfsd: a space's `rules:` entry `- {on: <type>, notify: person}` (`internal/space/notify.go`) | anfsd already has the bus consumer, the batching and `rules:` (decision 12) |
 | The bus reader | anfsd: `internal/notify` (the sink) | Batches 10 s per space, at most one a minute; drops an approval answered within the window |
 | The probe | core/anfsd: `anfs bus notify-test` | A host-scope `notify.test` event through the running daemon to `anfs notify` |
@@ -33,9 +33,7 @@ with a fixed argv, no shell.
 - One host tells: the hub (or a host alone) runs the sink for every host's events, and the text
   names a foreign host ("on sapphire"). A leaf runs none; its `notify.json` says "a leaf: the hub
   X notifies". That is anfs-9i7j's no-doubling.
-- Core names no stack tool: chorus calls `anfs notify`; the old `CHORUS_NOTIFY*` names are read
-  only by stack/chorus's install.sh (once, on upgrade), which also deletes the old chorus-notify
-  service.
+- Core names no stack tool: a tool that notifies calls `anfs notify`.
 - Old names: anfsd warns on `ANFSD_NOTIFY=off` (still off), `ANFSD_NOTIFY_CMD` and a top-level
   `notify:` in space.yml (not read).
 
@@ -46,4 +44,3 @@ with a fixed argv, no shell.
 - runtime: `go test ./internal/notify ./internal/space`; `test/e2e.bats` with `ANFS_CORE_LIB`
   set to a core checkout's `packages/anfs/home/.local/lib/anfs` runs the real `anfs` through a
   running daemon (notify-test, and a `report.filed` rule).
-- stack: chorus's `tests/report.bats` (`--notify`), `tests/hooks.bats` (the upgrade removal).

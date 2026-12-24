@@ -34,9 +34,9 @@ in the path is the skills CLI itself (`npx skills@latest`, anfs-rrmp), run with
 
 - Declared in the anfs-dev space's `space.yml` (`wsm path -s anfs-dev`: the anfs-dev source's
   `spaces/space.yml`), as `- repo: DietrichGebert/ponytail` / `skills: [ponytail-audit]` (the form
-  cnfs's appwork space uses). The anfs-dev source is governed by chorus, so the commit is on the
-  branch `anfs-gvlp-ponytail-audit` (417689b) of `~/.local/share/anfs/sources/anfs-dev`, not merged,
-  not pushed; the clone is back on main.
+  cnfs's appwork space uses). The anfs-dev source is governed by agm's guard (then `chorus`'s),
+  so the commit is on the branch `anfs-gvlp-ponytail-audit` (417689b) of
+  `~/.local/share/anfs/sources/anfs-dev`, not merged, not pushed; the clone is back on main.
 - `DISABLE_TELEMETRY=1 wsm skill install anfs-dev` (run with the branch checked out): landed at
   `~/spaces/anfs-dev/.agents/skills/ponytail-audit/`, linked from `.claude/skills/ponytail-audit`,
   recorded in `skills-lock.json` (commit c018488). With the clone back on main, `wsm skill ls` no
@@ -53,8 +53,8 @@ Ten findings (4 core, 6 stack), each checked against the code afterwards: all te
 is wrong. One duplicates an open item (core 3, the unpinned skills CLI and its telemetry:
 anfs-rrmp). Twelve candidates the agent dropped itself as deliberate per AGENTS.md, units or items
 (listed in the reports). Noise: 0 of 10 false, 1 of 10 a duplicate; 3 of 10 are minor (lean or
-nice to have). Depth is the limit: about a third of each repo was read (wsm, psm, pmm, chorus
-lint, cim are "not checked"), so a clean run is no clean bill.
+nice to have). Depth is the limit: about a third of each repo was read (wsm, psm, pmm,
+`chorus lint` (now `dsm lint`), cim are "not checked"), so a clean run is no clean bill.
 
 Real findings, ranked:
 
@@ -89,13 +89,13 @@ Proposed items (not filed):
 
 Recommendation: keep it declared. It is a prompt with no code, it found two real must-fix bugs
 per repo in minutes, and its "concrete case or no finding" rule kept the noise near zero. Its
-value is in how deep the agent goes, so run it per package (wsm, psm, pmm, chorus) rather than
+value is in how deep the agent goes, so run it per package (wsm, psm, pmm, dsm) rather than
 per repo for what this pass did not read.
 
 **Was needed from the person (decided below):**
 1. Merge the branch `anfs-gvlp-ponytail-audit` of the anfs-dev source (417689b, the `skills:`
    line) into main, so the space declares what is installed; or drop it and `wsm skill remove`?
 2. Which of the seven proposed items to file (and at which priority)?
-3. Run it again per package on what was not read (wsm, psm, pmm, chorus lint, cim)?
+3. Run it again per package on what was not read (wsm, psm, pmm, dsm lint, cim)?
 
 **Decided:** the person, 2026-12-17: merge the skills: branch; file all seven proposed items (anfs-b142 anfs-x5mg anfs-aw87 anfs-7lsd anfs-g4nx anfs-dzje anfs-aj0e); re-run it package by package, core then stack (anfs-2ois).

@@ -15,7 +15,7 @@ The person, 2026-12-24: anfsd is the service daemon, not a tool. It reads a prom
 space (`prompts/report-created.md`, a dispatch rule's `prompt_file:`) to start an agent that fixes
 a bug report, then lands the fix (merge, install). That a bus daemon, a traffic cop, deals with a
 bug fix looks like it came from anfsd's first build (agents/02b); since then much was delegated
-(chorus's jobs to dsm, agm, rsm; fleet; nodes). Review it: what anfsd does today, what of it is a
+(`chorus`'s jobs to dsm, agm, rsm; fleet; nodes). Review it: what anfsd does today, what of it is a
 daemon's job, what belongs to a tool now, and what content it reads from spaces.
 
 **Decided:** (the person, 2026-12-24) anfsd is the bus, like the IP layer of a network stack: its

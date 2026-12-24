@@ -21,7 +21,7 @@ Depends on: `firstmate-foundation` unit complete.
   - `fnox exec -- tests/e2e` passes it into the box with `podman exec -e CLAUDE_CODE_OAUTH_TOKEN`.
   - It is never baked into an image or written to disk in the box.
   - Agents inside the box can read it, so it must be revocable.
-- **Inputs are plain markdown** (no chorus):
+- **Inputs are plain markdown** (no docs store):
   - `fixtures/spec-shout.md`: one task.
   - `fixtures/prd-greet.md`: several tasks, including one dependency.
 - **Two tiers:**

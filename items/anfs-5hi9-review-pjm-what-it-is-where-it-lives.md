@@ -27,9 +27,9 @@ What is known:
 - Installed on mbp2 (records only: `pjm` is not on PATH here) and on Sapphire (rjayroach/pjm,
   runs: 0.1.3).
 
-To decide: (1) which of its ideas are worth keeping, and whether chorus now covers them (an agent
-layer that pulls work items: `chorus next`, the one queue in anfs-m2a6; Obsidian tasks as a
-chorus source or adapter); (2) keep in rjayroach, move to stack (generic), fold into chorus or
+To decide: (1) which of its ideas are worth keeping, and whether agm and dsm now cover them (an agent
+layer that pulls work items: `dsm next`, the one queue in anfs-m2a6; Obsidian tasks as a
+dsm source or adapter); (2) keep in rjayroach, move to stack (generic), fold into agm, dsm or
 ovm, or remove (`ppm remove rjayroach/pjm` on both Macs, then delete the package); (3) firstmate:
 pjm is its only caller here, and the name was dropped in anfs-m2a6 ("lead"): review stack/firstmate
 at the same time.

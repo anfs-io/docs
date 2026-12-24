@@ -29,7 +29,7 @@ Claude's view (proposed, not decided): context is the asset; a report is one vie
   proposed for the glossary (anfs-ix0ql).
 - Recommendations are proposals, never actions: an item or a notice for the person in that
   space's store; installing goes through space.yml and psm.
-- It answers part of the workflow revisit (anfs-1cmao): reports leave chorus as one function of
+- It answers part of the workflow revisit (anfs-1cmao): reports (rsm's) become one function of
   the context manager.
 Open: its name and short command; core or an extension; how often it runs and what it costs (an
 agent per space: agm's, anfs-1msga, with a budget); how a recommendation is accepted or declined
@@ -78,7 +78,8 @@ cxm commits CONTEXT.md with the --commit convention (anfs-cgaui); pushing stays 
 Proposed, not decided, apart from the person's three answers above (the kernel, an agm agent;
 a schedule in space.yml within agm's budget; recommendations deferred), folded in here. Read
 against kernel f155b0c (rsm, dsm FORMAT 2.9 and 2.12, commit.sh, cli.sh's grants, wsm's
-space.schema.yml), extensions' chorus (the brief), the anfs space's space.yml, and the agm branches (not merged: `packages/agm` is not in kernel main).
+space.schema.yml), extensions' `chorus` (the brief, now agm's start hook), the anfs space's space.yml,
+and the agm branches (not merged: `packages/agm` is not in kernel main).
 
 ### The split
 
@@ -95,7 +96,7 @@ The join: `cxm gather` writes a record and emits `context.gathered` (subject the
 space's id); an agent whose definition wakes on it reads `cxm show --json`, writes its summary
 with `cxm summary set`, then runs `cxm render`.
 cxm names no agent, harness or model; the space's definition names its agent (`agent:`), and agm
-starts it. This keeps the layering rule (the kernel never names extensions, chorus or a harness).
+starts it. This keeps the layering rule (the kernel never names extensions or a harness).
 Not rsm's way (`RSM_NARRATIVE`, a command line cxm would wait on): the person chose an agm
 agent, so its spend is agm's budget and its runs are agm's to show.
 
@@ -174,7 +175,7 @@ space as it links every file there. Short (at most `max_lines`, default 60), rep
 3. Active: the units and items with commits in the window, what waits on the person.
 4. Decided lately: the decisions of the window, each one line and its id.
 5. Made of: languages, frameworks, the topics.
-6. How work is done here: the static half of chorus's brief (anfs-1cmao decision 3): the docs
+6. How work is done here: the static half of agm's start brief (anfs-1cmao decision 3): the docs
    store and its path, the trailer, the governed repos, the stores above and the register. The
    per-repo half (this branch, the guard's verdict, a live skip) depends on where a session
    starts, so it stays in agm's session-start hook, which prints it and points at CONTEXT.md
@@ -255,7 +256,7 @@ alone, so cli.sh's three grants suffice.
 - On its schedule (decided: declared in space.yml) and on events: the entry point is `cxm gather
   --due -a` (it decides what is due from each definition's `schedule`, `on` and `min_interval`
   and its last record, so whatever calls it can be dumb and frequent). Nothing in anfs runs a
-  command on a timer today (chorus's timer is gone; rsm's `schedule:` waits for "anfsd's
+  command on a timer today (rsm's `schedule:` waits for "anfsd's
   rules"): which runner calls it is question 3.
 - The agent: woken by `context.gathered` through agm, so it runs only when the facts changed, at
   most `min_interval` apart, within agm's budget (agm refuses a start past it).
@@ -349,7 +350,7 @@ events d2e9943. Nothing was run against the real spaces; no space has a `context
   dsm counts' and tsm serve apply's summaries) and layering.bats 8 fail as on main.
 - Not built here: anfsd's runner for the schedule (anfs-qn379, proposed: anfsd runs a package's
   declared scheduled command, `cxm gather --due -a --commit`); the session reads (decided in
-  anfs-1msga: `agents: hooks: start: {read: [CONTEXT.md, ...]}`, the chorus-split agent's runner;
+  anfs-1msga: `agents: hooks: start: {read: [CONTEXT.md, ...]}`, agm's runner;
   cxm has no hook code); the agent (an agm definition waking on `context.gathered` with
   `changed: true`, writing `cxm summary set`) and the `cxm` skill; the ui plugin.
 - For the start hook: CONTEXT.md is at `cxm path <space>` (beside space.yml in the source, linked

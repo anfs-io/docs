@@ -67,7 +67,7 @@ snapshot, and docs whose commands run as tests. Research, sources and the per-to
 2. **Missing trailer at commit time.** "Evidence with no item" found when it is made, as
    `towncrier check` and Kubernetes' do-not-merge label do: a governed repo's pre-push (or the
    guard) refuses or warns on a commit with no `Dsm-Item:`. lje1i: "a rule that can be a check
-   becomes one". Lands: chorus guard or anfs-dev's pre-push hook.
+   becomes one". Lands: agm's guard or anfs-dev's pre-push hook.
 3. **Planned set at the window's start.** The items targeted for a release (or a week) recorded at
    cut; reconcile reports planned/shipped/slipped, as the Enhancements team does. Lands: 2h75h
    step 1, lje1i step 1.
@@ -111,7 +111,7 @@ only: no code taken (Doc Detective AGPL, Swimm proprietary).
    Recommendation: yes, before 0.51.
 
 **Follow-ups proposed** (not filed): plan, dsm: the note section and the done-unmerged lint;
-task, chorus: the trailer warning on push; plan, report: planned set and evidence snapshot in the
+task, agm: the trailer warning on push; plan, report: planned set and evidence snapshot in the
 release format; task, audit: a docs-commands bats file in core.
 
 **Follow**: none worth a news line; towncrier and Kubernetes' release-notes are stable, settled

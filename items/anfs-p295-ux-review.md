@@ -58,7 +58,7 @@ prose after the flags (`cli_help_epilogue`).
 | ventoy | identical | 47 | 65 | 102 | 18 | 25 | no |
 | anfs | identical | 48 | 64 | 115 | 16 | 3 | no |
 | cim | identical | 50 | 59 | 97 | 9 | 19 | yes |
-| chorus | identical | 37 | 55 | 119 | 18 | 15 | no |
+| `chorus` | identical | 37 | 55 | 119 | 18 | 15 | no |
 | psm | identical | 45 | 53 | 102 | 8 | 19 | no |
 | tsm | identical | 40 | 51 | 101 | 11 | 19 | no |
 | ppm | identical | 33 | 41 | 106 | 8 | 3 | no |
@@ -152,7 +152,7 @@ and `wsm skill list` take about 2 s.
    Nm: <the end of the log>`) is the only chatter.
 8. **Lists have no limit on width, and some default to everything.** table.sh pads every column
    to its widest cell: `pmm image list` is 229 columns (KEY, DISK, SSHKEY and BUILT are default
-   columns), `wsm repo list` 114 (URL), `iso catalog list` 102. chorus truncates with `…` in its
+   columns), `wsm repo list` 114 (URL), `iso catalog list` 102. `chorus` truncates with `…` in its
    own code. `ppm list` shows all 80 packages, 30 of them not installed. `pcm list`'s FROM column
    (`source/stack`) repeats the first column (`stack/postgres`). An empty list prints nothing, so a
    person cannot tell "none" from "broken".
@@ -251,7 +251,7 @@ The order is:
   only. **[check]** with the generator's fixture rows.
 - L2 SHOULD: table.sh truncates the declared flexible column (one per list, the last free-text
   one) with `…` to the terminal's width. This happens only on a terminal: never piped, never
-  `--json`. chorus's own truncation moves into the library.
+  `--json`.
 - L3 SHOULD: at most 5 default columns. A column that can be derived from another (pcm's FROM
   from the first column's source) MUST NOT be a default.
 - L4 MUST: an empty list on a terminal prints one line to stderr, `no <kind>s` plus a hint
@@ -444,8 +444,8 @@ next: pcm logs glitchtip -f
    lines; (b) `list` and `show` take about 2 s; (c) an unknown command dumps 49 lines.
 6. **ovm**: (a) usage rows up to 181 columns; (b) a 30-line manual; (c) empty lists print
    nothing.
-7. **chorus**: (a) `brief` lines up to 197 columns, and `project list` REPOS 179; (b) `-h`
-   equals `--help` everywhere; (c) `check` prints nothing when a path is allowed, which is right
+7. **`chorus`** (now dsm and agm): (a) `brief` lines up to 197 columns, and `project list` REPOS
+   179; (b) `-h` equals `--help` everywhere; (c) `check` prints nothing when a path is allowed, which is right
    for agents and hooks but tells a person nothing. Its `list` already truncates to fit (good).
 8. **ventoy**: (a) a 25-line manual; (b) `help copy` is 123 columns; (c) `-h` equals `--help`.
 9. **iso**: (a) every `catalog list` row is over 80 (102); (b) its next-command hint is worded
@@ -476,7 +476,7 @@ next: pcm logs glitchtip -f
 - checks in `registry.bats` and `anfs tool check` for the rules marked **[check]**.
 
 **table.sh (shared):** width-aware output with one flexible column truncated with `…` on a
-terminal (L2, taking chorus's); the empty-list line (L4); the full status-tone map (C2, C4); an
+terminal (L2); the empty-list line (L4); the full status-tone map (C2, C4); an
 optional stderr footer for L7, unused until a second tool wants it.
 
 **log.sh (shared):**
@@ -502,9 +502,8 @@ optional stderr footer for L7, unused until a second tool wants it.
   prints one line per resource; make `list`/`show` faster.
 - **wsm**: move the manual into topics; make `repo list`'s URL `--json` only; make `skill list`
   faster.
-- **ovm, ventoy, tsm, psm, iso, chorus, vsm**: shorten their manuals, add L4 empty-list lines, use
-  `~` paths (tsm), and make chorus's `brief` and `project list` fit 80 columns. Most of the rest
-  comes with sections help and the library.
+- **ovm, ventoy, tsm, psm, iso, vsm**: shorten their manuals, add L4 empty-list lines, use `~`
+  paths (tsm). Most of the rest comes with sections help and the library.
 - **cim**: nothing of its own beyond the 135-column error. It gains the top-level help levels and
   the `next:` colour from the library.
 

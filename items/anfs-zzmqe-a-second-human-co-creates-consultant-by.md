@@ -65,23 +65,23 @@ admin console. Raising a level never grants a secret; it grants a narrower copy 
    envelope. Actor fields (`actor`, `actorrole`) are self-claimed.
 4. **The ui trusts the tailnet.** core/containers/ui `app.rb:489` `may_act?`: with the default
    loopback bind every viewer through `tailscale serve` may act, and the answer panel runs
-   `chorus answer` without `--by`, so a sharee answers as `human:<the person's user>`. Drafts:
+   `dsm answer` without `--by`, so a sharee answers as `human:<the person's user>`. Drafts:
    anfs-3u87v (Tailscale identity, `ANFS_UI_OPERATORS`), anfs-4ojg.
 5. **A push to the space source is code on the person's hosts.** space.yml comes from
    `cnfs-io/anfs` (`spaces/partitia/space.yml`); anfsd reloads `rules:` and `access:` on
    `source.updated` with no acceptance (only `approvals:` needs the person at a terminal:
    runtime `internal/land/policy.go`). A rule with `tools: [Bash]` and an `access:` write path
    runs on the next matching event. `skills:` reach the person's agents the same way.
-6. **"The person" is whoever is not an agent.** chorus `format/write.sh` `_fmt_actor`, `qa.sh`:
+6. **"The person" is whoever is not an agent.** dsm (FORMAT.md's `asked_by`, `posted_by`):
    the actor is `human:$USER` (not unique across machines) or a free-text `--by`; the person-only
-   commands (`chorus skip`, `verify`, report review) check only that `CHORUS_AGENT` is unset.
+   commands (`agm skip`, `dsm verify`, report review) check only that `DSM_AGENT` is unset.
    No people records (anfs-vbp1v); `**Decided:** (the person, …)` is plain text anyone can write.
 7. **space.yml has no members.** No key says who may work in a space or at what level; `access:`
    is paths for dispatched agents; `approvals:` is `person|auto` with no person named.
 8. **cnfs is a one-human workflow.** partitia's AGENTS.md: "Commit to main; the person reviews and
    pushes". All 135 recent partitia commits are authored as the person (agents included; only
-   trailers tell them apart). cnfs's docs store (`cnfs-io/docs`, `doc/`) is not chorus-managed
-   (`chorus brief` prints nothing), and partitia's space.yml does not declare it.
+   trailers tell them apart). cnfs's docs store (`cnfs-io/docs`, `doc/`) is not a dsm store
+   (agm's session start prints nothing for it), and partitia's space.yml does not declare it.
 9. **GitHub is unverified.** `gh` is not signed in on this Mac: branch protection, rulesets,
    org members and outside collaborators on cnfs-io are unknown.
 10. **Only dispatched runs are boxed.** The sandbox (runtime `harness`, anfs-i7wc) covers anfsd's
@@ -102,7 +102,7 @@ admin console. Raising a level never grants a secret; it grants a narrower copy 
 3. **cnfs's workflow says two humans** (a directive to cnfs's agents, not an edit here): PRs to
    main for the co-creator; the person's own flow unchanged or also by PR (question 5).
 4. **Their identity, by convention until anfs-vbp1v**: their own git author; their agents'
-   commits carry `Co-Authored-By` and a session trailer; chorus with `--by human:<handle>`; a
+   commits carry `Co-Authored-By` and a session trailer; dsm with `--by human:<handle>`; a
    short `people.md` in cnfs's docs store naming the handle, level and repos.
 5. **The person's side**: read a co-creator's PR before any agent of the person's runs it; run
    it, if needed before review, in a VM (pmm) or a dispatched, boxed run, never an interactive
@@ -126,7 +126,7 @@ vault.
 4. Acceptance of `rules:`, `access:` and `skills:` changes, as `approvals:` has today.
 5. ui auth: Tailscale identity, `ANFS_UI_OPERATORS`, read-only for others; the answer panel passes
    `--by` the signed-in handle.
-6. Person-only checks by identity, not by `CHORUS_AGENT`: a configured handle (`CHORUS_HUMAN`) and
+6. Person-only checks by identity, not by `DSM_AGENT`: a configured handle (`DSM_HUMAN`) and
    lint that a `**Decided:**` names a person who may decide there.
 7. `anfs people invite|ls|revoke <handle> --level <preset> --space <spec>`: GitHub, the bus
    account, the tailnet grant and the people record in one step, each recorded as an event.
@@ -137,9 +137,9 @@ vault.
 1. This week's co-creator at `consultant` (GitHub only: no tailnet, bus or ui)?
 2. Their repos: Write on `cnfs-io/partitia` and `cnfs-io/docs`; `cnfs-io/anfs` Read, or nothing?
 3. Who merges their PRs: only you, or cnfs's agents after your approval?
-4. Do they run anfs (and chorus) on their machine, or plain git and their own harness?
+4. Do they run anfs (and agm) on their machine, or plain git and their own harness?
 5. Does cnfs move to PRs for everyone, or only for the co-creator?
-6. Should cnfs's docs store become chorus-managed now, so their items and Q&A follow FORMAT.md?
+6. Should cnfs's docs store become a dsm store now, so their items and Q&A follow FORMAT.md?
 7. People and accounts per person, not only per owner (extend anfs-ceeb): agreed?
 8. Where do people records live: the org's root store, or each owner's source?
 9. Is the cnfs code itself confidential (an NDA, or Read for consultants only by PR review)?

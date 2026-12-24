@@ -15,7 +15,7 @@ generated: {by: claude-code, at: "2026-12-17T21:35:13+08:00"}
 The person, 2026-12-17: tools now have consumers across layers and orgs (stack's authentik
 `bind` is used by cnfs's `cnfs seed` and soon the cim lab; ctm will call `cim network leg`). Like
 GitHub's "Used by" and OpenAPI for a REST app, the catalog should formally track **what a
-resource publishes (its contract)** and **who consumes it**. Not in chorus: in the catalog,
+resource publishes (its contract)** and **who consumes it**. Not in dsm: in the catalog,
 beside the resource.
 
 Starting points (to verify in the proposal):

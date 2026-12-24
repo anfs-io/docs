@@ -15,8 +15,8 @@ generated: {by: claude-code, at: "2026-12-16T01:59:07+08:00"}
 
 **The person's ideas, 2026-12-16** (after the first two-Mac bus over the LAN; not designed yet).
 
-1. **chorus joins the bus by itself on a tailnet.** Installing the chorus stack (or `chorus`'s own
-   onboarding) sees this host is on a tailnet (`tailscale status --json`), finds the hub (a peer
+1. **A host joins the bus by itself on a tailnet.** Installing core's `bus` stack (or core/nats's
+   own onboarding) sees this host is on a tailnet (`tailscale status --json`), finds the hub (a peer
    tagged for it, e.g. `tag:anfs-hub`, or the project's setting), and looks for this host's leaf
    secret under the standard name (`ANFS_NATS_LEAF_<HOST>`, already the name core/nats reads) in
    the person's vaults through vsm. Found: it asks once ("Join the bus on <hub>?") and writes
@@ -35,11 +35,11 @@ generated: {by: claude-code, at: "2026-12-16T01:59:07+08:00"}
    to skip; never without a terminal: then a `next: anfs onboard <steps>` line). So a person who
    skipped tailscale during onboarding gets asked when they install it later.
 
-Together: install the tailscale package, get asked to join the tailnet (2, via 3); install the
-chorus stack on a tailnet machine, get asked to join the bus (1, via 3). The standard secret names
+Together: install the tailscale package, get asked to join the tailnet (2, via 3); install
+core's `bus` stack on a tailnet machine, get asked to join the bus (1, via 3). The standard secret names
 need a home (a list in vsm's README or FORMAT-like spec), so other packages follow it.
 
-Open: the hub's discovery (tag vs setting); whether chorus's step is the chorus package's or
+Open: the hub's discovery (tag vs setting); whether the step is the `bus` stack's or
 core/nats's; the default of 3 (ask or flag); keys with an expiry (tailscale auth keys) vs OAuth.
 
 ## The ui on the tailnet (the person, 2026-12-16)
@@ -95,8 +95,8 @@ own ui on 443, untouched.
 - **The wiring.** A pmm project, `~/scratch/vm-ui/pmm.yml`: machine `vm-ui/ui` on core/debian-13
   (4 cpus, 4G, 40G; the image was `stale` and rebuilt in 56 s), `ports: ["19292:9292"]` (the
   guest's 9292 on the host's 127.0.0.1:19292), and two provision steps: `anfs: {sources: host}`
-  (the toolkit from mbp2's clones) and `sh: provision/ui.sh` (the ui's `local.env`, then `anfs
-  install chorus -y` as the user). In the guest, `~/.config/pcm/containers/ui/local.env` has
+  (the toolkit from mbp2's clones) and `sh: provision/ui.sh` (the ui's `local.env`, then
+  `anfs install chorus -y` as the user). In the guest, `~/.config/pcm/containers/ui/local.env` has
   `ANFS_UI_BIND=0.0.0.0` (the forward must reach it; the guest's only exposure is pmm's forward on
   the host's loopback) and `ANFS_UI_HOSTS=roberts-macbook-pro.beardie-kardashev.ts.net`. On the
   Mac: `tailscale serve --bg --https=8443 http://127.0.0.1:19292` (tailnet only). Serve was already

@@ -40,10 +40,10 @@ docs while agents on two machines write them):
 Today (2026-12-15) core, stack, anfs-dev, docs and cnfs are all ahead of their remotes: the push
 waits for the person (BACKLOG).
 
-## Where it goes: chorus
+## Where it goes: agm
 
-It fits the revision (`units/chorus.md`, decisions 12-19): the workflow's jobs become branches
-pushed to the remote with a claim every machine sees; chorus, the agent layer on the bus,
+It fits the revision (`units/chorus.md`, decisions 12-19): jobs (`agm work`) become branches
+pushed to the remote with a claim every machine sees; agm, the agent layer on the bus,
 publishes "claimed", "done", "blocked"; the bus spans machines by NATS leaf nodes over the tailnet
-(tsm makes the network), claims are JetStream KV leases; herdr stays the cockpit, chorus the
+(tsm makes the network), claims are JetStream KV leases; herdr stays the cockpit, agm the
 coordinator behind it. Open question 8 there.

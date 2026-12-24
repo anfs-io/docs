@@ -72,7 +72,7 @@ The kinds and their tools:
 - **"resource" had three meanings**: the umbrella (now the catalog / a definition), ppm's
   "Declared Resources" (a package.yml key another package's handler implements: renamed in slice
   (b)), and Terraform's. After the rename only the last remains, as the `resources/` kind.
-- Other catalogs stay qualified and unaffected: chorus's *feature catalog* (a unit's table), the
+- Other catalogs stay qualified and unaffected: dsm's *feature catalog* (a unit's table), the
   bus's *event catalog*, the website's *catalog* layer.
 
 ```mermaid
@@ -136,10 +136,10 @@ later slice is written in the new words):
 3. **Which tool owns `resources/`.** Recommend **the deploy unit's tool** (its name is open there,
    `pdm` a placeholder), its `targets/` and `deployments/` folded into `resources/` in (e); cim's
    tofu moves to it later. Until then the kind is a placeholder, and no source has one.
-4. **Rename the unit `resources` to `catalog`.** chorus has no unit rename. Recommend yes, by hand
-   in one commit (`git mv units/catalog.md units/catalog.md`, `chorus set <id> unit catalog` on
+4. **Rename the unit `resources` to `catalog`.** dsm has no unit rename. Recommend yes, by hand
+   in one commit (`git mv units/catalog.md units/catalog.md`, `dsm set <id> unit catalog` on
    its 11 items, the 12 files that link it), after (a): `resources` will name a kind. Or an idea for
-   `chorus units mv` first, if renames will recur.
+   `dsm unit mv` first, if renames will recur.
 5. **The ISO catalog's name.** `iso catalog ls|show|add|rm|update` and `anfs_iso_catalog*`
    (core, ~285 lines with tests) say "catalog" for the ISO entries, which are not the catalog.
    Recommend `iso entry ls|show|add|rm|update` (the docs say "ISO entries" already), in slice (a)'s

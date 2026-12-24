@@ -22,5 +22,5 @@ Open questions from anfs-kygen (ui 0.20.0, 2026-12-18), for the person:
    header section (with the title), not in the list pane (anfs-kygen's follow-up). Kept here for
    the record.
 3. **Commands' place:** last in the top bar, after Events. The order wanted?
-4. **chorus's README and comments** (stack) still say "Activity": rename to Events and Commands in a
-   small chorus patch? (Recommended: yes.)
+4. **dsm's README and comments** (kernel) still say "Activity": rename to Events and Commands in a
+   small dsm patch? (Recommended: yes.)

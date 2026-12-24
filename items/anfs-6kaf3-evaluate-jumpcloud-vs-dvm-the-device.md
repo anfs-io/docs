@@ -91,7 +91,7 @@ First, macOS and Linux, each run locally by `dvm check` with stock commands (osq
 setting), (3) screen lock with a timeout (desktops), (4) Tailscale current and auto-updating
 (from Tailscale's default attributes, nothing run), (5) firewall on (laptops; second wave),
 (6) sshd: no password, no root login (servers). A stack package may contribute a check (a
-posture-check contract in core; tsm's, chorus's guard hook present). Honest limit: on a device
+posture-check contract in core; tsm's, agm's guard hook present). Honest limit: on a device
 its owner controls, posture is hygiene, not proof; it says which device reported, not that it is
 true.
 

@@ -20,7 +20,7 @@ heading). What is left, by rule:
   tailscale, ventoy. Quote each when next touched. (*calls*, ppm, git, ssh, vsm: done in
   setup/06, 2026-12-14.)
 - *settings*: anfs-agents (`ANFS_AGENTS_GRACE`, no .env), anfs-work (`ANFS_WORK_TMP`, no .env);
-  stack chorus (`CHORUS_AGENT`, `CHORUS_NOW`, no chorus.env), cim (17 internal `CIM_*`) (done) (done, cim 0.5.0), tsm
+  cim (17 internal `CIM_*`) (done) (done, cim 0.5.0), tsm
   (`TSM_CACHE`, `TSM_CONFIG`), ventoy (`VENTOY_REL`), remotefs (`REMOTEFS_CONFIG`), rpi-imager.
   Each one: a setting line, or a `# NAME: why` line under its `.env`'s `# --- Internal ---`
   heading.

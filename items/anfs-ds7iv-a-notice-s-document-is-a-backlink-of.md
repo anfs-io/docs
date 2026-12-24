@@ -11,8 +11,8 @@ generated: {by: claude-code, at: "2026-12-19T19:59:38+08:00"}
 
 # A notice's document is a backlink of that document; the ui's document page lists its references
 
-Found by anfs-kkeka's LGAT fixture (stack `packages/chorus/tests/org.bats`). Since chorus 0.29.1
-`chorus show <doc path>` lists a document's refs and backlinks across stores (an item's `refs:`
+Found by anfs-kkeka's LGAT fixture (stack `packages/chorus/tests/org.bats`). Since `chorus` 0.29.1,
+`dsm show <doc path>` lists a document's refs and backlinks across stores (an item's `refs:`
 naming it). Two gaps remain:
 
 1. A notice's `document: {store, id}` (FORMAT.md 2.12) is not a backlink of that document: the

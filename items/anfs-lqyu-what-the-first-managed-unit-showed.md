@@ -10,7 +10,7 @@ created: 2026-12-12
 
 # What the first managed unit showed
 
-**What the first managed unit showed** (shell-frameworks/01's log, 2026-12-12), for chorus 03 and
+**What the first managed unit showed** (shell-frameworks/01's log, 2026-12-12), for the `chorus` unit's plans 03 and
 04:
 - **The guard sees Edit and Write only.** A write through Bash (heredocs, small scripts, `git mv`)
   on a governed repo's default branch is not checked. That argues for 03's git check, which

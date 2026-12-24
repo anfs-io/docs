@@ -27,7 +27,7 @@ Two ways across the seam, and a third that makes both work:
    answer, the author on the reply), answered where the person already is: a portal page, an
    email, a chat message. The records are the same whatever the channel; each channel is an
    adapter (stack), the portal a product (cnfs). Workflow around it (reminders, escalation to the
-   department's owner) is chorus's or the coordinator's, never dsm's.
+   department's owner) is agm's or the coordinator's, never dsm's.
 2. **Gather: the agents find it themselves.** If product will not answer this week, marketing's
    agents read what product already published: its docs, its tickets, the app itself through a
    login. That is access to another department's systems, so it needs that department's grant,

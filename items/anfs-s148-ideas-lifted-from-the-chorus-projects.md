@@ -16,8 +16,8 @@ generated: {by: claude-code, at: "2026-12-17T14:15:36+08:00"}
 From anfs-aq89 (the person, 2026-12-17: "package up all those ideas we can lift into a ticket").
 Each lands in its item when that item starts; this item tracks them.
 
-- [ ] T001 **Identity:** an agent's identity is (agent, host, space), separate from its connection;
-  in chorus terms (voice, section, space), under a chorus id ([CHORUS.md](https://github.com/anfs-io/docs/blob/40ccd2307c184aace1a2d10b3d4b764b9da33461/CHORUS.md), anfs-wcj6). → anfs-m2a6 S1/S5,
+- [ ] T001 **Identity:** an agent's identity is (agent, host, space), separate from its connection
+  (anfs-wcj6). → anfs-m2a6 S1/S5,
   anfs-xfuc, anfs-ceeb.
 - [ ] T002 **Session ids per item and purpose:** a reviewer never resumes the developer's session.
   → anfs-f03d.

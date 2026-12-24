@@ -8,7 +8,7 @@ v1_status: "complete"
 
 Packages [Firstmate](https://github.com/kunchenguid/firstmate) as the default ANFS orchestrator
 front end, running on the herdr backend. Background, spike results and the orchestrator contract
-are in `sources/anfs/orchestrators-eval.md`. Chorus as an orchestrator is out of scope for this
+are in `sources/anfs/orchestrators-eval.md`. agm as an orchestrator is out of scope for this
 unit.
 
 Depends on: `ai/herdr`, `ai/claude`, `anfs/node`, `pde/git`, `pdt/python` packages (all exist).
@@ -41,7 +41,7 @@ Depends on: `ai/herdr`, `ai/claude`, `anfs/node`, `pde/git`, `pdt/python` packag
 
 - Driving Firstmate with an LLM in tests (unit `factory-e2e`).
 - Running in a VM (unit `factory-vm`).
-- Chorus integration and a plan→brief bridge.
+- agm integration and a plan→brief bridge.
 - Paperclip.
 
 ## Plans

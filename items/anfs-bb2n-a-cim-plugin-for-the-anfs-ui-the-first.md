@@ -24,7 +24,7 @@ STATUS and a NEXT everywhere. It already has what a ui reads: `status --json` (o
 shows declared for detail.sh (site, device, host, cluster, network, service), lists, and
 `io.anfs.site.applied|failed|blocked` events on the bus. It ships no ui plugin; the ui takes one
 from a package's `meta: {ui: {plugin: <dir>}}` (core `containers/ui/README.md` "Plugins";
-stack/chorus's Items is the only one so far).
+dsm's Items is one).
 
 What cim's pages would show, from the evaluation:
 

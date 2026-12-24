@@ -103,7 +103,7 @@ running is the coordinator's session (Claude Code, its hooks, the 1Password ssh 
 **Decided:** three extensions repos, a package's repo following what it depends on: common
 extensions (core only, either layer uses it: pcm, pmm, pim and its blueprints, the telemetry
 containers, the shared ui gem), anfs extensions (an anfs tool: the harnesses, agent definitions,
-chorus, the anfs ui's plugins), fleet extensions (the fleet tool: cim, ctm, the fleet ui's
+the anfs ui's plugins), fleet extensions (the fleet tool: cim, ctm, the fleet ui's
 plugins, a node's setup: tsm, fnox, 1Password, Ansible). A lint checks the placement. Generic
 packages (nvim, tmux with tpm, mise) are common with reasonable defaults.
 
@@ -155,7 +155,7 @@ return. Nothing merges into a main except task 0; nothing is pushed.
 
 ## Tasks
 
-- [x] 0. The coordinator's hooks (agm's, chorus's, wsm's) pass on any internal error and deny only on a guard's decision.
+- [x] 0. The coordinator's hooks (agm's, `chorus`'s, wsm's) pass on any internal error and deny only on a guard's decision.
 - [x] 1. Core names nothing above it (the kinds register, stacks.sh); ppm copes with mise absent; anfsd's service PATH is a fixed one plus what packages declare, as a setting.
 - [x] 2. Each package's layer marked (core, anfs, common, anfs extensions, fleet extensions); a lint checks a package's layer against what it depends on. Repos do not move.
 - [x] 3. iso, cim, pim, pmm-installers, mise to common; git's and ssh's config marked the person's; herdr in the anfs layer.
@@ -167,14 +167,14 @@ return. Nothing merges into a main except task 0; nothing is pushed.
 ## Log
 
 - Task 0 built (claude-code, 2026-12-23) on branch k61py, not merged, not pushed: extensions cd0b7a8
-  (claude 0.6.1, chorus 0.37.4; its own commit, mergeable ahead alone). Each hook's EXIT trap turns
-  any status but its chosen one into 0 (wsm's listen keeps wsm wait's 2); agm's and chorus's
+  (claude 0.6.1, `chorus` 0.37.4; its own commit, mergeable ahead alone). Each hook's EXIT trap turns
+  any status but its chosen one into 0 (wsm's listen keeps wsm wait's 2); agm's and `chorus`'s
   pre-edit deny only on deny/block with the runner's exit 1 and its whole JSON object. Bats:
-  claude/tests/failsafe.bats (9), chorus/tests/failsafe.bats (4), hook.bats's listen test; hook.bats's
+  claude/tests/failsafe.bats (9), `chorus/tests/failsafe.bats` (4), hook.bats's listen test; hook.bats's
   four `silent_everywhere` tests fail on main too ("mcp" in the session dir), not this change.
 - Task 0 merged into extensions main alone (the person, 2026-12-23): `k61py-hooks` cd0b7a8,
   `git merge --ff-only` (exit 0), main = cd0b7a8, not pushed; `k61py` rebased on it. The live hooks
-  (links into the clone) now fail open; checked: chorus's and agm's pre-edit exit 0 here.
+  (links into the clone) now fail open; checked: `chorus`'s and agm's pre-edit exit 0 here.
 - Tasks 1-3 built (claude-code, 2026-12-23) on branch `k61py`, not merged, not pushed, not
   installed: kernel 5c09286, 5b87cbf, ea08222, e9f78ca; extensions 6d07da2, 43abbe9; anfs/anfs
   546af14, 9815352. Task 1: core's kinds file names packages and stacks only; pcm, pmm, psm, wsm
@@ -260,7 +260,7 @@ return. Nothing merges into a main except task 0; nothing is pushed.
   (extensions, common; pcm); stacks ui 0.2.0, fleet-ui, telemetry; `ppm validate` passes over the
   three worktrees. Tests in the dev image: anfs's ui 379 runs (442 before: 64 moved to the
   toolkit, the System and phone tests to the fleet's), the fleet's ui 24, dsm/ui 128, agm/ui 27,
-  chorus/ui 11, pcm/ui 4 and pmm/ui 3 against each ui; RuboCop clean everywhere. Headless check
+  `chorus/ui` 11, pcm/ui 4 and pmm/ui 3 against each ui; RuboCop clean everywhere. Headless check
   (Playwright's headless shell, containers k61py-ui-check :29292 and k61py-fleet-ui-check :19393
   from anfs-ui:dev, no tools reachable, stopped after): 14 pages at 1280 and 390 px, no console
   error; it found the fleet's ui needing Puma's threads (config/puma.rb) and no updates on /nodes,
@@ -309,7 +309,7 @@ return. Nothing merges into a main except task 0; nothing is pushed.
     system.bats 12/12). pcm refused fleet-ui: its container.yml's description had an unquoted ": "
     (no YAML map); quoted (fleet-ui 0.1.1). `stm install telemetry` was refused for its `stacks:
     [anfs/system]` (kernel's, a higher-priority source: stm allows a stack's own source or a lower
-    one; chorus's and cim-lab's stacks fail the same way on main and on this Mac): telemetry 0.1.1
+    one; `chorus`'s and cim-lab's stacks fail the same way on main and on this Mac): telemetry 0.1.1
     depends on no stack. Then: anfs's ui on :9292, 12 pages 200 (/admin, items, agents, events,
     harnesses, skills, packages, stacks, sources, spaces, containers, /anfs, /help) with the tools'
     data through RPC; Containers shown with pcm, Images and Machines 404 and out of the rail until
@@ -348,22 +348,22 @@ return. Nothing merges into a main except task 0; nothing is pushed.
     and a request, not STALE_TTL. A first read's error is still not kept. Both apps vendor the
     toolkit at 80ddc66. Tests: the toolkit 72 runs (two new: the tool's error forgets, the
     unreachable API keeps; the first fails without the fix), anfs's ui 379, the fleet's ui 24,
-    dsm/ui, agm/ui, chorus/ui, pcm/ui, pmm/ui against each; RuboCop clean.
+    dsm/ui, agm/ui, `chorus/ui`, pcm/ui, pmm/ui against each; RuboCop clean.
   - Units from a HOME other than the user's own (kernel 1d69952, extensions 95836ad): paths.sh's
     `anfs_unit_home_ok` refuses the system's launchctl or systemctl when HOME is not the password
     database's home of the user (a stub on PATH passes, as every suite's does). service.sh (anfsd,
     nats, node-exporter, bitwarden) asks it before load (exit 1), stop, remove (the file still
     deleted) and kill; rpc.sh before the socket's install (exit 1, the files written; anfs/anfs's
-    post_install fails), unload and daemon-reload; chorus's old timer cleanup too. Not a
+    post_install fails), unload and daemon-reload; `chorus`'s old timer cleanup too. Not a
     label-path check: this Mac's io.anfs.rpc is not loaded (anfsd is resident), so the temp HOME's
     bootstrap would have loaded a new one on 47100, which no check of a loaded label's plist
     catches. Left as they are: podman's `systemctl --user enable podman.socket` (Linux, the
     vendor's unit, idempotent) and herdr's vendor installer (not run on the Mac). Bats in temp
     HOMEs: unit-home.bats 9/9 (seven fail without the fix), service 10, socket 15/17, rpc 44,
-    anfsd 10, bus 27, nats 19, setup 18, service-path 6, node-exporter 3, bitwarden 19, chorus
+    anfsd 10, bus 27, nats 19, setup 18, service-path 6, node-exporter 3, bitwarden 19, `chorus`
     hooks 11/12. Failing before the change too: socket.bats's two implode tests (ppm implode finds
     no machine.yml), system.bats 7, upgrade-leftovers 3, setup-repo-layer 3, isolation 9-10,
-    chorus hooks' chorus-notify test.
+    `chorus` hooks' `chorus-notify` test.
 - Runbook steps 0-9 run on this Mac (claude-code, 2026-12-23, the person's go). Mains
   fast-forwarded: kernel 1d69952, extensions 95836ad, anfs/anfs 9815352, sdk 80ddc66, tap e634e90
   (none pushed). Found: `ppm validate` failed 16 packages of rjayroach, lgat, cnfs and rws (no layer
@@ -475,7 +475,7 @@ cutover's merge runs it.
    starts at sdk main (sdk has no k61py).
 2. The apps vendor it (`bin/vendor-ui-kit <sdk> <ref>`, `vendor/anfs-ui-kit/VENDORED`) as they
    vendor the SDK: no gem install, no image rebuild. Its gemspec is there for later.
-3. The constants stay `Anfs::` and `Views::`, so dsm's, agm's and chorus's plugins change nothing;
+3. The constants stay `Anfs::` and `Views::`, so dsm's, agm's and `chorus`'s plugins change nothing;
    each app says what it is through `Anfs::UIKit.configure` (name, brand, service, top, plugins
    variable). Inside a container both apps read the `ANFS_UI_*` names (the toolkit's contract);
    outside, the fleet's ui's settings are `ANFS_FLEET_UI_*`.
@@ -504,8 +504,8 @@ them pushed or copied first. On a machine with core and pcm (podman, varlock) fr
 
 - anfs's ui: `ppm install anfs/ui` (brings pcm and anfsd, which brings nats), or `stm install ui`;
   then `pcm up ui` (builds localhost/anfs-ui:dev the first time) and open http://localhost:9292.
-  Items, Documents and the Register come with anfs/dsm installed, Agents with anfs/agm, the
-  chorus pages with chorus; Containers with anfs/pcm, Images and Machines with anfs/pmm.
+  Items, Documents and the Register come with anfs/dsm installed, Agents with anfs/agm,
+  Containers with anfs/pcm, Images and Machines with anfs/pmm.
 - The fleet's ui: `ppm install anfs/fleet-ui` (brings pcm and fleet), or `stm install fleet-ui`;
   `fleet join <owner>` for its Home's fleet (without, Home says how); then `pcm up fleet-ui` and
   open http://localhost:9393. It needs no anfsd and no NATS: `anfs rpc` (io.anfs.rpc) is enough.
@@ -528,7 +528,7 @@ them pushed or copied first. On a machine with core and pcm (podman, varlock) fr
    old ppm cannot be changed).
 3. The container stacks name anfs/pcm rather than stm learning kinds through dependencies; the
    telemetry stack drops its anfs/system dependency rather than stm's source-priority rule
-   changing. chorus's and cim-lab's stacks (the same failure, on main) left as they are.
+   changing. `chorus`'s and cim-lab's stacks (the same failure, on main) left as they are.
 4. fleet-ui's container.yml and the stacks bumped (fleet-ui 0.1.1, ui 0.2.1, fleet-ui stack 0.1.1,
    telemetry 0.1.1); fleet 0.1.0-dev.2.
 5. On the Mac, setup ran `--base` then `stm install anfs/system` (no herdr: its vendor installer and
@@ -583,7 +583,7 @@ person runs it; nothing of it has been run. This Mac runs anfs from the kernel s
 ANFS_LIB its distro/lib/anfs): it has no anfs formula, so there is no formula swap here, and
 anfs-io/tap is not tapped. anfsd is a source build (ANFSD_BIN in anfsd.local.env), which a
 reinstall keeps. The coordinator's hooks do not change on the branch (claude 0.6.3 changes
-package.yml only, chorus 0.37.4 that and its old timer's cleanup), and fail open since task 0.
+package.yml only, `chorus` 0.37.4 that and its old timer's cleanup), and fail open since task 0.
 Every install below runs in the person's own shell: from a HOME other than theirs a service's
 install is refused ("left alone: HOME is ...", core's anfs_unit_home_ok). Mains before (the way back): kernel
 0788baa, extensions cd0b7a8, anfs/anfs 34df1c6, sdk 4ddeab8, homebrew-tap 1336444; every k61py
@@ -613,7 +613,7 @@ fast-forwards its main.
    remove anfs/mise`.
 4. The changed packages: `ppm upgrade -y`. Re-stows the installed ones whose version moved: ppm,
    psm, wsm, iso, node (Homebrew's node, mise's node.toml gone), pcm and pmm (their ui plugins),
-   1password, claude 0.6.3, chorus, fnox, git 0.5.0, go, opencode, pi, ruby, rust, ssh 0.3.4, herdr
+   1password, claude 0.6.3, `chorus`, fnox, git 0.5.0, go, opencode, pi, ruby, rust, ssh 0.3.4, herdr
    0.7.0 and dev 0.7.0, whose bats is Homebrew's: `brew install bats-core`, the one Homebrew
    change (mise's npm:bats goes with node.toml). Check: `ppm list` against ~/.local/state/anfs/k61py-before/ppm, each
    at its k61py version; `ppm validate`: no fail (11 warnings); `command -v bats` is
@@ -668,9 +668,9 @@ fast-forwards its main.
     says "in no fleet" within 15 s (a read again that the tool answers with its error replaces
     what it showed).
 12. Last checks: `anfs bus status`; `agm session ls`; `wsm list`; `dsm lint` in ~/spaces/anfs/docs;
-    a new terminal has mise, claude and the git aliases; agm's and chorus's pre-edit hooks exit 0.
+    a new terminal has mise, claude and the git aliases; agm's pre-edit hook exits 0.
 
 **Decided:** (the person, 2026-12-24) no hurry for the next release: it is cut only when every
-change in flight has landed (the XDG move, chorus's removal, the one ui, the anfsd refactor
+change in flight has landed (the XDG move, `chorus`'s removal, the one ui, the anfsd refactor
 anfs-3x19l's items, the framework and content split, and the rest), then Sapphire is installed
 from it in one go. Sapphire stays out while the large changes continue.

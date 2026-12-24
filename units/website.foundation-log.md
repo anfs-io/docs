@@ -1,4 +1,4 @@
-# website: the foundation tier (anfs-io/website's own plans, before chorus)
+# website: the foundation tier (anfs-io/website's own plans, before format 2)
 
 Moved from anfs-io/website's `docs/` on 2026-12-16 (anfs-h0i9), kept as written. The plans were
 copied from cnfs-web and still say CNFS in places. Their `state.yml` said every plan was pending;

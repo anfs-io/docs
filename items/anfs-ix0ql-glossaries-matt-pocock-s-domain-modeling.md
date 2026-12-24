@@ -38,7 +38,7 @@ broken: this space declares `grill-with-docs` alone, so its "call grilling and d
 finds neither (lgat/spikes has the same gap, anfs-kk68). anfs has no glossary file, but it has
 much decided vocabulary, and already by audience: consumers read kernel's `docs/` (the catalog's
 words, organisations and sources, the communication words, the ui's Help), developers read the docs
-store (the catalog unit's D2, CHORUS.md's words, FORMAT's types), agents read both (anfs-6uzof).
+store (the catalog unit's D2, FORMAT's types), agents read both (anfs-6uzof).
 What is missing is one place per audience to find a term, a rule that keeps it current, and a
 check. Lift the skill's idea, format and moves into our own skill over dsm; adopt `grilling` as
 is. (Revised 2026-12-23 after the person pointed at the terminology the first pass missed.)
@@ -122,15 +122,14 @@ attribution).
    sentences, an `Avoid:` line, linking the concept page that explains it (sources-and-the-catalog,
    communication, the guides). Every word a consumer meets in the docs, the commands' help or the
    ui: organisation, space, subspace, source, resource, kind, blueprint, target, deployment,
-   harness, agent, chorus, the docs store, item, unit, Help. Kept current by kernel AGENTS.md's
+   harness, agent, the docs store, item, unit, Help. Kept current by kernel AGENTS.md's
    rule (a change that renames updates it in the same commit). Recommendation: yes.
 4. The developers' glossary: `GLOSSARY.md` at the docs store's root, a new dsm document type
-   `glossary` (kernel's FORMAT, one per store): only developers' terms (FORMAT's, chorus's sections
-   and voices, internals), each `### <term>` with one or two sentences, `Avoid:` and old names,
-   and the decision that settled it (`units/catalog.md#d2`, an item); a consumer term is linked to
-   kernel's glossary, never defined twice. Seeded from OVERVIEW's table (replaced by a link),
-   CHORUS.md's words, old-names.md and the catalog's D2; CHORUS.md and communication.md stay the
-   long forms. Recommendation: yes.
+   `glossary` (kernel's FORMAT, one per store): only developers' terms (FORMAT's, internals),
+   each `### <term>` with one or two sentences, `Avoid:` and old names, and the decision that
+   settled it (`units/catalog.md#d2`, an item); a consumer term is linked to kernel's glossary,
+   never defined twice. Seeded from OVERVIEW's table (replaced by a link),
+   old-names.md and the catalog's D2; communication.md stays the long form. Recommendation: yes.
 5. Checked: `dsm lint` gains [glossary] (the shape: unique terms, at most two sentences, an avoided
    word never itself a term, each source resolves, no term in both glossaries) and [vocabulary] (a
    warning when an open item, a unit, a standard, a guide or a page of a source the store counts,
@@ -157,7 +156,7 @@ attribution).
    Recommendation: yes.
 10. Installing it: `space.yml`'s `skills:` (`anfs/domain-modeling`, like `anfs/anfs-tool`) in this
     space first, then offered at onboarding (anfs-5993) as a first session that seeds an
-    organisation's glossaries; the space's AGENTS.md and the chorus brief gain one line: use the
+    organisation's glossaries; the space's AGENTS.md and agm's start hook gain one line: use the
     glossaries' terms. Recommendation: yes.
 11. The first session for anfs: a grilling over the collisions and drift (job, consumer, target;
     organisation or organization in prose, sub-space or subspace) and the undefined terms
@@ -194,7 +193,7 @@ Read 2026-12-23:
   [#717](https://github.com/mattpocock/skills/issues/717) (open); the repo's API (stars, commits,
   contributors, releases)
 - Ours: `space.yml` (anfs-io/.anfs), `skills-lock.json`, AGENT-NATIVE-OVERVIEW.md, notes/old-names.md,
-  CHORUS.md, units/catalog.md (D1, D2), the store's README.md; kernel `AGENTS.md` (Documentation),
+  `CHORUS.md`, units/catalog.md (D1, D2), the store's README.md; kernel `AGENTS.md` (Documentation),
   `docs/README.md`, `docs/architecture/communication.md`, `docs/concepts/sources-and-the-catalog.md`,
   `docs/concepts/resources.md`, commit 05931e2; extensions' `AGENTS.md` and the ux-design skill's
   `references/principles.md`; dsm FORMAT 2.5 (2.9, 3, 4); anfs-kk68, anfs-3cypa, anfs-6uzof,

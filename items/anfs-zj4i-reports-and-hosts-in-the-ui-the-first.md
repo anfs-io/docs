@@ -30,5 +30,5 @@ bus (anfs-l00k), in this order:
 Open questions for the design: whether the ui reads reports from the bus alone (the hub holds every
 host's) or also from the records (a host's file target, GitHub issues: workflow/01-report's "Next"
 already adds GitHub issues to the reports); whether actions (close a report, answer an approval)
-come in the first cut or only views; and how this relates to chorus's own report (the daily
+come in the first cut or only views; and how this relates to rsm's own report (the daily
 tech/summary/direction reports), which could be a page beside the list.

@@ -17,8 +17,8 @@ generated: {by: claude-code, at: "2026-12-16T06:04:51+08:00"}
 
 **The person's question, 2026-12-16:** some time ago Matt Pocock's `wayfinder` skill wrote "a load
 of documents" about LGAT, probably in an Obsidian vault on some host; those and others like them
-would be a large source of material for chorus. How does wayfinder work, how does it hand off to
-his other skills, and should chorus integrate with it, take inspiration from it, or both (the
+would be a large source of material for dsm. How does wayfinder work, how does it hand off to
+his other skills, and should dsm integrate with it, take inspiration from it, or both (the
 framing used for Linear in [anfs-skck](anfs-skck-a-linear-style-ui-over-chorus-items-for.md))?
 Researched the same day, read-only; nothing installed, no code changed.
 
@@ -163,8 +163,8 @@ gh search issues --label 'wayfinder:map' --owner <the lgat org>                 
 | `wayfinder:<type>` | OKF `tags: [wayfinder/grilling]` (the `area/`, `ref/` namespace convention of anfs-krnm) |
 | HITL | `needs: person` with `**Needs the person:**` while it waits |
 | native blocked-by, `Blocked by:` | `after:` and `**Blocked by:**` |
-| claim (assignee) | `assignee` (`chorus set <id> assignee`); progress stays derived |
-| resolution comment + close | a `## Log` entry with `**Decided:**`, `chorus state <id> done` |
+| claim (assignee) | `assignee` (`dsm set <id> assignee`); progress stays derived |
+| resolution comment + close | a `## Log` entry with `**Decided:**`, `dsm state <id> done` |
 | research findings, `research/<name>` branch | an attachment `<id>-<slug>.research.md` (no branch left unmerged forever) |
 | prototype branch | a link in the item's Log (the branch named with the id shows as active) |
 | `/to-spec` spec | a plan item: Problem, Solution, User Stories → `## Spec`; Implementation and Testing Decisions → `## Plan`; Out of Scope → `## Spec` |
@@ -175,7 +175,7 @@ gh search issues --label 'wayfinder:map' --owner <the lgat org>                 
 | its `Q-NNN` register (`Blocks:`) | idea items (`after:` is the inverse of `Blocks:`) or the unit's Open questions; answered → done with `**Decided:**` |
 | its `_gtd/inbox` drafts | idea items `state: draft` |
 
-What has no counterpart in chorus today, worth taking: the **fog** as a written section; the
+What has no counterpart in dsm today, worth taking: the **fog** as a written section; the
 **destination** fixing scope; the **frontier** as a query (draft, every `after` done, no assignee,
 in rank order: anfs-krnm's open "rank" question); **decision tickets** apart from build work (an
 item that resolves a question, not a slice); HITL/AFK as a property of the work; one ticket per
@@ -184,34 +184,34 @@ session; research fired in parallel at charting; refer by name, not id.
 ### 4. Options and recommendation
 
 - **(a) Install as is**, declared through the space's `skills:` with its siblings. It works
-  today, but its output (GitHub issues or `.scratch/`) is invisible to chorus, and `.scratch/`
-  writes on a governed repo's default branch are blocked by chorus's check.
-- **(b) A chorus-native `chorus wayfind`** (a skill and flow over items). Full control, but a fork
+  today, but its output (GitHub issues or `.scratch/`) is invisible to dsm, and `.scratch/`
+  writes on a governed repo's default branch are blocked by agm's guard.
+- **(b) A dsm-native `dsm wayfind`** (a skill and flow over items). Full control, but a fork
   of a skill that changes weekly; MIT allows it with attribution.
-- **(c) Both**: install it unchanged and **give it chorus as its tracker**. The setup skill
+- **(c) Both**: install it unchanged and **give it dsm as its tracker**. The setup skill
   takes an "Other" tracker as prose, and wayfinder reads only that doc's "Wayfinding operations":
-  map = a unit, ticket = `chorus new item --kind task --unit <u>` tagged `wayfinder/<type>`,
-  blocking = `chorus set <id> after`, frontier = a chorus query, claim = `chorus set <id>
-  assignee`, resolve = Log + `**Decided:**` + `chorus state done` + a unit decision. Its output
+  map = a unit, ticket = `dsm new item --kind task --unit <u>` tagged `wayfinder/<type>`,
+  blocking = `dsm set <id> after`, frontier = a dsm query, claim = `dsm set <id>
+  assignee`, resolve = Log + `**Decided:**` + `dsm state done` + a unit decision. Its output
   lands in the source as items, with ids, progress from git and the ui; upstream changes keep
   flowing in. Take the ideas above into FORMAT.md and `references/method.md`.
 - **(d) An importer** from wayfinder-style docs (`.scratch/`, the single-file map, GitHub maps)
-  into items and units, under the anfs-941c family (`chorus import wayfinder <path|issue>`).
+  into items and units, under the anfs-941c family (`dsm import wayfinder <path|issue>`).
 
 **Recommendation: (c), with (d) as a one-off first.**
 1. Fix the lgat/spikes declaration (lgat's source): the address form, and wayfinder's siblings
    (grilling, domain-modeling, research, prototype, setup-matt-pocock-skills, to-spec,
    to-tickets), so it stops improvising them.
-2. Write the chorus tracker doc once (a reference shipped with the chorus skill, written into a
+2. Write the dsm tracker doc once (a reference shipped with the dsm skill, written into a
    project's `docs/agents/issue-tracker.md` by the setup skill's "Other" path), and the two
-   commands it needs: `chorus list --frontier` (draft, `after` all done, unassigned, ordered) and,
+   commands it needs: `dsm list --frontier` (draft, `after` all done, unassigned, ordered) and,
    if wanted, `tags` filtering on `list`.
 3. Format and method from the inspiration: a unit's `## Open questions` named as the fog,
    decision items (`tags: [wayfinder/...]`, or `kind: question` if the person prefers a kind),
    HITL as `needs: person`, research as an item attachment, a glossary home (the gap above).
 4. Once the MacBook Air's docs are found: import them by an agent session following the mapping
    above (they are one corpus, in whichever of wayfinder's forms it used then), together with the
-   `lgat-io/docs` vault, into an lgat source with a `chorus.yml` (anfs-daqw). Build `chorus import
+   `lgat-io/docs` vault, into an lgat source with a `.anfs/store.yml` (anfs-daqw). Build `dsm import
    wayfinder` only if a second corpus turns up (anfs-941c's rule: an adapter when a tool is
    adopted).
 
@@ -221,8 +221,8 @@ Not (b) alone: wayfinder's value is the method, which (c) gets without owning th
 and choose: (c) with the one-off import, or another option.
 
 **Decided:** (the person, 2026-12-16) option (c): install wayfinder unchanged (with its siblings in
-lgat's spikes `space.yml`) and give it **chorus as its tracker** through its setup skill's "Other"
-option (a tracker doc shipped with the chorus skill; `chorus list --frontier`), taking the ideas
+lgat's spikes `space.yml`) and give it **dsm as its tracker** through its setup skill's "Other"
+option (a tracker doc shipped with the dsm skill; `dsm list --frontier`), taking the ideas
 listed above into FORMAT.md; the one-off import of the MacBook Air's docs when that Mac is on.
 The vault note holding a seed phrase stays (unused wallet, the person's call), now with a warning
 callout; no import ever reads it.

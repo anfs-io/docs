@@ -77,9 +77,9 @@ To write after tsm/01. Likely:
 4. Later: the tailnet policy, narrowing SSH.
 
 - `03-one-bus` (built 2026-12-15, approved by the person; log.md): two Macs, one bus; a report
-  filed on one notifies the other. M8's thin first slice, ahead of the rest of chorus.
+  filed on one notifies the other. M8's thin first slice, ahead of the rest of the agent layer.
   - Built: NATS leaf nodes as a star (the hub sources each leaf's `ANFS`), `host` on every
-    event (spec 1.3.0), `chorus notify`, and `anfs report show --host`.
+    event (spec 1.3.0), `chorus notify` (now anfsd's), and `anfs report show --host`.
   - Tested: two nats-servers on this Mac.
   - Waiting on the person: the live test on the two Macs, and anfsd v0.5.0's release (the plan,
     "Needs the person").

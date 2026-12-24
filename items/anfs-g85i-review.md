@@ -339,8 +339,8 @@ With this approach, also:
 
 ## Decisions for the person
 
-*2026-12-15:* 4 answered by chorus's revision (`units/chorus.md` decision 16: `agents:`/`dispatch:`
-move to chorus; where a space's choice is written is chorus's open question 3). 5 decided: drop
+*2026-12-15:* 4 answered by the `chorus` unit's revision (`units/chorus.md` decision 16: `agents:`/`dispatch:`
+move to `chorus`, now agm's and anfsd's; where a space's choice is written is its open question 3). 5 decided: drop
 the unused features before pmm adds a `machines:` stanza (with the pmm plans). 1-3 and 6 stay
 open: wsm's and vsm's, not pmm's.
 

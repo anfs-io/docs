@@ -18,7 +18,7 @@ The site (last commit 2026-03-04) still tells the early story: "ANS", primitives
 
 - **Landing**: one sentence of what anfs is (from dotfiles to deployment: sources, and one tool per kind of thing), the install line (`curl -fsSL https://get.anfs.io | bash`, with the telemetry note), and three things it does that a person can try in five minutes (a package, a container, a VM).
 - **The tools**: ppm, pcm, pmm, psm, wsm, the stack and the sources model, each a short page drawn from core's AGENTS.md and READMEs (link to the repos for the rest; no second copy of the reference).
-- **Agents**: chorus and the bus (a project's work in a docs repo, the ui), as the layer for running agents; the layer stack (ANFS, then Roteoh, RWS, LGAT) only if the person wants it public.
+- **Agents**: agm, dsm and the bus (a project's work in a docs repo, the ui), as the layer for running agents; the layer stack (ANFS, then Roteoh, RWS, LGAT) only if the person wants it public.
 - Drop what is not built (lead capture, the dogfood dashboard, the contributor portal): they are ideas here (anfs-z8v5, anfs-oqlu), not pages.
 - Style: the ux-design skill's checklist; light and dark; readable on the phone.
 
@@ -26,4 +26,4 @@ The site (last commit 2026-03-04) still tells the early story: "ANS", primitives
 
 Done when every page describes something that exists, and a reviewer can install from the landing page alone.
 
-- 2026-12-17, the person, for the site's message: "Agent Native Full Stack: it provides and facilitates a chorus of machines singing in unison to GSD." (the chorus vocabulary: anfs-yrz1)
+- 2026-12-17, the person, for the site's message: "Agent Native Full Stack: it provides and facilitates a chorus of machines singing in unison to GSD." (its vocabulary, since dropped: anfs-yrz1)

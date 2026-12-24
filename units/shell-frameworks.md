@@ -11,8 +11,8 @@ v1_status: "done 2026-12-12: 01, 02 and 03 merged and installed"
 Asked by the person 2026-12-11. Today stack/zsh is "zsh, with oh-my-zsh, powerlevel10k and
 aliases": its `install.sh` clones ohmyzsh with git. stack/bash has no framework.
 
-The first work run through chorus as it stands (01 the guard, 02 the harnesses): what goes wrong
-in the doing is the input to chorus's plans 03 and 04.
+The first work run under the guard (now agm's) as it stood: what went wrong in the doing was
+input to the agent layer's next plans.
 
 ## Decisions (with the person, 2026-12-11)
 

@@ -61,7 +61,7 @@ sandbox lands) or starts on the host first.
 3. Auto-starting agents does not wait for OpenShell; OpenShell stays a separate piece of work (anfs-g5i69).
 
 Correction (Claude, 2026-12-23): not a blind spot. units/chorus.md designed it on 2026-12-15:
-decision 12 (chorus wraps the harnesses, owns their hooks, instructions and status line, sees every
+decision 12 (`chorus` wraps the harnesses, owns their hooks, instructions and status line, sees every
 session; the drop-ins of units/harnesses.md), plan 03-harness-layer and 05-agent-tooling (the
 coordinator, the inbox and approvals), deferred to the end of the roadmap and not built. Since
 anfs-hgiui (2026-12-20) dispatch's capability is core: `anfs agent` (runs, rules, show, logs,
@@ -70,11 +70,11 @@ Mac dispatch is paused by hand since 2026-12-16 (`anfs agent resume` is the pers
 coordinator exists in part (the role, its lease, `wsm wait`, the hook naming the coordinator);
 starting it does not.
 Open for the person: harness management in core (this item, the person's ask today: an agents
-command in anfs, a catalog kind) superseding chorus's decision 12, or in chorus as designed; and
+command in anfs, a catalog kind) superseding `chorus`'s decision 12, or in `chorus` as designed; and
 whether it joins `anfs agent` (`anfs agent harness ls`, `anfs agent up <space>`) rather than a
 second tool named `agents`.
 Related: units/chorus.md (decisions 12, 16, 18; plans 03, 05), anfs-hgiui, anfs-604g
-(coordinator), anfs-81u2 (the base and the chorus stack: what is left).
+(coordinator), anfs-81u2 (the base and the `chorus` stack, now core's `bus` and `ui` stacks: what is left).
 
 **Decided:** (the person, 2026-12-23)
 1. Harness management is core: a new tool `agm` (the agent manager), superseding units/chorus.md's
@@ -270,8 +270,8 @@ Kernel 4acc49c and its follow-up (lib/agm/hooks.sh, `agm help hooks`), extension
   <space>` names each value's layer.
 - The machine default for `start` (cxm, anfs-rcld0) is `{read: [CONTEXT.md, {run: cxm show
   --json}], limit: 8k}`. A space that declares its own `start.read` replaces that list.
-- `wsm migrate` moves the old top-level `guard:` into `agents.hooks.before-edit.guard`, and `wsm
-  validate` warns about the old key. Chorus reads the old key, so the person runs `wsm migrate`
+- `wsm migrate` moves the old top-level `guard:` into `agents.hooks.before-edit.guard`, and
+  `wsm validate` warns about the old key. `chorus` read the old key, so the person ran `wsm migrate`
   after `agm sync` (the cutover).
 
 ### The runner's interface (for cxm and every other caller)

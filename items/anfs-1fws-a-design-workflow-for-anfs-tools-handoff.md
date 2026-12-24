@@ -125,7 +125,7 @@ layer is what makes the tools swappable: if Stitch closes, B becomes A or C with
 convenience; if the designer brings Figma, C runs with Figma's MCP in Penpot's place and the
 tokens, kit, attachments and checks stay.
 
-## What changes in chorus
+## What changes in dsm
 
 - **No new kind or state.** A design is a step of a plan, not a kind of work: the plan item gets
   the tag `design`, a `.mockups/` attachment, and `needs: person` while you choose. FORMAT.md
@@ -134,9 +134,9 @@ tokens, kit, attachments and checks stay.
   why). An optional lint warning: an attachment file over 1 MB.
 - **The ui shows mockups.** The item page lists an item's attachments; a `.mockups/` directory
   renders as a gallery, phone pictures first, the HTML in a sandboxed frame; Waiting on you shows
-  the gallery with the ask; you answer "B" there (anfs-xhlj's question 14, a `chorus reply` verb),
+  the gallery with the ask; you answer "B" there (anfs-xhlj's question 14, a `dsm reply` verb),
   or in chat until it exists.
-- **A small helper**, `chorus attach <id> <part> <files...>`, copies files into the attachment's
+- **A small helper**, `dsm attach <id> <part> <files...>`, copies files into the attachment's
   name, so an agent never invents the path.
 - **The unit `design`** (new) holds this work and, as it settles, a feature catalog.
 
@@ -165,7 +165,7 @@ tokens, kit, attachments and checks stay.
    share link until the ui shows them); build; the check; a retrospective in the item (time, what
    was thrown away, how close it came, which tool earned its place).
 2. **The handoff layer**: tokens as DTCG files and their build in core/ui; the `/design`
-   catalogue; the attachment and gallery in chorus (FORMAT.md, `chorus attach`, the ui); the
+   catalogue; the attachment and gallery in dsm (FORMAT.md, `dsm attach`, the ui); the
    ux-design and ruby-ui updates; Playwright baselines for the pages you sign off.
 3. **Designer-ready**: Penpot as a pcm container (on the host you choose), the ruby_ui kit in
    Penpot built through MCP from `/design`, tokens imported (2.21's DTCG import), one page designed

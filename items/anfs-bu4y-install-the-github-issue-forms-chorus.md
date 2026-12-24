@@ -11,4 +11,4 @@ generated: {by: claude-code, at: "2026-12-15T19:36:47+08:00"}
 
 # Install the GitHub issue forms (dsm format github) into the governed repos
 
-`chorus format github --out <repo>/.github/ISSUE_TEMPLATE` writes the forms: bug, idea or task, plan, and config.yml. Run it in each repo that takes issues (core, stack, events). Commit the forms on a branch of that repo. Run it again when the units change.
+`dsm format github --out <repo>/.github/ISSUE_TEMPLATE` writes the forms: bug, idea or task, plan, and config.yml. Run it in each repo that takes issues (core, stack, events). Commit the forms on a branch of that repo. Run it again when the units change.

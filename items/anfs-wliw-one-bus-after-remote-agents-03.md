@@ -23,7 +23,7 @@ created: 2026-12-15
   the v0.5.0 tag.
   - anfsd's 06c notifier then needs the same foreign-host guard as dispatch and the sink
     (`Event.Foreign(cfg.Host)`), or a hub notifies of a leaf's events twice: once through
-    chorus-notify and once through anfsd.
+    `chorus-notify` and once through anfsd.
 - The leaf's `deny_imports`/`deny_exports: ["anfs.>"]` are defensive only: the embedded test
   passed without them. nats-server takes no per-user `permissions` on a leafnode user, so a
   leaf's credentials give it the hub's account. A separate account per leaf, with exports of

@@ -25,21 +25,21 @@ infrastructure automation and accepts the account gate). Ideas, most valuable fi
 
 1. **Find where agents go around our tools:** read Claude Code/Codex transcripts (no hooks) and
    label each tool call as anfs's, a bypass, or neutral; mine repeated chores. A `sessions` fact
-   for `chorus report`: measures "use anfs's tools first" and turns bypasses into items.
+   for `rsm facts`: measures "use anfs's tools first" and turns bypasses into items.
 2. **Approvals that carry an answer:** an inbox item waits for a typed value (one of the options
    the agent offered, schema-checked, with a deadline), and the redispatch branches on it
    (anfsd's inbox, `go/internal/land`), instead of a free-text `--note`.
 3. **Gated state transitions:** declared transitions, refused from the wrong state, recorded; e.g.
-   a plan can't go `ready` with open critical findings in its review (FORMAT.md 2.3, `chorus lint`;
+   a plan can't go `ready` with open critical findings in its review (FORMAT.md 2.3, `dsm lint`;
    anfsd `land:` preconditions).
-4. **`verified` tied to a commit:** `verified[]` gets a `commit`, so `chorus report` flags a doc
+4. **`verified` tied to a commit:** `verified[]` gets a `commit`, so rsm's report flags a doc
    whose governed code changed since (FORMAT.md 2.1).
 5. **Review checklists as files, checks as a workflow:** each check in a fresh worktree at the
-   commit, an agent review one step, the results an attestation (chorus skill references; anfsd
+   commit, an agent review one step, the results an attestation (agm skill references; anfsd
    `verify:`); plus evals of whether skills trigger (psm).
 6. **Clean text before a terminal or an agent:** strip ANSI, control, bidi and zero-width
    characters from other hosts' text (report titles) before notifications and the prompt hook
-   (anfsd notify, inbox `summary.json`, chorus-notify). Matters now that the bus spans hosts.
+   (anfsd notify, inbox `summary.json`). Matters now that the bus spans hosts.
 7. **Scrub secrets from saved output:** anfsd keeps secrets out of a run's environment but
    doesn't redact run output or report bodies after the fact.
 8. **Host labels and fan-out** for dispatch (`dispatch:` with a host/label selector, or once on

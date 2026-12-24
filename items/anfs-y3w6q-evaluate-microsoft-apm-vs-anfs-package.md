@@ -46,10 +46,10 @@ off `apm` (anfs-vlxf0); `target`, `profile`, `runtime` and `policy` mean other t
 | Skills install | git, marketplaces, registries; copies into each harness folder | psm: source skills linked live, npx copies (catalog, anfs-6jk9) | small | lift (hashes, scan) | our live-link model is better for our own sources |
 | Lockfile | `apm.lock.yaml`: commit, per-file sha256, deployed files, `--frozen` | psm record (ref, npx `version` unverified, anfs-zfmk); sources follow a branch or `ref:` | medium | lift | a space's outside skills are unpinned and unverified |
 | Resolve and pin | `owner/repo#ref`, semver ranges over tags; registries (experimental), Artifactory proxy | `anfs src` `ref:` (tag or branch); `pins.sh` for binaries | small | lift the semver-over-tags rule; watch registries | registries are behind a flag in 1.0.0 |
-| Per-harness writes | targets matrix: folders and conventions per primitive per harness | `meta.skills.{user,project}` in stack's harness packages (harnesses, chorus) | medium | lift the shape, not the code | it is what stack's adapters need to declare |
+| Per-harness writes | targets matrix: folders and conventions per primitive per harness | `meta.skills.{user,project}` in stack's harness packages (harnesses, agm) | medium | lift the shape, not the code | it is what stack's adapters need to declare |
 | Instructions compile | `apm compile`: AGENTS.md, CLAUDE.md importing `@AGENTS.md` | harnesses drop-ins (claude.d), anfs-q3tl | small | lift | the same answer anfs-q3tl reached |
 | MCP servers | `dependencies.mcp`, written per harness | none | medium | watch | no anfs item asks for it yet |
-| Hooks | merged into each harness's settings, matchers translated | stack/claude merges settings.d (harnesses) | small | ignore | chorus owns it; ours is per harness by design |
+| Hooks | merged into each harness's settings, matchers translated | stack/claude merges settings.d (harnesses) | small | ignore | agm owns it; ours is per harness by design |
 | Drift and audit | `apm audit`, hidden-Unicode scan, org policy file | none for skills | medium | lift scan and drift; watch policy | a copy edited or poisoned goes unseen |
 | Personal scope | `install -g`, `profile` (pilot, skills only) | psm user scope, stacks' `skills:` | none | ignore | ours is broader |
 | Publishing | git repo, `apm pack`, marketplace.json, `apm publish` | sources are git repos | none | integrate (document) | `apm install anfs-io/stack --skill x` should work as is |
@@ -64,7 +64,7 @@ off `apm` (anfs-vlxf0); `target`, `profile`, `runtime` and `policy` mean other t
 3. **A hidden-Unicode scan** of every outside skill before it is linked or copied: their 36
    ranges, a block on critical ones (catalog, psm and wsm).
 4. **The per-harness matrix as `meta:` data** in stack's harness packages: folders for
-   instructions, commands, agents, hooks, MCP beside `meta.skills` (harnesses/chorus; core
+   instructions, commands, agents, hooks, MCP beside `meta.skills` (harnesses/agm; core
    defines the keys, stack fills them, the layering rule holds).
 5. **Semver ranges over a source's tags** for `anfs src` `ref:` (`^0.50`), resolved once and
    recorded (catalog; anfs-lje1i's stable channel).
@@ -98,7 +98,7 @@ anfs source's skill works unchanged (from their docs, not tried).
 4. **Lift the hidden-Unicode scan (idea 3)?** Recommendation: yes, a task in catalog for psm and
    wsm, blocking on critical findings.
 5. **Declare each harness's folders as `meta:` data (idea 4)?** Recommendation: yes, through
-   chorus's drop-in plan (harnesses); use APM's targets matrix as the reference for the facts,
+   the drop-in plan (harnesses); use APM's targets matrix as the reference for the facts,
    ideas only, no code (their docs are CC-BY-4.0, the code Apache-2.0: either would allow it).
 6. **MCP servers**: anfs installs none today. Options: a drop-in kind in the harness contract;
    leave it to APM or the harnesses; not now. Recommendation: not now; watch.

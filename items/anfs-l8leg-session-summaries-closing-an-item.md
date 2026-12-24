@@ -18,8 +18,8 @@ conclusions and the options turned down.
 1. A typed attachment `items/<id>.session.md` (or `--attach findings` with a section shape,
    decide which): decisions taken and why, options rejected and why, open threads, the sessions
    and commits it came from.
-2. chorus asks for it when an item goes `done` (`chorus set <id> done` refuses without one unless
-   `--no-summary`, or warns: decide), whichever harness is running; the chorus brief and skill say
-   so.
+2. dsm asks for it when an item goes `done` (`dsm state <id> done` refuses without one unless
+   `--no-summary`, or warns: decide), whichever harness is running; agm's session start and the dsm
+   skill say so.
 3. Optionally, a pointer to an archived transcript in the store when a harness can export one.
 4. lint: a done plan without one is a warning.

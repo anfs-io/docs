@@ -33,7 +33,7 @@ from the command's declarations, with `--check`'s state as where the walk starts
 
 ## Open questions
 
-1. The ui runs only once the chorus stack is up (the base `core/system` runs no ui): is the wizard
+1. The ui runs only once the `ui` stack is up (the base `core/system` runs no ui): is the wizard
    for a machine already scaled up, or does install bring the ui up first to onboard in it?
 2. Onboarding asks for secrets (a password manager, keys): does the ui ever take one, or does that
    step hand back to a terminal?

@@ -20,10 +20,10 @@ item is static. Decided for now: questions are asked and answered in the chat (t
 records `**Decided:**` lines); the ui grows this when the use case pops up.
 
 What it would take, when it does:
-- **Questions as structure**, not prose: a `## Questions` section chorus parses (number, text,
+- **Questions as structure**, not prose: a `## Questions` section dsm parses (number, text,
   options, the recommendation), each showing its answer inline once decided.
 - **Answering in the ui**: pick an option or write one, the ui writes the `**Decided:**` line (a
-  chorus write verb, `chorus decide <id> <n> <answer>`, through the toolkit API's write grant;
+  dsm write verb, `dsm decide <id> <n> <answer>`, through the toolkit API's write grant;
   anfs-4ojg decides whether the phone may), and `needs: person` clears when none is open.
 - **Mockups in the item page**: anfs-1fws's `.mockups/` attachment shown as a gallery (its phase 2),
   the first concrete case.

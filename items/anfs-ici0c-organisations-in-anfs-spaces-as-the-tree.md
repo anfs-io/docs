@@ -29,11 +29,11 @@ lgat/          the business (vision, founding documents)
 - **A docs store is a repository with an id.** A file at its root carries a stable id, generated
   once (as space.yml's `id`), so stores survive moves and renames and never clash by name. The
   SQLite index (anfs-adru2) is named by that id. Repository identity is core's (wsm), not
-  chorus's; chorus and every other tool read it.
+  dsm's; dsm and every other tool read it.
 - **A space has zero, one or several stores.** A store governs code repos of its space; each code
   repo has exactly one governing store. Start simple: one store at the root that every
   department reads.
-- **No chorus "project".** It was a second name for (space, docs store); chorus reads spaces and
+- **No `chorus` "project".** It was a second name for (space, docs store); dsm reads spaces and
   stores through wsm.
 
 ## Information flows vertically
@@ -119,7 +119,7 @@ app) know it exists, or know to ask?
 
 ## References across stores
 
-Today chorus resolves a bare id (`anfs-7k3q`) within its own store only; the prefix keeps stores
+Today dsm resolves a bare id (`anfs-7k3q`) within its own store only; the prefix keeps stores
 apart by convention, and cross-store links are plain Markdown paths. With several stores in an
 organisation, a reference needs both parts, as a foreign key across databases:
 

@@ -29,7 +29,7 @@ shipped, internally). Development mode until then.
   module; the largest hole.
 - Protection exists only at a boundary the caller cannot go around: another process, its own
   identity, the call crossing it. The pieces exist: the RPC listener (tokens, `--grant`), anfsd's
-  approvals and inbox, the policy design, the sandbox (which paused chorus), the per-organisation
+  approvals and inbox, the policy design, the sandbox (which paused `chorus`), the per-organisation
   isolation (anfs-2a522).
 
 ## The shape proposed

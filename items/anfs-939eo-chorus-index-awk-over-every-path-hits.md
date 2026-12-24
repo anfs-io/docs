@@ -22,7 +22,7 @@ FTS5 bodies (`_idx_bodies`) are not affected.
 - [ ] Feed the paths in batches (`xargs -0`, or awk reading a file list), for both, and fail the
       build rather than go on when one fails; a spec over more paths than one call takes.
 
-Fixed in chorus 0.32.0 (stack@814fcc2, with anfs-k5trr): both awks read their paths through `xargs
+Fixed in `chorus` 0.32.0 (stack@814fcc2, with anfs-k5trr): both awks read their paths through `xargs
 -0`, and the items' bodies failing stops the build (its script exits). At x100 (86.5k files) the
 links table has 250,802 rows (0.31.1: 400) and every item's tasks are read. Left: the spec over
 more paths than one call takes (a bats store of 8k+ files is slow; `bin/bench-search --scales 100`

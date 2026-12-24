@@ -128,7 +128,7 @@ Proposed (my choices, for the person):
    SETTING, SNAPSHOT, RANK.
 3. STATE is allowed in any list whose record says `state` (dsm's, remotefs's); the check no longer
    ties it to dsm's paths.
-4. LEVEL (dvm, hrm, wsm validate) and SEVERITY (dsm, chorus lint) are one thing in two words, and
+4. LEVEL (dvm, hrm, wsm validate) and SEVERITY (dsm lint) are one thing in two words, and
    lint lists start with FILE, RECORD or SPACE: one word and one first column for every lint,
    keys moving with them, is a later change.
 5. Lists whose first word is a kind but whose row is not one (hrm `seats`, wsm `role list` and

@@ -9,7 +9,7 @@ created: 2026-12-23
 generated: {by: claude-code, at: "2026-12-23T21:26:38+08:00"}
 ---
 
-# Release gate: unbacked claims, and the leftovers of chorus
+# Release gate: unbacked claims, and the leftovers of `chorus`
 
 Found by the 0.51.0 release's gate (`vrm gate anfs`, 2026-12-23), which stopped on four blocking
 `claim` findings. The person chose to waive the gate once for 0.51.0 (`gate.waits: none` for that
@@ -76,22 +76,23 @@ The gate stays as it is; for a heavy development spell it is overridden with a y
 on blocking findings asks to go on (a terminal; `-y` without one), and the release's record
 says it was overridden and which findings, instead of editing `gate.waits` in release.yml.
 
-## The leftovers of chorus
+## The leftovers of `chorus`
 
-chorus's work has moved (records to dsm, the guard and skips to agm in anfs-1cmao, reports and the
-reconcile to rsm, dispatch and notify to anfsd, commit checks to core's git hooks), but chorus is
+`chorus`'s work has moved (records to dsm, the guard and skips to agm in anfs-1cmao, reports and the
+reconcile to rsm, dispatch and notify to anfsd, commit checks to core's git hooks), but `chorus` was
 still installed and running (inventory of 2026-12-23):
 
 - The package anfs/chorus 0.37.4 in extensions (layer marked in anfs-k61py), installed on this
   Mac; extensions' stack `chorus`.
 - Its hooks in `~/.claude/settings.json` (`~/.local/lib/chorus/claude/hook`, twice), and its
-  brief at every session's start ("chorus: this is anfs ... which chorus manages", "Only the person
-  runs chorus skip", where the skip is `agm skip` now); the opencode and pi adapters.
+  brief at every session's start ("chorus: this is anfs ... which chorus manages",
+  "Only the person runs chorus skip", where the skip is `agm skip` now); the opencode and pi
+  adapters.
 - Its commands: `check`, `brief`, `skip`, `hook`, `store`, `lint`, and about twenty records verbs
   that pass through to dsm "for a while".
 - Its skills, `chorus` and `chorus-hello`, installed and loaded by agents.
-- `~/.config/chorus` (chorus.env, chorus.local.env, hubs.d, repos.d; several of them dangling links
-  from the old `~/.local/share/ppm` sources).
+- `~/.config/chorus` (`chorus.env`, `chorus.local.env`, hubs.d, repos.d; several of them dangling
+  links from the old `~/.local/share/ppm` sources).
 - The text that names it: 29 files in kernel, 48 in extensions, 5 in anfs/anfs, 30 in this store,
   among them the spaces' AGENTS.md ("the `chorus` skill", "chorus guards both").
 - Its items still open: anfs-hgiui (draft) and anfs-1cmao (draft, active).
@@ -103,9 +104,9 @@ The cleanup:
 2. `ppm remove anfs/chorus` undoes everything the package did (kernel AGENTS.md "Every change to
    the machine is shown and reversible"): its hooks out of each harness's settings, its links,
    `~/.config/chorus` restored as it was before; the stack `chorus` removed.
-3. The skills: what the chorus skill still teaches moves into the dsm and agm skills; both chorus
+3. The skills: what the `chorus` skill still teaches moves into the dsm and agm skills; both `chorus`
    skills retired (`psm` removes them).
-4. The text: every mention that describes chorus as current is rewritten to its owner; history
+4. The text: every mention that describes `chorus` as current is rewritten to its owner; history
    (logs, decisions, old items) stays as written.
 5. anfs-hgiui and anfs-1cmao closed (done or dropped) with a pointer here.
 
@@ -228,11 +229,11 @@ The cleanup:
   freeze.bats, vrm.bats and bump.bats 26/26. `ppm validate`: 73 ok, 27 warn, no fail. `ppm
   upgrade -y` on this Mac re-stowed dsm and vrm (0.51.0); `ppm check` 240 ok; `anfs bus status`
   ok but `post-merge core`, failed at 066a667 (2026-12-15), an old run.
-- The chorus cleanup built (claude-code, 2026-12-24), branches `ov2uo-chorus`, not merged: kernel
+- The `chorus` cleanup built (claude-code, 2026-12-24), branches `ov2uo-chorus`, not merged: kernel
   e6c08291 (worktree `~/work/ov2uo-chorus-kernel`), extensions e27f6f6
   (`~/work/ov2uo-chorus-extensions`), anfs/anfs 0c837d8 (`~/work/ov2uo-chorus-anfs`), this store
   ddeae10 (`~/work/ov2uo-chorus-docs`: the text, and anfs-hgiui done).
-  - What still ran through chorus on this Mac (chorus 0.37.4, by manual and stack:anfs/chorus):
+  - What still ran through `chorus` on this Mac (`chorus` 0.37.4, by manual and stack:anfs/chorus):
     `~/.claude/settings.json`'s SessionStart and PreToolUse handlers running
     `~/.local/lib/chorus/claude/hook`: session-start wrote CHORUS_AGENT, DSM_AGENT, DSM_SESSION
     into CLAUDE_ENV_FILE and printed `chorus brief`; pre-edit ran `chorus check` and was the only
@@ -254,7 +255,7 @@ The cleanup:
     `chorus skip`: `agm skip`. The records verbs, lint, store: dsm's (chorus 1.0.0 has no tool).
     The skills: agm's and dsm's hold what the chorus skill taught (checked line by line); chorus
     and chorus-hello deleted, the coordinator loads agm's. The stack: core's agents and ui.
-  - chorus 1.0.0 (from 1d244ad on chorus-1.0, rebased and reworked): install.sh only. Its
+  - `chorus` 1.0.0 (from 1d244ad on chorus-1.0, rebased and reworked): install.sh only. Its
     pre_remove refuses (`-f`: anyway, said) until agm guards in chorus's place: agm installed,
     `agm check` with no user-scope hooks row missing, outdated or failed and no guard row missing
     or invalid, and no installed space (`wsm ls --all --json`'s files) with a top-level `guard:`.
@@ -284,7 +285,7 @@ The cleanup:
     standards, units ui and setup; units chorus and workflow open with a superseded note). History
     (decisions, logs, notes, reports, release notes, FORMAT.md's changelog) as written; tests'
     sample data naming chorus, layering.sh's STACK_TOOLS and CHORUS.md's community kept.
-  - Claude's choice, not confirmed by the person: chorus 1.0.0 is removed directly (its remove
+  - Claude's choice, not confirmed by the person: `chorus` 1.0.0 is removed directly (its remove
     does everything; no upgrade step needed). Its state directory is kept (history), its cache
     deleted. The brief's guard part is `agm guard show` in agm's shipped start hook, for every
     space (0.5 s here; "Level: none" where no guard is stated). The chorus and workflow units keep
@@ -334,10 +335,10 @@ The cleanup:
 - **Decided:** (the person, 2026-12-24) "chorus is eliminated from the vocabulary going forward."
   Its jobs moved long ago (records to dsm; the guard, skips and hooks to agm; reports to rsm;
   dispatch and notify to anfsd). The go for this round: merge ov2uo-chorus, run the live runbook
-  on this Mac, delete the package and its code, clear the docs store (CHORUS.md, the glossary's
-  chorus section, the unit and its open items) and sweep every current mention, merging kernel's
+  on this Mac, delete the package and its code, clear the docs store (`CHORUS.md`, the glossary's
+  `chorus` section, the unit and its open items) and sweep every current mention, merging kernel's
   and extensions' `no-chorus` branches.
-- chorus eliminated (claude-code, 2026-12-24). Each step checked before the next; after every
+- `chorus` eliminated (claude-code, 2026-12-24). Each step checked before the next; after every
   live step `agm guard check README.md` in ~/spaces/anfs/kernel exited 1 (block) and in a branch
   worktree 0.
   - Merged: extensions ov2uo-chorus rebased on main (one conflict, packages/chorus/README.md,
@@ -376,7 +377,7 @@ The cleanup:
     fail on main too); merged `--ff-only`. anfs/anfs 61f0841 (dev's lifecycle test),
     rjayroach/anfs 9faf993 (agents-conf AGENTS.md: "a space agm guards"). rws-io/.anfs already
     said "guarded by agm" (48917d8).
-  - This store: CHORUS.md deleted (four old items link its last version, 40ccd23); the
+  - This store: `CHORUS.md` deleted (four old items link its last version, 40ccd23); the
     glossary's chorus section removed: section, guest section, voice, sitting, section leader,
     lead and crew were chorus's only (nothing in agm, dsm, wsm, anfsd or the ui uses them so;
     "voice", "lead", "section" appear only as plain English), none moved; agm and dsm added, chorus

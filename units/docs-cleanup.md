@@ -8,8 +8,7 @@ v1_status: "decided 2026-12-11 with the person; scope below, plans to write; aft
 
 # docs-cleanup
 
-Asked by the person 2026-12-11, after shell-frameworks. Run through chorus, as its second managed
-unit. The review (`dev-process/README.md`, Thread 1) found the state this starts from.
+Asked by the person 2026-12-11, after shell-frameworks. The review (`dev-process/README.md`, Thread 1) found the state this starts from.
 
 ## What is known to be wrong
 
@@ -19,7 +18,7 @@ unit. The review (`dev-process/README.md`, Thread 1) found the state this starts
 - **Unit statuses are prose** and several read `pending` for merged work (`machine-images`, `cli`,
   `dev-source`, `linker` in part).
 - **`ROADMAP.md` is 28 KB** of prose with ticks, a units table and rules for agents that predate
-  chorus; `ROADMAP-apps.md` beside it.
+  format 2; `ROADMAP-apps.md` beside it.
 - **`BACKLOG.md` is 36 KB**: ideas and the bug reports `anfs report` files there, mixed.
 - **Old names** (pre-merge sources, `pvm`, `psm-foundation`, `factory-*`): finished units left as
   written, unfinished ones updated; which are which is not marked.
@@ -30,15 +29,14 @@ unit. The review (`dev-process/README.md`, Thread 1) found the state this starts
 
 ## Decisions
 
-1. The shape follows from chorus's default format (`units/chorus.md` decision 3), as far as
-   chorus 03 and 04 have settled it by then.
+1. The shape follows from the docs store's format (dsm's FORMAT.md).
 2. **The big idea is stated last** (with the person, 2026-12-12). It is the final plan, after the
    code, the tests and the docs have been streamlined and refactored, so it describes what is
    there and not what was meant. The draft below is the starting text.
 
 ## Draft: what anfs is (2026-12-12, to be finalized by the last plan)
 
-It came out of the chorus work: anfs wraps agents and projects, and provides services. As written
+It came out of the review of the docs format (`dev-process/README.md`, Thread 1): anfs wraps agents and projects, and provides services. As written
 with the person:
 
 > anfs manages a host's whole development environment: its tools and dotfiles, its services
@@ -72,6 +70,7 @@ To write after shell-frameworks. The last plan is always "what anfs is" (decisio
 - [anfs-6uzof](../items/anfs-6uzof-core-docs-user-documentation-in-core.md) plan, ready: core/docs: consumers' docs in core, always current; architecture, concepts, guides, reference
 - [anfs-6j6jt](../items/anfs-6j6jt-core-docs-a-skill-for-consumer-docs-then.md) plan, draft: core/docs: a skill for consumer docs, then an audit that documents organisations, spaces, policy
 - [anfs-9s6kb](../items/anfs-9s6kb-eval-starlight-astro-for-core-docs.md) idea, draft: Eval: Starlight (Astro) for core/docs, published at docs.anfs.io and served in the ui under /help
+- [anfs-yf77n](../items/anfs-yf77n-retire-chorus-from-the-live-documents.md) task, draft: Retire chorus from the live documents
 - [anfs-2l8z9](../items/anfs-2l8z9-how-the-parts-talk-one-word-per-channel.md) plan, done: How the parts talk: one word per channel, noun-then-verb code names, a page in core/docs
 - [anfs-jtecu](../items/anfs-jtecu-rename-the-builders-audience-to.md) task, done: Rename the builders audience to developers
 <!-- /dsm:items -->

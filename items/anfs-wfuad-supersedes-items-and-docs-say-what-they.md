@@ -15,9 +15,9 @@ An agent reading a 2027 decision and its 2029 reversal must know which stands. T
 links them.
 
 1. Item front matter `supersedes: [ids]`; `superseded_by` is derived (not hand-written) so the
-   two ends never disagree. A superseded item reads as such in `chorus show` and `chorus list`
+   two ends never disagree. A superseded item reads as such in `dsm show` and `dsm list`
    (a marker, and filtered out by default with `--all` to show them).
 2. Docs pages (core/docs, anfs-dev docs) take the same `supersedes:` in their front matter.
-3. chorus lint: an unknown id, a cycle, a superseded item still `ready`.
+3. dsm lint: an unknown id, a cycle, a superseded item still `ready`.
 4. The ui: the show page names both ends as links; lists have a facet for it.
-5. The chorus skill says when to use it (a decision replaced, not a fix to the same item).
+5. The dsm skill says when to use it (a decision replaced, not a fix to the same item).

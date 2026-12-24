@@ -27,7 +27,7 @@ flowchart TB
   anfs["anfs: dsm, wsm, anfsd and the bus,<br/>agm with herdr, psm, cxm, rsm"]
   fleet["fleet: fleet nodes, .fleet repos,<br/>joining, federation"]
   common["common extensions: pcm, pmm, pim and blueprints,<br/>telemetry, the ui gem, nvim, tmux, mise"]
-  anfsx["anfs extensions: harnesses, agents,<br/>chorus, the anfs ui"]
+  anfsx["anfs extensions: harnesses, agents,<br/>the anfs ui"]
   fleetx["fleet extensions: cim, ctm, tsm, fnox,<br/>1Password, Ansible, the fleet ui"]
   person["a person's own extensions<br/>(their config, under their own account)"]
   anfs --> core
@@ -52,7 +52,7 @@ in.
 | core | the shared libraries, ppm (packages: needed to get anything going), stm (stacks: both layers above add resources that combine into stacks), the master tool's library and its contract (the kinds register, the generated help, handing commands to tools, setup), the RPC | everyone |
 | anfs | what agents need: dsm (the docs store), wsm (organisations and spaces), anfsd with nats and the events, agm with herdr (sessions, hooks, messaging), psm (skills, endemic to agents), cxm (contexts), rsm (reports) | a person running agents, on a laptop or a server |
 | common extensions | on core only, for either layer: pcm and podman, pmm and qemu, pim and its blueprints, telemetry (GlitchTip, Grafana), the shared ui gem, generic nvim, tmux and mise with plain defaults | whoever wants them |
-| anfs extensions | on an anfs tool: the harnesses (claude, opencode, pi), agent definitions, chorus, the anfs ui | whoever wants them |
+| anfs extensions | on an anfs tool: the harnesses (claude, opencode, pi), agent definitions, the anfs ui | whoever wants them |
 | fleet | the fleet tool: a fleet's nodes and its `.fleet` repo, joining a node, federation between fleets | an owner of machines |
 | fleet extensions | on the fleet tool: cim (Proxmox clusters), ctm, tsm (Tailscale), fnox, 1Password, Ansible, the fleet's ui | an owner, for their nodes |
 | a person's own extensions | their config over the common packages, in their own repo (the person's: under his GitHub user) | that person |

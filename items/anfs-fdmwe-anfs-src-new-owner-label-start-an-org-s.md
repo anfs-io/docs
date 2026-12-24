@@ -57,8 +57,8 @@ Proposed by Claude (the person agreed with the shape; the layering below is Clau
    ppm's `package.installed` uses.
 2. Each tool reacts with its own part: wsm creates the organisation's root space; dsm creates its docs
    store (a `docs` repo, `.anfs/store.yml`, its id, a first unit), named as the space's docs store
-   (anfs-vib02 folds in here). A docs store is dsm's and exists without chorus.
-3. chorus, when installed (extensions), reacts too: it puts the new space under its governance, from
+   (anfs-vib02 folds in here). A docs store is dsm's and exists without agm.
+3. agm reacts too: it puts the new space under its guard, from
    what wsm and dsm made. It orchestrates agents' work; it does not own the store. Kernel names
    neither.
 4. One summary of what was made, ending with what cannot be done yet: creating the GitHub repos
@@ -74,5 +74,5 @@ created, the standard (the person, 2026-12-22).
 The person's test, 2026-12-22: throwaway organisations made from the ui, to test the workflow: a new
 organisation, its docs, a pretend app, and how it flows. So the reverse is needed too:
 `anfs organization remove <name> --purge` announces `organization.removed`, and each tool undoes its
-part (dsm the store, wsm the space, chorus its governance), deleting local checkouts only with
+part (dsm the store, wsm the space, agm its guard), deleting local checkouts only with
 `--purge` and after showing what goes; the GitHub repos stay the person's to delete.

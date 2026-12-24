@@ -10,20 +10,20 @@ generated: {by: claude-code, at: "2026-12-21T05:29:35+08:00"}
 ---
 # rsm: reports as source resources, the reconcile process, scores and a judge, in core
 
-The person and Claude, 2026-12-20 to 21. Reports leave chorus for a new core tool, **rsm** (report
-suite manager), beside dsm. This plan absorbs anfs-2h75h (reports by space, the process, scores),
-anfs-xhvlj (release notes and docs drift) and anfs-koj0a (the judge); their decisions stand and
-are not repeated here. The resource standard rsm follows is anfs-tq2dn.
+The person and Claude, 2026-12-20 to 21. Reports move from `chorus report` to a new core tool,
+**rsm** (report suite manager), beside dsm. This plan absorbs anfs-2h75h (reports by space, the
+process, scores), anfs-xhvlj (release notes and docs drift) and anfs-koj0a (the judge); their
+decisions stand and are not repeated here. The resource standard rsm follows is anfs-tq2dn.
 
 ## The boundary
 
 **Decided:** (the person, 2026-12-21)
 
-- chorus acts before and during the work (guard, brief, skip, harness hooks); dsm holds the record;
-  rsm accounts for what happened afterwards. Reports move out of chorus.
+- agm acts before and during the work (guard, brief, skip, harness hooks); dsm holds the record;
+  rsm accounts for what happened afterwards.
 - rsm is core. It depends on core only: dsm's formats and conventions (the store, the
   `Dsm-Item:` trailer, the store tree), git, and bus events (the core event spec). It never reads
-  chorus. A fact a workflow wants reported, the workflow publishes as a dsm record or an event.
+  agm. A fact a workflow wants reported, the workflow publishes as a dsm record or an event.
 - rsm knows nothing of wsm's layout. It asks dsm for a space's subspaces and their reports
   (`depends: [dsm]`); dsm finds the stores from `space.yml`, as it already does.
 
@@ -38,8 +38,8 @@ are not repeated here. The resource standard rsm follows is anfs-tq2dn.
    role. Expected: `weekly-summary`, `rollup` (a parent space's report over its subspaces'
    reports), `release-notes`, `digest` (for an agent starting work, from anfs-2h75h).
 3. Opinionated or domain resources (a finance report with cash runway) come from other sources:
-   stack's `reports/`, a library repo, a space's own source. chorus distributes none; it may ship
-   a workflow report (the guard report) that reads only what chorus publishes.
+   stack's `reports/`, a library repo, a space's own source. agm distributes none; it may ship
+   a workflow report (the guard report) that reads only what agm publishes.
 4. Same name in several sources: source priority decides. `from: <name>` extends a resource
    without forking it (pmm's convention). Small differences (schedule, audience, subspaces, extra
    sections) are parameters of the `reports:` entry, with no resource.
@@ -80,7 +80,7 @@ are not repeated here. The resource standard rsm follows is anfs-tq2dn.
   front matter for agents, the body for people). The reports form the same tree as the spaces
   because each is filed where it was made.
 - The window starts where the last report ended (its front matter records the end).
-- Schedules run from anfsd's rules (core), not chorus's timer.
+- Schedules run from anfsd's rules (core).
 
 ## What a report does (anfs-2h75h)
 
@@ -96,23 +96,23 @@ A core judge contract: rsm runs whatever command a setting names, with the repor
 the rubric; stack ships the adapters (an LLM judge, Jev). Core names no model, provider or
 harness. Scores under `judged:` with the judge, model version and rubric version.
 
-## From chorus
+## From `chorus`
 
-chorus's `report` verbs, `chorus timer`, `chorus.yml`'s `report:` and the formats in
+The `chorus` package's `report` verbs, `chorus timer`, `chorus.yml`'s `report:` and the formats in
 `~/.local/lib/chorus/report/` move to rsm. The hard-coded kinds go: tech and summary become
 generic resources, direction (written for the CEO against DELIVERABLE.md) becomes a role-free
 resource or an opinionated one outside core. **Decided:** (the person, 2026-12-21) a clean cut, no
 aliases: `chorus report` and `chorus timer` go when rsm lands (no timer is installed on the dev
-Mac and nothing outside chorus calls them). The docs that name them move to rsm: core's
-`docs/guides/chorus.md` (its reports half; its chorus half arguably belongs in stack's docs), dsm's
-FORMAT.md, the chorus skill. cnfs and the other hosts: their migration items say if they use it.
+Mac and nothing outside `chorus` calls them). The docs that name them move to rsm: core's
+`docs/guides/chorus.md` (its reports half), dsm's FORMAT.md, the `chorus` skill. cnfs and the other
+hosts: their migration items say if they use it.
 
 ## Slices
 
 1. rsm 0.1: the `reports/` resource type in core, `space.yml`'s `reports:`, the facts (ported
-   from chorus's, with the repos from the space), writing to the store with the front matter, the
-   counted scores, `rollup` through dsm; chorus's report verbs removed. Needs anfs-tq2dn's
-   engine for slice 2, not for this one.
+   from `chorus report`'s, with the repos from the space), writing to the store with the front
+   matter, the counted scores, `rollup` through dsm; the `chorus report` verbs removed. Needs
+   anfs-tq2dn's engine for slice 2, not for this one.
 2. `from:`, `rsm add` by address, the rsm skill.
 3. Schedules through anfsd's rules; the release-notes resource (the release plan's step 7,
    anfs-lje1i).
@@ -143,10 +143,10 @@ core e7650d6, stack 29e7948.
   its front matter. The window chains from `window.to` (the time and each repo's commit). `rollup`
   reads the subspaces' reports' front matter and bodies.
 - dsm's `[lint: field]` leaves a report's keys alone (FORMAT.md 2.9.2).
-- chorus: `report`, `timer`, their library, settings and tests are gone; both commands exit 64 and
+- `chorus`: `report`, `timer`, their library, settings and tests are gone; both commands exit 64 and
   point at rsm. `report.repos` is a `chorus lint` warning. post_install and post_remove remove the
   old timer and the `CHORUS_REPORT_*` settings. The skill, README and FORMAT.md say reports are rsm's;
-  core's chorus guide lost its reports half to a new guide, docs/guides/reports.md.
+  core's `chorus` guide lost its reports half to a new guide, docs/guides/reports.md.
 
 ### Proposals made while building it (the person's to confirm)
 
@@ -166,12 +166,12 @@ core e7650d6, stack 29e7948.
 
 ### Open points
 
-1. Nothing sets `RSM_NARRATIVE` yet: chorus's old default (a headless agent) is gone with it, so
-   reports have only the counted sections until a stack package provides a narrative command.
-2. anfs-dev's docs `chorus.yml` still has `report.repos: [cnfs, anfs-dev/events]` (now a chorus
-   lint warning). rsm reads only the space's repos and `stores.also`, so those two would need to be
-   in `stores.also` (which also counts their commits for items) or an entry would need a way to add
-   repos. Which one is the person's call.
+1. Nothing sets `RSM_NARRATIVE` yet: `chorus report`'s old default (a headless agent) is gone with
+   it, so reports have only the counted sections until a stack package provides a narrative command.
+2. anfs-dev's docs `chorus.yml` had `report.repos: [cnfs, anfs-dev/events]` (a `chorus lint`
+   warning); its `.anfs/store.yml` has none. rsm reads only the space's repos and `stores.also`, so
+   those two would need to be in `stores.also` (which also counts their commits for items) or an
+   entry would need a way to add repos. Which one is the person's call.
 3. anfs-dev's `space.yml` has no `reports:` entries yet.
 4. Audience is the owner for every report until hrm's seats are read (slice 2).
 5. `rsm list` and `show` resolve with resolve.sh directly, not through lib/anfs/definition.sh, which

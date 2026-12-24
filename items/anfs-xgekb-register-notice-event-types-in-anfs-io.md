@@ -10,7 +10,7 @@ generated: {by: claude-code, at: "2026-12-19T19:36:28+08:00"}
 ---
 
 # Register notice.* event types in anfs-io/events' type registry
-chorus 0.29.0 (anfs-zil8n) publishes `notice.published`, `notice.responded`, `notice.final` and
+dsm (since `chorus` 0.29.0, anfs-zil8n) publishes `notice.published`, `notice.responded`, `notice.final` and
 `notice.withdrawn` (subject: the notice's id; data: register, publisher, state, space, role,
 question, response, reason as each applies), in the register's space only. They are not in
 anfs-io/events' type registry, as `question.asked` and `question.answered` were not (anfs-e79i2):

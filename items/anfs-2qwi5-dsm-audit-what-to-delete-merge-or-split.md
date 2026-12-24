@@ -14,7 +14,7 @@ generated: {by: claude-code, at: "2026-12-24T04:13:30+08:00"}
 
 The ponytail-audit of dsm (kernel `3b7f03b4`, dsm 0.51.0): `bin/dsm` and `lib/dsm/**`, 11,386
 lines of bash, its 110 tests and FORMAT.md. Read-only; no test run. The ranked report, 19
-findings, migrate.sh's verdict and every chorus name left:
+findings, migrate.sh's verdict and every `chorus` name left:
 [the research](anfs-2qwi5-dsm-audit-what-to-delete-merge-or-split.research.md). `show` and
 `lint` are left to the agent moving them onto the index (its 443k-statement finding stands).
 

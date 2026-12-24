@@ -39,7 +39,7 @@ access are on by default.
 |---|---|---|---|---|---|
 | The app as a front end | Desktop IDE, chat or terminal, any CLI agent | Firstmate, herdr (firstmate-foundation, remote-agents) | large, not a goal | **integrate** | a front end over our installed harnesses, scored on the orchestrator contract |
 | Parallel worktrees | `orca.yaml` setup/archive, `.worktreeinclude`, shared dirs | `anfs work` (anfs-ca1h); anfs-0sn2, anfs-t8hc | small | **lift** | the per-repo file is a cleaner contract than ours |
-| Orchestration | Run, Task, Dispatch, decision gates, depth cap | chorus items; anfs-m2a6, anfs-basy, anfs-s148 | medium | **lift** | completion authority and gates are worked out |
+| Orchestration | Run, Task, Dispatch, decision gates, depth cap | dsm items; anfs-m2a6, anfs-basy, anfs-s148 | medium | **lift** | completion authority and gates are worked out |
 | Bots and triggers | Slack, GitHub, Linear, webhooks via Orca Cloud | anfsd dispatch rules; anfs-f03d, anfs-xfuc, anfs-ytez | medium | **lift** (ideas), not integrate | its connectors are hosted and closed; ours stay on the bus |
 | Automations | cron/RRULE prompts on a repo | none running; anfs-f03d | medium | **lift** (presets, prechecks) | the same shape as dispatch rules |
 | Usage and accounts | plan windows, resets, credits | dollar budgets designed; anfs-f03d | small | **lift** | subscription windows matter more than dollars for Claude Code logins |
@@ -91,7 +91,7 @@ quarter, commands retired within months); one startup behind the cloud parts.
 
 1. **Position**: Orca is a front end anfs can host, like Firstmate (orchestrators-eval), not a
    part of anfs; nothing of it is adopted into core. Recommendation: yes.
-2. **A spike** (one item, firstmate-foundation or chorus): package `stack/orca` (the Homebrew
+2. **A spike** (one item, firstmate-foundation or agm): package `stack/orca` (the Homebrew
    cask `stablyai/orca/orca`, the AppImage or AUR on Linux, `orca-ide serve` headless) with
    `DO_NOT_TRACK=1`, `ORCA_TELEMETRY_DISABLED=1`, no sign-in, Ask for approval; score it against
    the orchestrator contract's eight items in a throwaway repo, `chorus-hello` included.
@@ -107,7 +107,7 @@ quarter, commands retired within months); one startup behind the cloud parts.
 ### Follow-ups proposed (not filed)
 
 - task, firstmate-foundation: spike `stack/orca` against the orchestrator contract (recommendation 2).
-- plan, chorus: ideas lifted from Orca, tracked as anfs-s148 is (recommendation 3).
+- plan, agm: ideas lifted from Orca, tracked as anfs-s148 is (recommendation 3).
 
 ### Follow
 

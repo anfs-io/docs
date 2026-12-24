@@ -60,13 +60,13 @@ release: the SDK is regenerated, nothing more. Event types are named by noun (`r
 | Tools: `package`/ppm, `container`/pcm, `machine`/pmm, `skill`/psm, `space`/wsm, `device`/dvm, `iso` | forwarding to the kind's tool | C | keep, generated | `anfs` | the right shape, hand-kept: hrm, rsm, vrm and pim own kinds and are missing. Generated from the kinds (the extension contract, below) |
 | `agent` ls unhandled show logs stop rules redispatch pause resume status match (anfsd's `anfs-agent`, `anfs.agent.*`) | dispatch: runs and rules | the person, runtime (every message names it; denied to agents) | move | agm (decided in anfs-1msga) | the agent manager owns runs |
 | `inbox` ls show approve refuse ask redispatch dismiss (anfsd's `anfs-inbox`, `anfs.inbox.*`) | what waits on the person: approvals, unhandled work | the person, the dsm ui plugin (`anfs.inbox.list`), runtime (denied) | move | agm (`agm inbox`) | anfs-1msga: the inbox and approvals move to agm |
-| `bus` status start stop restart reload logs test-notify nats (anfsd's `anfs-bus`, `anfs.bus.*`) | NATS and anfsd on this machine | C on the chorus stack, runtime's messages | keep | `anfs`, from anfs/anfsd | the machine's bus: whole-of-anfs, shipped by the package that runs it, which is what `anfs-<name>` is for |
+| `bus` status start stop restart reload logs test-notify nats (anfsd's `anfs-bus`, `anfs.bus.*`) | NATS and anfsd on this machine | C on core's `bus` stack, runtime's messages | keep | `anfs`, from anfs/anfsd | the machine's bus: whole-of-anfs, shipped by the package that runs it, which is what `anfs-<name>` is for |
 | `hook` status install uninstall (anfs/anfs's `anfs-hook`, `anfs.hook.*`) | repos' git hook wiring | D (the releases skill) | move | the developer package, `anfs hook` | developer-only |
 | `work` new add ls show path cd env run rm (anfs/anfs's `anfs-work`, `anfs.work.*`) | jobs: worktrees on one branch | D, A, runtime (dispatch runs `work new`, `path`, `env`) | move | the developer package, which anfsd and agm depend on; or `agm job` (question 2) | developer and dispatch only. anfs-7834 moved it into anfs/anfs so dispatch finds it on every host; a dependency of agm's package keeps that |
 
 After it, a consumer's `anfs -h` has 15 commands of its own (organization, catalog, source, onboard,
 setup, implode, shell, log, rpc, report, notify, event, config, completion, help), the Tools
-generated, and From packages only what the installed packages add (`bus` on the chorus stack;
+generated, and From packages only what the installed packages add (`bus` from core's `bus` stack;
 the developer package's five on a developer's machine).
 
 Callers counted (`rg -L`, files): stacks' commands are named in 7 kernel code files, 6 test files,
@@ -160,7 +160,7 @@ psm's kind (keys beside SKILL.md), no new kind.
    onboard and implode call it. Breaks: `anfs list|show|install|remove|path` (64, unknown
    command); RPC `anfs.list` etc. become `stm.*` (the SDK regenerated); the ui's Stacks kind;
    runtime's `harness.Denied` and its golden files in the same release; the stacks' error
-   messages; docs (kernel AGENTS.md "Stacks", README, sources-and-the-catalog, home-lab, chorus,
+   messages; docs (kernel AGENTS.md "Stacks", README, sources-and-the-catalog, home-lab, dsm,
    overview, security, the reference), extensions' stack.yml comments, the anfs-tool skill, the
    store's COMMANDS.md. Tests: stacks, system, onboard, setup, implode bats moved to stm; tool
    check stm; the ui's; runtime's harness tests; the SDK's.
@@ -265,7 +265,7 @@ Claude (proposed, not decided): the test is whether it is a definition, a record
 
 - step 1, the kinds register, merged (kernel ac90473, 2e9a29a; extensions 550d340): core's kinds in lib/anfs/kinds, a package's in package.yml meta: kinds (agm, dsm, hrm, rsm, vrm, dvm, pim); anfs_tool_dir, source show's counts, the catalog (`anfs catalog list [kind...]`, every resource kind; `anfs catalog kinds`), reserved names, the ui's reserved words and generic catalog pages read it; `anfs tool check`'s kinds row; ppm list --meta gives a list of maps as JSON (claude-code)
 - step 2, the denials derived from the grants, merged (runtime 29a6df4, kernel eabff76): harness.Never plus every command whose grant is not read (rpc.Table.Writes, the forwarders too through __rpctable's new aliases), less the rule's tools:; live once anfsd is rebuilt (claude-code)
-- the reads that carried the write grant are reads (kernel a9ff15d, extensions 847d560): config get, anfs log, callback list, tool check, report diag|check, ppm check|deps, pcm ps|outdated|machine supported, pmm ps, agm unhandled, dsm lint, chorus lint|check, tsm info|prereqs, wsm lease holder; wsm id/repo id a write only with --new (claude-code)
+- the reads that carried the write grant are reads (kernel a9ff15d, extensions 847d560): config get, anfs log, callback list, tool check, report diag|check, ppm check|deps, pcm ps|outdated|machine supported, pmm ps, agm unhandled, dsm lint, `chorus lint|check`, tsm info|prereqs, wsm lease holder; wsm id/repo id a write only with --new (claude-code)
 - step 3, stm, merged (kernel 28967a7, extensions b53e4e2, sdk a379fab; the tap's formula on its branch x11ls-stm, 971c9a3, for the first release with distro/bin/stm): stm list|show|install|remove|path (anfs stack), anfs/stm its package in the system stack, rpc stm.*, the SDK and the ui's vendored copy regenerated; anfs catalog kinds' class key is type (claude-code)
 - anfs-jk1v0 (claude-code): lib/anfs/stacks.sh stack_have_load runs the kinds' lists side by side, stack_list loads only the kinds the records hold (stm list 4.1 s to ~2 s); log.sh/cli.sh have --time (kernel 5131b3a)
 - step 4, the developer package and jobs to agm, merged (kernel 96086e3, f941f38; runtime bc0381a; extensions 3974578, 98671c0; anfs/anfs source 421b8cf): anfs tool, anfs callback and anfs hook are anfs/dev's (the anfs/anfs source's developer package, 0.6.0: anfs-tool, anfs-callback, anfs-hook on core's tool.sh, callbacks.sh, git-hooks; installed here); anfs work and anfs interaction are agm work and agm interaction (agm.work.*, agm.interaction.*; anfsd's Supervisor.Agm, ANFSD_AGM; the anfs space's verify runs agm work run); interaction records move to ~/.local/state/agm/interactions. anfsd needs a rebuild for agm work (claude-code)

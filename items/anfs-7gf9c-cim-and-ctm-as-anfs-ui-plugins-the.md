@@ -13,7 +13,7 @@ generated: {by: claude-code, at: "2026-12-18T12:07:11+08:00"}
 
 Decided by the person (2026-12-18), replacing anfs-vg36's separate tenant console.
 
-- **One app:** the anfs ui. cim and ctm each ship a ui plugin from stack (as `packages/chorus/ui`
+- **One app:** the anfs ui. cim and ctm each ship a ui plugin from stack (as dsm's `packages/dsm/ui`
   does): cim's shows the site (hosts, cluster, services, what plan/verify say) and runs its
   plan/apply/verify as jobs; ctm's shows and deploys the one tenant's resources.
 - **The engine is shared, the ui is thin:** both plugins drive ctm and cim (the tofu in

@@ -11,16 +11,13 @@ created: 2026-12-15
 
 # The base and the `bus` stack: what is left
 
-**The base and the `chorus` stack: what is left** (chorus decision 20, built 2026-12-15:
-cce5b7b, af71f22; `../units/chorus.md`):
+**The base and the `bus` stack: what is left** (`../units/chorus.md` decision 20, built
+2026-12-15: cce5b7b, af71f22):
 - **Onboarding may ask whether to scale up** (later, with setup/06's VM work): "more than one
-  machine, or agents working for you?" → `anfs install chorus`. Not before the onboarding revisit.
-- **Dispatch, the inbox and approvals still ship in core/anfsd** (`anfs-agents`, `anfs-inbox`),
-  so they come with the chorus stack but are not stack/chorus's yet. Moving them is chorus plan
-  05 (decision 16): `anfs-agents` and `anfs-inbox` to stack/chorus; anfsd's dispatcher, inbox
-  and notifier off unless chorus is installed; `dispatch:`, `land:`, `approvals:`, `notify:`
-  read by chorus, not wsm; `anfs interaction` and its skill; wsm's harness settings. Not a
-  move to make by hand: anfsd (runtime) and their tests change with it.
+  machine, or agents working for you?" → core's `bus` and `ui` stacks. Not before the onboarding
+  revisit.
+- **Dispatch, the inbox and approvals stay in core/anfsd** (`anfs-agents`, `anfs-inbox`), their
+  owner: the move to `stack/chorus` (its plan 05, decision 16) is not made.
 - **anfsd's first start on a machine with history**: the shipper ships every month file from
   its start (verified, runtime `internal/spool`: no cursor is offset 0), but the dispatcher's,
   the report sink's and the notifier's consumers are made (deliver new) concurrently with it, so
@@ -42,7 +39,7 @@ cce5b7b, af71f22; `../units/chorus.md`):
   anfsd]`; its reader mount is a plain required volume again, and pcm 0.13's optional
   `x-pcm.mounts` `source:` is removed (only the ui used it). The ui's states: "Bus broken"
   (password missing or unreadable: `ppm install -r core/nats`) and unreachable ("is it running?
-  anfs bus status"); neither names chorus. Checked in a throwaway Debian container (base from
+  anfs bus status"). Checked in a throwaway Debian container (base from
   `install.sh --sources`, then `pcm up ui` alone): core/nats and core/anfsd installed, claimed
   `container:core/ui`, the reader file made, the ui started, `pcm show ui` lists them; a second
   up runs no ppm install; `pcm remove -y ui` removed both. Left:

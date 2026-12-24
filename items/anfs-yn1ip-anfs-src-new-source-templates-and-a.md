@@ -37,7 +37,7 @@ A source with blanks:
    list them for the person to create, and continue when they exist.
 3. `anfs src add`, then `anfs src install`, reusing what exists: wsm clones the repos into
    `~/spaces/<org>/...`; dsm gives each store its `.anfs/id` and `.anfs/store.yml`; psm links the
-   skills; the stacks install; chorus sets up the reports' timers.
+   skills; the stacks install; rsm sets up the reports' timers.
 4. Check the tree (`wsm validate`, `dsm lint` on every store), commit and push what it wrote (with
    `gh` working), and print the ui's link.
 
@@ -46,13 +46,13 @@ The ui wizard later: the same questions as a form, run through rpc's detach (anf
 ## Layering
 
 As the report formats: core holds the mechanism (`anfs src new`, the template format, the wizard)
-and one minimal `solo` template; stack holds the business templates (they use chorus's keys:
+and one minimal `solo` template; stack holds the business templates (they use rsm's and agm's keys:
 `reports:`, `guard:`); a person's own in `$XDG_DATA_HOME/anfs/templates/`, shippable from a
 user-layer package.
 
 ## Starting points
 
-chorus's LGAT-shaped fixture (`tests/fixtures/org-tree.bash`, anfs-kkeka), anfs-dev's
+`stack/chorus`'s LGAT-shaped fixture (`tests/fixtures/org-tree.bash`, anfs-kkeka), anfs-dev's
 `fixtures/acme` organisation, `wsm migrate`'s knowledge of space.yml's shape. LGAT is the first
 real use (the person is preparing lgat-io/docs): dogfood it.
 

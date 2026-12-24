@@ -9,11 +9,11 @@ created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T14:02:07+08:00"}
 ---
 
-# Survey: the Chorus-named agent projects (and close kin) vs anfs and chorus
+# Survey: the Chorus-named agent projects (and close kin) vs anfs and `chorus`
 
 ## Spec
 
-The person, 2026-12-17: the name check (anfs-j33t) found several agent projects named Chorus doing much of what we do. Evaluate them and compare with anfs and chorus, as anfs-3cvx did for A2A, Synadia and the meshes: what each does, how close it is, what to adopt, interoperate with or lift, and what it means for our direction and naming.
+The person, 2026-12-17: the name check (anfs-j33t) found several agent projects named `Chorus` doing much of what we do. Evaluate them and compare with anfs and `chorus`, as anfs-3cvx did for A2A, Synadia and the meshes: what each does, how close it is, what to adopt, interoperate with or lift, and what it means for our direction and naming.
 
 **Decided:** (the person, 2026-12-17; see the log) decide the numbered questions at the end (reply with the numbers you
 change; the rest go as recommended).
@@ -38,7 +38,7 @@ goadesign/chorus, found here, is a small, very active MIT take on exactly anfs-b
 | Chorus-AIDLC (AGPL, 1.2k stars, one main maintainer, v0.24.1) | **lift ideas** | closest in scope; central Postgres server, no budgets, work in a database; interop has no use (MCP to its own server only) |
 | goadesign/chorus (MIT, Go, 48 releases since 2026-10) | **lift ideas, watch** | five MCP tools, read cursors, wake on mention, herdr view; Redis on one host, no auth, no backlog |
 | chorus-codes/chorus (Apache-2.0, 538 stars) | **lift one idea** | cross-vendor review by consensus |
-| AWS Labs' Chorus (now DMAC) | **ignore** | Python research framework, single machine, 13 stars; AWS dropped the name |
+| AWS Labs' `Chorus` (now DMAC) | **ignore** | Python research framework, single machine, 13 stars; AWS dropped the name |
 | LyonMask/chorus | **ignore** | libp2p E2E transport, alpha, idle; group E2E already answered (anfs-3cvx: MLS) |
 | valpere/chorus | **ignore** | CLI-to-CLI delegation plugins, idle |
 | chorus-engine, horrible-gh/Chorus, minor repos | **ignore** | claims beyond code; abandoned |
@@ -66,10 +66,10 @@ goadesign/chorus, found here, is a small, very active MIT take on exactly anfs-b
    anfs-basy (S3) and anfs-yaem.
 6. **A review's verdict as one line**: `VERDICT: PASS | PASS WITH NOTES | FAIL`, stable finding
    ids, mention only who acts next, no acks; optionally a reviewer from another vendor
-   (Chorus-AIDLC, chorus-codes). Lands in anfs-yaem's `verify:` and the chorus skill's method.
+   (Chorus-AIDLC, chorus-codes). Lands in anfs-yaem's `verify:` and the dsm skill's method.
 7. **Typed waits**: `needs:` beyond `person` (a PR merged, CI passed, another item done, a time),
    checked by a tool, escalated when stale; claims of work as leases with a heartbeat (Beads
-   gates, `bd ready --claim`). Lands in stack/chorus FORMAT.md and anfs-m2a6 S2.
+   gates, `bd ready --claim`). Lands in dsm's FORMAT.md and anfs-m2a6 S2.
 8. **Read Claude Code's state, do not duplicate it**: `claude agents --json` (`waitingFor`) as a
    source of `agent.waiting`; `TaskCompleted` exit 2 as the gate where teams run. Lands in
    anfs-m2a6 S1/S2.
@@ -88,7 +88,7 @@ single-person by design.
 ### Risks
 
 - **Name confusion and PATH collision**: two active coding-agent projects ship a `chorus` CLI
-  (npm, Homebrew); ZoomInfo holds CHORUS marks. Our `chorus` in `~/.local/bin` shadows or is
+  (npm, Homebrew); ZoomInfo holds `CHORUS` marks. Our `chorus` in `~/.local/bin` shadows or is
   shadowed by theirs.
 - **Being out-shipped while designing**: Chorus-AIDLC and goadesign release weekly; anfs-m2a6's
   lesson applies: lift into items that carry real traffic first (anfs-f03d, anfs-basy), no new
@@ -102,7 +102,7 @@ single-person by design.
 
 ### Questions for the person
 
-1. **The name** (feeds anfs-j33t): a) ANFS stays the public name; chorus stays the layer's
+1. **The name** (feeds anfs-j33t): a) ANFS stays the public name; `chorus` stays the layer's
    internal name and vocabulary (section, voice, section leader), never a public brand; anfs-j33t
    drops "chorus" compounds and checks the family's other words; b) rename the `chorus` tool now
    to avoid the PATH collision; c) still seek a chorus-compound brand. **Rec: a**: the vocabulary
@@ -123,11 +123,11 @@ single-person by design.
 ### 2026-12-17
 
 - Surveyed the Chorus-named agent projects (Chorus-AIDLC in depth, goadesign/chorus, chorus-codes,
-  AWS Labs' Chorus now DMAC, LyonMask, valpere, chorus-engine, horrible-gh and minor repos) and
+  AWS Labs' `Chorus` now DMAC, LyonMask, valpere, chorus-engine, horrible-gh and minor repos) and
   close kin (Claude Code's agent teams, agent view and cross-session messaging; Beads and Gas Town;
   Factory; Firstmate; one-machine runners) from primary sources; nothing installed or run. Wrote
   the research attachment and the recommendation above (claude-code).
-- 2026-12-17, **Decided:** (the person) the other Chorus projects are no concern: **we keep our
-  nomenclature** (chorus, section, voice, section leader, lead; anfs-yrz1). The ideas to lift are
+- 2026-12-17, **Decided:** (the person) the other `Chorus` projects are no concern: **we keep our
+  nomenclature** (`chorus`, section, voice, section leader, lead; anfs-yrz1). The ideas to lift are
   packaged in one item (below); goadesign/chorus is followed in the news item (anfs-pu32); the
-  identity (agent, host, space) is adopted, with a chorus id above it, written up in CHORUS.md.
+  identity (agent, host, space) is adopted, with a `chorus` id above it, written up in `CHORUS.md`.

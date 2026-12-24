@@ -35,7 +35,7 @@ and what to decide before bj4pp's first slice. Comparisons: refer to earlier eva
 
 anfs, the product, is the agent-native workspace: sources and the catalog read in place, spaces
 (wsm), records (dsm, hrm, dvm, rsm, vrm), skills (psm), events, the bus (nats, anfsd), the toolkit
-API and the ui, and the contracts adapters plug into (chorus and the harness adapters are its
+API and the ui, and the contracts adapters plug into (agm and the harness adapters are its
 extensions). Machine management (ppm, install.sh's Homebrew and mise setup, pmm, cim, tsm, vsm) is
 a second product family that consumes anfs, and stack's shells, editors, languages, keys, password
 managers and tailnet settings are content, a person's or an organisation's. The intuition is right,
@@ -54,7 +54,7 @@ first slice (runtime on goreleaser, cosign, the anfsd .deb) does not depend on t
 | core/ui | product | built from the checkout by pcm | a published image, a vrm part |
 | core's skills, stacks/system, images, isos, docs | product (resources) | a cloned source | the built-in source, `share/anfs` |
 | pcm (+ podman, varlock) | product for the ui; own product | ppm | in `anfs` (Q3) |
-| chorus, harness adapters, project-eval | extension (stack) | ppm links, hooks into `~/.claude` | stack, opt in; chorus a formula later |
+| agm, harness adapters, project-eval | extension (stack) | ppm links, hooks into `~/.claude` | stack, opt in; agm a formula later |
 | ppm, install.sh, stacks' `packages:` | machine, own product | the installer of everything | formula `ppm`, optional, consumes anfs |
 | pmm, qemu, pmm-network, core images | machine, own product | ppm | own formula later |
 | cim, cim-lab, dnsmasq, netboot, proxmox, truenas, router | machine, own product | stack | its own repo |
@@ -76,14 +76,14 @@ first slice (runtime on goreleaser, cosign, the anfsd .deb) does not depend on t
 3. **pcm in the product.** Options: (a) in `anfs`, with podman and varlock as dependencies (the ui
    and the containers kind are the product's); (b) its own formula, and the ui becomes optional.
    Recommendation: (a); pmm is (b).
-4. **Stack splits in three.** (a) `stack`: extensions (chorus, the harness adapters without the
-   harness installs, developers' skills, the chorus stack, the services catalog for now); (b) a
+4. **Stack splits in three.** (a) `stack`: extensions (agm, the harness adapters without the
+   harness installs, developers' skills, the services catalog for now); (b) a
    content source (shells, editors, languages, gh, ssh, password managers, agents to install,
    onboard-*), which the person's own source layers over; (c) `cim` with its images and containers.
    Recommendation: yes; names in rec 9.
 5. **The tap and the .deb.** Tap: `anfs` (source-built, prefix only, `depends_on` bash, yq, git,
    gum, nats-server, podman, varlock; `caveats`: run `anfs setup`), `anfsd` (built from runtime's
-   tag), later `ppm`, `pmm`, `chorus`. .deb: anfsd now (bj4pp rec 4); `anfs` when Debian's `yq`
+   tag), later `ppm`, `pmm`, `agm`. .deb: anfsd now (bj4pp rec 4); `anfs` when Debian's `yq`
    question is settled (Debian ships a different yq, *unsure* which). This reverses bj4pp rec 5
    (a bootstrap) to (b): the formula is the product, upgraded by `brew upgrade`, and anfsd leaves
    the pins on brewed hosts. Recommendation: yes.
@@ -168,7 +168,7 @@ On branch `split` of each repo, never merged, nothing pushed; new repos local wi
 - **stack** (`~/work/split-stack`, on main 01aa3f5): `c5e07e4` every stack command on core's ext
   preamble (lib/anfs through the anfs on PATH), the harness hooks likewise, stack/zsh's and
   stack/bash's rc eval `anfs shell init`. Left: git/tests/account.bats (11), oh-my-zsh.bats (1) and
-  chorus.bats (3) fail where main passes: tests that stub `anfs` on PATH, which the ext preamble
+  `chorus.bats` (3) fail where main passes: tests that stub `anfs` on PATH, which the ext preamble
   now resolves lib/anfs through.
 - **ppm** (`~/work/split-ppm`, new): `28f4820` packages/ppm as core had it, finding lib/anfs
   through the anfs on PATH; its implode removes its link, never its source. Its 24 files pass
@@ -370,9 +370,9 @@ the `split` worktrees:
   `setup --undo` in pre_remove (so `ppm remove anfs` uninstalls the formula ppm installed);
   ppm's package declares anfs-lib; tests link anfs-lib only. ppm 0.52.0, packages/anfs 0.2.0.
   install.bats 6 ok; 13 of the 24 files run, all ok, before the pause.
-- **stack** (`~/work/split-stack`, 34 paths): every ext preamble, the claude and chorus hooks'
+- **stack** (`~/work/split-stack`, 34 paths): every ext preamble, the claude and `chorus` (now agm) hooks'
   `_anfs_lib_from_path`, firstmate's and rpi-imager's ANFS_WORK line through anfs-lib; the test
-  helpers link anfs-lib. Not working yet: account.bats (11), chorus brief.bats (6), check.bats
+  helpers link anfs-lib. Not working yet: account.bats (11), `chorus` brief.bats (6), check.bats
   (13) and oh-my-zsh.bats (1) fail, not investigated; package versions not bumped.
 
 Proposals (Claude, 2026-12-21), none decided:
@@ -385,7 +385,7 @@ Proposals (Claude, 2026-12-21), none decided:
 
 **Decided:** (the person, 2026-12-21) ppm is part of anfs core again, as its package installer,
 taking its root as a parameter; this replaces the anfs-lib decision, and anfs-lib is dropped.
-1. Extensions (pcm, pmm, cim, chorus, tsm, the agent harness packages) ship as packages from an
+1. Extensions (pcm, pmm, cim, `chorus` (now agm), tsm, the agent harness packages) ship as packages from an
    anfs-io source and install with `anfs package ...` (the verb stays, for now), not as formulae;
    the `anfs-<tool>` and `anfs-agents` formulae are dropped.
 2. Extensions follow the best practice of Homebrew tools with plugins (gh extensions, krew, asdf
@@ -433,7 +433,7 @@ not on main.
   - The rc files no longer loop over the bands. .zshrc and .bashrc eval `anfs shell init`;
     without anfs they source the library's shell.sh, and they warn if neither is there. zsrc
     reloads through the loader.
-  - Every stack tool, the claude and chorus hooks and settings, and the bitwarden,
+  - Every stack tool, the claude and `chorus` (now agm) hooks and settings, and the bitwarden,
     node-exporter and truenas hooks find the library through ANFS_LIB. None looks beside
     itself or in a sibling core.
 - Not done:
@@ -444,16 +444,16 @@ not on main.
   - Core passes shell (new, 9), work, bash, hooks, tool, the src-* files, install-*, conf,
     service, listener, events, skill, definition, anfsd bus (with a new no-pcm test), inbox,
     agents, psm skills, rpc and report.
-  - Stack passes zsh, bash, portable, chorus (chorus, check, brief, hooks, claude), claude
+  - Stack passes zsh, bash, portable, `chorus` (`chorus`, check, brief, hooks, claude), claude
     hook and settings, bitwarden, node-exporter, oh-my-zsh, tsm and others.
   - Failures already present on main: onboard 3, settings 1/4/5, upgrade-leftovers 4/5,
     system 7, pcm-local-env 5, cim (iproute2, GNU stat), pikvm, ventoy 3/4. portable test 4
     (the cc alias) fails on main as well.
   - layering.sh is clean, with no allow lines.
-  - The temp-HOME proof passed: chorus check (main blocked, a worktree let through), chorus
-    brief, the hook (pre-edit deny, session-start), chorus show and lint.
+  - The temp-HOME proof passed: `chorus check` (now agm's guard; main blocked, a worktree let
+    through), `chorus brief`, the hook (pre-edit deny, session-start), `chorus show` and lint.
   - The live check on this Mac passed: a new zsh and a new bash login shell (anfs, dsm list,
-    wsm ls, completions), anfs bus status, chorus brief.
+    wsm ls, completions), anfs bus status, `chorus brief`.
 
 Proposals (Claude, 2026-12-21), none decided:
 
@@ -577,7 +577,7 @@ onboard, rpc, rpc-declared, pins, tool, bash, work, sources, isolation, anfs-wor
 shell-events, cd, upgrade-leftovers, pcm-local-env, runner, callbacks, src-update, install-brew,
 src-rename, src-show, affected, skill, report, manifest, link, files; anfsd's bus, inbox, agents,
 anfsd; nats; dvm bus; pcm toolkit, packages, up, machine, sources; podman; psm and wsm; stack's
-chorus claude/hooks/brief/check, claude settings/hook, zsh, bash, herdr install, obsidian
+`chorus` claude/hooks/brief/check, claude settings/hook, zsh, bash, herdr install, obsidian
 install, ruby default-gems, node-exporter, fnox wraps, oh-my-zsh, bitwarden (against this core).
 Failing, as on main: settings 1/4/5, onboard 3, upgrade-leftovers 4/5, pcm-local-env 5, runner
 7, config 17 (also fails on main here), work 13 (also on main). Layering clean, no new allow
@@ -601,8 +601,8 @@ own `~/.local/share/containers` (its storage, from the container run: DATA, neve
 This Mac (not migrated): rehearsed in a temp HOME (core installed the old way, then
 ~/scratch/extroot-tools/switch-root.sh; ~/scratch/extroot-tools/rehearse-switch.sh,
 rehearse-2.txt). After the merge, new zsh and bash login shells: `anfs --version` and `ppm
---version` 0.51.0-dev.2, `dsm list`, `wsm ls`, completion (anfs, ppm, dsm, wsm), `anfs bus
-status` (all ok but `link sapphire`, down before this), `chorus brief`, `ppm ls` (59 packages, in
+--version` 0.51.0-dev.2, `dsm list`, `wsm ls`, completion (anfs, ppm, dsm, wsm),
+`anfs bus status` (all ok but `link sapphire`, down before this), `chorus brief`, `ppm ls` (59 packages, in
 the home), `anfs config get ANFS_PACKAGE_ROOT` = the home; `chorus check` and `dsm lint` as
 before.
 
@@ -629,7 +629,7 @@ None decided. Taken as the plain reading:
 7. The person's layer (`anfs setup --repo`) installs into the home (its own run with the root
    set to `~`) until rjm; `ppm file` is refused under a root (64).
 8. Follow-up for stack: hooks that write `$HOME/.local/bin` should use `$BIN_DIR` (ppm sets it to
-   the root's bin); stack/claude's hook and chorus fall back to `~/.local/bin/{wsm,dsm}` after
+   the root's bin); stack/claude's hook and agm's fall back to `~/.local/bin/{wsm,dsm}` after
    PATH, which is fine.
 9. The stack plan's own software step (`anfs install core/system`) still installs without the
    new ask: `anfs setup` is the consent there.

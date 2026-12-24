@@ -36,10 +36,10 @@ that root source the org's one `anfs` repo.
 
 1. Merge: `dev-anfs` is renamed on GitHub to `anfs` (history and redirects kept); admin-anfs's
    one file moves in as a second space; `admin-anfs` is archived. The spaces stay two spaces
-   (anfs-dev, anfs-admin), their ids, `~/spaces/` paths and chorus governance unchanged.
+   (anfs-dev, anfs-admin), their ids, `~/spaces/` paths and agm's guard unchanged.
 2. The convention written down (core docs, consumers' voice): an organisation is `<org>/anfs`;
    `anfs src add <org>` with no URL resolves to it.
-3. Follow-ups: space.yml `also:` lists, chorus's governed repos, AGENTS.md and docs that name
+3. Follow-ups: space.yml `also:` lists, agm's governed repos, AGENTS.md and docs that name
    `anfs-dev`/`anfs-admin` as sources; every machine's `anfs src` (this Mac, node2, bp1,
    Sapphire). Waits for anfs-l2q6l, which is editing the anfs-dev repo now.
 
@@ -180,7 +180,7 @@ Claude's notes:
   `<org>/<repo>/<name>` the other repos (a repo's name and a resource's name in `.anfs` must then
   not clash). Bare names keep resolving by priority, so people rarely type the full address.
 - Checkouts follow: `~/.local/share/anfs/sources/<org>/<repo>`.
-- The cost of the paths: `~/spaces/anfs-dev`, `~/spaces/cnfs` are named in chorus's governed
+- The cost of the paths: `~/spaces/anfs-dev`, `~/spaces/cnfs` are named in agm's governed
   repos, space.yml `also:` lists, memory rules and cnfs's agents. The person said local labels
   stay as they are for now; this layout is for clean installs, or one planned move.
 
@@ -230,7 +230,7 @@ Claude's recommendation on the open point and the file's name (not decided):
 
 **Decided:** the person, 2026-12-22, on paths after the space move: rewrite only the live
 instructions (AGENTS.md files and skills that name a path, the shared agent brief, memory rules,
-space.yml `also:` and chorus's settings; cnfs's by its own agents), the bare minimum, in the move's
+space.yml `also:` and agm's settings; cnfs's by its own agents), the bare minimum, in the move's
 commit; one note in MIGRATION.md and the store's AGENTS.md maps the old paths to the new; history
 keeps its words; no symlink from an old path.
 
@@ -347,7 +347,7 @@ Use cases to test it (the person and Claude, 2026-12-22):
 
 Goal (the person): remove both keys from space.yml without losing what they do. Today `links:` only
 makes a link (anfs-dev's `sources` -> `~/.local/share/anfs/sources`); `stores.also` names repos
-outside the space's tree that dsm and rsm count and chorus guards (anfs-dev: core, stack,
+outside the space's tree that dsm and rsm count and agm's guard covers (anfs-dev: core, stack,
 anfs-dev; rws: its own source). Two ideas, Claude's evaluation:
 
 A. On a machine with the organisation's space, its source repos live in the space and
@@ -357,7 +357,7 @@ A. On a machine with the organisation's space, its source repos live in the spac
    `also: [rws]`) sit under `~/spaces/<org>/` when that space is installed, and stay plain clones
    in `sources/` when it is not (an outsider's core and stack). To watch: tools that remove or
    re-clone a source must treat the link as a link (never delete through it), and tools keyed on
-   paths (chorus's guard, harness state) must resolve the link to the space's path.
+   paths (agm's guard, harness state) must resolve the link to the space's path.
 B. Two copies, the space's for development and `sources/` for the running tools, switched by an
    env (as `ANFS_LIB`). Brittle: installed packages are links into one checkout, so a switch is a
    re-link, not an env flip; services (launchd, the ui's container) and agents' shells each need

@@ -17,7 +17,7 @@ documents; `wsm validate cnfs/` warns. Fold each: drop the `---` under the id, a
 cnfs source (not governed by any store today).
 
 **Decided:** cnfs runs `wsm migrate` (anfs-hgiui, wsm 0.23.0), not a hand fold. On a machine with
-core main at wsm 0.23.0 or later and stack at chorus 0.33.0 or later, in the cnfs source:
+core main at wsm 0.23.0 or later and dsm installed, in the cnfs source:
 
 ```sh
 wsm migrate -n cnfs/       # review: one document each; role: docs/register to stores:, role:
@@ -25,9 +25,9 @@ wsm migrate -n cnfs/       # review: one document each; role: docs/register to s
                            # notices:, approvals:; dispatch: to rules: (as: is wake:)
 wsm migrate cnfs/          # write it; then tidy what yq reflowed (blank lines, flow maps)
 wsm validate cnfs/         # clean
-chorus store list; chorus lint   # the cnfs stores still found, no deprecation warnings
+dsm store; dsm lint             # the cnfs stores still found, no deprecation warnings
 ```
 
 Keep `dispatch:` (do not take its `rules:`) until the machines that dispatch cnfs run anfsd
-v0.9.0 or later (anfs-jk4ju): an older anfsd reads only `dispatch:`. Until cnfs migrates, chorus
-reads its old shape with lint warnings. cnfs's own agents commit it.
+v0.9.0 or later (anfs-jk4ju): an older anfsd reads only `dispatch:`. Until cnfs migrates, dsm and
+agm read its old shape with lint warnings. cnfs's own agents commit it.

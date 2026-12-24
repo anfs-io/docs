@@ -54,7 +54,7 @@ GraphQL. The runtime for Ruby is already written: the ui's `Anfs::RPC`.
 1. Dagger: SDKs generated from the server's own description, living in the server's repo,
    released with it (toolkit-api; core `sdk/`).
 2. OpenRPC's `rpc.discover`: `{"describe":true}` answers the document for this caller's grant,
-   with the declared tools (stack's chorus, tsm) included, so a consumer can generate for what is
+   with the declared tools (dsm, tsm) included, so a consumer can generate for what is
    installed (toolkit-api).
 3. Docker's version negotiation and `DOCKER_HOST=ssh://`: `ANFS_RPC_URL=ssh://host` runs
    `ssh host anfs rpc`, nothing listening (toolkit-api Q5).
@@ -184,13 +184,14 @@ the person answered them, and the grant in `cli_cmd`:
   (`tool<TAB>package`), so an old `rpc/tools` is never read.
 - **The clients**: core/ui (`Anfs::RPC#call(method, params)`; lists and jobs through `anfs.run`,
   the Restart through `anfs.detach` of `pcm.down` and `pcm.up`, About through `anfs.version`),
-  dsm's and chorus's ui plugins, tsm; core AGENTS.md ("The toolkit API", cli.sh's `--read` and
+  dsm's and `chorus`'s ui plugins, tsm; core AGENTS.md ("The toolkit API", cli.sh's `--read` and
   plumbing, package.yml's meta keys), core/docs' overview, the READMEs.
 - **Tests**: rpc.bats (41), rpc-declared.bats (10), listener.bats (12), registry.bats' new
   "every core tool's __schema" test, tool, detail, table, config, interaction, events, anfs-work,
   hooks, iso, report; the ui's rspec (370, 0 failures) and RuboCop; plugin-spec for dsm (118) and
-  chorus (3); stack's tailscale tests (54), chorus help and chorus.bats. The live checks in a
-  temp HOME passed (chorus check, brief, the Claude hook, chorus show anfs-hgiui, chorus lint).
+  `chorus` (3); stack's tailscale tests (54), `chorus help` and `chorus.bats`. The live checks in
+  a temp HOME passed (`chorus check`, `brief`, the Claude hook, `chorus show anfs-hgiui`,
+  `chorus lint`).
 - **Layering**: no new hits and no allow lines; tests/layering.sh fails on main as before this
   change, now that stack has a `github` package (anfs-s1gc3) and core names github in many
   files. The core commit went in with `-c anfs.layering=warn` for that reason.
@@ -210,8 +211,8 @@ Proposed (Claude), for the person to confirm or change:
    serves one; anfs.run is the argv form only.
 6. The ui stays on argv through `anfs.run` until the Ruby SDK (the person's order: the schema,
    the SDK, then the ui onto it).
-7. Grants marked by the old verb rule's parity; so `chorus notice` (no reads declared) is now a
-   write. Through rpc:true every command of chorus, tsm and dsm is reachable under the write
+7. Grants marked by the old verb rule's parity; so `chorus notice` (no reads declared) became a
+   write. Through rpc:true every command of tsm and dsm is reachable under the write
    grant, where the old lists named a few (`tsm join`, `tsm set`, `tsm serve apply`, `dsm new`):
    the person may want some of them marked unreachable.
 8. anfs-y5g4 overlap: this is its slice (e) as decided above; `__schema` is the contract, no
@@ -331,7 +332,7 @@ Proposed (Claude), for the person to confirm or change:
 2. A one-value option given twice at a terminal still reaches the command as two lines; cli.sh
    could refuse it (64) now that the declaration says which repeat. Left as is: a command
    reading several values that no declaration marks would break live.
-3. chorus's 10 reads that pass through to dsm (list, show, docs, ...) have `{}` results; stack's
+3. `chorus`'s 10 reads that pass through to dsm (list, show, docs, ...) have `{}` results; stack's
    to declare (`--result records`, or the table it prints). opm --host, remotefs --option and
    vsm --add read several values and could be marked `...` (not rpc-opened today).
 4. An action's `result` object (`anfs_result`'s keys) could be declared too (`--result-keys`), so
@@ -340,7 +341,7 @@ Proposed (Claude), for the person to confirm or change:
 **Decided:** (the person, 2026-12-21) on the schema-gaps proposals: (1) `ANFS_TEST_UNSET` is the
 standard way tests clear a harness's variables, and the `.layering-allow` lines it replaces go;
 (2) a one-value option given twice is refused at the terminal too, after a sweep marks every
-repeating option in core and stack; (3) stack declares chorus's pass-through reads' results and
+repeating option in core and stack; (3) stack declares `chorus`'s pass-through reads' results and
 marks opm's, remotefs's and vsm's repeating options; (4) actions' result keys are later, when an
 SDK user needs them.
 
@@ -367,7 +368,7 @@ run's variables.
   more than once`, then the usage). registry.bats fails an option whose help says it repeats and
   is not declared `...`; rpc.bats and registry.bats test a repeating option taking several, and a
   one-value one given twice refused (separate, `=`, short, run together).
-- **chorus 0.36.2**: its 10 pass-through reads declare `--result records`.
+- **`chorus` 0.36.2**: its 10 pass-through reads declare `--result records`.
   opm 0.7.4 (1password), remotefs 0.3.2, vsm 0.9.1.
 - **SDK**: re-exported and regenerated; `bundle exec rake`: 37 runs, 128 assertions, 0 failures,
   RuboCop clean. The diff is others' (dsm.notice.show's result, anfs.bus.reload's summary): none
@@ -377,14 +378,14 @@ run's variables.
   interaction, conf, config, events, anfs-work, iso, dvm, bus, dsm write/qa/notices/migrate/
   records/docs, hrm, wsm ids/install/listen, anfsd agents/bus/inbox, rsm, vrm, ppm check, psm
   skills, nats pass. Failing as on main: registry 40 (the lists' STATE check, main's newest),
-  onboard 3, settings 1/4/5, layering.bats's gather. Stack, on this core: chorus's bats files,
-  opm, remotefs, vsm, claude, bash portable pass, but for chorus's two timing tests and vsm's
-  files 2 and init 13 (all failing on main too). Live chorus in a temp HOME (live core, then this
+  onboard 3, settings 1/4/5, layering.bats's gather. Stack, on this core: `chorus`'s bats files,
+  opm, remotefs, vsm, claude, bash portable pass, but for `chorus`'s two timing tests and vsm's
+  files 2 and init 13 (all failing on main too). Live `chorus` in a temp HOME (live core, then this
   core): check, brief, the hook's session-start and pre-edit, show, list, lint pass.
 
 Proposed (Claude), for the person to confirm or change:
 
-1. chorus's reads say `--result records` (dsm's JSON as written), not dsm's `--table`/`--detail`
+1. `chorus`'s reads say `--result records` (dsm's JSON as written), not dsm's `--table`/`--detail`
    copied: those would drift from dsm's. Its reads still declare no options, so `chorus.list`
    through anfs rpc takes no params (`repo`): declaring them is for when the ui needs it.
 2. Comma lists stay one value (`dsm new item --after`, `new doc --items`, `questions --state`,
@@ -434,8 +435,8 @@ answers 77, `anfs.version` has `version`. The ui picks up the SDK's check at its
   this core (tsm's access-denied tests 11 and 12 each failed once in other runs, pass on rerun: a
   timing flake, not this change). SDK `bundle exec rake`: 61 runs, 202 assertions, 0 failures
   (version_test.rb 9 new; the live tests ran against this core), RuboCop clean. The ui in its
-  dev image: 360 runs, 0 failures, 5 skips, RuboCop clean; plugins dsm 116 and chorus 11 runs
-  pass. Live chorus in a temp HOME (this core with live stack, then live core with this stack):
+  dev image: 360 runs, 0 failures, 5 skips, RuboCop clean; plugins dsm 116 and `chorus` 11 runs
+  pass. Live `chorus` in a temp HOME (this core with live stack, then live core with this stack):
   check, brief, the hook's session-start and pre-edit, show, list, lint as on main.
 
 Proposed (Claude), for the person to confirm or change:
@@ -474,7 +475,7 @@ is as the SDK already is (core's tools; others through `client.call`), now writt
 - **(4) `anfs.run` is gone**, a clean cut: a call to it is `-32601` (no such method), and
   `anfs.detach`'s runs are methods only (an argv run is `-32602`, "each a {method, params}").
   Callers changed: none outside core/anfs's own tests and the SDK. The ui and its plugins (dsm's,
-  chorus's) and stack already called typed methods; the SDK's generated `anfs.run` stub and its
+  `chorus`'s) and stack already called typed methods; the SDK's generated `anfs.run` stub and its
   test go. rpc.bats and rpc-declared.bats call methods where they called `anfs.run` (the stub
   ppm gained an `implode`, so the method's refusal is still tested). The ui's README said a
   plugin's action returns an argv: it returns a typed call, and says so now.
@@ -497,7 +498,7 @@ is as the SDK already is (core's tools; others through `client.call`), now writt
   detach runs' schema, `x-anfs-stability` on every method). SDK `bundle exec rake`: 62 runs, 202
   assertions, 0 failures, 2 skips (the live listener and docs-store tests, which a temp HOME
   has neither of), RuboCop clean. The ui in its dev image: 360 runs, 0 failures, 5 skips,
-  RuboCop clean; plugins dsm 116 and chorus 11 runs pass. Live chorus in a temp HOME, this core
+  RuboCop clean; plugins dsm 116 and `chorus` 11 runs pass. Live `chorus` in a temp HOME, this core
   against live core with live stack: show, list, lint, check, brief, the hook's session-start and
   pre-edit answer the same.
 - Live at once for `anfs rpc` (a process per connection): a live `anfs.run` is now -32601. The
@@ -556,7 +557,7 @@ Proposed (Claude), for the person to confirm or change:
 2. Reads with no declaration stay Hashes: `dsm.questions`, `dsm.notice.show` and the like. Giving
    them a `--table` or `--detail` declaration in core would type them; the ui plugin reads them
    as Hashes until then.
-3. The ui plugins outside core (stack's chorus ui plugins) that read `row["x"]` of a typed
+3. The ui plugins outside core (stack's `chorus` ui plugins) that read `row["x"]` of a typed
    method (`dsm.list`, ...) break: a result has no `[]` (clean cut). They move to fields; none
    was found in core.
 4. A list read with `columns:` leaves the other fields nil; callers that need a field name it.

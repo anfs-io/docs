@@ -70,11 +70,11 @@ judge. Research, sources and costs: [the research](anfs-koj0a-evaluate-llm-as-a-
 3. **The person's grades as the reference**: the same questions, answered by the person in the
    ui for a sample of reports, with a one-line critique on each fail. Lands: report, ui.
 4. **Agreement by kappa per criterion**, shown with the score; a criterion under the bar is
-   shown as "uncalibrated", not trended. Lands: chorus report, ui.
+   shown as "uncalibrated", not trended. Lands: rsm, ui.
 5. **A bridge on every judge or rubric change**: the last 10 graded reports re-judged by old and
-   new, the offset recorded, so a trend line crosses the change honestly. Lands: chorus report.
+   new, the offset recorded, so a trend line crosses the change honestly. Lands: rsm.
 6. **A judge role, bound by configuration** (Inspect's `grader` role, our
-   `CHORUS_REPORT_NARRATIVE`): core's contract, a stack adapter per provider. Lands: core, stack.
+   `RSM_NARRATIVE`): core's contract, a stack adapter per provider. Lands: core, stack.
 
 **Our distinct ground**: the facts are gathered with no AI and kept, so every judged claim has a
 source to be checked against, which most LLM-judge setups lack. **Behind**: no grades from the

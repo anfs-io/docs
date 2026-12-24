@@ -12,22 +12,22 @@ Superseded (anfs-1cmao, anfs-ov2uo, 2026-12-23): the workflow package was never 
 are agm's (the guard, jobs: `agm work`), dsm's (units, items, findings, the trailer) and rsm's
 (reports). What follows is history, as written.
 
-The second of the two things the chorus revision of 2026-12-15 separated (`units/chorus.md`,
-decisions 14 and 20): chorus is the agent layer (the harnesses, the gate, the bus's view of every
-session); **the workflow package** is a way of working a scope installs. Until the person names it
-(chorus open question 6), its plans live here.
+The second of the two things the agent layer's revision of 2026-12-15 separated (`units/chorus.md`,
+decisions 14 and 20): the agent layer (the harnesses, the gate, the bus's view of every session,
+now agm's); **the workflow package** is a way of working a scope installs. Until the person names it
+(`units/chorus.md`, open question 6), its plans live here.
 
 - **Installs light**: skills, rules as data, and commands that read files. It needs the base only
-  (`core/system`), never the `chorus` stack: no bus, no daemon. What runs on a schedule runs from a
+  (`core/system`), never the `bus` stack: no bus, no daemon. What runs on a schedule runs from a
   user timer (launchd, systemd).
-- **Its design** is chorus plan `04-workflow` (the skills, the rules, the gate enforcing them per
+- **Its design** is `units/chorus.md`'s plan `04-workflow` (the skills, the rules, the gate enforcing them per
   scope, jobs from anfs-dev's `anfs work`); when it is written it moves here.
 
 ## Plans
 
-1. `01-report` (built 2026-12-15: stack 95f45f6, chorus 0.5.0, as `chorus report`; was `chorus/09-report`) — what was done over a stated period,
+1. `01-report` (built 2026-12-15: stack 95f45f6, as `chorus report` 0.5.0, now rsm's; was `chorus/09-report`) — what was done over a stated period,
    for the person, a manager and the CEO (DELIVERABLE.md); reads git, the docs and the event log
-   files, run by hand or a timer. Can come before chorus 03-08.
+   files, run by hand or a timer.
 
 ## Items
 

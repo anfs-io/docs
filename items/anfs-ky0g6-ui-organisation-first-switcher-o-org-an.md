@@ -107,7 +107,7 @@ page errors. Screenshots in `~/work/ky0g6-shots/`. Core docs updated (sources-an
 the dsm guide, signals-events-work) and the ui's README.
 
 Open (not decided):
-1. Plugins' machine-wide pages (`/items`, `/docs`, `/register`, chorus's) stay at the top, and
+1. Plugins' machine-wide pages (`/items`, `/docs`, `/register`, agm's) stay at the top, and
    their prefixes are refused as organisation names in the ui (the switcher names one it cannot
    show). Move them under `/admin`, or keep them?
 2. Blueprints and targets: no core tool lists them, so the ui reads `blueprint.yml` and
@@ -123,7 +123,7 @@ Open (not decided):
 6. Who owns the reserved list: it is in bash (sources.sh) and in the ui, held equal by a test;
    a plugin's prefixes are refused only in the ui.
 
-**Decided:** (the person, 2026-12-22) open question 1: dsm's and chorus's machine-wide pages move
+**Decided:** (the person, 2026-12-22) open question 1: dsm's and agm's machine-wide pages move
 under `/admin` (`/admin/items`, `/admin/docs`, ...); those words are then free as organisation
 names (the reserved list shrinks).
 
@@ -156,10 +156,11 @@ names from it.
 - `/<org>` is the root space's page under the organisation's header, what waits and its
   containers above it, its other spaces and catalog counts below; `/<org>/spaces` lists the
   others; an organisation with no root space shows its recent events in its place.
-- chorus's ui plugin (anfs-io/stack): its guard section read `wsm show` as a Hash and failed on
-  the typed result (already on main); fixed, and its tests moved to `/admin/spaces`.
+- `chorus`'s ui plugin (anfs-io/stack; the guard is agm's now): its guard section read
+  `wsm show` as a Hash and failed on the typed result (already on main); fixed, and its tests
+  moved to `/admin/spaces`.
 
-Tests: ui 390 runs, 0 failures; dsm plugin 124, chorus plugin 11, 0 failures; RuboCop clean on
+Tests: ui 390 runs, 0 failures; dsm plugin 124, `chorus` plugin 11, 0 failures; RuboCop clean on
 all three; bats organization (22), source (33), dsm docs, notices, search, refs all ok; SDK 76
 runs, 0 failures with the worktree's kernel (its drift test against the installed anfs fails
 until this kernel is installed). Headless Chrome against a trial ui (port 9494), screenshots in

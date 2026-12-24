@@ -14,7 +14,7 @@ generated: {by: claude-code, at: "2026-12-21T10:47:12+08:00"}
 already do; RSpec is removed wherever it is.
 
 Where it is today: core/containers/ui (`spec/`, 370 examples; the Gemfile and Gemfile.lock),
-core/packages/dsm/ui/spec (118), stack/packages/chorus/ui/spec, the plugin runner
+core/packages/dsm/ui/spec (118), the plugin runner
 `core/containers/ui/bin/plugin-spec`, and the docs and agent briefs that give the test command.
 The Ruby SDK (anfs-73dj6) is written in Minitest from the start.
 
@@ -25,7 +25,7 @@ The suites evaluated before the conversion, with a proposed order: anfs-l2j0l.
 
 ## Delivered: the ui and its plugins on Minitest (2026-12-21)
 
-core@2fee41f and stack@59d6b9a (chorus 0.36.3), merged to main; not pushed. Stage one of
+core@2fee41f and stack@59d6b9a (`chorus` 0.36.3), merged to main; not pushed. Stage one of
 anfs-l2j0l's plan, behaviour unchanged:
 
 - core/containers/ui: `spec/` is `test/`, Minitest 6.0.0 as Ruby 4.0.7 ships it (no mock, no
@@ -38,7 +38,7 @@ anfs-l2j0l's plan, behaviour unchanged:
 - `bin/plugin-spec` is `bin/plugin-test`; the README, AGENTS.md, the anfs-ui-page skill and
   brief-common.md's ui line give the new commands.
 - dsm's plugin: 118 examples are 116 tests (the removal test and a duplicate guard merged);
-  chorus's: 3 are 11 (a failed store show leaves no section, CHORUS_LEVEL's level_from, no repos,
+  `chorus`'s: 3 are 11 (a failed store show leaves no section, CHORUS_LEVEL's level_from, no repos,
   an empty level, `Guard.of` as a unit).
 - The AGENTS.md statuses check, which never ran under RSpec, runs now: it found packages' `gone`
   and `failed` and machines' `orphan` and `renamed` statuses missing from the kinds' meanings.

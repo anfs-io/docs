@@ -12,9 +12,9 @@ generated: {by: claude-code, at: "2026-12-20T06:52:01+08:00"}
 # dsm search: check the code repos only when commits are read; a prefix index if needed
 
 The two conditional steps of [anfs-k5trr](anfs-k5trr-chorus-search-snippets-for-the-top-rows.md),
-left when it was built (chorus 0.32.0, stack@814fcc2). After it, a search on anfs-dev is ~220 ms
-whatever it finds (the query 10-30 ms of it), so what is left is chorus around the query: ~70 ms to
-start and ~100 ms of freshness per store (`bin/bench-search` in stack/packages/chorus measures it).
+left when it was built (`chorus` 0.32.0, stack@814fcc2). After it, a search on anfs-dev is ~220 ms
+whatever it finds (the query 10-30 ms of it), so what is left is dsm around the query: ~70 ms to
+start and ~100 ms of freshness per store (`bin/bench-search` in `stack/packages/chorus` measured it; dsm's is `bench/`).
 
 - [ ] **Freshness per read**: the 6 code repos' `git for-each-ref` are ~46 ms of every search on
       anfs-dev and only commits need them. Check the repos only when `commit` is among the types

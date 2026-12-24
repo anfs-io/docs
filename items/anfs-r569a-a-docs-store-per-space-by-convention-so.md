@@ -56,7 +56,7 @@ would refuse them.
 ## Log
 
 2026-12-23 (Claude): the decisions built on branch `r569a` of the kernel (worktree
-`~/work/r569a-kernel`: 7a48a16, 13cacc4), not merged or pushed; extensions unchanged (chorus's
+`~/work/r569a-kernel`: 7a48a16, 13cacc4), not merged or pushed; extensions unchanged (the `chorus`
 plugin has no organisation pages; its 11 tests pass against this ui).
 - Routes before: `/<org>` Home, `/<org>/spaces` and `/<org>/spaces/<path>`, `/<org>/events`,
   `/<org>/<kind>[/<name>]`, `/<org>/<plugin page>` (items, units, docs, register), `?repo=` in
@@ -77,7 +77,7 @@ plugin has no organisation pages; its 11 tests pass against this ui).
   space's path); `/anfs/items/<id>?repo=anfs/docs` still opens. The store select goes to the chosen
   store's space. Admin keeps its cookie and `?repo=` (every store, no space path). dsm's CLI links
   (`DSM_UI_URL`) go to the store's space's path, `?repo=` only for a store no space has alone.
-- Tests: ui 414 runs, 0 failures; dsm plugin 127, chorus plugin 11, 0 failures; RuboCop clean;
+- Tests: ui 414 runs, 0 failures; dsm plugin 127, `chorus` plugin 11, 0 failures; RuboCop clean;
   bats wsm (16 files, reserved.bats new), dsm (13), anfs organization and source: 360 ok.
   Playwright's chromium-headless-shell against a trial ui (port 9494, the read grant, removed
   after): 10 pages at 1440x900 and 390x844, light and dark, a facet ticked (count, Clear), a
@@ -103,7 +103,7 @@ plugin has no organisation pages; its 11 tests pass against this ui).
   sub-space's (`/anfs/orig/items`), the catalog the organisation's. A space's Install and Remove:
   `POST /<org>/<space path>/install`, `DELETE /<org>/<space path>` (Admin's stay `/admin/spaces`).
 - Not built: a space that declares several stores would name its store in the path.
-- Tests: ui 416, dsm plugin 128, chorus plugin 11, 0 failures (one ui telemetry test is flaky on
+- Tests: ui 416, dsm plugin 128, `chorus` plugin 11, 0 failures (one ui telemetry test is flaky on
   main too); RuboCop clean; bats wsm, dsm, anfs organization and source: 360 ok; the headless
   shell against a trial ui (18 pages, desk and phone, light and dark): no `repo=` in any link, form or data-href, the text of items aside;
   no page errors; screenshots in `~/work/r569a-shots2/`.

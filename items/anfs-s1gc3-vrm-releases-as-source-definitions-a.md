@@ -94,7 +94,7 @@ and the hook only calls it.
 each tool's piece from an extension folder (`~/.local/lib/anfs/hooks.d/<tool>/<hook>`); core names
 no tool. vrm's piece is the bump, for a repo that a release resource names as a part; the
 resource standard's piece checks the manifests; core's layering check runs where a
-`.layering-allow` is; chorus's piece (later) warns on a commit with no `Dsm-Item:`. Each piece
+`.layering-allow` is; agm's piece (later) warns on a commit with no `Dsm-Item:`. Each piece
 decides whether it applies, so no repo is touched by a tool it does not use (today git's hooks
 path is global on the dev Mac, and anfs-dev's hooks would bump cnfs's packages too). This replaces
 anfs-dev/dev's hooks rather than reinstalling them.
@@ -156,7 +156,7 @@ the second push included); core/anfs hooks.bats 6/6, anfs-work 25/25, rpc 32/32,
 bash 10/10, work 14/14, src-show 12/12; dsm docs.bats 9/9; ui rspec 370 (0 failures), rubocop
 clean; stack/github artifacts.bats 4/4; `tests/layering.sh` clean, with no new allow lines;
 `anfs tool check vrm` all ok. settings.bats and isolation.bats fail as they do on main (unchanged
-debts, none of them vrm's). Before the merge, chorus check, chorus brief, the Claude Code hook
+debts, none of them vrm's). Before the merge, `chorus check`, `chorus brief`, the Claude Code hook
 (pre-edit deny on stack's main, session-start), `chorus show anfs-hgiui` and `chorus lint` ran
 in a temp HOME on the merged core.
 

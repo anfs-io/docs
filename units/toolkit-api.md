@@ -170,7 +170,6 @@ Plans: `../items/anfs-tz42-rpc.md`, `02-socket`; then anfs-ui's client (plan 04,
 - [anfs-d955c](../items/anfs-d955c-every-machine-changing-command-takes-n.md) task, draft: Every machine-changing command takes -n: add it where missing, a tool check rule
 - [anfs-dwzba](../items/anfs-dwzba-a-write-through-rpc-says-who-the-ui-s.md) task, draft: A write through RPC says who: the ui's viewer in each call, and in approval.given's actor
 - [anfs-ebmdf](../items/anfs-ebmdf-commands-that-write-where-they-should.md) task, draft: Commands that write where they should print: a writes audit of kernel and extensions (2026-12-25)
-- [anfs-fzo46](../items/anfs-fzo46-retire-anfs-dev-builder-commands-to-the.md) plan, draft: Retire anfs/dev: builder commands to the kernel, bench to vrm, boxes deleted, e2e to tests/
 - [anfs-g2buy](../items/anfs-g2buy-a-validate-family-in-every-tool-tool.md) plan, draft: A validate family in every tool: <tool> validate <kind>|config|installed, one row shape for all
 - [anfs-gptfs](../items/anfs-gptfs-one-command-grammar-for-every-tool-rest.md) plan, draft: One command grammar for every tool: REST methods, standard actions, alike in CLI, RPC, ui and bus
 - [anfs-lgdqk](../items/anfs-lgdqk-a-developers-package-implode-keeps.md) plan, draft: A developers' package implode keeps: standalone tools for when anfs is gone or broken, sweep first
@@ -188,5 +187,6 @@ Plans: `../items/anfs-tz42-rpc.md`, `02-socket`; then anfs-ui's client (plan 04,
 - [anfs-xhlj](../items/anfs-xhlj-anfs-ui-ux-review-critique-and-questions.md) plan, done: anfs-ui UX review: critique and questions for the person
 - [anfs-3ba3w](../items/anfs-3ba3w-the-git-hooks-run-nowhere-core-hookspath.md) bug, done: The git hooks run nowhere: core.hooksPath names core's runner at sources/core, gone since anfs-mku3m
 - [anfs-etut4](../items/anfs-etut4-the-skills-cli-from-homebrew-called.md) task, done: The skills CLI from Homebrew, called directly: no npx, no registry lookup per call
+- [anfs-fzo46](../items/anfs-fzo46-retire-anfs-dev-builder-commands-to-the.md) plan, done: Retire anfs/dev: builder commands to the kernel, bench to vrm, boxes deleted, e2e to tests/
 - [anfs-vez6n](../items/anfs-vez6n-a-performance-history-benchmarks-timed.md) plan, done: A performance history: benchmarks timed on fixtures, a release step, anfs tool bench
 <!-- /dsm:items -->

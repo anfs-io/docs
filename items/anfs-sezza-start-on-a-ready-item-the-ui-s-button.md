@@ -16,11 +16,11 @@ The person (2026-12-19): on an item whose state is `ready`, a **Start** button i
 it is the same as typing the go-ahead in the coordinating agent's chat: that session is told and
 starts the work (today: a subagent with the item's brief).
 
-1. **The request is recorded:** POST → chorus writes `start: {by, at}` onto the item (a commit
-   with `Chorus-Item:`), then emits `item.start_requested` on the bus. Git is the truth; the event
+1. **The request is recorded:** POST → dsm writes `start: {by, at}` onto the item (a commit
+   with `Dsm-Item:`), then emits `item.start_requested` on the bus. Git is the truth; the event
    is the trigger (the same shape as anfs-nvjor's answers).
 2. **The session is woken:** the coordinating session keeps one background command running,
-   `chorus watch --start [--source S]` (built on anfs-nvjor's `chorus wait`), which exits with
+   `dsm watch --start [--source S]` (built on anfs-nvjor's `dsm wait`), which exits with
    the item's id when a start is requested; the harness wakes the agent, which reads the item and
    starts it, then re-arms the watch. Which session coordinates a source is recorded (the latest
    to arm the watch); with none armed, the ui says "no session is listening" rather than

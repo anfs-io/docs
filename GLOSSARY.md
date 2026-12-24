@@ -249,8 +249,9 @@ The agent manager, anfs/agm: the agents a space defines, their sessions, and the
 every harness runs. Its guard stops an edit on a governed repository's default branch, and only
 the person skips it.
 
+- Avoid: chorus
 - Old names: chorus (the guard, the skips and a session's brief, until anfs-1cmao)
-- Decided: anfs-1cmao, anfs-ov2uo
+- Decided: anfs-1cmao, anfs-ov2uo, anfs-yf77n
 
 ## The docs store's format
 
