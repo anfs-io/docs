@@ -89,3 +89,5 @@ variable "vars"   { type = map(string) }
 - [ ] After `pmm image build -f debian-13`, `pdm list` shows the deployment's image as stale and
       `pdm up` publishes the new build and replaces the VM
 - [ ] `anfs implode` leaves no pdm state; it does not destroy deployments (it says which are up)
+
+Dropped by the person (2026-12-24, the triage of the ready items): pdm superseded by pim (anfs-w6lbp; its Q8 proposes dropping these).
