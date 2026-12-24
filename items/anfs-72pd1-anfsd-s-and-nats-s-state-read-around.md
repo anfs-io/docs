@@ -7,7 +7,6 @@ state: draft
 unit: agents
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T05:03:35+08:00"}
-needs: person
 ---
 
 # anfsd's and nats's state read around them: agm, wsm, anfs bug, anfs-bus, the ui, a hook
@@ -33,7 +32,7 @@ When this is done:
   `:anfsd:`, `:nats:` or `:anfs:events` line, unless the item that removes it is a contract (a
   mount the ui is given, declared by its keeper).
 
-**Needs the person:** 3 (1 and 2 are decided, below).
+Asked (answered below):
 
 1. agm and anfsd (`bin/agm`, `lib/agm/runs.sh`: 20 hits). agm writes anfsd's control files
    (`agents/<id>/<role>/up|down`, `paused`, `redispatch/`) and reads its records (`runs/*/run.json`,
@@ -142,3 +141,5 @@ When this is done:
 - Live: `ppm install anfs/anfsd` (the person's: it restarts anfsd) links `~/.local/lib/anfsd`;
   until then agm here says anfs/anfsd is older than agm (69). Later: the same in Go (`anfsd run
   ls|show --json`, `anfsd pause|resume`, `anfsd agent up|down`), not built.
+
+**Decided:** (the person, 2026-12-25) question 3 is deferred until further notice: the ui no longer ships as a container (anfs/ui runs on the host's Ruby as the user service io.anfs.ui, 127.0.0.1:9292), so its `containers/ui/compose.yml` mounts are not what runs. They matter only if the ui goes back into a container, which the person keeps as an option; then this question comes back. The two allow lines stay until then.
