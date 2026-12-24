@@ -35,6 +35,10 @@ store's items.
 
 ## Log
 
+### 2026-12-24
+
+- Reversed (anfs-860hm Q4, kernel 398dd63b): new makes no item and report.created carries no item; until agm message lands (anfs-iwpr3) a report makes no item. The question above is moot: do not point ANFS_REPORT_TO at the store's BACKLOG.md (it would be written as a plain file)
+
 - Built (claude-code, 2026-12-24), merged to main, not pushed: kernel c70167c8 (in a docs store
   `anfs bug new` writes the report's item itself, anfsd up or not, on a host that writes the store,
   then logs `report.created` with `item=<dsm id>`; a leaf's event has none, the hub's sink makes
