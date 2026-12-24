@@ -709,3 +709,43 @@ b) `message.sent` with a kind. Rec: a.
 **Needs the person:** part B (`agm job`, `ANFS_JOB`, the `jobs` directory) as one merge on a
 quiet host, the coordinator moving the directory and rebuilding anfsd right after. Rec: yes,
 when the wsm job and the triage agents have landed.
+
+pcm's job (claude-code), merged: kernel bfaaa359, sdk 0b32a49, extensions 7eb5ced.
+- `CLI_NOUN=container`: `container list|show|path|cd|install|up|build|down|remove|bind|unbind|ps|
+  exec|logs|run|shell|reset|upgrade`, typed as before, the methods `pcm.container.*`, their
+  argument `container` (was `service`; `-s --service` stays: a compose service). `down`'s alias
+  `stop` goes with every `--alias` and `--grant read`; a stack's stopped container is `down`.
+  `machine supported` is `machine show` (`--detail text`, 69 as before; stm's `supported:` check).
+  `init` and `implode` take `-n` (init's plan a row; implode's its list, then stops). pcm's
+  snapshots and podman machine are state kinds (container-snapshots, podman-machines: pmm has
+  snapshots and machines of its own). `validate container` was g2buy's.
+- `outdated` is `upgrade -n`: none or several containers is the survey, as outdated was (a row per
+  image tag; SUPPORT, product, cycle and eol in the row and its JSON; `outdated.json` still
+  written, validate's support rule unchanged but for its words); one container is the plan (its
+  row, then upgrade_check's steps; a blocked or unknown one is its row, exit 0; a refusal comes
+  after the row, exit 1). `--json` is `{"services": [...]}` either way, `"steps"` with one. The
+  first column stays SERVICE (`service`): CONTAINER would be the kind's, and SOURCE (the source's
+  pin) beside it then fails validate's columns rule.
+- Callers: the ui-kit's Restart (`pcm.container.down` and `up` with `container:`), the pcm plugin's
+  kind and toggle, stm's supported check, the keys table, docs, the pcm-containers skill, the
+  postgres and authentik READMEs.
+- Tests: pcm's own suites are off for agents (AGENTS.md, "pmm's and pcm's suites are off"):
+  updated for the new names (upgrade.bats's outdated tests now `upgrade -n`, machine.bats), not
+  run; the person runs them with `ANFS_TESTS_PMM_PCM=1`. Run: core rpc-declared, rpc, registry
+  (41–43, 77, 78), resolve (31), stm stacks (49: also on main), tool; ownership, layering, calls;
+  `anfs tool validate pcm`: no fail (grammar, dry-run and help-width ok now); the SDK's 85; the
+  ui's 396 (the known three), fleet-ui's 24, the plugins'; a smoke of upgrade -n, init -n,
+  implode -n and machine show in a temp HOME with fakes first; Containers and Admin on a trial ui
+  (the job's plugins) through Playwright's headless shell, two sizes, light and dark, no console
+  errors. Partitia calls no `pcm.*` method: no hand-back.
+- Not moved to the plan shape: pcm's actions (pcm is in a triage agent's area): renames only.
+- `pcm upgrade -n` is a write grant, as every run of a write verb is (methods.sh's cli_grant reads
+  no `-n`); outdated was a read, so a run (anfsd denies it writes) cannot survey upgrades now.
+- The live ui: its Restart button calls `pcm.down` until restarted; restart it from a terminal
+  (`anfs ui restart`). A ui that reloads its plugins (development) breaks on the pcm plugin's
+  `pcm.container.list` until its app is restarted with the new SDK.
+
+**Needs the person:** a `-n` run of a write verb needs the write grant (cli_grant), so `pcm
+upgrade -n` (once `outdated`, a read) and every other preview are refused to a run. a) a `-n` run
+of a command declared `--changes` is a read (cli_grant and the schema), for every tool. b) keep
+it. Rec: a.
