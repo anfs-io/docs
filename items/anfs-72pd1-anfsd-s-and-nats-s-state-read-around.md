@@ -143,3 +143,32 @@ Asked (answered below):
   ls|show --json`, `anfsd pause|resume`, `anfsd agent up|down`), not built.
 
 **Decided:** (the person, 2026-12-25) question 3 is deferred until further notice: the ui no longer ships as a container (anfs/ui runs on the host's Ruby as the user service io.anfs.ui, 127.0.0.1:9292), so its `containers/ui/compose.yml` mounts are not what runs. They matter only if the ui goes back into a container, which the person keeps as an option; then this question comes back. The two allow lines stay until then.
+
+2026-12-24 (Claude): the follow-up to question 2 built and merged (fast-forward), not pushed:
+`WSM_SPACES_HOME` and `ANFS_WORK_HOME` are gone, the homes a standard (the person, 2026-12-25).
+Kernel `d4459d98`, `dcfeec60`, `0a9d03c5`; extensions `99950be`; anfs/anfs `022a5e6`; runtime
+`be98bec`; sdk `da14f37`.
+- What reads the path: paths.sh's `anfs_spaces_home` and work.sh's `anfs_work_home`,
+  `$ANFS_DATA_HOME/{spaces,work}` (`$XDG_DATA_HOME/anfs/`), nothing else; `anfs_conf_env_only`
+  drops `ANFS_WORK_HOME`; agm's work.sh holds the path as `AW_HOME`; dsm's stores.sh's fallback
+  the same. The claude hook's gate is `${ANFS_DATA_HOME:-${XDG_DATA_HOME:-~/.local/share}/anfs}/spaces`
+  without a fork or wsm (a GUI-started Claude Code finds it too), and a directory below the home's
+  link target counts (the person's link at that path). The shell snippet's export is gone:
+  nothing needs it. anfsd: `config.Paths.Work` (its match plan named `$ANFS_WORK_HOME`, else the
+  old `~/work`).
+- `wsm home list` and `path` are `wsm home show` (`Spaces`, `Work`; `--json {spaces, work}`).
+- Claude's choice: ppm show's kinds say a kind's class as `type` (anfs-y7xwg's `class` stopped
+  the SDK's generator: a word Ruby's objects have; its one consumer reads only the name). The ui
+  vendors sdk `da14f37`; fleet-ui stays at `4ddeab8`: the newer SDK's typed results break its views
+  (its own job).
+- Tests: the touched bats files (wsm's 20, agm's work, interaction and agm, core's conf,
+  organization, push, scope, work, source*, ppm's and pcm's scope, anfsd's inbox, hrm's, dvm's,
+  claude's hook and failsafe, dev's hooks) set the XDG tree, not either variable: all pass but
+  ones that fail the same on main (core work.bats's ANFS_LIB test, anfsd inbox's show, dvm's
+  `anfs device`, claude hook.bats 19 to 22). Go config, postmerge, cmd/anfsd ok; the SDK's 81 and
+  RuboCop ok; the ui's 3 failures as on main. `tests/ownership.sh`, `tests/layering.sh` 0;
+  `anfs tool check` wsm, agm, core, dsm, claude: no new fail.
+- The wsm coordinator.bats snippet test (exported `WSM_SPACES_HOME`) is now "exports no spaces'
+  home, asks wsm nothing"; it passed on main here.
+- Left to the person: a new shell (this one's `WSM_SPACES_HOME` and `WSM_SPACES_HOME_SHELL` are the
+  old snippet's, read by nothing now); anfsd rebuilt or released for its plan's work path.
