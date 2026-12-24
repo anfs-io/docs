@@ -73,3 +73,5 @@ docs clone) and update core there.
   store only. A leaf that is a project's home while the hub has no clone of it is not covered.
 - Not done here: the `anfs config get ANFS_REPORT_TO` "not a anfs setting" oddity; `anfs report
   list` on a docs-store target is [anfs-2erw](anfs-2erw-anfs-report-list-shows-nothing-for-a.md).
+
+Dropped by the person (2026-12-24, the triage of the ready items): The sink is deleted with anfs bug (runtime 10c170d, 9e047a8).
