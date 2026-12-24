@@ -280,3 +280,5 @@ Questions that came up in the build (not decided here):
 8. The older plans in this unit (anfs-nrjj, anfs-cajq, anfs-2hxg: the `pdm` model): dropped or
    reshaped for Proxmox VMs.
 
+
+**Decided:** (the person, 2026-12-24) Q8: yes, the pdm unit is dropped (anfs-2hxg, anfs-cajq, anfs-nrjj), superseded by pim.
