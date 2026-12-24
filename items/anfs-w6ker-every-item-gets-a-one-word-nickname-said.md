@@ -25,3 +25,5 @@ Today: `aka:` (146 items) holds the names an item is also found by, its old path
 6. "alias" goes in the consumers' glossary (a person meets it in lists, the ui and the asks), and is never again a command's other name (those are short forms, anfs-gptfs Q2): yes?
 
 **Decided:** (the person, 2026-12-24) the word is "alias", not "nickname".
+
+**Decided:** (the person, 2026-12-24) Q1, changed: an alias is unique only among the active items (draft and ready, not done or dropped), and is reused once its item is closed; it is not unique for ever, nor across stores.
