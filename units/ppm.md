@@ -39,7 +39,6 @@ upgrade` themselves; `ppm upgrade` now brings it up to date.
 - [anfs-wvjlo](../items/anfs-wvjlo-ppm-list-a-source-column-the-label-of.md) task, draft: ppm list: a SOURCE column, the label of the source a package comes from
 - [anfs-cmkek](../items/anfs-cmkek-ppm-changed-the-installed-packages-a.md) task, draft: ppm changed: the installed packages a commit range touches, for the install after a merge
 - [anfs-y7xwg](../items/anfs-y7xwg-anfs-reads-ppm-s-tracker-and-package-yml.md) plan, draft: anfs reads ppm's tracker and package.yml itself: through ppm list --json and --meta
-- [anfs-zcfzt](../items/anfs-zcfzt-ppm-remove-no-n-plan-and-brew-s.md) bug, draft: ppm remove: no -n plan, and brew's autoremove takes formulae the run never showed
 - [anfs-pf70](../items/anfs-pf70-ppm-upgrade-wants-json-for-anfsd.md) task, done: ppm upgrade wants --json for anfsd
 - [anfs-imju](../items/anfs-imju-upgrade.md) plan, done: ppm upgrade
 - [anfs-lgd3](../items/anfs-lgd3-software.md) plan, done: ppm software list; ppm upgrade -n as lists
@@ -57,4 +56,5 @@ upgrade` themselves; `ppm upgrade` now brings it up to date.
 - [anfs-hwm1](../items/anfs-hwm1-fresh-debian-install-fails-on-a-held.md) bug, done: Fresh Debian install fails on a held dpkg lock, said as psm not installed
 - [anfs-k1hm](../items/anfs-k1hm-upgrade-clears-an-old-host-s-leftovers.md) task, done: Upgrade clears an old host's leftovers: gone packages' links and trackers, pre-psm skill dirs
 - [anfs-ycgo](../items/anfs-ycgo-the-ppm-command-link-vanished-on-mbp2.md) bug, done: The ppm command link vanished on mbp2 while ppm stays recorded as installed
+- [anfs-zcfzt](../items/anfs-zcfzt-ppm-remove-no-n-plan-and-brew-s.md) bug, done: ppm remove: no -n plan, and brew's autoremove takes formulae the run never showed
 <!-- /dsm:items -->

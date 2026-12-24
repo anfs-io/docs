@@ -3,9 +3,10 @@ type: item
 id: anfs-zcfzt
 title: "ppm remove: no -n plan, and brew's autoremove takes formulae the run never showed"
 kind: bug
-state: draft
+state: done
 unit: ppm
 created: 2026-12-24
+closed: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T09:50:08+08:00"}
 ---
 
@@ -69,6 +70,10 @@ back as the dependency of the formula its package declares (`ppm install <packag
 hand.
 
 ## Log
+
+### 2026-12-24
+
+- state: draft → done (claude-code)
 
 - 2026-12-24: merged to kernel main as aee2ea62 (not pushed). Suites: ppm's and stm's whole
   `tests/` and pcm's packages/remove, all pass but five that fail on main as well (ppm
