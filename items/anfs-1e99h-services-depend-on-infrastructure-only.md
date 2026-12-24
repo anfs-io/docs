@@ -42,6 +42,20 @@ Asked (answered below):
 
 ### 2026-12-24
 
+- What the build settled, and what is left
+  What the build settled within the answers:
+  - One KV bucket per owner (`agm`, `ppm`, anfsd's own `anfsd`), a NATS user each that writes its bucket only and reads every bucket; anfsd names none but its own and watches every bucket (listed every 10 s and at each reconnect).
+  - `dispatch.pause` = `{"paused","since","by","reason"}`; the newest by `since` holds, a pause winning a tie; `agm resume` writes one a second past the newest. Fail closed: NATS away, a bucket not yet read, no key anywhere, or a bad value, and no run starts.
+  - Handlers' declarations: `handler.<org>.<name>` = `{"package","schedule"}` in ppm's bucket, published by anfs/anfsd's ppm callback (ppm itself is core and has no bus); a change on the bus steps the clock at once.
+  - The inbox's subjects follow the grammar's mapping of the commands: `agm message answer` is `message.answered`, `agm message send --ask` is `message.sent` (kind approval, its subject the new approval's id, agm's). anfsd acts only on its host's lines that no run wrote (no `actorrun`) and whose actor is no claim; it acks before acting (a step outlasts any ack wait; a second answer is refused as not waiting).
+  Still to do: the reads (approvals, unhandled work, runs, the summary, redispatch's request) go through anfsd's library still: the next step is anfsd publishing them as state in its bucket, then the library goes. anfsd still calls `wsm ls --json` and `wsm policy ls` (spaces' declarations: wsm's bucket) and agm (`agm work path|new|env` for a run's job, `agm session watch`). anfs-9h15d's event handlers (a declared event, the event on stdin) are not built: only its clock.
+- The build (an agent of the coordinator): the pause, the handlers' declarations and the inbox on the bus
+  Merged (ff-only), each leaving main working:
+  - runtime 6a83a99, dcea15f, dbc2b96, 18b2bcb: `internal/kv` (every owner's bucket watched; `dispatch.pause`, failing closed), `anfsd migrate` (the flag file into anfsd's bucket), the breaker writes anfsd's bucket, dispatch.json's `paused`; the clock's jobs from `handler.<org>.<name>` keys (no `ppm list` call); the inbox on the bus (consumer `anfsd-inbox`: `message.answered`, `message.sent` kind approval), `anfsd inbox`, `answer.json` and `dismiss.json` gone, the record's `outcome`.
+  - kernel abbb2aa3, 50dd81b6, 0075e324, 51384a1b, 94eeeae2: nats's user per KV owner (agm, ppm) and `kv.sh`; `agm pause|resume|paused` on KV, anfsd's pause functions gone; anfsd's ppm callback publishes `meta.schedule` into ppm's bucket; `anfs_event_log --strict`; `agm message answer` and `send --ask` write the events (the terminal's id typed back in agm), `--wait` reads the record's outcome.
+  - events e31f396: REGISTRY.md and SPEC.md §4 (the inbox's events; `approval.failed` reason `invalid`).
+  - The stream's limits were already 90 days, 1 GiB, discard old (runtime config.go): nothing to change.
+  - The test the pause's answer asked for: runtime `TestPauseWhileStoppedHoldsAfterStart` (a pause written while anfsd is stopped holds after its start; no flag file).
 - anfs-iwpr3's agm message adds to what goes: agm sources ~/.local/lib/anfsd for the messages (anfsd_approvals, anfsd_approval_find/read/where, anfsd_policy_where, anfsd_unhandled, anfsd_run_read record|event|verify|dismissed, anfsd_inbox_summary, the last also on agm's hot path) and execs anfsd inbox answer (approve, refuse, dismiss) and anfsd inbox ask; redispatch stays anfsd_redispatch_request + SIGHUP
   On the bus instead: the approvals and unhandled work as reads by request/reply (or anfsd
   publishing them as last-known state), an answer as a request event anfsd consumes (the result
@@ -52,3 +66,5 @@ Asked (answered below):
 The REST grammar was decided 2026-12-25 (its names are all this item needs, Q4), so `after: anfs-gptfs` is dropped.
 
 The person (2026-12-25): `anfsd inbox` (agm message answer and send --ask's transport today) is removed by this work, not kept: the bus delivers answers, then the command and answer.json go (anfs-5biq8).
+
+**Needs the person:** agm and the bus. The item says agm depends on nats; the person said the base has no bus (2026-12-15), and agm is in the base. As built, agm uses anfs/nats's `kv.sh` when it is installed and says so (exit 69, "the bus (anfs/nats) is not installed here") for `pause`, `resume` and `paused` without it; `agm message answer` and `send --ask` need only the event log; agm's package.yml does not depend on anfs/nats. Recommendation: keep it so (the bus optional for agm, needed only by what talks to anfsd).

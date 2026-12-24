@@ -21,3 +21,9 @@ stdin); anfsd subscribes and calls it. The report sink (anfs-zf3vi) and the cloc
 
 Why: anfsd keeps a job only when it holds a subscription, a listener, a timer or a process's
 life, and only moves an event or calls a declared command (recommendation 1).
+
+## Log
+
+### 2026-12-24
+
+- The clock's half is built in anfs-1e99h: a package's meta.schedule reaches anfsd as handler.<org>.<name> in ppm's KV bucket (anfs/anfsd's ppm callback publishes it), and anfsd asks no tool; a declared event's handler (the event on stdin) is not built yet
