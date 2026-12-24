@@ -3,9 +3,10 @@ type: item
 id: anfs-j33t
 title: "Name and trademark check: a public brand from the chorus family, before registering a domain"
 kind: task
-state: ready
+state: dropped
 unit: website
 created: 2026-12-17
+closed: 2026-12-24
 generated: {by: claude-code, at: "2026-12-17T11:28:28+08:00"}
 ---
 
@@ -32,3 +33,9 @@ in queries. Rank them, recommend one or "keep ANFS + the story", and ask the per
 is registered (the person registers, never an agent).
 
 Dropped by the person (2026-12-24, the triage of the ready items): a brand from the chorus family: Chorus eliminated (anfs-yrz1's vocabulary dropped).
+
+## Log
+
+### 2026-12-24
+
+- state: ready → dropped (claude-code)

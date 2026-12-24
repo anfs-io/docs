@@ -26,7 +26,6 @@ Related ideas: anfs-z8v5 (features from the reports, published by an agent), anf
 - [anfs-j9ru](../items/anfs-j9ru-anfs-io-content-what-anfs-is-today-and.md) plan, ready: anfs.io content: what anfs is today, and how to install it
 - [anfs-mu2l](../items/anfs-mu2l-host-anfs-io-the-astro-site-on.md) plan, ready: Host anfs.io: the Astro site on Cloudflare, deployed on merge
 - [anfs-yctw](../items/anfs-yctw-bootstrap-cloudflare-for-anfs-io-account.md) plan, ready: Bootstrap Cloudflare for anfs.io: account, R2 state, token, DNS under tofu
-- [anfs-j33t](../items/anfs-j33t-name-and-trademark-check-a-public-brand.md) task, ready: Name and trademark check: a public brand from the chorus family, before registering a domain
 - [anfs-c9rd](../items/anfs-c9rd-anfs-io-a-news-and-articles-section.md) idea, draft: anfs.io: a news and articles section
 - [anfs-jkim](../items/anfs-jkim-anfs-io-brand-name-mark-palette-type-and.md) idea, draft: anfs.io: brand: name mark, palette, type and tone
 - [anfs-jvis](../items/anfs-jvis-anfs-io-privacy-respecting-site.md) idea, draft: anfs.io: privacy-respecting site analytics
@@ -34,4 +33,5 @@ Related ideas: anfs-z8v5 (features from the reports, published by an agent), anf
 - [anfs-w6knb](../items/anfs-w6knb-marketing-ideas-the-person-s-running.md) plan, draft: Marketing ideas: the person's running list (collected as found)
 - [anfs-tvg2n](../items/anfs-tvg2n-ans-mar-2026-how-close-anfs-came-to-its.md) task, draft: ans (Mar 2026): how close anfs came to its first vision, and what its docs' voice offers
 - [anfs-h0i9](../items/anfs-h0i9-website-repo-its-planning-files-into.md) plan, done: website repo: its planning files into chorus
+- [anfs-j33t](../items/anfs-j33t-name-and-trademark-check-a-public-brand.md) task, dropped: Name and trademark check: a public brand from the chorus family, before registering a domain
 <!-- /dsm:items -->
