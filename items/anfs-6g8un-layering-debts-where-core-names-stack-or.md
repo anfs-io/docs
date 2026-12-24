@@ -14,7 +14,7 @@ generated: {by: claude-code, at: "2026-12-20T08:47:29+08:00"}
 
 The rule (the person, 2026-12-20): **core never calls or names anything in stack, and core knows
 no specific agent.** Harnesses (Claude Code, OpenCode, Pi, herdr, Firstmate, Codex...) and stack
-tools (chorus, cim, ctm, tsm, vsm, fnox...) are stack's. Core defines contracts (events, file
+tools (cim, ctm, tsm, vsm, fnox...) are stack's. Core defines contracts (events, file
 formats, extension points such as the ui's plugins, rpc's declared verbs); stack provides the
 adapters core discovers. Stack may use core, never the reverse. Written down in core AGENTS.md
 ("Layering", at the top), stack AGENTS.md (its opening) and AGENT-NATIVE.md principle 3.
@@ -44,11 +44,11 @@ installed on a host (`ppm install anfs-dev/dev`).
 Each: where, the contract core should define, where the adapter goes.
 
 1. **Comments, help examples and messages that use a stack tool as the example** (most of core's
-   116 non-test lines): the ui's comments naming chorus as "the plugin" (facets, filter_sidebar,
+   116 non-test lines): the ui's comments naming `chorus` as "the plugin" (facets, filter_sidebar,
    list_page, layout, plugin, plugin_sections, markdown, events.rb, container.yml, bin/plugin-spec),
    cim, ventoy, ovm, tsm, fnox, solana (`lgat/solana`) in lib comments (cli.sh, iso.sh, pins.sh,
-   callbacks.sh, mask.sh, paths.sh, tool.sh, sources.sh, pmm's sources/topics/commands), `ppm
-   --example "... herdr"`, `--meta vsm.backend`, psm's example.yml (`stack/chorus`), the chorus
+   callbacks.sh, mask.sh, paths.sh, tool.sh, sources.sh, pmm's sources/topics/commands),
+   `ppm --example "... herdr"`, `--meta vsm.backend`, psm's example.yml (`stack/chorus`), the `chorus`
    stack's decision-20 notes in stacks.sh, install.sh, system/stack.yml, pcm packages.sh, nats
    bus.sh, lease.sh's and config.sh's harness examples, `anfs`'s rpc comment (`tool: chorus`).
    Contract: none needed; reword to a neutral example (`acme/tool`, "a plugin", "a package's
@@ -59,10 +59,10 @@ Each: where, the contract core should define, where the adapter goes.
    `claude` as a package), anfs's work.bats (stack's executables), gum.bats, stacks.bats,
    callbacks.bats, conf.bats, wsm's install/manage, pmm's solana. Contract: none; neutral names
    (`acme/widget`).
-3. **report.sh writes into a chorus project** (and report.bats): already folded into anfs-hgiui
-   as anfs-0l2b and anfs-2erw. Contract: the report sink writes a dsm item (core); chorus reads
-   it. Runtime's `internal/sink` and `notify.go` (Chorus-Item trailer, "a chorus project",
-   chorus-notify) go with it: allowlisted under anfs-hgiui.
+3. **report.sh writes into a docs store** (and report.bats): already folded into anfs-hgiui
+   as anfs-0l2b and anfs-2erw. Contract: the report sink writes a dsm item (core); dsm reads
+   it. Runtime's `internal/sink` and `notify.go` (the `Chorus-Item` trailer, "a chorus project",
+   `chorus-notify`) go with it: allowlisted under anfs-hgiui.
 4. **anfs-work's `.claude/.cc-writes`** (`JOB_SCRATCH`, anfs-u4nx). Contract: a harness package
    declares its scratch paths, `meta.agent.scratch: [.claude/.cc-writes]`; anfs-work reads them
    with `ppm list --meta agent.scratch`. Adapter: stack/claude's package.yml.
@@ -196,3 +196,5 @@ and runtime vendor them, so the check skips that copy): a change in anfs-io/even
   - anfs/anfs's ownership hit (`anfs-callback` reading ppm's state) is gone: the anfs/dev
     retirement moved anfs callback to the kernel's anfs/tool (dev 0.12.0); no `.ownership-allow`
     is needed there.
+
+**Decided:** (the person, 2026-12-25) question 3 (item 5): each harness package declares the variable that identifies it (`meta.agent.actor_env`, beside the display names `meta.agent` already holds), and core reads the declarations through ppm; no hook needed, so runs anfsd starts get their actor too.
