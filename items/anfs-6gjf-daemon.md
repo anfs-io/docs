@@ -3,10 +3,11 @@ type: item
 id: anfs-6gjf
 title: "the daemon: NATS, the shipper, dispatch, supervision (index)"
 kind: plan
-state: ready
+state: done
 unit: agents
 aka: [agents/02]
 created: 2026-10-23
+closed: 2026-12-24
 ---
 
 # Plan 02 — the daemon: NATS, the shipper, dispatch, supervision (index)
@@ -292,3 +293,9 @@ the ones it needs, and the toolkit API's `watch` stays until then.
   (`--add-dir`, `--sandbox`, `--print-timeout`, headless denials), on this Mac.
 
 Closed done by the coordinator (2026-12-24, triage of the ready items): NATS, shipper, dispatch, supervision (index): Index of 02a–02d, all built (runtime anfsd, nats); retired words (daemon, roles).
+
+## Log
+
+### 2026-12-24
+
+- state: ready → done (claude-code)
