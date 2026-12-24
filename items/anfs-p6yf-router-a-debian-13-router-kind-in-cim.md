@@ -132,3 +132,5 @@ config import". Proposed, not written there.
 In the research file's Sources (read 2026-12-17). Not verified: openwrt.org (refused the
 automated fetch), MikroTik's licence page and the OPNsense forum (search excerpts only), VyOS
 Stream's security-fix policy (a search excerpt), package versions in trixie.
+
+Closed done by the coordinator (2026-12-24, triage of the ready items): a Debian 13 router kind instead of VyOS: Done: extensions c02ced0 (cim 0.9.0 kinds/router), 1500802 (images/router).
