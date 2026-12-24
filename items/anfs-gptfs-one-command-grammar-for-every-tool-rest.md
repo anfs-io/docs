@@ -267,7 +267,7 @@ The tools, in the order their users meet them (kernel, then extensions):
   `section` → `section show`; `id` → `show` (its id), `id create` (`--new`); `repo id` → `repo
   show`; `mcp sync` → `mcp apply`; `lease holder` → `lease show`; `wait` → `event wait`; `validate`
   → `validate space` (g2buy)
-- [ ] dsm (18): `new item` → `create` (typed `dsm new`); `new doc` → `doc create` (typed `dsm doc
+- [x] dsm (18): `new item` → `create` (typed `dsm new`); `new doc` → `doc create` (typed `dsm doc
   new`); `doc` → `doc list`; `decision` → `decision list`; `feature` → `feature list`; `next` →
   `list --unblocked`; `counts` → `count`; `log` → `log create`; `state` → `update <id>
   state=<state>` (Q6); `set` → `update <id> <field>=<value>` (Q6); `question` → `question list`,
