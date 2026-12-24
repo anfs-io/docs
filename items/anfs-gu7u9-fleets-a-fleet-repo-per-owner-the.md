@@ -89,7 +89,7 @@ attributes of its entry.
 1Password, a service account's token, for example). Mechanisms later: the concept first, since
 the fleet is the key to federating machines, and to third parties on behalf of an organisation.
 
-**Decided:** (the person, 2026-12-23) a fleet's member is a **fleet node** (the builders'
+**Decided:** (the person, 2026-12-23) a fleet's member is a **fleet node** (the developers'
 glossary until the fleet's tool ships). A cluster's physical nodes (RWS's Proxmox boxes, managed
 by cim) are its fleet's nodes: the fleet lists every physical box, and cim's site refers to them
 (replacing the proposal to list the cim site rather than its nodes). A lab's nodes, pmm VMs, are

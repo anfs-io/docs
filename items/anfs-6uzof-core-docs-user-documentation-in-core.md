@@ -22,7 +22,7 @@ The person, 2026-12-18: start anfs's user documentation in core's `docs/`.
   no "we tried X", no item ids in the prose (a "Further reading" link to an item only where it
   truly helps; prefer none). Markdown with Mermaid. Categorized; core's README holds a table of
   contents into it.
-- **anfs-dev/docs** (this source) is for **builders**, who build or extend anfs: conventions and
+- **anfs-dev/docs** (this source) is for **developers**, who build or extend anfs: conventions and
   standards (how to write a tool, a Roda app, a ui plugin), internals, and how it got here: plans,
   findings, decisions and why, the work in progress.
 - **Tool reference stays in each package's README** (core's and stack's packages, containers,
@@ -84,10 +84,10 @@ Still to write:
 - [ ] T010 the README's opening, once docs-cleanup's last plan states what anfs is (the unit's
   decision 2): the README then points at `docs/architecture/overview.md` for the rest.
 
-Written for builders instead, here: `standards/roda-apps.md`, the Roda conventions (REST per
+Written for developers instead, here: `standards/roda-apps.md`, the Roda conventions (REST per
 resource, hash_branches, symbol/class matchers, path, Phlex partials, typecast_params, all_verbs
 and forms, route_csrf, type_routing/json, error handling, telemetry, auth), checked against Roda
-3.111's docs. Proposed: a `standards/` directory here for builders' conventions (this page, the
+3.111's docs. Proposed: a `standards/` directory here for developers' conventions (this page, the
 tool standard now in core's AGENTS.md and the `anfs-tool` skill), when the person agrees; until
 then `notes/`.
 
@@ -117,9 +117,9 @@ anfs-3fgrt (a cim site's own README, generated: a different document).
   nats and anfsd in its tables), AGENTS.md's "Documentation" section; `.gitignore` ignored
   `docs/` (ff8c4d0), taken out.
 - stack@4b351b0: AGENTS.md's "Documentation" pointer.
-- The person's correction: core/docs is for consumers, builders' material is here.
+- The person's correction: core/docs is for consumers, developers' material is here.
   core@518534e: the Roda page out of core (to `standards/roda-apps.md` here), AGENTS.md's split as
-  consumers and builders, a builder-level line out of the overview; stack@68f2cb2 the same
+  consumers and developers, a developer-level line out of the overview; stack@68f2cb2 the same
   wording; this source's README says the mirror.
 - Found while writing: core AGENTS.md says a running qemu machine is snapshotted running (pmm
   0.18), but since 0.18.1 that path is off unless `PMM_SNAPSHOT_LIVE=1` (snapshot.sh); the

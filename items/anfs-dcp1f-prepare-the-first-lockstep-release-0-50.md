@@ -84,7 +84,7 @@ errors.
 - `concepts/sources-and-the-catalog.md`: following a release (refs).
 - `architecture/overview.md`: space.yml's resource keys and `wsm migrate`; `rules:`/`wake:`,
   `approvals:`; the API's detach.
-- `architecture/signals-events-work.md`: `rules:` for dispatch; the alerting plan (a builders'
+- `architecture/signals-events-work.md`: `rules:` for dispatch; the alerting plan (a developers'
   note, already anfs-soew's) out.
 - `README.md`: dsm is in the base and chorus is the workflow; dispatch is `rules:`; notifications
   off by default; following the release; the What's new and guides rows.

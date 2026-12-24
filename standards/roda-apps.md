@@ -9,7 +9,7 @@ items: [anfs-n5llj, anfs-1kqgu, anfs-8fdma, anfs-nqwgb, anfs-1fouv]
 
 # Roda apps: conventions
 
-For builders of anfs: how anfs's web apps are written. (Consumers' documentation is core's
+For developers of anfs: how anfs's web apps are written. (Consumers' documentation is core's
 [docs/](https://github.com/anfs-io/system/tree/main/docs).)
 
 anfs's web apps are [Roda](https://roda.jeremyevans.net) apps with [Phlex](https://www.phlex.fun)

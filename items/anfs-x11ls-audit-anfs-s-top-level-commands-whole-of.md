@@ -21,7 +21,7 @@ for the top level: `anfs` holds what operates on anfs as a whole (organisations,
 install: setup, implode; the log, events, rpc); a command managing one kind of resource belongs to
 that kind's tool. Candidates found by it (2026-12-23, 23 commands of its own and 5 from
 packages): `ls|show|install|rm|path` (stacks: one kind, in the top level); `catalog` (blueprints
-and targets: pim's kinds); `tool`, `interaction` (builder concerns: a builder package through the
+and targets: pim's kinds); `tool`, `interaction` (developer concerns: a developer package through the
 `anfs-<name>` mechanism, as `work` and `hook` are, so a consumer's `anfs -h` stays short); also
 `onboard` beside `setup`, `notify`, `callback`, `report`. Apply the test to each and propose a
 home; a discussion, not a change yet. Related: anfs-rcld0 (the tool test), the anfs-tool skill.
@@ -30,7 +30,7 @@ home; a discussion, not a change yet. Related: anfs-rcld0 (the tool test), the a
 
 Proposed, not decided. Read against kernel 999c340 (`b1c156c`, the anfs-tool skill's step 0),
 the SDK's schema, the ui (`kernel/containers/ui`, the dsm plugin), runtime, extensions and the
-skills. Users: C a consumer at the terminal, B a builder, A an agent; then the code that calls it.
+skills. Users: C a consumer at the terminal, D a developer, A an agent; then the code that calls it.
 Every method in the schema is `experimental` (sdk/README.md), so renaming one is allowed in any
 release: the SDK is regenerated, nothing more. Event types are named by noun (`report.created`,
 `package.installed`), never by tool, so no step below changes an event type or a NATS subject.
@@ -40,19 +40,19 @@ release: the SDK is regenerated, nothing more. Event types are named by noun (`r
 | Command (RPC methods) | Operates on | Users | Keep or move | New home | Reason |
 | --- | --- | --- | --- | --- | --- |
 | `organization` ls show add rm set migrate (`anfs.organization.*`) | the organisations | C, setup; the ui's switcher (`organization.list`); runtime denies add/rm/set to agents | keep; `migrate` goes | `anfs` | the namespaces every address names: anfs as a whole. `migrate` is a one-off move onto organisations: deleted once every machine has run it |
-| `source` ls show add rm set ssh update push install (`anfs.source.*`) | the sources | C, B (update, push daily), the ui (Sources: `source.list`, `source.push`), runtime denies the writes | keep | `anfs` | where every kind comes from. `source install` spans every tool, so it stays with the sources |
+| `source` ls show add rm set ssh update push install (`anfs.source.*`) | the sources | C, D (update, push daily), the ui (Sources: `source.list`, `source.push`), runtime denies the writes | keep | `anfs` | where every kind comes from. `source install` spans every tool, so it stays with the sources |
 | `catalog list` (`anfs.catalog.list`) | blueprints and targets, read from the sources | the ui (an organisation's Home, the blueprint and target pages) | keep, widened | `anfs` | the catalog is the sources merged: anfs as a whole. It exists today only for the two kinds no core tool owns (core may not name pim); widened to every kind (the extension contract, below) |
 | `list`/`ls`, `show`, `install`, `remove`/`rm`, `path` (`anfs.list` `.show` `.install` `.remove` `.path`) | stacks: one kind (`stacks/`) | C (`anfs install chorus`), setup (`install system`), onboard (a profile is a stack), implode; the ui (Stacks: `anfs.list`); runtime denies install and remove | move | `stm`, new (`anfs stack`) | one kind's five commands hold the top level's most generic words, so `anfs install` reads as installing anfs. The person's example |
 | `onboard` (`anfs.onboard`) | the install, made the person's | C (a newcomer), install.sh's hint | keep | `anfs` | the whole install; its steps are declared by packages. Beside `setup`: question 4 |
 | `setup` (`anfs.setup`) | the install | install.sh, C (`--dev`) | keep | `anfs` | the install itself |
 | `implode` (refused over RPC) | the install | C | keep | `anfs` | the install's undo; calls stm once stacks move |
-| `callback list` (`anfs.callback.list`) | the tools' callback registrations | B only (no code or ui caller) | move | the builder package, `anfs callback` | a builder's diagnostic. The library (callbacks.sh) stays core: ppm and wsm invoke it |
+| `callback list` (`anfs.callback.list`) | the tools' callback registrations | D only (no code or ui caller) | move | the developer package, `anfs callback` | a developer's diagnostic. The library (callbacks.sh) stays core: ppm and wsm invoke it |
 | `shell init` (`anfs.shell.init`) | a shell's integration | C (rc files), shell packages | keep | `anfs` | every tool's snippets, band by band |
-| `log` (`anfs.log`) | the log every tool writes | C, B, A | keep | `anfs` | whole-of-anfs |
+| `log` (`anfs.log`) | the log every tool writes | C, D, A | keep | `anfs` | whole-of-anfs |
 | `rpc` | the toolkit's API | the ui, the SDK, cnfs | keep | `anfs` | whole-of-anfs |
-| `tool` new check (`anfs.tool.*`) | packages' tools against the standard | B, A (every brief ends with `anfs tool check`), the anfs-tool skill | move | the builder package, `anfs tool` | builder-only: a consumer never writes a tool. Through `anfs-<name>` its words and methods stay the same |
+| `tool` new check (`anfs.tool.*`) | packages' tools against the standard | D, A (every brief ends with `anfs tool check`), the anfs-tool skill | move | the developer package, `anfs tool` | developer-only: a consumer never writes a tool. Through `anfs-<name>` its words and methods stay the same |
 | `report` new diag check status ls show close reopen note wait (`anfs.report.*`) | bug reports about anfs's tools | C, A (the anfs-bug-report skill), runtime (post-merge creates and notes, the sink renders, close and reopen denied) | keep | `anfs` | its subject is anfs itself, and every consumer needs it. The word clashes with rsm's reports: question 3 |
-| `interaction` new ls (`anfs.interaction.*`) | candidates for a contract between layers | A, B (the anfs-interactions skill) | move | the builder package, `anfs interaction` | a builder's record of where contracts are missing. Or agm: question 5 |
+| `interaction` new ls (`anfs.interaction.*`) | candidates for a contract between layers | A, D (the anfs-interactions skill) | move | the developer package, `anfs interaction` | a developer's record of where contracts are missing. Or agm: question 5 |
 | `notify` (`anfs.notify`) | the person at this machine | anfsd's notify sink, tools, extensions' scripts | keep | `anfs` | the toolkit's one notifier, a primitive like the log |
 | `event` ls validate (`anfs.event.*`) | the event log | C, the ui (Events), runtime | keep | `anfs` | whole-of-anfs |
 | `config` ls get set unset (`anfs.config.*`) | anfs's settings | C | keep | `anfs` | anfs's own settings |
@@ -61,13 +61,13 @@ release: the SDK is regenerated, nothing more. Event types are named by noun (`r
 | `agent` ls unhandled show logs stop rules redispatch pause resume status match (anfsd's `anfs-agent`, `anfs.agent.*`) | dispatch: runs and rules | the person, runtime (every message names it; denied to agents) | move | agm (decided in anfs-1msga) | the agent manager owns runs |
 | `inbox` ls show approve refuse ask redispatch dismiss (anfsd's `anfs-inbox`, `anfs.inbox.*`) | what waits on the person: approvals, unhandled work | the person, the dsm ui plugin (`anfs.inbox.list`), runtime (denied) | move | agm (`agm inbox`) | anfs-1msga: the inbox and approvals move to agm |
 | `bus` status start stop restart reload logs test-notify nats (anfsd's `anfs-bus`, `anfs.bus.*`) | NATS and anfsd on this machine | C on the chorus stack, runtime's messages | keep | `anfs`, from anfs/anfsd | the machine's bus: whole-of-anfs, shipped by the package that runs it, which is what `anfs-<name>` is for |
-| `hook` status install uninstall (anfs/anfs's `anfs-hook`, `anfs.hook.*`) | repos' git hook wiring | B (the releases skill) | move | the builder package, `anfs hook` | builder-only |
-| `work` new add ls show path cd env run rm (anfs/anfs's `anfs-work`, `anfs.work.*`) | jobs: worktrees on one branch | B, A, runtime (dispatch runs `work new`, `path`, `env`) | move | the builder package, which anfsd and agm depend on; or `agm job` (question 2) | builder and dispatch only. anfs-7834 moved it into anfs/anfs so dispatch finds it on every host; a dependency of agm's package keeps that |
+| `hook` status install uninstall (anfs/anfs's `anfs-hook`, `anfs.hook.*`) | repos' git hook wiring | D (the releases skill) | move | the developer package, `anfs hook` | developer-only |
+| `work` new add ls show path cd env run rm (anfs/anfs's `anfs-work`, `anfs.work.*`) | jobs: worktrees on one branch | D, A, runtime (dispatch runs `work new`, `path`, `env`) | move | the developer package, which anfsd and agm depend on; or `agm job` (question 2) | developer and dispatch only. anfs-7834 moved it into anfs/anfs so dispatch finds it on every host; a dependency of agm's package keeps that |
 
 After it, a consumer's `anfs -h` has 15 commands of its own (organization, catalog, source, onboard,
 setup, implode, shell, log, rpc, report, notify, event, config, completion, help), the Tools
 generated, and From packages only what the installed packages add (`bus` on the chorus stack;
-the builder package's five on a builder's machine).
+the developer package's five on a developer's machine).
 
 Callers counted (`rg -L`, files): stacks' commands are named in 7 kernel code files, 6 test files,
 11 docs pages and README, 3 of extensions' stacks, 2 ui files, the anfs-tool skill and 65 store
@@ -98,7 +98,7 @@ executable's path, not what it does, and nothing stops one taking a kind's noun.
 
 Two mechanisms, each for one thing:
 - `anfs <name>` from a package (`anfs-<name>`) is for a command about anfs as a whole that ships
-  with a package (`anfs bus` with anfsd) or a builder's command. Never for a kind.
+  with a package (`anfs bus` with anfsd) or a developer's command. Never for a kind.
 - A tool (`<xx>m`) is for a kind. The kernel defines what a tool that owns a kind is, so adding
   one (agm's agents, cxm's contexts, rsm's reports, pim's blueprints) is a package, not a
   kernel edit.
@@ -171,7 +171,7 @@ psm's kind (keys beside SKILL.md), no new kind.
 5. The catalog for every kind: `anfs catalog list [kind...]`, `anfs catalog show <kind>
    <org>/<name>`, scoped by directory. Breaks: `anfs.catalog.list`'s `kind` becomes optional
    (the ui's catalog.rb). Tests: catalog bats, the ui's catalog and organisation tests.
-6. The builder package (a name: question 2): `anfs-tool`, `anfs-hook`, `anfs-interaction`,
+6. The developer package (a name: question 2): `anfs-tool`, `anfs-hook`, `anfs-interaction`,
    `anfs-callback`, `anfs-work`, out of anfs/anfs and the distro's dispatch, their libraries with
    them where nothing else sources them (tool.sh, interaction.sh); anfs/anfsd depends on it.
    Breaks no name or method; a consumer's machine no longer has them; anfs/anfs's package.yml,
@@ -187,12 +187,12 @@ psm's kind (keys beside SKILL.md), no new kind.
 
 1. Adopt the test as written in the anfs-tool skill's step 0, and the table above as its first
    application: 15 commands of anfs's own stay; stacks go to a new `stm`; tool, interaction,
-   callback, hook and work to one builder package; agent and inbox to agm.
+   callback, hook and work to one developer package; agent and inbox to agm.
 2. Start with the kinds registry (step 1): it removes seven hand-kept lists and makes every later
    step, and every new kind, a declaration.
 3. Build stm next, to the written contract, as its first tool: it proves the contract on a kind
    whose callers are all known.
-4. Keep `anfs-<name>` for whole-of-anfs commands shipped by packages and for builders, never for
+4. Keep `anfs-<name>` for whole-of-anfs commands shipped by packages and for developers, never for
    a kind; its help gets a summary.
 5. Layer the catalog and the tools: the catalog lists every kind from the sources, each tool its
    kind on this machine.
@@ -204,20 +204,20 @@ psm's kind (keys beside SKILL.md), no new kind.
 ### Questions for the person
 
 1. `stm` (stack manager) for the stacks tool, with `anfs stack` as its alias?
-2. The builder package's name (`anfs/dev`, `anfs/builder`?), and `anfs work`: in it, with agm
+2. The developer package's name (`anfs/dev`, `anfs/builder`?), and `anfs work`: in it, with agm
    depending on it, or agm's own (`agm job`)?
 3. `anfs report` (bug reports) beside rsm's reports and cxm: keep it, or rename it `anfs bug`, so
    the noun `report` forwards to rsm like the other kinds?
 4. `onboard` beside `setup`: keep both (setup the install, unattended; onboard the person's steps),
    or one `anfs setup` that asks its steps when at a terminal?
-5. `anfs interaction`: the builder package, or agm (agents create them)?
+5. `anfs interaction`: the developer package, or agm (agents create them)?
 6. `iso`: stay in anfs/anfs, or its own package that pmm depends on (only images use it)?
 7. Runtime's denied commands derived from the grants (recommendation 6): agreed?
 8. Contexts: a catalog kind (definitions in sources) or only cxm's state in each space's store?
 
 **Decided:** (the person, 2026-12-23: agreed with Claude's leans on the eight questions)
 1. The stacks tool is `stm` (stack manager), with `anfs stack` as its alias.
-2. The builder package is `anfs/dev`; `anfs work` goes to agm (jobs are agents' work).
+2. The developer package is `anfs/dev`; `anfs work` goes to agm (jobs are agents' work).
 3. `anfs report` (bug reports) becomes `anfs bug`; "report" is the reports' word.
 4. `onboard` and `setup` become one `anfs setup`, which asks its steps at a terminal.
 5. `anfs interaction` goes to agm.
@@ -268,7 +268,7 @@ Claude (proposed, not decided): the test is whether it is a definition, a record
 - the reads that carried the write grant are reads (kernel a9ff15d, extensions 847d560): config get, anfs log, callback list, tool check, report diag|check, ppm check|deps, pcm ps|outdated|machine supported, pmm ps, agm unhandled, dsm lint, chorus lint|check, tsm info|prereqs, wsm lease holder; wsm id/repo id a write only with --new (claude-code)
 - step 3, stm, merged (kernel 28967a7, extensions b53e4e2, sdk a379fab; the tap's formula on its branch x11ls-stm, 971c9a3, for the first release with distro/bin/stm): stm list|show|install|remove|path (anfs stack), anfs/stm its package in the system stack, rpc stm.*, the SDK and the ui's vendored copy regenerated; anfs catalog kinds' class key is type (claude-code)
 - anfs-jk1v0 (claude-code): lib/anfs/stacks.sh stack_have_load runs the kinds' lists side by side, stack_list loads only the kinds the records hold (stm list 4.1 s to ~2 s); log.sh/cli.sh have --time (kernel 5131b3a)
-- step 4, the builder package and jobs to agm, merged (kernel 96086e3, f941f38; runtime bc0381a; extensions 3974578, 98671c0; anfs/anfs source 421b8cf): anfs tool, anfs callback and anfs hook are anfs/dev's (the anfs/anfs source's builder package, 0.6.0: anfs-tool, anfs-callback, anfs-hook on core's tool.sh, callbacks.sh, git-hooks; installed here); anfs work and anfs interaction are agm work and agm interaction (agm.work.*, agm.interaction.*; anfsd's Supervisor.Agm, ANFSD_AGM; the anfs space's verify runs agm work run); interaction records move to ~/.local/state/agm/interactions. anfsd needs a rebuild for agm work (claude-code)
+- step 4, the developer package and jobs to agm, merged (kernel 96086e3, f941f38; runtime bc0381a; extensions 3974578, 98671c0; anfs/anfs source 421b8cf): anfs tool, anfs callback and anfs hook are anfs/dev's (the anfs/anfs source's developer package, 0.6.0: anfs-tool, anfs-callback, anfs-hook on core's tool.sh, callbacks.sh, git-hooks; installed here); anfs work and anfs interaction are agm work and agm interaction (agm.work.*, agm.interaction.*; anfsd's Supervisor.Agm, ANFSD_AGM; the anfs space's verify runs agm work run); interaction records move to ~/.local/state/agm/interactions. anfsd needs a rebuild for agm work (claude-code)
 - step 5 merged (kernel 698089c, f4ec8f7; runtime 8f8fe2c; extensions 49c0730; anfs/anfs source 34df1c6): anfs report is anfs bug (anfs.bug.*; anfsd's sink, post-merge and landing call anfs bug; events stay report.*, items keep their "Filed with `anfs report`" key); onboard folded into anfs setup (the install, then the steps at a terminal or with -y; --steps, a step named, --check, --collect, --answers or -n: the steps only); iso is anfs/iso (its command, iso.env, completion, tests; core's lib/anfs/iso.sh stays), pmm and ventoy depend on it, installed here. Also the anfs/anfs source's round trips now say stm list|install (a step 3 leftover). anfsd needs a rebuild for anfs bug (claude-code)
 - step 6 merged (kernel b59ced3, 78706f3; extensions 3c56808, 587c63a): anfs -h's Tools are the kinds register's: each tool that owns a resource kind under its first kind's noun, the kind's summary its line (core's kinds: `-- <summary>`; a package's meta: kinds: summary:), so an installed package's kind is anfs <noun> with no kernel edit (anfs person: hrm, anfs agent: agm, anfs report: rsm, anfs release: vrm, anfs blueprint: pim). Then the SDK again (sdk 4ddeab8: agm.work.*, agm.interaction.*, anfs.bug.*, anfs.setup) vendored into the ui (kernel d3b5c4b; ui rake 442 runs, 0 failures), and COMMANDS.md brought up to date (c2414aa) (claude-code)
 - From anfs-3x19l (its recommendation 12, the person's Decided of 2026-12-24): step 7 (`anfs inbox` into agm) is anfs-3x19l's recommendation 8, filed as anfs-iwpr3 (the inbox and approvals in agm) (claude-code)

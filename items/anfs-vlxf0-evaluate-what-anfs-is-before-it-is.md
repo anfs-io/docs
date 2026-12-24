@@ -77,7 +77,7 @@ first slice (runtime on goreleaser, cosign, the anfsd .deb) does not depend on t
    and the containers kind are the product's); (b) its own formula, and the ui becomes optional.
    Recommendation: (a); pmm is (b).
 4. **Stack splits in three.** (a) `stack`: extensions (chorus, the harness adapters without the
-   harness installs, builders' skills, the chorus stack, the services catalog for now); (b) a
+   harness installs, developers' skills, the chorus stack, the services catalog for now); (b) a
    content source (shells, editors, languages, gh, ssh, password managers, agents to install,
    onboard-*), which the person's own source layers over; (c) `cim` with its images and containers.
    Recommendation: yes; names in rec 9.

@@ -21,7 +21,7 @@ through was good; make it repeatable. The process, as it ran:
    in its own folder, and a ranked report (severity, file:line, the failure scenario, the fix).
 3. Compare and group: the coordinator groups the findings by cause (there: A to I) and sorts them
    into choices for the person (configuration, defaults) and bugs whatever the choice.
-4. The person decides the choices; a builder fixes, with a regression test per finding drawn from
+4. The person decides the choices; a developer fixes, with a regression test per finding drawn from
    the probes.
 5. Audit, round two: the same skills, blind to round one's reports and to what was fixed.
 6. Compare the rounds: counts by severity per auditor, each cause's state (fixed, partly fixed,

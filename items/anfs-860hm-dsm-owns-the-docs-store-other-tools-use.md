@@ -63,7 +63,7 @@ state are read through that tool's `--json` commands, never its files; if the co
 missing, file it on that tool rather than reading around it. Never hand out a path to your own
 files in `--json` when the caller wants what is in them."
 
-For the builders' glossary, no new word is needed: the kinds register's phrase, "a kind's tool",
+For the developers' glossary, no new word is needed: the kinds register's phrase, "a kind's tool",
 says it, and `owner` is avoided (the consumers' glossary keeps it off organisations, and rsm's
 audience `owner` is a seat). A new term only if the person wants one: "keeper" (Q2).
 

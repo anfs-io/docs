@@ -37,7 +37,7 @@ does not interview: `grilling` does, and `grill-with-docs` is the two together. 
 broken: this space declares `grill-with-docs` alone, so its "call grilling and domain-modeling"
 finds neither (lgat/spikes has the same gap, anfs-kk68). anfs has no glossary file, but it has
 much decided vocabulary, and already by audience: consumers read kernel's `docs/` (the catalog's
-words, organisations and sources, the communication words, the ui's Help), builders read the docs
+words, organisations and sources, the communication words, the ui's Help), developers read the docs
 store (the catalog unit's D2, CHORUS.md's words, FORMAT's types), agents read both (anfs-6uzof).
 What is missing is one place per audience to find a term, a rule that keeps it current, and a
 check. Lift the skill's idea, format and moves into our own skill over dsm; adopt `grilling` as
@@ -47,15 +47,15 @@ is. (Revised 2026-12-23 after the person pointed at the terminology the first pa
 
 | Terms | Where | Audience | Current |
 |---|---|---|---|
-| source, catalog, resource, kind, the kinds (blueprint among them) | catalog unit D2; anfs-l2q6l; kernel `docs/concepts/` | builders; consumers | yes, 2026-12-22 |
+| source, catalog, resource, kind, the kinds (blueprint among them) | catalog unit D2; anfs-l2q6l; kernel `docs/concepts/` | developers; consumers | yes, 2026-12-22 |
 | organisation, default source, `<org>/<label>` | kernel `docs/concepts/sources-and-the-catalog.md` | consumers | yes |
 | Help (was the Resource hub) | anfs-l2q6l, kernel 05931e2 | consumers (the ui) | yes, 2026-12-22 |
 | callback, event log, bus, toolkit API, signals, hooks, and their verbs | kernel `docs/architecture/communication.md` (anfs-2l8z9) | consumers | yes, 2026-12-22 |
-| chorus, section, voice, section leader, lead, crew | CHORUS.md "The words" (anfs-yrz1) | builders | 2026-12-18, partly planned |
-| consumer, builder, the docs' layout | anfs-6uzof, kernel `AGENTS.md`, the store's README | both | yes, 2026-12-23 |
-| space, actor, role, scope, spool, tenant, run, job | AGENT-NATIVE-OVERVIEW.md | builders | no, 2026-10-24 |
-| old names; dsm's types, item, unit, store | notes/old-names.md; dsm FORMAT 2.9.1 | builders | yes |
-| federation, target | anfs-tbur1, anfs-0qri9 | builders | open |
+| chorus, section, voice, section leader, lead, crew | CHORUS.md "The words" (anfs-yrz1) | developers | 2026-12-18, partly planned |
+| consumer, developer, the docs' layout | anfs-6uzof, kernel `AGENTS.md`, the store's README | both | yes, 2026-12-23 |
+| space, actor, role, scope, spool, tenant, run, job | AGENT-NATIVE-OVERVIEW.md | developers | no, 2026-10-24 |
+| old names; dsm's types, item, unit, store | notes/old-names.md; dsm FORMAT 2.9.1 | developers | yes |
+| federation, target | anfs-tbur1, anfs-0qri9 | developers | open |
 
 Collisions a glossary would show: "job" (an `anfs work` workspace in OVERVIEW, one streaming call
 in communication.md), "consumer" (an audience, a NATS consumer, a pcm bind consumer), "target"
@@ -68,7 +68,7 @@ in communication.md), "consumer" (an audience, a NATS consumer, a pcm bind consu
 |---|---|---|---|---|---|
 | Glossary file and format | `GLOSSARY.md`, `_Avoid_`, 1-2 sentences, domain terms only | ten tables and pages, by audience, none an index | medium | lift | the format is right; ours gets an audience, a dsm type and anchors |
 | Inline updates, challenge, sharpen, scenarios, check code | `domain-modeling`'s prompt | terms settled in items and unit decisions (catalog D2, anfs-l2q6l, anfs-2l8z9, anfs-yrz1) | small | lift | we do the deciding already; the skill adds the habit and the check |
-| Audiences | one: the team (and the agent) | consumers, builders, agents (anfs-6uzof) | they lack it | ours | a consumer's word and a builder's history belong in different files |
+| Audiences | one: the team (and the agent) | consumers, developers, agents (anfs-6uzof) | they lack it | ours | a consumer's word and a developer's history belong in different files |
 | Multi-context map | `GLOSSARY-MAP.md` | organisation, space, subspace (anfs-3cypa); cross-store refs (FORMAT 2.11) | small | lift | dsm knows the stores: the layering is derived, no map file |
 | ADRs | `docs/adr/NNNN`, three-gate bar | `adr/<prefix>-NNN` MADR 4, unit `D<n>` | none | lift the bar only | ours is richer |
 | The interview | `grilling` | numbered questions with a recommendation (project-eval, dsm questions) | small | adopt | writes nothing, MIT, our shape |
@@ -91,7 +91,7 @@ in communication.md), "consumer" (an audience, a NATS consumer, a pcm bind consu
 
 ### Our distinct ground, and where we are behind
 
-Ours: audiences decided and enforced (consumer docs current with the code, builder docs with the
+Ours: audiences decided and enforced (consumer docs current with the code, developer docs with the
 history); vocabulary decided by the person as unit decisions with a rename carried through every
 repo (anfs-l2q6l); a store whose items, decisions and trailers each term can cite; organisations
 and subspaces as real scopes. Behind: no index per audience, no type, no rule, a stale table in
@@ -101,7 +101,7 @@ OVERVIEW, the collisions and drift above.
 
 Bloat (upstream's most-reported failure): two sentences a term, linted. Agent authorship:
 proposals only. Staleness: the consumer glossary is under kernel's rule that a change updates
-`docs/` in the same commit; the builder one is tied to items by trailer. Two files drifting apart:
+`docs/` in the same commit; the developer one is tied to items by trailer. Two files drifting apart:
 a term lives in one of them only. A fork of a fast-moving skill: ours copies only the idea (MIT,
 attribution).
 
@@ -112,10 +112,10 @@ attribution).
    and `docs/adr/` in whatever repo they run in, outside dsm); (c) remove `grill-with-docs`.
    Recommendation: (a), and `/grilling` used directly; revisit once 5 exists.
 2. Three audiences: a glossary serves the consumer (the end user of anfs, in the docs and the ui),
-   the builder, and agents, who work as both and read both. (a) one glossary, an audience on each
+   the developer, and agents, who work as both and read both. (a) one glossary, an audience on each
    term, the consumers' part generated into kernel's docs; (b) one per audience: consumers' terms
-   in kernel `docs/`, builders' in the docs store, agents pointed at both, no third file.
-   Recommendation: (b): consumer docs allow no history and no item ids, the builder glossary needs
+   in kernel `docs/`, developers' in the docs store, agents pointed at both, no third file.
+   Recommendation: (b): consumer docs allow no history and no item ids, the developer glossary needs
    both (where a term was decided, its old names), and (b) is the split anfs-6uzof made.
 3. The consumers' glossary: kernel `docs/concepts/glossary.md`, listed in `docs/README.md` so Help
    shows it, in the consumer voice: each term what it is for a person with a goal, one or two
@@ -124,8 +124,8 @@ attribution).
    ui: organisation, space, subspace, source, resource, kind, blueprint, target, deployment,
    harness, agent, chorus, the docs store, item, unit, Help. Kept current by kernel AGENTS.md's
    rule (a change that renames updates it in the same commit). Recommendation: yes.
-4. The builders' glossary: `GLOSSARY.md` at the docs store's root, a new dsm document type
-   `glossary` (kernel's FORMAT, one per store): only builders' terms (FORMAT's, chorus's sections
+4. The developers' glossary: `GLOSSARY.md` at the docs store's root, a new dsm document type
+   `glossary` (kernel's FORMAT, one per store): only developers' terms (FORMAT's, chorus's sections
    and voices, internals), each `### <term>` with one or two sentences, `Avoid:` and old names,
    and the decision that settled it (`units/catalog.md#d2`, an item); a consumer term is linked to
    kernel's glossary, never defined twice. Seeded from OVERVIEW's table (replaced by a link),
@@ -147,7 +147,7 @@ attribution).
    writes into the store). Recommendation: (b), its description saying it is anfs's.
 8. Where an organisation's glossaries live, the same split: its consumers' (the people who use
    what it makes: LGAT's users, RWS's tenants) in the user docs of its product's source; its
-   builders' in its docs store's root `GLOSSARY.md`; a subspace's store only the terms that
+   developers' in its docs store's root `GLOSSARY.md`; a subspace's store only the terms that
    differ, read on top of its organisation's (anfs-3cypa's layering, FORMAT 2.11). An organisation
    with no user docs yet keeps one glossary in its store, terms marked consumer, moved out later.
    Recommendation: yes.
@@ -200,13 +200,13 @@ Read 2026-12-23:
   `references/principles.md`; dsm FORMAT 2.5 (2.9, 3, 4); anfs-kk68, anfs-3cypa, anfs-6uzof,
   anfs-l2q6l, anfs-2l8z9, anfs-yrz1, anfs-0qri9, anfs-v19zc
 
-**Decided:** (the person, 2026-12-23) the revised recommendation, all five points: one glossary per audience (consumers in kernel docs/concepts/glossary.md, shown in Help; builders in a GLOSSARY.md, a new dsm type), dsm lint checks for each, add grilling, our own domain-modeling skill, organisations follow the same split. Start now.
+**Decided:** (the person, 2026-12-23) the revised recommendation, all five points: one glossary per audience (consumers in kernel docs/concepts/glossary.md, shown in Help; developers in a GLOSSARY.md, a new dsm type), dsm lint checks for each, add grilling, our own domain-modeling skill, organisations follow the same split. Start now.
 
 ## Built (2026-12-23)
 
 - The consumers' glossary: kernel `docs/concepts/glossary.md`, listed in `docs/README.md`'s
   Concepts (so Help shows it), its last section saying organisations follow the same split.
-- The builders' glossary: [GLOSSARY.md](../GLOSSARY.md), dsm's type `glossary` (FORMAT.md 2.13);
+- The developers' glossary: [GLOSSARY.md](../GLOSSARY.md), dsm's type `glossary` (FORMAT.md 2.13);
   OVERVIEW's table retired into a link. Each term in one of the two.
 - `dsm lint`: [glossary] (the shape) and [vocabulary] (an avoided word in open work and the
   consumers' docs), its severity `glossary.vocabulary`; this store sets it to `info` (8 findings:
@@ -216,7 +216,7 @@ Read 2026-12-23:
 - Left out of both glossaries until the questions below are answered: job, consumer, target, and
   the second meanings the seeding found (stack, chorus, guide, state, role); still to grill (11):
   organisation or organization in prose, sub-space or subspace, harness, agent and deployment
-  for builders.
+  for developers.
 
 ## The overlaps (questions Q1 to Q4)
 
@@ -225,7 +225,7 @@ Read 2026-12-23:
    (communication.md). Proposed: job is the workspace (a consumers' term: they meet `anfs work`
    and dispatch); the dashboard's is a "streaming call", the API's word already.
 2. **consumer**: the audience (anfs-6uzof), a NATS JetStream consumer, a pcm bind consumer
-   ("Binding a consumer outside pcm"). Proposed: consumer is the audience (builders' glossary);
+   ("Binding a consumer outside pcm"). Proposed: consumer is the audience (developers' glossary);
    NATS's is always "a JetStream consumer", a vendor's word in neither glossary; pcm's becomes
    "client" (a program outside pcm that binds to a service).
 3. **target**: pim's and the catalog's `targets/` (a place, an account at a provider, and how to
@@ -233,7 +233,7 @@ Read 2026-12-23:
    target is pim's (a consumers' term, beside blueprint and deployment); the ui lists the hosts
    as Machines, and a host is a target only once a blueprint can deploy to it.
 4. **The others the seeding found**: stack (a kind, and the layer), chorus (the package, and every
-   agent on every machine), guide (a consumers' page, and a builders' document type), state (an
+   agent on every machine), guide (a consumers' page, and a developers' document type), state (an
    item's intent, and a machine's working data), role (what an actor acted as, the `roles/` kind,
-   an agent's role in a space). Proposed: qualified headings in the builders' glossary for now
+   an agent's role in a space). Proposed: qualified headings in the developers' glossary for now
    ("stack (the layer)"), each one a grilling round of its own (11).

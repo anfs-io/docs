@@ -32,7 +32,7 @@ missing.
 
 ## Work
 
-1. **Write it down:** core AGENTS.md (builders: the parts, and how a new type joins) and core/docs's
+1. **Write it down:** core AGENTS.md (developers: the parts, and how a new type joins) and core/docs's
    concepts (users: "Resources").
 2. **Share psm's engine.** **Decided:** (the person, 2026-12-21) generalise `lib/anfs/skill.sh`'s
    type-free parts (addresses, links from sources, installs by address, the install record) into a

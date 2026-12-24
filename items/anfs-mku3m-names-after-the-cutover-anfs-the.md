@@ -81,13 +81,13 @@ and rws's .anfs; not the tap's (it waits for the next release); then this Mac up
 
 - Built (claude-code, 2026-12-24) on branch mku3m in each repo, rebased on each main after the
   0.51.0 release, not merged, not pushed: kernel 42552f5e (3 commits), extensions dfb0613, anfs
-  c5d9ad5, homebrew-tap 144767d, docs store d676635 (the builders' glossary). The rename:
+  c5d9ad5, homebrew-tap 144767d, docs store d676635 (the developers' glossary). The rename:
   packages/anfs is packages/core, packages/anfs-temp packages/agents; every bare `anfs` in a
   depends: is `core`; the formulas anfs-agents and anfs-fleet (the tap's `formula_renames.json`:
   anfs, fleet); install.sh's doors: anfs-agents by default, `--fleet` anfs-fleet, `--core`
   anfs-core alone (`ANFS_INSTALL_CORE=1`), its usage and the core-alone guide
   (docs/guides/core-alone.md); the release's `formula.file` list; setup.d/anfs.yml is agents.yml;
-  the docs, AGENTS.md, READMEs and the glossaries (consumers': door; builders': core's package,
+  the docs, AGENTS.md, READMEs and the glossaries (consumers': door; developers': core's package,
   layer mark, rename stub; notes/old-names.md). History (logs, release notes, old items) as
   written.
 - The upgrade path. A rename stub at each old name (packages/anfs, packages/anfs-temp:

@@ -21,7 +21,7 @@ what I wanted really".
 **Decided:** first a skill, then the docs (the person, 2026-12-22):
 1. A skill for writing core/docs pages (kernel's `skills/`, e.g. `anfs-docs`), made with the person:
    what a page is for, its voice and shape, drawn from what the person has asked before (core/docs
-   is for consumers: only what is true now, the friendly voice; the docs store is for builders;
+   is for consumers: only what is true now, the friendly voice; the docs store is for developers;
    architecture, concepts, guides, reference: what goes where, core/docs's README), with a sample
    page the person reviews and evals before it is used for more.
 2. Then an agent, through the skill, audits the changes and the configs (the three files, the

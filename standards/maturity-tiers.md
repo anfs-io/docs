@@ -9,7 +9,7 @@ generated: {by: claude-code, at: "2026-12-18T14:05:31+08:00"}
 
 # Maturity tiers: foundation, production, platform
 
-For builders of a project with a dsm docs store: how its work is grouped into units by maturity.
+For developers of a project with a dsm docs store: how its work is grouped into units by maturity.
 
 A project (or a tool within one) grows through three units, in order. Each is a unit with its
 objective in that tier's words; its items are the work that gets the project there.

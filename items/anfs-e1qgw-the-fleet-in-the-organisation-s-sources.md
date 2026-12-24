@@ -77,7 +77,7 @@ sources:
    `leave` restores a file (as now), and `anfs implode` with the fleet joined leaves the machine as
    before (kernel AGENTS.md "Every change to the machine is shown and reversible").
 7. Docs: the consumers' docs describe private sources as a pattern of organisations; the fleet's
-   README and the builders' glossary ("fleet": its `.fleet` repository) say the organisation's
+   README and the developers' glossary ("fleet": its `.fleet` repository) say the organisation's
    sources. The fleet design (`.fleet.md`) gets a note that this item replaces its repo choice.
 8. Tests: bats with two sources (public and private) in a temp HOME; a node in both; a node
    without the private source; join's warning; leave and implode.
@@ -120,7 +120,7 @@ question.
   sources: the machine as before anfs, the pushed entry kept in the repository). Claude's choice,
   not confirmed by the person: no `fleet implode`.
 - Not built: `fleet move` (the nodes from `.anfs` to a private source, with history, through
-  `lib/anfs/move.sh`); until then leave, move by git, join. The builders' glossary's "fleet" and
+  `lib/anfs/move.sh`); until then leave, move by git, join. The developers' glossary's "fleet" and
   "fleet node" now say the organisation's sources; "owner" into the glossary's Avoid stays
   anfs-46eb9's. The package's version is not bumped (the release's).
 - A consequence to know: every `anfs organization` or `anfs source` change after a join edits a

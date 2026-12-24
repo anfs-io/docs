@@ -86,7 +86,7 @@ release resource names it. Core names none.
 ## Versions between releases
 
 After a release, a part's main carries the next minor's pre-release, `X.Y.0-dev.N`. Today anfs-dev's
-pre-push hook does it (anfs-dev/dev, a builders' package, which was not installed on the dev Mac,
+pre-push hook does it (anfs-dev/dev, a developers' package, which was not installed on the dev Mac,
 so the bumps had silently stopped). The bump moves into vrm (`vrm bump`, or as part of its record),
 and the hook only calls it.
 

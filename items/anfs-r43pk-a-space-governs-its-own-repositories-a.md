@@ -48,7 +48,7 @@ everything from its parent space, and so on up to the root space. Only what a sp
 parent space (the nearest space above: a directory between with no `space.yml` is a directory, not
 a space), subspace (one word, as subdirectory), inherit, delegate; a setting a subspace may change
 freely, a policy it may tighten and never loosen (the guard's level, approvals, tsm's checks, the
-update policy). Cascade stays the builders' word for the mechanism, linking the consumers' inherit
+update policy). Cascade stays the developers' word for the mechanism, linking the consumers' inherit
 and policy. Written in kernel 731f9019 (consumers') and the docs store's GLOSSARY.md. Policy's
 tighten-only is not built yet: today a subspace may loosen anything, so this item builds it before
 the glossary's word is true.
@@ -62,7 +62,7 @@ the glossary's word is true.
    (no cascade): a looser one than a space above is an error in `wsm validate`, not held to by
    anfsd. Build the cascade in anfsd (runtime: the stricter step stands, a subspace that states
    nothing inherits), as a new item (Claude's recommendation)?
-3. The builders' cascade (GLOSSARY.md) says "the later winning": for a policy the stricter wins.
+3. The developers' cascade (GLOSSARY.md) says "the later winning": for a policy the stricter wins.
    Change it to "the later winning, but a policy, which a later layer only tightens" (the
    domain-modeling skill, yours to settle)?
 

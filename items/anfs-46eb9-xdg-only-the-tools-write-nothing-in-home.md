@@ -96,7 +96,7 @@ per organisation holding both were weighed and not taken.
   one elsewhere): wsm home.bats 8, claude home.bats 3.
 - The docs: kernel docs/guides/move-your-spaces.md (new), the overview, dsm and reorganise guides,
   the READMEs, AGENTS.md; "owner" under organisation's Avoid in the consumers' glossary and out of
-  the docs and the builders' glossary; "control repository" was nowhere.
+  the docs and the developers' glossary; "control repository" was nowhere.
 - Claude's choice, not confirmed by the person: one command moves both homes, `wsm home move`
   (each names the other; `anfs work` is gone and agm has no third level), the work home's place
   only its environment's or the default (no `--to`: it is env only).

@@ -84,4 +84,4 @@ only the decisions (which findings block; go or no-go).
 1. The contracts document first, then the manifest, the audit step on top?
 2. Cadence: monthly, or when the release item's ready queue is empty?
 3. Hosts other than the dev Mac on stable once the first release exists?
-4. The contracts document in `core/docs/architecture/` (public) or anfs-dev's (builders only)?
+4. The contracts document in `core/docs/architecture/` (public) or anfs-dev's (developers only)?

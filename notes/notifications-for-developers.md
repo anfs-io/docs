@@ -1,12 +1,12 @@
 ---
 type: note
-title: "Notifications, for builders"
+title: "Notifications, for developers"
 description: "Notifications are core's: anfs notify delivers, anfsd's notify: person rules choose, the hub tells of every host's; how to change and test them."
 unit: chorus
 items: [anfs-hgiui, anfs-9i7j]
 ---
 
-# Notifications, for builders
+# Notifications, for developers
 
 Since 2026-12-20 (anfs-hgiui decisions 4, 8 and 12; anfs-9i7j). For consumers, core/docs's
 signals-events-work ("Notifications") and core/anfsd's README.

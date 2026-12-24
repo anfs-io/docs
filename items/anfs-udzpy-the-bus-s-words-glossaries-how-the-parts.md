@@ -22,8 +22,8 @@ this one.
    "one publisher per layer" become organisations (the word now; the setting's rename is a follow-up
    item).
 2. host: a computer running anfs, the bus's word for its role (alone, hub or leaf); fleet node
-   stays the fleet's word (the builders' glossary, anfs-gu7u9); "device" goes into Avoid (a leaf).
-3. consumer (the bus's): a named reader of a stream that keeps its place, in the builders'
+   stays the fleet's word (the developers' glossary, anfs-gu7u9); "device" goes into Avoid (a leaf).
+3. consumer (the bus's): a named reader of a stream that keeps its place, in the developers'
    glossary, in the pattern of "stack (the layer)", since "consumers'" is a glossary's audience.
 4. "The dashboard's job" (one streaming call) becomes task; agm work's job keeps "job".
 
@@ -35,7 +35,7 @@ log) until the anfsd review (anfs-3x19l) decides on messages.
 - The consumers' glossary (kernel `docs/concepts/glossary.md`, "How the parts talk"): each
   channel's entry with its verbs and the wrong ones in Avoid; anfsd, host, hub, leaf, join,
   request, response, streaming call, grant, task and notification.
-- The builders' glossary (`GLOSSARY.md`, "The bus"): stream, subject, consumer (the bus's),
+- The developers' glossary (`GLOSSARY.md`, "The bus"): stream, subject, consumer (the bus's),
   shipper, recorder, publisher, account, staging stream.
 - kernel `docs/architecture/communication.md`: notification as a channel, the dashboard's task,
   and a section on several hosts and one bus.

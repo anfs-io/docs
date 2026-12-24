@@ -1,12 +1,12 @@
 ---
 type: glossary
 title: Glossary
-description: "The builders' words for anfs, one per concept, with where each was settled and its old names; the consumers' words are kernel's docs/concepts/glossary.md"
+description: "The developers' words for anfs, one per concept, with where each was settled and its old names; the consumers' words are kernel's docs/concepts/glossary.md"
 ---
 
 # Glossary
 
-For builders of anfs: the words of its internals, its format and its workflow, one per concept,
+For developers of anfs: the words of its internals, its format and its workflow, one per concept,
 with where each was settled. A word a person using anfs meets (source, resource, kind, space,
 item, unit, the bus, Help, ...) is in the consumers' glossary, kernel's
 [`docs/concepts/glossary.md`](https://github.com/anfs-io/system/blob/main/docs/concepts/glossary.md),
@@ -15,12 +15,14 @@ in the commit of the item that settled it (FORMAT.md 2.13; the `domain-modeling`
 
 ## Audiences and layers
 
-### builder
+### developer
 
-A person who builds or extends anfs, who reads the docs store: its conventions, internals, plans
-and decisions.
+Someone, or an agent, who builds or extends anfs, and reads the docs store: its conventions,
+internals, plans and decisions.
 
-- Decided: anfs-6uzof
+- Avoid: builder
+- Old names: builder
+- Decided: anfs-6uzof, anfs-jtecu
 
 ### core
 
@@ -308,7 +310,7 @@ accepted.
 
 ### standard
 
-A living rule builders follow, in `standards/`, owned by its unit.
+A living rule developers follow, in `standards/`, owned by its unit.
 
 - Decided: anfs-v19zc
 
@@ -326,7 +328,7 @@ An assessment of something of ours, attached to its item.
 
 ### glossary
 
-A store's words, one per concept, for one audience: `GLOSSARY.md` for builders, a page of the
+A store's words, one per concept, for one audience: `GLOSSARY.md` for developers, a page of the
 user docs for consumers.
 
 - Decided: anfs-ix0ql

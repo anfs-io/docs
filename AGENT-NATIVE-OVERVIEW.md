@@ -279,7 +279,7 @@ An emitter for Obsidian: note and vault change events, principle 6 (real event s
 
 ## Glossary
 
-The words are in the glossaries now, one per audience (anfs-ix0ql): the builders' in
+The words are in the glossaries now, one per audience (anfs-ix0ql): the developers' in
 [GLOSSARY.md](GLOSSARY.md) (space id, actor, scope, spool, tenant, run, ...), the consumers' in
 kernel's `docs/concepts/glossary.md` (space, source, resource, ...). The old table's "role" and
 "job" each have a second meaning elsewhere, and wait on the person's answers there.

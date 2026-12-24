@@ -25,7 +25,7 @@ Every command and option here is from the tools' own `--help`. When in doubt, as
 | `anfs bus` | | NATS and anfsd, the daemon that ships events and dispatches agents |
 | `anfs inbox` | | What waits on you: approvals and unhandled work |
 
-`anfs -h`'s Tools are the kinds register's (anfs-x11ls): each tool that owns a resource kind, under its noun, so an installed package that declares a kind (hrm's people: `anfs person`) is there too. `anfs bus` and `anfs inbox` come with the `anfs/anfsd` package, which the `bus` stack installs (`stm install bus`): the base install has none of them. `anfs tool`, `anfs callback` and `anfs hook` come with `anfs/dev`, the builder package (the anfs/anfs source's; `ppm install anfs/dev`). `anfs` lists the ones installed under "From packages".
+`anfs -h`'s Tools are the kinds register's (anfs-x11ls): each tool that owns a resource kind, under its noun, so an installed package that declares a kind (hrm's people: `anfs person`) is there too. `anfs bus` and `anfs inbox` come with the `anfs/anfsd` package, which the `bus` stack installs (`stm install bus`): the base install has none of them. `anfs tool`, `anfs callback` and `anfs hook` come with `anfs/dev`, the developer package (the anfs/anfs source's; `ppm install anfs/dev`). `anfs` lists the ones installed under "From packages".
 
 ### Options every tool takes
 
@@ -429,7 +429,7 @@ One line per command. Options are on each command's `--help`.
 | `agm work run <job> [repo] -- <cmd>...` | Run a command with the job's variables |
 | `agm work remove <job>` | Remove the worktrees, merged branches and directory |
 
-### anfs/dev: anfs tool, anfs callback, anfs hook (a builder's)
+### anfs/dev: anfs tool, anfs callback, anfs hook (a developer's)
 
 | Command | Purpose |
 | --- | --- |

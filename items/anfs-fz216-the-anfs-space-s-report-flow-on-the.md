@@ -19,7 +19,7 @@ off, anfs/anfs 425cb94, 9d771a8).
 What: the anfs space's space.yml after event runs, written by `wsm migrate` (the person's
 command): the `maintainer` role, `fix-core-report` and `fix-stack-report`, `spaces/prompts/`
 and `post_merge:` removed; `coordinator:` becomes an `agents:` entry
-(`coordinator: {agent: anfs/coordinator}`). `post_merge:` returns only as the builder
+(`coordinator: {agent: anfs/coordinator}`). `post_merge:` returns only as the developer package's
 handler's key (anfs-d3bd6), if the space wants the suite after a merge.
 
 Why: the keys' reader is gone once anfsd has no event runs (anfs-0y7yr).

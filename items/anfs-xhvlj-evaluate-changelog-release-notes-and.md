@@ -45,7 +45,7 @@ snapshot, and docs whose commands run as tests. Research, sources and the per-to
 |---|---|---|---|---|---|
 | News fragments (towncrier, changesets, blurb) | a file per change, `check` in CI | the item is the claim (2h75h step 1) | small | lift, not replace | the "note or none" field, not a second file |
 | Note in the PR (Kubernetes) | `release-note` block, `NONE`, merge blocked | none | medium | lift | authored text beats an agent guessing from titles |
-| Commit-derived (release-please, semantic-release, conventional commits) | type prefixes drive version and notes | trailers (2h75h step 2) | none | ignore | lockstep versions; subjects are for builders, not users |
+| Commit-derived (release-please, semantic-release, conventional commits) | type prefixes drive version and notes | trailers (2h75h step 2) | none | ignore | lockstep versions; subjects are for developers, not users |
 | git-cliff | templated log, footer regex, `include_paths` | none (step 2 is the agent) | small | ignore | `git log --format='%(trailers:key=Dsm-Item)'` does it with no new tool |
 | Lockstep (changesets fixed, Rails gems) | fixed groups bumped together | `release.yml`, lje1i | none | ignore | confirms our choice |
 | Per-package CHANGELOG (Rails) | hand entry per gem, PR adds it | runtime, events only | small | ignore | derive per-package sections from trailers and paths |
