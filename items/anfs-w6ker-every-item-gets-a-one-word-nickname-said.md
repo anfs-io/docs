@@ -3,7 +3,7 @@ type: item
 id: anfs-w6ker
 title: "Every item gets a one-word alias, said by voice and taken wherever an id is"
 kind: plan
-state: draft
+state: ready
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T17:49:03+08:00"}
 ---
@@ -28,3 +28,9 @@ Asked (answered below):
 **Decided:** (the person, 2026-12-24) Q1, changed: an alias is unique only among the active items (draft and ready, not done or dropped), and is reused once its item is closed; it is not unique for ever, nor across stores.
 
 **Decided:** (the person, 2026-12-24) yes to all but Q5, as recommended: every active item gets an alias now (Q2); it is taken wherever an id is, an alias matching no active item showing the most recently closed one with its id (Q3); asks are addressed `<alias> Q<n>` (Q4); "alias" in the consumers' glossary, never a command's other name (Q6). Q5, changed: no `old_names:`; `aka:` is ported to `alias:` and that is the one field: an item's aliases are its names, the generated sayable word among them and the old paths kept, each unique among the active items.
+
+## Log
+
+### 2026-12-24
+
+- state: draft → ready (claude-code)
