@@ -309,3 +309,5 @@ policy (all person, which its file says, so no request).
    alternative if it is too slow.
 5. **ANFS_RUN and the process checks are layered, not authentication** (one uid): as the plan
    says, real authentication waits for roles (AGENT-NATIVE's open question 2).
+
+Closed done by the coordinator (2026-12-24, triage of the ready items): approvals as events, `anfs inbox`: Built (04a); `anfs inbox` deleted, agm message replaced it (anfs 5c171a2); the rest is 1e99h's.
