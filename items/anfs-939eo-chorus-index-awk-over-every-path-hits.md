@@ -19,7 +19,7 @@ The index's build passes every path as arguments to one awk: index.sh:646
 table had 40 rows (anfs-dev's own: 4,515); at 100x neither links nor item bodies were read. The
 FTS5 bodies (`_idx_bodies`) are not affected.
 
-- [ ] Feed the paths in batches (`xargs -0`, or awk reading a file list), for both, and fail the
+- [x] Feed the paths in batches (`xargs -0`, or awk reading a file list), for both, and fail the
       build rather than go on when one fails; a spec over more paths than one call takes.
 
 Fixed in `chorus` 0.32.0 (stack@814fcc2, with anfs-k5trr): both awks read their paths through `xargs
@@ -28,3 +28,15 @@ links table has 250,802 rows (0.31.1: 400) and every item's tasks are read. Left
 more paths than one call takes (a bats store of 8k+ files is slow; `bin/bench-search --scales 100`
 checks it by hand), and `_ref_scan`'s awk failing does not stop the build (a process
 substitution).
+
+## Log
+
+### 2026-12-24
+
+- kernel@09dd2f27: `_ref_scan` reads its awk through a file descriptor and returns its status;
+  the index's links script exits on it (`.exit 1`: the build fails, the index kept, "the
+  references could not be read"), and `dsm validate`'s xref lint fails the same way (it read
+  `_ref_lint_records` through a process substitution too). `tests/scale.bats`: notes with
+  ~700-byte paths, more than one call's arguments hold (`getconf ARG_MAX`; 1.5k notes on this
+  Mac, the scan in two calls), every note's link and prose id in `links`; a fake awk failing the
+  scan stops `dsm index --rebuild` and `dsm validate`. dsm's suite: 137 ok.
