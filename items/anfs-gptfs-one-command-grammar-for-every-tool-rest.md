@@ -778,9 +778,11 @@ b) `message.sent` with a kind. Rec: a.
 
 **Decided:** (the person, 2026-12-24) a: `agent.message` → `session.input`.
 
-**Needs the person:** part B (`agm job`, `ANFS_JOB`, the `jobs` directory) as one merge on a
+Asked (answered below): part B (`agm job`, `ANFS_JOB`, the `jobs` directory) as one merge on a
 quiet host, the coordinator moving the directory and rebuilding anfsd right after. Rec: yes,
 when the wsm job and the triage agents have landed.
+
+**Decided:** (the person's go, anfs-wro23 Q15) yes: started 2026-12-24 once the host was quiet.
 
 pcm's job (claude-code), merged: kernel bfaaa359, sdk 0b32a49, extensions 7eb5ced.
 - `CLI_NOUN=container`: `container list|show|path|cd|install|up|build|down|remove|bind|unbind|ps|
