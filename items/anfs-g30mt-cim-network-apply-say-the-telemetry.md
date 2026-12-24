@@ -23,3 +23,5 @@ to scrape the new target. The apply's next: line should name `cim service apply 
   agents (lan_hosts with node_exporter) before and after; when they changed and the site has a
   pcm-telemetry entry it prints `next: cim service apply telemetry  # its scrape of the agents on
   the LAN changed: ...`. Tests: router, noun and apply tests, 3/3. (claude-code)
+
+Closed done by the coordinator (2026-12-24, triage of the ready items): say telemetry needs re-applying: Done: extensions 9fd4f0a (cim 0.11.0).
