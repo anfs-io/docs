@@ -161,3 +161,5 @@ Yes to all, except **10 (S3 keys): deferred**. cim and ctm need no buckets of th
 state is in Postgres, anfs-8om8 point 6 revised), so S3 waits until tenants need buckets
 (anfs-sk5k). Point 2's daily Raft snapshot goes to an NFS dataset on the NAS, not a bucket, as
 Postgres's backup does (anfs-k85i).
+
+Closed done by the coordinator (2026-12-24, triage of the ready items): OpenBao as machine-secrets store: Answered 2026-12-17; slices filed (dnae done, 0pj3, z9ih, 2ee4, qnx7, j9te).
