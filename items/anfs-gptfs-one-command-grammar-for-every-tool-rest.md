@@ -444,6 +444,8 @@ The jobs, with what each adds to its renames:
 
 ### 2026-12-24
 
+- iso's job landed: kernel 1dcc5d40, extensions 0246962
+  iso: get alias gone; catalog add → catalog create; catalog update → catalog pull; src list|path|cd → source list|path|cd (the shell function too). pull and catalog pull take -n (tests). The command declarations moved from core's lib/anfs/iso.sh (anfs_iso_cli) to anfs/iso's lib/iso/cli.sh (iso_cli): validate can read them, every row ok (it failed 'libraries' before). State kinds iso-catalog, iso-sources. ventoy (extensions 0246962), pmm's messages, the skills follow. Tests: iso.bats 37 ok; ventoy.bats 37 of 39 (4, 8 fail on main too); pmm image-validate 10 ok; ownership, layering, calls. anfs/iso reinstalled here (ppm install: one link, ~/.local/lib/iso/cli.sh) so the live iso finds its commands.
 - vrm's job landed: kernel e12775a2
   vrm: CLI_NOUN=release (release list|show|status|cut|gate|freeze|record, typed as before); head → part update <release> <part> head=<commit> (no default: head=main names the branch); perf → perf list; bump was gone (anfs-0iq1y). cut and freeze declare --changes; record takes -n (a test). State kinds release-perf, release-parts. Help epilogue within 80 columns. grammar ok. Tests: vrm's 6 suites 42 ok; ownership, layering, calls. No rpc. Left: kernel's releases/anfs/perf.tsv header comment still says 'vrm perf anfs' (a data file the person's release wrote).
 - rsm's job landed: kernel 9ae9ca07
