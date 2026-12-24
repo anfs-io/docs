@@ -23,3 +23,5 @@ The proposal: the space declares it once, an `observe:` section of space.yml (ow
 3. Its owners are the glitchtip and telemetry packages (each declaring its keys in the sections contract), not wsm: yes?
 4. A doorbell event's scope is the space named by its tag (the machine's only when untagged): yes?
 5. First case: LGAT's dev app, once the services principle and the declared webhook sources land: yes?
+
+**Decided:** (the person, 2026-12-25, through anfs-98gdy Q8) questions 2 and 3: no `observe:` term; a space's errors, telemetry and alerts are one `telemetry:` block, the telemetry package's, which wires GlitchTip too. Questions 1, 4 and 5 are open.

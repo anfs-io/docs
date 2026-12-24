@@ -3,11 +3,10 @@ type: item
 id: anfs-98gdy
 title: "space.yml by tool: the space's own keys at the top, then one block per package that reads it"
 kind: plan
-state: draft
 unit: wsm-spaces
-needs: person
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T11:58:39+08:00"}
+state: ready
 ---
 
 # space.yml by tool: the space's own keys at the top, then one block per package that reads it
@@ -73,7 +72,7 @@ outside a block are the two a person looks for first and every file has. Inside 
 are the tool's own words (`skills`, `agents` where a kind is one; `stores`, `hooks`, `mcp`,
 `rules` where none is), so nothing has to pretend to be a kind.
 
-**Needs the person:**
+Asked (answered below):
 
 1. Q1: The shape: `id`, `repositories` and `sections:` at the top, then one block per package
    that reads a part, keyed by the package (`wsm:`, `psm:`, `dsm:`, `agm:`, `anfsd:`, ...), its
@@ -123,3 +122,5 @@ are the tool's own words (`skills`, `agents` where a kind is one; `stores`, `hoo
 11. Q11: The same migrate gives an id to the three files without one (rws, roteoh,
     rjayroach/evals), and drops cnfs/cnfs-dev's `anfs/chorus` (no source has it) after saying
     so? Recommended: yes.
+
+**Decided:** (the person, 2026-12-25) all eleven as recommended. Q1 supersedes anfs-pvkbg's decision of 2026-12-20 (keys by resource): blocks keyed by package. Q5 moves `mcp` from wsm's keys to agm's block. Q8 names the coordinator's harness `agm.agents.coordinator.harness` (the machine's setting becomes agm's) and answers anfs-xakrh's Q2 and Q3: no `observe:` term, one `telemetry:` block, the telemetry package's, wiring GlitchTip too. The migration is `wsm migrate`, run by the person per source, with `-n` showing each file's diff.

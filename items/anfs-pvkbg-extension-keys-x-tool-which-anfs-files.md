@@ -76,3 +76,5 @@ rules:
 
 Open: whether packaging manifests (package.yml's `meta:`) follow a rule of their own; deferred by
 the person (2026-12-20).
+
+Superseded (the person, 2026-12-25): space.yml's blocks are keyed by package, not by resource (anfs-98gdy Q1).
