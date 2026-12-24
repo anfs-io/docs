@@ -409,3 +409,5 @@ The tools, in the order their users meet them (kernel, then extensions):
     `anfs_run` (cim's `$ cmd` on stderr goes); one footer, from the library? Recommended: yes.
 
 ## Log
+
+Added 2026-12-25 (the person: to settle with this item's questions): agm's commands that do not fit the grammar: (1) two sends: `agm send` to a session and `agm message send` to a space's coordinator (decided: `agm session send`); (2) noun-less dispatch verbs `pause`, `resume`, `paused` (proposed `agm dispatch pause|resume|show`); (3) `unhandled`, `rules`, `redispatch`, `match` without a shared noun (proposed `agm dispatch rules ls`, `agm dispatch match`, `agm run new <event>` for redispatch, unhandled folded into `message ls` as a kind); (4) `work cd|env|path`, three reads of one job. Also on the list: `anfs service ls|show|restart` (every package's services, systemctl-like: anfs-wro23 Q12).
