@@ -190,6 +190,7 @@ Added 2026-12-25 (today's concepts, no glossary has them), recommendations to co
 
 ### 2026-12-24
 
+- Roles retired in code (anfs-5biq8): kernel 2515632b, extensions bb46245, runtime f32bff3, anfs/anfs 95c8c81; agm's commands as decided (session ls HOST and COORDINATOR, session take|release|attach|send; agm host, top-level attach/up/down/status/send gone). Run profiles kept for later: anfs-qddyy (deferred). Follow-ups on anfs-5biq8.
 - Q14-Q32 written: kernel 78eeb244 job, 90f0985c message (Avoid outbox), 2b2df8b4 report and bug report, 15f15b9d owner (a tool's Avoid), 538f4920 task goes, 130e1b1b block, 1517d1f2 prune, b42fd4d9 framework package and reference config, 8997484c pause and drain, e71f052d rule and check; docs 83ba3eb the person, 3533bc4 bus participant (was tenant).
   Written as true now: job names `agm work` and "an agent session anfsd started" (not "a headless session": runs still exist); bug report is `agm message send --kind report` (no bug kind yet); prune names ppm prune (psm prune too); pause and drain as agm pause and agm's upgrade hook do them (runs, not sessions); rule and check with the validate family; block's page retitled Space blocks (its file keeps its name). owner: the organisation's Avoid stays, the tool's gains it, the coordinator's owner agent covers agents.
   Collision for the person: "rule" is now the consumers' word for a validate row, and the glossary still says "a space's rules" (space.yml's `rules:`: dispatch, wake, anfsd); one of the two needs another word.

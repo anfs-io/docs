@@ -279,16 +279,16 @@ For NATS itself: `anfs bus nats -- stream info ANFS`, or `anfs bus nats -- sub '
 
 **When:** you use Claude Code in a space and want one session to be the space's **coordinator**: it is woken when a report is filed, a run ends, or an approval is requested, and tells you what is yours.
 
-Installing `core/wsm` writes the hooks into `~/.claude/settings.json` (merged; your own keys and hooks stay). Every installed space has a coordinator unless its `space.yml` says `coordinator: none`. Then:
+Installing `core/wsm` writes the hooks into `~/.claude/settings.json` (merged; your own keys and hooks stay). Every installed space has a coordinator, its one standing position, unless its `space.yml` says `agm: {coordinator: {harness: none}}`. Then:
 
 ```bash
 wsm install anfs-dev                       # records the space's coordinator policy
-wsm cd anfs-dev && claude                  # the first session in the space claims the coordinator role
-wsm lease holder coordinator               # who holds it (exit 0 when live)
-wsm lease ls                               # SPACE ROLE HOLDER STATUS SINCE RENEWED
+wsm cd anfs-dev && claude                  # the first session in the space takes the coordinator
+agm session show anfs-dev                  # who holds it (exit 0 when live)
+agm session ls --coordinator=yes           # the sessions that hold one
 ```
 
-The first session prints a short brief; any later session in the space prints one line naming the holder. When the holder ends, the next session to take a prompt takes the role over. Events are delivered from where the last holder left off, so nothing between two holders is missed.
+The first session prints a short brief; any later session in the space prints one line naming the holder. When the holder ends, the next session to take a prompt takes it over (`agm session release` gives it up without ending the session). Events are delivered from where the last holder left off, so nothing between two holders is missed.
 
 Turning it off:
 
@@ -298,11 +298,11 @@ ANFS_INBOX_HINT=off claude                 # no inbox line in this session
 wsm config set WSM_CLAUDE_STATUSLINE=off   # no status line (wsm config unset ... to turn it back on)
 ```
 
-For a space, `coordinator: none` in its `space.yml`, then `wsm install <space>` again. The long form `coordinator: {harness: claude, wake: [TYPE...], window: 5s}` changes which events wake it and how long it gathers them.
+For a space, `agm: {coordinator: {harness: none}}` in its `space.yml`, then `wsm install <space>` again. `agm: {coordinator: {harness: claude, wake: [TYPE...], window: 5s}}` changes which events wake it and how long it gathers them.
 
-**Other tools as holders.** The lease is not Claude-specific: `wsm lease claim <role>` prints a claim id, and `wsm listen --claim <id> <role>` waits for the events that wake the role, prints the batch and exits (0 events, 1 the lease was lost, 3 `--max` passed). Dispatched runs never hold a lease.
+**Other tools as holders.** The lease is not Claude-specific: `agm session take` prints a claim id, and `agm __listen --claim <id>` (a harness adapter's) waits for the events that wake the coordinator, prints the batch and exits (0 events, 1 the lease was lost, 3 `--max` passed). Dispatched runs never hold it.
 
-**What you should see:** the coordinator session's status line shows `coordinator: <space path>` (for example `coordinator: lgat/next`); other sessions show nothing from anfs. A new form, `space: <space> role: coordinator|none`, is coming. `wsm lease ls` shows the holder `listening` while it waits and `working` once woken.
+**What you should see:** every session's status line shows `space: <space> coordinator: yes|no`. `agm session show <space>` shows the holder `listening` while it waits and `working` once woken.
 
 ## Troubleshoot
 
@@ -388,10 +388,15 @@ One line per command. Options are on each command's `--help`.
 | --- | --- |
 | `iso <list\|show\|pull\|add\|remove\|path\|prune>` | ISOs: the entries in sources' `isos/isos.yml`, and the shared store |
 
-### agm: runs, jobs and interactions
+### agm: sessions, runs, jobs and interactions
 
 | Command | Purpose |
 | --- | --- |
+| `agm session list [--coordinator=yes]` | The sessions on the session host: SESSION SPACE HARNESS HOST COORDINATOR STATUS AGE |
+| `agm session show [session\|space]` | A session, or a space's coordinator: who holds it, since when |
+| `agm session take`, `agm session release` | The space here's coordinator, for this session; given up (the session goes on) |
+| `agm session attach <session\|space>` | Join a session (a space: its coordinator's) |
+| `agm session send <to> <text>` | A message to a session (a space: its coordinator), in at its idle |
 | `agm run list [spec]` | The runs anfsd's dispatch started |
 | `agm run show <run>` | A run: its record, its event, its command line, its job |
 | `agm run logs [-f] <run>` | A run's output as text |
@@ -532,12 +537,6 @@ One line per command. Options are on each command's `--help`.
 | `wsm repo <list\|install\|ssh\|push>` | The repositories spaces declare |
 | `wsm skill <list\|install\|remove>` | The skills spaces declare |
 | `wsm events list` | The event log of the space around you |
-| `wsm lease list [spec]` | Every lease: SPACE ROLE HOLDER STATUS SINCE RENEWED |
-| `wsm lease holder <role>` | The role's holder in this space |
-| `wsm lease claim <role>` | Take the role; print the claim id |
-| `wsm lease renew --claim ID <role>` | Mark the lease alive |
-| `wsm lease release --claim ID <role>` | Give the role up |
-| `wsm listen [--claim ID] [--type GLOB] <role>` | Wait for the events that wake the role, print them, exit |
 | `wsm move <spec> <source>` | Move a space to another source, with its history |
 | `wsm config <list\|get\|set\|unset>` | Settings in `~/.config/wsm` |
 | `wsm implode` | Unlink every space, delete wsm's state |

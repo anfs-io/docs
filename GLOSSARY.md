@@ -243,16 +243,17 @@ One agent execution that dispatch started, with a record under anfsd's state and
 
 ### lease
 
-The mechanism by which an agent session holds a role in a space: a claim in
-`$ANFS_STATE_HOME/leases/<space id>/<role>.json`, renewed while its holder lives, so two never act
-as one role at once. `wsm lease` and `wsm wait` are its commands for now.
+The mechanism by which an agent session holds a space's coordinator: a claim in
+`$ANFS_STATE_HOME/leases/<space id>/coordinator.json`, renewed while its holder lives, so two never
+act as it at once. `agm session take|release|show` are its commands, `agm __listen` its holder's
+wait (`wsm lease` and `wsm wait` until anfs-5biq8).
 
-- Decided: anfs-wro23
+- Decided: anfs-wro23, anfs-5biq8
 
 ### lifecycle hook
 
 A point of an agent session (`start`, `idle`, `waiting`, `before-edit`, `stop`) and the actions
-declared for it in a space's `agents: hooks:` (`read`, `run`, `deliver`, `notify`, `guard`).
+declared for it in a space's `agm: hooks:` (`read`, `run`, `deliver`, `notify`, `guard`).
 
 - Decided: anfs-1msga
 

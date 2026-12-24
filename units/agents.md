@@ -95,7 +95,6 @@ and 04. 01 only writes the log and reads it, in the format 02 ships as is.
 - [anfs-30w1u](../items/anfs-30w1u-anfsd-reads-each-space-s-own-approvals.md) bug, draft: anfsd reads each space's own approvals only: inherit them, tightening only, as the policy rule says
 - [anfs-3x19l](../items/anfs-3x19l-review-anfsd-s-jobs-the-bus-daemon.md) task, draft: Review anfsd's jobs: the bus daemon against the work it took on before agm, dsm, rsm and fleet
 - [anfs-591ku](../items/anfs-591ku-agm-work-merge-fast-forward-a-job-into.md) task, draft: agm work merge: fast-forward a job into its sources' main, checked, with source.updated
-- [anfs-5biq8](../items/anfs-5biq8-retire-roles-one-coordinator-per-space.md) task, draft: Retire roles: one coordinator per space (definitions, agm.agents, per-role leases and commands)
 - [anfs-72pd1](../items/anfs-72pd1-anfsd-s-and-nats-s-state-read-around.md) plan, draft: anfsd's and nats's state read around them: agm, wsm, anfs bug, anfs-bus, the ui, a hook
 - [anfs-97sld](../items/anfs-97sld-runs-through-herdr-can-reach-herdr-core.md) bug, draft: Runs through herdr can reach herdr-core's socket: no HC_* in a run, the socket among its secrets
 - [anfs-9h15d](../items/anfs-9h15d-handlers-on-the-bus-a-package-declares.md) plan, draft: Handlers on the bus: a package declares the events or clock it takes; anfsd runs its command
@@ -135,6 +134,7 @@ and 04. 01 only writes the log and reads it, in the format 02 ships as is.
 - [anfs-9gzap](../items/anfs-9gzap-cc-remembers-its-claude-code-session-per.md) task, done: cc remembers its Claude Code session per shell: cc-resume with no argument resumes it
 - [anfs-t7toz](../items/anfs-t7toz-anfsd-s-report-sink-commits-with-chorus.md) bug, done: anfsd's report sink commits with Chorus-Item:, which dsm does not read: Dsm-Item:
 - [anfs-7ojcd](../items/anfs-7ojcd-runtime-follow-anfs-25m4x-org-name-keys.md) bug, done: runtime: follow anfs-25m4x (org/name keys, sources by label, anfs source update)
+- [anfs-5biq8](../items/anfs-5biq8-retire-roles-one-coordinator-per-space.md) task, done: Retire roles: one coordinator per space (definitions, agm.agents, per-role leases and commands)
 - [anfs-k3ehi](../items/anfs-k3ehi-the-coordinator-fixes-bug-reports-its.md) task, done: The coordinator fixes bug reports: its tools, its instructions, the bug-fix skill's brief
 - [anfs-vbp1v](../items/anfs-vbp1v-people-and-roles-as-records-in-a-source.md) plan, dropped: People and roles as records in a source, so who decided and who answered is first-class
 - [anfs-m1y4f](../items/anfs-m1y4f-policy-what-agents-may-do-at-four-layers.md) plan, dropped: Policy: what agents may do, at four layers (kernel, machine, organisation, space), with tests
