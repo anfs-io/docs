@@ -7,7 +7,6 @@ state: draft
 unit: agents
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T11:41:46+08:00"}
-needs: person
 ---
 
 # anfsd's hard-coded tool calls become declared callbacks: lander, sink, post-merge, webhook sources
@@ -23,10 +22,12 @@ The hard-coded places found today (runtime go/internal):
 
 The shape: a package declares callbacks (`anfs callback list` already lists them: event types, the command); a step after a merge is a callback on source.updated; a webhook source is declared by the package that runs the service (its path, how its payload maps to an event's fields: a jq program, say), so anfsd's receiver is generic. anfsd learns the declarations the way it learns agents (published on the bus at install).
 
-**Needs the person:**
+Asked (answered below):
 
 1. A webhook source's payload mapping as a jq program in the service's package (anfsd runs jq on the body), rather than Go parsers per source: yes?
 2. The report sink becomes `agm message`'s callback once it lands, not a callback of `anfs bug` now: yes?
 3. Callbacks' declarations reach anfsd on the bus (ppm publishes them at install and remove), not by anfsd calling `anfs callback list`: yes?
 
 **Decided:** (the person, 2026-12-25) Q1–Q3 yes: a webhook source's payload mapping is a jq program in the service's package, anfsd runs jq on the body; the report sink question dropped (anfs bug and its sink deleted; a bug report is a kind of message); handlers' declarations (this item's callbacks are handlers, anfs-wro23 Q32) reach anfsd on the bus, ppm publishing them into the KV bucket (anfs-1e99h Q2) at install and remove. No telemetry command: the telemetry package provisions through its space.yml block (apply and remove, anfs-un9dt), no CLI of its own.
+
+**Decided:** (the person, 2026-12-25) Q4 (added): the telemetry block's apply stamps every alert it creates with its space (`anfs_space`), and the mapping takes the event's space from it; an alert without it is refused, never guessed. All answered.
