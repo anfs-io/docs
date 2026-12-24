@@ -3,9 +3,10 @@ type: item
 id: anfs-gw0g
 title: "cim telemetry: kind fixes, node_exporter and journal-upload, PVE webhook, TrueNAS"
 kind: plan
-state: ready
+state: done
 unit: deploy
 created: 2026-12-17
+closed: 2026-12-24
 generated: {by: claude-code, at: "2026-12-17T22:17:26+08:00"}
 ---
 
@@ -15,6 +16,10 @@ A slice of anfs-9rxb (telemetry for an RWS site), accepted by the person 2026-12
 answers are there.
 
 ## Log
+
+### 2026-12-24
+
+- state: ready → done (claude-code)
 
 ### 2026-12-17
 

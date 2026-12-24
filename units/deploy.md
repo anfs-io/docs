@@ -124,7 +124,6 @@ deployment's own `main.tf`, and `.env.schema` for targets and blueprints.
 - [anfs-80xr](../items/anfs-80xr-ctm-slice-5-verify-and-drift-live-pool.md) plan, ready: ctm slice 5: verify and drift (live pool use against quota and declarations)
 - [anfs-ak26](../items/anfs-ak26-cim-kinds-router-vyos-s-schema-templates.md) task, ready: cim kinds/router: vyos's schema, templates, firewall, tests; a lab run on rws-lab
 - [anfs-g0fl](../items/anfs-g0fl-identity-provider-evaluation-and-the.md) plan, ready: Identity provider evaluation and the console's auth (OIDC login, sessions, tenants, audit)
-- [anfs-gw0g](../items/anfs-gw0g-cim-telemetry-kind-fixes-node-exporter.md) plan, ready: cim telemetry: kind fixes, node_exporter and journal-upload, PVE webhook, TrueNAS
 - [anfs-hky9](../items/anfs-hky9-ctm-console-skeleton-from-the-base-pcm.md) plan, ready: ctm console skeleton: FROM the base, pcm resource, theme, read-only pages on a fake ctm
 - [anfs-il4q](../items/anfs-il4q-ctm-rpc-the-tenant-socket-verb-list.md) plan, ready: ctm rpc: the tenant socket, verb list, tenant/actor checks, audit events
 - [anfs-k85i](../items/anfs-k85i-pcm-postgres-in-production-backups-to.md) plan, ready: pcm postgres in production: backups to the NAS (schedule, restore drill, what cim declares)
@@ -178,6 +177,7 @@ deployment's own `main.tf`, and `.env.schema` for targets and blueprints.
 - [anfs-rdnl3](../items/anfs-rdnl3-milestone-a-newcomer-deploys-a-website.md) plan, draft: Milestone: a newcomer deploys a website from the ui (docs, org pages, pim, one Deploy button)
 - [anfs-sq1fu](../items/anfs-sq1fu-pim-contract-tests-for-blueprints-tofu.md) plan, draft: pim: contract tests for blueprints (tofu test, mock providers, a suite per contract)
 - [anfs-zzez3](../items/anfs-zzez3-reminder-the-home-folder-cleanup-and.md) task, draft: Reminder: the home folder cleanup and ~/apex (from the untracked-projects audit, 2026-12-22)
+- [anfs-gw0g](../items/anfs-gw0g-cim-telemetry-kind-fixes-node-exporter.md) plan, done: cim telemetry: kind fixes, node_exporter and journal-upload, PVE webhook, TrueNAS
 - [anfs-ro9hp](../items/anfs-ro9hp-the-debian-router-as-a-network-entry.md) task, done: The Debian router as a network entry gets no node_exporter or journal-upload from cim
 - [anfs-2bqah](../items/anfs-2bqah-cim-s-local-storage-plan-line-is-in-hash.md) bug, done: cim's local-storage plan line is in hash-seed order (Ansible's difference): its test flakes
 - [anfs-3n6zd](../items/anfs-3n6zd-snapshots-to-the-nas-from-the-site-host.md) task, done: Snapshots to the NAS from the site host: a truenas share for it, the hosts layer's NFS mount
