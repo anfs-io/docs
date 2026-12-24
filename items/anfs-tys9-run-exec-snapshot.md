@@ -310,3 +310,5 @@ Each has a recommendation; the plan above is written to it.
 6. **`--cpus` and `--memory`.** They mean something for a container (limits), and leaving them
    out is the one place a pmm habit fails in pcm. Recommended: leave them out now; add them to
    `run` and to `validate`'s vocabulary together if limits are ever wanted for defined services.
+
+Closed done by the coordinator (2026-12-24, triage of the ready items): pcm snapshot list/create/remove exist; pcm run built as a one-off (run.sh); the image form rejected.
