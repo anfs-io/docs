@@ -126,6 +126,22 @@ one by one, each deleting its `.ownership-allow` lines.
 
 ### 2026-12-24
 
+- rsm onto dsm's commands, its 8 allow lines removed
+  rsm's 8 `.ownership-allow` lines removed (kernel `f1a3adac`, `e5e2676a`): rsm sources no dsm
+  library and reads none of the store's files. dsm gained `new doc -n` (where it would write: path,
+  type, exists, url), `needs_at` (the marker's line, list and show; index schema 10), `doc
+  --front-matter`, `store show` with no store (the current directory's), `commits --item a,b`; each
+  with a grant test in `commands.bats`; `new item -h` at 25 lines. rsm asks `store show/list`,
+  `list --at`, `unit list --at`, `doc --front-matter`, `question`, `commits`, `new doc -n/--from`,
+  the reads at once. Left: facts.sh's `git log -p` (anfs-y7xwg, anfs-3l4nz); rsm still reads a
+  report's body by the path dsm hands out, and the git diff of the store's Markdown (decisions).
+  Changed: trailers are now read as dsm reads them (git's trailer block), so a `Dsm-Item:` line
+  above a blank line and `Co-Authored-By:` is none: in the 2026-12-23 window 161 of 447 trailered
+  commits (most docs commits) name no item for rsm now, as for dsm's progress; for the person:
+  make dsm (and its commit-msg piece) read such a line, or keep the trailer block strict.
+  Tests: dsm commands/index/search, rsm's 4 files (26), ownership.bats pass; ownership.sh 0;
+  tool check no new fail. bench 1k (median of 3) show/list/lint 0.423/0.422/1.590 s before,
+  0.415/0.423/1.588 after.
 - dsm's side landed (kernel ea72b7e7, c8ae675b, bf8c9b02, 39025233, 24f4be53, 3adec5ec; extensions cd04a1e), on the recommendations (Q3, Q4, Q5, Q7).
     - The commands, each `--grant`ed, tested (commands.bats): `dsm new item --body - --aka --field
       --commit -m --trailer` (73 on an alias taken), `dsm log <id> <text> [--more]`, an item found by
