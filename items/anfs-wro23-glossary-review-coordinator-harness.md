@@ -6,7 +6,6 @@ kind: task
 state: draft
 unit: agents
 created: 2026-12-24
-needs: person
 refs: [anfs-6g8un, anfs-1msga, anfs-860hm, anfs-iwpr3, anfs-tu6kr, anfs-98gdy, anfs-b5z1z]
 generated: {by: claude-code, at: "2026-12-24T12:09:03+08:00"}
 ---
@@ -31,7 +30,7 @@ two ways, inherited two ways; agents' words drift into each other's (agent for h
 a repository, message for an event batch), and the next designs (anfs-98gdy's space.yml review,
 anfs-gptfs's grammar, anfs-iwpr3's `agm message`) name keys and commands after them.
 
-**Needs the person:** the questions below, a round at a time, frontier first: round 1's answers
+Asked (answered below): the questions below, a round at a time, frontier first: round 1's answers
 reshape rounds 2 and 3. Each is worded so "yes" takes the recommendation; "A yes changes" names
 what moves (each its own item, after the glossary entry).
 
@@ -243,3 +242,5 @@ Added 2026-12-25 (today's concepts, no glossary has them), recommendations to co
 **Decided:** (the person, 2026-12-25) Q18: yes, message as written (landed with `agm message`), Avoid inbox, queue, outbox; what `agm session send` puts into a session is input, its event `agent.message` becomes `session.input`; the coordinator's instructions say events reach it as a batch of events. Q19: yes, inbox has no entry, in message's Avoid; `anfs inbox` is gone; anfsd's own `inbox answer|ask` go with anfs-1e99h.
 
 **Decided:** (the person, 2026-12-25) Q20: yes, report (rsm's, consumers') and bug report (a kind of message, consumers'); the unit `report` renamed, the AGENTS.md line, the bug-fix skill and the leftover `report.created` fixtures. Q21: yes, the person (developers'), Avoid the user, the human; consumers' pages say you.
+
+**Decided:** (the person, 2026-12-25) Q22–Q32, yes to all: Q22 owner: no entry, the consumers' Avoid widened to agents (say coordinator) and tools (say a kind's tool), hrm's `owner: true` kept (`x-anfs-owner` already gone). Q23: the developers' bus entry "tenant" renamed "bus participant"; tenant is a product's customer only. Q24: the consumers' "task" entry goes ("streaming call" covers it); task is dsm's kind only. Q26: block, a package's top-level key in space.yml; `meta.section` becomes `meta.block`, `<tool> section` becomes `<tool> block`, `sections:` becomes `blocks:`; Avoid section. Q27: no new word: install and remove a space (anfs-un9dt's question answered). Q28: prune (a tool's standard action removing what it put in place for what no longer asks) and sweep (`anfs sweep`, debris no tool knows), consumers'. Q29: framework package ("installs a program and its plugin manager with stock behaviour, and loads a drop-in folder") and reference config ("anfs's reference-* packages: a working setup to start from and change"), consumers'; "content" not a term. Q30: pause (dispatch does nothing, messages wait) and drain (pause, then wait for working sessions to finish, before an upgrade); stand-down kept in view with anfs-ewjz8. Q31: rule ("one thing a validate checks, a row's RULE") and check ("a verdict on an action about to happen"), consumers'. Q32: handler ("work a package declares for an event or a clock, which anfsd runs"), written when anfs-1e99h builds it; callback unchanged. All 32 answered.
