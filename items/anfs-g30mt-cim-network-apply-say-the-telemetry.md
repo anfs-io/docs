@@ -3,9 +3,10 @@ type: item
 id: anfs-g30mt
 title: "cim network apply: say the telemetry needs re-applying when the LAN's node_exporter agents change"
 kind: task
-state: ready
+state: done
 unit: deploy
 created: 2026-12-18
+closed: 2026-12-24
 generated: {by: claude-code, at: "2026-12-18T02:09:53+08:00"}
 ---
 
@@ -16,6 +17,10 @@ node_exporter, its lan_hosts), nothing says that the site's pcm-telemetry has to
 to scrape the new target. The apply's next: line should name `cim service apply telemetry`.
 
 ## Log
+
+### 2026-12-24
+
+- state: ready → done (claude-code)
 
 ### 2026-12-18
 
