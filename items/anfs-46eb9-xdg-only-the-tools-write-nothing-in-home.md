@@ -111,6 +111,16 @@ per organisation holding both were weighed and not taken.
 - Left: anfsd's plan shows `$HOME/work/<job>` when `ANFS_WORK_HOME` is unset (runtime,
   go/cmd/anfsd/commands.go:444; display only); `~/.inputrc` and `~/.gemrc` could move to XDG
   config (`INPUTRC`, `GEMRC`).
+- Speed of `wsm show` and `wsm ls` (claude-code; kernel c99a70bd): `wsm show anfs` 2.4 s to 0.9 s,
+  `wsm ls --all --json` 0.74 s to 0.56 s on this Mac (median of 5, loaded), output byte-identical
+  (main's and the branch's show, ls, skill ls/show and repo ls diffed on the live spaces). What was
+  per call: a subshell for every JSON value (detail.sh, layers.sh), every link's state, a skill's
+  place and status, a resource lookup; the harnesses' folders and agents read again after ls's
+  fork; eight yq for the source lists (now two: the machine's lists in one, the declarations in
+  another); two git calls per clone (now one status). show now starts the skills CLI (npx, ~0.5 s
+  alone) and every clone's status at once, behind its other reads. The bench has a `wsm show` row
+  (packages/wsm/bench/run). Left: under 0.5 s is not reached: npx's own start is ~0.38 s of the
+  CLI's 0.5 (the CLI itself 0.13 s); running the cached CLI without npx is a decision of its own.
 
 **Needs the person:** move this Mac, after the branches are merged and `anfs source update` has
 run: close the Claude Code sessions (it rewrites `~/.claude.json`), then in a new shell
