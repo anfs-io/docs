@@ -293,7 +293,7 @@ The tools, in the order their users meet them (kernel, then extensions):
   goes (anfs-0iq1y)
 - [x] iso (4): `pull`'s alias `get` goes; `catalog add` → `catalog create`; `catalog update` →
   `catalog pull`; `src list|path|cd` → `source list|path|cd`
-- [ ] tsm (4): `set` → `apply`; `show` → `render`; `info` → `show`; `prereqs` → `validate installed
+- [x] tsm (4): `set` → `apply`; `show` → `render`; `info` → `show`; `prereqs` → `validate installed
   (rows), a help topic`
 - [ ] pim (3): `blueprint check` → `validate blueprint` (g2buy); `plan` → `deployment apply -n`;
   `apply` → `deployment apply`
