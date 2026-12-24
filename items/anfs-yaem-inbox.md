@@ -3,10 +3,11 @@ type: item
 id: anfs-yaem
 title: "the inbox: approvals as events, `anfs inbox`, per-space `approvals:`"
 kind: plan
-state: ready
+state: done
 unit: agents
 aka: [agents/04]
 created: 2026-10-23
+closed: 2026-12-24
 ---
 
 # Plan 04 — the inbox: approvals as events, `anfs inbox`, per-space `approvals:`
@@ -484,3 +485,9 @@ No test starts a real harness, touches the running bus or merges a real repo.
   `allowLocalBinding` are in its binary; what they do under `-p` was not run.
 - Read, not run: core `44e456b`, runtime `ae71386`, anfs-dev's `spaces/space.yml` and `anfs-work`;
   `anfs bus status` (all ok; dispatch 0 rules loaded, 2 disabled).
+
+## Log
+
+### 2026-12-24
+
+- state: ready → done (claude-code)
