@@ -1,0 +1,30 @@
+---
+type: item
+id: anfs-l0jgc
+title: "anfsd's hard-coded tool calls become declared callbacks: lander, sink, post-merge, webhook sources"
+kind: plan
+state: draft
+unit: agents
+created: 2026-12-24
+generated: {by: claude-code, at: "2026-12-24T11:41:46+08:00"}
+needs: person
+---
+
+# anfsd's hard-coded tool calls become declared callbacks: lander, sink, post-merge, webhook sources
+
+**Decided:** (the person, 2026-12-25) under the principle that a service knows no tool (the item filed with this one: services depend on infrastructure only), every place anfsd calls a named tool or names a service becomes a declaration it runs as work.
+
+The hard-coded places found today (runtime go/internal):
+- **land** (the lander): `ppm git diff --json` and `pcm git diff --json` after a merge (runtime 80414f7).
+- **sink**: report events handed to `anfs bug __sink --commit` (`anfs bug` is being retired into `agm message`, anfs-iwpr3 and anfs-tu6kr).
+- **postmerge**: the full suite a space's post_merge names after source.updated.
+- **hooks** (the webhook receiver): its sources are in code, glitchtip and grafana, each with its own parser and event type (io.anfs.error.created, io.anfs.telemetry.alert).
+- **dispatch**: `agm status --json` at start (moved to the bus by the other item).
+
+The shape: a package declares callbacks (`anfs callback list` already lists them: event types, the command); a step after a merge is a callback on source.updated; a webhook source is declared by the package that runs the service (its path, how its payload maps to an event's fields: a jq program, say), so anfsd's receiver is generic. anfsd learns the declarations the way it learns agents (published on the bus at install).
+
+**Needs the person:**
+
+1. A webhook source's payload mapping as a jq program in the service's package (anfsd runs jq on the body), rather than Go parsers per source: yes?
+2. The report sink becomes `agm message`'s callback once it lands, not a callback of `anfs bug` now: yes?
+3. Callbacks' declarations reach anfsd on the bus (ppm publishes them at install and remove), not by anfsd calling `anfs callback list`: yes?
