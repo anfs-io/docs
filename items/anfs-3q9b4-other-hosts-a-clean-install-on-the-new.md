@@ -24,3 +24,15 @@ Per host, before the wipe: every repository under `sources/` and `~/spaces` clea
 anything kept outside them listed (the untracked-projects audit's method).
 
 The person, 2026-12-22: the path is anfs-g3v89 (implode keeping the agent), then anfs-d95zx (node2), then anfs-z16l3 (sg-main).
+
+## Log
+
+### 2026-12-24
+
+- (claude-code) The local half: kernel 9a458b5: `anfs organization migrate` is gone (the command
+  and its help, `gitsrc_migrate` and its helpers, rename.sh's `anfs_src_relocate_all`, the
+  old lists' warning, its tests in organization.bats, the README, the concepts page, AGENTS.md).
+  rename.sh's relocation stays for `source update`'s move of a flat `.anfs` checkout; its
+  retirement is anfs-edgwk's question. The SDK's generated `anfs.organization.migrate` method
+  (sdk, and the ui's vendored copy) goes at the SDK's next generation. The host installs stay
+  the person's (anfs-g3v89, anfs-d95zx, anfs-z16l3).
