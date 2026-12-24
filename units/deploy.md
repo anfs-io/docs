@@ -145,7 +145,6 @@ deployment's own `main.tf`, and `.env.schema` for targets and blueprints.
 - [anfs-nwwkm](../items/anfs-nwwkm-cim-after-a-reboot-the-site-agent-s.md) bug, ready: cim after a reboot: the site agent's socket is gone and ssh falls back to site.pub, then hangs
 - [anfs-3q9b4](../items/anfs-3q9b4-other-hosts-a-clean-install-on-the-new.md) plan, ready: Other hosts: a clean install on the new layout, then anfs organization migrate goes
 - [anfs-w6lbp](../items/anfs-w6lbp-pim-s-first-build-the-tool-the.md) plan, ready: pim's first build: the tool, the blueprints and targets kinds, dns-zone, dns-record, static-site
-- [anfs-hjbae](../items/anfs-hjbae-cim-list-show-and-status-rewrite-run.md) bug, ready: cim list, show and status rewrite run directories without the site lock, racing apply
 - [anfs-1wpy](../items/anfs-1wpy-ctm-console-later-ctm-verifies-the.md) idea, draft: ctm console later: ctm verifies the forwarded token, other sites over ssh, own VM
 - [anfs-4wig](../items/anfs-4wig-ctm-s-contract-with-cim-what-a-tenant.md) plan, draft: ctm's contract with cim: what a tenant operator gets from a site's cloud
 - [anfs-5l2i](../items/anfs-5l2i-tenant-telemetry-a-ctm-resource-kind-on.md) idea, draft: tenant telemetry: a ctm resource kind on its own instance
@@ -189,6 +188,7 @@ deployment's own `main.tf`, and `.env.schema` for targets and blueprints.
 - [anfs-sqx7g](../items/anfs-sqx7g-cim-pcm-telemetry-s-verify-does-not.md) idea, done: cim: pcm-telemetry's verify does not expect node_* from a router's members (lan_agents)
 - [anfs-4uh9n](../items/anfs-4uh9n-cim-anfs-tool-check-fails-on-main.md) bug, done: cim: anfs tool check fails on main (undocumented settings, help too long and wide)
 - [anfs-jc8v3](../items/anfs-jc8v3-cim-node2-s-grafana-on-the-socket-behind.md) task, done: cim: node2's Grafana on the socket behind serve (anfs-cbis5 slice c)
+- [anfs-hjbae](../items/anfs-hjbae-cim-list-show-and-status-rewrite-run.md) bug, done: cim list, show and status rewrite run directories without the site lock, racing apply
 - [anfs-s8v6a](../items/anfs-s8v6a-cim-plan-writes-records-applies.md) bug, done: cim plan writes: records applies, discovers, and keeps its logs and run directories in the state
 - [anfs-i2m5](../items/anfs-i2m5-ctm-slice-6-the-ui-plugin-a-poc-meta-rpc.md) plan, dropped: ctm slice 6: the ui plugin, a POC (meta.rpc, operator's ui, --tenant)
 - [anfs-vg36](../items/anfs-vg36-ctm-s-tenant-console-its-own-app-not-an.md) plan, dropped: ctm's tenant console: its own app, not an anfs ui plugin; a shared Roda base (proposal)

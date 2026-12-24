@@ -3,9 +3,10 @@ type: item
 id: anfs-hjbae
 title: "cim list, show and status rewrite run directories without the site lock, racing apply"
 kind: bug
-state: ready
+state: done
 unit: deploy
 created: 2026-12-24
+closed: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T09:16:54+08:00"}
 ---
 
@@ -26,4 +27,5 @@ runs that hold the lock (plan in the cache, apply, verify, destroy).
 
 ### 2026-12-24
 
+- state: ready → done (claude-code): merged: extensions eab8af8
 - (claude-code) Fixed in extensions eab8af8: list, show and status make an entry's fingerprint in memory (cim_entry_render <layer> <name> -, the same fingerprint a run directory gives) and write nothing; the run directory is made only under the lock (plan, in the cache; apply, verify, destroy). site.pub is written only when it changed. Test: reads write nothing, under a fake apply holding the lock and reading the run directories (fails on the old code: a run directory changed under it). cim suite 200/200 in the Linux bench.
