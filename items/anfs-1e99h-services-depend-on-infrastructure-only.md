@@ -3,7 +3,7 @@ type: item
 id: anfs-1e99h
 title: "Services depend on infrastructure only: agm and anfsd talk over the bus, not each other"
 kind: plan
-state: draft
+state: ready
 unit: agents
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T11:41:45+08:00"}
@@ -37,3 +37,9 @@ Asked (answered below):
 **Decided:** (the person, 2026-12-25) Q3: yes, the pause lives in the KV bucket alone and the flag file goes, once a test proves a pause sent while anfsd is stopped holds after its start; anfsd fails closed: if it cannot read the bucket, it does not dispatch.
 
 **Decided:** (the person, 2026-12-25) Q4: yes, built after the REST grammar (anfs-gptfs) is decided (its names only; not its implementation); anfsd's Go commands (anfs-72pd1's later step) are not needed. All four answered.
+
+## Log
+
+### 2026-12-24
+
+- state: draft → ready (claude-code)

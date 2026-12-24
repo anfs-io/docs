@@ -59,6 +59,7 @@ and 04. 01 only writes the log and reads it, in the format 02 ships as is.
 - [anfs-604g](../items/anfs-604g-coordinator.md) plan, ready: a coordinator per space: `wsm lease`, `wsm listen`, Claude hooks, notifications
 - [anfs-ho9n](../items/anfs-ho9n-core-ui-s-default-host-port-9292-clashes.md) bug, ready: core/ui's default host port 9292 clashes with gemstash
 - [anfs-f03d](../items/anfs-f03d-dispatch-on-end-to-end-budgets-a-pause.md) plan, ready: dispatch on, end to end: budgets, a pause flag, a breaker, TRACEPARENT, systemd units
+- [anfs-1e99h](../items/anfs-1e99h-services-depend-on-infrastructure-only.md) plan, ready: Services depend on infrastructure only: agm and anfsd talk over the bus, not each other
 - [anfs-t1eky](../items/anfs-t1eky-runs-on-any-harness-anfsd-runs-declared.md) plan, ready: Runs on any harness: anfsd runs declared work; agm pairs each harness's adapter with herdr's host
 - [anfs-ug6j](../items/anfs-ug6j-verify-under-load.md) bug, draft: verify: under load
 - [anfs-wh85](../items/anfs-wh85-runs-file-reports-by-event.md) idea, draft: Runs file reports by event
@@ -89,7 +90,6 @@ and 04. 01 only writes the log and reads it, in the format 02 ships as is.
 - [anfs-ccw7p](../items/anfs-ccw7p-evaluate-security-audit-skills-for-the.md) plan, draft: Evaluate: security-audit skills for the policy branch (anfs-m1y4f), psm vs the web
 - [anfs-zu0n9](../items/anfs-zu0n9-policy-enforced-in-each-agent-harness.md) plan, draft: Policy enforced in each agent harness: anfsd applies the merged policy per harness
 - [anfs-0y7yr](../items/anfs-0y7yr-anfsd-without-event-runs-the-run.md) plan, draft: anfsd without event runs: the run supervisor, outcomes, landing and harnesses removed
-- [anfs-1e99h](../items/anfs-1e99h-services-depend-on-infrastructure-only.md) plan, draft: Services depend on infrastructure only: agm and anfsd talk over the bus, not each other
 - [anfs-2aubg](../items/anfs-2aubg-anfs-event-ls-in-go-a-million-lines-in.md) plan, draft: anfs event ls in Go: a million lines in seconds, and -f --once without reading the month first
 - [anfs-30w1u](../items/anfs-30w1u-anfsd-reads-each-space-s-own-approvals.md) bug, draft: anfsd reads each space's own approvals only: inherit them, tightening only, as the policy rule says
 - [anfs-3x19l](../items/anfs-3x19l-review-anfsd-s-jobs-the-bus-daemon.md) task, draft: Review anfsd's jobs: the bus daemon against the work it took on before agm, dsm, rsm and fleet
