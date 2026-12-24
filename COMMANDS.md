@@ -34,7 +34,7 @@ Every command and option here is from the tools' own `--help`. When in doubt, as
 | `-y`, `--yes` | Do not ask |
 | `-i`, `--interactive` | Ask for what is not given |
 | `--json` | Lists as JSON, anywhere on the line |
-| `-d`, `--debug` | Debug output (it is always written to the log: `anfs log`) |
+| `-d`, `--debug` | Debug output (it is always written to the log: `anfs logs`) |
 | `--trace` | Trace every command the tool runs |
 | `--version` | Print the version |
 | `-h`, `--help` | Help; after a command, that command's |
@@ -64,8 +64,8 @@ On Debian use `wget -qO- <url> | bash`. The installer puts `anfs` and `ppm` on y
 **Add an organization's source** and install what it holds:
 
 ```bash
-anfs source add git@github.com:lgat/lgat-anfs.git lgat
-anfs source update lgat
+anfs source create git@github.com:lgat/lgat-anfs.git lgat
+anfs source pull lgat
 anfs source install lgat     # its packages, containers, machines, skills and spaces, in that order
 stm install lgat/rails    # or one stack: the resources its stack.yml declares
 ```
@@ -98,12 +98,12 @@ ppm install zsh tmux nvim git
 **Update:** pull your sources, then install again what you want refreshed.
 
 ```bash
-anfs source update           # pulls every source; skips one with uncommitted changes
+anfs source pull           # pulls every source; skips one with uncommitted changes
 ppm install nvim          # re-applies the package (declared software, hooks, links)
 ppm install anfs/ppm      # how ppm updates itself; stm install system for the whole toolkit
 ```
 
-Package files are symlinks into the source checkouts, so most edits arrive with `anfs source update` alone. `ppm install` also pulls sources older than `ANFS_UPDATE_CACHE_DURATION` (24 hours by default).
+Package files are symlinks into the source checkouts, so most edits arrive with `anfs source pull` alone. `ppm install` also pulls sources older than `ANFS_UPDATE_CACHE_DURATION` (24 hours by default).
 
 **Remove:** `ppm remove <package>` takes the package and the software ppm installed for it.
 
@@ -203,7 +203,7 @@ anfs bug wait r-20261024-1              # returns when the fix is on this machin
 
 The report goes where `ANFS_REPORT_TO` says: a GitHub issue on the owning repo, or a file of your own (a `BACKLOG.md`). It carries diagnostics (versions, each source's commit, the log's failures). `-n` prints it without filing; `anfs bug diag` prints the diagnostics alone.
 
-Run `anfs bug wait` in the background: it waits on events (`report.closed`, `source.updated`), not a timer. If the fix is merged but not here, `anfs source update` brings it.
+Run `anfs bug wait` in the background: it waits on events (`report.closed`, `source.updated`), not a timer. If the fix is merged but not here, `anfs source pull` brings it.
 
 Whoever merges the fix closes it: `anfs bug close <id> --commit <sha>`. Under a dispatch rule with `land:`, anfsd closes it after you approve the landing, or by itself when the agent says it was already fixed or is not a bug. `anfs bug close <id> --reason TEXT` closes one with no fix (status `closed`); `anfs bug reopen <id>` opens a wrong close again.
 
@@ -309,7 +309,7 @@ For a space, `agm: {coordinator: {harness: none}}` in its `space.yml`, then `wsm
 **When:** a command failed, did something unexpected, or a service is not up.
 
 ```bash
-anfs log -f                                # every tool's log; anfs log pcm for one tool
+anfs logs -f                                # every tool's log; anfs logs pcm for one tool
 pcm -d up postgres                         # debug output (--trace: every command the tool runs)
 anfs bus status                            # which part of the bus is not ok
 anfs bus logs -f anfsd                     # the daemon's log
@@ -335,9 +335,9 @@ One line per command. Options are on each command's `--help`.
 | Command | Purpose |
 | --- | --- |
 | `anfs source list` | The sources in priority order: status, and what each provides |
-| `anfs source add [--top] <url> [alias]` | Add a source to your list, and clone it |
+| `anfs source create [--top] <url> [alias]` | Add a source to your list, and clone it |
 | `anfs source remove <source>` | Take a source off your list |
-| `anfs source update [source...]` | Clone missing sources and pull the others |
+| `anfs source pull [source...]` | Clone missing sources and pull the others |
 | `anfs source push [--all] [source...]` | Push each source's current branch to its upstream (once more by itself after the pre-push hook's `bumped: push again`) |
 | `anfs source ssh [source]` | Switch GitHub HTTPS sources to SSH |
 | `anfs source install <source>...` | Install everything a source holds |
@@ -356,7 +356,7 @@ One line per command. Options are on each command's `--help`.
 | `anfs bug note --body-file F <id>` | Add a note to a report (`-` reads stdin) |
 | `anfs bug list [--status=S]` | The reports: BUG STATUS PACKAGE TITLE AGE |
 | `anfs config <list\|get\|set\|unset>` | Settings in `~/.config/anfs` |
-| `anfs log [-f] [tool]` | Print the log every tool writes |
+| `anfs logs [-f] [tool]` | Print the log every tool writes |
 | `anfs rpc` | The toolkit's API: JSON requests on stdin, answers on stdout |
 | `anfs implode [--all]` | Remove everything the toolkit put on this machine |
 
@@ -365,8 +365,8 @@ One line per command. Options are on each command's `--help`.
 | Command | Purpose |
 | --- | --- |
 | `anfs bus status` | Each part of the bus, and the inbox |
-| `anfs bus start [service]` | Start NATS and anfsd, or the one named |
-| `anfs bus stop [service]` | Stop them (they start again at the next login) |
+| `anfs bus up [service]` | Start NATS and anfsd, or the one named |
+| `anfs bus down [service]` | Stop them (they start again at the next login) |
 | `anfs bus restart [service]` | Write the service again and restart it |
 | `anfs bus reload` | anfsd rereads the dispatch rules |
 | `anfs bus logs [-f] [service]` | The services' log |
@@ -543,7 +543,7 @@ One line per command. Options are on each command's `--help`.
 
 ### anfsd
 
-The daemon runs as a service (`anfs bus start`); these are for checking it by hand.
+The daemon runs as a service (`anfs bus up`); these are for checking it by hand.
 
 | Command | Purpose |
 | --- | --- |

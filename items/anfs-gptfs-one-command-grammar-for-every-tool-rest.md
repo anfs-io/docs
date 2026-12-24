@@ -566,3 +566,47 @@ The partitia hand-back is done under the person's go on the timing work (2026-12
 **Needs the person:** (from the paging work) the items lists in both uis stay read whole and page with pagy, because their facet counts, groups, Board and derived sorts need every item, which `dsm list` cannot give: a) give dsm derived sorts and a facet-counts query so the uis page in dsm, or b) keep it as it is. Recommended: b, paging in dsm saves nothing at about 900 items.
 
 Found by the cim group (2026-12-24): two cim tests fail on main since the core release, "help is in sections" and "site use … config set" (likely the config group and help changes); for cim's job in the extensions jobs.
+
+anfs's job (claude-code), merged:
+- kernel b398df00: state kinds (`class: state`, Q8: a machine's working data, no manifest, never
+  in a source); the grammar row takes a `--passthrough` command (a door's tool) as outside it.
+- kernel 549a8727, 4d870c12, 4eab67f0, sdk 318718e, extensions 7581839, anfs 949411a: anfs's
+  renames as listed (`organization create|update`, `source create|update|pull`, `kind list|show`,
+  `logs`), and `catalog show`, `event show`, `kind show` (each state kind has its list and show);
+  update takes `<field>=<value>...` (`anfs source update anfs/kernel ref=v0.51.0`; `ref=` takes
+  it off). The doors' forwards are `--passthrough`, so `anfs ppm` ... `anfs wsm` are gone (the
+  shell function's too). anfs's nouns are core's state kinds (organizations, sources, catalog,
+  kinds, events, services): no `validate <noun>`, no git scope, no reserved space name (the ui's
+  and wsm's), no keeper beside core (ownership.sh); a tool whose first kind is state needs no
+  `CLI_NOUN`. (C) `anfs service list|show|restart`: every unit file service.sh wrote in this HOME,
+  whichever package wrote it, restart in the plan shape (launchd `kickstart -k`, or bootstrap
+  when not loaded; systemd `restart`). anfs bus: `up`, `down`, `test`, each in the plan shape.
+  `anfs-ui` is `anfs ui` (`CLI_TOOL`; its settings file stays anfs-ui's, `CLI_SETTINGS`): `up`,
+  `down`, `plugin list|show`, `collection list|show` (anfs/ui's state kinds); its methods are
+  `anfs.ui.*`, so the ui's own restart button (`anfs.ui.restart`) now names a real method.
+  `anfs tool create` (typed `new`), `anfs callback list` by its verb. `anfs bug` and `anfs inbox`
+  are gone already, `anfs event validate` never landed: nothing to rename.
+- Tests: the named suites of each touched package (core's organization, source, source-pull,
+  registry, callbacks, resolve, rpc-declared, service with two new tests, events, config; tool,
+  bus, ui, fleet, ppm anfs-upgrade, wsm reserved, git onboard): only the known fails; ownership,
+  layering, calls ok; the SDK's 85; the ui's 396 (the known three), fleet-ui's 24, the agm, dsm,
+  fleet, pcm and pmm plugins'; a trial ui on 9473 (the bus unreachable on purpose) through
+  Playwright's headless shell: Home, an organisation, its blueprints (from `anfs.kind.list`),
+  notifications, events, spaces, two sizes, light and dark, no console errors. No partitia call is
+  renamed (it calls no `anfs.*` method of these): no hand-back.
+- Not done here: the event renames anfs emits (`source.updated` → `source.pulled`,
+  `organization.*`, `source.added|changed` → `.created|.updated`, `notify.test` → `bus.tested`).
+  anfsd emits and dispatches on `source.updated` (runtime's land, dispatch and postmerge) and the
+  events repo, dsm, agm and the ui read them: one change across runtime, events and kernel, with
+  anfsd rebuilt and restarted, after the runtime work in flight. Its own job.
+- The anfs grammar row still fails on two things the item does not settle (below).
+- `anfs tool validate` never reaches anfs or ppm (they live in `distro/bin`, no package's
+  `home/.local/bin`): their rows were checked by hand (tool.sh's `_tc_grammar` on each).
+
+**Needs the person:** `anfs notify` (send, show, subscription list|create|remove) has no noun of
+a kind, and anfsd runs `anfs notify send`. a) `anfs notification send`, `notification channel
+list` (for show), `notification subscription list|create|remove`, a state kind notifications;
+anfsd's call follows in runtime. b) `notify` a state kind as it is (noun notify). Rec: a.
+
+**Needs the person:** `anfs source ssh` (a source's remote from https to ssh) ends in no verb.
+a) `anfs source update [<source>...] --ssh`. b) a verb `ssh` added to the verbs file. Rec: a.

@@ -23,7 +23,7 @@ signals-events-work ("Notifications") and core/anfsd's README.
 Delivery order: `ANFS_NOTIFY_CMD` (run by sh, the text in `ANFS_NOTIFY_TITLE` and
 `ANFS_NOTIFY_MESSAGE`, never on its command line), else terminal-notifier, osascript (macOS) or
 notify-send with a session bus (Linux). `ANFS_NOTIFY=off` drops, exit 0. No notifier is exit 69.
-Each send and each drop is a line in `anfs log anfs` with its reason. anfsd execs `anfs notify`
+Each send and each drop is a line in `anfs logs anfs` with its reason. anfsd execs `anfs notify`
 with a fixed argv, no shell.
 
 ## Rules
