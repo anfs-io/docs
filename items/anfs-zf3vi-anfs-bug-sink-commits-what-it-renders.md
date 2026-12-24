@@ -22,6 +22,10 @@ Why: anfsd keeps a job only when it moves an event or calls a declared command.
 
 ## Log
 
+### 2026-12-24
+
+- Store half reversed (anfs-860hm Q4): kernel 398dd63b (__sink renders no docs store's item, another host's event is nothing), runtime d52c5b7 (a hub's sink no longer hands other hosts' report.* to __sink; Sink.Role gone). The plain file's render and __sink --commit stay
+
 - Built (claude-code, 2026-12-24), merged to main, not pushed: kernel 41a5e5a3 (`anfs bug __sink
   --commit`: what it rendered, the report file or a docs store's item, committed by core's
   commit.sh, that one path, its hooks run; anfsd's message and trailers kept, `Dsm-Item:` and
