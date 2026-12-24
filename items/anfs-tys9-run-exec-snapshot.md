@@ -3,10 +3,11 @@ type: item
 id: anfs-tys9
 title: "`pcm run`, and snapshots as a group"
 kind: plan
-state: ready
+state: done
 unit: container-images
 aka: [container-images/01]
 created: 2026-10-13
+closed: 2026-12-24
 ---
 
 # Plan 01 — `pcm run`, and snapshots as a group
@@ -312,3 +313,9 @@ Each has a recommendation; the plan above is written to it.
    `run` and to `validate`'s vocabulary together if limits are ever wanted for defined services.
 
 Closed done by the coordinator (2026-12-24, triage of the ready items): pcm snapshot list/create/remove exist; pcm run built as a one-off (run.sh); the image form rejected.
+
+## Log
+
+### 2026-12-24
+
+- state: ready → done (claude-code)
