@@ -24,3 +24,9 @@ The fix: a plan writes nothing in the state. No record (the host is a note: its 
 it), no discovery (an old one is said), no host log; what it makes goes to cim's cache,
 `~/.cache/cim/sites/<site>/`, said in the help, and apply applies the kept plan there, in the
 directory it was made in (the same backend.hcl, so the same state; `tofu plan -lock=false`).
+
+## Log
+
+### 2026-12-24
+
+- (claude-code) Fixed in extensions eab8af8: a plan records nothing (a host with nothing to change whose last apply was from another fingerprint is a note: its apply records it), does not discover (an old discovery is said), writes no host log; its logs, vars files, the cluster check run's findings (CIM_FOUND) and the entries' run directories with the kept tfplan go to ~/.cache/cim/sites/<site>, said in the plan commands' help. tofu plans there with -lock=false and the same backend.hcl; apply applies the kept plan in that directory while fresh, and every apply and destroy drops it. Test: plan changes nothing (the site's files byte for byte and mtime). cim suite 200/200 in the Linux bench; anfs tool check as on main; ownership.sh 0.
