@@ -30,3 +30,5 @@ US (USPTO), EU (EUIPO) and Singapore (IPOS) in software classes 9 and 42; availa
 and RubyGems names; pronounceability and spelling. Never put the person's name, email or projects
 in queries. Rank them, recommend one or "keep ANFS + the story", and ask the person before anything
 is registered (the person registers, never an agent).
+
+Dropped by the person (2026-12-24, the triage of the ready items): a brand from the chorus family: Chorus eliminated (anfs-yrz1's vocabulary dropped).
