@@ -3,10 +3,11 @@ type: item
 id: anfs-nrjj
 title: "Targets, the tool, the provider contract"
 kind: plan
-state: ready
+state: dropped
 unit: deploy
 aka: [deploy/01]
 created: 2026-10-13
+closed: 2026-12-24
 ---
 
 # Plan 01 — Targets, the tool, the provider contract
@@ -138,3 +139,9 @@ pdm published [target]
 - [ ] CLAUDE.md: the kind, the contract table, the key table
 
 Dropped by the person (2026-12-24, the triage of the ready items): pdm superseded by pim (w6lbp built targets/blueprints; Q8).
+
+## Log
+
+### 2026-12-24
+
+- state: ready → dropped (claude-code)
