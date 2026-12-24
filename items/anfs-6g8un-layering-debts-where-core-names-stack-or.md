@@ -157,3 +157,42 @@ and runtime vendor them, so the check skips that copy): a change in anfs-io/even
   27, herdr 23, solana 8, opencode 7, ventoy 5, 1password 5, elixir 4); core's layering.bats 8
   fails. They grew while the pre-commit piece ran nowhere; now a commit staging one of those files
   is refused (anfs.layering refuse) until its entries are allowed with an item or the hit goes.
+- layering debt worked down (the person's go; claude-code): kernel's `.layering-allow` from 248
+  entries (254 lines) to 31 (37 lines), 11 commits, all merged; `tests/layering.sh` and
+  `tests/ownership.sh` exit 0.
+  - **Skip list** (layering.sh's IGNORE, with why): `telemetry` (an ordinary word and the uis'
+    own: their traces/errors settings, Telemetry page, `Anfs::Telemetry`; the uis' settings now
+    name "an OTLP collector", not anfs/telemetry), `elixir`, `phoenix`, `ethereum`, `solana`
+    (technologies, as ruby and rust: cxm's detector topics, pmm's and wsm's example names). 48
+    allow lines went with them. No stack package needs renaming for this; `pi` collides with
+    `perl -pi` and "Raspberry Pi" (both reworded), but it is a harness's name, so it stays checked.
+  - **Fixed** (items 1, 2, 7, 11 and part of 9): comments, help examples and messages use a
+    neutral example or core's own (`ppm ls --all --meta ui.plugin`, `dvm ls node*`); every test's
+    sample package, tool, actor and harness is a fake (acme, acme-agent, widget, zzvault, zz-node);
+    ownership.sh takes a resource kind's folder's tool from the packages' meta.kinds (a `dir` rule)
+    instead of `blueprints` -> pim; pmm's no-installer message asks `ppm ls --all --meta
+    pmm.installers` (anfs/pmm-installers declares it); skill.sh's harness table is gone:
+    `meta.agent` is a map, the skills CLI's id to its display name (`{claude-code: Claude Code}`,
+    extensions' harness packages), and an agent is universal when its package's
+    `meta.skills.project` is `.agents/skills`.
+  - **Left** (31), each needing a contract first: events.sh's `CLAUDECODE` actor and its tests
+    (item 5, Q3); wsm's coordinator `claude|none` (wsm, space.schema.yml, coordinator/ids/validate
+    tests: item 8, Q4); agm's default harness `claude` and its herdr session host (sessions.sh,
+    agm), work.sh's `.claude/.cc-writes` (item 4); anfsd.env's claude --bare and anfs-bus's
+    antigravity -> agy (items 12, 13); pcm's fnox wrapping, 5 files (item 10); nats.bats's fnox
+    stub (a guard that nats never calls fnox: renaming it would test nothing); stacks/onboard-full
+    installs anfs/vsm (core's setup profile depends on a stack package: move the profile or the
+    package); the agents layer's setup files' herdr (anfs-k61py's, 3); the ui's
+    organizations_test.rb `pim`, whose fixture is the vendored anfs-ui-kit's FakeTools (rename it
+    in anfs-ui-kit, then here).
+  - Seen on the way, failing on main before and after (not this work's): psm skills.bats "never
+    npx" (line 489, status 69) and scope.bats "ls: inside an organisation's folder" (line 78);
+    wsm coordinator.bats 1 (WSM_SPACES_HOME, line 40); anfsd inbox.bats 3 (line 185);
+    registry.bats' columns.yml, summaries and `__schema` tests; upgrade-leftovers.bats's
+    `old_host` (anfs/agents needs anfs/herdr, line 77); work.bats 369/372/381. work.bats's
+    "stack's entry scripts have the preamble" now globs the stack's scripts instead of a list of
+    names (it skips in every layout today; extensions' cim would fail it: a shellcheck line inside
+    the preamble).
+  - anfs/anfs's ownership hit (`anfs-callback` reading ppm's state) is gone: the anfs/dev
+    retirement moved anfs callback to the kernel's anfs/tool (dev 0.12.0); no `.ownership-allow`
+    is needed there.
