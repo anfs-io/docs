@@ -33,6 +33,7 @@ coordinator reads, and no tool.
 
 ### 2026-12-24
 
+- anfsd's lander asks the tools (runtime 80414f7): installs runs ppm git diff --json for a source's packages (install; by hand from by_hand:, anfs/anfsd and anfs/nats; gone: ppm remove) and pcm git diff --json for its running containers (down and up; down), by hand; a tool that cannot answer is said by hand. Its own tracker reading and containers/ and go/ flags gone, PpmInstalled with them (config too). go/: the runtime's AGENTS.md rule (go build -o ~/.local/share/anfsd/dev/anfsd ./cmd/anfsd, anfs bus restart anfsd). testfake: ppm answers git diff, a fake pcm. go test ./... passes. Live after anfsd is rebuilt and restarted (the person's).
 - ppm changed is ppm git diff (kernel a73fc66d: same rows and meaning; callers moved: the bug-fix skill, extensions 230dd9a); pcm git diff BASE..HEAD [--json] lists the running containers a range changed, down and up (kernel e8d9fdcb). Left: anfsd's lander (runtime go/internal/land/git.go installs) still flags containers/ itself; switching it to pcm git diff is the runtime's change.
 
 - Built (claude-code, 2026-12-24): `ppm changed <repo> <base>..<head>`, kernel 3b7f03b4
