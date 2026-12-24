@@ -3,9 +3,10 @@ type: item
 id: anfs-9rxb
 title: "Telemetry for an RWS site: Proxmox, TrueNAS, router into pcm's telemetry (metrics, logs, alerts)"
 kind: plan
-state: ready
+state: done
 unit: operations
 created: 2026-12-17
+closed: 2026-12-24
 generated: {by: claude-code, at: "2026-12-17T21:52:23+08:00"}
 ---
 
@@ -163,3 +164,9 @@ Yes to 1, 6, 7, 8, 9 and 11 (node3 after the lab); 5 and 10 noted.
 - Confirmed (2026-12-17): the recommendations stand (VictoriaMetrics, VictoriaLogs); the person has no preference for Prometheus or Loki, only that it works.
 
 Closed done by the coordinator (2026-12-24, triage of the ready items): Answered 2026-12-17; slices filed (wesi, ae0v, 9m4r done; gw0g, sizg, soew, 5l2i).
+
+## Log
+
+### 2026-12-24
+
+- state: ready → done (claude-code)
