@@ -444,6 +444,44 @@ The jobs, with what each adds to its renames:
 
 ### 2026-12-24
 
+- dsm's job landed: the item the implied noun, dsm update <id> field=value (typed set), create (typed new), list --unblocked
+  - kernel 7b638c8f, e4684c23 (the SDK re-vendored after the merge); sdk 3a03977; extensions a238104.
+  - The item is dsm's implied noun (CLI_NOUN=item; `dsm list` is dsm.item.list). `dsm update <id>
+    <field>=<value>... [--note]` (typed `set`) replaces state and set: several fields, one commit;
+    `create` (typed `new`) and `doc create`; `list --unblocked` is next's queue (ready, not blocked,
+    priority, unblocks, age); count, log create, question list|show (show new), notice finalize
+    (event notice.finalized), unit render, graph show, doc|decision|feature list, section show
+    (core's section group: agm's and psm's too). store spaces goes: `store list --json` gives each
+    store's `spaces` (dir, register), which cxm reads now. `format github` was no command any more;
+    lint was done by g2buy. The unit-list marker's words stay "dsm unit sync" (the format's).
+  - Kinds: docs' noun doc; log, question, decision, feature, graph, store as class state (main's
+    b398df00 class, widened in its comment to a part of another kind's records); tool.sh's kinds row
+    asks a state kind no list or show it lacks (dsm's log is created only).
+  - Callers: cxm, rsm, vrm (doc create, doc list, question list); the dsm ui plugin on dsm.item.*;
+    the ui's jobs_test; skills dsm, orient, cxm, anfs-ui-page, bug-fix, project-eval,
+    domain-modeling; guides, FORMAT.md, READMEs; standards/roda-apps.md here.
+  - Tests: dsm's 16 suites (all but scale), core sections, tool.bats, psm/agm/wsm section tests,
+    cxm, rsm, vrm, freeze; ownership, layering, calls; `anfs tool validate` dsm grammar, kinds,
+    validate, detail ok (command-help, help-width, columns, stack-blind fail as before). SDK 85 runs
+    (drift ok against the merged kernel), RuboCop clean. ui 396 runs (the same failures as main on
+    this host), fleet-ui 24, plugins dsm 128, agm 10, pcm 4, pmm 3, fleet 4: run on the host with
+    ~/.local/share/anfs-ui/bundle on GEM_PATH (no bundle install, no podman). Headless check
+    (playwright-core from the npx cache, the cached headless shell) of Items, Board, an item,
+    Waiting, Documents, Decisions and two units at 1440x900 and 390x844, light and dark, on a
+    trial ui over the plugin's fixtures (127.0.0.1:19293, nothing real reached): no page errors,
+    a filter ticked narrows the list.
+  - Partitia hand-back (cnfs, its write): partitia/anfs/app/models/partitia/anfs/
+    - question.rb:40 `client.dsm.question(space:, id: item, state:)` → `client.dsm.item.question.list(space:, id: item, state:)`; method name "dsm.question" → "dsm.item.question.list"
+    - question.rb:54 `client.dsm.ask(...)` → `client.dsm.item.ask(...)` ("dsm.ask" → "dsm.item.ask")
+    - question.rb:81 `client.dsm.answer(...)` → `client.dsm.item.answer(...)` ("dsm.answer" → "dsm.item.answer")
+    - document.rb:41 `client.dsm.doc(space:, **filters)` → `client.dsm.doc.list(space:, **filters)` ("dsm.doc" → "dsm.doc.list")
+    - document.rb:50, item.rb:77 `client.dsm.show(space:, ref:)` → `client.dsm.item.show(space:, ref:)` ("dsm.show" → "dsm.item.show")
+    - item.rb:63 `client.dsm.list(...)` → `client.dsm.item.list(...)` ("dsm.list" → "dsm.item.list"); lib/partitia/anfs.rb:22's comment the same
+    - item.rb:96 `client.dsm.new.item(space:, title:, kind:, unit:, state:, after:, needs:)` → `client.dsm.item.create(...)`, the same keywords ("dsm.new.item" → "dsm.item.create")
+    - item.rb:123 `client.dsm.state(space:, id:, state: new_state.to_s, note:)` → `client.dsm.item.update(space:, id:, assignment: ["state=#{new_state}"], note:)` ("dsm.state" → "dsm.item.update")
+    - and its tests' method strings the same (test/models/item_test.rb, question_test.rb, document_test.rb, space_test.rb); results typed Tools::Dsm::Item::ListResult, Item::ShowResult.
+  - Restart: none done; the live ui (pcm) and anfsd still hold the old vendored SDK and dsm's old
+    method names until `pcm down ui && pcm up ui` and an anfsd restart (the person's).
 - Q18 b timing, before and after paging: lists are kept reads, paging saves little; the console's uncached shows (dsm show 0.9-2.8 s) are the cost
   Timing (kernel packages/ui/tests/timing.sh, N=20 after 2 warm-up, sequential, ms p50/p95/max; load 4-7).
   Before: the live ui (9292) and anfs-console (3960), 17:00. After: a trial ui on 9393 with the paging
