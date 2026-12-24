@@ -444,6 +444,8 @@ The jobs, with what each adds to its renames:
 
 ### 2026-12-24
 
+- cxm's job landed: kernel 61d2ad5f's merge, sdk 121e24c
+  cxm: CLI_NOUN=context (context list|show|path|create|gather|render, typed cxm ls, cxm create, cxm gather); history → record list; summary set → summary update; validate context stays the family's. State kinds contexts, context-records, context-summaries. No --alias/--grant read; gather and render --changes. grammar, kinds, validate, dry-run rows ok. Tests: cxm.bats 14 ok; ownership, layering, calls; SDK 85; ui 396 (main's 16 host failures), fleet-ui 24. No ui page reads cxm: no headless check. No partitia call.
 - wsm's job landed: kernel b4732bdf, sdk fccfc7e, extensions, events; partitia and runtime hand-back below
   wsm: CLI_NOUN=space (`wsm space list|show|install|remove|create|cd|path|exec|move`, typed
   `wsm ls`, `wsm create`, `wsm exec` ...); `new` → `create`; `run` → `exec`; `sections` →
