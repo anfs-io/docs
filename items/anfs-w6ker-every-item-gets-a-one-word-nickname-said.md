@@ -34,4 +34,21 @@ Asked (answered below):
 
 ### 2026-12-24
 
+- Built and merged: every active item has an alias (489), aka: is alias: (format 2.6)
+  kernel cbd6dd36 (merged to main): alias: in dsm (format 2.6), lib/dsm/words (1168 words), create gives
+  one, resolution (closed: the most recently closed, its id said), list's ALIAS column, --json alias and
+  aliases, index schema 13, update alias=, reopen, validate's rule alias, dsm migrate --to 2.6; the ui's
+  item page shows it beside the id and /items/<alias> goes to it; cli.sh says "short form" for a
+  command's other name; the glossary's alias; FORMAT.md, README, guide, the dsm skill.
+  sdk 6668870 (merged): regenerated; ui and fleet-ui re-vendored in cbd6dd36. extensions 7bcb67d
+  (merged): "short form" in obsidian's test, ventoy's README.
+  Tests: dsm's package suite 145/145 (aliases.bats new); dsm ui plugin 131 runs, 0 fails, RuboCop
+  clean; fleet-ui 24 ok; ui 396 runs, 8 fails, all host-only (LiveTest, as on main); core
+  registry.bats 41-43, 77-78 (as on main); ownership, layering, calls ok; sdk 85 runs (its two
+  RuboCop offences as on main); obsidian vaults.bats 16 ok. Headless shell on a trial ui
+  (127.0.0.1:19297, fixtures): every page 200 with no errors, 1440 and 390, light and dark;
+  /items/falcon redirects to the item, the heading shows its alias.
+  Docs store 6c44858: dsm migrate --to 2.6: 489 active items given a word, 146 aka: made alias:,
+  format 2.6; 8850bfb took anfs-c1d9b (an item's own id) out of anfs-x3638's aliases. validate:
+  0 fails. Not pushed. The live ui and anfsd need a restart for the new dsm and SDK (not done).
 - state: draft → ready (claude-code)
