@@ -281,7 +281,7 @@ The tools, in the order their users meet them (kernel, then extensions):
   `event dispatch -n`; `pause` → `dispatch pause`; `resume` → `dispatch resume`; `paused` →
   `dispatch status`; `work new` → `work create`; `work add` → `work create <job> <repo>`; `work run`
   → `work exec`; `interaction new` → `interaction create`
-- [ ] cxm (4): `new` → `create`; `summary set` → `summary update`; `history` → `record list`;
+- [x] cxm (4): `new` → `create`; `summary set` → `summary update`; `history` → `record list`;
   `validate` → `validate context` (g2buy)
 - [ ] hrm (7): `add` → `create`; `seats` → `seat list`; `seat` → `seat create`; `unseat` → `seat
   remove`; `whoami` → `show` (no person: you); `resolve` → `show --identity`; `lint` → `validate`
