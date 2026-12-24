@@ -1,0 +1,174 @@
+---
+type: item
+id: anfs-wro23
+title: "Glossary review: coordinator, harness, agent, capability, role and the other agents' words"
+kind: task
+state: draft
+unit: agents
+created: 2026-12-24
+needs: person
+refs: [anfs-6g8un, anfs-1msga, anfs-860hm, anfs-iwpr3, anfs-tu6kr, anfs-98gdy, anfs-b5z1z]
+generated: {by: claude-code, at: "2026-12-24T12:09:03+08:00"}
+---
+
+# Glossary review: coordinator, harness, agent, capability, role and the other agents' words
+
+The person (2026-12-25): "I've been jumbling a few terms here... we need to review the glossary:
+space coordinator, the agent's anfs capabilities, those kinds of things." This is the term list
+for that grilling at the person's desk, from anfs-6g8un's last Decided (Q4: "the words
+(coordinator, harness, capability, agent, role) through a glossary review").
+
+What: settle the agents' words, one per concept, each in its audience's glossary (the
+`domain-modeling` skill): consumers' kernel `docs/concepts/glossary.md`, developers'
+`GLOSSARY.md`. [The research](anfs-wro23-glossary-review-coordinator-harness.research.md) has, for
+22 words, where each is used now (with citations), its collisions, a proposed entry, its Avoid
+words, its glossary and the decision it rests on. Nothing is written into either glossary until
+its question is answered; a rename of a command, key or file is an item of its own (domain-modeling,
+"Do not rename files, keys or commands in the session").
+
+Why: the coordinator alone is a role, a session, a definition, a space.yml key and a hook, held
+two ways, inherited two ways; agents' words drift into each other's (agent for harness, role for
+a repository, message for an event batch), and the next designs (anfs-98gdy's space.yml review,
+anfs-gptfs's grammar, anfs-iwpr3's `agm message`) name keys and commands after them.
+
+**Needs the person:** the questions below, a round at a time, frontier first: round 1's answers
+reshape rounds 2 and 3. Each is worded so "yes" takes the recommendation; "A yes changes" names
+what moves (each its own item, after the glossary entry).
+
+Round 1, the frontier (harness, agent, coordinator, capability):
+
+1. Q1, harness: one word for the program an agent runs in: "The program an agent runs in and acts
+   through, such as Claude Code, OpenCode or Pi: a package that says it is one and ships its
+   adapter", consumers', Avoid coding agent, agent CLI, agent harness? Recommended: yes. A yes
+   changes: kernel AGENTS.md:5 and `tests/layering.sh:25` ("coding agents"), overview.md:193
+   ("agent CLI"), the agents guide ("agent harness"), wsm's schema `coordinator:` and `anfs:`
+   descriptions ("a coding agent's session").
+2. Q2, one package key for a harness: everything a harness package declares goes under
+   `meta.harness` (the skills CLI's id map, `actor_env`, capabilities), and `meta.agent` goes?
+   Recommended: yes: agent is the worker (Q3), not the program. A yes changes:
+   anfs-6g8un Q3's key (`meta.agent.actor_env` becomes `meta.harness.actor_env`; the decision
+   stands, the key moves), core's skills library reader, the five harness packages in extensions.
+3. Q3, agent and agent definition: "agent" is the worker, "An AI model working for you in a
+   harness, holding one of a space's roles or in a session you started"; what `agents/<name>/agent.yml`
+   holds is an "agent definition" (a new consumers' term); both consumers'? Recommended: yes; it
+   rewords anfs-1msga's D1 ("agent (a role run on a harness)") to: an agent runs a definition, in a
+   role, on a harness. A yes changes: `agm help agents`'s first line, `agm ls` ("The agent
+   definitions the sources hold"), `agm show`, kernel AGENTS.md:5 ("knows no specific harness").
+4. Q4, coordinator: the role, "The role in a space that handles what arrives for it, its events
+   and its messages, and is the person's first point of contact; one agent holds it at a time (its
+   lease), and a space with none of its own is covered by its nearest ancestor's", moved to the
+   consumers' glossary, Avoid owner agent, interactive coordinator, "the coordinator of
+   `<organisation>`" (say "the anfs space's coordinator"; an organisation's is its root space's)?
+   Recommended: yes. A yes changes: the developers' entry goes (it was "the agent session that
+   holds..."), anfs-b5z1z's title, `anfs/coordinator`'s agent.yml and instructions, anfs/claude's
+   README ("coordinator hooks"), the anfs space's space.yml comment.
+5. Q5, coordinator inheritance, two decisions in one word: anfs-1msga (2026-12-23) has a space
+   inherit its ancestor's coordinator (one agent covers the subtree, `own | inherit | none`);
+   anfs-6g8un Q4 (2026-12-25) has a space inherit the coordinating harness (each space that names
+   or inherits one runs its own). Are they two settings: whether a space has its own coordinator
+   (`own | inherit | none`, inherit the default below the root), and which harness runs one it
+   owns (6g8un's, inherited, the machine's at the top)? Recommended: yes. A yes changes: anfs-98gdy
+   Q5's `agm.agents.coordinator` gains both keys; the coordinator's entry keeps "covered by its
+   nearest ancestor's"; wsm's schema `coordinator: claude|none` goes with anfs-6g8un item 8.
+6. Q6, one coordinator, two ways to hold it: the person's first session at a space's root
+   (anfs/claude's wsm.d hook, `wsm wait --hook`) and the long-running agent anfsd keeps
+   (`anfs/coordinator`, `agm up`) hold the same lease; no word for either way ("interactive
+   coordinator", "resident" avoided), the coordinator being whoever holds the role? Recommended:
+   yes. A yes changes: the anfs space's space.yml comment ("The interactive coordinator"),
+   anfs-604g's leftovers in live docs.
+7. Q7, capability: "Something a harness can do for anfs, declared in its package and read by the
+   tools that need it, such as coordinate (hold a space's coordinator role); a harness without it is
+   never asked to", developers' for now, Avoid feature, support (as a noun), and "the agent's
+   capabilities" (they are its harness's; an agent's limits are its definition's `tools:` and
+   `toolkit:`)? Recommended: yes. A yes changes: anfs-6g8un item 13's adapter `capabilities`
+   (tools, budget, sandbox, bare) is renamed (what anfsd may pass its command line: "options"),
+   the session hosts' optional commands become their capabilities (the same sense), vsm's
+   `<type>_capabilities` stays vsm's own (a vault backend's, outside the agents' words).
+
+Round 2, after round 1 (the words that hang off role and capability):
+
+8. Q8, where capabilities live: one harness adapter, agm's (`agm.d/<package>/adapter`), and its
+   capabilities a list of words in `meta.harness.capabilities` (`[coordinate]` first; the
+   lifecycle events, the guard and headless turns join as they move), instead of anfs/claude's
+   wsm.d coordinator adapter and anfs-6g8un item 13's anfsd.d one? Recommended: yes (anfs-1e99h:
+   anfsd asks agm over the bus). A yes changes: anfs-6g8un item 13's design, anfs/claude's wsm.d
+   hook (into its agm adapter), `meta.harness.hooks.events` (later a capability), `agm harness
+   show` (lists them; capability then moves to the consumers' glossary).
+9. Q9, role: "A named part an agent plays in a space, such as coordinator or maintainer: the space
+   declares it under `agents:`, rules wake it, and one agent holds it at a time", consumers', the
+   word no longer used for a repository (say store) nor a person's seat? Recommended: yes. A yes
+   changes: `wsm role list|show` deleted (anfs-860hm Q6, already), the old shape's `role:`
+   reader (anfs-98gdy), hrm's seat key `role: CEO` renamed `title: CEO` (hrm, wsm's schema
+   `people:`, its fixtures).
+10. Q10, lease: the consumers' entry kept as it is, and its commands follow roles to agm (`agm
+    lease`, `agm wait <role>`)? Recommended: yes (anfs-860hm Q6). A yes changes: `wsm lease`,
+    `wsm wait` (into agm), the ui's coordinators.rb, anfs/claude's hook, the coordinator's tools
+    (`Bash(wsm lease holder:*)`).
+11. Q11, session: "One conversation of an agent in its harness, from its start to its stop: the
+    lifecycle hooks run at its points, and a session host can keep it for you to join", consumers',
+    Avoid harness session, terminal (for it)? Recommended: yes. A yes changes: the agents guide's
+    "agent session"; agent.yml's `session: interactive|headless` keeps its name, its help saying
+    it is whether a session host keeps the session (a headless agent has one too).
+12. Q12, session host: "The program that keeps agents' sessions running for you to join, such as
+    herdr-core or tmux", consumers', always both words (host alone is a computer, the bus's)?
+    Recommended: yes, `agm host` keeping its name (inside agm, host is the session host; its help
+    says so). A yes changes: `agm host -h` and `agm help hosts`' first lines, agent.yml's `where:
+    host` (this computer) renamed `where: local`.
+13. Q13, long-running agent: "An agent anfsd keeps running for a space's role (`agm up`), each
+    batch of its events delivered to it, instead of a run started for each event", consumers',
+    Avoid always-on agent, resident agent? Recommended: yes. A yes changes: runtime's
+    `internal/resident` (renamed `internal/longrun` when touched), anfs-1msga's prose.
+14. Q14, run: "One execution of an agent that anfsd started for an event, in a job of its own,
+    with its record and its `run.*` events", moved to the consumers' glossary, and the key `run:
+    always|event` renamed so a long-running agent is not called a run (`start: always|event`)?
+    Recommended: yes. A yes changes: agent.yml and `agents:` entries' `run:`, agm's agent.schema.yml,
+    anfsd's `internal/space`, `agm run logs <space>/<role>` (a long-running agent's session is
+    `agm session read`).
+15. Q15, job: "One piece of work in its own git worktrees, all on one branch: a run works in one,
+    and so can you", consumers', and its command named for it, `agm job` (anfs-gptfs: a resource's
+    noun names its commands)? Recommended: yes. A yes changes: `agm work` to `agm job` (new, add,
+    ls, show, path, cd, env, run, merge, rm), `ANFS_WORK` to `ANFS_JOB`, the bug-fix skill, this
+    space's AGENTS.md, anfs-591ku's prose.
+16. Q16, dispatch: "anfsd starting a run for an event, as a space's rules say; what the run
+    changes waits for your approval, unless the space's approvals say auto", consumers' reworded,
+    delivering events to a running agent not being dispatch (that is waking it)? Recommended: yes.
+    A yes changes: `agm help agents` ("While dispatch is paused none runs" says what pause stops:
+    runs, and the long-running agents' deliveries), `agm pause -h`.
+17. Q17, wake: "An event reaching the agent of a role: delivered to it when it is running, else a
+    run started for it (dispatch)", consumers', and the definition's list of event types renamed
+    `wake_on:` so `wake:` always names a role (as in rules)? Recommended: yes. A yes changes:
+    agent.yml's `wake:`, wsm's `coordinator: {wake:}` (going with Q5), agm's agent.schema.yml.
+
+Round 3, after rounds 1 and 2 (the coordinator's mail, and the words around it):
+
+18. Q18, message: anfs-iwpr3's draft kept, "Something sent to a space's coordinator or to you that
+    may ask for an answer: an approval to give, work nobody handled, a bug report, a note from
+    another space", Avoid inbox, queue, outbox; and what `agm send` puts into a session is "input",
+    not a message? Recommended: yes. A yes changes: `agm send` to `agm session send` and its event
+    `agent.message` to `session.input`, the outbox to a delivery queue in agm's state, the
+    coordinator's instructions ("events reach you as messages" to "as a batch of events"), the
+    consumers' notification entry reworded (anfs-iwpr3), "messages" in the developers' stream entry
+    left as NATS's own (a bus internal).
+19. Q19, inbox: no entry anywhere, Avoid under message, and every live use renamed when `agm
+    message` lands? Recommended: yes (anfs-iwpr3). A yes changes: `anfs inbox`, `anfsd inbox
+    answer|ask`, the InboxSummary, anfs/claude's inbox line, wsm's `anfs:` description, overview.md,
+    signals-events-work.md and security.md.
+20. Q20, report: "report" is rsm's, "What was done over a time, written by rsm when you ask", and
+    the bug one is "bug report", "A message asking a space's coordinator to fix a bug, with its
+    diagnostics", both consumers'? Recommended: yes. A yes changes: `report.created` to a message
+    event of type bug when `agm message` lands, the unit `report`'s name, this space's AGENTS.md
+    ("A bug report (`report.created`...)"), the bug-fix skill.
+21. Q21, the person: a developers' term, "The human a space's agents work for and answer to: the
+    one who approves, merges and pushes; the consumers' pages say you", Avoid the user, the human?
+    Recommended: yes. A yes changes: nothing renamed (the keys `person` already say it); the
+    domain-modeling skill's "anfs's users".
+22. Q22, owner: no entry, the consumers' Avoid widened to agents (say coordinator) and tools (say
+    a kind's tool, anfs-860hm Q2), hrm's accountable seat kept as `owner: true`? Recommended: yes,
+    and `x-anfs-owner` renamed `x-anfs-tool`. A yes changes: anfs-b5z1z's title, wsm's schema (14
+    keys) and its readers.
+23. Q23, tenant: the developers' bus entry renamed "bus participant" (same definition), so tenant
+    means a product's customer (RWS's tenants) only? Recommended: yes. A yes changes: the
+    developers' glossary entry, the runtime's README where it says tenant.
+24. Q24, task: the consumers' "task" entry (the dashboard's followed streaming call) goes,
+    "streaming call" covering it, so task means only dsm's kind of item? Recommended: yes. A yes
+    changes: the ui's words for a followed call, communication.md.
