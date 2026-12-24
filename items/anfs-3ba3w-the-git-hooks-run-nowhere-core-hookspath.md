@@ -54,3 +54,31 @@ The fix:
   entries are added or the hit removed (logged on anfs-6g8un). Ownership: kernel and extensions
   clean; anfs/anfs has one hit (packages/dev/home/.local/bin/anfs-callback:52 reads ppm's state)
   but no .ownership-allow, so the hook does not check it there.
+- the person's two additions (via the coordinator), built and merged (fast-forward), not pushed
+  (claude-code): kernel b294cb3f, anfs/anfs 3aefa94.
+  - **A fixed place**: `~/.local/lib/anfs-git-hooks`, anfs/core's `links:` entry (`{src:
+    "${ANFS_LIB_INSTALLED}/git-hooks", dest: .local/lib/anfs-git-hooks}`; paths.sh's
+    `ANFS_GIT_HOOKS`). A repo's core.hooksPath names it (repo.sh's `anfs_repo_hooks_runner`: the
+    link when it leads to a runner, else the library's own); `anfs hook install`, `anfs source
+    update` and `agm work` move a hooks path on core's runner elsewhere (missing, or a
+    checkout's) to it. Moving core re-makes the link with every other link into the checkout
+    (rename.sh's links step); no repo's config changes. The runner finds its library from the
+    anfs on PATH, not its own path, so running through the link changes nothing for it, and a
+    later runner that calls `<tool> git check <hook>` keeps the same folder and path.
+  - **Not `~/.local/lib/anfs/git-hooks`** (the suggestion): `~/.local/lib/anfs` was the
+    library's own directory link before the library was found from the anfs on PATH (core's
+    work.bats forbids a tool naming it), and an older machine that still has that link would get
+    this one written inside core's checkout (the link resolves into distro/lib/anfs, where
+    git-hooks/ is a real directory: "in the way"). A name of its own avoids both.
+  - **vrm gate** checks each part's repo before the reconcile: core.hooksPath set, there, with
+    core's runner (`run`) in it; any other fails the gate, every such part named, `next: anfs
+    hook install <dir>...`.
+  - this Mac: `ppm install anfs/core` made the link (it also took anfs/ppm and anfs/core to
+    0.52.0-dev.1, main's version), then `anfs hook install anfs/kernel anfs/extensions anfs/anfs`
+    moved the three clones from the checkout's runner to `~/.local/lib/anfs-git-hooks`; a probe
+    commit in a worktree was refused by pre-commit through the link.
+  - tests: repo.bats (runner, core, repair), source-update.bats (moved to the fixed place),
+    agm work.bats, ppm manifest.bats (core's own entry makes the link), vrm.bats (the gate),
+    anfs/dev hooks.bats (the fixed place wired, a checkout's runner moved, a commit through the
+    link); layering.sh and ownership.sh exit 0. The accrued layering hits were allowed on main
+    by another session first (e7b82037), so my own commit for them was dropped in the rebase.
