@@ -19,3 +19,9 @@ because apply's own `mount` had mounted it; after a boot the automount is listed
 
 Fix: read the last line of findmnt (the mount on top), or `stat -f -c %T` (nfs), after touching
 the path so the automount fires; a test with both lines.
+
+## Log
+
+### 2026-12-24
+
+- Fixed: extensions fa0b4d9 (cim 0.14.5): the play looks into the snapshots path first (ls -d <path>/., so an automount mounts it) and takes findmnt's last line (the mount on top) for both reads; README says so. Tests: cim.bats's openbao play tests feed findmnt "autofs\nnfs4" (verify and the make-the-directory plan); in the Linux bench they skip (no Ansible venv there, anfs-gmomz), 1/4 openbao tests ran, the rest skip. The proof after a real reboot on node2 (cim service test openbao) is the person's.
