@@ -34,7 +34,7 @@ reached on localhost and the tailnet only; never outside-facing. Its conventions
 - [anfs-vpi15](../items/anfs-vpi15-ui-the-anfs-ui-page-skill-s-gaps-found.md) task, draft: ui: the anfs-ui-page skill's gaps found building Skills; ppm list statuses with no meaning
 - [anfs-z2xsg](../items/anfs-z2xsg-the-ui-shows-host-paths-under-the-home.md) bug, draft: The ui shows host paths under the home as /Users/<name>, not ~: Dir.home is the container's
 - [anfs-rkhw1](../items/anfs-rkhw1-iphone-safari-filter-search-still-drops.md) bug, draft: iPhone Safari: filter search still drops the keyboard per key; the x doesn't clear; no way to submit
-- [anfs-x3638](../items/anfs-x3638-settings-in-the-ui-and-automatic-updates.md) plan, draft: Settings in the ui, and automatic updates of anfs core: a check, a note, Install now or tonight
+- [anfs-x3638](../items/anfs-x3638-settings-in-the-ui-and-automatic-updates.md) plan, draft: Keeping a host up to date: anfs upgrade, its settings in machine.yml, timer, layers' hooks, ui page
 - [anfs-87kfs](../items/anfs-87kfs-minitest-everywhere-convert-the-ui-s-and.md) task, draft: Minitest everywhere: convert the ui's and its plugins' RSpec suites, and remove RSpec
 - [anfs-l2j0l](../items/anfs-l2j0l-evaluate-the-ui-s-test-suites-before.md) idea, draft: Evaluate: the ui's test suites before Minitest and the Ruby SDK: what to keep, drop and rewrite
 - [anfs-7pdh3](../items/anfs-7pdh3-ui-poller-review-its-robustness-a-list-s.md) task, draft: ui poller: review its robustness (a list's failure kept until the next reconcile, 300 s)
