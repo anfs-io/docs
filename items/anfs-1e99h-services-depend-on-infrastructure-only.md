@@ -43,4 +43,9 @@ Asked (answered below):
 
 ### 2026-12-24
 
+- anfs-iwpr3's agm message adds to what goes: agm sources ~/.local/lib/anfsd for the messages (anfsd_approvals, anfsd_approval_find/read/where, anfsd_policy_where, anfsd_unhandled, anfsd_run_read record|event|verify|dismissed, anfsd_inbox_summary, the last also on agm's hot path) and execs anfsd inbox answer (approve, refuse, dismiss) and anfsd inbox ask; redispatch stays anfsd_redispatch_request + SIGHUP
+  On the bus instead: the approvals and unhandled work as reads by request/reply (or anfsd
+  publishing them as last-known state), an answer as a request event anfsd consumes (the result
+  approval.given/done/failed as today), the summary from those. anfs-bus's inbox row counts
+  through the same library (anfsd's own package: fine).
 - state: draft → ready (claude-code)

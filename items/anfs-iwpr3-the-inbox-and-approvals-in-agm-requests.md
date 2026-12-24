@@ -42,3 +42,18 @@ The docs (the person, 2026-12-25): "how a message travels" is a second flow in k
 finish" (a command asks, the message is logged and carried, the coordinator or the person reads
 it with `agm message ls`, answers it, the command that asked performs the step). Written when
 `agm message` lands, in the same change, since that page says only what is true now.
+
+## Log
+
+### 2026-12-24
+
+- agm message landed: ls|show|answer|send|summary in agm (kernel 6be51e29), anfs inbox deleted; callers moved (extensions c3a8588, anfs 5c171a2, events c0ebbb8, runtime deaa3f2); glossary's message and communication.md's flow
+  Transport: today's path (anfsd answers no NATS request/reply). Reads through anfsd's library
+  (anfsd_approvals, _approval_find/read/where, _policy_where, _unhandled, _run_read,
+  _inbox_summary); answers and asks through the anfsd binary (anfsd inbox answer|ask); notes are
+  agm's own state ($AGM_STATE_HOME/messages) with message.sent and message.answered events
+  (message.sent in the default wake set). What anfs-1e99h replaces is logged there. Not done: the
+  policy's move into agm (anfs-30w1u's fix); notes are not cross-host (a handler's, anfs-9h15d).
+  Needs: an anfsd rebuild for runtime's new text; the SDK regenerated (agm.message.*, anfs.inbox.*
+  gone; the dsm plugin calls agm.message.list by name until then); ppm to relink anfs/anfsd (its
+  ~/.local/bin/anfs-inbox link now dangles).
