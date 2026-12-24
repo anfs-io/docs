@@ -110,3 +110,5 @@ On the real host, by hand, recorded in `log.md`:
 - [ ] `pdm publish debian-13 --to pve-lab` twice: one template, the second run a no-op
 - [ ] The clone boots and passes the image's `test.sh` run over ssh
 - [ ] `log.md` has the amd64 build time and the decision from step 4
+
+Dropped by the person (2026-12-24, the triage of the ready items): pdm superseded by pim (anfs-w6lbp Q8).
