@@ -136,3 +136,5 @@ pdm published [target]
 - [ ] `pdm target list`, `pdm publish debian-13 --to dropbox`, `pdm published`
 - [ ] `packages/anfs/tests/roundtrip debian` with the acme target
 - [ ] CLAUDE.md: the kind, the contract table, the key table
+
+Dropped by the person (2026-12-24, the triage of the ready items): pdm superseded by pim (w6lbp built targets/blueprints; Q8).
