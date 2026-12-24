@@ -161,3 +161,5 @@ Yes to 1, 6, 7, 8, 9 and 11 (node3 after the lab); 5 and 10 noted.
   embedded-agents infrastructure. Email, the heartbeat and Alertmanager's other routes come later.
 
 - Confirmed (2026-12-17): the recommendations stand (VictoriaMetrics, VictoriaLogs); the person has no preference for Prometheus or Loki, only that it works.
+
+Closed done by the coordinator (2026-12-24, triage of the ready items): Answered 2026-12-17; slices filed (wesi, ae0v, 9m4r done; gw0g, sizg, soew, 5l2i).
