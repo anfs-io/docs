@@ -94,3 +94,4 @@ show` does, its recursive CTE over `afters`) when no filter names a derived key.
 ### 2026-12-24
 
 - state: draft → done (claude-code)
+- merged: kernel@abd5ab36 on main (not pushed). Suites: dsm search, index, records, commands, graph 56/56; core table, rpc, registry, events 182/187, the 5 failing on main too in the same harness (columns.yml, summaries, __schema, emit space, event ls order); ui plugin 128/128; ownership and layering 0; anfs tool validate packages/dsm no new fail (claude-code)
