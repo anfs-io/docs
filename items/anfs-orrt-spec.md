@@ -3,10 +3,11 @@ type: item
 id: anfs-orrt
 title: "the spec: our CloudEvents 1.0 profile, standalone, with conformance"
 kind: plan
-state: ready
+state: done
 unit: agents
 aka: [agents/05]
 created: 2026-10-23
+closed: 2026-12-24
 ---
 
 # Plan 05 — the spec: our CloudEvents 1.0 profile, standalone, with conformance
@@ -751,3 +752,9 @@ the end.
   `space.go`'s `TrimPrefix`, `dispatch`'s `on.data`, `harness/claude.go`'s `result` line,
   `supervise`'s `run.*` data); core `44e456b` (`events.sh`'s `_anfs_ev_parse` and `*.jsonl` globs,
   `bus.sh`'s users `anfsd`, `admin`, `reader`).
+
+## Log
+
+### 2026-12-24
+
+- state: ready → done (claude-code)
