@@ -3,7 +3,7 @@ type: item
 id: anfs-0iq1y
 title: "The gates: fast static checks at commit, the whole at release; versions bumped at release only"
 kind: plan
-state: draft
+state: ready
 unit: toolkit-api
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T08:51:44+08:00"}
@@ -53,3 +53,9 @@ reads versions through `ppm git ls`; dsm's `log` and `commits` fold into `dsm gi
 - Outside the group, on every read: `--at <rev>` (the records as at a commit).
 - Replaces dsm's `log` and `commits`, ppm's `changed`, rsm's direct `git log -p`, the linked hook
   pieces. Every list through table.sh (filters, `--json`, paging); RPC with read grants.
+
+## Log
+
+### 2026-12-24
+
+- state: draft → ready (claude-code)
