@@ -125,6 +125,8 @@ Asked (answered below):
 
 ### 2026-12-24
 
+- Q4 built (claude-code, 2026-12-24), merged to main, not pushed: anfs bug writes no item and calls no dsm command
+  kernel 398dd63b: report.sh's docs-store half deleted (the store finder, the item render, new's item and report.created's item=, list's store entries, check's store row, the bus role; -316 lines), report.bats's store tests replaced by one (a file in a store is a plain file: no dsm call, no item=, another host's event nothing; 48/48 after the rebase); AGENTS.md, core README, .ownership-allow's why. runtime d52c5b7: the sink takes this host's events only (Sink.Role, the hub's forwarding and its test gone; the sink stays: it renders and commits the report file); go test ./internal/sink ./cmd/anfsd ok. extensions e99fb4b: bug-fix, a report has no item. ownership.sh, layering.sh 0; anfs tool check core exit 0. Live through the source links; anfsd not rebuilt (its v0.51.0 still hands a hub other hosts' report.*, which __sink now ignores).
 - Commit trailers: dsm reads the split form, the commit-msg piece refuses it, the index keeps every trailer (kernel d4ae622f)
   One reader, kernel `packages/dsm/home/.local/lib/dsm/trailers.awk`, for the index, `dsm commits`,
   progress without the index and the commit-msg piece: a trailer is a `Key: value` line (folded
