@@ -3,7 +3,7 @@ type: item
 id: anfs-8tphd
 title: "Consumers' files: item ids in image READMEs, a stale skill key, records' lines, 0-51 unreached"
 kind: task
-state: draft
+state: ready
 unit: docs-cleanup
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T18:20:07+08:00"}
@@ -28,3 +28,9 @@ Found while writing kernel's consumers' docs (anfs-6uzof, kernel@eb75bc52).
 - [ ] `docs/releases/0-51.md` is reached from no page of `docs/README.md`: the ui's
       `help_contents_test.rb` ("reaches every document of core's docs/") fails on main. Add it
       to What's new (curated as 0-50 is), or keep vrm's raw notes out of `docs/`.
+
+## Log
+
+### 2026-12-24
+
+- state: draft → ready (claude-code)
