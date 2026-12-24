@@ -1,0 +1,30 @@
+---
+type: item
+id: anfs-1e99h
+title: "Services depend on infrastructure only: agm and anfsd talk over the bus, not each other"
+kind: plan
+state: draft
+unit: agents
+created: 2026-12-24
+generated: {by: claude-code, at: "2026-12-24T11:41:45+08:00"}
+needs: person
+---
+
+# Services depend on infrastructure only: agm and anfsd talk over the bus, not each other
+
+**Decided:** (the person, 2026-12-25) the principle: a service (anfsd) depends only on infrastructure (core, the bus). Tools sit on top. A service learns what it needs through the bus, never by calling a tool, and runs what is declared as work (a CI runner running a script is not a dependency). Tools tell it two things by declaration: what to run on which event (callbacks), and the state it needs (published on the bus). anfsd knows no tool.
+
+Found today: anfsd `depends: [nats, agm, linger]` because it runs `agm status --json` at each start and SIGHUP for the agent declarations; since anfs-72pd1's library (kernel 64c0f656) agm calls anfsd's functions (pause, runs, up/down, redispatch) without declaring it: a cycle ppm never saw (agm broke until `ppm install anfs/anfsd`). The commands belong in agm (the person's command for agents); how the two talk is what changes.
+
+The design, to settle:
+- agm publishes each agent's declaration on the bus when it changes, as last-known state (one subject per agent; JetStream's last message per subject, or a KV bucket); anfsd reads the last state of every agent at start, so it needs agm neither running nor installed.
+- agm's requests (pause, resume, up, down, redispatch) are events on the durable stream (`dispatch.pause.requested`, by whom, why); anfsd consumes, acts, publishes the result (`dispatch.paused`). A request sent while anfsd is down is applied when it starts (the property the pause flag has today).
+- agm's reads (run ls, show, logs, agent state) are NATS request/reply to anfsd; anfsd down answers "anfsd isn't running".
+- Result: agm depends on nats, anfsd on nats and core; neither on the other. Today's library (`~/.local/lib/anfsd/anfsd.sh`) goes.
+
+**Needs the person:**
+
+1. The subjects and their names follow the REST grammar's bus mapping (anfs-gptfs: `<noun>.<past>` for what happened, a request form for what is asked): yes?
+2. Agent state as last-message-per-subject on the ANFS stream (no new bucket), rather than a KV bucket: yes?
+3. The pause is durable on the bus alone (the flag file goes), once a test proves a pause sent while anfsd is stopped holds after its start: yes?
+4. Order: after the REST grammar is decided, before anfsd's Go commands (anfs-72pd1's later step, now not needed): yes?
