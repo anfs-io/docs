@@ -172,3 +172,15 @@ Round 3, after rounds 1 and 2 (the coordinator's mail, and the words around it):
 24. Q24, task: the consumers' "task" entry (the dashboard's followed streaming call) goes,
     "streaming call" covering it, so task means only dsm's kind of item? Recommended: yes. A yes
     changes: the ui's words for a followed call, communication.md.
+
+**Decided:** (the person, 2026-12-25) Q25, service and tool, in the consumers' glossary: service "A program that runs in the background on a host and is kept running, such as anfsd and nats", Avoid daemon; tool "A command a package puts on your path, for you or an agent to run, such as ppm, wsm or agm". Written in kernel fdccf914 with container ("a program that pcm runs"), anfsd ("the anfs service") and telemetry reworded so "service" keeps one meaning, and daemon renamed in the live docs. "Depends only on core and the bus, never a tool" joins service's entry when anfs-1e99h lands (the glossary says only what is true now).
+
+Added 2026-12-25 (today's concepts, no glossary has them), recommendations to come one at a time:
+
+26. Q26, block: a package's top-level key in space.yml (anfs-98gdy), against "section" (the code's `sections:`).
+27. Q27, provision: anfs-un9dt's question (or install and remove a space, no new word).
+28. Q28, prune and sweep: an owner's removal of what it provisioned for what no longer asks; sweep, debris no owner knows (anfs-lgdqk).
+29. Q29, framework package, content, reference config (anfs-k0ski).
+30. Q30, pause, drain and stand-down (anfs-x3638, anfs-ewjz8).
+31. Q31, rule and check: a validate row; check only a verdict on an action about to happen (anfs-g2buy).
+32. Q32, handler and callback: declared work anfsd runs for an event (anfs-1e99h, anfs-9h15d) against the consumers' callback.
