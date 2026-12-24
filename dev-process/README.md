@@ -59,7 +59,7 @@ What went wrong in the session that wrote this (2026-12-11), as evidence, not bl
 
 ### Where it went
 
-Done. The records are dsm's (items, units, documents, `dsm lint`, the `Dsm-Item:` trailer), the
+Done. The records are dsm's (items, units, documents, `dsm validate`, the `Dsm-Item:` trailer), the
 guard, the skips and a session's start agm's lifecycle hooks, the reports rsm's, dispatch and
 notify anfsd's. The questions this thread asked (the grain of the work, where status lives, how a
 session finds the work, where findings go) are answered in dsm's FORMAT.md and the `dsm` skill.

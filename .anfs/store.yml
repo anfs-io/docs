@@ -3,6 +3,6 @@
 prefix: anfs
 format: "2.1"
 # The glossaries (FORMAT.md 2.13): an avoided word in open work is info here until the open
-# items that name the old words are done (dsm lint --info lists them)
+# items that name the old words are done (dsm validate -a lists them, ok rows)
 glossary:
   vocabulary: info

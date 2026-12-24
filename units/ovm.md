@@ -156,7 +156,7 @@ documents by id.
    `ovm space` replaces the `ovm link` group. Every vault is in `~/vaults` (a directory, or a link
    such as the iCloud one).
 5. **The validation vocabulary is ovm's**, in `vault.yml` (vault-wide and per vault space under
-   `spaces:`): tags, frontmatter field types, document kinds; `ovm validate` reads it. pjm's
+   `spaces:`): tags, frontmatter field types, document kinds; `ovm validate vault` reads it. pjm's
    judgement (lanes, thresholds, questions, `#go`, projects by space) stays in pjm's own config.
    No `space.yml` in vault folders and no `judge.yml` dropped into vaults (a tool writing config
    into content). pjm reads ovm's output.

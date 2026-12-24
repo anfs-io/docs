@@ -45,7 +45,7 @@ blueprints/
   be `sensitive: true`: the deployment gives a vault reference, passed as `TF_VAR_<name>` to the
   one tofu process, never in a file.
 - Read from the HCL, never written twice: the providers (`required_providers`), the inputs
-  (`variable` blocks) and the outputs (`output` blocks). `pim blueprint check` (run by the
+  (`variable` blocks) and the outputs (`output` blocks). `pim validate blueprint` (run by the
   `pim-blueprints` skill, and at install) tests each implementation folder against the
   `blueprint.yml` beside it, and the categories against the source's list (did you mean).
 - The target picks the implementation: a deployment names the blueprint (`anfs/static-site`)

@@ -258,7 +258,7 @@ the person skips it.
 ### dsm
 
 The docs store manager, anfs/dsm: a space's records (items, units, documents, questions and
-notices) in its docs store, and `dsm lint` over them. It reads an item's progress from the
+notices) in its docs store, and `dsm validate` over them. It reads an item's progress from the
 commits whose trailer names it.
 
 - Old names: chorus (the records' commands, until anfs-hgiui; the trailer was Chorus-Item)

@@ -53,7 +53,7 @@ This repository is for **developers**, the people who build or extend [anfs](htt
 
 The docs are a dsm docs store, format 2 (documents typed in their front matter: `dsm docs`, `dsm decisions`): core's
 [packages/dsm/FORMAT.md](https://github.com/anfs-io/core/blob/main/packages/dsm/FORMAT.md)
-holds the rules, and `dsm lint` checks them.
+holds the rules, and `dsm validate` checks them.
 
 ```
 units/<unit>.md     a unit: objective, state, decisions (### D<n>.), its items (generated: dsm units sync)

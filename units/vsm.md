@@ -77,7 +77,7 @@ but 1Password. fnox is already multi-provider, so the tool on top of it is too.
 7. **Working secrets never live in Private, Personal or a vault shared with people.** They go in the
    person's dev and ops vaults, which a remote identity can read and nobody else is given.
    - vsm creates those vaults and holds to this rule: it refuses a secret whose reference is in
-     Private or Personal, and `vsm status` lists the ones already there (avante's key).
+     Private or Personal, and `vsm validate installed` lists the ones already there (avante's key).
    - Private keeps only items the person reads themselves, such as service-account tokens.
 8. **The backend can't always tag a vault** (1Password: name, description, icon, travel mode; op
    2.39). So `vaults.yml` is the authority for a vault's kind and purpose. The plugin stamps
@@ -145,7 +145,7 @@ Bash functions per type, sourced from `~/.local/lib/vsm.d/<type>/`:
 | `vsm item ls [VAULT]` | the items in the declared vaults, across accounts: `item`, `status`, `vault`, `fields` (names only), `updated`, `used by` (`pi: ANTHROPIC_API_KEY`, from the fnox files). Status `ok`, `unused` (nothing references it); a reference to no item shows as `missing` |
 | `vsm item add NAME --vault V` | creates the item, the value from a hidden prompt or stdin, never argv |
 | `vsm item mv ITEM --to V` | moves it between declared vaults and rewrites the references to it in the fnox files (the step the person did by hand on 2026-12-12, from Private to rjayroach-dev) |
-| `vsm status` | the rules (7), unresolved secrets, unstamped vaults |
+| `vsm validate`, `vsm validate installed`, `vsm status` | the rules (7) and unresolved secrets (validate); the accounts and unstamped vaults (status) |
 
 `item` and `secret` are the two ends of one link (decision 12): the thing in the vault, and the
 variable a command gets. `vsm item ls` and `vsm secret ls` each show the other end.
@@ -167,7 +167,7 @@ profiles stay free for this.
 
 1. **Writing into the source checkout.** vsm edits `vaults.yml` and the fnox values file in the
    source's git checkout. Recommended: it says what to commit and doesn't commit itself;
-   `vsm status` lists declarations not yet committed.
+   `vsm validate` lists declarations not yet committed.
 2. **Input modes:** keep a wizard and a prompt mode, as opm has? Deferred by the person until the
    user design is settled.
 3. **Expiring remote identities** (`--expires-in`; ADR op-001's revision): deferred likewise.

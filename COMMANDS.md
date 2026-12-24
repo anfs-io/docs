@@ -271,7 +271,7 @@ Filters: `--type`, `--subject`, `--since`, `--by` (the actor), `--after <id>`. `
 wsm events ls -f --once --type report.closed --subject r-20261024-1
 ```
 
-For NATS itself: `anfs bus nats -- stream info ANFS`, or `anfs bus nats -- sub 'anfs.>'` to watch every message. `anfs event validate` checks the log against the event spec ([anfs-io/events](https://github.com/anfs-io/events)).
+For NATS itself: `anfs bus nats -- stream info ANFS`, or `anfs bus nats -- sub 'anfs.>'` to watch every message. `anfs validate events` checks the log against the event spec ([anfs-io/events](https://github.com/anfs-io/events)).
 
 **What you should see:** each event row is `EVENT SUBJECT SPACE BY`: time and type, its subject (a report id, a package, a run), the space, and the actor (`claude:2e9431a0`, `shell:rob`, `anfsd`, `podman`). `anfs bus status` exits 1 when a row is not `ok`; podman `away`, notify `off` and items waiting are not failures.
 
@@ -343,7 +343,7 @@ One line per command. Options are on each command's `--help`.
 | `anfs source install <source>...` | Install everything a source holds |
 | `anfs setup [--steps] [--check] [step...]` | Make the installed anfs yours: the install, then (at a terminal, or -y) your steps |
 | `anfs event list` | The event log of every space and the host |
-| `anfs event validate` | Check the event log against the event spec |
+| `anfs validate events` | Check the event log against the event spec |
 | `anfs bug [new] ...` | File a bug report in an anfs tool, and print its id |
 | `anfs bug check` | Can this machine file a report |
 | `anfs bug diag` | Print the diagnostics block only |
