@@ -104,3 +104,21 @@ Didn't fit, kept, for the person:
 - state: draft → done (claude-code)
 
 **Decided:** (the person, 2026-12-25) yes to all: (1) extensions `agents/context-keeper` is deleted; (2) the event profile's `actorrole` and `ANFS_AS=<space>/<role>` are retired, the actor being the space and the session; (3) anfsd's `inbox --as SPACEID/ROLE` and run.json's `role` are retired, `anfsd inbox` with them (`agm message` replaced it); (4) the anfs space's `maintainer` role is dropped, a subspace made by command only if a second standing duty appears; (5) the person runs `wsm install anfs` to re-record the coordinator policy (desk list).
+
+### 2026-12-24 (the leftovers, (1)–(3))
+
+- Done (merged ff, not pushed): (1) extensions 77cd107 deletes `agents/context-keeper`; kernel
+  deba0d1 drops its mentions (cxm README, the cxm skill) and records a summary's `by` as
+  `agent:<actor>`. (2) events 8c71422 retires `actorrole` (writers never write it; reserved, readers
+  ignore it, so every line stays valid, `anfsv` 1; `actorspace` alone, rule `actorspace.role`
+  retired; `actorclaimed` `<actor>[ as <space id>]`; REGISTRY's long-running `agent.*` types gone);
+  kernel 89df855 (the emitter, lease events, agm message, interaction, session send, the ui's BY,
+  the spec vendored) and 6fca78f (the tests' unsets); runtime 7966982 (the stamp, cloudevent,
+  answers). (3) runtime 7966982 drops `ANFS_AS`, `run.json`'s `role` and `address`, `run.submitted`'s
+  `role` and `anfsd inbox answer --as`; kernel 2468250 stops reading them (`agm run show`'s
+  `Harness:` line). SDK 51c46bd regenerated, vendored in kernel 7c22d07 (ui, fleet-ui).
+- `actorspace` is now written only by anfsd's stamp (a run's space); the bash emitter writes none.
+- Not done, the person's: `anfsd inbox` itself stays. `agm message answer` and `send --ask` run
+  `anfsd inbox answer|ask` as their transport (answer.json written exclusively, then SIGUSR1), so
+  retiring the command needs its replacement first (anfs-1e99h's bus, or agm writing answer.json).
+- Needs: anfsd rebuilt and restarted (runtime 7966982); the ui restarted (the vendored SDK, its BY).
