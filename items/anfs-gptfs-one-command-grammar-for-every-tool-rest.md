@@ -287,7 +287,7 @@ The tools, in the order their users meet them (kernel, then extensions):
   remove`; `whoami` → `show` (no person: you); `resolve` → `show --identity`; `lint` → `validate`
   (g2buy)
 - [x] dvm (1): `lint` → `validate` (g2buy)
-- [ ] rsm (5): `space` → `entry list`; `facts` → `fact list`; `activity` → `activity show`;
+- [x] rsm (5): `space` → `entry list`; `facts` → `fact list`; `activity` → `activity show`;
   `history` → `output list`; `check` → `validate output` (g2buy)
 - [ ] vrm (3): `head` → `part update <release> <part> head=<commit>`; `perf` → `perf list`; `bump`
   goes (anfs-0iq1y)
