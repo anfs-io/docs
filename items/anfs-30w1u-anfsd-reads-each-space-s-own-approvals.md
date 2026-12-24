@@ -20,7 +20,7 @@ looser one is not held to the stricter. Runtime: read approvals through the casc
 wsm and agm read), tighten-only by the policies file, with a test of a subspace under a root's
 `person`.
 
-**Needs the person:**
+Asked (answered below):
 
 1. An inherited tightening still asks: when a parent space's step goes from auto to person, each
    subspace that inherits it now reads person, and the existing policy code (internal/land) asks
