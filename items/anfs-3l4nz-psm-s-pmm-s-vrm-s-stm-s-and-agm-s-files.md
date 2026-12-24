@@ -37,6 +37,7 @@ When this is done:
 
 ### 2026-12-24
 
+- rsm's facts.sh reads the stacks' version bumps from stm git history ls --json (anfs-0iq1y, kernel a73fc66d): its .ownership-allow line for stm:stacks is gone.
 - Made by anfs-860hm step 1 (the check, kernel 0e5c9235, extensions 56bf855): the smaller keepers'
   debts.
 - Paid 17 of the 19 lines (kernel e5c654b2, extensions 0264a17), one commit a caller:
