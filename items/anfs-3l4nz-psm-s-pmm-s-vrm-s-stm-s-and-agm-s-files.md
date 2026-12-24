@@ -5,7 +5,6 @@ title: "psm's, pmm's, vrm's, stm's and agm's files read around them: core, wsm, 
 kind: plan
 state: draft
 unit: catalog
-needs: person
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T05:03:31+08:00"}
 ---
@@ -70,3 +69,5 @@ When this is done:
   (a false positive of the name). Recommend: rename it `profile.yml` in rpi-imager (the example
   and the docs), and `mv ~/.config/rpi-imager/roc/image.yml ~/.config/rpi-imager/roc/profile.yml`
   by hand; then the line goes.
+
+**Decided:** (the person, 2026-12-25) rpi-imager's profile file is renamed `rpi-image.yml` (not profile.yml); the person moves their own roc file. rsm's `git log -p`: `ppm git history ls` (anfs-0iq1y).
