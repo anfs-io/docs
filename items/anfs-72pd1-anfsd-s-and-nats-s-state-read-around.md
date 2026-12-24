@@ -33,7 +33,7 @@ When this is done:
   `:anfsd:`, `:nats:` or `:anfs:events` line, unless the item that removes it is a contract (a
   mount the ui is given, declared by its keeper).
 
-**Needs the person:** 2 and 3 (1 is decided, below).
+**Needs the person:** 3 (1 and 2 are decided, below).
 
 1. agm and anfsd (`bin/agm`, `lib/agm/runs.sh`: 20 hits). agm writes anfsd's control files
    (`agents/<id>/<role>/up|down`, `paused`, `redispatch/`) and reads its records (`runs/*/run.json`,
@@ -98,3 +98,5 @@ When this is done:
   `--ff-only`; nothing to reinstall.
 
 **Decided:** (the person, 2026-12-25) question 1 as recommended: the anfsd package ships a library of operations (`anfsd_pause`, `anfsd_resume`, `anfsd_agent_wish`, `anfsd_runs`, `anfsd_run_read`, ...) that agm sources instead of anfsd's paths; later the same as anfsd's Go commands.
+
+**Decided:** (the person, 2026-12-25) question 2: `wsm home move` is deleted. The move to XDG was a one-off: spaces live at `$XDG_DATA_HOME/anfs/spaces`, a standard; a person who wants them elsewhere links that path, and the other machines get fresh installs, so no one moves a spaces home again. Its rewrites of anfsd's and agm's files go with it.
