@@ -147,3 +147,13 @@ and runtime vendor them, so the check skips that copy): a change in anfs-io/even
 6. Order: items 1, 2 and 4 to 7 are bash and small; 13 is a runtime release. Start with 1 and 2
    (they shrink the allowlist most) right after anfs-hgiui phase 2, or fold 13 into anfs-hgiui's
    dispatch phase since it moves dispatch into core anyway?
+
+## Log
+
+### 2026-12-24
+
+- found when the git hooks ran again (anfs-3ba3w; claude-code): kernel main has 312 layering hits
+  in 69 files beyond .layering-allow (`tests/layering.sh`: telemetry 133, claude 44, pim 42, pi
+  27, herdr 23, solana 8, opencode 7, ventoy 5, 1password 5, elixir 4); core's layering.bats 8
+  fails. They grew while the pre-commit piece ran nowhere; now a commit staging one of those files
+  is refused (anfs.layering refuse) until its entries are allowed with an item or the hit goes.
