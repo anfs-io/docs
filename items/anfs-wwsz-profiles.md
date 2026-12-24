@@ -3,10 +3,11 @@ type: item
 id: anfs-wwsz
 title: "Profiles: hosts and roles"
 kind: plan
-state: ready
+state: dropped
 unit: profiles
 aka: [profiles/01]
 created: 2026-10-13
+closed: 2026-12-24
 ---
 
 # Plan 01 — Profiles: hosts and roles
@@ -125,3 +126,9 @@ and its record is current"; apply proposes `anfs profile apply`. `-y` does not t
       `roles/desktop.yml`, `anfs profile apply -n` lists the same formulas and casks
 
 Dropped by the person (2026-12-24, the triage of the ready items): hosts and roles: Superseded by the stacks unit 2026-10-19; its paths retired.
+
+## Log
+
+### 2026-12-24
+
+- state: ready → dropped (claude-code)
