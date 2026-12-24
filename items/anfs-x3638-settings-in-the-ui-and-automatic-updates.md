@@ -235,3 +235,5 @@ Later:
 8. The quiet hour: 03:00 local for every host, or a row on Settings from the start?
 9. Install now on a busy host: refuse and list what is busy (recommended), or offer "Install
    anyway"? And a failed install notifies even with Notify me off?
+
+**Decided:** (the person, 2026-12-25) questions 1 to 3 as recommended: the check on by default on a fresh host; installing automatically off by default (it asks), and when on it means tonight unattended, never now; the OS note a host switch on Settings, off by default. This item and anfs-c1d9b (machine care: an upgrade policy in machine.yml, a timer, hooks for the layers) are merged into one design.
