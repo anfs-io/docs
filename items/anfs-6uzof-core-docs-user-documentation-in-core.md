@@ -80,7 +80,7 @@ Still to write:
 - [ ] T007 `docs/architecture/dashboard.md`: anfs-ui, the toolkit API, plugins.
 - [x] T008 `docs/concepts/`: spaces; records and claims ("who asked"); where files go (XDG) and
   settings (`<tool>.env`); events.
-- [ ] T009 a README for core/pmm (today the reference is `pmm help` and core's AGENTS.md) and for
+- [x] T009 a README for core/pmm (today the reference is `pmm help` and core's AGENTS.md) and for
   core/psm (its AGENTS.md); then link them from the reference index.
 - [ ] T010 the README's opening, once docs-cleanup's last plan states what anfs is (the unit's
   decision 2): the README then points at `docs/architecture/overview.md` for the rest.
@@ -156,3 +156,6 @@ T009's pmm README is cluster 1's; T010 waits for docs-cleanup's last plan.
 - Found while writing: core AGENTS.md says a running qemu machine is snapshotted running (pmm
   0.18), but since 0.18.1 that path is off unless `PMM_SNAPSHOT_LIVE=1` (snapshot.sh); the
   home-lab guide says what the code does. pmm and psm have no README.
+- 2026-12-24 (cluster 1): T009's pmm half, kernel 164b613a: `packages/pmm/README.md` (machines,
+  projects, images and builds, user_data, snapshots, networks, where it keeps things; each
+  pointing at its `pmm help` topic), linked from the README's two tables and the reference.
