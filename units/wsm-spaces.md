@@ -251,6 +251,7 @@ None left: the draft's four were answered on 2026-10-21 (decisions 13–17).
 - [anfs-hsgz6](../items/anfs-hsgz6-wsm-move-the-structure-is-the-meaning.md) idea, draft: wsm move: the structure is the meaning, ids are plumbing (forwarding, repair after a hand mv)
 - [anfs-veglg](../items/anfs-veglg-the-anfs-space-organised-into.md) plan, draft: The anfs space organised into departments: technical and marketing, each with its own skills
 - [anfs-0ty9d](../items/anfs-0ty9d-review-where-skills-belong-in-an.md) idea, draft: Review where skills belong in an organisation's spaces: the root space or a subspace
+- [anfs-xakrh](../items/anfs-xakrh-a-space-s-observe-section-errors.md) plan, draft: A space's observe: section: errors, telemetry and alerts for its services, wired by their owners
 - [anfs-lkuz](../items/anfs-lkuz-spaces.md) plan, done: Spaces by `space.yml`, path ids, no tracker, one root
 - [anfs-g662](../items/anfs-g662-repo-lib.md) plan, done: `lib/anfs/repo.sh`: one clone at one path, for `anfs src` and `wsm repo`
 - [anfs-w4gw](../items/anfs-w4gw-skills-and-links.md) plan, done: `lib/anfs/skill.sh`, `wsm skill`, and `skills:` and `links:` in `space.yml`

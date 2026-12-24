@@ -38,6 +38,7 @@ upgrade` themselves; `ppm upgrade` now brings it up to date.
 - [anfs-fdl9a](../items/anfs-fdl9a-anfs-linger-systemd-s-linger-as-a.md) task, draft: anfs/linger: systemd's linger as a package, shown in the plan and undone by remove and implode
 - [anfs-wvjlo](../items/anfs-wvjlo-ppm-list-a-source-column-the-label-of.md) task, draft: ppm list: a SOURCE column, the label of the source a package comes from
 - [anfs-cmkek](../items/anfs-cmkek-ppm-changed-the-installed-packages-a.md) task, draft: ppm changed: the installed packages a commit range touches, for the install after a merge
+- [anfs-vkbjd](../items/anfs-vkbjd-ppm-validate-no-cycles-in-depends-and-a.md) task, draft: ppm validate: no cycles in depends, and a tool calls only the packages it declares
 - [anfs-y7xwg](../items/anfs-y7xwg-anfs-reads-ppm-s-tracker-and-package-yml.md) plan, draft: anfs reads ppm's tracker and package.yml itself: through ppm list --json and --meta
 - [anfs-pf70](../items/anfs-pf70-ppm-upgrade-wants-json-for-anfsd.md) task, done: ppm upgrade wants --json for anfsd
 - [anfs-imju](../items/anfs-imju-upgrade.md) plan, done: ppm upgrade
