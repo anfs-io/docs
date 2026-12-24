@@ -1,239 +1,315 @@
 ---
 type: item
 id: anfs-x3638
-title: "Settings in the ui, and automatic updates of anfs core: a check, a note, Install now or tonight"
+title: "Keeping a host up to date: anfs upgrade, its settings in machine.yml, timer, layers' hooks, ui page"
 kind: plan
 state: draft
 unit: ui
 created: 2026-12-20
 generated: {by: claude-code, at: "2026-12-20T10:25:48+08:00"}
 needs: person
-after: [anfs-dcp1f]
-refs: [anfs-lje1i, anfs-zpilh, anfs-dd5r, anfs-hgiui]
+aka: [anfs-c1d9b]
+refs: [anfs-lje1i, anfs-zpilh, anfs-dd5r, anfs-hgiui, anfs-ewjz8, anfs-0ha10, anfs-eg9ko]
 ---
 
-# Settings in the ui, and automatic updates of anfs core: a check, a note, Install now or tonight
+# Keeping a host up to date: anfs upgrade, its settings in machine.yml, timer, layers' hooks, ui page
 
-The person (2026-12-20): an About/Settings control in the ui, Settings like Apple's (rows with
-on/off toggles). To start: the version running; **automatic updates** on/off; **run the
-development branch** yes/no (edge = main, stable = the latest release tag, through sources'
-`ref:`). Automatic updates means **anfs core and its dependencies**: the lockstep release
-(anfs-lje1i: core, runtime/anfsd, events), not just the ui. As phone apps do: a background check
-every so often, a note when an update exists, and Install: now or tonight, as macOS does.
+Two requests, one design (the person merged them, 2026-12-25):
 
-What anfs has today, the gaps, and what macOS, Homebrew, unattended-upgrades, Tailscale and Docker
+- The person (2026-12-20): an About/Settings page in the ui, like Apple's (rows with on/off
+  toggles): the version running, automatic updates on/off, run the development branch yes/no.
+  Updates means anfs core and its dependencies (the lockstep release, anfs-lje1i), as phone apps
+  do: a check every so often, a note when an update exists, and Install: now or tonight, as macOS
+  does.
+- The person (2026-12-23, in anfs-c1d9b, now this item's `aka`): watching over the system is the
+  host's responsibility, not an organisation's, and a host with core alone (no agents, no fleet)
+  needs it too. Core owns it; the layers above add their part through hooks. Its fleet half:
+  anfs-ewjz8, after this.
+
+What anfs had on 2026-12-20, and what macOS, Homebrew, unattended-upgrades, Tailscale and Docker
 Desktop do: the research attachment,
 [anfs-x3638-settings-in-the-ui-and-automatic-updates.research.md](anfs-x3638-settings-in-the-ui-and-automatic-updates.research.md).
+Since then 0.50.0 and 0.51.0 shipped (sources' `ref:`, `vrm freeze`), and anfs-c1d9b's CLI was
+built on kernel main (853a8fcc, after v0.51.0: it ships with the next release). The design below
+is written on what is built; its earlier `anfs update` command and `ANFS_UPDATE_*` settings are
+gone in favour of `anfs upgrade` and machine.yml's `updates:`.
 
-**Blocked by:** the 0.50.0 release (anfs-dcp1f, in progress): sources' `ref:` and `anfs src
-set-ref`, the first `v*` tag, `release.yml`, semver ordering (`lib/anfs/version.sh`), the About
-popover.
+## The rules it follows
 
-## Recommended default
+- CLI first: the command is built and tested before its page; the ui only calls it through RPC,
+  read and write methods with their grants (this space's AGENTS.md).
+- Every change to the machine is shown and reversible: the timer is a package (anfs/updates), and
+  `-n` gives the plan in rows (anfs-d955c; the rows' shape is anfs-gptfs's Q11 to Q14, proposed).
+- Core names nothing above it: the layers' parts are callbacks; a service learns what it needs
+  through the bus, never by calling a tool (anfs-1e99h).
+- Nothing in production and no stopgaps: no "still read" window for an old shape, no shim kept
+  until its replacement lands; the person's hosts move by commands the person runs.
+- Versions move at the release only (`vrm freeze`): main carries the last release's version, so
+  edge is measured in commits behind, not in a `-dev.N`.
 
-**Check on, install asks, notifications off.** A fresh host checks daily in the background and
-shows the update in the ui (a badge and a banner); nothing is installed until the person taps
-Install now or Tonight. "Install automatically" (tonight, no prompt) is a per-host opt-in. The OS
-notification is off until the person turns it on (anfs-hgiui decision 8). This is macOS's split
-(check and download on; installing what restarts asks) and Tailscale's (auto-install opt-in per
-device). A failed install always rolls back and always shows in the ui.
+## Recommended default (decided 2026-12-25)
+
+The check on, installing asks, the OS notification off. A fresh host has the timer (anfs/updates
+in the system stack), checks daily, and shows what is ready in the ui (the logo's dot, a banner);
+nothing is installed until the person says (Install now, or Tonight). Install automatically
+(tonight, unattended, never now) is a per-host opt-in. A failed upgrade puts back what it can and
+always shows in the ui. This is macOS's split (check and download on; what restarts asks) and
+Tailscale's (auto-install opt-in per device).
 
 ## The design
 
-### 1. Settings: where they live, the page
+### 1. The command: `anfs upgrade` (core, lib/anfs/upgrade.sh; built)
 
-- **One truth per setting, the files that exist.** Host settings are `ANFS_UPDATE_*` lines in
-  core/anfs's `anfs.env` (shipped, commented defaults, held by `settings.bats`); the host's values
-  in `anfs.local.env`, written by `anfs config set` only. The ui reads `anfs config list --json`
-  (a read) and writes `anfs config set NAME=value` (a write, the ui's `toolkit: write` grant)
-  through `anfs rpc`. No settings store in the ui.
-- **The branch is not a setting**: it is core's `ref:` in the sources list. The toggle runs `anfs
-  src set-ref --unset core` (edge) or `anfs src set-ref core v<latest>` (stable); the page reads
-  `anfs src show core --json`'s `ref`. A `v*` tag is stable; no ref or a branch is edge.
-- **The page** `/settings` in core's ui (not a plugin: the toolkit's own): grouped rows, phone
-  first, as iOS Settings. A Phlex view `Views::Settings` with a small shared part,
-  `Views::SettingsGroup` (a titled card of rows: label, detail, a control or a chevron) on
-  `RubyUI::Switch` (already loaded). Each toggle is a form (POST `/settings/<name>`, same origin,
-  CSRF, a viewer who may act, as Restart is): it works without JS; a Stimulus controller posts
-  it at once and shows the row's error (rpc's `error`, or 77's "run this in a terminal").
-  Reached from the About popover ("Settings…"), the System menu and, on a phone, the System tab.
+- What is ready and what each brings: anfs itself (Homebrew's tap after `brew update`, by its
+  owner only, or a checkout's upstream; the release's notes), each source behind its upstream (the
+  commits' subjects), and the packages and the software they brought that `ppm upgrade -n` would
+  bring. Software no package brought is never touched. A set not said before is
+  `upgrade.available`.
+- `--now` runs the sequence (4); `--tonight` schedules it once in the window, `--cancel` drops
+  that; `-n` is the plan from what is known. Its shape under the command grammar: Q1.
+- State in `$ANFS_STATE_HOME/upgrade/`: `checked`, `ready.tsv`, `available`, `scheduled`,
+  `before.tsv`, `last.json`, `lock` (one upgrade at a time; a tick during one does nothing).
+- Events in the machine scope, the host's short name the subject: `upgrade.available`,
+  `upgrade.started`, `upgrade.completed`, `upgrade.failed`, `upgrade.rolled-back`.
+
+### 2. The settings: `updates:` in machine.yml (built, two changes decided)
+
+The host's file, `~/.config/anfs/machine.yml`, merged over core's defaults through layers.sh
+(anfs-c1d9b's Decided: machine.yml, not anfs.env). Each key optional; read today with
+`anfs upgrade --policy` (each value's layer), written with `--set KEY=VALUE` (their names: Q1).
+
+| Key | Values | Default | Settings row |
+| --- | --- | --- | --- |
+| `check` | `never`, `hourly`, `daily`, `weekly`, or a schedule.sh schedule | `daily` | Automatic updates (off is `never`) |
+| `download` | `brew fetch` of anfs's formulas ahead | `false` | Download ahead |
+| `install` | `ask`, `tonight` (unattended, after the before hooks; never now) | `ask` | Install automatically (tonight) |
+| `window` | `HH:MM` (two hours) or `HH:MM-HH:MM`, local | `03:00` | Quiet hours (Q6) |
+| `notify` | `anfs notify` when a new set is ready and when a scheduled upgrade ends | `false` | Notify me |
+
+To build: `install` (decided 2026-12-25; today no key installs unasked), and `notify`'s default
+`false` (decided 2026-12-25; built `true`). A value not valid, or an unknown key, is warned about
+and its default used; with the validate family (anfs-g2buy, decided) it is a row of `anfs
+validate config` as well. The OS note is this host's switch, not a space's `rules:`: an update is
+the host's, and no space's rules can reach it (decided 2026-12-25).
+
+### 3. The timer: anfs/updates (layer core; built)
+
+A package of its own, shown in the plan and undone by its remove: a launchd agent
+(`StartInterval`) or a oneshot systemd user service and its `.timer` (service.sh's timers), every
+15 minutes running `anfs __upgrade_tick`: an upgrade scheduled for the window runs when the
+window has come (one missed, the host asleep, moves to the next night: Q6); else the check when
+`check:` is due, the download when allowed, and the person told when the set is new. With
+`install: tonight`, the tick schedules a new set for the window itself. Its remove takes the timer
+away and drops a scheduled upgrade; `--tonight` is refused without it (69, `next: ppm install
+anfs/updates`). The check off is `check: never`: the timer stays, so a scheduled upgrade still
+runs.
+
+To build (decided 2026-12-25): anfs/updates joins the system stack, so a fresh host has it; the
+stack's comment ("no background process") becomes "one timer, anfs/updates".
+
+### 4. The sequence and the layers' hooks (built)
+
+1. `upgrade.started`: the event, then the callback, the layers' before hooks; one that fails
+   stops the upgrade before anything changed.
+2. Homebrew: anfs's formulas where anfs is Homebrew's (the old kegs kept with
+   `HOMEBREW_NO_INSTALL_CLEANUP`), then the source anfs/kernel moved to the new tag when it
+   follows one; skipped from a checkout.
+3. `anfs source update`.
+4. `ppm upgrade`, its rows nested under the upgrade's (anfs-gptfs's Q14).
+5. Health: anfs, ppm and stm run, anfs not older; to become `anfs validate installed`
+   (anfs-g2buy, decided).
+6. The outcome, event then callback: `upgrade.completed`, `upgrade.failed` or
+   `upgrade.rolled-back`.
+
+The way back on a failure: each source that moved goes back to its commit (its ref set back, or
+`git reset --keep` when clean; one with changes of its own is kept and its command said), then
+each package whose version changed is installed again (`ppm install -r`). Homebrew cannot
+downgrade: an upgraded formula stays, and anfs/kernel's source with it at its tag. What went back
+and what stayed is said, recorded (`last.json`'s `way_back`) and in the event's data; what
+stayed is the `next:` lines. The person's repos are never migrated by an upgrade: `wsm migrate`
+and `dsm migrate` come out as `next:` lines the person runs (decided below).
+
+The layers' hooks. Core names nothing above it (callbacks.sh). The agent layer's are anfs/agm's
+(`agm __upgrade`, registered by its install.sh): before, dispatch paused unless it is already,
+then a wait for the runs working to end (`AGM_DRAIN_TIMEOUT`, 30 minutes; still working: the
+hook fails, so nothing changes); after, anfsd restarted when its binary changed and nothing
+restarted it, and dispatch resumed only when the before hook paused it (a pause the person made
+stays). The hook calls agm's commands; once anfs-1e99h's design lands they reach anfsd as
+requests on the bus (`dispatch.pause.requested`) and reads over request/reply, with no change to
+the hook's contract. What core cannot see (an open terminal, a harness's session with no lease) is
+a layer's before hook that fails: no busy-probe contract of its own (the 2026-12-20 design's
+`meta: {busy:}` goes).
+
+### 5. The ui: core's plugin page (anfs-0ha10)
+
+Core's plugin for the host's management (anfs-0ha10's Decided, 2026-12-23: core adds plugins for
+what it owns, among them the node's machine.yml and its updates; the app native, restarting
+in-process). Phone first, as iOS Settings: grouped rows (a small shared part,
+`Views::SettingsGroup`, a titled card of rows on `RubyUI::Switch`), each toggle a form that works
+without JS (same origin, CSRF, a viewer who may act), a Stimulus controller posting it at once and
+showing the row's error (rpc's `error`, or 77's "run this in a terminal").
 
 ```
 About
-  anfs                         0.50.0 · stable  ›   (opens the About popover's detail)
+  anfs                         0.51.0 · stable  ›
   Host                                    node2
 Software Update
-  Status          Up to date · checked 2 h ago  ›   (Check now; the last run's log)
-  Automatic updates                       [ on ]    ANFS_UPDATE_CHECK
-  Install automatically (tonight)         [off ]    ANFS_UPDATE_INSTALL=ask|tonight
-  Notify me                               [off ]    ANFS_UPDATE_NOTIFY
-  Development branch (main)               [off ]    core's ref:
+  Status          Up to date · checked 2 h ago  ›   (Check now; the last run's rows)
+  Automatic updates                       [ on ]    updates.check
+  Download ahead                          [off ]    updates.download
+  Install automatically (tonight)         [off ]    updates.install
+  Quiet hours                       03:00–05:00  ›  updates.window
+  Notify me                               [off ]    updates.notify
+  Development branch (main)               [off ]    anfs/kernel's ref:
 ```
 
-  When an update waits, Status reads "0.51.0 is available" with **Install now** and **Tonight**
-  under it, and the logo carries a dot (the About popover says the same, with a link here).
-  The first settings and their effect:
-  - **Automatic updates** (`ANFS_UPDATE_CHECK=on`): the check's timer is loaded (off: unloaded;
-    the unit stays written, as `brew autoupdate stop`). Check now works either way.
-  - **Install automatically** (`ANFS_UPDATE_INSTALL=ask`): `tonight` installs at the quiet hour
-    without asking; never "now" unattended.
-  - **Notify me** (`ANFS_UPDATE_NOTIFY=off`): on, the check calls `anfs notify` once per new
-    version (and on every failed install).
-  - **Development branch**: set-ref as above; edge to stable asks first (Q4).
-  - Later, the same pattern for what is already in anfs.env: `ANFS_NOTIFY` (this host's OS
-    notifications), `ANFS_EVENTS`, `ANFS_HOST` (read-only once on a bus), the quiet hour.
+- Reads, grant read: what is ready and the settings. Today there is no read for "ready"
+  (anfs-0ha10's updates tile uses ppm.list's outdated rows, since `anfs upgrade` is a write): Q1
+  gives it one. Writes, grant write: the settings, and Install now, Tonight and Cancel, the upgrade
+  run detached as Restart is (anfs-zpilh), the page following its rows and reloading when the app
+  answers again.
+- When a set is ready: Status reads "0.52.0 is available" with Install now and Tonight under it;
+  the logo carries a dot; a banner on every page ("anfs 0.52.0 is available · Install now ·
+  Tonight · Later"; Later hides it until the next set). The `upgrade.*` events on the bus refresh
+  it; scheduled, it reads "Installs tonight at 03:00 · Cancel".
+- Development branch: `anfs source set anfs/kernel ref ''` (edge, its default branch) or `anfs
+  source set anfs/kernel ref v<latest>` (stable); the row reads `anfs source show anfs/kernel
+  --json`'s ref. Turning it off is Q7. The channel questions (a `stable` branch vrm moves, where a
+  host's pins live) are anfs-eg9ko's; the row follows its answers.
+- Later rows, the same pattern: `ANFS_NOTIFY`, `ANFS_EVENTS`, `ANFS_HOST` (read-only once on a
+  bus).
 
-### 2. The update check
+### 6. Several hosts
 
-- **`anfs update check`** in core/anfs (`lib/anfs/update.sh`), `anfs update status [--json]` (a
-  read: the ui polls it). State in `$ANFS_STATE_HOME/update/status.json` (channel, installed,
-  latest, commits behind, checked, last error, consecutive failures).
-- **What it compares.** Stable: the highest `v*` tag on core's origin without a pre-release
-  (`git ls-remote --tags`, ordered by `anfs_version_newer`) against the tag core is at. Edge:
-  `git fetch` core, then origin/main's `release.yml` version and commit count against HEAD's,
-  plus `ppm list --status=outdated` for core's packages (on edge the checkout already moves on use,
-  `ANFS_UPDATE_CACHE_DURATION`; the hooks, restarts and migrations do not: the research has it).
-  One source is enough: a core tag pins anfsd (`pins.yml`) and the events spec. The remote is the
-  source's own url (a host whose sources come through a mirror checks the mirror).
-- **How often.** Stable daily, edge every 6 hours, each with a randomized delay of up to an hour,
-  and once at load; a missed run catches up (launchd runs a missed interval at wake; systemd
-  `Persistent=true`). `ANFS_UPDATE_CHECK_EVERY` to change it.
-- **The timer.** `lib/anfs/service.sh` grows a timer kind: `[every]` / `[at]` and a one-shot
-  program, written as launchd `StartInterval` or `StartCalendarInterval` and as a systemd
-  `.service` (Type=oneshot) plus `.timer` (`OnUnitActiveSec=` or `OnCalendar=`,
-  `RandomizedDelaySec=`, `Persistent=true`). core/anfs's post_install writes `io.anfs.update-check`
-  / `anfs-update-check.timer`; `post_remove` and implode remove it.
-- **Offline and failure.** A failed check changes nothing but `status.json` (last error, failure
-  count) and the run log; it is retried at the next interval. Only after 3 failures in a row, or 7
-  days without a good check, does it publish `update.check.failed` (warn) and the ui say "Could
-  not check since …". Never a notification for a failed check.
-- **The event.** A new version (first seen, once) publishes `anfs_publish --host update.available`
-  (`io.anfs.update.available`; data: channel, installed, available, commits) in the host scope:
-  the bus carries it to the hub. Then `update.installed`, `update.failed`, `update.rolled-back`
-  from the install. The types go into the events spec with the next release.
-- **The ui** reads `anfs update status` (the bus's event refreshes it live): the logo's dot, a
-  banner on every page like the stale one ("anfs 0.51.0 is available · Install now · Tonight ·
-  Later"; Later hides it until the next version), and the Settings rows.
-- **How this note relates to anfs notify.** The banner and badge are the ui's and always on with
-  the check. The OS notification is `anfs notify`, off by default as decision 8 says. anfsd's
-  delivery is a space's `rules:` (`- {on: <type>, notify: person}`), but this event is the host's,
-  not a space's: no space's rules can turn it on. So the switch is the host's, `ANFS_UPDATE_NOTIFY`
-  on the Settings page, and the check calls `anfs notify` itself (Q3).
-
-### 3. Install now or tonight
-
-**`anfs update install [--tonight|--cancel]`**, run by the ui as a detach (anfs-zpilh:
-`{"detach":[["anfs","update","install"]],"name":"anfs-update","yes":true}`), since it restarts
-the ui that asked. The page shows the steps as they pass (the detach's log) and reloads when the
-new ui answers, as Restart does.
-
-1. **Preflight; stop if busy.** Not interrupted: a held lease in state `working` (an agent at
-   work, any harness: lease.sh names none), anfsd's dispatched runs in flight, another detach or
-   ppm/src lock, a source with local changes or unpushed commits on core (the anfs-ox8c guard).
-   An open terminal or a session without a lease is invisible to core: a package may declare a
-   busy probe (`meta: {busy: <command>}`, exit 0 = busy), the contract a harness's stack package
-   fills (core names none). Now: refuse, list what is busy. Tonight: put off to the next night;
-   after 3 nights, the ui says why.
-2. **The rollback point**: core's ref and HEAD, the installed versions (`ppm list --json`), the
-   ui's image, into `$ANFS_STATE_HOME/update/rollback.json`.
-3. **Drain anfsd**: start nothing new, let what runs finish (a new anfsd verb; until it exists,
-   step 1's refusal covers it).
-4. **The code**: stable `anfs src set-ref core v<new>` then `anfs src update core`; edge `anfs src
-   update core`.
-5. **The packages**: `ppm upgrade` of core's installed packages whose version changed, hooks
-   included (anfsd's pinned binary, sha256-checked), not the third-party software they declare
-   (Q6).
-6. **Migrations**: core's own state, yes. The person's repos (`wsm migrate`, `dsm migrate`) are
-   never rewritten unattended: the update reports which need it, with a link, and the old shape
-   stays read for a release (anfs-lje1i's "still read" window), so a rollback needs no reverse
-   migration (Q5).
-7. **Restart**: `anfs bus restart` (nats, then anfsd); the ui last, `pcm down ui` / `pcm up ui`
-   (a build first when its image changed).
-8. **Health**: every core tool's `--version` is the release's; `anfs bus status` ok; anfsd answers;
-   `anfs rpc` `{"version":true}`; the ui answers 200. Pass: `update.installed`.
-9. **Rollback on failure** at 4 to 8: set-ref back, `src update`, `ppm install -r` of what changed
-   (ppm cannot downgrade with upgrade), restart, health again; `update.rolled-back` (error), the
-   ui's banner with the failed step and its log, and `anfs notify` whatever Notify me says
-   (Q9). Edge's rollback needs set-ref to take a commit.
-
-**Tonight** is a one-shot at the quiet hour (`ANFS_UPDATE_HOUR=03:00`, local; a fixed hour, never
-a randomized one), written through the same timer kind (launchd `StartCalendarInterval` once,
-removed after it ran; systemd `OnCalendar=` with `Persistent=true`). A Mac asleep at 3 runs it at
-wake: it checks the hour again and waits for the next night if the person is likely there (a
-lease or a terminal) — preflight decides, not the clock. `--cancel` removes it; the ui shows
-"Installs tonight at 03:00 · Cancel".
-
-**Fully automatic vs notify-then-ask.** Recommended default: ask (above). Fully automatic means
-"tonight, unattended, after preflight", opt-in per host; never an unattended "now", never across
-a busy host, never a migration of the person's repos.
-
-### 4. Several hosts
-
-- **Each host's setting is its own** (its anfs.local.env), as Tailscale's: the hub never flips
-  another host's switches.
-- **The hub sees, and may ask.** Each host's `update.*` events reach the hub on the bus; the hub's
-  ui shows every host's version, channel and state (anfs-dd5r's report back; the hosts view). An
-  "Update all" on the hub is a request per host (pull, not push: anfs-dd5r), which each host runs
-  under its own preflight; one host at a time, the hub last.
-- **Follow the hub** (`ANFS_UPDATE_TARGET=hub`): a host's "latest" is the hub's installed release
-  rather than the newest tag, so node2, bp1 and Sapphire move only after the hub did: the dev Mac
-  edge, the hub stable as the canary, the rest behind it (anfs-lje1i's rollout). Recommended for
-  the other hosts (Q7).
-- **Getting there**: the other hosts are on 0.49 and update by hand over SSH; one last round by
-  hand (to 0.51.0, which carries `anfs update`), then they keep themselves.
-
-### 5. Layering
-
-All core: `anfs update` and its state (core/anfs), the timer (service.sh), the settings
-(anfs.env), the page and banner (core/ui), the drain (anfsd: runtime, core's dependency), the
-event types (events). No stack tool, no harness. What core cannot see (a terminal, a
-harness's session) comes in through a declared contract (`meta: {busy:}`), filled by stack, as
-the ui's plugins are (core AGENTS.md "Layering").
+Each host's settings are its own (its machine.yml), as Tailscale's: the hub never flips another
+host's. A fleet's upgrades are anfs-ewjz8's (decided 2026-12-23: no automatic canary or
+staggering; a release says whether it is breaking; a breaking one is upgraded together, after a
+stand-down the fleet's manager sends). node2, bp1 and Sapphire reach the first release carrying
+`anfs upgrade` by the commands the person runs on each; from then each keeps itself by its own
+settings.
 
 ## Steps, smallest first
 
-First usable version (stable only; check and ask; Install now):
+Built (anfs-c1d9b, kernel main 853a8fcc): the command, the keys `check`, `download`, `window`,
+`notify`, the timer's package, the sequence, the way back, agm's hooks, the events; docs in kernel
+AGENTS.md "Machine care" and docs/guides/upgrades.md; tests in packages/core/tests/upgrade.bats,
+packages/updates/tests/updates.bats, packages/agm/tests/upgrade.bats.
 
-1. `anfs update check|status [--json]`, `status.json`, `update.available` (host scope);
-   `ANFS_UPDATE_*` lines in anfs.env; bats with a fake remote of tags.
-2. service.sh's timer kind (both platforms, stubbed launchctl/systemctl in bats); core/anfs installs
-   `io.anfs.update-check` when `ANFS_UPDATE_CHECK=on`.
-3. `anfs update install` (now): preflight (leases, anfsd runs, locks, the ox8c guard), the
-   rollback point, set-ref and src update, `ppm upgrade` of core's changed packages, bus restart,
-   ui restart, health, rollback; migrations reported only. Proven on a test VM from 0.50.0 to a
-   test tag and back.
-4. The ui: the logo's dot, the banner, `/settings` with About, Status, Automatic updates and
-   Install now, through rpc (detach); specs and the headless Chrome check at 1440x900 and 390x844.
+The CLI next:
 
-Later:
+1. The command's shape and the read the ui needs (Q1); its `-n` and run as rows when anfs-gptfs is
+   decided.
+2. The decided defaults: `notify: false`; the key `install: ask|tonight`; anfs/updates in the
+   system stack.
+3. A failed or rolled-back upgrade always tells; a busy host (Q5); health as `anfs validate
+   installed`.
+4. The bash fault's fix (Q3).
 
-5. Tonight: the one-shot, `--cancel`, deferral when busy.
-6. Install automatically (tonight, unattended), opt-in.
-7. Notify me (`anfs notify`).
-8. The Development branch toggle; edge's check (commits behind, outdated packages); set-ref to a
-   commit for edge's rollback.
-9. anfsd's drain; the `meta: {busy:}` contract and its first adapter in stack.
-10. Hosts: versions on the hub, Update all, follow the hub.
-11. More rows: `ANFS_NOTIFY`, `ANFS_EVENTS`, `ANFS_HOST`, the quiet hour.
+Then the ui:
+
+5. Core's plugin page: About, Status, Automatic updates, Install now, Tonight, Cancel; the logo's
+   dot and the banner; specs and the headless Chrome check at 1440x900 and 390x844.
+6. The other rows: Download ahead, Install automatically, Quiet hours, Notify me.
+7. Development branch (Q7, with anfs-eg9ko's answers).
+8. More rows: `ANFS_NOTIFY`, `ANFS_EVENTS`, `ANFS_HOST`.
+
+Then the fleet: anfs-ewjz8.
 
 ## Questions
 
+Numbered afresh, frontier first; the Decided entries below name the earlier lists' questions by
+their text.
+
 **Needs the person:**
 
-1. Default for Automatic updates (the check) on a fresh host: on (recommended, as macOS) or off?
-2. Install automatically off by default (ask), and when on it means tonight unattended, never now:
-   agreed?
-3. The OS note as a host switch on Settings (`ANFS_UPDATE_NOTIFY`, off), since an update is the
-   host's and no space's `rules:` can reach it: agreed, or a host-level `rules:` instead?
-4. Development branch off (edge to stable): go back to the latest tag at once (a downgrade from
-   `0.51.0-dev.N`), or stay until the next release lands?
-5. The person's repos never migrated unattended (`wsm migrate`, `dsm migrate`): reported with a
-   link, run by you?
-6. An update upgrades core's packages only, not the brew and mise software they declare (a ppm
-   option to add)?
-7. node2, bp1 and Sapphire follow the hub's version (recommended) or each the newest tag?
-8. The quiet hour: 03:00 local for every host, or a row on Settings from the start?
-9. Install now on a busy host: refuse and list what is busy (recommended), or offer "Install
-   anyway"? And a failed install notifies even with Notify me off?
+1. The command's shape, by the grammar (anfs-gptfs, proposed; `check` is only a verdict on what is
+   about to happen, anfs-g2buy, decided): `anfs upgrade -n` is what is ready, from the last check
+   (`--fetch` looks first, as `anfs source list --fetch`), the read the ui calls, in rows of THING
+   CHANGE STATUS DETAIL; `anfs upgrade` upgrades now (the plan, then it asks; `-y`), `--tonight`
+   and `--cancel` kept; the settings a noun of their own, `anfs updates show` and `anfs updates
+   set KEY=VALUE`, with `--policy` and `--set` deleted (no aliases)? Recommended: yes. A yes
+   changes upgrade.sh's declarations and tests, the tick (it runs `-n --fetch`), the guide and
+   AGENTS.md's section, and gives the ui its read. Reworded: was anfs-c1d9b's unconfirmed choice
+   of one command with flags, `anfs upgrade` alone the check.
+2. anfs-c1d9b's other choices, unconfirmed, stand as built: `check: daily`, `download: false`,
+   `window: "03:00"` for two hours; the check runs `brew update` only when this user owns
+   Homebrew, a download is `brew fetch` of anfs's formulas; the way back automatic for what can go
+   back (sources, packages; an upgraded formula stays); the timer every 15 minutes; the events'
+   subject the host's short name, no `drained` event; agm's drain waiting for runs `working` only,
+   at most 30 minutes? Recommended: yes. A yes builds nothing; the log's "not confirmed" lines
+   become this decision. Still open since 2026-12-24.
+3. The bash fault (Homebrew's bash 5.3 on macOS segfaults now and then in a subshell unwinding a
+   `local LC_ALL=C` when no locale is set: every launchd agent's and systemd unit's environment,
+   every `env -i` test): a bug item in this docs store, fixed in core, service.sh writing `LANG`
+   into the units' environment and the test helpers setting it, and upgrade.sh's own `export
+   LANG=C` deleted? Recommended: yes. A yes: one bug item and its fix in kernel (service.sh, the
+   bats helpers, upgrade.sh); anfs-flywa's fail-closed version compare stays. Reworded: `anfs bug`
+   is deleted (anfs-tu6kr), and no stopgaps, so the export goes with the fix.
+4. The words, through the domain-modeling skill: "host" in this design's prose (the consumers'
+   glossary: a computer running anfs), not "machine" (there: a virtual machine pmm runs);
+   `updates:` is the host's update settings, not a "policy" (there: a value a space may tighten,
+   never loosen); "machine care" goes (AGENTS.md's section becomes "Updates")? Recommended: yes. A
+   yes rewords the guide, AGENTS.md, upgrade.sh's help and messages; machine.yml keeps its name.
+   New: the glossaries' words checked since anfs-c1d9b.
+5. A busy host and a failure: Install now on a host whose agents are at work waits for their runs
+   (agm's hook, at most `AGM_DRAIN_TIMEOUT`), then stops with nothing changed and says what was
+   busy, with no "Install anyway"; Tonight is put off to the next night, the ui saying why after
+   three; and a failed or rolled-back upgrade notifies even with Notify me off? Recommended: yes. A
+   yes: upgrade.sh notifies on those outcomes whatever `notify:` says, and counts deferrals in
+   `scheduled`; agm's hook as built. Reworded: was "refuse and list what is busy": the drain is
+   built and waits first.
+6. Quiet hours: one window per host, `updates.window` (built: `03:00` local for two hours), a row
+   on Settings with the first page; a window missed (the host asleep) moves to the next night,
+   never at the wake (built)? Recommended: yes. A yes moves the row into step 5; nothing in the
+   CLI. Merged: the 2026-12-20 list's quiet hour (03:00 for every host, or a row?) and
+   anfs-c1d9b's missed window.
+7. Development branch off: anfs/kernel's ref back to the newest tag at once (dropping main's
+   commits past it; ppm installing the older packages again), or stay on main until the next
+   release's tag is newer, then move? Recommended: stay until the next release: Homebrew has no
+   downgrade and the packages' versions would go back. A yes: the toggle writes the ref when a
+   newer tag exists, and until then the row says "Leaves main at the next release". Reworded: main
+   carries the last release's version now (`vrm freeze`), not `0.51.0-dev.N`.
 
-**Decided:** (the person, 2026-12-25) questions 1 to 3 as recommended: the check on by default on a fresh host; installing automatically off by default (it asks), and when on it means tonight unattended, never now; the OS note a host switch on Settings, off by default. This item and anfs-c1d9b (machine care: an upgrade policy in machine.yml, a timer, hooks for the layers) are merged into one design.
+**Decided:** (the person, 2026-12-25) questions 1 to 3 (of the 2026-12-20 list) as recommended:
+the check on by default on a fresh host; installing automatically off by default (it asks), and
+when on it means tonight unattended, never now; the OS note a host switch on Settings, off by
+default. This item and anfs-c1d9b (machine care: an upgrade policy in machine.yml, a timer, hooks
+for the layers) are merged into one design.
+
+**Decided:** (the person, 2026-12-23, in anfs-c1d9b) core owns the care of a host, with hooks for
+the layers above; its settings live in machine.yml; a new host never installs on its own: like
+macOS, it tells the person an update is ready and what it brings, downloads it ahead when the
+settings allow, and installs only when the person says (now, or in the window tonight). The ui's
+part: anfs-0ha10's core pages, calling `anfs upgrade` through RPC (CLI first).
+
+**Decided:** (answered by the Decided of 2026-12-25 above) anfs-c1d9b's "anfs/updates in the
+system stack, or opt-in?": in the system stack, since the check is on by default on a fresh host.
+
+**Decided:** (answered by anfs-ne9ln, 2026-12-24) anfs-c1d9b's "pause this Mac's dispatch again,
+and file the sweep that ran a bare `agm resume`?": the coordinator restored the pause with its
+reason on 2026-12-24, and the sweep is anfs-ne9ln.
+
+**Decided:** (answered by anfs-c1d9b's Decided, 2026-12-23) the 2026-12-20 list's "core's
+packages only, not the brew and mise software they declare?": an upgrade is the host's care, so
+every installed package and the software it brought (`ppm upgrade`); software no package brought
+is never touched.
+
+**Decided:** (answered by anfs-ewjz8's Decided, 2026-12-23) the 2026-12-20 list's "node2, bp1
+and Sapphire follow the hub's version?": no; each host by its own settings, to the newest release;
+no canary or staggering; a breaking release is upgraded together, organised by the fleet's
+manager.
+
+**Decided:** (answered by the person's rules: hosts move by commands the person runs; nothing in
+production, 2026-12-24) the 2026-12-20 list's "the person's repos never migrated unattended,
+reported with a link, run by you?": yes, with no "still read" window for the old shape: an upgrade
+never runs `wsm migrate` or `dsm migrate`, it ends with them as `next:` lines the person runs.
+
+## Log
+
+### 2026-12-25
+
+- Merged with anfs-c1d9b (claude-code, the person's decision): retitled; the design rewritten on
+  what anfs-c1d9b built (`anfs upgrade`, machine.yml's `updates:`, anfs/updates, the callbacks),
+  `anfs update` and `ANFS_UPDATE_*` dropped; Blocked by cleared (0.50.0 and 0.51.0 shipped, so
+  `after: [anfs-dcp1f]` is gone); every open question checked against the decisions since
+  2026-12-20: five answered (moved to Decided), the rest reworded and ordered.

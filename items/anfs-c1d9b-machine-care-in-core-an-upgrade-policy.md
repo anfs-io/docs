@@ -3,11 +3,11 @@ type: item
 id: anfs-c1d9b
 title: "Machine care in core: an upgrade policy in machine.yml, a timer, hooks for the layers"
 kind: plan
-state: ready
-needs: person
+state: dropped
 unit: setup
 after: [anfs-k61py]
 created: 2026-12-23
+closed: 2026-12-24
 generated: {by: claude-code, at: "2026-12-23T22:50:31+08:00"}
 ---
 
@@ -50,6 +50,10 @@ the window tonight). The ui's part of it: anfs-0ha10's core pages (the machine, 
 calling `anfs upgrade` through RPC (CLI first).
 
 ## Log
+
+### 2026-12-24
+
+- state: ready → dropped (claude-code): merged into anfs-x3638 (the person, 2026-12-25): one design, its questions there
 
 ### 2026-12-23
 
@@ -122,9 +126,5 @@ calling `anfs upgrade` through RPC (CLI first).
   commands ran `agm pause`, `agm resume -h` then a bare `agm resume` on the real state (the log:
   bare `agm up` and `agm down` too, around 01:51Z). Not paused again by Claude.
 
-**Needs the person:** should anfs/updates be in the system stack, so every new machine has the
-timer (told what is ready, never installed unasked), or stay opt-in (`ppm install
-anfs/updates`)? And should the bash segfault be filed (`anfs bug`) with the fix in core: LANG
-in the services' environment (service.sh) and in the test helpers?
-And should this Mac's dispatch be paused again (`agm pause`), and the sweep that ran a bare
-`agm resume` (`anfs tool check agm`'s help levels, it seems) be filed (`anfs bug`)?
+Dropped: merged into anfs-x3638 (the person, 2026-12-25), which carries this design and its
+questions (moved there; two of its three answered since).
