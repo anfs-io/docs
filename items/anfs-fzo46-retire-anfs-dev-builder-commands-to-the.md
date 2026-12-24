@@ -3,10 +3,11 @@ type: item
 id: anfs-fzo46
 title: "Retire anfs/dev: builder commands to the kernel, bench to vrm, boxes deleted, e2e to tests/"
 kind: plan
-state: draft
+state: done
 unit: toolkit-api
 after: [anfs-0iq1y]
 created: 2026-12-24
+closed: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T08:50:57+08:00"}
 ---
 
@@ -53,6 +54,11 @@ The questions as they were put:
 7. space.bats: rewritten for the rules-off space.yml, or deleted with the rules.
 
 ## Log
+
+### 2026-12-24
+
+- state: draft → done (claude-code)
+- Q2 built (claude-code; kernel 5a89145f; anfs/anfs cb2cfec), merged ff, not pushed: anfs hook folds into anfs source update, no command of its own: update points every source with no core.hooksPath at the runner's fixed place (repo.sh's anfs_repo_hooks_wire, said once), beside moving one on a runner core left; a path of the repo's own is left. A repo that is no source sets it itself (git config core.hooksPath ~/.local/lib/anfs-git-hooks; vrm gate's fix says so). ANFS_HOOKS_REPOS gone with it. hooks.bats: the runner's and core's pre-commit tests are packages/core/tests/hooks.bats (5/5), the wiring's source-update.bats (10/10). anfs/dev deleted: anfs/anfs has no packages/ now; its AGENTS.md says so. The sources on this Mac with no hooks path (cnfs, lgat, rjayroach, roteoh) are wired at the next anfs source update.
 
 - Built (claude-code, 2026-12-24), each piece merged to main (ff) before the next, not pushed:
   - Q4: `ppm container`, `ppm vm`, `ppm user` deleted (dev 0.8.0); the test boxes are pcm's and
