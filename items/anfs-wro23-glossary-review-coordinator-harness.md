@@ -184,3 +184,5 @@ Added 2026-12-25 (today's concepts, no glossary has them), recommendations to co
 30. Q30, pause, drain and stand-down (anfs-x3638, anfs-ewjz8).
 31. Q31, rule and check: a validate row; check only a verdict on an action about to happen (anfs-g2buy).
 32. Q32, handler and callback: declared work anfsd runs for an event (anfs-1e99h, anfs-9h15d) against the consumers' callback.
+
+**Decided:** (the person, 2026-12-25) Q1: yes, harness as proposed (consumers'), Avoid coding agent, agent CLI, agent harness; the five wordings changed.
