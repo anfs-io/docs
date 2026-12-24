@@ -3,9 +3,10 @@ type: item
 id: anfs-dzje
 title: "One gh-token helper that follows fnox's prefix rule (GH__GH_TOKEN)"
 kind: bug
-state: ready
+state: done
 unit: secrets
 created: 2026-12-17
+closed: 2026-12-24
 generated: {by: claude-code, at: "2026-12-17T16:49:51+08:00"}
 ---
 
@@ -16,6 +17,10 @@ generated: {by: claude-code, at: "2026-12-17T16:49:51+08:00"}
 From the ponytail audit, anfs-gvlp (anfs-gvlp-run-the-ponytail-audit-skill-on-core.audit-stack.md, finding stack 3; filed by the person's go, 2026-12-17). Priority P3. Read the finding in that attachment first.
 
 ## Log
+
+### 2026-12-24
+
+- state: ready → done (claude-code)
 
 - 2026-12-24: done in extensions 70905dd (git 0.7.0). One helper, `git_gh_env`, a ppm extension of
   anfs/git (`~/.local/lib/ppm.d/git/gh.sh`, `links:` in its package.yml), which `install.sh` and

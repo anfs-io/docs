@@ -133,7 +133,6 @@ After the merge, the person: a new shell, then `pi` and `opencode` against Anthr
 - [anfs-0pj3](../items/anfs-0pj3-fnox-on-openbao-the-vault-provider-with.md) plan, ready: fnox on OpenBao: the vault provider with bao, AppRole login, cim's Proxmox token moved in
 - [anfs-2ee4](../items/anfs-2ee4-tofu-state-encryption-on-openbao-transit.md) plan, ready: Tofu state encryption on OpenBao transit: a key per cim site, per ctm tenant; break-glass
 - [anfs-92t8](../items/anfs-92t8-cim-the-secrets-contract-site-key-from.md) plan, ready: cim: the secrets contract (site key from the vault, created credentials recreated and stored) (G7)
-- [anfs-dzje](../items/anfs-dzje-one-gh-token-helper-that-follows-fnox-s.md) bug, ready: One gh-token helper that follows fnox's prefix rule (GH__GH_TOKEN)
 - [anfs-1sw5](../items/anfs-1sw5-simplify.md) plan, draft: simplify, or keep flexible (a review)
 - [anfs-c3tc](../items/anfs-c3tc-agent-credentials-by-proxy-vms-get.md) plan, draft: Agent credentials by proxy: VMs get placeholders, the host injects the real values
 - [anfs-j9te](../items/anfs-j9te-openbao-in-production-the-key-from.md) plan, draft: OpenBao in production: the key from 1Password, recovery keys, restore drill, audit
@@ -143,4 +142,5 @@ After the merge, the person: a new shell, then `pi` and `opencode` against Anthr
 - [anfs-u8k0](../items/anfs-u8k0-values.md) plan, done: one values file per source
 - [anfs-avta](../items/anfs-avta-evaluate-openbao-and-alternatives-as.md) plan, done: Evaluate: OpenBao (and alternatives) as anfs's machine-secrets store (incorporate)
 - [anfs-dnae](../items/anfs-dnae-openbao-on-node2-stack-openbao-the-pcm.md) plan, done: OpenBao on node2: stack/openbao, the pcm container (Raft, static seal, self-init), TLS
+- [anfs-dzje](../items/anfs-dzje-one-gh-token-helper-that-follows-fnox-s.md) bug, done: One gh-token helper that follows fnox's prefix rule (GH__GH_TOKEN)
 <!-- /dsm:items -->
