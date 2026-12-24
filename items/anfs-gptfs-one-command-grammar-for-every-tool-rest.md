@@ -444,6 +444,8 @@ The jobs, with what each adds to its renames:
 
 ### 2026-12-24
 
+- rsm's job landed: kernel 9ae9ca07
+  rsm: CLI_NOUN=report (report list|show|run, typed as before); space → entry list; facts → fact list; activity → activity show; history → output list (check was validate output, g2buy). State kinds report-entries, report-facts, report-activity, report-outputs. cxm (rsm activity show, rsm output list) and vrm (rsm fact list, rsm output list) call the new forms. grammar ok. Tests: rsm's suites, cxm.bats, vrm's: 87 ok after the help test's command list was fixed; ownership, layering, calls. No rpc: no SDK change, no ui page.
 - dvm's job landed: kernel af5b6695
   dvm: CLI_NOUN=device (device list|show|invite|join|approve|revoke, typed as before). invite, join, approve, revoke take -n (pull and check, say what they would write; no write, push, key or bus/tailnet apply) and declare --changes; a test covers invite, approve, revoke -n. grammar ok. Tests: dvm.bats 13 of 14 (12, 'anfs device is dvm', fails on main too); ownership, layering, calls; bus.bats not run (a NATS server). No rpc: no SDK change.
 - hrm's job landed: kernel c2c58559
