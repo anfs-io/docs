@@ -133,7 +133,6 @@ deployment's own `main.tf`, and `.env.schema` for targets and blueprints.
 - [anfs-xwuo](../items/anfs-xwuo-ctm-slice-3-a-tenant-on-the-cluster-pool.md) plan, ready: ctm slice 3: a tenant on the cluster (pool, user, token, ACLs, VNet, VMID block)
 - [anfs-vuxkp](../items/anfs-vuxkp-cim-a-cim-upgrade-alone-marks-every-host.md) bug, ready: cim: a cim upgrade alone marks every host changed, blocking the cluster layer
 - [anfs-xxi1y](../items/anfs-xxi1y-cim-host-apply-counts-a-restart-handler.md) bug, ready: cim host apply counts a restart handler and a retrying journal-upload as changes
-- [anfs-3pzz2](../items/anfs-3pzz2-cim-openbao-verify-an-automounted-nfs.md) bug, ready: cim openbao verify: an automounted NFS path reads as autofs (findmnt's first line)
 - [anfs-nwwkm](../items/anfs-nwwkm-cim-after-a-reboot-the-site-agent-s.md) bug, ready: cim after a reboot: the site agent's socket is gone and ssh falls back to site.pub, then hangs
 - [anfs-3q9b4](../items/anfs-3q9b4-other-hosts-a-clean-install-on-the-new.md) plan, ready: Other hosts: a clean install on the new layout, then anfs organization migrate goes
 - [anfs-w6lbp](../items/anfs-w6lbp-pim-s-first-build-the-tool-the.md) plan, ready: pim's first build: the tool, the blueprints and targets kinds, dns-zone, dns-record, static-site
@@ -173,6 +172,7 @@ deployment's own `main.tf`, and `.env.schema` for targets and blueprints.
 - [anfs-rdnl3](../items/anfs-rdnl3-milestone-a-newcomer-deploys-a-website.md) plan, draft: Milestone: a newcomer deploys a website from the ui (docs, org pages, pim, one Deploy button)
 - [anfs-sq1fu](../items/anfs-sq1fu-pim-contract-tests-for-blueprints-tofu.md) plan, draft: pim: contract tests for blueprints (tofu test, mock providers, a suite per contract)
 - [anfs-zzez3](../items/anfs-zzez3-reminder-the-home-folder-cleanup-and.md) task, draft: Reminder: the home folder cleanup and ~/apex (from the untracked-projects audit, 2026-12-22)
+- [anfs-edgwk](../items/anfs-edgwk-retire-the-relocation-rename-sh-source.md) idea, draft: Retire the relocation: rename.sh, source update's flat move, the keepers' __relocate
 - [anfs-gw0g](../items/anfs-gw0g-cim-telemetry-kind-fixes-node-exporter.md) plan, done: cim telemetry: kind fixes, node_exporter and journal-upload, PVE webhook, TrueNAS
 - [anfs-p6yf](../items/anfs-p6yf-router-a-debian-13-router-kind-in-cim.md) plan, done: Router: a Debian 13 router kind in cim instead of VyOS (alternatives evaluated)
 - [anfs-ro9hp](../items/anfs-ro9hp-the-debian-router-as-a-network-entry.md) task, done: The Debian router as a network entry gets no node_exporter or journal-upload from cim
@@ -183,6 +183,7 @@ deployment's own `main.tf`, and `.env.schema` for targets and blueprints.
 - [anfs-gibtt](../items/anfs-gibtt-cim-resolvers-pve1-and-pve3-s-dns.md) bug, done: cim resolvers: pve1 and pve3's DNS drifted after a restart; node_exporter not running
 - [anfs-ng4d3](../items/anfs-ng4d3-pcm-dnsmasq-the-site-s-dns-from-stack-s.md) plan, done: pcm-dnsmasq: the site's DNS from stack's dnsmasq container, names from the inventory
 - [anfs-sqx7g](../items/anfs-sqx7g-cim-pcm-telemetry-s-verify-does-not.md) idea, done: cim: pcm-telemetry's verify does not expect node_* from a router's members (lan_agents)
+- [anfs-3pzz2](../items/anfs-3pzz2-cim-openbao-verify-an-automounted-nfs.md) bug, done: cim openbao verify: an automounted NFS path reads as autofs (findmnt's first line)
 - [anfs-4uh9n](../items/anfs-4uh9n-cim-anfs-tool-check-fails-on-main.md) bug, done: cim: anfs tool check fails on main (undocumented settings, help too long and wide)
 - [anfs-jc8v3](../items/anfs-jc8v3-cim-node2-s-grafana-on-the-socket-behind.md) task, done: cim: node2's Grafana on the socket behind serve (anfs-cbis5 slice c)
 - [anfs-hjbae](../items/anfs-hjbae-cim-list-show-and-status-rewrite-run.md) bug, done: cim list, show and status rewrite run directories without the site lock, racing apply

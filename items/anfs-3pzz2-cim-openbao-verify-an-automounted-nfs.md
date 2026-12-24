@@ -3,9 +3,10 @@ type: item
 id: anfs-3pzz2
 title: "cim openbao verify: an automounted NFS path reads as autofs (findmnt's first line)"
 kind: bug
-state: ready
+state: done
 unit: deploy
 created: 2026-12-19
+closed: 2026-12-24
 generated: {by: claude-code, at: "2026-12-19T14:45:30+08:00"}
 ---
 
@@ -24,4 +25,5 @@ the path so the automount fires; a test with both lines.
 
 ### 2026-12-24
 
+- state: ready → done (claude-code)
 - Fixed: extensions fa0b4d9 (cim 0.14.5): the play looks into the snapshots path first (ls -d <path>/., so an automount mounts it) and takes findmnt's last line (the mount on top) for both reads; README says so. Tests: cim.bats's openbao play tests feed findmnt "autofs\nnfs4" (verify and the make-the-directory plan); in the Linux bench they skip (no Ansible venv there, anfs-gmomz), 1/4 openbao tests ran, the rest skip. The proof after a real reboot on node2 (cim service test openbao) is the person's.
