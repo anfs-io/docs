@@ -21,3 +21,9 @@ lock, while an apply holding it reads the same files.
 The fix: a read makes the fingerprint in memory (`cim_entry_render <layer> <name> -`, the same
 fingerprint a run directory gives) and writes nothing; the run directory is made only by the
 runs that hold the lock (plan in the cache, apply, verify, destroy).
+
+## Log
+
+### 2026-12-24
+
+- (claude-code) Fixed in extensions eab8af8: list, show and status make an entry's fingerprint in memory (cim_entry_render <layer> <name> -, the same fingerprint a run directory gives) and write nothing; the run directory is made only under the lock (plan, in the cache; apply, verify, destroy). site.pub is written only when it changed. Test: reads write nothing, under a fake apply holding the lock and reading the run directories (fails on the old code: a run directory changed under it). cim suite 200/200 in the Linux bench.
