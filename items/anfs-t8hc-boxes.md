@@ -107,3 +107,5 @@ and the sentence that a `cmd_` function in `lib/ppm` becomes a command.
       the box is the job's
 - [ ] The same for `macos` on this Mac, and for `user`
 - [ ] `grep -rn 'ppm container\|ppm vm\|ppm user'` in core, stack and `anfs-dev` finds nothing
+
+Dropped by the person (2026-12-24, the triage of the ready items): Superseded 2026-10-19 by the stacks unit; `anfs work` is `agm job`.
