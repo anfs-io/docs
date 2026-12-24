@@ -107,6 +107,7 @@ and 04. 01 only writes the log and reads it, in the format 02 ships as is.
 - [anfs-ne9ln](../items/anfs-ne9ln-a-help-sweep-ran-a-bare-agm-resume-a.md) bug, draft: A help sweep ran a bare agm resume: a command that changes the machine ran without asking
 - [anfs-r43pk](../items/anfs-r43pk-a-space-governs-its-own-repositories-a.md) bug, draft: A space governs its own repositories: a subspace's guard is delegated to its own space.yml
 - [anfs-rbutu](../items/anfs-rbutu-fenced-headless-work-through-agm-a-job-s.md) idea, draft: Fenced headless work through agm: a job's agent in the adapter's turn, the 02d fence kept
+- [anfs-t1eky](../items/anfs-t1eky-runs-on-any-harness-anfsd-runs-declared.md) plan, draft: Runs on any harness: anfsd runs declared work; agm pairs each harness's adapter with herdr's host
 - [anfs-tu6kr](../items/anfs-tu6kr-messages-between-spaces-addressed-to-a.md) plan, draft: Messages between spaces: addressed to a space's coordinator, routed by package; a bug one type
 - [anfs-udzpy](../items/anfs-udzpy-the-bus-s-words-glossaries-how-the-parts.md) task, draft: The bus's words: glossaries, How the parts talk, and the renames they ask for
 - [anfs-wro23](../items/anfs-wro23-glossary-review-coordinator-harness.md) task, draft: Glossary review: coordinator, harness, agent, capability, role and the other agents' words
