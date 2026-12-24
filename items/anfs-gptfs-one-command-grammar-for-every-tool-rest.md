@@ -749,3 +749,23 @@ pcm's job (claude-code), merged: kernel bfaaa359, sdk 0b32a49, extensions 7eb5ce
 upgrade -n` (once `outdated`, a read) and every other preview are refused to a run. a) a `-n` run
 of a command declared `--changes` is a read (cli_grant and the schema), for every tool. b) keep
 it. Rec: a.
+
+pmm's job (claude-code), merged: kernel dddfd35b, sdk 6d0c589.
+- `CLI_NOUN=machine`: `machine run|up|down|apply|shell|exec|logs|ps|list|show|reset|remove|path|
+  cd|install`, typed as before, the methods `pmm.machine.*`; `provision` is `apply`, `image new`
+  `image create`; `down`'s alias `stop` and `shell`'s `ssh` go, with every `--alias` and `--grant
+  read` (logs' grant is its verb's; `-f` a write as before). `init` and `implode` take `-n`
+  (implode's list now on stderr), `image push` is `--changes` (it had `-n`). pmm's snapshots and
+  networks are state kinds (machine-snapshots, networks); machines and images name their nouns; a
+  stack's stopped machine is `down`. `validate machine` and `validate image` were g2buy's.
+- Callers: the pmm plugin's machines kind (`pmm.machine.list`, up and down by `machine`), the keys
+  table, the images' READMEs, docs, the pmm-images skill, stm's stacks test.
+- Tests: pmm's own suites are off for agents: updated (project, dry-run, machine, image-sources,
+  e2e), not run. Run: core rpc-declared (13: agm's `unhandled`, also on main), registry, resolve,
+  stm stacks (49: also on main), tool; ownership, layering, calls; `anfs tool validate pmm`:
+  grammar, json, dry-run ok (command-help's `run -h` 28/25 as on main); the SDK's 85; the ui's 396
+  (the known three), fleet-ui's 24, the plugins'; a smoke of init -n, implode -n, apply and the
+  gone aliases with fakes first; Machines, Images and Admin on a trial ui (the job's plugins)
+  through Playwright's headless shell, two sizes, light and dark, no console errors. Partitia
+  calls no `pmm.*` method: no hand-back.
+- Not moved to the plan shape: pmm's actions (a triage agent's area): renames only.
