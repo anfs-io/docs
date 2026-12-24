@@ -3,9 +3,10 @@ type: item
 id: anfs-aw87
 title: "GIT_TERMINAL_PROMPT=0 on source clone and update"
 kind: bug
-state: ready
+state: done
 unit: catalog
 created: 2026-12-17
+closed: 2026-12-24
 generated: {by: claude-code, at: "2026-12-17T16:49:50+08:00"}
 ---
 
@@ -14,3 +15,9 @@ generated: {by: claude-code, at: "2026-12-17T16:49:50+08:00"}
 ## Spec
 
 From the ponytail audit, anfs-gvlp (anfs-gvlp-run-the-ponytail-audit-skill-on-core.audit-core.md, finding core 3; filed by the person's go, 2026-12-17). Priority P3. Read the finding in that attachment first.
+
+## Log
+
+### 2026-12-24
+
+- state: ready → done (claude-code): kernel 0a767f7: GIT_TERMINAL_PROMPT=0 on anfs_repo_clone's clone, anfs_repo_update's fetch and _gitsrc_ref_update's tag fetch; test in packages/core/tests/repo.bats (a git wrapper records it)
