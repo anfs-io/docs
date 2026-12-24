@@ -3,9 +3,10 @@ type: item
 id: anfs-xgsl
 title: "anfs report check fails on a fresh base install: gh is not in the base"
 kind: idea
-state: ready
+state: dropped
 unit: report
 created: 2026-12-16
+closed: 2026-12-24
 generated: {by: claude-code, at: "2026-12-16T01:55:11+08:00"}
 ---
 
@@ -20,3 +21,9 @@ should the base include gh (core/system, or core/anfs `brew: [gh]`), or should a
 default report target work without it (a file until `gh auth login`, as the check could say)?
 
 Dropped by the person (2026-12-24, the triage of the ready items): `anfs report` deleted (agm message replaced it, kernel 698089c7+).
+
+## Log
+
+### 2026-12-24
+
+- state: ready → dropped (claude-code)
