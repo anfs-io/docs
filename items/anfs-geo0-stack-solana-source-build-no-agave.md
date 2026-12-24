@@ -3,9 +3,10 @@ type: item
 id: anfs-geo0
 title: "stack/solana source build: no agave-install config.yml, so agave-install list fails"
 kind: bug
-state: ready
+state: done
 unit: stacks
 created: 2026-12-16
+closed: 2026-12-24
 generated: {by: claude-code, at: "2026-12-16T08:50:05+08:00"}
 ---
 
@@ -18,3 +19,9 @@ Found by sapphire-main's Solana proof (2026-12-16): on linux-arm64 stack/solana 
 Fix (solana 0.2.2): after linking active_release the source build writes the config as `init` writes it (format from a real one: devnet RPC, a zero update-manifest key, `explicit_release: !Semver <pin>`, releases_dir, active_release_dir); an existing file keeps its other settings, only the release and directories set. Checked with a real agave-install 4.x on macOS against a generated file: `list` shows `4.1.2 (current)`, `info` resolves. Test in tests/install.bats.
 
 Closed done by the coordinator (2026-12-24, triage of the ready items): no agave-install config.yml: Done: extensions a3a856f (solana 0.2.2).
+
+## Log
+
+### 2026-12-24
+
+- state: ready → done (claude-code)
