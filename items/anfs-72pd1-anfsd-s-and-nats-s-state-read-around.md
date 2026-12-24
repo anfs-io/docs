@@ -7,6 +7,7 @@ state: draft
 unit: agents
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T05:03:35+08:00"}
+needs: person
 ---
 
 # anfsd's and nats's state read around them: agm, wsm, anfs bug, anfs-bus, the ui, a hook
@@ -32,7 +33,7 @@ When this is done:
   `:anfsd:`, `:nats:` or `:anfs:events` line, unless the item that removes it is a contract (a
   mount the ui is given, declared by its keeper).
 
-**Needs the person:**
+**Needs the person:** 2 and 3 (1 is decided, below).
 
 1. agm and anfsd (`bin/agm`, `lib/agm/runs.sh`: 20 hits). agm writes anfsd's control files
    (`agents/<id>/<role>/up|down`, `paused`, `redispatch/`) and reads its records (`runs/*/run.json`,
