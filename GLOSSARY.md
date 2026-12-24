@@ -229,13 +229,6 @@ Anything that acts on the bus by its public conventions alone, anfsd's own dispa
 
 One agent execution that dispatch started, with a record under anfsd's state and `run.*` events.
 
-### coordinator
-
-The agent session that holds a space's coordinator role and is woken by its events; a space
-without one inherits its nearest ancestor's, or has none.
-
-- Decided: anfs-1msga
-
 ### lifecycle hook
 
 A point of an agent session (`start`, `idle`, `waiting`, `before-edit`, `stop`) and the actions
