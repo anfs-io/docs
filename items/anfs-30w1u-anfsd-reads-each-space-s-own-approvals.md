@@ -5,7 +5,6 @@ title: "anfsd reads each space's own approvals only: inherit them, tightening on
 kind: bug
 state: draft
 unit: agents
-needs: person
 after: [anfs-r43pk]
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T01:10:44+08:00"}
@@ -54,3 +53,5 @@ wsm and agm read), tighten-only by the policies file, with a test of a subspace 
 - Claude's choices: the list is every space with no SPEC (anfsd's need), not the directory scope;
   FIELD and DECLARED are columns.yml's words (stm's DECLARED); a space wsm names no row for keeps
   its own steps (approvals is then no policy there).
+
+**Decided:** (the person, 2026-12-25) as recommended: a tightening, inherited or not, is accepted without asking; only a loosening asks at a terminal.
