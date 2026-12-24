@@ -7,7 +7,6 @@ state: draft
 unit: agents
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T11:41:45+08:00"}
-needs: person
 ---
 
 # Services depend on infrastructure only: agm and anfsd talk over the bus, not each other
@@ -22,7 +21,7 @@ The design, to settle:
 - agm's reads (run ls, show, logs, agent state) are NATS request/reply to anfsd; anfsd down answers "anfsd isn't running".
 - Result: agm depends on nats, anfsd on nats and core; neither on the other. Today's library (`~/.local/lib/anfsd/anfsd.sh`) goes.
 
-**Needs the person:**
+Asked (answered below):
 
 1. The subjects and their names follow the REST grammar's bus mapping (anfs-gptfs: `<noun>.<past>` for what happened, a request form for what is asked): yes?
 2. Agent state as last-message-per-subject on the ANFS stream (no new bucket), rather than a KV bucket: yes?
@@ -36,3 +35,5 @@ The design, to settle:
 **Decided:** (the person, 2026-12-25) Q2: a KV bucket, not the ANFS stream: the stream keeps 90 days and 1 GiB, discarding the oldest, so an unchanged declaration would vanish. Events stay on the stream; current state (each agent's declaration, and the pause: Q3) goes in KV, watched by anfsd. The bucket's name is the build's (one per owner, e.g. agm's, as the ownership principle has it).
 
 **Decided:** (the person, 2026-12-25) Q3: yes, the pause lives in the KV bucket alone and the flag file goes, once a test proves a pause sent while anfsd is stopped holds after its start; anfsd fails closed: if it cannot read the bucket, it does not dispatch.
+
+**Decided:** (the person, 2026-12-25) Q4: yes, built after the REST grammar (anfs-gptfs) is decided (its names only; not its implementation); anfsd's Go commands (anfs-72pd1's later step) are not needed. All four answered.
