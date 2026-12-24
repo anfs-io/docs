@@ -753,7 +753,7 @@ extensions 133a75c, runtime 1ec0dc7, sdk 2319d77.
   Harnesses, Drift, a harness and a space's Hooks on a trial ui (9498) through Playwright's
   headless shell, light and dark, no page errors. `anfs tool validate agm`: grammar fails only
   on `work`. Partitia calls no `agm.*` method: no hand-back.
-- Not done: part B, `agm work` → `agm job` (`ANFS_WORK` → `ANFS_JOB`, `$XDG_DATA_HOME/anfs/work`
+- Part B, done (2026-12-24, below: agm's job, part B). Was: `agm work` → `agm job` (`ANFS_WORK` → `ANFS_JOB`, `$XDG_DATA_HOME/anfs/work`
   → `jobs`): it renames every entry script's preamble (lib/anfs/work.sh, about 400 lines across
   kernel, extensions, anfs/anfs and runtime) and the home of every job in flight; landed while
   the wsm job and the triage agents work in `~/.local/share/anfs/work`, their next `agm work`
@@ -783,6 +783,36 @@ quiet host, the coordinator moving the directory and rebuilding anfsd right afte
 when the wsm job and the triage agents have landed.
 
 **Decided:** (the person's go, anfs-wro23 Q15) yes: started 2026-12-24 once the host was quiet.
+
+agm's job, part B (claude-code), merged: kernel 93628eaa, extensions 968e986, anfs/anfs 7966bb3,
+runtime 9280fc3, sdk 4b15373.
+- `agm job new|add|list|show|path|cd|env|run|merge|remove` (was `agm work`), the methods
+  `agm.job.*`, agm's kind `jobs` (noun `job`); `agm work` and `anfs work` are 64, no alias.
+- `ANFS_JOB` (was `ANFS_WORK`; `ANFS_JOB_SAID`, `ANFS_JOB_TMP`, `ANFS_JOB_DIR`; `agm job env`'s
+  `ANFS_JOB_NAME` and `ANFS_JOB_NUMBER`, were `ANFS_WORK_JOB` and `ANFS_WORK_NUMBER`), core's
+  `lib/anfs/job.sh` (was `work.sh`: `anfs_jobs_home`, `anfs_job_find|where|map|handover`) and
+  every entry script's preamble in kernel, extensions and anfs/anfs; the jobs home
+  `$XDG_DATA_HOME/anfs/jobs`, a job's temp dirs `anfs-job-<uid>-<n>`, `pmm-job-<uid>-<n>`; no
+  fallback to `anfs/work`. Docs, AGENTS.md, the agm and bug-fix skills, the glossary,
+  COMMANDS.md.
+- runtime: a route's `job:` runs `agm job new|path|env`; `config.Paths.Jobs`; the Go names
+  `space.Route`, `Space.Routes`, `routesCmd`, `RouteKey`; the run record's, an approval's, a
+  redispatch request's and `anfsd match --json`'s `rule` is `route` (agm and anfsd's library
+  read and write `route`). The events' data keep `rule` (the event spec's REGISTRY.md: its own
+  change, not made here).
+- SDK: the schema exported from the job's tools (only agm's ten methods changed), regenerated,
+  vendored into the ui and fleet-ui.
+- Tests: agm job (36), headless, message, upgrade, agm; core job (two fail on main too), config,
+  conf, isolation, cd, system, bash (only main's fails), tool, callback; anfsd lib, bus, anfsd;
+  wsm repo-move; extensions bitwarden, ventoy, ssh-key, git account, ruby gem-local, claude hook
+  (main's fails only); runtime `go test ./...` ok; ownership, layering, calls ok; `anfs tool
+  validate tool` agm as main (grammar fails on `job` as it did on `work`); SDK 85 runs (RuboCop's
+  two are main's); ui 391 runs on the host (main's failures, telemetry's flaky one aside),
+  fleet-ui 24, the agm plugin 10; Harnesses, Drift, a harness and a space's Hooks on a trial ui
+  (127.0.0.1:9499, fixtures) through Playwright's headless shell, light and dark, no page errors.
+- After: the coordinator moves `~/.local/share/anfs/work` to `~/.local/share/anfs/jobs` and runs
+  `git worktree repair` in each repository with a worktree there, rebuilds anfsd, restarts the
+  ui (the vendored SDK).
 
 pcm's job (claude-code), merged: kernel bfaaa359, sdk 0b32a49, extensions 7eb5ced.
 - `CLI_NOUN=container`: `container list|show|path|cd|install|up|build|down|remove|bind|unbind|ps|

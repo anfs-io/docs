@@ -9,7 +9,7 @@ v1_status: "placeholder 2026-12-15 (chorus decision 20): holds the report plan m
 # workflow (name open)
 
 Superseded (anfs-1cmao, anfs-ov2uo, 2026-12-23): the workflow package was never built; its pieces
-are agm's (the guard, jobs: `agm work`), dsm's (units, items, findings, the trailer) and rsm's
+are agm's (the guard, jobs: `agm job`), dsm's (units, items, findings, the trailer) and rsm's
 (reports). What follows is history, as written.
 
 The second of the two things the agent layer's revision of 2026-12-15 separated (`units/chorus.md`,

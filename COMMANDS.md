@@ -21,7 +21,7 @@ Every command and option here is from the tools' own `--help`. When in doubt, as
 | `wsm` | `anfs space` | Spaces: where agents and people work; leases and listeners |
 | `stm` | `anfs stack` | Stacks: resources installed and removed together |
 | `iso` | `anfs iso` | ISOs: the catalog and the store pmm and ventoy use (anfs/iso) |
-| `agm` | `anfs agent` | Agents, their harnesses and sessions; dispatched runs and rules; jobs (`agm work`) |
+| `agm` | `anfs agent` | Agents, their harnesses and sessions; dispatched runs and rules; jobs (`agm job`) |
 | `anfs bus` | | NATS and anfsd, the daemon that ships events and dispatches agents |
 | `anfs inbox` | | What waits on you: approvals and unhandled work |
 
@@ -168,14 +168,14 @@ wsm show tech             # its state, files, repositories and id (the event log
 A **job** is `~/work/<job>/`: a git worktree per repo, all on the branch `<job>`.
 
 ```bash
-agm work new fix-pcm-logs core            # worktree of core on a new branch fix-pcm-logs
-agm work ls                               # JOB BRANCH REPOS STATUS NUMBER
-agm work run fix-pcm-logs core -- packages/anfs/tests/all   # run with the job's isolation variables
-ANFS_WORK=fix-pcm-logs pcm ls              # try the job's copy of a tool on live data
-agm work rm fix-pcm-logs                  # once merged: worktrees, merged branches, the directory
+agm job new fix-pcm-logs core             # worktree of core on a new branch fix-pcm-logs
+agm job ls                                # JOB BRANCH REPOS STATUS NUMBER
+agm job run fix-pcm-logs core -- packages/anfs/tests/all   # run with the job's isolation variables
+ANFS_JOB=fix-pcm-logs pcm ls              # try the job's copy of a tool on live data
+agm job rm fix-pcm-logs                   # once merged: worktrees, merged branches, the directory
 ```
 
-`agm work rm` refuses a dirty worktree or a branch with commits not in main.
+`agm job rm` refuses a dirty worktree or a branch with commits not in main.
 
 **Dispatched runs.** A space's `space.yml` can say which event starts which agent (`agents:`, `dispatch:`). anfsd then starts the agent in its harness, in a job of its own and supervises it:
 
@@ -420,19 +420,19 @@ One line per command. Options are on each command's `--help`.
 | `anfs inbox redispatch [--note TEXT] <id>...` | Unhandled work: run it after all, the note in its prompt |
 | `anfs inbox dismiss [--reason TEXT] <id>...` | Unhandled work: nobody will handle it |
 
-### agm work
+### agm job
 
 | Command | Purpose |
 | --- | --- |
-| `agm work new [--from REF] <job> [repo...]` | A job: a worktree of each repo on a new branch |
-| `agm work add <job> <repo>...` | Another repo joins a job |
-| `agm work list` | Every job and its status |
-| `agm work show <job>` | One job: worktrees, commits ahead, dirty or not |
-| `agm work path <job> [repo]` | Print the job's directory, or one worktree |
-| `agm work cd <job> [repo]` | Go there (shell function) |
-| `agm work env <job>` | The job's isolation variables as export lines |
-| `agm work run <job> [repo] -- <cmd>...` | Run a command with the job's variables |
-| `agm work remove <job>` | Remove the worktrees, merged branches and directory |
+| `agm job new [--from REF] <job> [repo...]` | A job: a worktree of each repo on a new branch |
+| `agm job add <job> <repo>...` | Another repo joins a job |
+| `agm job list` | Every job and its status |
+| `agm job show <job>` | One job: worktrees, commits ahead, dirty or not |
+| `agm job path <job> [repo]` | Print the job's directory, or one worktree |
+| `agm job cd <job> [repo]` | Go there (shell function) |
+| `agm job env <job>` | The job's isolation variables as export lines |
+| `agm job run <job> [repo] -- <cmd>...` | Run a command with the job's variables |
+| `agm job remove <job>` | Remove the worktrees, merged branches and directory |
 
 ### anfs/dev: anfs tool, anfs callback, anfs hook (a developer's)
 
