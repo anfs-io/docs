@@ -50,7 +50,7 @@ are ordinary commands, and a manifest at each level says which to run.
 | Your GitHub / GitLab / other account? | `git account add -i` (`--host`, `--user`) | checks `<host>/<user>.keys` for public keys |
 | Your public key | `ssh key add -i` | "I don't know" → a new key pair. Keys at the host but no private key here → a new key (or one from the password manager) |
 | A password manager? | `secrets add -i` (a provider: 1Password, Bitwarden, KeePassXC, age, the OS keychain) | "I don't know / none" → a no-subscription one: age or KeePassXC (local), Vaultwarden (remote: a pcm container) |
-| Your org's space? Its name? | `wsm new -i` | `wsm add` is taken (moves files into a source) |
+| Your org's space? Its name? | `wsm create -i` | `wsm file adopt` moves files into a source |
 | AI agents and their API keys | `ppm install -i @ai-agents` | a multi-select of the category; what is installed is preselected; API keys go to the password manager |
 | Update anfs automatically? | later | a timer (launchd / systemd) running `anfs src update` |
 | Register for updates (email)? | later | sends data off the machine: opt-in, needs a service |

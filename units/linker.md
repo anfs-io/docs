@@ -31,7 +31,7 @@ this Mac.
 | 6 | `ppm move`: `_move_restow`, anfs-dev `packages/dev/home/.local/lib/ppm/move.sh:212` | Re-stows from the new source | The complement of the tracker as an ignore list, so a higher layer's files are not taken; it also calls core's `unstow_package` | Link the tracker's list. Handled in plan 05 (`move` in core, with the package's history), not plan 01 |
 | 7 | wsm install: `_link_unit`, `wsm:563` | Links one level of `spaces/` into the tree | stow runs with `HOME` pointed at a fake directory, because its built-in ignore list drops `README.*`, `LICENSE.*` and `.gitignore`; `--ignore` per sub-level directory | wsm already computes the level's files (`_unit_files`); it links that list. No fake HOME, no built-in list. **Plan 02:** a space's `links:` and `files:` read through `manifest.sh`, as a package's; its `links: {src}` entries (absolute today) are made relative by `anfs_link_one` |
 | 8 | wsm remove: `_unlink_unit`, `wsm:441` | `stow -D`, output discarded | Then its own loop removes each recorded link anyway | The loop is the whole of it |
-| 9 | `wsm add`: `_add_one`, `wsm:1521`, `1536` | Nothing: wsm writes the link itself, "as stow would" | Its own `_relpath`, because stow treats an absolute link as foreign (`wsm:545` still cleans up absolute links from wsm 0.3) | The same function the installs use. **Plan 02:** `anfs_link_one` itself, not `ln -s` with `anfs_relpath` |
+| 9 | `wsm file adopt`: `_add_one`, `wsm:1521`, `1536` | Nothing: wsm writes the link itself, "as stow would" | Its own `_relpath`, because stow treats an absolute link as foreign (`wsm:545` still cleans up absolute links from wsm 0.3) | The same function the installs use. **Plan 02:** `anfs_link_one` itself, not `ln -s` with `anfs_relpath` |
 
 Not calls, but there because of stow: `ppm implode` names it as kept (`implode.sh:35`), `anfs
 implode --all` removes it as a recorded bootstrap formula, ppm's `backup.bats` and anfs-dev's
@@ -66,7 +66,7 @@ workaround removed from ppm, wsm and `install.sh`.
 ## 3. Moving files
 
 Today there are five commands, by tool and by case: `ppm file add`, `claim`, `reset`, `protect`,
-`wsm add`, plus `ppm move` for a whole package. Which one applies depends on who owns the file,
+`wsm file adopt`, plus `ppm move` for a whole package. Which one applies depends on who owns the file,
 which the user has to know.
 
 **3.1 One front door: `anfs mv`, and `anfs owner`.** Not `ppm mv` and `wsm mv` as well.
@@ -82,10 +82,10 @@ which the user has to know.
   | From | To | What happens |
   | --- | --- | --- |
   | owned | another path under `$HOME` | The file moves inside the same package (or space) and is linked at the new place; the tracker follows |
-  | not owned | a path, with `--to <source/package>` or inside an installed space | Adopted: today's `ppm file add` and `wsm add` |
+  | not owned | a path, with `--to <source/package>` or inside an installed space | Adopted: today's `ppm file add` and `wsm file adopt` |
   | owned | `--to <source/package>` | Today's `ppm file claim` |
 
-- `ppm file ...` and `wsm add` stay as the tool's own words for its own kind, calling the same
+- `ppm file ...` and `wsm file adopt` stay as the tool's own words for its own kind, calling the same
   functions. `ppm move` (a package between sources, today in the `dev` package) becomes core's
   `<tool> move` (plan 05: ppm and wsm, on `lib/anfs/move.sh`); `anfs mv <source/name> --to
   <source>` only runs the owning tool's `move` (plan 03).

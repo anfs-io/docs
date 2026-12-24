@@ -150,10 +150,10 @@ wsm ls                    # SPACE STATUS DIR NOTE
 wsm install lgat/tech     # link it, clone its repositories, install its skills (lgat/ for every space under lgat)
 wsm cd tech               # go there (an installed id, or the end of one)
 wsm repo ls               # its repositories and their git state
-wsm id                    # the space's id, which the event log is filed under
+wsm show tech             # its state, files, repositories and id (the event log is filed under it)
 ```
 
-**Create one:** `wsm new <source>/<path>` makes a space in a source. `wsm add <file>` moves a file you created in the spaces tree into the source and links it back, so it is committed with the space.
+**Create one:** `wsm create <source>/<path>` makes a space in a source. `wsm file adopt <file>` moves a file you created in the spaces tree into the source and links it back, so it is committed with the space.
 
 **Push your work:** `wsm repo push <spec>` pushes the clones under a space that are ahead (`--all` for every one). When anfs-dev's pre-push hook bumps versions and refuses with `bumped: push again`, it pushes once more by itself and the row says `pushed N (after version bump)`. Clones are never pulled or deleted by wsm: what is checked out is yours.
 
@@ -530,15 +530,19 @@ One line per command. Options are on each command's `--help`.
 | `wsm list [spec]` | The spaces, and the state of each installed one |
 | `wsm install [-n] [-f] [spec...]` | Link spaces, clone their repositories, install their skills |
 | `wsm remove <space>...` | Unlink spaces; clones and your files stay |
-| `wsm new <space>` | Create a space in a source |
-| `wsm add <file>...` | Move files from the spaces tree into the source, link them back |
+| `wsm create <space>` | Create a space in a source |
+| `wsm section list <space>` | What `wsm create` would ask for it |
+| `wsm file adopt <file>...` | Move files from the spaces tree into the source, link them back |
 | `wsm cd [query]`, `wsm path [query]` | Go to, or print, an installed space |
-| `wsm id [--new] [spec]` | Print a space's id; `--new` writes one where there is none |
-| `wsm repo <list\|install\|ssh\|push>` | The repositories spaces declare |
-| `wsm skill <list\|install\|remove>` | The skills spaces declare |
-| `wsm events list` | The event log of the space around you |
+| `wsm exec [space] [-- cmd...]` | Complete a space as its `on_enter` says, then run a command in it |
+| `wsm show <space>` | One space: its state, files, skills, repositories and id |
+| `wsm id create <spec>` | Write an id where there is none |
+| `wsm repo <list\|show\|install\|ssh\|push\|move>` | The repositories spaces declare (`show`: each one's id) |
+| `wsm skill <list\|show\|install\|remove>` | The skills spaces declare |
+| `wsm mcp apply` | Hand the spaces' MCP servers to each harness's adapter |
+| `wsm event list` | The event log of the space around you |
 | `wsm move <spec> <source>` | Move a space to another source, with its history |
-| `wsm config <list\|get\|set\|unset>` | Settings in `~/.config/wsm` |
+| `wsm config <list\|show\|update\|remove>` | Settings in `~/.config/wsm` |
 | `wsm implode` | Unlink every space, delete wsm's state |
 
 ### anfsd

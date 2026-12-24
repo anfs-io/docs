@@ -263,7 +263,7 @@ The tools, in the order their users meet them (kernel, then extensions):
   show`; `validate` → `validate container` (g2buy)
 - [x] pmm (5): `down`'s alias `stop` goes; `shell`'s alias `ssh` goes; `provision` → `apply`;
   `validate` → `validate machine` (g2buy); `image validate` → `validate image` (g2buy)
-- [ ] wsm (11): `new` → `create`; `add` → `file adopt`; `run` → `exec`; `sections` → `section list`;
+- [x] wsm (11): `new` → `create`; `add` → `file adopt`; `run` → `exec`; `sections` → `section list`;
   `section` → `section show`; `id` → `show` (its id), `id create` (`--new`); `repo id` → `repo
   show`; `mcp sync` → `mcp apply`; `lease holder` → `lease show`; `wait` → `event wait`; `validate`
   → `validate space` (g2buy)
