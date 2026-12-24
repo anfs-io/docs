@@ -3,9 +3,10 @@ type: item
 id: anfs-3ba3w
 title: "The git hooks run nowhere: core.hooksPath names core's runner at sources/core, gone since anfs-mku3m"
 kind: bug
-state: draft
+state: done
 unit: toolkit-api
 created: 2026-12-24
+closed: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T08:29:15+08:00"}
 ---
 
@@ -38,6 +39,7 @@ The fix:
 
 ### 2026-12-24
 
+- state: draft → done (claude-code): fixed, merged, this Mac repaired
 - fixed and merged (fast-forward), not pushed (claude-code): kernel 99e8c4ec, anfs/anfs e1330f5.
   Tests: core source.bats, source-update.bats, repo.bats, agm work.bats, dsm hooks.bats,
   tests/ownership.bats, anfs/dev hooks.bats, all passing; anfs tool check agm and core: no new

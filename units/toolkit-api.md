@@ -179,5 +179,6 @@ Plans: `../items/anfs-tz42-rpc.md`, `02-socket`; then anfs-ui's client (plan 04,
 - [anfs-i1rk](../items/anfs-i1rk-anfs-ui-pagination-with-pagy.md) plan, done: anfs-ui: pagination with pagy
 - [anfs-skck](../items/anfs-skck-a-linear-style-ui-over-chorus-items-for.md) plan, done: A Linear-style ui over chorus items, for people who don't work in chat
 - [anfs-xhlj](../items/anfs-xhlj-anfs-ui-ux-review-critique-and-questions.md) plan, done: anfs-ui UX review: critique and questions for the person
+- [anfs-3ba3w](../items/anfs-3ba3w-the-git-hooks-run-nowhere-core-hookspath.md) bug, done: The git hooks run nowhere: core.hooksPath names core's runner at sources/core, gone since anfs-mku3m
 - [anfs-vez6n](../items/anfs-vez6n-a-performance-history-benchmarks-timed.md) plan, done: A performance history: benchmarks timed on fixtures, a release step, anfs tool bench
 <!-- /dsm:items -->
