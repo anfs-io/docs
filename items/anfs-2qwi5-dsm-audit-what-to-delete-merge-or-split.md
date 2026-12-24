@@ -56,3 +56,5 @@ to be 2.1. Then the whole file goes. Lean: about -2,300 lines in all, no depende
 ### 2026-12-24
 
 - The four bugs fixed (kernel, each with a test that failed before): an unquoted DSM_AGENT breaking front matter (8d8ca98b, anfs-wck8u), an item taking a notice's id (6026949d, anfs-gdn12), search's guessable /tmp names, now mktemp under dsm's cache (b3017c65, anfs-dtfmd), dsm counts missing needs: lists (e3887d72, anfs-dbsak; search.bats's schema line, 85baa1e3). Each its own bug item, done. The audit's deletions are left: the person picks those.
+
+**Decided:** (the person, 2026-12-25) question 3: the order approved (findings 1 to 5, the test stubs, then the deletions and merges). Question 4: `dsm format github` is deleted, with its test and FORMAT.md 6.1. Question 5: the index is the only reader; the files path (`DSM_INDEX=off`) goes, and tests check fixed expectations. Question 6 is open: Claude now recommends keeping `dsm index stats` renamed `dsm index show` (with `--json`), the one view of where a store's index is, whether it is current, its size and rows. Questions 1 and 2 (partitia) wait on the cnfs decisions.
