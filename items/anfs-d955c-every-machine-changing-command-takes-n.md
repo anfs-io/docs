@@ -24,3 +24,44 @@ remove -n` include ppm's plan.
    fails a test package without it.
 
 ## Log
+
+- 2026-12-24: kernel c491d6ca, 943be35d (merged). **The mark:** `cli_cmd ... --changes` (cli.sh;
+  `__changes` names them). **The rule:** `anfs tool check`'s `dry-run` row (`_tc_dry_run`,
+  self-contained, to move with the check to `anfs tool validate`, anfs-g2buy): a `--changes`
+  command with no `-n, --dry-run` fails; one named as a change (install, remove, upgrade, up,
+  down, apply, prune, implode...) declared neither `--changes` nor `--grant read` warns. In
+  AGENTS.md ("Every change to the machine is shown and reversible") and the anfs-tool skill; the
+  template's install and remove (`--records`) have it. Tests: tool.bats (a package without -n
+  fails), and a bats test per new -n that it changes nothing and lists the plan.
+- **-n added** (the plan; without -y the plan before the question): pmm remove (its machines'
+  stop, tart VMs or reservations, directories; the project networks that go), psm remove, wsm
+  remove, stm install (each tool's install -n), every tool's config set and unset, iso rm, prune
+  and catalog rm, anfs ui start/stop/restart; ppm implode -n and anfs implode -n on main's old
+  implode (then the person's scope change: the implode branches replace it; left in, nothing more
+  spent there, so no tool's own implode -n).
+- Marked `--changes`, with -n already: ppm install/upgrade/remove/prune, anfs upgrade/setup,
+  wsm install/repo install/skill install/mcp sync/migrate, psm prune, pcm remove/upgrade, pmm
+  image import/pull, fleet join/leave, tsm join/set/serve apply, agm sync; extensions 6633173:
+  opm create/rotate/remove/link, vsm init/vault create/vault add/secret add/item add/item move,
+  ventoy plugin sync.
+- **Left: marked, no -n yet (the rule's fails, each bigger than a line):**
+  - anfs: source add/remove/set/update/install; organization add/remove/set/migrate (anfs, ppm,
+    stm have no home/.local/bin: tool check does not reach them until "tool check via ppm")
+  - ppm: file add/claim/reset/protect/unprotect
+  - psm: install, sync, update, agent remove, implode
+  - wsm: implode, skill remove
+  - pcm: install, up, build, down, bind, unbind, snapshot create/remove, reset, machine resize,
+    implode
+  - pmm: run, up, down, provision, reset, snapshot create/remove, image build/remove/prune,
+    network create/install/remove, install, implode
+  - iso: pull, catalog add, catalog update
+  - agm: up, down, session new/stop, work new/add/remove/merge
+  - extensions: ventoy disk prepare/disk prune/copy/remove; remotefs add/remove/mount/umount;
+    git-account add/remove; ssh-key add; ovm sync/update/space apply/link/unlink; pim apply
+  - not marked: cim (never run here), pikvm (a remote device), bitwarden (a session), gem-local,
+    and the record tools (dsm, dvm, hrm, vrm, rsm, cxm: they write sources, not the machine).
+- Failing on main before this, unchanged: system.bats "anfs setup: the last step", config.bats
+  "anfs config list ... ANFS_WORK", tool.bats "kinds", registry.bats 41-43, ppm move.bats 3,
+  psm skills "the CLI is the skills program" and scope "ls inside an organisation", pmm
+  network.bats "a host that is not set up", pcm packages.bats "validate: a missing allowed mount
+  under the service's own volumes", tsm.bats "the toolkit API may run tsm".
