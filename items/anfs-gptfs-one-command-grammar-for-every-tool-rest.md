@@ -5,9 +5,9 @@ title: "One command grammar for every tool: REST methods, standard actions, alik
 kind: plan
 state: ready
 unit: toolkit-api
-needs: person
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T10:52:28+08:00"}
+needs: person
 ---
 
 # One command grammar for every tool: REST methods, standard actions, alike in CLI, RPC, ui and bus
@@ -514,7 +514,7 @@ after every tool's job: cli.sh refuses `--alias` and `--grant read` at load, and
 defaults to the package's first kind's noun. Still to write in core then: the grammar row's
 event check (an emitted type's verb in the past tense) and Q13's fixture run of each `-n`.
 
-**Needs the person:** cnfs partitia's anfs engine (`partitia/anfs`, read-only to agents) against
+Asked (answered below): cnfs partitia's anfs engine (`partitia/anfs`, read-only to agents) against
 the SDK of this release, checked in a scratch copy: 74 runs, 1 failure. To change, a cnfs write:
 `partitia-anfs.gemspec` `~> 0.51.0.dev` → `~> 0.52.0.dev`; `Gemfile.lock`'s anfs-sdk
 `0.51.0.dev.7` → `0.52.0.dev.1` (`bundle update anfs-sdk`); `test/.../errors_test.rb:60`'s
@@ -522,3 +522,7 @@ the SDK of this release, checked in a scratch copy: 74 runs, 1 failure. To chang
 show, state and wsm.list, new, show: none renamed by core; the dsm and wsm jobs rename them
 (dsm.new.item → dsm.item.create, dsm.state → dsm.item.update, ...), each a hand-back like this
 one. Rec: yes, the three changes as listed.
+
+The partitia hand-back is done under the person's go on the timing work (2026-12-24): partitia b28b4a2 (the pin `~> 0.52.0.dev`, the SDK path) and 6803559; the engine's 75 runs pass, so the version test at errors_test.rb:60 already reads 0.52.
+
+**Needs the person:** (from the paging work) the items lists in both uis stay read whole and page with pagy, because their facet counts, groups, Board and derived sorts need every item, which `dsm list` cannot give: a) give dsm derived sorts and a facet-counts query so the uis page in dsm, or b) keep it as it is. Recommended: b, paging in dsm saves nothing at about 900 items.
