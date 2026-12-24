@@ -152,6 +152,7 @@ and runtime vendor them, so the check skips that copy): a change in anfs-io/even
 
 ### 2026-12-24
 
+- question 5 (item 13, with 14) evaluated against herdr-core 0.1.23: anfs-t1eky (herdr is the session host under agm, harness packages' agm adapters do the rest; its questions are the person's)
 - found when the git hooks ran again (anfs-3ba3w; claude-code): kernel main has 312 layering hits
   in 69 files beyond .layering-allow (`tests/layering.sh`: telemetry 133, claude 44, pim 42, pi
   27, herdr 23, solana 8, opencode 7, ventoy 5, 1password 5, elixir 4); core's layering.bats 8
