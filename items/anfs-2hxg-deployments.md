@@ -3,10 +3,11 @@ type: item
 id: anfs-2hxg
 title: "Deployments over OpenTofu"
 kind: plan
-state: ready
+state: dropped
 unit: deploy
 aka: [deploy/03]
 created: 2026-10-13
+closed: 2026-12-24
 ---
 
 # Plan 03 — Deployments over OpenTofu
@@ -91,3 +92,9 @@ variable "vars"   { type = map(string) }
 - [ ] `anfs implode` leaves no pdm state; it does not destroy deployments (it says which are up)
 
 Dropped by the person (2026-12-24, the triage of the ready items): pdm superseded by pim (anfs-w6lbp; its Q8 proposes dropping these).
+
+## Log
+
+### 2026-12-24
+
+- state: ready → dropped (claude-code)
