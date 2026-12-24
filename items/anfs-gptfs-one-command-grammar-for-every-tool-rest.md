@@ -444,6 +444,48 @@ The jobs, with what each adds to its renames:
 
 ### 2026-12-24
 
+- wsm's job landed: kernel b4732bdf, sdk fccfc7e, extensions, events; partitia and runtime hand-back below
+  wsm: CLI_NOUN=space (`wsm space list|show|install|remove|create|cd|path|exec|move`, typed
+  `wsm ls`, `wsm create`, `wsm exec` ...); `new` → `create`; `run` → `exec`; `sections` →
+  `section list`; `add` → `file adopt` (-n); `id` → `wsm show` (its `id`), `id --new` → `id create`;
+  `repo id` → `repo show` (`--new` still writes); `mcp sync` → `mcp apply`. No --alias or --grant
+  read left; repo push, repo move, file adopt, skill remove, implode and core's anfs_move_cli take
+  -n and declare --changes. Its nouns are state kinds in package.yml (repos, space-files, space-ids,
+  space-skills, space-mcp, policies, space-events); `ssh` joined lib/anfs/verbs (wsm repo ssh, anfs
+  source ssh). `anfs tool validate`: grammar ok, kinds ok, dry-run ok, detail ok. Not in this job:
+  `validate` → `validate space` (g2buy's; the validate row still warns); `lease holder`, `wait`
+  are agm's now (no such wsm commands); wsm's plan shape (Q11-Q13).
+
+  Callers: the ui (wsm.space.show, Coordinators' Tools::Wsm::Space::ListResult, the spaces kind's
+  `space list`, its keys-table rows by the full names), agents' dashboard tiles (wsm.space.list),
+  agm's and dsm's messages, the shell's wsm cd and claude's start hook and bosun (`wsm exec`), the
+  ui toolkit's examples and its rpc tests (and dsm's REST forms they still lacked), events
+  REGISTRY.md and SPEC.md, docs. SDK regenerated and vendored into ui (and its ui-kit) and fleet-ui.
+
+  Tests: wsm's 18 suites; core sections, rpc-declared, link, move, verbs; tool.bats; agm agm and
+  coordinator; dsm commands; claude guard, mcp, hook (hook.bats "wsm.anfs beats WSM_ANFS" fails on
+  main too); ownership, layering, calls; SDK 85 runs and RuboCop (fake_test.rb:54 line length is
+  main's); ui 396 runs, the 16 host failures main has; plugins agm, dsm, fleet, pcm, pmm; fleet-ui
+  24; bosun's suite skips (no bundle with its test gems). Headless check on a trial ui (127.0.0.1:
+  19294, fixtures): Spaces list, two space pages and a skill page at 1440x900 and 390x844, light
+  and dark, no page errors; a filter 4 → 2 rows.
+
+  Partitia hand-back (cnfs, not edited here), file: old → new:
+  - partitia/anfs/app/models/partitia/anfs/space.rb:38 `anfs(:list, "wsm.list") { |client| client.wsm.list(**filters) }`
+    → `anfs(:list, "wsm.space.list") { |client| client.wsm.space.list(**filters) }`
+  - space.rb:44 `anfs(:show, "wsm.show", space: name) { |client| client.wsm.show(space: name) }`
+    → `anfs(:show, "wsm.space.show", space: name) { |client| client.wsm.space.show(space: name) }`
+  - space.rb:58-59 `write(:create, "wsm.new", space: name)` / `client.wsm.new(space: name, answers: ...)`
+    → `write(:create, "wsm.space.create", space: name)` / `client.wsm.space.create(space: name, answers: ...)` (same keywords)
+  - space.rb:6, 8, 10, 23, 55 comments: wsm.list, wsm.show, wsm.new, wsm sections → wsm.space.list,
+    wsm.space.show, wsm.space.create, wsm section list
+  - lib/partitia/anfs/test_helper.rb:13, 15 and test/models/space_test.rb (16-113): the method
+    strings "wsm.list", "wsm.show", "wsm.new" → "wsm.space.list", "wsm.space.show", "wsm.space.create"
+  - typed results, where named: Tools::Wsm::ListResult → Tools::Wsm::Space::ListResult,
+    Tools::Wsm::ShowResult → Tools::Wsm::Space::ShowResult
+
+  Runtime (1e99h's repo, not edited here): runtime/go/internal/space/space.go:376
+  `"no id: (wsm id --new)"` → `"no id: (wsm id create)"`.
 - dsm's job landed: the item the implied noun, dsm update <id> field=value (typed set), create (typed new), list --unblocked
   - kernel 7b638c8f, e4684c23 (the SDK re-vendored after the merge); sdk 3a03977; extensions a238104.
   - The item is dsm's implied noun (CLI_NOUN=item; `dsm list` is dsm.item.list). `dsm update <id>
