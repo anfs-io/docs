@@ -7,7 +7,6 @@ state: draft
 unit: wsm-spaces
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T12:43:30+08:00"}
-needs: person
 after: [anfs-98gdy, anfs-gptfs]
 ---
 
@@ -26,6 +25,8 @@ The design:
 
 Links: anfs-98gdy (the blocks, the `telemetry:` block), anfs-xakrh (errors, telemetry and alerts: the first case), anfs-gptfs (`prune` and the action output), anfs-lgdqk (sweep).
 
-**Needs the person:**
+Asked (answered below):
 
 1. The words: "provision" and "deprovision" become glossary terms (the developers' and the consumers': what a space's blocks do on install and remove), or we say "install" and "remove" a space and need no new word? Recommended: no new word; install and remove a space, since the commands are wsm's install and remove and "provision" would be a second word for the same act (to settle in the glossary grilling, anfs-wro23).
+
+**Decided:** (the person, 2026-12-25, anfs-wro23 Q27) no new word: install and remove a space; its blocks' packages apply and remove their parts.
