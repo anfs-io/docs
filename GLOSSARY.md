@@ -229,6 +229,14 @@ Anything that acts on the bus by its public conventions alone, anfsd's own dispa
 
 One agent execution that dispatch started, with a record under anfsd's state and `run.*` events.
 
+### lease
+
+The mechanism by which an agent session holds a role in a space: a claim in
+`$ANFS_STATE_HOME/leases/<space id>/<role>.json`, renewed while its holder lives, so two never act
+as one role at once. `wsm lease` and `wsm wait` are its commands for now.
+
+- Decided: anfs-wro23
+
 ### lifecycle hook
 
 A point of an agent session (`start`, `idle`, `waiting`, `before-edit`, `stop`) and the actions
