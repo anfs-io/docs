@@ -3,10 +3,11 @@ type: item
 id: anfs-zbtf
 title: "Push: exploration"
 kind: plan
-state: ready
+state: done
 unit: machines
 aka: [machines/05]
 created: 2026-12-14
+closed: 2026-12-24
 objective: "Where pushing images lives, and to which kinds of repository, for pmm and pcm"
 v1_status: "decided"
 ---
@@ -52,3 +53,9 @@ All six of `anfs-zbtf-push.findings.md`'s decisions, as recommended:
 5. **The anfs media types** (`application/vnd.anfs.pmm.*`) are written into core AGENTS.md.
 6. **Order:** `pmm image push|pull` after cloud-init (a pulled image needs keys at first boot);
    `pcm push|pull` and a local `registry:2` service any time.
+
+## Log
+
+### 2026-12-24
+
+- state: ready → done (claude-code)
