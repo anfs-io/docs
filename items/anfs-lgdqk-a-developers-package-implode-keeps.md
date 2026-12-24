@@ -174,3 +174,5 @@ item's first version.
 6. The first version is `anfs sweep` (report, `--clean`, `--restore`) with its asides under XDG
    state, plus `anfs sweep --uninstall` for the package's own way out. Snapshot and diagnostics
    wait for a real case. Claude recommends yes.
+
+**Decided:** (the person, 2026-12-25) questions 1 to 4 as recommended: plain bash, separate from anfs/tool; plain implode keeps the door formula and anfs-core, `--all` takes them all; `anfs sweep --clean` leaves anfs-core and the door while a kept record exists; the package lives in anfs/extensions. Question 5: not anfs/lifeboat; "developer or dev" (the person). Question 6 explained, open.
