@@ -155,7 +155,7 @@ A `.sh` step runs as root in the guest. `ANFS_IMAGE_FILES` is where `files/` was
 other `ANFS_IMAGE_*` variables say what is being built (`NAME`, `ARCH`, `DISTRO`, `USER`).
 
 ```
-$ pmm image validate web
+$ pmm validate image web
 local/web ok
 1 image(s): 0 error(s), 0 warning(s)
 
@@ -298,7 +298,7 @@ nothing can run is refused, never skipped:
 ```
 $ pmm image new site --from debian-13
 $ touch "$(pmm image path site)/provision/60-play.yml"
-$ pmm image validate site
+$ pmm validate image site
 local/site
   error    provision/60-play.yml: nothing provides .yml steps: install the package that does
 $ rm "$(pmm image path site)/provision/60-play.yml"
@@ -390,7 +390,7 @@ where your `local` resources and provisioners are. Keep what you want in a sourc
 
 ## What to try that this walk does not
 
-- `pmm image validate` on an image in the old shape (a `scripts/` directory, top-level
+- `pmm validate image` on an image in the old shape (a `scripts/` directory, top-level
   `memory:`, an inline ISO URL): each is refused with what replaces it.
 - `pmm image new my-debian --copy debian-13`, change a `vars:` value, build: a root of your own.
 - `pmm image export -c web`: the build as one compressed qcow2.

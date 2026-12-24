@@ -320,7 +320,7 @@ More places to look:
 
 - **A space is `partial` or `invalid`:** `wsm ls <space> --json` lists each file and link with its state. `wsm install -n` says what install would do; `-f` moves what is in the way aside.
 - **A package will not install:** `ppm install -n <package>` lists what would be linked, kept or in the way; `ppm deps <package>` its dependency tree.
-- **A container resource is refused:** `pcm validate <service>`; for machines, `pmm validate` and `pmm image validate`.
+- **A container resource is refused:** `pcm validate container <service>`; for machines, `pmm validate machine` and `pmm validate image`.
 - **A dispatch rule does not fire:** `agm rules` (status and reason with `--json`), then `agm match` with the event to see why. `anfs bus reload` rereads the rules.
 - **Skills missing for an agent:** `psm ls` (`ok`, `partial`, `missing`), then `psm sync`.
 - **Listeners between tools:** `anfs callback list` (anfs/dev) shows who listens to which tool's events, `ok` or `stale`.
@@ -475,7 +475,7 @@ One line per command. Options are on each command's `--help`.
 | `pcm shell <service>` | A login shell in its container |
 | `pcm snapshot <service> [name]` | Save the service and its data; no name lists them |
 | `pcm reset <service> [snapshot]` | Recreate it from a snapshot or its resource |
-| `pcm validate [service...]` | Check services against pcm's conventions |
+| `pcm validate container [service...]`, `pcm validate installed` | Check services against pcm's conventions; what this host has for them |
 | `pcm path`, `pcm cd` | A container resource's directory |
 | `pcm machine resize` | The podman machine (macOS) |
 | `pcm machine supported` | Whether containers can run here: 0, or 69 on a Mac without hardware virtualization (a VM) |
@@ -500,7 +500,7 @@ One line per command. Options are on each command's `--help`.
 | `pmm network <list\|create\|show\|path\|install\|remove>` | Networks machines are on |
 | `pmm iso ...` | Install ISOs (as `anfs iso`) |
 | `pmm install <machine-spec>...` | Create and start machines a source defines |
-| `pmm validate`, `pmm path`, `pmm cd` | Resources |
+| `pmm validate machine\|image\|network`, `pmm path`, `pmm cd` | Resources |
 | `pmm implode` | Stop every machine, delete everything pmm created |
 
 ### psm
