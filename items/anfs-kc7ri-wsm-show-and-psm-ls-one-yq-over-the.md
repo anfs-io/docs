@@ -27,3 +27,5 @@ packages.
 
 - 2026-12-23: wsm show anfs 5.28 s / 270 yq → 1.98 s / 30; psm ls 10.58 s / 612 → 1.95 s / 12;
   wsm ls and wsm repo ls unchanged (12 yq, no skill lookups). Text and --json output identical.
+
+Closed done by the coordinator (2026-12-24, triage of the ready items): one yq over package.yml: Done: kernel ded0f810.
