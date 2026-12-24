@@ -24,6 +24,14 @@ internals, plans and decisions.
 - Old names: builder
 - Decided: anfs-6uzof, anfs-jtecu
 
+### the person
+
+The human a space's agents work for and answer to: the one who approves, merges and pushes. The
+consumers' pages say you.
+
+- Avoid: the user, the human
+- Decided: anfs-wro23
+
 ### core
 
 The layer anfs/kernel holds: the tools, their libraries and the contracts the layer above adapts
