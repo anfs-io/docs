@@ -7,6 +7,7 @@ state: draft
 unit: ui
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T11:20:55+08:00"}
+after: [anfs-ts6zw]
 ---
 
 # fleet-ui breaks on the regenerated SDK: views index typed results as hashes
