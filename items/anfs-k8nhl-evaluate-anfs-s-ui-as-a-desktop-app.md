@@ -124,3 +124,5 @@ anfs-ch4yp was, then on the Mac's installed app and the phone.
 ### 2026-12-24
 
 - state: draft → ready (claude-code)
+
+(4)–(6) kept in view by the person (2026-12-25): nothing waits on them; (6), the Help page, is being built with (2) anyway.
