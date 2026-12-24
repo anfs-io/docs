@@ -152,6 +152,35 @@ and runtime vendor them, so the check skips that copy): a change in anfs-io/even
 
 ### 2026-12-24
 
+- item 5 done (kernel 845fe695, extensions 9df947a): the actor is each harness package's meta.actor, read through ppm; events.sh names no harness; its 4 .layering-allow lines go
+  - The declaration is `meta.actor`, a sibling of `meta.agent` and not a key inside it. `meta.agent`
+    maps skills-CLI ids to display names, and skill.sh reads its keys as ids, so an `actor_env` key
+    there would become an agent id. The shape is `{env: <the variable the harness sets>, session:
+    <its session id's variable>}`, with an optional `session_end: true` (use the id's last 8) and an
+    optional `kind:` (the default is the package's name). Declared: claude `{env: CLAUDECODE,
+    session: CLAUDE_CODE_SESSION_ID}`, giving `claude:<first 8>` as before (checked on this machine
+    and by claude's hook.bats). opencode `{env: OPENCODE, session: OPENCODE_SESSION_ID, session_end:
+    true}`: its ids are `ses_` followed by the time. pi `{env: PI_CODING_AGENT, session:
+    PI_SESSION_ID, session_end: true}`: its ids are UUIDv7. hermes and antigravity declare nothing,
+    because no variable they set for the commands they run was found.
+  - Core's `lib/anfs/actors.sh` reads `ppm list --all --meta actor --json` into
+    `$ANFS_STATE_HOME/actors/declared`. It reads it again when ppm installs, upgrades or removes a
+    package, when a declaring package.yml or a checkout's packages/ changes, or when the library is
+    newer than the cache. With no source checkout it never runs ppm. events.sh sources it on its
+    first detection, and the order stays ANFS_ACTOR, then the declarations, then AI_AGENT, then
+    shell:$USER. events.bats tests fake harnesses (acme-agent, widget-agent with kind and
+    session_end, a bad declaration, cache reuse, a changed declaration read again). agm's
+    interaction.bats and claude's helper seed the cache, the helper from the package's own
+    declaration.
+  - anfsd's Go detects no harness from the environment. It stamps `ANFS_ACTOR=<the run's declared
+    harness>:<run id's last 8>` (supervise.go, commands.go), `anfsd` for its own work and
+    `agent:<role>` for residents. The inbox answerer is ANFS_ACTOR, else shell:$USER. Nothing there
+    for anfs-t1eky beyond its per-harness adapters.
+  - Left: agm's interaction.sh still reads `CLAUDE_CODE_SESSION_ID` for its `session` field (item 6
+    and agm's allow lines). It could read the declaration's session variable instead. Failing
+    before and after (not this work's): events.bats 4 and "every scope"; claude hook.bats 19-22;
+    opencode and pi tests 1-2. events.bats's `--cursor` "10:02 then 10:01" failed twice in about 8
+    runs on the branch, passed in 5 on main and alone; it is time-bound.
 - question 5 (item 13, with 14) evaluated against herdr-core 0.1.23: anfs-t1eky (herdr is the session host under agm, harness packages' agm adapters do the rest; its questions are the person's)
 - found when the git hooks ran again (anfs-3ba3w; claude-code): kernel main has 312 layering hits
   in 69 files beyond .layering-allow (`tests/layering.sh`: telemetry 133, claude 44, pim 42, pi
