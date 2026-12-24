@@ -4,7 +4,6 @@ id: anfs-w6ker
 title: "Every item gets a one-word alias, said by voice and taken wherever an id is"
 kind: plan
 state: draft
-needs: person
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T17:49:03+08:00"}
 ---
@@ -15,7 +14,7 @@ The person (2026-12-24): every item gets an alias, one word (Docker names its co
 
 Today: `aka:` (146 items) holds the names an item is also found by, its old paths (`agents/06b2`); nothing short or sayable.
 
-**Needs the person:**
+Asked (answered below):
 
 1. A field of its own, `alias:` in the front matter, given by dsm when the item is made: one word from a list dsm ships (common words, at most two syllables, easy to say and to hear, no homophones of another, nothing offensive), never reused, unique among the organisation's stores so a spoken name finds one item: yes?
 2. Every existing item gets one now, in one commit per store: yes?
@@ -27,3 +26,5 @@ Today: `aka:` (146 items) holds the names an item is also found by, its old path
 **Decided:** (the person, 2026-12-24) the word is "alias", not "nickname".
 
 **Decided:** (the person, 2026-12-24) Q1, changed: an alias is unique only among the active items (draft and ready, not done or dropped), and is reused once its item is closed; it is not unique for ever, nor across stores.
+
+**Decided:** (the person, 2026-12-24) yes to all but Q5, as recommended: every active item gets an alias now (Q2); it is taken wherever an id is, an alias matching no active item showing the most recently closed one with its id (Q3); asks are addressed `<alias> Q<n>` (Q4); "alias" in the consumers' glossary, never a command's other name (Q6). Q5, changed: no `old_names:`; `aka:` is ported to `alias:` and that is the one field: an item's aliases are its names, the generated sayable word among them and the old paths kept, each unique among the active items.
