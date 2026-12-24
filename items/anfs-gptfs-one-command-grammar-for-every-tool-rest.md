@@ -291,7 +291,7 @@ The tools, in the order their users meet them (kernel, then extensions):
   `history` → `output list`; `check` → `validate output` (g2buy)
 - [x] vrm (3): `head` → `part update <release> <part> head=<commit>`; `perf` → `perf list`; `bump`
   goes (anfs-0iq1y)
-- [ ] iso (4): `pull`'s alias `get` goes; `catalog add` → `catalog create`; `catalog update` →
+- [x] iso (4): `pull`'s alias `get` goes; `catalog add` → `catalog create`; `catalog update` →
   `catalog pull`; `src list|path|cd` → `source list|path|cd`
 - [ ] tsm (4): `set` → `apply`; `show` → `render`; `info` → `show`; `prereqs` → `validate installed
   (rows), a help topic`
