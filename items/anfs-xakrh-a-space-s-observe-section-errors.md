@@ -1,0 +1,25 @@
+---
+type: item
+id: anfs-xakrh
+title: "A space's observe: section: errors, telemetry and alerts for its services, wired by their owners"
+kind: plan
+state: draft
+unit: wsm-spaces
+created: 2026-12-24
+generated: {by: claude-code, at: "2026-12-24T11:41:47+08:00"}
+needs: person
+---
+
+# A space's observe: section: errors, telemetry and alerts for its services, wired by their owners
+
+**Decided:** (the person, 2026-12-25) the use case, to design: a developer stands up a service in a space (LGAT's Rails app, in development) and wants its errors and slowness to reach them or the coordinator. Today that is three places by hand: GlitchTip (a project, a DSN, an alert webhook), Grafana (an alert rule, a contact point) and anfsd's rules, and the events land in the machine's scope, not the space's.
+
+The proposal: the space declares it once, an `observe:` section of space.yml (owned by the packages that run the services, through wsm's sections contract, anfs-g2buy question 7), e.g. the service, errors, telemetry, alerts (p95 over 1 s for 10 min), who is told. Each owner wires its part when the space is installed or run (`wsm run`): glitchtip's package makes the project, hands the app its DSN and binds the alert webhook to anfsd tagged with the space; the telemetry package provisions the alert rule and contact point labelled with the space; the app gets its DSN and OTLP endpoint as settings. anfsd's receiver puts a doorbell event in the space's scope from the tag, and the space's dispatch and notify rules decide who hears. All shown in the plan, undone on remove, checked by `wsm validate space`.
+
+**Needs the person:**
+
+1. The anfs bus is the platform's (infrastructure, the development workflow, agents and the person), not the app's: an app's domain events (a student's message judged by an AI) stay in the app's own machinery; what crosses is its operational signals, through GlitchTip and Grafana, or a declared door if a domain signal must wake an agent in development: yes?
+2. The section is `observe:` (a new term: the developers' glossary, with the domain-modeling skill): yes, or another word?
+3. Its owners are the glitchtip and telemetry packages (each declaring its keys in the sections contract), not wsm: yes?
+4. A doorbell event's scope is the space named by its tag (the machine's only when untagged): yes?
+5. First case: LGAT's dev app, once the services principle and the declared webhook sources land: yes?
