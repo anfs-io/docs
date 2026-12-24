@@ -96,7 +96,6 @@ project networks); cloud-init; agents driving machines; `space.yml` `containers:
 - [anfs-7dsj](../items/anfs-7dsj-macos-machines-don-t-grow-apfs-after.md) bug, ready: macOS machines don't grow APFS after disk: grows the tart disk
 - [anfs-qcky](../items/anfs-qcky-cloud-init.md) plan, ready: cloud-init
 - [anfs-rztt](../items/anfs-rztt-pmm-shell-with-quoted-words-hint-at-pmm.md) idea, ready: pmm shell -- with quoted words: hint at pmm exec
-- [anfs-zf0q](../items/anfs-zf0q-pmm-snapshot-list-doesn-t-see-a-project.md) bug, ready: pmm snapshot list doesn't see a project tart machine's snapshots
 - [anfs-e1qgw](../items/anfs-e1qgw-the-fleet-in-the-organisation-s-sources.md) plan, ready: The fleet in the organisation's sources: .anfs by default, nodes a kind, private sources
 - [anfs-ewjz8](../items/anfs-ewjz8-fleet-upgrades-a-release-on-the-bus.md) plan, ready: Fleet upgrades: a release on the bus, staggered across nodes, each node's state in the fleet ui
 - [anfs-49dn](../items/anfs-49dn-pcm-projects-what-07-left.md) idea, draft: pcm projects: what 07 left
@@ -132,6 +131,7 @@ project networks); cloud-init; agents driving machines; `space.yml` `containers:
 - [anfs-rqum](../items/anfs-rqum-anfs-dev-anfs-hooks-read-the-sources-via.md) task, done: anfs-dev anfs-hooks: read the sources via anfs src list --json, not the .list files
 - [anfs-t01n](../items/anfs-t01n-stack-git-onboard-publish-set-the-user.md) task, done: stack/git onboard publish: set the user entry's url in user.yml, not awk on user.list
 - [anfs-xe2c](../items/anfs-xe2c-sources-as-yaml-every-source-cloned-only.md) plan, done: Sources as YAML: every source cloned, only the active ones installed
+- [anfs-zf0q](../items/anfs-zf0q-pmm-snapshot-list-doesn-t-see-a-project.md) bug, done: pmm snapshot list doesn't see a project tart machine's snapshots
 - [anfs-0hby](../items/anfs-0hby-pmm-extra-disks-per-machine-for-ceph-and.md) task, done: pmm: extra disks per machine (for Ceph and ZFS in the Proxmox lab)
 - [anfs-6do3](../items/anfs-6do3-pmm-an-iso-image-whose-installer-reads.md) task, done: pmm: an ISO image whose installer reads an answer file (Proxmox's auto-install)
 - [anfs-mh3b](../items/anfs-mh3b-pmm-nested-virtualization-as-a-machine.md) task, done: pmm: nested virtualization as a machine setting (QEMU -cpu host, kvm nested)
