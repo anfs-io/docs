@@ -7,7 +7,6 @@ state: draft
 unit: agents
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T02:36:24+08:00"}
-needs: person
 ---
 
 # The coordinator fixes bug reports: its tools, its instructions, the bug-fix skill's brief
@@ -108,3 +107,8 @@ Not woken: `wsm event ls --type report.created` in the space (none: the report w
   (claude-code, 2026-12-24): anfs-6o1zb's item in `report.created` (kernel c70167c8) and the
   sink's commit in the kernel (anfs-zf3vi); the machine's value pointing at the anfs docs store is
   anfs-6o1zb's question, in Before.
+
+**Decided:** (the person, 2026-12-25) the proof through `anfs bug` and `ANFS_REPORT_TO` is
+skipped: `anfs bug` is being retired into `agm message` (anfs-iwpr3, anfs-tu6kr), and the bug-fix
+skill is proven when a report arrives as a message instead. The runbook above is kept for that
+proof, its first step rewritten then.
