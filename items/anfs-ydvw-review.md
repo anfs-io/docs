@@ -3,10 +3,11 @@ type: item
 id: anfs-ydvw
 title: "review pmm"
 kind: plan
-state: ready
+state: done
 unit: machines
 aka: [machines/02]
 created: 2026-12-13
+closed: 2026-12-24
 objective: "Re-evaluate pmm's place in anfs now that it is a general tool, not the test boxes' engine — what it is for, a machine file in a format a dev/ops person already knows, test-only assumptions moved out of images and pmm, and ppm vm/ppm container retired for pmm.yml and compose.yml"
 v1_status: "decided 2026-12-13 with the person; plans 03-07 to write"
 ---
@@ -160,3 +161,9 @@ Plans, in order: `03-compose-format` (2, 3, 8), `04-cloud-init` (2, 4), `05-agen
 (Renumbered 2026-12-14, after the resources review: see `../units/machines.md`, "Plans".)
 
 Closed done by the coordinator (2026-12-24, triage of the ready items): Decided 2026-12-13; its plans written and built or filed (qcky, zbtf, 6733).
+
+## Log
+
+### 2026-12-24
+
+- state: ready → done (claude-code)
