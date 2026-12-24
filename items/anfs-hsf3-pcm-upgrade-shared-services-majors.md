@@ -3,9 +3,10 @@ type: item
 id: anfs-hsf3
 title: "pcm upgrade: shared services' majors, checked against dependents' ranges, with the data migration"
 kind: plan
-state: ready
+state: done
 unit: pcm
 created: 2026-12-17
+closed: 2026-12-24
 repos: [core, stack]
 generated: {by: claude-code, at: "2026-12-17T16:51:58+08:00"}
 needs: 
@@ -114,6 +115,10 @@ upgrade (stopped and started again by it); the registry API where podman cannot 
 entry. Nothing has touched `~/.local/share/pcm/volumes/postgres` yet.
 
 ## Log
+
+### 2026-12-24
+
+- state: ready → done (claude-code)
 
 ### 2026-12-17
 
