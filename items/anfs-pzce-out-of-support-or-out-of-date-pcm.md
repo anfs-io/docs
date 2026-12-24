@@ -37,3 +37,9 @@ Slices: (1) pcm: the endoflife lookup in `pcm outdated` (a `support` column, `--
 cache, validate's warning, authentik and postgres mapped; (2) authentik bumped to a supported line
 with the 2026.11 Base URL setting (anfs-g0fl's recommendation 2); (3) ppm and pmm rows; (4) `anfs
 outdated`, the ui and the digest.
+
+## Log
+
+### 2026-12-24
+
+- Slice 1 built (kernel a566920d, extensions 4aeb37b): pcm outdated asks endoflife.date ($PCM_EOL_API/<product>.json; container.yml lifecycle.product, a map of tag variables for several, else the name of a resource with one) once per product a run: SUPPORT (supported, ended, unknown; empty: no such product; columns.yml gets SUPPORT), product/cycle/eol in --json, a note for an ended line. It writes $PCM_STATE_HOME/outdated.json (each product's cycles and each service's rows, dated, merged over the last). validate container's support rule reads only that: out of support from the cycles and today's date, out of date while the pin is the one checked, a result older than PCM_OUTDATED_MAX_AGE (14 days); warnings only, none for lifecycle.hold, not for --staged/--at. postgres (postgresql) and authentik (authentik) mapped. Tests: upgrade.bats 29/29 (8 new; endoflife.date served by helper.bash's curl, never the network). Not checked live (no network in this work): that endoflife.date has authentik; the first live pcm outdated says (an empty SUPPORT: no such product, then its own policy, the latest two minors). Slices 2-4 open.
