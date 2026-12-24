@@ -37,6 +37,7 @@ When this is done:
 
 ### 2026-12-24
 
+- Done as decided (extensions 3d1ed51): rpi-imager's profile file is rpi-image.yml: the code, the example, AGENTS.md, docs/utils.md. Nothing reads image.yml; list, show, write and verify refuse a profile that still has one (exit 1, next: mv <dir>/image.yml <dir>/rpi-image.yml). tests/rpi-imager.bats (the package's first): pass. Its .ownership-allow line goes (extensions has none of rpi-imager's now); tests/ownership.sh 0. The person's own: `mv ~/.config/rpi-imager/roc/image.yml ~/.config/rpi-imager/roc/rpi-image.yml`, then `ppm install --reinstall rpi-imager` (the example's link still points at the old name: ppm check says missing src). Merged ff-only, not pushed.
 - rsm's facts.sh reads the stacks' version bumps from stm git history ls --json (anfs-0iq1y, kernel a73fc66d): its .ownership-allow line for stm:stacks is gone.
 - Made by anfs-860hm step 1 (the check, kernel 0e5c9235, extensions 56bf855): the smaller keepers'
   debts.
