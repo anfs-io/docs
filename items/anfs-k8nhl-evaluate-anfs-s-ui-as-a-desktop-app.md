@@ -101,6 +101,11 @@ a native shell's notifications with an ad-hoc signature are *unsure*.
 6. The ui's Help says how to install it on each computer and phone: Safari's Add to Dock on the Mac (macOS 14+),
    Chrome's Install app on the Mac and Debian, Add to Home Screen on the iPhone over the
    tailnet's HTTPS? Recommendation: yes, with step 2(a).
+7. Push's key pair, the person's (a secret: no agent makes or reads it): the steps are core's
+   docs, `guides/dashboard-app.md` ("Push notifications"); then `anfs notify show` says `Web
+   push: ready`, Notify me here in the Mac's installed app and on the iPhone, and the anfsd rules
+   (`on: message.sent` and `on: approval.requested`, `notify: person`) in the space.yml of each
+   space that should push.
 
 **Follow-ups proposed** (not filed):
 
@@ -126,3 +131,28 @@ anfs-ch4yp was, then on the Mac's installed app and the phone.
 - state: draft → ready (claude-code)
 
 (4)–(6) kept in view by the person (2026-12-25): nothing waits on them; (6), the Help page, is being built with (2) anyway.
+
+- Built (2)(a), (b), the reload and (c), and (6) (claude-code). Commits: sdk 8f21a99 (the
+  toolkit: the badge, reload and push controllers, `pwa.js`, `sw.js`, the offline page, the boot
+  id the page updates send); kernel 053b17ed (`anfs notify`: a group, `send` its default, `show`,
+  `subscription list|create|remove`, RFC 8291/8292 with openssl only, the key pair from the
+  environment else `ANFS_SECRETS_CMD get NAME`, the subscriptions in
+  `$ANFS_STATE_HOME/notify/subscriptions/`, endpoints only at the push services'
+  hosts) and 1741ef3b (the ui: the badge from the rail's Work count, `public/offline.html`, the
+  manifest's shortcuts, Notifications in Observe with Notify me here, the Help guide
+  `guides/dashboard-app.md`). There was no "new version, reload" notice: the signal is the ui
+  process's boot id, sent on each page-updates connect; a page drawn by another process reloads
+  when no field holds unsent input and no dialog is open, else the next Turbo visit is a whole
+  load.
+- Checked: the ui's tests (396 runs, the 3 or 4 failures that fail on main too), dsm's and
+  agm's plugins, ui-kit's (node 71, Ruby the same 4 as main), RuboCop; webpush.bats 9/9 (a fake
+  push service and a fake secrets command), notify.bats, rpc-declared.bats (its one failure fails
+  on main too); ownership, layering, calls exit 0; `anfs tool validate` no new fail. Headless
+  Chrome for Testing, `--app=`, a trial ui on 9393: 17/17 (standalone, the badge set to the count
+  on load and each visit, the worker active, only `?v=` assets and the offline page kept, the
+  reload held while the search field had input and done once it emptied, else on the next visit,
+  the offline page with `anfs ui start` and back once the ui answers, Notifications at 1440 and
+  390, light and dark, no page errors).
+- Open: the key pair (step 7); anfsd passes no `--link` yet, so a push opens `/` (runtime);
+  fleet-ui not vendored again; a push through a real browser and push service not tried (the
+  person's); the glossary's "notification" not widened.
