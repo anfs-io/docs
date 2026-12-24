@@ -6,6 +6,7 @@ kind: plan
 state: draft
 unit: firstmate-foundation
 needs: person
+tags: [deferred, ecosystem]
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T13:13:14+08:00"}
 ---
