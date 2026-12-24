@@ -237,3 +237,5 @@ one by one, each deleting its `.ownership-allow` lines.
 
 - The evaluation and the prototype check (kernel `3f98a7ae`, runtime `f504cda`, extensions
   `4107bfe`): the research. No code changed.
+
+**Decided:** (the person, 2026-12-25) Q1 confirmed: the rule as drafted, in kernel AGENTS.md and the anfs-tool skill, with the check in the same release (done). Q2: no new word; "a kind's tool", as the kinds register says.
