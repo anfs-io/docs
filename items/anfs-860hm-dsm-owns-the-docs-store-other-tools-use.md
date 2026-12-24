@@ -239,3 +239,5 @@ one by one, each deleting its `.ownership-allow` lines.
   `4107bfe`): the research. No code changed.
 
 **Decided:** (the person, 2026-12-25) Q1 confirmed: the rule as drafted, in kernel AGENTS.md and the anfs-tool skill, with the check in the same release (done). Q2: no new word; "a kind's tool", as the kinds register says.
+
+**Decided:** (the person, 2026-12-25) Q3 confirmed as a principle: prose (an item's description, Spec, body) is edited by hand; fields (state, needs, aka, the Log) only through dsm's commands; other tools write neither. The command names follow the REST grammar (anfs-gptfs), e.g. `dsm state` and `dsm log` become the item's update and its log's create: the rule stands, the names move. Q4: no stopgap: `anfs bug` writes no item and calls no dsm command now; its item-writing half (anfs-6o1zb) and the store half of anfs-zf3vi's sink go; the item is made by the end state only, `agm message`'s callback (anfs-l0jgc, anfs-iwpr3), and until it lands a report makes no item.
