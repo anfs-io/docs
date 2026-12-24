@@ -3,9 +3,10 @@ type: item
 id: anfs-939eo
 title: "dsm index: awk over every path hits ARG_MAX past ~8k files (links, tasks, needs lost)"
 kind: bug
-state: ready
+state: done
 unit: dsm
 created: 2026-12-19
+closed: 2026-12-24
 generated: {by: claude-code, at: "2026-12-19T23:19:34+08:00"}
 ---
 
@@ -33,6 +34,7 @@ substitution).
 
 ### 2026-12-24
 
+- state: ready → done (claude-code)
 - kernel@09dd2f27: `_ref_scan` reads its awk through a file descriptor and returns its status;
   the index's links script exits on it (`.exit 1`: the build fails, the index kept, "the
   references could not be read"), and `dsm validate`'s xref lint fails the same way (it read
