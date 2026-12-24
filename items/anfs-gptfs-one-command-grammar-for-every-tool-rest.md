@@ -526,3 +526,5 @@ one. Rec: yes, the three changes as listed.
 The partitia hand-back is done under the person's go on the timing work (2026-12-24): partitia b28b4a2 (the pin `~> 0.52.0.dev`, the SDK path) and 6803559; the engine's 75 runs pass, so the version test at errors_test.rb:60 already reads 0.52.
 
 **Needs the person:** (from the paging work) the items lists in both uis stay read whole and page with pagy, because their facet counts, groups, Board and derived sorts need every item, which `dsm list` cannot give: a) give dsm derived sorts and a facet-counts query so the uis page in dsm, or b) keep it as it is. Recommended: b, paging in dsm saves nothing at about 900 items.
+
+Found by the cim group (2026-12-24): two cim tests fail on main since the core release, "help is in sections" and "site use … config set" (likely the config group and help changes); for cim's job in the extensions jobs.
