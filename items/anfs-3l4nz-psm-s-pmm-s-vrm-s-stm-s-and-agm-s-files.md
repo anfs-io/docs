@@ -61,11 +61,11 @@ When this is done:
     sources/list, agm guard/hooks/agm, fleet, tests/ownership.bats: 389 ok, 0 failed. `anfs tool
     check`: no new fail. `anfs --version` and `wsm validate`/`policy ls` timed: no slower but
     `wsm validate <space>` (+30-55 ms: the one agm call).
-- **Needs the person:** rsm's facts.sh `git log -p -- '*package.yml' '*stack.yml'` (the versions a
+- Asked (answered below): rsm's facts.sh `git log -p -- '*package.yml' '*stack.yml'` (the versions a
   window's commits changed) is git history, which stm (and ppm) do not keep and have no command
   for. Recommend: a false positive: the scanner leaves out a manifest named only as a git pathspec
   (the same line holds anfs-y7xwg's ppm:packages, so settled for both together).
-- **Needs the person:** rpi-imager's `image.yml` is its own profile file, not pmm's image manifest
+- Asked (answered below): rpi-imager's `image.yml` is its own profile file, not pmm's image manifest
   (a false positive of the name). Recommend: rename it `profile.yml` in rpi-imager (the example
   and the docs), and `mv ~/.config/rpi-imager/roc/image.yml ~/.config/rpi-imager/roc/profile.yml`
   by hand; then the line goes.
