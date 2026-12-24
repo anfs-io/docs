@@ -3,10 +3,11 @@ type: item
 id: anfs-t8hc
 title: "Trying a job in a box: `anfs work install|shell|reset`"
 kind: plan
-state: ready
+state: dropped
 unit: dev-source
 aka: [dev-source/03]
 created: 2026-10-13
+closed: 2026-12-24
 ---
 
 > **Superseded 2026-10-19 by the `stacks` unit (`units/stacks.md`).** Kept for the record.
@@ -109,3 +110,9 @@ and the sentence that a `cmd_` function in `lib/ppm` becomes a command.
 - [ ] `grep -rn 'ppm container\|ppm vm\|ppm user'` in core, stack and `anfs-dev` finds nothing
 
 Dropped by the person (2026-12-24, the triage of the ready items): Superseded 2026-10-19 by the stacks unit; `anfs work` is `agm job`.
+
+## Log
+
+### 2026-12-24
+
+- state: ready → dropped (claude-code)
