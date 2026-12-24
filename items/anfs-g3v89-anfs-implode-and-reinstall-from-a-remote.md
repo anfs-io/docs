@@ -179,3 +179,5 @@ The person had not meant these branches to be merged yet ("I'm not sure we need 
 backed out of main (not pushed) and kept on the local branches `implode` in kernel (with
 anfs-ignk0's sweep.sh on top), extensions and rjayroach/anfs, rebased on today's main. Whether
 the feature is wanted is the person's.
+
+**Decided:** (the person, 2026-12-25) the implode work on the `implode` branches is merged, rebased onto main, minus `anfs implode --host` (dropped: a tool works on the machine it runs on; a fleet runs it over ssh, as Ansible would, so no remote form). Kept: the keep list (meta.implode, so a session over ssh keeps its way in), `-n`, the unsaved-work scan first, pcm's and pmm's data kept unless asked. `implode` is a standard action: each tool implements its own, `anfs implode` composes them. The merge waits for the REST grammar's standard switches for actions, so implode lands in them once. sweep.sh is decided separately (anfs-ignk0).
