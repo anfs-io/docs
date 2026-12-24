@@ -3,9 +3,10 @@ type: item
 id: anfs-avta
 title: "Evaluate: OpenBao (and alternatives) as anfs's machine-secrets store (incorporate)"
 kind: plan
-state: ready
+state: done
 unit: secrets
 created: 2026-12-17
+closed: 2026-12-24
 generated: {by: claude-code, at: "2026-12-17T20:48:44+08:00"}
 ---
 
@@ -163,3 +164,9 @@ state is in Postgres, anfs-8om8 point 6 revised), so S3 waits until tenants need
 Postgres's backup does (anfs-k85i).
 
 Closed done by the coordinator (2026-12-24, triage of the ready items): OpenBao as machine-secrets store: Answered 2026-12-17; slices filed (dnae done, 0pj3, z9ih, 2ee4, qnx7, j9te).
+
+## Log
+
+### 2026-12-24
+
+- state: ready → done (claude-code)
