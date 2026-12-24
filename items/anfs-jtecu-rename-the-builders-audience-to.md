@@ -3,9 +3,10 @@ type: item
 id: anfs-jtecu
 title: "Rename the builders audience to developers"
 kind: task
-state: draft
+state: done
 unit: docs-cleanup
 created: 2026-12-24
+closed: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T09:26:44+08:00"}
 ---
 
@@ -21,3 +22,9 @@ glossaries, the domain-modeling and dsm skills, AGENTS.md files, dsm's FORMAT.md
 items and units. Done and dropped items are history and keep the old word. Not the audience,
 and kept: a build verb, Docker's, Packer's and Kamal's builders, Rack::Builder, `anfs/builder` as
 a rejected name, the old image builder (pim).
+
+## Log
+
+### 2026-12-24
+
+- state: draft → done (claude-code): glossary term and carry-through: docs store, kernel 2dec2a33, extensions edd9fee, anfs/anfs d422829
