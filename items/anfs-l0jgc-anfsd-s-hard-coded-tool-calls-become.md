@@ -28,3 +28,5 @@ The shape: a package declares callbacks (`anfs callback list` already lists them
 1. A webhook source's payload mapping as a jq program in the service's package (anfsd runs jq on the body), rather than Go parsers per source: yes?
 2. The report sink becomes `agm message`'s callback once it lands, not a callback of `anfs bug` now: yes?
 3. Callbacks' declarations reach anfsd on the bus (ppm publishes them at install and remove), not by anfsd calling `anfs callback list`: yes?
+
+**Decided:** (the person, 2026-12-25) Q1–Q3 yes: a webhook source's payload mapping is a jq program in the service's package, anfsd runs jq on the body; the report sink question dropped (anfs bug and its sink deleted; a bug report is a kind of message); handlers' declarations (this item's callbacks are handlers, anfs-wro23 Q32) reach anfsd on the bus, ppm publishing them into the KV bucket (anfs-1e99h Q2) at install and remove. No telemetry command: the telemetry package provisions through its space.yml block (apply and remove, anfs-un9dt), no CLI of its own.
