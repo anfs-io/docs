@@ -157,3 +157,5 @@ pcm upgrade -y postgres --from ~/.local/share/pcm/volumes/postgres/pgdata-17.old
 ```
 
 The real cluster, 2026-12-17, at the person's go: `pcm upgrade -y postgres --from .../pgdata-17.old --from-tag 17-alpine` ran in 52 s (backup, hook, 18.7 healthy); glitchtip (65 MB) and twenty (15 MB) came across, each owned by its own role; `pcm up glitchtip` ran on it as role glitchtip. The backup and pgdata-17.old deleted at the person's word.
+
+Closed done by the coordinator (2026-12-24, triage of the ready items): shared services' majors: Built (kernel b68600c8 pcm 0.17.0, stack 1a83035), run on the real cluster 2026-12-17.
