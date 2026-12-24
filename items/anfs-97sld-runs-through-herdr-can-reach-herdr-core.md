@@ -15,3 +15,5 @@ after: [anfs-t1eky]
 From anfs-t1eky's question 4, deferred by the person (2026-12-25) until the plan is implemented: as built, agm's herdr session host passes `HC_*` into the program's environment, and herdr-core's socket can run commands outside a run's sandbox. Proposed: a run gets no `HC_*`, herdr-core's socket and state directories are among its secrets, and `hc` joins `Never`.
 
 Until this is settled, dispatched runs use the plain-process session host (anfs-t1eky question 5), not herdr's.
+
+Found 2026-12-25 (anfs-t1eky-herdr-plugins.research.md): the Herdr app's JS mods are unsandboxed and reload on save, so a run that can write `~/.config/herdr-app/` (mods, the control socket), `~/.config/herdr/` or herdr-core's templates gets code run as the person; add them to this item's list. Approvals are never carried in herdr labels or documents (anything running as the person can write them).
