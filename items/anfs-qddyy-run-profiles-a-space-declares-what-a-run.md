@@ -6,7 +6,6 @@ kind: plan
 state: draft
 unit: agents
 after: [anfs-t1eky]
-tags: [deferred]
 refs: [anfs-wro23, anfs-5biq8]
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T15:09:06+08:00"}
@@ -51,3 +50,5 @@ Steps (a sketch, sized when it starts):
 4. `agm rules` and `anfsd rules` show each rule's profile; `agm run show` the run's.
 
 After anfs-t1eky (runs on any harness: the run's command is declared there).
+
+Off deferred (the person, 2026-12-25): a headless session's permissions come from its run profile (the threads plan).
