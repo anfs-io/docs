@@ -283,7 +283,7 @@ The tools, in the order their users meet them (kernel, then extensions):
   → `work exec`; `interaction new` → `interaction create`
 - [x] cxm (4): `new` → `create`; `summary set` → `summary update`; `history` → `record list`;
   `validate` → `validate context` (g2buy)
-- [ ] hrm (7): `add` → `create`; `seats` → `seat list`; `seat` → `seat create`; `unseat` → `seat
+- [x] hrm (7): `add` → `create`; `seats` → `seat list`; `seat` → `seat create`; `unseat` → `seat
   remove`; `whoami` → `show` (no person: you); `resolve` → `show --identity`; `lint` → `validate`
   (g2buy)
 - [ ] dvm (1): `lint` → `validate` (g2buy)
