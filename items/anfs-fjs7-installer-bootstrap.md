@@ -3,10 +3,11 @@ type: item
 id: anfs-fjs7
 title: "Installer Bootstrap"
 kind: plan
-state: ready
+state: dropped
 unit: cross-platform
 aka: [cross-platform/01]
 created: 2026-10-10
+closed: 2026-12-24
 v1_status: "in_progress"
 ---
 
@@ -116,3 +117,9 @@ Run in VMs, snapshot before each case.
 - [ ] Brew prefix is never chmod/chgrp'd by the installer
 - [ ] Cases 1–9 pass; results recorded in `anfs-fjs7-installer-bootstrap.log.md`
 - [ ] README and header comment match the behavior
+
+## Log
+
+### 2026-12-24
+
+- state: ready → dropped (claude-code)
