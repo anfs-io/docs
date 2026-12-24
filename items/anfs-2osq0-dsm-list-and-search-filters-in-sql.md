@@ -95,3 +95,5 @@ show` does, its recursive CTE over `afters`) when no filter names a derived key.
 
 - state: draft → done (claude-code)
 - merged: kernel@abd5ab36 on main (not pushed). Suites: dsm search, index, records, commands, graph 56/56; core table, rpc, registry, events 182/187, the 5 failing on main too in the same harness (columns.yml, summaries, __schema, emit space, event ls order); ui plugin 128/128; ownership and layering 0; anfs tool validate packages/dsm no new fail (claude-code)
+
+**Decided:** (the person, 2026-12-25) all recommended: (1) `^` (NOT) is removed, its own change across kernel and extensions (cim's `--status=^enrolled` next step, obsidian, ventoy, about ten kernel packages' tests); (2) no globs, `--json | jq` instead; (3) the SDK's paged result type goes with the SDK rebuild (anfs-ts6zw); (4) working out what blocks what for the page's rows only (5 s to under 1 s at 20k), a task; (5) the cursor keeps `--after`; dsm's `after:` field filter is `--after-item`; `event ls` moves its `--after <id>` onto the cursor.
