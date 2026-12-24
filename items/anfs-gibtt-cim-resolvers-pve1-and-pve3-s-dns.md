@@ -27,3 +27,5 @@ Found on node2 (2026-12-18): after the stopped `storage-telemetry` snapshot rest
   supersede is there. Unproven that resolved-enter was the cause; the supersede holds either way.
   Tests: resolvers, 5/5, in cim's Linux bench with an Ansible venv. (claude-code)
 - node2 proves it: `cim host apply`, reboot pve1-3, then `cim host plan` = no changes.
+
+Closed done by the coordinator (2026-12-24, triage of the ready items): Done: extensions a5e47b8 (zz-cim-resolvers), node2 proof logged.
