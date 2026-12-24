@@ -319,7 +319,7 @@ wsm config ls                              # a tool's settings and where each co
 More places to look:
 
 - **A space is `partial` or `invalid`:** `wsm ls <space> --json` lists each file and link with its state. `wsm install -n` says what install would do; `-f` moves what is in the way aside.
-- **A package will not install:** `ppm install -n <package>` lists what would be linked, kept or in the way; `ppm deps <package>` its dependency tree.
+- **A package will not install:** `ppm install -n <package>` lists what would be linked, kept or in the way; `ppm dependency list <package>` its dependency tree.
 - **A container resource is refused:** `pcm validate container <service>`; for machines, `pmm validate machine` and `pmm validate image`.
 - **A dispatch rule does not fire:** `agm rules` (status and reason with `--json`), then `agm match` with the event to see why. `anfs bus reload` rereads the rules.
 - **Skills missing for an agent:** `psm ls` (`ok`, `partial`, `missing`), then `psm sync`.
@@ -449,7 +449,7 @@ One line per command. Options are on each command's `--help`.
 | --- | --- |
 | `ppm list [--installed] [filter]` | Packages available, and the installed version |
 | `ppm show <package>` | Layers, dependencies, what is installed |
-| `ppm deps <package>...` | A package's dependency tree |
+| `ppm dependency list <package>...` | A package's dependency tree |
 | `ppm install [-n] [-f] [-r] <package>...` | Install packages and their dependencies |
 | `ppm remove <package>...` | Remove packages and the software ppm installed for them |
 | `ppm path <package>` | Print a package's directory |

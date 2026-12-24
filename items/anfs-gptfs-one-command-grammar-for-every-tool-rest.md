@@ -613,3 +613,24 @@ anfsd's call follows in runtime. b) `notify` a state kind as it is (noun notify)
 
 **Needs the person:** `anfs source ssh` (a source's remote from https to ssh) ends in no verb.
 a) `anfs source update [<source>...] --ssh`. b) a verb `ssh` added to the verbs file. Rec: a.
+
+ppm's job (claude-code), merged: kernel 5e68a676, sdk 9204710, extensions 4b4164d.
+- `CLI_NOUN=package`: `package list|show|install|upgrade|remove|prune|path|cd|move|implode`, typed
+  as before (`ppm list`), the methods `ppm.package.*`; `ppm deps` is `ppm dependency list`,
+  `ppm file add` `file adopt`, `file reset` `file release` (the plan heading and the `--commit`
+  message say the new verbs). No `--alias`, no `--grant read`. ppm's other nouns are state kinds
+  in its package.yml (software, categories, files, dependencies). `anfs_move_cli` names move
+  under the tool's implied noun and declares `--changes` (wsm's move gets it with wsm's noun).
+  The ui-kit's Packages kind lists with `ppm.package.list` and acts with
+  `ppm.package.install|remove`; core's dashboard tiles read `ppm.package.list`; the ui's, fleet-ui's
+  (its ui-kit too) vendored copies at sdk 9204710; git's install calls `ppm file adopt`.
+- Tests: all 35 ppm files; core registry (41–43, 77, 78: also on main), rpc-declared, resolve (31:
+  also on main), upgrade, system (6: also on main), move; tool; wsm move; git onboard; ownership,
+  layering, calls ok; the SDK's 85; the ui's 396 (the known three, telemetry's flake), fleet-ui's 24,
+  the agm, dsm, fleet, pcm and pmm plugins'; a trial ui on 9473 through Playwright's headless shell:
+  Packages (Admin's and an organisation's), Home, two sizes, light and dark, no console errors.
+  Partitia calls no `ppm.*` method: no hand-back. The runtime's tests carry their own fixtures
+  (`ppm.list` in rpc_test.go, testfake): untouched, nothing calls ppm by the old names at run time.
+- Not moved to the plan shape: ppm's actions (ppm is in a triage agent's area today): renames only.
+- The live ui runs the source clone's code: `anfs ui restart` picks up the Packages kind's new
+  method (until then its Packages page reads `ppm.list`, which no longer exists).
