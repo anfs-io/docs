@@ -5,6 +5,7 @@ title: "Store upkeep as a chore: close what is done, propose drops, daily by def
 kind: plan
 state: draft
 needs: person
+tags: [deferred]
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T17:44:42+08:00"}
 ---
