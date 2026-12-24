@@ -123,3 +123,5 @@ machine (herdr-tui for it, herdr-core for agm); two systems of record if a space
 its hc backend leaving experimental, a release or tag scheme, tasks-axi's backends".
 
 **Sources**: the research's section 6 (read 2026-12-24).
+
+**Decided:** (the person, 2026-12-25) kept in view: deferred, tagged `ecosystem` (outside agent frameworks and AI tooling, evaluated for how they integrate with anfs or not: FirstMate, Paperclip and the like). Its recommendations wait.
