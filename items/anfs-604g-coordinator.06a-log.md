@@ -154,3 +154,5 @@ All through `anfs work run agents-06a <repo> -- ... </dev/null`.
 2. **Renewal cost on macOS:** about 30 ms of CPU per renewal, mostly perl's start for the fsync. **Recommendation: accept it** (one per 30 s per listening role). If it ever matters, a tiny `anfs-fsync` helper in Go (runtime ships binaries already) could replace perl.
 3. **The events schema's `$id` still names v1.0.0.** The schema did not change, so v1.1.0 vendors the same file. **Recommendation: leave it**, and bump `$id` only when the schema changes.
 4. **ppm's tests leave `ppm-messages.*` and `ppm-skip.*` files in TMPDIR** (seen in the job's `/tmp/anfs-work-501-3`). Not this job's code. **Recommendation: a small fix in ppm's helpers** (clean up in teardown).
+
+Closed done by the coordinator (2026-12-24, triage of the ready items): wsm lease/listen, hooks: Built (06a–06c); wsm lease/listen moved to `agm session` by 5biq8 (kernel 2515632b).
