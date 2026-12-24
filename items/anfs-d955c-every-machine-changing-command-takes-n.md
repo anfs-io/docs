@@ -65,3 +65,24 @@ remove -n` include ppm's plan.
   psm skills "the CLI is the skills program" and scope "ls inside an organisation", pmm
   network.bats "a host that is not set up", pcm packages.bats "validate: a missing allowed mount
   under the service's own volumes", tsm.bats "the toolkit API may run tsm".
+- 2026-12-24 (dry-run-2): **-n on the rest**, one commit per tool, each with a bats test that -n
+  changes nothing (fakes on PATH record the calls; HOME the same before and after) and lists the
+  plan; without -y at a terminal the plan comes before the question:
+  - kernel: psm bef28b56 (install, sync, update, agent remove; agent remove now asks, after its
+    plan); ppm 1ff9ea76 (file add, claim, reset, protect, unprotect); anfs c2dc5803 (source add,
+    remove, set, update, install; organization add, remove, set, migrate: rename.sh's dry run);
+    pcm f15e9dde (install, up, build, down, bind, unbind, snapshot create/remove, reset, machine
+    resize; lib/pcm/plan.sh); pmm 9cedee69 (run, up, down, provision, reset, snapshot
+    create/remove, image build/remove/prune, network create/install/remove, install;
+    lib/pmm/plan.sh); agm 2d73cb3c (up, down, session new/stop, work new/add/merge/remove: not
+    moot under anfs-1e99h, the plan stays whatever carries the wish).
+  - extensions: ssh-key 346bbd1, git-account 622eb07, remotefs b4647f4, pim 3aa47c4, ovm 8534b60
+    (and space remove, now marked), ventoy 16d74db.
+  - The rule's findings: before, 11 tools fail (pcm 11, pmm 15, psm 5, agm 8, wsm 2, ventoy 4,
+    remotefs 4, git-account 2, ssh-key 1, ovm 5, pim 1); after, agm and the six extensions ok;
+    pcm, pmm, psm fail on implode only, wsm on implode and skill remove. anfs and ppm (no
+    home/.local/bin) checked by their -h.
+  - **Left:** pcm, pmm, psm and wsm implode (the implode branches replace them); wsm skill remove
+    (wsm's space.yml format is being changed); iso pull, catalog add, catalog update (not in this
+    run). Failing on main as well, not this work's: pcm bind/box/project/run's up tests, pmm
+    network.bats 2, ventoy 2, agm upgrade.bats "a run that ends while waiting".
