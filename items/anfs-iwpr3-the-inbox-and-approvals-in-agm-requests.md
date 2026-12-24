@@ -36,3 +36,9 @@ glossary says only what is true now. Draft: "message: something sent to a space'
 to you that may ask for an answer: an approval to give, work nobody handled, a report, a note
 from another space. `agm message ls` lists them. Avoid: inbox, queue." The notification entry
 ("A message telling you of something") is then reworded so the word keeps one meaning.
+
+The docs (the person, 2026-12-25): "how a message travels" is a second flow in kernel
+`docs/architecture/communication.md`, beside "One flow, start to finish": "A message, start to
+finish" (a command asks, the message is logged and carried, the coordinator or the person reads
+it with `agm message ls`, answers it, the command that asked performs the step). Written when
+`agm message` lands, in the same change, since that page says only what is true now.
