@@ -3,7 +3,7 @@ type: item
 id: anfs-xakrh
 title: "A space's observe: section: errors, telemetry and alerts for its services, wired by their owners"
 kind: plan
-state: draft
+state: ready
 unit: wsm-spaces
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T11:41:47+08:00"}
@@ -26,3 +26,9 @@ Asked (answered below):
 **Decided:** (the person, 2026-12-25, through anfs-98gdy Q8) questions 2 and 3: no `observe:` term; a space's errors, telemetry and alerts are one `telemetry:` block, the telemetry package's, which wires GlitchTip too. Questions 1, 4 and 5 are open.
 
 **Decided:** (the person, 2026-12-25) Q1: yes, the bus carries the platform's events (infrastructure, the workflow, agents, the person), never an app's domain events. Q4: yes, a doorbell event's space is the one its alert is stamped with (`anfs_space`, anfs-l0jgc Q4); unstamped is refused. Q5: yes, LGAT's dev app is the first case, after anfs-1e99h and the declared webhook sources (anfs-l0jgc). No telemetry command: the glitchtip and telemetry packages provision through the block. All answered.
+
+## Log
+
+### 2026-12-24
+
+- state: draft → ready (claude-code)
