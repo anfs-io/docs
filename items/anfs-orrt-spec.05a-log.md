@@ -60,3 +60,5 @@ date: 2026-10-24
 4. Merge `agents-05a` into `main` (`--ff-only`) in the events repository and in docs, push both, and check the first CI run.
 5. `git tag v1.0.0 && git push origin v1.0.0` in events.
 6. Then plan step 4: tell cnfs the tag (the gem can start on the fixtures), and 05b vendors `schema/` and `examples/` into runtime and core.
+
+Closed done by the coordinator (2026-12-24, triage of the ready items): our CloudEvents 1.0 profile: Built: anfs-io/events, tagged to v0.51.0, kept current (8c71422).
