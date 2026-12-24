@@ -8,6 +8,7 @@ unit: machines
 after: [anfs-c1d9b]
 created: 2026-12-23
 generated: {by: claude-code, at: "2026-12-23T22:50:32+08:00"}
+needs: person
 ---
 
 # Fleet upgrades: a release on the bus, staggered across nodes, each node's state in the fleet ui
@@ -51,3 +52,5 @@ breaking change is what matters:
 ### 2026-12-23
 
 - state: draft → ready (claude-code)
+
+**Needs the person:** (raised 2026-12-25, kept in view by the person: "I need to be in a different headspace") the fleet's update policy: the person: "follow Tailscale". Tailscale has two kinds: the policy file, central and binding, and device settings, a tailnet default each device may change unless the admin locks it. Proposed: the fleet's update policy binding on every member (check, install, quiet hours, the breaking stand-down), a member's machine.yml update settings ignored and shown "set by the fleet", a host in no fleet keeps its own, an install by hand still allowed within the policy. A yes reverses anfs-x3638's "each host's settings are its own" for members.
