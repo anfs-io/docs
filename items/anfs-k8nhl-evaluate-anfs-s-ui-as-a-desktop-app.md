@@ -116,3 +116,5 @@ deb updater, if a shell is ever built".
 `navigator.setAppBadge(count)` from the rail's Waiting on you count on each Turbo render (clears
 at 0; does nothing where the API is absent), checked in headless Chrome with `--app=` as
 anfs-ch4yp was, then on the Mac's installed app and the phone.
+
+**Decided:** (the person, 2026-12-25) (1) yes: no Electron, no second runtime; the ui stays the Roda/Phlex app, in a browser or as the installed web app. (2) now: (a) the badge, (b) the offline page and manifest shortcuts, and also: when a new version of the ui is served, the page reloads itself, no "new version, reload" notice for the person to act on (at a quiet moment: no unsaved input, else at the next navigation). (c) push notifications for messages and approvals in this item, the CLI first (`anfs notify`'s web-push channel, its subscriptions) and its ui part together, not after anfs-02x3x. (3) push's outward call accepted (by taking (c)). Open: 4, 5, 6.
