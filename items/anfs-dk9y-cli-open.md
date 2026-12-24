@@ -3,10 +3,11 @@ type: item
 id: anfs-dk9y
 title: "The open commands"
 kind: plan
-state: ready
+state: done
 unit: machines
 aka: [machines/04]
 created: 2026-12-14
+closed: 2026-12-24
 objective: "Decide the five commands where pcm and pmm do not obviously share a meaning"
 v1_status: "decided 2026-12-15 with the person; built in the pmm plans (units/machines.md)"
 ---
@@ -38,3 +39,9 @@ From `03-cli-parity`'s review with the person (2026-12-14). Each needs a decisio
 - `network`: pmm only (networks: `units/catalog.md`, decided 2026-12-15).
 
 Closed done by the coordinator (2026-12-24, triage of the ready items): Built on main: pmm logs, pcm bind/unbind (bind.sh), pcm init, pmm init.
+
+## Log
+
+### 2026-12-24
+
+- state: ready → done (claude-code)
