@@ -222,16 +222,20 @@ Who acted, `<kind>[:<name>]` on every event: `claude:2e9431a0`, `shell:rob`, `an
 ### scope
 
 The second token of an event's subject (`anfs.<scope>.…`): a space's id, or `host` for this
-machine's events.
+host's events.
 
 ### spool
 
 The JSONL files an event log is kept in, under `~/.local/state/anfs/events/<scope>/`: the way in
 and the permanent record.
 
-### tenant
+### bus participant
 
 Anything that acts on the bus by its public conventions alone, anfsd's own dispatcher included.
+
+- Avoid: tenant (a tenant is a product's customer)
+- Old names: tenant
+- Decided: anfs-wro23
 
 ### run
 
