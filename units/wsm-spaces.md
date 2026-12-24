@@ -243,6 +243,7 @@ None left: the draft's four were answered on 2026-10-21 (decisions 13–17).
 - [anfs-g85i](../items/anfs-g85i-review.md) plan, ready: Review of space management (2026-12-14)
 - [anfs-u4xd4](../items/anfs-u4xd4-wsm-move-a-repository-between-spaces-its.md) task, ready: wsm: move a repository between spaces, its clone and local work with it (no wsm repo move)
 - [anfs-7lsa5](../items/anfs-7lsa5-wsm-on-entering-a-space-completes-it-on.md) plan, ready: wsm on entering a space completes it: on_enter auto, ask or off, a setting that cascades
+- [anfs-98gdy](../items/anfs-98gdy-space-yml-by-tool-the-space-s-own-keys.md) plan, ready: space.yml by tool: the space's own keys at the top, then one block per package that reads it
 - [anfs-18cb](../items/anfs-18cb-forms-for-the-person-s-config-files.md) plan, draft: Forms for the person's config files: space.yml first, from a schema that validates and asks
 - [anfs-jj5e3](../items/anfs-jj5e3-cnfs-s-space-yml-files-are-still-two.md) task, draft: cnfs runs wsm migrate: its space.yml files are two YAML documents and the old shape
 - [anfs-pvkbg](../items/anfs-pvkbg-extension-keys-x-tool-which-anfs-files.md) idea, draft: space.yml's top-level keys are resources, each read by one tool (not x-<tool>, not tool names)
@@ -251,7 +252,7 @@ None left: the draft's four were answered on 2026-10-21 (decisions 13–17).
 - [anfs-hsgz6](../items/anfs-hsgz6-wsm-move-the-structure-is-the-meaning.md) idea, draft: wsm move: the structure is the meaning, ids are plumbing (forwarding, repair after a hand mv)
 - [anfs-veglg](../items/anfs-veglg-the-anfs-space-organised-into.md) plan, draft: The anfs space organised into departments: technical and marketing, each with its own skills
 - [anfs-0ty9d](../items/anfs-0ty9d-review-where-skills-belong-in-an.md) idea, draft: Review where skills belong in an organisation's spaces: the root space or a subspace
-- [anfs-98gdy](../items/anfs-98gdy-space-yml-by-tool-the-space-s-own-keys.md) plan, draft: space.yml by tool: the space's own keys at the top, then one block per package that reads it
+- [anfs-un9dt](../items/anfs-un9dt-a-space-provisions-what-its-blocks.md) plan, draft: A space provisions what its blocks declare: owners apply and remove, record who asked, prune orphans
 - [anfs-xakrh](../items/anfs-xakrh-a-space-s-observe-section-errors.md) plan, draft: A space's observe: section: errors, telemetry and alerts for its services, wired by their owners
 - [anfs-lkuz](../items/anfs-lkuz-spaces.md) plan, done: Spaces by `space.yml`, path ids, no tracker, one root
 - [anfs-g662](../items/anfs-g662-repo-lib.md) plan, done: `lib/anfs/repo.sh`: one clone at one path, for `anfs src` and `wsm repo`
