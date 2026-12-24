@@ -114,10 +114,10 @@ and 04. 01 only writes the log and reads it, in the format 02 ships as is.
 - [anfs-eunu](../items/anfs-eunu-podman.md) plan, done: `podman events` into the bus
 - [anfs-ghqz](../items/anfs-ghqz-ui.md) plan, done: anfs-ui on the bus
 - [anfs-5nld](../items/anfs-5nld-are-os-notifications-worth-it.md) idea, done: Are OS notifications worth it?
-- [anfs-5yyp](../items/anfs-5yyp-anfs-agents-show-prints-yq-default.md) bug, done: anfs agents show prints yq 'default output is now auto' warnings
-- [anfs-83wb](../items/anfs-83wb-bare-anfs-inbox-prints-nothing-and-exits.md) bug, done: bare 'anfs inbox' prints nothing and exits 0
 - [anfs-g47v](../items/anfs-g47v-safe.md) plan, done: safe to turn on dispatch
 - [anfs-08pp](../items/anfs-08pp-global.md) plan, done: the coordinator's hooks in the user's Claude settings
+- [anfs-83wb](../items/anfs-83wb-bare-anfs-inbox-prints-nothing-and-exits.md) bug, done: bare 'anfs inbox' prints nothing and exits 0
+- [anfs-5yyp](../items/anfs-5yyp-anfs-agents-show-prints-yq-default.md) bug, done: anfs agents show prints yq 'default output is now auto' warnings
 - [anfs-dxxz](../items/anfs-dxxz-every-run-s-outcome-is-handled-and-the.md) plan, done: Every run's outcome is handled, and the person is not the bottleneck
 - [anfs-b1fp](../items/anfs-b1fp-the-ui-explains-itself-status-help.md) plan, done: The ui explains itself: status help, package descriptions, packages grouped by source
 - [anfs-ig07](../items/anfs-ig07-the-claude-code-adapter-moves-to-stack.md) plan, done: The Claude Code adapter moves to stack/claude

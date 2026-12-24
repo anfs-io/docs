@@ -167,6 +167,7 @@ Plans: `../items/anfs-tz42-rpc.md`, `02-socket`; then anfs-ui's client (plan 04,
 - [anfs-5hcvl](../items/anfs-5hcvl-sdk-and-api-gaps-from-partitia-anfs-not.md) task, draft: SDK and API gaps from partitia-anfs: not-found, typed writes, actor, speed, exec env, gem server
 - [anfs-j9lhn](../items/anfs-j9lhn-cnfs-s-tool-sources-local-lib-anfs-which.md) bug, draft: cnfs's tool sources ~/.local/lib/anfs, which core no longer installs: cnfs does not run
 - [anfs-dwzba](../items/anfs-dwzba-a-write-through-rpc-says-who-the-ui-s.md) task, draft: A write through RPC says who: the ui's viewer in each call, and in approval.given's actor
+- [anfs-qf7y4](../items/anfs-qf7y4-each-tool-keeps-its-own-sqlite-index-of.md) idea, draft: Each tool keeps its own SQLite index of its records, as dsm does, if a command gets slow
 - [anfs-l9ep](../items/anfs-l9ep-ui-in-core.md) plan, done: ui-in-core — log
 - [anfs-tz42](../items/anfs-tz42-rpc.md) plan, done: `anfs rpc`: the toolkit's API as a filter
 - [anfs-smnb](../items/anfs-smnb-socket.md) plan, done: The socket: `anfs rpc` reachable from containers, and pcm's grant

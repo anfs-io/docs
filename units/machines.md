@@ -116,13 +116,13 @@ project networks); cloud-init; agents driving machines; `space.yml` `containers:
 - [anfs-6zwvq](../items/anfs-6zwvq-pmm-network-install-refuses-a-project-s.md) bug, draft: pmm network install refuses a project's own network: a dns change needs a machine started
 - [anfs-kwfi](../items/anfs-kwfi-machine-files.md) plan, done: machine files
 - [anfs-sx8k](../items/anfs-sx8k-cli-parity.md) plan, done: pcm and pmm: the commands they share
-- [anfs-6p3i](../items/anfs-6p3i-pmm-anfs-provisioner-sources-host-writes.md) bug, done: pmm anfs provisioner (sources: host) writes user.list as a file; a source's anfs layer shipping…
 - [anfs-fys2](../items/anfs-fys2-is-is-is.md) task, done: `profile:` is `size:`, `pmm run --profile` is `--size`, `machines/profiles.yml` is…
 - [anfs-w4lb](../items/anfs-w4lb-wsm-5-fails-on-main.md) bug, done: wsm `skills.bats` 5 fails on main
 - [anfs-yk9k](../items/anfs-yk9k-partly-done.md) idea, done: Partly done
 - [anfs-1il8](../items/anfs-1il8-lookup.md) plan, done: One lookup library
 - [anfs-ghi1](../items/anfs-ghi1-machine-file.md) plan, done: The machine file in Compose's terms; pcm's project files
 - [anfs-arsm](../items/anfs-arsm-commands.md) plan, done: The commands, and space.yml's stanzas
+- [anfs-6p3i](../items/anfs-6p3i-pmm-anfs-provisioner-sources-host-writes.md) bug, done: pmm anfs provisioner (sources: host) writes user.list as a file; a source's anfs layer shipping…
 - [anfs-6733](../items/anfs-6733-pmm-image-push-pull-share-a-build.md) plan, done: pmm image push/pull: share a build between hosts over the tailnet
 - [anfs-bc22](../items/anfs-bc22-a-from-image-ignores-build-disk.md) bug, done: a from: image ignores build.disk
 - [anfs-i7hy](../items/anfs-i7hy-pmm-volumes-guest-user-can-t-write-a-9p.md) bug, done: pmm volumes: guest user can't write a 9p share (uid mismatch)
