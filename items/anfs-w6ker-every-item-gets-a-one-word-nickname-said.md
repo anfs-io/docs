@@ -3,9 +3,10 @@ type: item
 id: anfs-w6ker
 title: "Every item gets a one-word alias, said by voice and taken wherever an id is"
 kind: plan
-state: ready
+state: done
 alias: [cabbage]
 created: 2026-12-24
+closed: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T17:49:03+08:00"}
 ---
 
@@ -34,6 +35,7 @@ Asked (answered below):
 
 ### 2026-12-24
 
+- state: ready → done (claude-code): merged: kernel cbd6dd36, sdk 6668870, extensions 7bcb67d, docs 6c44858
 - Built and merged: every active item has an alias (489), aka: is alias: (format 2.6)
   kernel cbd6dd36 (merged to main): alias: in dsm (format 2.6), lib/dsm/words (1168 words), create gives
   one, resolution (closed: the most recently closed, its id said), list's ALIAS column, --json alias and
