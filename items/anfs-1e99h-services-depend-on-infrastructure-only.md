@@ -5,6 +5,7 @@ title: "Services depend on infrastructure only: agm and anfsd talk over the bus,
 kind: plan
 state: ready
 unit: agents
+after: [anfs-gptfs]
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T11:41:45+08:00"}
 ---
