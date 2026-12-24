@@ -122,3 +122,5 @@ Didn't fit, kept, for the person:
   `anfsd inbox answer|ask` as their transport (answer.json written exclusively, then SIGUSR1), so
   retiring the command needs its replacement first (anfs-1e99h's bus, or agm writing answer.json).
 - Needs: anfsd rebuilt and restarted (runtime 7966982); the ui restarted (the vendored SDK, its BY).
+
+**Decided:** (the person, 2026-12-25) Q1 (keep `anfsd inbox` as plumbing): no, "we are not going backwards". `anfsd inbox` goes; its removal waits on anfs-1e99h (the bus delivers answers), which blocks it.
