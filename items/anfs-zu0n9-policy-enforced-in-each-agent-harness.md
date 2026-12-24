@@ -1,7 +1,7 @@
 ---
 type: item
 id: anfs-zu0n9
-title: "Policy enforced in each agent harness: anfsd applies the merged policy per harness"
+title: "Policy enforced in each harness: anfsd applies the merged policy per harness"
 kind: plan
 state: draft
 unit: agents
@@ -10,7 +10,7 @@ created: 2026-12-22
 generated: {by: claude-code, at: "2026-12-22T18:44:45+08:00"}
 ---
 
-# Policy enforced in each agent harness: anfsd applies the merged policy per harness
+# Policy enforced in each harness: anfsd applies the merged policy per harness
 
 Split from anfs-m1y4f (the person, 2026-12-22): the kernel side (the file, its schema, the merge
 of four layers, `anfs policy show|check`, the tests, the kernel default) is anfs-m1y4f; enforcing

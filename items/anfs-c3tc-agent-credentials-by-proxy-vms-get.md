@@ -26,7 +26,7 @@ allowlist by default.
 **Step 1, an evaluation before any design** (the research):
 - How devvm does it exactly: where the proxy runs, how the guest is pointed at it (env, CA
   certificate for TLS interception, or the clients' own base-URL settings), what a placeholder is.
-- What each agent harness in stack allows: Claude Code (`ANTHROPIC_BASE_URL`, `apiKeyHelper`; a
+- What each harness in stack allows: Claude Code (`ANTHROPIC_BASE_URL`, `apiKeyHelper`; a
   subscription login, not an API key, is the hard case), OpenCode, Pi, Antigravity, Hermes; git
   over https vs ssh (an ssh agent forwarded is the simpler half), gh.
 - Where it lives in anfs: pmm (per machine, on the host side of user-mode networking), pcm's edge

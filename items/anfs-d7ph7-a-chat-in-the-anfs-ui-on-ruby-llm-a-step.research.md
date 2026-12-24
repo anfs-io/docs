@@ -5,7 +5,7 @@ description: "A ui chat on ruby_llm 2.2 is a good fit as a plain-Ruby, toolkit-s
 generated: {by: claude-code, at: "2026-12-19T13:07:18+08:00"}
 ---
 
-# Research: A chat in the anfs ui on ruby_llm: a step toward parity with a terminal agent harness
+# Research: A chat in the anfs ui on ruby_llm: a step toward parity with a harness in a terminal
 
 For [anfs-d7ph7](anfs-d7ph7-a-chat-in-the-anfs-ui-on-ruby-llm-a-step.md).
 Written 2026-12-19. An evaluation: no code changed, nothing installed or run. Versions are

@@ -14,8 +14,8 @@ generated: {by: claude-code, at: "2026-12-16T02:36:56+08:00"}
 ## Spec
 
 **Evaluated 2026-12-16** at the person's request (an agent read swamp-club.com, its manual and its
-source at git.swamp-club.com/swamp-club/swamp @ 4de172d; ran nothing). Swamp: a Deno CLI that a
-coding agent drives to turn chores into typed behaviors, YAML workflows with approval gates, and
+source at git.swamp-club.com/swamp-club/swamp @ 4de172d; ran nothing). Swamp: a Deno CLI that an
+agent drives to turn chores into typed behaviors, YAML workflows with approval gates, and
 versioned run data, across hosts (`serve`/`worker`); ops automation, not project management. Source
 AGPLv3 plus an extension exception; the binary is commercial; **every command needs a
 swamp-club.com account** (24 h grace when their service fails); no outside contributions.

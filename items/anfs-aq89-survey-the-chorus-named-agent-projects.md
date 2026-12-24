@@ -108,7 +108,7 @@ single-person by design.
    to avoid the PATH collision; c) still seek a chorus-compound brand. **Rec: a**: the vocabulary
    is unclaimed, the bare word is not; revisit b only when anfs is published for others.
 2. **Positioning**: a) "a self-hosted backplane for one person's machines and agents: local-first,
-   a bus with a record, the backlog in git, spend guards", not "a harness for coding agents";
+   a bus with a record, the backlog in git, spend guards", not "a harness for agents";
    b) lead with the harness. **Rec: a.**
 3. **Claude Code interop**: a) S1/S2 read `claude agents --json` (`waitingFor`) for Claude
    sessions and follow its rules (agent messages never approve; exit-2 gates), our hooks for the

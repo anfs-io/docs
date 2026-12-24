@@ -177,7 +177,7 @@ agm work rm fix-pcm-logs                  # once merged: worktrees, merged branc
 
 `agm work rm` refuses a dirty worktree or a branch with commits not in main.
 
-**Dispatched runs.** A space's `space.yml` can say which event starts which agent (`agents:`, `dispatch:`). anfsd then starts the agent CLI in a job of its own and supervises it:
+**Dispatched runs.** A space's `space.yml` can say which event starts which agent (`agents:`, `dispatch:`). anfsd then starts the agent in its harness, in a job of its own and supervises it:
 
 ```bash
 agm rules                                 # RULE STATUS SPACE ON AS HARNESS

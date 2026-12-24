@@ -298,7 +298,7 @@ collide in one repo); best-of-N (cost without a case).
 - **The vocabulary is still ours to use**: section, voice, section leader, *cori spezzati* are
   not used by any of them; the story (one person's machines singing as one) is distinct from
   theirs (a team's agents around a server).
-- **Positioning**: not "a harness for coding agents" (crowded) but **a self-hosted backplane for
+- **Positioning**: not "a harness for agents" (crowded) but **a self-hosted backplane for
   one person's (later one team's) machines and agents: local-first, every host whole, a bus with a
   record, the backlog in git, spend guards**. ANFS stays the public name; chorus is the layer's
   internal name and the story.

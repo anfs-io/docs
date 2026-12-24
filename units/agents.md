@@ -88,7 +88,7 @@ and 04. 01 only writes the log and reads it, in the format 02 ships as is.
 - [anfs-u8krt](../items/anfs-u8krt-dvm-0-1-devices-join-a-hub-for-named.md) plan, draft: dvm 0.1: leaves join a hub for named spaces: invite, join, approve, with git and public keys only
 - [anfs-bk802](../items/anfs-bk802-psm-search-find-skills-with-their.md) plan, draft: psm search: find skills with their descriptions, repo facts and audits; and psm's ui plugin
 - [anfs-ccw7p](../items/anfs-ccw7p-evaluate-security-audit-skills-for-the.md) plan, draft: Evaluate: security-audit skills for the policy branch (anfs-m1y4f), psm vs the web
-- [anfs-zu0n9](../items/anfs-zu0n9-policy-enforced-in-each-agent-harness.md) plan, draft: Policy enforced in each agent harness: anfsd applies the merged policy per harness
+- [anfs-zu0n9](../items/anfs-zu0n9-policy-enforced-in-each-agent-harness.md) plan, draft: Policy enforced in each harness: anfsd applies the merged policy per harness
 - [anfs-0y7yr](../items/anfs-0y7yr-anfsd-without-event-runs-the-run.md) plan, draft: anfsd without event runs: the run supervisor, outcomes, landing and harnesses removed
 - [anfs-2aubg](../items/anfs-2aubg-anfs-event-ls-in-go-a-million-lines-in.md) plan, draft: anfs event ls in Go: a million lines in seconds, and -f --once without reading the month first
 - [anfs-30w1u](../items/anfs-30w1u-anfsd-reads-each-space-s-own-approvals.md) bug, draft: anfsd reads each space's own approvals only: inherit them, tightening only, as the policy rule says

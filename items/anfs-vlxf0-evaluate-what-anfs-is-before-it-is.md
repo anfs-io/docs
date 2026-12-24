@@ -385,7 +385,7 @@ Proposals (Claude, 2026-12-21), none decided:
 
 **Decided:** (the person, 2026-12-21) ppm is part of anfs core again, as its package installer,
 taking its root as a parameter; this replaces the anfs-lib decision, and anfs-lib is dropped.
-1. Extensions (pcm, pmm, cim, `chorus` (now agm), tsm, the agent harness packages) ship as packages from an
+1. Extensions (pcm, pmm, cim, `chorus` (now agm), tsm, the harness packages) ship as packages from an
    anfs-io source and install with `anfs package ...` (the verb stays, for now), not as formulae;
    the `anfs-<tool>` and `anfs-agents` formulae are dropped.
 2. Extensions follow the best practice of Homebrew tools with plugins (gh extensions, krew, asdf

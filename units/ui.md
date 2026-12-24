@@ -26,7 +26,7 @@ reached on localhost and the tailnet only; never outside-facing. Its conventions
 - [anfs-9ttmb](../items/anfs-9ttmb-deferred-traefik-as-the-front-door-own.md) idea, draft: Deferred: Traefik as the front door (own domain, wildcard TLS, authentik forwardAuth)
 - [anfs-aac8u](../items/anfs-aac8u-phone-section-point-at-serve-yml-and-tsm.md) idea, draft: Phone section: point at serve.yml and tsm serve apply, not a hand-run tailscale serve
 - [anfs-d4noz](../items/anfs-d4noz-notes-on-the-phone-one-markdown-file.md) plan, draft: Deferred: Notes on the phone: one markdown file, edited in the ui, voice through the keyboard
-- [anfs-d7ph7](../items/anfs-d7ph7-a-chat-in-the-anfs-ui-on-ruby-llm-a-step.md) idea, draft: Deferred: a chat in the anfs ui on ruby_llm: a step toward parity with a terminal agent harness
+- [anfs-d7ph7](../items/anfs-d7ph7-a-chat-in-the-anfs-ui-on-ruby-llm-a-step.md) idea, draft: Deferred: a chat in the anfs ui on ruby_llm: a step toward parity with a harness in a terminal
 - [anfs-hwzjc](../items/anfs-hwzjc-the-space-page-waits-3-s-on-wsm-show-for.md) bug, draft: The space page waits ~3 s on wsm show for a space like anfs-dev
 - [anfs-ltpq3](../items/anfs-ltpq3-ui-a-hosts-entry-the-bus-s-members-each.md) idea, draft: ui: a Hosts entry: the bus's members, each opening to that host's kinds
 - [anfs-nqwgb](../items/anfs-nqwgb-ui-shell-after-cloudflare-and-tailscale.md) plan, draft: ui shell after Cloudflare and Tailscale: hover rail, sections, Home notice, profile, hosts
