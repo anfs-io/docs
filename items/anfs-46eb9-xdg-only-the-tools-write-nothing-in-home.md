@@ -121,7 +121,7 @@ per organisation holding both were weighed and not taken.
   alone) and every clone's status at once, behind its other reads. The bench has a `wsm show` row
   (packages/wsm/bench/run). Left: under 0.5 s is not reached: npx's own start is ~0.38 s of the
   CLI's 0.5 (the CLI itself 0.13 s); running the cached CLI without npx is a decision of its own.
-- Speed of `wsm show`, under 0.5 s (claude-code; kernel 5d90e18d): `wsm show anfs`
+- Speed of `wsm show`, under 0.5 s (claude-code; kernel 749e3235): `wsm show anfs`
   987 ms to 470 ms (`wsm --time`, median of 7, main and the branch in turns, load ~9; the first
   baseline, 838 ms, at less load), output byte-identical (`wsm show` and `--json` of the 13 live
   spaces diffed; `wsm ls`, `ls --all --json`, `repo ls`, `skill ls`, `anfs source ls` too). With the
