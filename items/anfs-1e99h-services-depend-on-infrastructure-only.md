@@ -34,3 +34,5 @@ The design, to settle:
 **Decided:** (the person, 2026-12-25) Q1: yes, the subjects follow the REST grammar's bus mapping (`<noun>.<past>` for what happened, a request form such as `agent.pause` for what is asked), in whatever exact form anfs-gptfs settles.
 
 **Decided:** (the person, 2026-12-25) Q2: a KV bucket, not the ANFS stream: the stream keeps 90 days and 1 GiB, discarding the oldest, so an unchanged declaration would vanish. Events stay on the stream; current state (each agent's declaration, and the pause: Q3) goes in KV, watched by anfsd. The bucket's name is the build's (one per owner, e.g. agm's, as the ownership principle has it).
+
+**Decided:** (the person, 2026-12-25) Q3: yes, the pause lives in the KV bucket alone and the flag file goes, once a test proves a pause sent while anfsd is stopped holds after its start; anfsd fails closed: if it cannot read the bucket, it does not dispatch.
