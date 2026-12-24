@@ -3,10 +3,11 @@ type: item
 id: anfs-604g
 title: "a coordinator per space: `wsm lease`, `wsm listen`, Claude hooks, notifications"
 kind: plan
-state: ready
+state: done
 unit: agents
 aka: [agents/06]
 created: 2026-10-24
+closed: 2026-12-24
 ---
 
 # Plan 06 — a coordinator per space: `wsm lease`, `wsm listen`, Claude hooks, notifications
@@ -377,3 +378,9 @@ After **06c**: rebuild and restart anfsd; `ppm install core/anfsd`; `brew instal
 - **Not confirmed:** the largest `timeout` an `asyncRewake` hook accepts; whether async hooks of an interactive session are killed at its exit; whether a SessionStart hook may be `asyncRewake` (the page lists `async` for any command hook). 06b's first task checks all three.
 - Installed Claude Code 2.1.296: `asyncRewake`, `CLAUDE_CODE_SESSION_ID` and `CLAUDE_ENV_FILE` are in the binary's strings; this session's own process tree is `claude` (comm `claude`) → `/bin/zsh` → the command, and its environment has `CLAUDE_PID` and `CLAUDE_CODE_SESSION_ID`.
 - Code read, not run: core `a90652c` (`events.sh`: `--after` compares ids; follow keeps descriptors per file; `_anfs_ev_actor`), runtime `367ee0c` (`supervise.alive`, `psStart`; `space`: `dispatcher:`), wsm (`_mf_plan`, `_home_ok`, `.claude/skills` written by the skills CLI in anfs-dev's space directory), events' REGISTRY.md.
+
+## Log
+
+### 2026-12-24
+
+- state: ready → done (claude-code)

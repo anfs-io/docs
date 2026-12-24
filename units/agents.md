@@ -56,7 +56,6 @@ and 04. 01 only writes the log and reads it, in the format 02 ships as is.
 - [anfs-6gjf](../items/anfs-6gjf-daemon.md) plan, ready: the daemon: NATS, the shipper, dispatch, supervision (index)
 - [anfs-yaem](../items/anfs-yaem-inbox.md) plan, ready: the inbox: approvals as events, `anfs inbox`, per-space `approvals:`
 - [anfs-orrt](../items/anfs-orrt-spec.md) plan, ready: the spec: our CloudEvents 1.0 profile, standalone, with conformance
-- [anfs-604g](../items/anfs-604g-coordinator.md) plan, ready: a coordinator per space: `wsm lease`, `wsm listen`, Claude hooks, notifications
 - [anfs-ho9n](../items/anfs-ho9n-core-ui-s-default-host-port-9292-clashes.md) bug, ready: core/ui's default host port 9292 clashes with gemstash
 - [anfs-f03d](../items/anfs-f03d-dispatch-on-end-to-end-budgets-a-pause.md) plan, ready: dispatch on, end to end: budgets, a pause flag, a breaker, TRACEPARENT, systemd units
 - [anfs-1e99h](../items/anfs-1e99h-services-depend-on-infrastructure-only.md) plan, ready: Services depend on infrastructure only: agm and anfsd talk over the bus, not each other
@@ -120,6 +119,7 @@ and 04. 01 only writes the log and reads it, in the format 02 ships as is.
 - [anfs-ghqz](../items/anfs-ghqz-ui.md) plan, done: anfs-ui on the bus
 - [anfs-5nld](../items/anfs-5nld-are-os-notifications-worth-it.md) idea, done: Are OS notifications worth it?
 - [anfs-g47v](../items/anfs-g47v-safe.md) plan, done: safe to turn on dispatch
+- [anfs-604g](../items/anfs-604g-coordinator.md) plan, done: a coordinator per space: `wsm lease`, `wsm listen`, Claude hooks, notifications
 - [anfs-08pp](../items/anfs-08pp-global.md) plan, done: the coordinator's hooks in the user's Claude settings
 - [anfs-83wb](../items/anfs-83wb-bare-anfs-inbox-prints-nothing-and-exits.md) bug, done: bare 'anfs inbox' prints nothing and exits 0
 - [anfs-5yyp](../items/anfs-5yyp-anfs-agents-show-prints-yq-default.md) bug, done: anfs agents show prints yq 'default output is now auto' warnings
