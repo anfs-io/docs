@@ -140,3 +140,77 @@ person's (content, as built); content packages share the framework's name (prior
 ghostty.
 
 **Decided:** (the person, 2026-12-25) the split stands, but the content does not go to a personal repository the person maintains: it is published in anfs itself as a reference, the person's own working config that also shows others what can be customised and how, to start from and change. Only what is specific to the person's infrastructure stays out of it (host names, internal addresses and hosts in ssh, the tailnet, anything internal), in a small private repository of the person's that overrides the reference. Personal but harmless values are fine in public (git's user email). Secret stores: the reference names no vault paths or item references of the person's; it gets a placeholder example, and the real one stays in the private override (rjayroach's fnox secrets file is never read by an agent). Ready for an agent.
+
+### 2026-12-25
+
+- Built (claude-code) on branch `k0ski`, rebased on today's mains; nothing pushed, installed or
+  merged. Extensions (worktree `~/.local/share/anfs/work/k0ski-extensions`), the framework side
+  9b8ef30..67ff4c8: the first build (tmux, nvim, git, ghostty, zsh), then cli (its tools, batcat's
+  name, fzf's bindings), oh-my-zsh and oh-my-bash (their templates' theme, plugins and aliases unless
+  the 00-env band sets them), hammerspoon (init.lua runs init.d/*.lua), ruby (no dotfiles),
+  herdr-tui (no config); the ssh colours out of ghostty; zsh, bash, cli, oh-my-zsh, oh-my-bash,
+  hammerspoon common; anfs/zsh's early hook is `~/.config/zsh/.early.zsh` (the pre-commit hook's
+  bands refuse a snippet at zsh/'s top); fnox's, vsm's and pde.md's examples name a placeholder vault
+  (`my-dev`), not the person's. The framework packages name no content package.
+- The reference side, 94243bf on the same branch, not merged (the person names it): eleven packages
+  `anfs/reference-<program>` (tmux, nvim, git, ghostty, zsh, cli, oh-my-zsh, oh-my-bash,
+  hammerspoon, ruby, herdr-tui), layer person, each depending on its framework and writing only
+  into its drop-in folders (or owning the one file a program reads: .inputrc, .gemrc, pryrc,
+  RuboCop's, herdr's config.toml); drop-in files `20-reference`, yours `30-<you>`. reference-git
+  replaces anfs/rjayroach-git. The stack `reference-config` (the nine the person runs; not
+  `reference`: kernel's layering ratchet takes a stack's name as a term, 80 new hits on the word).
+  `docs/reference.md`: the packages, your own over them, the private source for what is yours, and a
+  placeholder secrets.toml written from scratch.
+- The override, rjayroach's source (worktree `~/.local/share/anfs/work/k0ski-rjayroach`), ab0b18e
+  on its main 2642be1, not merged: rjayroach/git goes (its settings are reference-git's, value for
+  value); the README says the source is the private override. The first build's content packages are
+  kept on `k0ski-content-v1`. Left in it: ssh, tsm, fnox (not opened), vsm, pjm, host, core (anfs.env,
+  not opened), agents-conf and claude, ethereum.
+- Tests, each in a temp HOME under the scratchpad (bats by path, timeout, `</dev/null`): every
+  touched package's suite and a new one for each reference package, cli and hammerspoon: all pass.
+  oh-my-zsh's and oh-my-bash's alias test (failing on main: gmv and gpl left anfs/git in anfs-k61py)
+  links reference-git and passes. Kernel's `ppm validate` suite over the branch: no new fail (two
+  fail on main alike, from the temp HOME's paths). ownership.sh and calls.sh: 0 hits; layering.sh
+  on kernel with this branch as the stack: 0 hits; on extensions itself it fails on main and the
+  branch alike (packages naming themselves). `anfs tool validate`: no new fail; the new packages ok.
+- The proof (temp HOMEs, the plugins APFS clones of this Mac's, read only): main as installed
+  against framework + reference + override: tmux (721 lines), nvim (143) and ghostty identical, git
+  the same eight values plus the two include lines. Against this Mac itself: nvim's 32 plugins the
+  lockfile's exactly (inside tmux: vim-tmux-navigator's `cond`); git the XDG file's eight values
+  (`~/.gitconfig`, a hand file with the same name and email, and Homebrew's system file are not
+  packages'); `tmux show -g`, `-gw`, `-s`, `list-keys` differ in two lines, both the running
+  server's environment, not its config (`editor nvim`, from EDITOR, and continuum's save in
+  `status-right`, added only when it is the one server). Framework alone is stock but tpm, lazy and
+  the extension points, git's include and Ghostty's ssh integration; the reference removed gives
+  the framework back exactly.
+- The proof's own tmux: a config's blocking `run` (tpm) deadlocks tmux 3.8 at a server's start
+  when continuum calls back; the proof starts the server with no config and sources it.
+
+**Needs the person:**
+
+1. The framework side is not merged, though asked: the person's live links point into the
+   extensions clone's main, so merging is the switch-over. At 67ff4c8, 25 of them dangle (nvim's
+   options and plugin specs, tmux's catppuccin file and aliases, p10k.zsh and the instant prompt,
+   .inputrc, rjayroach-git's, ghostty-ssh.sh, the ruby dotfiles) and 14 change (tmux.conf,
+   init.lua, .zshrc, ghostty's config...): tmux, nvim, the prompt and the keys go stock at once.
+   When ready: `git -C ~/.local/share/anfs/sources/anfs/extensions merge --ff-only 67ff4c8` (or
+   the whole branch once the reference is named), then `ppm remove anfs/rjayroach-git rjayroach/git
+   rws/git`, `ppm install -r tmux nvim git ghostty zsh cli oh-my-zsh oh-my-bash ruby`, `stm install
+   reference-config`, `ppm install anfs/reference-ghostty`.
+2. The reference's name and home. Recommended: as built, packages in extensions, `anfs/reference-<program>`
+   and the stack `reference-config`. An address never names a source, so a separate public
+   source of anfs (anfs-io/reference) gives the same addresses, is cloned on every machine and
+   needs a repository made; extensions has the person-layer precedent (anfs/rjayroach-git) and
+   `ppm validate` keeps common from depending on them. Another organisation would let the packages
+   share the frameworks' names, but needs an account of its own. Other names: `example-`,
+   `starter-`.
+3. agents-conf and claude (the person's instructions, public-safe), ethereum (a 00-env band file)
+   and host's Brewfiles stay in rjayroach's source: no framework has a drop-in for them. Move any to
+   the reference?
+4. `ForwardAgent yes` for every host and `authorized_keys` stay private (what they trust is the
+   person's machines); `Host box` (an internal address) is a hand line in `~/.ssh/config`, in no
+   package: move it to rjayroach/ssh's `config.d/`?
+5. Still open from before: the index file for git and Ghostty; anfs/git's `publish` step keeping
+   the whole `~/.config/git/config`; kernel's AGENTS.md naming "anfs/nvim's `viall`"
+   (anfs/reference-nvim's now); the consumers' page (Spec 6: docs/reference.md is extensions');
+   authentik's README and cim's tests in extensions carry internal addresses.
