@@ -167,10 +167,12 @@ Plans: `../items/anfs-tz42-rpc.md`, `02-socket`; then anfs-ui's client (plan 04,
 - [anfs-g61vs](../items/anfs-g61vs-partitia-s-engine-on-anfs-cnfs-uses-anfs.md) idea, draft: Partitia's engine on anfs: cnfs uses anfs's tools through one contract, so a business runs on them
 - [anfs-5hcvl](../items/anfs-5hcvl-sdk-and-api-gaps-from-partitia-anfs-not.md) task, draft: SDK and API gaps from partitia-anfs: not-found, typed writes, actor, speed, exec env, gem server
 - [anfs-j9lhn](../items/anfs-j9lhn-cnfs-s-tool-sources-local-lib-anfs-which.md) bug, draft: cnfs's tool sources ~/.local/lib/anfs, which core no longer installs: cnfs does not run
+- [anfs-d955c](../items/anfs-d955c-every-machine-changing-command-takes-n.md) task, draft: Every machine-changing command takes -n: add it where missing, a tool check rule
 - [anfs-dwzba](../items/anfs-dwzba-a-write-through-rpc-says-who-the-ui-s.md) task, draft: A write through RPC says who: the ui's viewer in each call, and in approval.given's actor
 - [anfs-ebmdf](../items/anfs-ebmdf-commands-that-write-where-they-should.md) task, draft: Commands that write where they should print: a writes audit of kernel and extensions (2026-12-25)
 - [anfs-fzo46](../items/anfs-fzo46-retire-anfs-dev-builder-commands-to-the.md) plan, draft: Retire anfs/dev: builder commands to the kernel, bench to vrm, boxes deleted, e2e to tests/
 - [anfs-g2buy](../items/anfs-g2buy-a-validate-family-in-every-tool-tool.md) plan, draft: A validate family in every tool: <tool> validate <kind>|config|installed, one row shape for all
+- [anfs-gptfs](../items/anfs-gptfs-one-command-grammar-for-every-tool-rest.md) plan, draft: One command grammar for every tool: REST methods, standard actions, alike in CLI, RPC, ui and bus
 - [anfs-qf7y4](../items/anfs-qf7y4-each-tool-keeps-its-own-sqlite-index-of.md) idea, draft: Each tool keeps its own SQLite index of its records, as dsm does, if a command gets slow
 - [anfs-l9ep](../items/anfs-l9ep-ui-in-core.md) plan, done: ui-in-core — log
 - [anfs-tz42](../items/anfs-tz42-rpc.md) plan, done: `anfs rpc`: the toolkit's API as a filter
