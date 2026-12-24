@@ -444,6 +444,7 @@ The jobs, with what each adds to its renames:
 
 ### 2026-12-24
 
+- part B merged: agm job (was agm work), ANFS_JOB, $XDG_DATA_HOME/anfs/jobs, runtime's route names; kernel 93628eaa, extensions 968e986, anfs/anfs 7966bb3, runtime 9280fc3, sdk 4b15373; the coordinator moves the jobs home, repairs the worktrees, rebuilds anfsd
 - tsm's job landed: kernel 54ab5239, 2d26138c; sdk da5e7a6
   tsm: CLI_NOUN=node (node join|apply|status|render|show, typed as before); set → apply; show → render (-n declared, --changes: render writes nothing, so -n prints the same; its grant is write, the verb's); info → show; prereqs → `tsm help prereqs` (the manual setup, a topic) and `tsm validate installed` (rows: config, credential, tags, operator). State kinds tailnet-nodes, tailnet-serves. RPC: tsm.node.*, tsm.validate.installed; tsm.serve.list (anfs-ui's) unchanged. grammar, kinds ok (settings fail and the description warn are main's). Tests, in a sandbox-exec profile that hides /Applications/Tailscale.app and /usr/local/bin/tailscale and denies IP network: tsm.bats and tailnet.bats 61 ok; ownership, layering, calls; SDK 85 ok; fleet-ui 24 ok; fleet plugin 4 ok; ui 396 at its baseline (11 failures, 5 errors, as on main). No headless check: the one page tsm feeds reads tsm.serve.list, unchanged. sdk da5e7a6; kernel 54ab5239, 2d26138c (vendored).
 
