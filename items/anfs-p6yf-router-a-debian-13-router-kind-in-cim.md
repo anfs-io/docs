@@ -3,9 +3,10 @@ type: item
 id: anfs-p6yf
 title: "Router: a Debian 13 router kind in cim instead of VyOS (alternatives evaluated)"
 kind: plan
-state: ready
+state: done
 unit: deploy
 created: 2026-12-17
+closed: 2026-12-24
 generated: {by: claude-code, at: "2026-12-17T20:26:27+08:00"}
 ---
 
@@ -134,3 +135,9 @@ automated fetch), MikroTik's licence page and the OPNsense forum (search excerpt
 Stream's security-fix policy (a search excerpt), package versions in trixie.
 
 Closed done by the coordinator (2026-12-24, triage of the ready items): a Debian 13 router kind instead of VyOS: Done: extensions c02ced0 (cim 0.9.0 kinds/router), 1500802 (images/router).
+
+## Log
+
+### 2026-12-24
+
+- state: ready → done (claude-code)
