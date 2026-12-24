@@ -51,6 +51,7 @@ Asked (answered below):
 
 ### 2026-12-24
 
+- Done as decided (kernel f54dbe3d, 0500f684): anfs tool check reads no package.yml. ppm gained a package by its directory (a path: /, ., ~; no source list needed): `ppm validate <dir> --json` gives the rows tool check shows (package.yml, description, anfs.min; a CHECK column, layer for the rows by name), `ppm show <dir>...` takes several packages and has scripts, kinds (the defaults filled in) and questions (--json only). tool.sh: one ppm validate and one ppm show a package, one ppm show for the siblings' titles (only with onboard questions); meta.kinds comes from show, not validate (its rows stay the three tool check shows). anfs tool check over all 87 packages of kernel and extensions, before and after: identical but the help's times. Tests: ppm validate.bats, list.bats; tool.bats (+ onboard choices); ownership.bats, vrm bench, core detail/rpc/config: pass, but settings.bats's anfs.env and ppm.env rows, failing on main before. The allow line goes; tests/ownership.sh and layering.sh 0. Merged ff-only, not pushed.
 - rsm's facts.sh reads the version bumps from ppm git history ls --json (anfs-0iq1y, kernel a73fc66d): its .ownership-allow line for ppm:packages is gone.
 - Made by anfs-860hm step 1 (the check, kernel 0e5c9235, extensions 56bf855): its `:ppm:` debts.
 - Paid 18 of the 20 lines (kernel fb911107..57922bb5, one commit a caller; extensions
