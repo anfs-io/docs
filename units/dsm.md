@@ -39,6 +39,7 @@ Its open items came here from the units they were filed under before dsm had its
 - [anfs-z0xaj](../items/anfs-z0xaj-dsm-notice-reads-from-the-index-and-the.md) task, draft: dsm notice reads from the index and the store finder's cached tree, not wsm each read
 - [anfs-2qwi5](../items/anfs-2qwi5-dsm-audit-what-to-delete-merge-or-split.md) task, draft: dsm audit: what to delete, merge or split (ponytail-audit, 2026-12-24)
 - [anfs-860hm](../items/anfs-860hm-dsm-owns-the-docs-store-other-tools-use.md) plan, draft: dsm owns the docs store: other tools use its commands, never its files; anfs tool validate holds it
+- [anfs-2osq0](../items/anfs-2osq0-dsm-list-and-search-filters-in-sql.md) task, done: dsm list and search: filters in SQL, client paging with --limit and --after, no default limit
 - [anfs-9v6kv](../items/anfs-9v6kv-dsm-at-scale-show-answers-from-the-index.md) task, done: dsm at scale: show answers from the index, lint reads it; the curve at 1k, 5k and 20k items
 - [anfs-dbsak](../items/anfs-dbsak-dsm-counts-an-item-whose-needs-is-a-list.md) bug, done: dsm counts: an item whose needs: is a list holding person is not counted as waiting on the person
 - [anfs-dtfmd](../items/anfs-dtfmd-dsm-search-its-sql-goes-to-a-guessable.md) bug, done: dsm search: its SQL goes to a guessable /tmp name the sqlite3 shell then runs
