@@ -5,9 +5,9 @@ title: "tsm in core: the tailnet's serves from the CLI and a ui plugin, a secure
 kind: plan
 state: ready
 unit: tsm
-after: [anfs-0ha10]
 created: 2026-12-23
 generated: {by: claude-code, at: "2026-12-23T23:31:42+08:00"}
+after: [anfs-0ha10, anfs-02x3x]
 ---
 
 # tsm in core: the tailnet's serves from the CLI and a ui plugin, a secure configuration checked
@@ -54,3 +54,5 @@ person's own by default. The admin API is out of this item's scope (a later item
 ### 2026-12-23
 
 - state: draft → ready (claude-code)
+
+**Decided:** (the person, 2026-12-25) the order: the REST grammar (anfs-gptfs) and the validate family's step 1 (anfs-g2buy), then the SDK rebuilt (anfs-ts6zw), then the ui framework on it (anfs-02x3x), then this item, so its plugin is built on what is current. Its names follow them: `tsm check` becomes `tsm validate`, the serves `list`, `create`, `remove`.
