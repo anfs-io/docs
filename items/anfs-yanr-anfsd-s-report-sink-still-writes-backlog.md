@@ -3,11 +3,12 @@ type: item
 id: anfs-yanr
 title: "anfsd's report sink still writes BACKLOG.md (format 1) into the docs repo"
 kind: bug
-state: ready
+state: dropped
 unit: remote-agents
 needs: person
 repos: [core, runtime]
 created: 2026-12-15
+closed: 2026-12-24
 generated: {by: claude-code, at: "2026-12-15T21:07:53+08:00"}
 ---
 
@@ -45,6 +46,10 @@ reports. On Sapphire, drop its two stray BACKLOG commits (`git reset --keep orig
 docs clone) and update core there.
 
 ## Log
+
+### 2026-12-24
+
+- state: ready → dropped (claude-code)
 
 ### 2026-12-16
 
