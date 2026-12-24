@@ -3,9 +3,10 @@ type: item
 id: anfs-yf77n
 title: "Retire chorus from the live documents"
 kind: task
-state: draft
+state: done
 unit: docs-cleanup
 created: 2026-12-24
+closed: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T11:05:56+08:00"}
 ---
 
@@ -24,3 +25,9 @@ The person, 2026-12-25: chorus is retired from the docs store's live documents; 
 - GLOSSARY.md: chorus under agm's `- Avoid:` (and `- Old names:` of agm and dsm), never a term;
   `notes/old-names.md` lists it. `dsm lint --info`: no vocabulary findings for chorus in live
   documents.
+
+## Log
+
+### 2026-12-24
+
+- state: draft → done (claude-code)
