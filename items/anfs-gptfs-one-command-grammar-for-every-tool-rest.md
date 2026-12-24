@@ -599,6 +599,9 @@ anfs's job (claude-code), merged:
   anfsd emits and dispatches on `source.updated` (runtime's land, dispatch and postmerge) and the
   events repo, dsm, agm and the ui read them: one change across runtime, events and kernel, with
   anfsd rebuilt and restarted, after the runtime work in flight. Its own job.
+- Not moved to the plan shape: organization and source create, update, remove and pull (sources.sh's
+  own plan text, `gitsrc_plan`), implode, setup and upgrade: sources.sh and upgrade.sh are another
+  agent's triage area today, so this job kept to their renames. Later, with them.
 - The anfs grammar row still fails on two things the item does not settle (below).
 - `anfs tool validate` never reaches anfs or ppm (they live in `distro/bin`, no package's
   `home/.local/bin`): their rows were checked by hand (tool.sh's `_tc_grammar` on each).
