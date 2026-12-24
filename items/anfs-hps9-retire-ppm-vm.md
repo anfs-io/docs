@@ -3,10 +3,11 @@ type: item
 id: anfs-hps9
 title: "Retire ppm vm and ppm container"
 kind: plan
-state: ready
+state: done
 unit: machines
 aka: [machines/10]
 created: 2026-12-15
+closed: 2026-12-24
 objective: "anfs-dev's `ppm vm` and `ppm container` retired: the round trips run from a `pmm.yml` (macOS) and a `compose.yml` (the Linux boxes) with plain `pmm`/`pcm` commands"
 v1_status: "decided 2026-12-15 with the person; not started (after 09; run with the person present)"
 ---
@@ -65,6 +66,10 @@ Draft; the full spec after 09.
    suites went off. Run with the person present?
 
 ## Log
+
+### 2026-12-24
+
+- state: ready → done (claude-code)
 
 - Done in passing by anfs-fzo46 (claude-code, 2026-12-24; anfs/anfs c86901a, kernel 7c0fa2c9,
   merged, not pushed): `ppm container`, `ppm vm` and `ppm user` deleted at once. The boxes stay

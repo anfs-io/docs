@@ -98,7 +98,6 @@ project networks); cloud-init; agents driving machines; `space.yml` `containers:
 - [anfs-zbtf](../items/anfs-zbtf-push.md) plan, ready: Push: exploration
 - [anfs-7dsj](../items/anfs-7dsj-macos-machines-don-t-grow-apfs-after.md) bug, ready: macOS machines don't grow APFS after disk: grows the tart disk
 - [anfs-qcky](../items/anfs-qcky-cloud-init.md) plan, ready: cloud-init
-- [anfs-hps9](../items/anfs-hps9-retire-ppm-vm.md) plan, ready: Retire ppm vm and ppm container
 - [anfs-is1v](../items/anfs-is1v-pmm-hides-tart-list-s-failure-snapshots.md) bug, ready: pmm hides tart list's failure: snapshots vanish while a tart machine runs
 - [anfs-rztt](../items/anfs-rztt-pmm-shell-with-quoted-words-hint-at-pmm.md) idea, ready: pmm shell -- with quoted words: hint at pmm exec
 - [anfs-zf0q](../items/anfs-zf0q-pmm-snapshot-list-doesn-t-see-a-project.md) bug, ready: pmm snapshot list doesn't see a project tart machine's snapshots
@@ -122,6 +121,7 @@ project networks); cloud-init; agents driving machines; `space.yml` `containers:
 - [anfs-1il8](../items/anfs-1il8-lookup.md) plan, done: One lookup library
 - [anfs-ghi1](../items/anfs-ghi1-machine-file.md) plan, done: The machine file in Compose's terms; pcm's project files
 - [anfs-arsm](../items/anfs-arsm-commands.md) plan, done: The commands, and space.yml's stanzas
+- [anfs-hps9](../items/anfs-hps9-retire-ppm-vm.md) plan, done: Retire ppm vm and ppm container
 - [anfs-6p3i](../items/anfs-6p3i-pmm-anfs-provisioner-sources-host-writes.md) bug, done: pmm anfs provisioner (sources: host) writes user.list as a file; a source's anfs layer shipping…
 - [anfs-6733](../items/anfs-6733-pmm-image-push-pull-share-a-build.md) plan, done: pmm image push/pull: share a build between hosts over the tailnet
 - [anfs-bc22](../items/anfs-bc22-a-from-image-ignores-build-disk.md) bug, done: a from: image ignores build.disk
