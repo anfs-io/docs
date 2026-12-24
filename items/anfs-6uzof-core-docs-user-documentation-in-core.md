@@ -7,6 +7,7 @@ state: ready
 unit: docs-cleanup
 created: 2026-12-18
 repos: [core, stack]
+needs: [person]
 generated: {by: claude-code, at: "2026-12-18T11:45:48+08:00"}
 ---
 
@@ -63,21 +64,21 @@ Written now (core@9ba80bb, core@518534e):
 
 Still to write:
 
-- [ ] T001 `docs/guides/new-machine.md`: a new machine from nothing to yours (install.sh,
+- [x] T001 `docs/guides/new-machine.md`: a new machine from nothing to yours (install.sh,
   `anfs onboard`, your repo, `install.sh --repo` on the next one). The README's Quick Start and
   "A New Machine From Your Own Repo" are the material; move the long parts out of the README then.
-- [ ] T002 `docs/guides/source-for-an-organization.md`: ship an organization's stack as one
+- [x] T002 `docs/guides/source-for-an-organization.md`: ship an organization's stack as one
   source (packages, containers, skills, spaces, stacks; layering over stack).
-- [ ] T003 `docs/guides/services.md`: run services with pcm (the shared postgres and valkey,
+- [x] T003 `docs/guides/services.md`: run services with pcm (the shared postgres and valkey,
   binding, ingress, upgrades).
-- [ ] T004 `docs/guides/images-and-machines.md`: an image of your own (`from:`, provision steps,
+- [x] T004 `docs/guides/images-and-machines.md`: an image of your own (`from:`, provision steps,
   test), machines from it, a pmm.yml project, export, push and pull.
 - [ ] T005 `docs/guides/agents.md`: agents working for you: core's `bus` and `ui` stacks,
   space roles, dispatch rules, approvals and `anfs inbox`, `anfs report`.
 - [ ] T006 `docs/architecture/the-bus.md`: hosts, hub and leaves, the stream, the recorder,
   publishing from another layer (from core/nats's and core/anfsd's READMEs and AGENTS.md).
 - [ ] T007 `docs/architecture/dashboard.md`: anfs-ui, the toolkit API, plugins.
-- [ ] T008 `docs/concepts/`: spaces; records and claims ("who asked"); where files go (XDG) and
+- [x] T008 `docs/concepts/`: spaces; records and claims ("who asked"); where files go (XDG) and
   settings (`<tool>.env`); events.
 - [ ] T009 a README for core/pmm (today the reference is `pmm help` and core's AGENTS.md) and for
   core/psm (its AGENTS.md); then link them from the reference index.
@@ -96,7 +97,37 @@ anfs-772j and anfs-vg36 (the shared Roda base, the tenant console: they follow t
 the tutorial unit (one story through the toolkit: its home may be `docs/` when it is written);
 anfs-3fgrt (a cim site's own README, generated: a different document).
 
+**Needs the person:** the word "setting" has two senses in the consumers' pages. The glossary's
+entry is "a value a space inherits and may change freely", but every tool's `config list` and the
+new `docs/concepts/files-and-settings.md` call a `<tool>.env` value a setting too. Rec: (a) widen
+the entry to one concept in two places, "a value that changes how something behaves: a tool's
+(`<tool>.env`, this machine's `<tool>.local.env`) or a space's, which a subspace inherits and may
+change by stating its own"; (b) a new word for the tool's kind. Through the `domain-modeling`
+skill once you choose.
+
+What remains: T005–T007 (agents, the bus, the dashboard) wait for anfs-1e99h and anfs-gptfs;
+T009's pmm README is cluster 1's; T010 waits for docs-cleanup's last plan.
+
 ## Log
+
+### 2026-12-24
+
+- kernel@eb75bc52: T001 `docs/guides/new-machine.md` (the README's "Multiple users" and "A new
+  machine from your own repo" moved into it, a pointer left); T002
+  `docs/guides/source-for-an-organization.md`; T003 `docs/guides/services.md`; T004
+  `docs/guides/images-and-machines.md`; T008 `docs/concepts/spaces.md`, `events.md`,
+  `who-asked.md` (records and claims: "who asked"), `files-and-settings.md` (XDG and
+  `<tool>.env`); T009's half: `packages/psm/README.md`, linked from the reference and the
+  README's table. Every page in `docs/README.md` (a link check: every page reached, every
+  relative link and anchor resolves, but `releases/0-51.md`, unreached before: anfs-8tphd).
+- Fixed on the way: the README said the system stack holds pcm (it is psm, wsm, dsm; pcm and pmm
+  are packages); the overview's machine scope is `machine/`, not `host/`, and its shipped
+  `<tool>.env` is the package's; the README said your repo's `anfs` package (it is `core`);
+  psm's help said `anfs install <stack>` (it is `stm install`); 0-50's link to
+  `packages/anfs`.
+- Found, filed: anfs-2nyfh (pcm and its containers), anfs-8tphd (consumers' files elsewhere).
+- psm's suite: 45, two fail (scope.bats:78, skills.bats:645), both known on main.
+
 
 ### 2026-12-19
 

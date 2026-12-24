@@ -15,7 +15,7 @@ Found while writing kernel's consumers' docs (anfs-6uzof, kernel@eb75bc52).
 
 - [ ] Item ids in consumers' files: `images/debian-13/README.md:20`, `images/fedora-44/README.md:17`,
       `images/debian-13-netinst/README.md:5`, `images/fedora-44-netinst/README.md:6`,
-      `images/debian-13/image.yml:3`, `images/fedora-44/image.yml:2` cite `units/machines/09`.
+      `images/debian-13/image.yml:3`, `images/fedora-44/image.yml:2` cite the machines unit's plan 09 by its path.
 - [ ] The `pmm-images` skill (`SKILL.md:102`) writes `machine: profile: medium`; pmm's resource
       topic (`topics.sh`) says `profile:` became `size:`.
 - [ ] `pmm image list` shows no TESTED column without `--columns` or `--json`.
