@@ -158,3 +158,5 @@ Then `pmm image build` and the test machine on it. Keep the 26 base until 27 has
 Plans, in order: `03-compose-format` (2, 3, 8), `04-cloud-init` (2, 4), `05-agent-driving` (6),
 `06-retire-ppm-vm` (5, in anfs-dev). Push: when decided (above).
 (Renumbered 2026-12-14, after the resources review: see `../units/machines.md`, "Plans".)
+
+Closed done by the coordinator (2026-12-24, triage of the ready items): Decided 2026-12-13; its plans written and built or filed (qcky, zbtf, 6733).
