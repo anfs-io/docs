@@ -102,3 +102,5 @@ Didn't fit, kept, for the person:
 
 - Done: kernel 2515632b, extensions bb46245, runtime f32bff3, anfs/anfs 95c8c81 (merged, not pushed); docs: COMMANDS.md's coordinator guide and agm rows, GLOSSARY.md's lease. anfsd needs a rebuild and restart for the runtime change.
 - state: draft → done (claude-code)
+
+**Decided:** (the person, 2026-12-25) yes to all: (1) extensions `agents/context-keeper` is deleted; (2) the event profile's `actorrole` and `ANFS_AS=<space>/<role>` are retired, the actor being the space and the session; (3) anfsd's `inbox --as SPACEID/ROLE` and run.json's `role` are retired, `anfsd inbox` with them (`agm message` replaced it); (4) the anfs space's `maintainer` role is dropped, a subspace made by command only if a second standing duty appears; (5) the person runs `wsm install anfs` to re-record the coordinator policy (desk list).
