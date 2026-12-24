@@ -58,3 +58,5 @@ Owner has NOPASSWD sudo (no TTY for a prompt); `other` has no sudo. Script: `scr
 ## Context Updates
 
 - Container test harness lives in the session scratchpad; move to the repo if it should be reused
+
+Dropped by the person (2026-12-24, the triage of the ready items): September plan on the ppm-era layout (lib/core.sh, sources.list); install.sh reworked by 25m4x.
