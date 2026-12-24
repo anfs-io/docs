@@ -231,7 +231,7 @@ Core (kernel `distro/lib/anfs`, then `sdk`, `containers/ui`, `events`):
   NAME=VALUE` as today) (Q7).
 - [ ] log.sh, table.sh: the plan shape, one library for every action's plan and run (Q11-Q13).
 - [ ] tool.sh: `anfs tool validate`'s `grammar` row (with anfs-g2buy's rename).
-- [ ] anfs: the doors' tool-name aliases go (`anfs ppm` ... `anfs wsm`); `anfs ui`'s sub-tool is
+- [x] anfs: the doors' tool-name aliases go (`anfs ppm` ... `anfs wsm`); `anfs ui`'s sub-tool is
   `anfs ui` (`CLI_TOOL`).
 - [ ] sdk: `bin/export-schema && bin/generate` after core, then after each tool's job.
 - [ ] ui: the row verbs and the PATCH fields follow (the kinds' `subjects:`, DsmUi's WRITES,
@@ -250,18 +250,18 @@ The tools, in the order their users meet them (kernel, then extensions):
   log create`; `bug diag` → `bug new -n`; `bug check` → `validate installed`, `validate config`
   (g2buy); `event validate` → `validate events` (g2buy); the doors' tool-name aliases go (`anfs ppm`
   ... `anfs wsm`: `anfs package` stays)
-- [ ] anfs bus (3): `start` → `up`; `stop` → `down`; `test-notify` → `test`
+- [x] anfs bus (3): `start` → `up`; `stop` → `down`; `test-notify` → `test`
 - [ ] anfs inbox (2): `redispatch` → `dispatch`; `summary` → `count`
 - [ ] anfs tool (1): `check` → `validate` (g2buy)
-- [ ] anfs-ui (5): `anfs-ui` → `anfs ui` (its CLI_TOOL: methods `anfs.ui.*`); `start` → `up`; `stop`
+- [x] anfs-ui (5): `anfs-ui` → `anfs ui` (its CLI_TOOL: methods `anfs.ui.*`); `start` → `up`; `stop`
   → `down`; `plugins` → `plugin list`; `collections` → `collection list`
-- [ ] ppm (5): `validate` → `validate package` (g2buy); `check` → `validate installed` (g2buy);
+- [x] ppm (5): `validate` → `validate package` (g2buy); `check` → `validate installed` (g2buy);
   `deps` → `dependency list`; `file add` → `file adopt`; `file reset` → `file release`
-- [ ] psm (5): `install`'s alias `add` goes; `list`'s alias `status` goes; `sync` → `apply`;
+- [x] psm (5): `install`'s alias `add` goes; `list`'s alias `status` goes; `sync` → `apply`;
   `update` → `upgrade`; `section` → `section show`
-- [ ] pcm (4): `down`'s alias `stop` goes; `outdated` → `upgrade -n`; `machine supported` → `machine
+- [x] pcm (4): `down`'s alias `stop` goes; `outdated` → `upgrade -n`; `machine supported` → `machine
   show`; `validate` → `validate container` (g2buy)
-- [ ] pmm (5): `down`'s alias `stop` goes; `shell`'s alias `ssh` goes; `provision` → `apply`;
+- [x] pmm (5): `down`'s alias `stop` goes; `shell`'s alias `ssh` goes; `provision` → `apply`;
   `validate` → `validate machine` (g2buy); `image validate` → `validate image` (g2buy)
 - [ ] wsm (11): `new` → `create`; `add` → `file adopt`; `run` → `exec`; `sections` → `section list`;
   `section` → `section show`; `id` → `show` (its id), `id create` (`--new`); `repo id` → `repo
