@@ -3,9 +3,10 @@ type: item
 id: anfs-bmyo
 title: "PATH set outside the env band: bash -lc has no solana, cargo-build-sbf or local gems"
 kind: bug
-state: ready
+state: done
 unit: stacks
 created: 2026-12-16
+closed: 2026-12-24
 generated: {by: claude-code, at: "2026-12-16T08:42:56+08:00"}
 ---
 
@@ -18,3 +19,9 @@ Found by sapphire-main's Solana proof (2026-12-16, a fresh VM, anfs-xvox): `pmm 
 Fix: the environment of each moves to `00-env/<pkg>.sh` (as stack/go's), the helpers stay in 20-tools; solana 0.2.1, ruby 0.2.1. A package that sets PATH or an environment variable a tool needs puts it in 00-env: no other package does it in a later band now.
 
 Closed done by the coordinator (2026-12-24, triage of the ready items): Done: extensions 97a19c0 (solana 0.2.1, ruby 0.2.1).
+
+## Log
+
+### 2026-12-24
+
+- state: ready → done (claude-code)
