@@ -6,6 +6,7 @@ kind: task
 state: ready
 unit: machine-images
 created: 2026-12-17
+needs: person
 generated: {by: claude-code, at: "2026-12-17T23:08:48+08:00"}
 ---
 
@@ -47,3 +48,22 @@ data must be discarded"). pve1 survived because it was restarted and booted from
   reboot, both there; ZFS scrub clean), not only on a plain qemu. The 0.18 agent's hand check
   missed it: its guest wrote nothing between layers that was read back after.
 - Evidence: node2 `~/lab/evidence/pve2-spin/` (dmesg, QMP, `info registers -a`, fds, layers).
+
+## Log
+
+- 2026-12-24: the fix (kernel 1a66d966): no file qemu has open is renamed while it runs. The
+  layer is a second name of the open disk (`ln`: nothing moved or copied), the overlay a new file
+  at `live/<id>/disk.qcow2` in the machine's directory (`live/current` the newest; a second
+  running snapshot takes its files from there), and `disk_settle` makes it `disk.qcow2` again
+  once qemu is gone (mach_stop, `down` of one not running, `_up_qemu`, an offline snapshot, a
+  rename), dropping only names that are a layer's too. Proven on a plain qemu without a guest:
+  snapshot-project.bats "a real qemu" runs qemu-system-aarch64 `-M none` on the machine's disk,
+  writes and reads through HMP `qemu-io` before and after two running snapshots, then settles and
+  resets to each. On 0.18's path the same test fails at the read-back ("Pattern verification
+  failed"), and lsof showed node2's picture: `disk.qcow2` open twice (rw, ro), no fd on the layer.
+  `PMM_SNAPSHOT_LIVE` stays opt-in.
+
+**Needs the person:** the nested proof on node2 (another host): with `PMM_SNAPSHOT_LIVE=1`, a
+running snapshot of a nested Proxmox guest: write a marker file, snapshot it running, write
+another, reboot, both there, `zpool scrub` clean. Rec: when it passes, make the running path the
+default (drop the opt-in, `snap_live_ok`) as a follow-up commit, and this item is done.
