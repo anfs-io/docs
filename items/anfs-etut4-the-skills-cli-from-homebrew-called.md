@@ -3,9 +3,10 @@ type: item
 id: anfs-etut4
 title: "The skills CLI from Homebrew, called directly: no npx, no registry lookup per call"
 kind: task
-state: draft
+state: done
 unit: toolkit-api
 created: 2026-12-24
+closed: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T09:40:41+08:00"}
 ---
 
@@ -16,6 +17,10 @@ The person's go (2026-12-25): stop running the skills CLI through npx. `lib/anfs
 asked the npm registry what latest is, and the version could change under us.
 
 ## Log
+
+### 2026-12-24
+
+- state: draft → done (claude-code)
 
 - Built (claude-code, 2026-12-24), merged to kernel main (ff), not pushed: kernel 7b57cd32.
   - **Declared**: `brew: [skills]` (macOS and Linux) in `packages/psm/package.yml` and
