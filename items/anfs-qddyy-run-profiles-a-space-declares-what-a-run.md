@@ -51,4 +51,4 @@ Steps (a sketch, sized when it starts):
 
 After anfs-t1eky (runs on any harness: the run's command is declared there).
 
-Off deferred (the person, 2026-12-25): a headless session's permissions come from its run profile (the threads plan).
+Off deferred (the person, 2026-12-25): a headless session's permissions come from its run profile (anfs-1yo3j).
