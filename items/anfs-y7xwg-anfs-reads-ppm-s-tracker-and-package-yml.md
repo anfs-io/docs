@@ -5,7 +5,6 @@ title: "anfs reads ppm's tracker and package.yml itself: through ppm list --json
 kind: plan
 state: draft
 unit: ppm
-needs: person
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T05:03:27+08:00"}
 ---
@@ -89,3 +88,5 @@ and move the declaration, rather than allowing it.
   wraps; tests/ownership.bats: all pass but setup 8, organization 19, resolve 31, registry 41-42,
   each failing on main before. `anfs tool check` ppm, core, stm, rsm, fnox, cli: no new fail.
   tests/ownership.sh 0 in both. Merged ff-only, not pushed.
+
+**Decided:** (the person, 2026-12-25) `anfs tool check` goes through ppm, as the rule says: package.yml's rows from `ppm validate <dir> --json`, the onboard and scripts reads from `ppm show <dir> --json`; the allow lines go. rsm's `git log -p`: `ppm git history ls` (anfs-0iq1y).
