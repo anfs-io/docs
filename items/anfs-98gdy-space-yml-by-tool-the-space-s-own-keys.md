@@ -5,8 +5,9 @@ title: "space.yml by tool: the space's own keys at the top, then one block per p
 kind: plan
 unit: wsm-spaces
 created: 2026-12-24
+closed: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T11:58:39+08:00"}
-state: ready
+state: done
 ---
 
 # space.yml by tool: the space's own keys at the top, then one block per package that reads it
@@ -126,3 +127,18 @@ Asked (answered below):
 **Decided:** (the person, 2026-12-25) all eleven as recommended. Q1 supersedes anfs-pvkbg's decision of 2026-12-20 (keys by resource): blocks keyed by package. Q5 moves `mcp` from wsm's keys to agm's block. Q8 names the coordinator's harness `agm.agents.coordinator.harness` (the machine's setting becomes agm's) and answers anfs-xakrh's Q2 and Q3: no `observe:` term, one `telemetry:` block, the telemetry package's, wiring GlitchTip too. The migration is `wsm migrate`, run by the person per source, with `-n` showing each file's diff.
 
 **Decided:** (the person, 2026-12-25) Claude runs `wsm migrate` on every space.yml when the format lands (the person delegates it; `-n` first, each diff shown in the report).
+
+## Log
+
+### 2026-12-24
+
+- state: ready → done (claude-code)
+- landed: space.yml by package, every space migrated (claude-code)
+  Landed (no push):
+  - kernel 2064d9f2: every package's block schema (section.schema.yml), wsm's schema composes them, `wsm validate space` hands each block to its package. `wsm migrate` gains the block step: comments move with their keys, ids are added, one YAML document a file, chorus is dropped. Also: `agm mcp list` and `agm __mcp_servers`, `wsm role` deleted, the old shape refused with `next: wsm migrate`. de2b29cb: the sections cache reads ppm's meta.section as a plain path; the test stubs were JSON-encoded, which is why it was missed.
+  - runtime a7e90a2: anfsd reads `anfsd:` and `agm.agents`; `dispatch:` and `notify:` are refused. extensions 7b69113: claude reads `agm.hooks`, `agm.agents`, `wsm.anfs` and `agm.mcp`. anfs/anfs bc9976f: AGENTS.md.
+  - Migrated, each file in its own source (branch, ff): anfs 95e6bd7 and 8a98245 (marketing); cnfs 09fe102 (apps, appwork, cnfs-dev, partitia); rws 02c138a; lgat ee18c9a (spikes); roteoh 65f5eea; rjayroach 6f057ef (evals).
+
+  Simplification: a block is checked by wsm's own schema engine, with the package's schema composed in, not by `<tool> section --validate`. agm alone has a check of its own, `agm __section_check`.
+
+  Debts: wsm still reads `agm.agents.coordinator` (anfs-6g8un) and `psm.skills`/inherit (anfs-un9dt), and the ownership check does not flag them. The SDK's schema is not regenerated (anfs-ts6zw), nor the ui's vendored SDK. "block" is a new glossary word, for the person to settle (domain-modeling). anfsd needs a rebuild and restart for the runtime change.

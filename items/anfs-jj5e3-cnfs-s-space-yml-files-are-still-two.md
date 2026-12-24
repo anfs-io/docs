@@ -3,9 +3,10 @@ type: item
 id: anfs-jj5e3
 title: "cnfs runs wsm migrate: its space.yml files are two YAML documents and the old shape"
 kind: task
-state: draft
+state: done
 unit: wsm-spaces
 created: 2026-12-19
+closed: 2026-12-24
 generated: {by: claude-code, at: "2026-12-19T18:05:40+08:00"}
 ---
 
@@ -31,3 +32,10 @@ dsm store; dsm lint             # the cnfs stores still found, no deprecation wa
 Keep `dispatch:` (do not take its `rules:`) until the machines that dispatch cnfs run anfsd
 v0.9.0 or later (anfs-jk4ju): an older anfsd reads only `dispatch:`. Until cnfs migrates, dsm and
 agm read its old shape with lint warnings. cnfs's own agents commit it.
+
+## Log
+
+### 2026-12-24
+
+- state: draft → done (claude-code)
+- done by anfs-98gdy's wsm migrate: cnfs/apps and cnfs/partitia are one YAML document each and in the new shape (cnfs 09fe102) (claude-code)

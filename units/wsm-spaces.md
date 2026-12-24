@@ -243,9 +243,7 @@ None left: the draft's four were answered on 2026-10-21 (decisions 13–17).
 - [anfs-g85i](../items/anfs-g85i-review.md) plan, ready: Review of space management (2026-12-14)
 - [anfs-u4xd4](../items/anfs-u4xd4-wsm-move-a-repository-between-spaces-its.md) task, ready: wsm: move a repository between spaces, its clone and local work with it (no wsm repo move)
 - [anfs-7lsa5](../items/anfs-7lsa5-wsm-on-entering-a-space-completes-it-on.md) plan, ready: wsm on entering a space completes it: on_enter auto, ask or off, a setting that cascades
-- [anfs-98gdy](../items/anfs-98gdy-space-yml-by-tool-the-space-s-own-keys.md) plan, ready: space.yml by tool: the space's own keys at the top, then one block per package that reads it
 - [anfs-18cb](../items/anfs-18cb-forms-for-the-person-s-config-files.md) plan, draft: Forms for the person's config files: space.yml first, from a schema that validates and asks
-- [anfs-jj5e3](../items/anfs-jj5e3-cnfs-s-space-yml-files-are-still-two.md) task, draft: cnfs runs wsm migrate: its space.yml files are two YAML documents and the old shape
 - [anfs-pvkbg](../items/anfs-pvkbg-extension-keys-x-tool-which-anfs-files.md) idea, draft: space.yml's top-level keys are resources, each read by one tool (not x-<tool>, not tool names)
 - [anfs-yn1ip](../items/anfs-yn1ip-anfs-src-new-source-templates-and-a.md) plan, draft: anfs src new: source templates and a wizard that sets up a whole organisation (spaces, repos)
 - [anfs-582d5](../items/anfs-582d5-keep-in-view-wsm-moves-a-space-on-disk.md) idea, draft: Keep in view: wsm moves a space on disk and tells others (Claude Code's per-folder state follows)
@@ -260,9 +258,11 @@ None left: the draft's four were answered on 2026-10-21 (decisions 13–17).
 - [anfs-8cgg](../items/anfs-8cgg-repo-push.md) plan, done: `push`: `anfs src push` and `wsm repo push` on `lib/anfs/repo.sh`
 - [anfs-wpnn](../items/anfs-wpnn-push-spec.md) plan, done: Log: wsm-spaces/05-push-spec (r-20261023-1, core 589bacf, wsm 0.11.0)
 - [anfs-a14pw](../items/anfs-a14pw-wsm-id-new-writes-id-above-a-leading.md) bug, done: wsm id --new writes id: above a leading ---, leaving space.yml two YAML documents
+- [anfs-jj5e3](../items/anfs-jj5e3-cnfs-s-space-yml-files-are-still-two.md) task, done: cnfs runs wsm migrate: its space.yml files are two YAML documents and the old shape
 - [anfs-mtsyn](../items/anfs-mtsyn-space-repositories-as-sources-source-on.md) plan, done: Space repositories as sources: source: on a repository entry; links: and stores.also removed
 - [anfs-3corl](../items/anfs-3corl-wsm-ls-a-declared-space-never-installed.md) task, done: wsm ls: a declared space never installed here shows '- - no id'; say 'not installed'
 - [anfs-49rxo](../items/anfs-49rxo-skills-cascade-a-skill-installed-in-a.md) task, done: Skills cascade: a skill installed in a space reaches its subspaces, as a setting
+- [anfs-98gdy](../items/anfs-98gdy-space-yml-by-tool-the-space-s-own-keys.md) plan, done: space.yml by tool: the space's own keys at the top, then one block per package that reads it
 - [anfs-dnde2](../items/anfs-dnde2-wsm-home-move-the-claude-adapter-skips-a.md) bug, done: wsm home move: the claude adapter skips a project folder that is a link, leaving it dangling
 - [anfs-vib02](../items/anfs-vib02-donwunder33-its-space-and-docs-store-wsm.md) task, dropped: donwunder33: its space and docs store (wsm new, a docs repo, dsm), after organization new
 <!-- /dsm:items -->
