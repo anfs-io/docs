@@ -3,9 +3,10 @@ type: item
 id: anfs-pcvv
 title: "stack/txtx: the linux-arm64 source build fails on the supervisor_ui feature"
 kind: bug
-state: ready
+state: done
 unit: stacks
 created: 2026-12-16
+closed: 2026-12-24
 generated: {by: claude-code, at: "2026-12-16T13:13:39+08:00"}
 ---
 
@@ -20,3 +21,9 @@ against the pinned tag's Cargo.toml. Log: the VM's ~/.local/state/pmm/logs/machi
 **Log:** 2026-12-16: fixed in stack 9e188cb (txtx 0.1.1, `--no-default-features --features cli`); solana-spike's by-hand build with the same flags on linux-arm64 (v0.5.2): ok, 264 s. Not yet pushed.
 
 Closed done by the coordinator (2026-12-24, triage of the ready items): Done: extensions 9e188cb (txtx 0.1.1).
+
+## Log
+
+### 2026-12-24
+
+- state: ready → done (claude-code)
