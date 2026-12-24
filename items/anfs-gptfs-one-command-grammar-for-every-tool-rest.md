@@ -657,3 +657,55 @@ psm's job (claude-code), merged: kernel e9f12c2a, sdk 020bd1d.
 installed for (Claude Code, OpenCode: the skills CLI's agent ids); the glossary's word for them
 is harness, and agm already has `harness list`. a) `psm harness list|remove` (the state kind
 harnesses). b) keep `agent`. Rec: a.
+
+agm's job (claude-code), part A merged: kernel 1e19666b and 3b3485ab (the SDK vendored),
+extensions 133a75c, runtime 1ec0dc7, sdk 2319d77.
+- Renames: `apply` (sync); `session claim|create|remove|logs` (take, new, stop, read); `skip
+  create|remove` (new, end; events `skip.created`, `skip.removed`); `interaction create`;
+  `message count` (summary). Every noun a state kind; no `--alias`, no `--grant read`; every `-n`
+  verb in the plan shape (`session claim|release|create|remove`, `skip remove`, `dispatch
+  pause|resume`).
+- `agm run` folded into session (anfs-wro23 Q14 b, lib/agm/headless.sh): `agm session ls
+  [--headless]` (HOST `headless`), `show|logs|rm <id>`, `agm session create --event <id> [--route
+  R]` (was redispatch). lib/agm/dispatch.sh: `agm dispatch pause|resume|show`, `agm dispatch
+  route ls` (through `anfsd routes`), `agm dispatch -n <event>` (anfsd match). `agm unhandled`
+  goes: `agm message ls --kind=unhandled`.
+- (A) `anfsd.routes`: anfsd's key, `anfsd routes` (`--json` field `route`, ROUTE), `anfsd.rules`
+  refused naming it; the anfsd block's schema, wsm's old-shape names and migrate, `anfs bus
+  status`. Every space.yml of this host's sources checked (`wsm validate`, 13 spaces ok): none
+  has `rules:` or `routes:`, nothing to migrate. The consumers' glossary: `route` (rule avoided:
+  validate's word), and the headless agent session in agent session, wake, dispatch, pause.
+- Callers: anfs/claude's hook (`message count --json`), bosun (`session claim`), herdr's
+  template (`session create`), the adapters' `agm apply`; the agents collection's tile reads
+  `agm.session.list` where host is headless.
+- Tests: agm's 11 files (headless.bats was runs.bats), core rpc, anfsd bus and lib, wsm repos,
+  validate, list, repo-move, migrate; claude (hook.bats "the space's wsm.anfs beats WSM_ANFS":
+  also on main), bosun, herdr; runtime `go test ./...`; ownership, layering, calls ok; the
+  agm plugin's 10; the SDK's 78; the ui's 396 (the same 10 as at e9f12c2a), fleet-ui's 24;
+  Harnesses, Drift, a harness and a space's Hooks on a trial ui (9498) through Playwright's
+  headless shell, light and dark, no page errors. `anfs tool validate agm`: grammar fails only
+  on `work`. Partitia calls no `agm.*` method: no hand-back.
+- Not done: part B, `agm work` → `agm job` (`ANFS_WORK` → `ANFS_JOB`, `$XDG_DATA_HOME/anfs/work`
+  → `jobs`): it renames every entry script's preamble (lib/anfs/work.sh, about 400 lines across
+  kernel, extensions, anfs/anfs and runtime) and the home of every job in flight; landed while
+  the wsm job and the triage agents work in `~/.local/share/anfs/work`, their next `agm work`
+  fails and their branches conflict. It wants a quiet host: the merge, then at once the move
+  (`mv ~/.local/share/anfs/work ~/.local/share/anfs/jobs`, then `git worktree repair` in each
+  repository with a worktree there) and anfsd rebuilt. Also left: `wsm lease` into agm (Q8:
+  the wsm job's), the Go names (`Rule`, `rulesCmd`) and the run record's `rule` field.
+- Restart: anfsd (`anfs bus status` and `agm dispatch route ls` call `anfsd routes`, which the
+  running binary lacks); the ui (`anfs ui restart`: the vendored SDK).
+
+**Needs the person:** `agm dispatch` without `-n`: the decision names only the dry check (`agm
+dispatch -n <event>`), so the command refuses (64) without it, pointing to `agm session create
+--event <id>` (anfsd dispatches what arrives). a) keep the refusal. b) dispatch the event now (a
+second way to ask for a headless session). Rec: a.
+
+**Needs the person:** `agent.message` (a message into a session): this item's renames say
+`message.sent`, anfs-wro23 Q18 says `session.input`, and `message.sent` is already a note to a
+space's coordinator (anfsd's inbox, the coordinator's wake set). Not renamed. a) `session.input`.
+b) `message.sent` with a kind. Rec: a.
+
+**Needs the person:** part B (`agm job`, `ANFS_JOB`, the `jobs` directory) as one merge on a
+quiet host, the coordinator moving the directory and rebuilding anfsd right after. Rec: yes,
+when the wsm job and the triage agents have landed.
