@@ -274,3 +274,5 @@ target`; `iso validate`; `anfs validate source` and `installed`; `pcm validate i
     providers file and what is committed; `status` for accounts and vaults now? Recommended: yes.
 11. Q11: The plan's order: core's library, ppm and `anfs tool validate` first in one release, then
     the hook runner, then one job a tool deleting its old command, no aliases? Recommended: yes.
+
+**Decided:** (the person, 2026-12-25) questions 1 to 5 as recommended: `validate` the one verb for validation (`status` a running thing now, `test` exercising a live thing, `check` only a verdict on an action about to happen); the family from core's cli.sh (`validate <kind>`, `validate config`, `validate installed`, `anfs validate`); one output (THING RULE STATUS DETAIL, `--json`, exit 0/1, `--strict`, never writes); `validate <kind>` static; `anfs tool check` becomes `anfs tool validate`, the manifest's rows from `ppm validate package <dir> --json`, and `git check <hook>` keeps its name, calling each tool's `validate <kind> --staged`. Questions 6 to 11 are open.
