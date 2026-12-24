@@ -5,7 +5,7 @@ title: "Retire anfs/dev: builder commands to the kernel, bench to vrm, boxes del
 kind: plan
 state: draft
 unit: toolkit-api
-needs: person
+after: [anfs-0iq1y]
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T08:50:57+08:00"}
 ---
@@ -29,7 +29,12 @@ already planned away (anfs-hps9).
 
 Verdict: retire the package, split by what each piece serves.
 
-**Needs the person:**
+**Decided:** the person's go (2026-12-25), every recommendation below as written, in the order
+Q4, Q6, Q7, Q5, Q3, Q2 (last, on the hooksPath fix and anfs-0iq1y's runner), then Q1. Q1's name
+is `anfs/tool`: "good for now; maybe we'll change it later". Once nothing is left in anfs/dev, the
+package is deleted.
+
+The questions as they were put:
 
 1. `anfs tool new|check` and `anfs callback list` go to a kernel package for developers, beside
    tool.sh and the anfs-tool skill, with bats-core: its name (`anfs/builder`? `anfs/tool`?) and
@@ -46,3 +51,53 @@ Verdict: retire the package, split by what each piece serves.
 6. Delete the legacy: the lifecycle `upgrade` loop and its old fixtures, `replaces: [anfs/anfs]`,
    the `ppm-hooks` moves (anfs-hook and agm work), bash.bats, install.sh.
 7. space.bats: rewritten for the rules-off space.yml, or deleted with the rules.
+
+## Log
+
+- Built (claude-code, 2026-12-24), each piece merged to main (ff) before the next, not pushed:
+  - Q4: `ppm container`, `ppm vm`, `ppm user` deleted (dev 0.8.0); the test boxes are pcm's and
+    pmm's resources, an install in one `install.sh --sources /src` (anfs/anfs AGENTS.md). ppm
+    loads no commands from `ppm.d` now (kernel AGENTS.md says so). anfs-hps9 done in passing.
+    First, `anfs callback list` asks ppm's library (`ppm_installed`), never its records: the
+    ownership fail gone. anfs/anfs 96da3b0, c86901a; kernel 7c0fa2c9.
+  - Q6: the legacy deleted (dev 0.9.0): lifecycle's `upgrade` loop, `lc_pin_env`,
+    `lc_old_core_known`, lcuser's old shape (`fixtures/lifecycle` is the one shape now),
+    `replaces: [anfs/anfs]`, the `ppm-hooks` move in anfs hook and in agm work, bash.bats,
+    install.sh. `ppm install core/pmm` is `anfs/pmm`. Nothing called them. anfs/anfs 84ea3d4;
+    kernel d322586a.
+  - Q6's kernel commit found the kernel's layering ratchet red on the whole checkout: 86 hits no
+    pre-commit had seen while core.hooksPath named a runner that was not there (anfs-mku3m's
+    move, repaired in 99e8c4ec), and 10 paid entries. Listed under anfs-6g8un (kernel e7b82037)
+    so a commit that stages `.layering-allow` lands; bbd464ab has since dropped 48 of them as
+    core's own words.
+  - Q7: space.bats deleted with the rules, and `depends: [go]` with it (dev 0.10.0). anfs/anfs
+    887eb4e.
+  - Q5: the round trips, harness, lifecycle (onboard, reinstall, remote), LIFECYCLE.md and
+    fixtures to anfs/anfs's top-level `tests/`; firstmate's roundtrip uses
+    `tests/harness`. anfs/anfs e20e962; kernel 6ac4e5b9; extensions a87ea0d.
+  - Q3: `vrm perf <release> --now [package...]`: the release's benchmark set timed by hand, its
+    rows on stdout only (BENCHMARK SIZE MS, `--header`, `--json`), the compare with this host's
+    last release on stderr with the resource's thresholds, exit 1 on a fail; core's
+    `anfs_tool_bench` gone, bench.bats is vrm's (`packages/vrm/tests/bench.bats`). anfs tool
+    bench gone (dev 0.11.0). kernel 0a383e64; anfs/anfs 76df439.
+  - Q1: the kernel package `anfs/tool` (`packages/tool/`: anfs tool new and check, anfs callback
+    list, bats-core, tool.bats and callback.bats) and the stack `anfs/tool` (the package and the
+    anfs-tool skill); cim's `tests/linux/run` checks with `/src/anfs/kernel/packages/tool/...`;
+    the docs say `stm install anfs/tool` (dev 0.12.0). kernel 0896a1bf; extensions 855eceb;
+    anfs/anfs 747d07a.
+  - Tests: only the suites moved or touched, each in a temp HOME: lifecycle.bats 24/24,
+    hooks.bats 10/10, tool.bats 21/21, callback.bats 2/2, vrm's bench.bats 7/7 and perf.bats 5/5,
+    vrm.bats 8/8, agm's work.bats 32/32, core's callbacks.bats 19/19, tests/ownership.bats 10/10;
+    `tests/ownership.sh` 0 on kernel, extensions and anfs/anfs; `anfs tool check` no new fail on
+    each touched package (anfs-tool's `commit` fail is the one it had). The round trips and
+    lifecycle were not run (they install on a host). core's isolation.bats has 3 fails, none
+    anfs/tool's (cxm, tsm, wsm and others').
+- **Blocked by:** Q2 (`anfs hook` into `anfs source`, hooks.bats to core) waits for anfs-0iq1y's
+  runner calling `<tool> git check <hook>`, not on kernel main yet (the hooksPath fix is,
+  b294cb3f). What is left of anfs/dev is that: `anfs hook` and hooks.bats; once Q2 lands the
+  package is deleted.
+- On this machine anfs/dev 0.7.0 is installed (a link install). Its `~/.local/bin/anfs-tool`,
+  `anfs-callback` and `~/.local/lib/ppm.d/dev` links now dangle; `anfs-hook` still works.
+  Installing anfs/tool here instead: `ppm remove anfs/dev` first (its links, and bats-core if
+  ppm brewed it; go stays, requested by manual too), then `stm install anfs/tool` (the package,
+  bats-core again, the anfs-tool skill). Not done: the person's.
