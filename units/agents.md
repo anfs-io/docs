@@ -60,6 +60,7 @@ and 04. 01 only writes the log and reads it, in the format 02 ships as is.
 - [anfs-ho9n](../items/anfs-ho9n-core-ui-s-default-host-port-9292-clashes.md) bug, ready: core/ui's default host port 9292 clashes with gemstash
 - [anfs-f03d](../items/anfs-f03d-dispatch-on-end-to-end-budgets-a-pause.md) plan, ready: dispatch on, end to end: budgets, a pause flag, a breaker, TRACEPARENT, systemd units
 - [anfs-1e99h](../items/anfs-1e99h-services-depend-on-infrastructure-only.md) plan, ready: Services depend on infrastructure only: agm and anfsd talk over the bus, not each other
+- [anfs-l0jgc](../items/anfs-l0jgc-anfsd-s-hard-coded-tool-calls-become.md) plan, ready: anfsd's hard-coded tool calls become declared callbacks: lander, sink, post-merge, webhook sources
 - [anfs-t1eky](../items/anfs-t1eky-runs-on-any-harness-anfsd-runs-declared.md) plan, ready: Runs on any harness: anfsd runs declared work; agm pairs each harness's adapter with herdr's host
 - [anfs-ug6j](../items/anfs-ug6j-verify-under-load.md) bug, draft: verify: under load
 - [anfs-wh85](../items/anfs-wh85-runs-file-reports-by-event.md) idea, draft: Runs file reports by event
@@ -94,6 +95,7 @@ and 04. 01 only writes the log and reads it, in the format 02 ships as is.
 - [anfs-30w1u](../items/anfs-30w1u-anfsd-reads-each-space-s-own-approvals.md) bug, draft: anfsd reads each space's own approvals only: inherit them, tightening only, as the policy rule says
 - [anfs-3x19l](../items/anfs-3x19l-review-anfsd-s-jobs-the-bus-daemon.md) task, draft: Review anfsd's jobs: the bus daemon against the work it took on before agm, dsm, rsm and fleet
 - [anfs-591ku](../items/anfs-591ku-agm-work-merge-fast-forward-a-job-into.md) task, draft: agm work merge: fast-forward a job into its sources' main, checked, with source.updated
+- [anfs-5biq8](../items/anfs-5biq8-retire-roles-one-coordinator-per-space.md) task, draft: Retire roles: one coordinator per space (definitions, agm.agents, per-role leases and commands)
 - [anfs-72pd1](../items/anfs-72pd1-anfsd-s-and-nats-s-state-read-around.md) plan, draft: anfsd's and nats's state read around them: agm, wsm, anfs bug, anfs-bus, the ui, a hook
 - [anfs-97sld](../items/anfs-97sld-runs-through-herdr-can-reach-herdr-core.md) bug, draft: Runs through herdr can reach herdr-core's socket: no HC_* in a run, the socket among its secrets
 - [anfs-9h15d](../items/anfs-9h15d-handlers-on-the-bus-a-package-declares.md) plan, draft: Handlers on the bus: a package declares the events or clock it takes; anfsd runs its command
@@ -101,11 +103,11 @@ and 04. 01 only writes the log and reads it, in the format 02 ships as is.
 - [anfs-hau7f](../items/anfs-hau7f-the-shipper-drains-a-backlog-at-one.md) bug, draft: The shipper drains a backlog at one scope's rate: batches taken fairly across scopes
 - [anfs-ip65w](../items/anfs-ip65w-anfsd-in-production-what-limits-it-scale.md) task, draft: anfsd in production: what limits it (scale, security, operations) and the items to make it ready
 - [anfs-iwpr3](../items/anfs-iwpr3-the-inbox-and-approvals-in-agm-requests.md) plan, draft: The inbox and approvals in agm: requests by the tools, performed by the CLI that answers
-- [anfs-l0jgc](../items/anfs-l0jgc-anfsd-s-hard-coded-tool-calls-become.md) plan, draft: anfsd's hard-coded tool calls become declared callbacks: lander, sink, post-merge, webhook sources
 - [anfs-mxs1l](../items/anfs-mxs1l-backup-and-restore-of-a-host-s-anfs.md) plan, draft: Backup and restore of a host's anfs state: the log, anfsd's records, the bus's users; a drill
 - [anfs-n6t6q](../items/anfs-n6t6q-audit-an-off-host-append-only-copy-of.md) plan, draft: Audit: an off-host, append-only copy of each host's event log; a rewritten month file detected
 - [anfs-nbnay](../items/anfs-nbnay-event-log-retention-month-files-archived.md) plan, draft: Event log retention: month files archived past a window, runs/ and anfsd's records pruned (F8)
 - [anfs-ne9ln](../items/anfs-ne9ln-a-help-sweep-ran-a-bare-agm-resume-a.md) bug, draft: A help sweep ran a bare agm resume: a command that changes the machine ran without asking
+- [anfs-qddyy](../items/anfs-qddyy-run-profiles-a-space-declares-what-a-run.md) plan, draft: Run profiles: a space declares what a run may use; a run starts with one, picked never invented
 - [anfs-r43pk](../items/anfs-r43pk-a-space-governs-its-own-repositories-a.md) bug, draft: A space governs its own repositories: a subspace's guard is delegated to its own space.yml
 - [anfs-rbutu](../items/anfs-rbutu-fenced-headless-work-through-agm-a-job-s.md) idea, draft: Fenced headless work through agm: a job's agent in the adapter's turn, the 02d fence kept
 - [anfs-tu6kr](../items/anfs-tu6kr-messages-between-spaces-addressed-to-a.md) plan, draft: Messages between spaces: addressed to a space's coordinator, routed by package; a bug one type

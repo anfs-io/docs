@@ -3,7 +3,7 @@ type: item
 id: anfs-l0jgc
 title: "anfsd's hard-coded tool calls become declared callbacks: lander, sink, post-merge, webhook sources"
 kind: plan
-state: draft
+state: ready
 unit: agents
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T11:41:46+08:00"}
@@ -31,3 +31,9 @@ Asked (answered below):
 **Decided:** (the person, 2026-12-25) Q1–Q3 yes: a webhook source's payload mapping is a jq program in the service's package, anfsd runs jq on the body; the report sink question dropped (anfs bug and its sink deleted; a bug report is a kind of message); handlers' declarations (this item's callbacks are handlers, anfs-wro23 Q32) reach anfsd on the bus, ppm publishing them into the KV bucket (anfs-1e99h Q2) at install and remove. No telemetry command: the telemetry package provisions through its space.yml block (apply and remove, anfs-un9dt), no CLI of its own.
 
 **Decided:** (the person, 2026-12-25) Q4 (added): the telemetry block's apply stamps every alert it creates with its space (`anfs_space`), and the mapping takes the event's space from it; an alert without it is refused, never guessed. All answered.
+
+## Log
+
+### 2026-12-24
+
+- state: draft → ready (claude-code)
