@@ -36,3 +36,5 @@ From `03-cli-parity`'s review with the person (2026-12-14). Each needs a decisio
   `pcm init` writes a starter; `-a` widens `list`/`ps` to everything, as pmm's. Sources'
   containers stay the catalog. Any Compose project is a pcm project.
 - `network`: pmm only (networks: `units/catalog.md`, decided 2026-12-15).
+
+Closed done by the coordinator (2026-12-24, triage of the ready items): Built on main: pmm logs, pcm bind/unbind (bind.sh), pcm init, pmm init.
