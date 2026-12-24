@@ -322,7 +322,7 @@ More places to look:
 - **A package will not install:** `ppm install -n <package>` lists what would be linked, kept or in the way; `ppm dependency list <package>` its dependency tree.
 - **A container resource is refused:** `pcm validate container <service>`; for machines, `pmm validate machine` and `pmm validate image`.
 - **A dispatch rule does not fire:** `agm rules` (status and reason with `--json`), then `agm match` with the event to see why. `anfs bus reload` rereads the rules.
-- **Skills missing for an agent:** `psm ls` (`ok`, `partial`, `missing`), then `psm sync`.
+- **Skills missing for an agent:** `psm ls` (`ok`, `partial`, `missing`), then `psm apply`.
 - **Listeners between tools:** `anfs callback list` (anfs/dev) shows who listens to which tool's events, `ok` or `stale`.
 - **It is a bug in the tool:** `anfs bug`, above.
 
@@ -514,8 +514,8 @@ One line per command. Options are on each command's `--help`.
 | --- | --- |
 | `psm list` | Each declared skill: ok, partial, missing |
 | `psm install <skill-spec>...` | Install a source's skills, or one |
-| `psm sync [config...]` | Install declared skills that are missing or not linked to every agent |
-| `psm update [config...]` | Update remote skills; re-copy local ones |
+| `psm apply [config...]` | Install declared skills that are missing or not linked to every agent |
+| `psm upgrade [config...]` | Update remote skills; re-copy local ones |
 | `psm remove <skill>...` | Remove skills |
 | `psm prune` | Remove installed skills no config declares |
 | `psm repo <list\|add\|remove>` | The repos skills come from |

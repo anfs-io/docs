@@ -30,4 +30,4 @@ After the merge, the coordinator notes the cases already known (cnfs's feedback 
 
 ## Done when
 
-- The command and skill are merged and installed (`psm update` or what installs core's skills), the seed is noted, and `anfs interaction ls` shows it. Revisit agents/07 when there are about 20 candidates or in three weeks.
+- The command and skill are merged and installed (`psm upgrade` or what installs core's skills), the seed is noted, and `anfs interaction ls` shows it. Revisit agents/07 when there are about 20 candidates or in three weeks.

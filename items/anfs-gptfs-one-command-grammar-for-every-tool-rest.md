@@ -634,3 +634,26 @@ ppm's job (claude-code), merged: kernel 5e68a676, sdk 9204710, extensions 4b4164
 - Not moved to the plan shape: ppm's actions (ppm is in a triage agent's area today): renames only.
 - The live ui runs the source clone's code: `anfs ui restart` picks up the Packages kind's new
   method (until then its Packages page reads `ppm.list`, which no longer exists).
+
+psm's job (claude-code), merged: kernel e9f12c2a, sdk 020bd1d.
+- `CLI_NOUN=skill`: `skill list|show|install|remove|apply|upgrade|prune`, typed as before
+  (`psm list`), the methods `psm.skill.*`; `sync` is `apply`, `update` `upgrade`; the aliases
+  `add` and `status` go with every `--alias` and `--grant read`. `section show` came with the dsm
+  job (core's group). psm's agents are a state kind (noun agent). `implode` takes `-n` and is in
+  the plan shape. Callers: agm's sync (`psm apply`), psm's ppm callback, the ui's Skills kind
+  (`psm.skill.list`, `psm.skill.show`), the keys table, docs and skills.
+- Tests: psm's skills and scope (36 and scope 1: also on main), agm, core rpc, rpc-declared,
+  sections, registry (41–43, 77, 78), upgrade-leftovers (1–3: also on main); tool; ownership,
+  layering, calls ok; `anfs tool validate psm`: no fail (dry-run ok now: implode's `-n`);
+  the SDK's 85; the ui's 396 (the known three), fleet-ui's 24, the plugins'; Skills and a skill's
+  page on a trial ui through Playwright's headless shell, two sizes, light and dark, no console
+  errors. Partitia calls no `psm.*` method: no hand-back.
+- Not moved to the plan shape: install, remove, apply, upgrade, prune and agent remove print
+  their plans as text through `_plan_say` and core's skill library (`anfs_skill_sync_rows`,
+  shared with wsm): their own merge, with wsm's skill commands.
+- The live ui reads Skills with `psm.skill.list` once restarted (`anfs ui restart`).
+
+**Needs the person:** psm's `agent list|remove` lists and unlinks the harnesses skills are
+installed for (Claude Code, OpenCode: the skills CLI's agent ids); the glossary's word for them
+is harness, and agm already has `harness list`. a) `psm harness list|remove` (the state kind
+harnesses). b) keep `agent`. Rec: a.

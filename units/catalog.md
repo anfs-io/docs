@@ -99,7 +99,7 @@ one resolution, and "where did this come from" is always a file to open.
   it is installed (user scope, a space, a harness's folder), never copied and never through npx;
   every other skill is npx's, wrapped by psm, which links any address naming a source skill
   instead. No local skills directory: skills are developed in a source, like packages. Whoever asks
-  sets the scope (the person's user source, a space, perhaps a package, `psm add` by hand); psm
+  sets the scope (the person's user source, a space, perhaps a package, `psm install` by hand); psm
   records every install. Plan `03-skills`.
 
 - **The scope rule (2026-12-14):** definitions live in sources (or a tool's `~/.config/<tool>`, or
