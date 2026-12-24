@@ -161,3 +161,5 @@ pdm publish <image> --to <target>
 
 Not confirmed: a GHCR per-layer limit; Hetzner's changelog (not read directly); coldsnap →
 register-image → boot end to end.
+
+Closed done by the coordinator (2026-12-24, triage of the ready items): exploration: Decided 2026-12-14 (findings, no code); push built another way (anfs-6733 done).
