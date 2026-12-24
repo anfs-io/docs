@@ -82,6 +82,14 @@ a package's `meta:` key or an extension point.
 
 A stack package's side of a contract, which core discovers and never names.
 
+### verb
+
+A command's last word, a standard method or an action, declared once in core's `lib/anfs/verbs`
+with its grant, whether it takes `-n`, its inverse and its past tense (its event's).
+
+- Avoid: verb register (the register is the notices'), subcommand
+- Decided: anfs-gptfs
+
 ## Fleets
 
 ### fleet
