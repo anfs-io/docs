@@ -36,7 +36,7 @@ the work belongs to the coordinator and the tools.
 
 ## The proof: a runbook for the person
 
-**Needs the person:** one real report, end to end, in your session at the space's root. Nothing
+Asked (answered below): one real report, end to end, in your session at the space's root. Nothing
 below was filed or started by an agent.
 
 The bug: anfs-ugff, `ppm upgrade` marks a cask failed when `brew upgrade` exited 0 (kernel,
