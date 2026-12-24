@@ -4,7 +4,6 @@ id: anfs-0iq1y
 title: "The gates: fast static checks at commit, the whole at release; versions bumped at release only"
 kind: plan
 state: draft
-needs: person
 unit: toolkit-api
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T08:51:44+08:00"}
@@ -32,5 +31,25 @@ tool checks at pre-commit, commit-msg or pre-push; empty for most). The hook run
 `<tool> git check <hook>` for each installed tool, with no paths and no linked hook pieces. rsm
 reads versions through `ppm git ls`; dsm's `log` and `commits` fold into `dsm git ls`.
 
-**Needs the person:** the names: `<tool> git ls` and `<tool> git check <hook>` (Claude: yes;
-`ls` as every list, `check` as `anfs tool check`)?
+**Decided:** (the person, 2026-12-25) the generic git API, in every tool from core's cli.sh:
+
+```
+<tool> git history ls [NAME] [filters] [--limit N --after C] [--json]
+<tool> git history show <commit>
+<tool> git diff [BASE..HEAD]
+<tool> git status
+<tool> git check <hook>
+```
+
+- `git history ls`: the commits that touched the tool's records (commit, date, author, subject,
+  trailers, records), scoped to the files its `meta.kinds[]` declares; a tool adds columns (ppm:
+  the version at each commit). `--trailer KEY[=VALUE]` filters by trailer.
+- `git history show <commit>`: that commit as the tool's records, with a record-level summary.
+- `git diff BASE..HEAD`: the tool's records a range changed, and what each needs (`ppm changed`
+  becomes `ppm git diff`).
+- `git status`: the tool's records with uncommitted changes.
+- `git check <hook>`: the tool's checks at pre-commit, commit-msg or pre-push (empty for most);
+  the hook runner calls it for each installed tool, no paths and no linked pieces.
+- Outside the group, on every read: `--at <rev>` (the records as at a commit).
+- Replaces dsm's `log` and `commits`, ppm's `changed`, rsm's direct `git log -p`, the linked hook
+  pieces. Every list through table.sh (filters, `--json`, paging); RPC with read grants.
