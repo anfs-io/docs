@@ -60,3 +60,19 @@ Waits for the dsm-speed work's fixture generator.
     anfsd's tools' `-h` need anfs/nats's library in the temp HOME (skipped with a warning);
     a 20k lint benchmark if lint matters at that size; the first release to run the step is
     0.52.0.
+
+### 2026-12-25
+
+- The bench prints, the caller redirects (the person's call): `anfs_bench_run <package>...`
+  prints its rows (`benchmark TAB size TAB ms`) on stdout, only they, and appends to no file.
+  `anfs tool bench`: its list BENCHMARK SIZE MS on stdout (piped, TSV to redirect; `--header` a
+  first line of the keys, `--columns`' too; `--json`); the compare against `vrm perf <release>
+  --last` on stderr (a warning a row over +20% or +100%, a note of the counts); exit 1 on a
+  fail. vrm's gate redirects the rows into its state; the freeze's `perf` step alone appends
+  them to `releases/<name>/perf.tsv`, adding release, date and host: nothing writes the history
+  but the release. The gate's warn, fail and `--perf-why` unchanged. vrm calls the library, not
+  `anfs tool bench`: anfs/dev is not a dependency of vrm.
+  - kernel@4443230e, anfs@2567981.
+  - tests: dev `tests/bench.bats` (7: stdout rows only, `--header`, the redirect appends, nothing
+    written), vrm's six bats files (41), ownership 0, anfs tool check on core, vrm and dev: no
+    new fail (vrm help-width, dev keeps, anfs-tool commit as on main).
