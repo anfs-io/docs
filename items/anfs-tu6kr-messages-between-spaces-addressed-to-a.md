@@ -26,3 +26,11 @@ its organisation; a bug report is one type of message.
 
 Why: a bug report is one case of a space asking another's coordinator for work; one mechanism,
 addressed and routed, replaces a report flow of its own.
+
+**Decided:** (the person, 2026-12-25) the inbox is agm's, as `agm message`: `agm message ls` (the
+messages for the coordinator of the space at `.`; a SPACE, or `--to person` for the person's,
+across spaces), `agm message show <id>`, `agm message answer <id>` (approve, refuse), `agm message
+send --to SPACE`; filters, `--json` and paging as every list. One entry is a message (an approval
+to give, work nobody handled, a report, a note between coordinators); the space is its address,
+the coordinator or the person its reader, NATS only carries it. `anfs inbox` goes. Not "queue"
+(it implies order, and the word is the bus's), not "inbox" (a place, not the thing in it).
