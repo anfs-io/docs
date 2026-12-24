@@ -3,9 +3,10 @@ type: item
 id: anfs-kc7ri
 title: "wsm show and psm ls: one yq over the installed packages' package.yml, not one per package"
 kind: task
-state: ready
+state: done
 unit: ui
 created: 2026-12-23
+closed: 2026-12-24
 generated: {by: claude-code, at: "2026-12-23T07:17:03+08:00"}
 ---
 
@@ -24,6 +25,10 @@ file, so it still gives nothing alone); `anfs_skill_agent_folders` likewise over
 packages.
 
 ## Log
+
+### 2026-12-24
+
+- state: ready → done (claude-code)
 
 - 2026-12-23: wsm show anfs 5.28 s / 270 yq → 1.98 s / 30; psm ls 10.58 s / 612 → 1.95 s / 12;
   wsm ls and wsm repo ls unchanged (12 yq, no skill lookups). Text and --json output identical.
