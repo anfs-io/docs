@@ -660,13 +660,17 @@ anfs's job (claude-code), merged:
 - `anfs tool validate` never reaches anfs or ppm (they live in `distro/bin`, no package's
   `home/.local/bin`): their rows were checked by hand (tool.sh's `_tc_grammar` on each).
 
-**Needs the person:** `anfs notify` (send, show, subscription list|create|remove) has no noun of
+Asked (answered below): `anfs notify` (send, show, subscription list|create|remove) has no noun of
 a kind, and anfsd runs `anfs notify send`. a) `anfs notification send`, `notification channel
 list` (for show), `notification subscription list|create|remove`, a state kind notifications;
 anfsd's call follows in runtime. b) `notify` a state kind as it is (noun notify). Rec: a.
 
-**Needs the person:** `anfs source ssh` (a source's remote from https to ssh) ends in no verb.
+**Decided:** (the person, 2026-12-24) a: `anfs notification`, its channels and subscriptions; anfsd's call follows.
+
+Asked (answered below): `anfs source ssh` (a source's remote from https to ssh) ends in no verb.
 a) `anfs source update [<source>...] --ssh`. b) a verb `ssh` added to the verbs file. Rec: a.
+
+**Decided:** (the person, 2026-12-24) a: `anfs source update [<source>...] --ssh`.
 
 ppm's job (claude-code), merged: kernel 5e68a676, sdk 9204710, extensions 4b4164d.
 - `CLI_NOUN=package`: `package list|show|install|upgrade|remove|prune|path|cd|move|implode`, typed
@@ -707,10 +711,12 @@ psm's job (claude-code), merged: kernel e9f12c2a, sdk 020bd1d.
   shared with wsm): their own merge, with wsm's skill commands.
 - The live ui reads Skills with `psm.skill.list` once restarted (`anfs ui restart`).
 
-**Needs the person:** psm's `agent list|remove` lists and unlinks the harnesses skills are
+Asked (answered below): psm's `agent list|remove` lists and unlinks the harnesses skills are
 installed for (Claude Code, OpenCode: the skills CLI's agent ids); the glossary's word for them
 is harness, and agm already has `harness list`. a) `psm harness list|remove` (the state kind
 harnesses). b) keep `agent`. Rec: a.
+
+**Decided:** (the person, 2026-12-24) a: `psm harness list|remove`.
 
 agm's job (claude-code), part A merged: kernel 1e19666b and 3b3485ab (the SDK vendored),
 extensions 133a75c, runtime 1ec0dc7, sdk 2319d77.
@@ -755,10 +761,14 @@ dispatch -n <event>`), so the command refuses (64) without it, pointing to `agm 
 --event <id>` (anfsd dispatches what arrives). a) keep the refusal. b) dispatch the event now (a
 second way to ask for a headless session). Rec: a.
 
-**Needs the person:** `agent.message` (a message into a session): this item's renames say
+Kept in view (the person, 2026-12-24): deferred; until then it stays as built.
+
+Asked (answered below): `agent.message` (a message into a session): this item's renames say
 `message.sent`, anfs-wro23 Q18 says `session.input`, and `message.sent` is already a note to a
 space's coordinator (anfsd's inbox, the coordinator's wake set). Not renamed. a) `session.input`.
 b) `message.sent` with a kind. Rec: a.
+
+**Decided:** (the person, 2026-12-24) a: `agent.message` → `session.input`.
 
 **Needs the person:** part B (`agm job`, `ANFS_JOB`, the `jobs` directory) as one merge on a
 quiet host, the coordinator moving the directory and rebuilding anfsd right after. Rec: yes,
@@ -803,6 +813,8 @@ pcm's job (claude-code), merged: kernel bfaaa359, sdk 0b32a49, extensions 7eb5ce
 upgrade -n` (once `outdated`, a read) and every other preview are refused to a run. a) a `-n` run
 of a command declared `--changes` is a read (cli_grant and the schema), for every tool. b) keep
 it. Rec: a.
+
+Kept in view (the person, 2026-12-24): deferred; until then it stays as built.
 
 pmm's job (claude-code), merged: kernel dddfd35b, sdk 6d0c589.
 - `CLI_NOUN=machine`: `machine run|up|down|apply|shell|exec|logs|ps|list|show|reset|remove|path|
