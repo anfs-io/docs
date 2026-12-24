@@ -6,7 +6,6 @@ kind: plan
 state: draft
 unit: toolkit-api
 created: 2026-12-24
-needs: person
 generated: {by: claude-code, at: "2026-12-24T10:52:28+08:00"}
 ---
 
@@ -320,7 +319,7 @@ The tools, in the order their users meet them (kernel, then extensions):
 - [ ] pikvm (6): `update` → `upgrade`; `run` → `exec`; `rw` → `unlock`; `ro` → `lock`; `copy-id` →
   `key create`; `msd with` → `msd exec`
 
-**Needs the person:** the questions below, each worded so "yes" takes the recommendation.
+Asked (answered below): the questions below, each worded so "yes" takes the recommendation.
 
 1. Q1: The shape: `<tool> [<noun> [<sub-noun>]] <verb>`, every command ending in a verb (a method or
    an action of core's verbs file), the five methods `list`, `show`, `create`, `update`, `remove`
@@ -415,3 +414,5 @@ Added 2026-12-25 (the person: to settle with this item's questions): agm's comma
 **Decided:** (the person, 2026-12-25) Q1–Q6, yes to all, as recommended: the shape and the four derived layers (Q1); short forms only from core's verbs file, every tool's own alias goes, `anfs ppm` becomes `anfs package` (Q2); the first kind's noun implicit on the command line only (Q3); one word an action, as the research's families, with `prune` a standard action (Q4); a noun-only command becomes its list or show, five exceptions (Q5; "rule"'s two meanings settled separately); dsm's field changes are update (`dsm set <id> state=done`), `dsm new`, `dsm list --unblocked` (Q6).
 
 **Decided:** (the person, 2026-12-25) Q7–Q12, yes to all: config by the methods (Q7); every noun declared in its package, the CLI's noun its kind's; agm's kinds session, job, message (run folded, roles gone), wsm's leases to agm, `anfs bug`'s part dropped (deleted) (Q8); standard method and action (consumers'), verb (developers') (Q9); the order, the git group and validate rows already done (Q10); THING CHANGE STATUS DETAIL rows for every plan and run (Q11); a run prints its rows by default, `-q` silences (Q12).
+
+**Decided:** (the person, 2026-12-25) Q13–Q17 and today's additions, yes to all: JSON Lines for every action's `--json` (item rows, summary, next), the six hand-built objects go, `anfs tool validate` runs each `-n` with a fixture (Q13); composed actions call each tool with `-n --json` and nest its rows, so every install, remove, upgrade and implode takes `-n` (Q14); asking: `-n` never asks (the dry run shows the plan and stops), the plan prints before every question with `-y` too, one library prompt (77 without a terminal), five home-made prompts go, a reversible change does not ask (Q15); exit codes as recommended (Q16); `next:` and the streams, one footer from the library (Q17). (A) "rule" keeps validate's meaning; space.yml's dispatch `rules:` become `anfsd.routes` (a route: which events wake the coordinator or run a handler), `agm rules` becomes `agm dispatch route ls`. (B) `agm dispatch pause|resume|show`; `match` is `agm dispatch -n <event>`; `redispatch` is `agm session new --event <id>`; unhandled work is a message kind; `job cd|env|path` stay actions; `agm session send`. (C) `anfs service ls|show|restart` across every package's services, `restart` in core's verbs. All questions answered.
