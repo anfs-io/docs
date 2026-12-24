@@ -289,7 +289,7 @@ The tools, in the order their users meet them (kernel, then extensions):
 - [x] dvm (1): `lint` → `validate` (g2buy)
 - [x] rsm (5): `space` → `entry list`; `facts` → `fact list`; `activity` → `activity show`;
   `history` → `output list`; `check` → `validate output` (g2buy)
-- [ ] vrm (3): `head` → `part update <release> <part> head=<commit>`; `perf` → `perf list`; `bump`
+- [x] vrm (3): `head` → `part update <release> <part> head=<commit>`; `perf` → `perf list`; `bump`
   goes (anfs-0iq1y)
 - [ ] iso (4): `pull`'s alias `get` goes; `catalog add` → `catalog create`; `catalog update` →
   `catalog pull`; `src list|path|cd` → `source list|path|cd`
