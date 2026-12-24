@@ -18,3 +18,5 @@ Found 2026-12-16 (the clean macOS 27 VM, `anfs-base-27`): after a successful bas
 default `ANFS_REPORT_TO=github` needs gh and core/system doesn't bring it. **Needs the person:**
 should the base include gh (core/system, or core/anfs `brew: [gh]`), or should a fresh machine's
 default report target work without it (a file until `gh auth login`, as the check could say)?
+
+Dropped by the person (2026-12-24, the triage of the ready items): `anfs report` deleted (agm message replaced it, kernel 698089c7+).
