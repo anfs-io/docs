@@ -63,3 +63,13 @@ Draft; the full spec after 09.
    drop it (`../units/catalog.md`, "Open")?
 4. **When**: the round trips need a VM to verify; this plan is the first to boot one since the
    suites went off. Run with the person present?
+
+## Log
+
+- Done in passing by anfs-fzo46 (claude-code, 2026-12-24; anfs/anfs c86901a, kernel 7c0fa2c9,
+  merged, not pushed): `ppm container`, `ppm vm` and `ppm user` deleted at once. The boxes stay
+  this source's resources (`containers/anfs-test-*`, `machines/anfs-test-macos`), run by pcm and
+  pmm themselves; an install in one is `install.sh --sources /src` (anfs/anfs AGENTS.md). The
+  round trips already called podman (`tests/harness`) and pmm directly, and moved to anfs/anfs's
+  top-level `tests/` (e20e962). The project files this plan named (`pmm.yml`, a `compose.yml` of
+  the boxes) were not made: the resources serve.
