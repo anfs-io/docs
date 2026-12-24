@@ -1,0 +1,17 @@
+---
+type: item
+id: anfs-97sld
+title: "Runs through herdr can reach herdr-core's socket: no HC_* in a run, the socket among its secrets"
+kind: bug
+state: draft
+unit: agents
+created: 2026-12-24
+generated: {by: claude-code, at: "2026-12-24T12:29:50+08:00"}
+after: [anfs-t1eky]
+---
+
+# Runs through herdr can reach herdr-core's socket: no HC_* in a run, the socket among its secrets
+
+From anfs-t1eky's question 4, deferred by the person (2026-12-25) until the plan is implemented: as built, agm's herdr session host passes `HC_*` into the program's environment, and herdr-core's socket can run commands outside a run's sandbox. Proposed: a run gets no `HC_*`, herdr-core's socket and state directories are among its secrets, and `hc` joins `Never`.
+
+Until this is settled, dispatched runs use the plain-process session host (anfs-t1eky question 5), not herdr's.

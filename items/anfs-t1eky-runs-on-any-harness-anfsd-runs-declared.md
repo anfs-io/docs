@@ -3,12 +3,12 @@ type: item
 id: anfs-t1eky
 title: "Runs on any harness: anfsd runs declared work; agm pairs each harness's adapter with herdr's host"
 kind: plan
-state: draft
 unit: agents
-needs: person
 refs: [anfs-6g8un, anfs-1e99h, anfs-umsto, anfs-zx2g6, anfs-1msga]
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T12:23:26+08:00"}
+state: ready
+after: [anfs-1e99h]
 ---
 
 # Runs on any harness: anfsd runs declared work; agm pairs each harness's adapter with herdr's host
@@ -150,7 +150,7 @@ plain-process host a host without herdr runs work as today.
 6. Later, its own item: runs on another machine (`hc run --on`), which needs the job's worktree,
    the run's directory and a signed-in harness there.
 
-**Needs the person:**
+Asked (answered below):
 
 1. The shape: anfsd runs a declared command for a dispatched run, agm's run command pairs the
    harness package's adapter (agm's existing one, extended) with the session host, and there is
@@ -175,3 +175,5 @@ plain-process host a host without herdr runs work as today.
    never a dependency of running them.
 6. Remote runs (`hc run --on`) are a later item of their own, not this plan: yes? A yes keeps this
    plan to one machine.
+
+**Decided:** (the person, 2026-12-25) questions 1, 2, 3, 5 and 6 as recommended: anfsd runs a declared command for a dispatched run, agm's run command pairing the harness package's adapter (extended with run, usage, summary, render and login, moved from runtime's `internal/harness`) with the session host, no anfsd adapter; that command declared by agm's package and read by anfsd with the other declarations (after anfs-1e99h); dispatched runs headless in a session-host terminal, watched live, stepped into by resuming; a plain-process session host beside herdr's, so herdr is how runs are watched, never needed to run them; remote runs a later item. This answers anfs-6g8un question 5. Question 4 (the sandbox and herdr-core's socket) is deferred until this is implemented: anfs-97sld; until it is settled, dispatched runs use the plain-process host.
