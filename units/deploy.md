@@ -133,7 +133,6 @@ deployment's own `main.tf`, and `.env.schema` for targets and blueprints.
 - [anfs-xwuo](../items/anfs-xwuo-ctm-slice-3-a-tenant-on-the-cluster-pool.md) plan, ready: ctm slice 3: a tenant on the cluster (pool, user, token, ACLs, VNet, VMID block)
 - [anfs-vuxkp](../items/anfs-vuxkp-cim-a-cim-upgrade-alone-marks-every-host.md) bug, ready: cim: a cim upgrade alone marks every host changed, blocking the cluster layer
 - [anfs-xxi1y](../items/anfs-xxi1y-cim-host-apply-counts-a-restart-handler.md) bug, ready: cim host apply counts a restart handler and a retrying journal-upload as changes
-- [anfs-nwwkm](../items/anfs-nwwkm-cim-after-a-reboot-the-site-agent-s.md) bug, ready: cim after a reboot: the site agent's socket is gone and ssh falls back to site.pub, then hangs
 - [anfs-3q9b4](../items/anfs-3q9b4-other-hosts-a-clean-install-on-the-new.md) plan, ready: Other hosts: a clean install on the new layout, then anfs organization migrate goes
 - [anfs-w6lbp](../items/anfs-w6lbp-pim-s-first-build-the-tool-the.md) plan, ready: pim's first build: the tool, the blueprints and targets kinds, dns-zone, dns-record, static-site
 - [anfs-1wpy](../items/anfs-1wpy-ctm-console-later-ctm-verifies-the.md) idea, draft: ctm console later: ctm verifies the forwarded token, other sites over ssh, own VM
@@ -186,6 +185,7 @@ deployment's own `main.tf`, and `.env.schema` for targets and blueprints.
 - [anfs-3pzz2](../items/anfs-3pzz2-cim-openbao-verify-an-automounted-nfs.md) bug, done: cim openbao verify: an automounted NFS path reads as autofs (findmnt's first line)
 - [anfs-4uh9n](../items/anfs-4uh9n-cim-anfs-tool-check-fails-on-main.md) bug, done: cim: anfs tool check fails on main (undocumented settings, help too long and wide)
 - [anfs-jc8v3](../items/anfs-jc8v3-cim-node2-s-grafana-on-the-socket-behind.md) task, done: cim: node2's Grafana on the socket behind serve (anfs-cbis5 slice c)
+- [anfs-nwwkm](../items/anfs-nwwkm-cim-after-a-reboot-the-site-agent-s.md) bug, done: cim after a reboot: the site agent's socket is gone and ssh falls back to site.pub, then hangs
 - [anfs-hjbae](../items/anfs-hjbae-cim-list-show-and-status-rewrite-run.md) bug, done: cim list, show and status rewrite run directories without the site lock, racing apply
 - [anfs-s8v6a](../items/anfs-s8v6a-cim-plan-writes-records-applies.md) bug, done: cim plan writes: records applies, discovers, and keeps its logs and run directories in the state
 - [anfs-nrjj](../items/anfs-nrjj-targets.md) plan, dropped: Targets, the tool, the provider contract

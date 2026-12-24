@@ -3,9 +3,10 @@ type: item
 id: anfs-nwwkm
 title: "cim after a reboot: the site agent's socket is gone and ssh falls back to site.pub, then hangs"
 kind: bug
-state: ready
+state: done
 unit: deploy
 created: 2026-12-19
+closed: 2026-12-24
 generated: {by: claude-code, at: "2026-12-19T14:41:38+08:00"}
 ---
 
@@ -27,4 +28,5 @@ anything uses it.
 
 ### 2026-12-24
 
+- state: ready → done (claude-code)
 - Fixed: extensions fd597f7 (cim 0.14.6): the site's ssh config fails before connecting when the agent holds no key (Match originalhost <site>'s names, !exec ssh-add -l: a ProxyCommand that says "cim site agent"), and runs in BatchMode with ConnectTimeout 10; site.pub is written 0600 (an existing 0664 one made 0600 when the agent starts); CIM_SSH_OPTS, host ssh, PIKVM_SSH_OPTS and ANSIBLE_SSH_COMMON_ARGS in BatchMode too. cim's own commands already start the agent from the key on disk (cim_agent_start). Test: cim.bats "the site's ssh config without its agent" (real OpenSSH -G, and a run to 127.0.0.1:1), Linux bench. Left: the boot order that starts the agent before anything uses it is anfs-m8dwu's; the proof on node2 after a reboot is the person's.
