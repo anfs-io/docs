@@ -34,3 +34,24 @@ send --to SPACE`; filters, `--json` and paging as every list. One entry is a mes
 to give, work nobody handled, a report, a note between coordinators); the space is its address,
 the coordinator or the person its reader, NATS only carries it. `anfs inbox` goes. Not "queue"
 (it implies order, and the word is the bus's), not "inbox" (a place, not the thing in it).
+
+## Log
+
+### 2026-12-24
+
+- `anfs bug` deleted (claude-code, 2026-12-24): `agm message send` starts from nothing
+  Merged to main, not pushed: kernel ca26d4ad (lib/anfs/report.sh, report.bats and its fixture,
+  skills/anfs-bug-report and the system stack's claim on it, ANFS_REPORT_TO, report.created out of
+  the lease's default wake set, the ui's report.* lines, docs and AGENTS.md), runtime 10c170d
+  (anfsd-sink-report and internal/sink), extensions a340542 (bug-fix: a report arrives as a message
+  and is answered there; anfs/coordinator without anfs-bug-report and the anfs bug grants),
+  anfs/anfs 5e6de9e (AGENTS.md, the default wake comment). Not changed: the events spec's
+  report.* (anfs-io/events REGISTRY.md and the vendored fixtures), anfsd's other calls of anfs bug
+  (post-merge new/note/status, the lander's close, the footer, the harness's deny: anfs-fz216,
+  anfs-l0jgc), the disabled fix rules, prompts/ and maintainer (wsm migrate, anfs-fz216), the
+  SDK's generated anfs.bug.* methods (regenerated later). anfs-k3ehi's proof stays: it proves the
+  bug-fix skill, kept for a report that arrives as a message. Tests: listen.bats 15/15,
+  coordinator.bats 12/12, ownership.bats 11/11, dsm commands.bats 16/16, agm.bats 27/27,
+  agents.bats 4/4, the claude hook.bats' wake test; config, events and registry fail as on main;
+  anfs tool check core ok; tests/ownership.sh and tests/layering.sh 0. The old reports stay the
+  person's: ~/.local/state/anfs/reports/ (machine/, 2 records; reports.md).
