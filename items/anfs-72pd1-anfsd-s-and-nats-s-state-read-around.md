@@ -172,3 +172,17 @@ Kernel `d4459d98`, `dcfeec60`, `0a9d03c5`; extensions `99950be`; anfs/anfs `022a
   home, asks wsm nothing"; it passed on main here.
 - Left to the person: a new shell (this one's `WSM_SPACES_HOME` and `WSM_SPACES_HOME_SHELL` are the
   old snippet's, read by nothing now); anfsd rebuilt or released for its plan's work path.
+- `wsm home` deleted (the person, 2026-12-25: the paths are a standard, `$XDG_DATA_HOME/anfs/{spaces,work}`,
+  so a command to say where they are has no use); merged, not pushed:
+  - kernel `50998b8b`: `wsm home show`, its group, help and `home.bats` (its fresh-machine check,
+    nothing in home outside XDG and `~/spaces` not read, moves to `install.bats`); the help's
+    epilogue prints the spaces' home whatever its length (it fell back to `wsm home show`); wsm's
+    README "The homes", core AGENTS.md and the architecture overview say the path and that
+    elsewhere is a link at it. `wsm ls --json` and `wsm show <space> --json` give each space's
+    `dir` already (null for one not installed; `manage.bats`, `install.bats` hold it).
+  - sdk `f924400`: the schema and the Ruby stubs from kernel main, `wsm.home.show` gone; kernel
+    `f200b230`: the ui's vendored copy (sdk `f924400`). fleet-ui's pinned SDK left (its own fix).
+    Extensions: no mention.
+  - Tests: wsm's install, manage, list (92 ok); the SDK's 81 and RuboCop ok; `tests/ownership.sh`,
+    `tests/layering.sh` 0; `anfs tool check` wsm: no new fail. The ui's suite not run (its gems
+    are the container's): it calls no `wsm.home` method; the vendored SDK loads.
