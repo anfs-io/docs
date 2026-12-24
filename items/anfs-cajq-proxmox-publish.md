@@ -3,10 +3,11 @@ type: item
 id: anfs-cajq
 title: "The proxmox provider"
 kind: plan
-state: ready
+state: dropped
 unit: deploy
 aka: [deploy/02]
 created: 2026-10-13
+closed: 2026-12-24
 ---
 
 # Plan 02 — The proxmox provider
@@ -112,3 +113,9 @@ On the real host, by hand, recorded in `log.md`:
 - [ ] `log.md` has the amd64 build time and the decision from step 4
 
 Dropped by the person (2026-12-24, the triage of the ready items): pdm superseded by pim (anfs-w6lbp Q8).
+
+## Log
+
+### 2026-12-24
+
+- state: ready → dropped (claude-code)
