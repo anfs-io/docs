@@ -109,6 +109,7 @@ and 04. 01 only writes the log and reads it, in the format 02 ships as is.
 - [anfs-rbutu](../items/anfs-rbutu-fenced-headless-work-through-agm-a-job-s.md) idea, draft: Fenced headless work through agm: a job's agent in the adapter's turn, the 02d fence kept
 - [anfs-tu6kr](../items/anfs-tu6kr-messages-between-spaces-addressed-to-a.md) plan, draft: Messages between spaces: addressed to a space's coordinator, routed by package; a bug one type
 - [anfs-udzpy](../items/anfs-udzpy-the-bus-s-words-glossaries-how-the-parts.md) task, draft: The bus's words: glossaries, How the parts talk, and the renames they ask for
+- [anfs-wro23](../items/anfs-wro23-glossary-review-coordinator-harness.md) task, draft: Glossary review: coordinator, harness, agent, capability, role and the other agents' words
 - [anfs-0xhf](../items/anfs-0xhf-stack-go.md) plan, done: Log: agents/00-stack-go
 - [anfs-fg1v](../items/anfs-fg1v-events.md) plan, done: events: space ids, the log, `events ls`, and the report's events
 - [anfs-syxu](../items/anfs-syxu-bus.md) plan, done: the bus: core/nats, the shipper, `anfs bus`
