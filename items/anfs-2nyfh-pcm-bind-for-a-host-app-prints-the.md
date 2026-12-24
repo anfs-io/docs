@@ -3,7 +3,7 @@ type: item
 id: anfs-2nyfh
 title: "pcm: bind for a host app prints the network's host, valkey has no unbind, stale edge and help text"
 kind: bug
-state: draft
+state: ready
 unit: pcm
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T18:19:58+08:00"}
@@ -28,3 +28,9 @@ nothing run.
 - [ ] `packages/pcm/home/.local/lib/pcm/edges.sh:9` names a `tailnet` edge provider as an
       example; only `local` and `cloudflare-tunnel` exist. `pcm help dependencies` and
       `bind.sh:4-6` keep history in help text ("Until pcm 0.11...").
+
+## Log
+
+### 2026-12-24
+
+- state: draft → ready (claude-code)
