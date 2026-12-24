@@ -214,3 +214,5 @@ ghostty.
    the whole `~/.config/git/config`; kernel's AGENTS.md naming "anfs/nvim's `viall`"
    (anfs/reference-nvim's now); the consumers' page (Spec 6: docs/reference.md is extensions');
    authentik's README and cim's tests in extensions carry internal addresses.
+
+**Decided:** (the person, 2026-12-25) yes to all: the reference is `anfs/reference-<program>` packages in extensions and the stack `reference-config`; the switch-over now, in one step run by Claude (merge the framework side, the reference and the override together, install the reference stack and the override in the same go, then the before and after diff on this Mac); agents-conf, claude and ethereum stay in the person's private source for now; `Host box` moves into rjayroach/ssh, private.
