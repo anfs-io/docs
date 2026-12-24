@@ -121,6 +121,24 @@ per organisation holding both were weighed and not taken.
   alone) and every clone's status at once, behind its other reads. The bench has a `wsm show` row
   (packages/wsm/bench/run). Left: under 0.5 s is not reached: npx's own start is ~0.38 s of the
   CLI's 0.5 (the CLI itself 0.13 s); running the cached CLI without npx is a decision of its own.
+- Speed of `wsm show`, under 0.5 s (claude-code; kernel 5d90e18d): `wsm show anfs`
+  987 ms to 470 ms (`wsm --time`, median of 7, main and the branch in turns, load ~9; the first
+  baseline, 838 ms, at less load), output byte-identical (`wsm show` and `--json` of the 13 live
+  spaces diffed; `wsm ls`, `ls --all --json`, `repo ls`, `skill ls`, `anfs source ls` too). With the
+  skills CLI Homebrew's (anfs-etut4), what was left was ours: show ran ls in a subshell (~210 ms)
+  and then its reads; ls now runs in a fork beside them, the skills (the CLI's list) in another,
+  and every clone's `git status` is one fork of parallel calls (the clones' status cached by the
+  index's mtime was not needed: it is off the critical path). Per call: `ppm_installed_meta`'s
+  find of 79 packages ran three times for the agents and the skills' folders (now once a process,
+  `ppm_installed_meta_files`), a `readlink` for each link and skill (a `cd -P` in the shell), a
+  subshell for each scope's canonical path, the kinds' and the sources' order (a `sort | cut`, now
+  sorted in the shell), the manifest's expression, a group's parent; a text show parses no block
+  it does not print. The bench's root declares 5 repositories (show reads their status): `wsm
+  show` 304 ms for 10 spaces.
+- Claude's choice, not confirmed by the person: a link to a directory that is there resolves as
+  `cd -P` enters it, not by its text applied lexically: they differ only for a link made by hand
+  whose text has a linked directory followed by `..`. Show's warnings (ls's, the skills') can come
+  in another order on stderr; stdout and the exit status are as before (ls's failure first).
 
 **Needs the person:** move this Mac, after the branches are merged and `anfs source update` has
 run: close the Claude Code sessions (it rewrites `~/.claude.json`), then in a new shell
