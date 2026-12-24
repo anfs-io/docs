@@ -444,6 +444,8 @@ The jobs, with what each adds to its renames:
 
 ### 2026-12-24
 
+- vrm's job landed: kernel e12775a2
+  vrm: CLI_NOUN=release (release list|show|status|cut|gate|freeze|record, typed as before); head → part update <release> <part> head=<commit> (no default: head=main names the branch); perf → perf list; bump was gone (anfs-0iq1y). cut and freeze declare --changes; record takes -n (a test). State kinds release-perf, release-parts. Help epilogue within 80 columns. grammar ok. Tests: vrm's 6 suites 42 ok; ownership, layering, calls. No rpc. Left: kernel's releases/anfs/perf.tsv header comment still says 'vrm perf anfs' (a data file the person's release wrote).
 - rsm's job landed: kernel 9ae9ca07
   rsm: CLI_NOUN=report (report list|show|run, typed as before); space → entry list; facts → fact list; activity → activity show; history → output list (check was validate output, g2buy). State kinds report-entries, report-facts, report-activity, report-outputs. cxm (rsm activity show, rsm output list) and vrm (rsm fact list, rsm output list) call the new forms. grammar ok. Tests: rsm's suites, cxm.bats, vrm's: 87 ok after the help test's command list was fixed; ownership, layering, calls. No rpc: no SDK change, no ui page.
 - dvm's job landed: kernel af5b6695
