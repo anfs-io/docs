@@ -31,6 +31,10 @@ coordinator reads, and no tool.
 
 ## Log
 
+### 2026-12-24
+
+- ppm changed is ppm git diff (kernel a73fc66d: same rows and meaning; callers moved: the bug-fix skill, extensions 230dd9a); pcm git diff BASE..HEAD [--json] lists the running containers a range changed, down and up (kernel e8d9fdcb). Left: anfsd's lander (runtime go/internal/land/git.go installs) still flags containers/ itself; switching it to pcm git diff is the runtime's change.
+
 - Built (claude-code, 2026-12-24): `ppm changed <repo> <base>..<head>`, kernel 3b7f03b4
   (`distro/lib/ppm/changed.sh`, `packages/ppm/tests/changed.bats`, README). The range is what
   `<head>` changes since its merge base; `<repo>` a source (`anfs/kernel`, or an organisation for
