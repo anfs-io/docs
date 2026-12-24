@@ -6,7 +6,6 @@ kind: task
 state: draft
 unit: ppm
 after: [anfs-k3ehi]
-needs: person
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T02:37:06+08:00"}
 ---
@@ -39,3 +38,5 @@ coordinator reads, and no tool.
   `install`, `by hand` or `gone`; `--json` adds `source` and `files`; `--grant read`. By hand is
   the package's own declaration, `meta: {install: {by_hand: <why>}}`, on anfs/anfsd and anfs/nats,
   not names in ppm. The SDK's generated `ppm.rb` gets the method when it is next regenerated.
+
+**Decided:** (the person, 2026-12-25) containers through the git group: `pcm git diff BASE..HEAD` (anfs-0iq1y), the containers a range changed and what each needs (down and up); no separate `pcm changed`. anfsd's rebuild: one line in the runtime's AGENTS.md.
