@@ -51,6 +51,7 @@ reached on localhost and the tailnet only; never outside-facing. Its conventions
 - [anfs-02x3x](../items/anfs-02x3x-the-ui-framework-on-the-rebuilt-sdk-anfs.md) task, draft: The ui framework on the rebuilt SDK: anfs-ui, the ui-kit and fleet-ui on its typed results
 - [anfs-6i0px](../items/anfs-6i0px-anfs-ui-restart-unloads-the-launchd.md) bug, draft: anfs ui restart unloads the launchd agent, then cannot load it again, leaving 9292 down
 - [anfs-9w6ck](../items/anfs-9w6ck-fleet-ui-breaks-on-the-regenerated-sdk.md) bug, draft: fleet-ui breaks on the regenerated SDK: views index typed results as hashes
+- [anfs-k8nhl](../items/anfs-k8nhl-evaluate-anfs-s-ui-as-a-desktop-app.md) idea, draft: Evaluate: anfs's ui as a desktop app (Electron, Tauri, a native shell, a PWA, Herdr mods)
 - [anfs-q0464](../items/anfs-q0464-the-dashboard-s-job-becomes-task-in-the.md) task, draft: The dashboard's job becomes task in the ui: Anfs::Jobs, its pages, labels and the old /jobs routes
 - [anfs-1kqgu](../items/anfs-1kqgu-core-ui-s-kinds-row-actions-to-the-roda.md) task, done: core ui's kinds' row actions to the Roda conventions: the verb on the resource, the CSRF token
 - [anfs-1nui0](../items/anfs-1nui0-chorus-ui-item-pages-404-for-5-character.md) bug, done: chorus UI: item pages 404 for 5-character ids (the id route allows 4 only)
