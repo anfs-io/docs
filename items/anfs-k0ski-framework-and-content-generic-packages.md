@@ -216,3 +216,39 @@ ghostty.
    authentik's README and cim's tests in extensions carry internal addresses.
 
 **Decided:** (the person, 2026-12-25) yes to all: the reference is `anfs/reference-<program>` packages in extensions and the stack `reference-config`; the switch-over now, in one step run by Claude (merge the framework side, the reference and the override together, install the reference stack and the override in the same go, then the before and after diff on this Mac); agents-conf, claude and ethereum stay in the person's private source for now; `Host box` moves into rjayroach/ssh, private.
+
+The switch-over, on this Mac (Claude, the person's go above). Both branches were rebased on that
+day's main (extensions 866e8ef: a conflict in docs/pde.md's vsm lines, kept main's new lines with
+`my-dev`; rjayroach 7e0924c, agents-conf's new sections as they are), the suites run again (239
+tests of the touched packages and every reference-*, all ok), and `Host box` moved into
+rjayroach/ssh 0.1.2 as `config.d/30-hosts.conf` (rjayroach b1f5441). Rehearsed first in a temp HOME
+on local clones (install main's set, fast-forward, the steps below, then the rollback), then run:
+- `git merge --ff-only k0ski`: extensions 866e8ef..d67e344 (d4193a8 a2ad372 a6d3f83 4ab2db6 the
+  framework, d67e344 the reference), rjayroach 7e0924c..b1f5441 (39d66c9 the override, b1f5441 Host
+  box); both exit 0. Not pushed.
+- `ppm remove -y rjayroach/git anfs/rjayroach-git` (gone); `ppm install -c -y --reinstall` tmux nvim
+  zsh bash cli oh-my-zsh oh-my-bash ruby rjayroach/ssh; `ppm install -c -y` the nine
+  anfs/reference-* (the stack's eight and reference-ghostty); `ppm install -y --reinstall -s` git
+  ghostty ssh (their hooks: the include, the indexes, the callbacks); `stm install -y
+  anfs/reference-config` (recorded, all present); the `Host box` lines out of `~/.ssh/config`;
+  `tmux source-file` on the running server (no restart).
+- Found and fixed at once: `-c` with `--reinstall` still runs the remove half's post_remove, so
+  anfs/oh-my-zsh's and oh-my-bash's took their checkouts (`~/.local/share/omz`, `omb`) and new zsh
+  shells came up with no oh-my-zsh for about two minutes; `ppm install -y --reinstall -s
+  anfs/oh-my-zsh anfs/oh-my-bash` cloned them again at their pins. A ppm bug (to file): -c should
+  skip every hook of a reinstall. The source-file also expanded catppuccin's cpu and battery modules
+  into status-right (`-agF` on a second load; the plugins are not installed): set back to the
+  server's value.
+- Before and after (read only; no secret printed): tmux `show -g`, `-gw`, `-s` and the keys (721
+  lines), nvim's 32 plugins and lazy-lock.json byte for byte, zsh's prompt, theme, plugins and
+  aliases, `ssh -G` for box, github.com and another host: identical. git: the same 8 values, now
+  from `config.d/20-reference.conf`, plus `include.path=config.d.index` and that file's include.
+  Ghostty: the same 12 values plus its 2 `config-file` lines. `ppm validate installed` exit 0, no
+  finding. Seven links dangled before and still do, none of them ppm's records:
+  `~/.local/bin/anfs-{container,machine,package,skills,space,vault}-manager` (kernel's renamed
+  tools) and `md-remove-space` (anfs/obsidian's).
+- Rollback (not needed): `stm remove -y anfs/reference-config`, `ppm remove -y` the nine
+  references, `git -C <clone> reset --keep 866e8ef` and `7e0924c`, `ppm install -c -y --reinstall`
+  main's set with anfs/rjayroach-git and rjayroach/git, `ppm install -y --reinstall -s anfs/git
+  anfs/ghostty anfs/ssh`, then `~/.ssh/config` from its copy (rehearsed in the temp HOME; with the
+  oh-my-zsh step above now known, without `-c` for those two).
