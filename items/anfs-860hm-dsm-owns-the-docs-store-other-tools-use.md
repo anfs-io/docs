@@ -5,7 +5,6 @@ title: "dsm owns the docs store: other tools use its commands, never its files; 
 kind: plan
 state: draft
 unit: dsm
-needs: person
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T04:31:09+08:00"}
 ---
@@ -94,7 +93,7 @@ one by one, each deleting its `.ownership-allow` lines.
 7. `anfs event ls --after <cursor> --json` for dsm's index; the skills (method.md, bug-fix,
    project-eval) call `dsm state`, `dsm log`, `dsm search`.
 
-**Needs the person:**
+Asked (answered below):
 
 1. Q1: Adopt the rule as drafted above, in kernel AGENTS.md and the anfs-tool skill? Recommended:
    yes, with the check (step 1) in the same release.
@@ -245,3 +244,5 @@ one by one, each deleting its `.ownership-allow` lines.
 **Decided:** (the person, 2026-12-25) Q5: commands only: no tool loads another tool's library (core's is the only shared one); dsm's `keeps.library` goes now (nothing outside dsm loads it); anfsd's goes with anfs-1e99h (agm and anfsd over the bus); the ownership check flags a tool loading another package's library.
 
 **Decided:** (the person, 2026-12-25) Q6: the open parts: `notices:` becomes dsm's declared section (the sections contract), and `wsm role list|show` is deleted (agents' roles are agm's). Done before: `wsm ls --json` gives parent, the sections and a change stamp. Waits on the space.yml format review (filed today), so the section lands under its new key once.
+
+**Decided:** (the person, 2026-12-25) Q7 and Q8 confirmed, both already built (rsm and cxm write through `dsm new doc --from -`; the check with `.ownership-allow` as a ratchet). The extra rule (warn when a `--json` hands out a path to a tool's own files) is the check's next rule.
