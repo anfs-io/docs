@@ -35,7 +35,7 @@ When this is done:
 Some may be core's to keep (paths.sh setting the variable, tool.sh checking a manifest): say so
 and move the declaration, rather than allowing it.
 
-**Needs the person:**
+Asked (answered below):
 
 1. `distro/lib/anfs/tool.sh` (`anfs tool check`, 12 lines): it lints the manifest of the package it
    is pointed at, in a checkout, before ppm has installed it: version, a quoted description under
