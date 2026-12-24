@@ -5,7 +5,7 @@ title: "run hygiene"
 kind: plan
 state: ready
 unit: factory-e2e
-aka: [factory-e2e/05]
+alias: [sauce, factory-e2e/05]
 created: 2026-10-10
 ---
 

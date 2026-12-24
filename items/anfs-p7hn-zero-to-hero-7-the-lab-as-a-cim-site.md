@@ -7,6 +7,7 @@ state: draft
 unit: machine-images
 after: [anfs-th2b, anfs-yyys]
 tags: [deferred, zero-to-hero]
+alias: [poppy]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T19:54:57+08:00"}
 ---

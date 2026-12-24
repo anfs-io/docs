@@ -5,6 +5,7 @@ title: "anfs-ui: detail pages for a package, a container, a machine, an event (w
 kind: idea
 state: draft
 unit: toolkit-api
+alias: [satchel]
 created: 2026-12-16
 generated: {by: claude-code, at: "2026-12-16T09:46:31+08:00"}
 ---

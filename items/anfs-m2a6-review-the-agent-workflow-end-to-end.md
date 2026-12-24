@@ -7,6 +7,7 @@ state: draft
 unit: agents
 priority: 0
 needs: person
+alias: [mantis]
 created: 2026-12-16
 generated: {by: claude-code, at: "2026-12-16T11:46:24+08:00"}
 ---

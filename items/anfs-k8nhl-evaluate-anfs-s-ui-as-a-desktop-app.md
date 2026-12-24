@@ -7,6 +7,7 @@ state: ready
 unit: ui
 needs: person
 tags: [ecosystem]
+alias: [quark]
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T15:29:16+08:00"}
 ---

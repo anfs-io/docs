@@ -5,6 +5,7 @@ title: "Deferred: Lexxy (Lexical) as the ui's editor for item bodies, answers an
 kind: idea
 state: draft
 unit: ui
+alias: [hubcap]
 created: 2026-12-19
 generated: {by: claude-code, at: "2026-12-19T12:42:49+08:00"}
 ---

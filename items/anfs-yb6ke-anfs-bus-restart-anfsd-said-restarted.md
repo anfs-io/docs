@@ -5,6 +5,7 @@ title: "anfs bus restart anfsd said restarted, but anfsd stayed stopped until an
 kind: bug
 state: draft
 unit: operations
+alias: [theta]
 created: 2026-12-23
 generated: {by: claude-code, at: "2026-12-23T10:44:05+08:00"}
 ---

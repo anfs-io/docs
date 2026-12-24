@@ -8,6 +8,7 @@ unit: wsm-spaces
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T12:43:30+08:00"}
 after: [anfs-98gdy, anfs-gptfs]
+alias: [igloo]
 ---
 
 # A space provisions what its blocks declare: owners apply and remove, record who asked, prune orphans

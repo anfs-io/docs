@@ -5,6 +5,7 @@ title: "anfs.io: a news and articles section"
 kind: idea
 state: draft
 unit: website
+alias: [pumpkin]
 created: 2026-12-16
 generated: {by: claude-code, at: "2026-12-16T08:24:42+08:00"}
 ---

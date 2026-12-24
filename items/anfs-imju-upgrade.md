@@ -5,7 +5,7 @@ title: "ppm upgrade"
 kind: plan
 state: done
 unit: ppm
-aka: [ppm/01]
+alias: [ppm/01]
 created: 2026-12-14
 objective: "ppm upgrade [pkg...] brings the software packages declared, and the packages themselves, up to date"
 v1_status: "verified"

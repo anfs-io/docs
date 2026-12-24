@@ -5,6 +5,7 @@ title: "The space page waits ~3 s on wsm show for a space like anfs-dev"
 kind: bug
 state: draft
 unit: ui
+alias: [ticket]
 created: 2026-12-19
 generated: {by: claude-code, at: "2026-12-19T20:55:07+08:00"}
 ---

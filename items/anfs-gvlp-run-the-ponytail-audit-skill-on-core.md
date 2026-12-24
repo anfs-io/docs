@@ -6,6 +6,7 @@ kind: task
 state: draft
 needs: 
 repos: [anfs-dev]
+alias: [kale]
 unit: audit
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T15:05:29+08:00"}

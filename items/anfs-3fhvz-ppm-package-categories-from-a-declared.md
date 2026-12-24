@@ -5,6 +5,7 @@ title: "ppm: package categories from a declared list, with did-you-mean (a typo 
 kind: task
 state: draft
 unit: ppm
+alias: [lodge]
 created: 2026-12-22
 generated: {by: claude-code, at: "2026-12-22T16:24:21+08:00"}
 ---

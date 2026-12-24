@@ -4,6 +4,7 @@ id: anfs-01amm
 title: "Space sections: wsm new calls each tool's contributor for its section of space.yml (-i asks)"
 kind: task
 state: draft
+alias: [rudder]
 created: 2026-12-23
 generated: {by: claude-code, at: "2026-12-23T07:45:14+08:00"}
 ---

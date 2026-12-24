@@ -5,6 +5,7 @@ title: "Zero-touch joining: the tailnet, the bus, and onboarding at package inst
 kind: idea
 state: draft
 unit: setup
+alias: [cotton]
 created: 2026-12-16
 generated: {by: claude-code, at: "2026-12-16T01:59:07+08:00"}
 ---

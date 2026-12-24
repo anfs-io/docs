@@ -6,6 +6,7 @@ kind: plan
 state: draft
 unit: deploy
 needs: person
+alias: [garlic]
 created: 2026-12-22
 generated: {by: claude-code, at: "2026-12-22T16:51:32+08:00"}
 ---

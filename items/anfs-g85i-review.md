@@ -5,7 +5,7 @@ title: "Review of space management (2026-12-14)"
 kind: plan
 state: ready
 unit: wsm-spaces
-aka: [wsm-spaces/06]
+alias: [nettle, wsm-spaces/06]
 created: 2026-12-14
 objective: "How spaces work today, everything wsm (and psm, vsm) puts into a space directory and whether it can reach git, where a space's fnox.toml goes, the doc/code mismatches, and the decisions for the person"
 v1_status: "review"

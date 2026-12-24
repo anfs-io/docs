@@ -6,6 +6,7 @@ kind: idea
 state: draft
 unit: shell-frameworks
 tags: [toolkit]
+alias: [pilot]
 created: 2026-12-12
 ---
 

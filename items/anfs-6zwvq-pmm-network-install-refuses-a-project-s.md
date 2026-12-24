@@ -5,6 +5,7 @@ title: "pmm network install refuses a project's own network: a dns change needs 
 kind: bug
 state: draft
 unit: machines
+alias: [fog]
 created: 2026-12-18
 generated: {by: claude-code, at: "2026-12-18T10:40:30+08:00"}
 ---

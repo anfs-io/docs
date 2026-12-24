@@ -5,6 +5,7 @@ title: "cim: the vyos kind's disks default to local-lvm; a ZFS node has local-zf
 kind: bug
 state: draft
 unit: deploy
+alias: [sawmill]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T22:59:18+08:00"}
 ---

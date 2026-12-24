@@ -6,6 +6,7 @@ kind: idea
 state: draft
 unit: wsm-spaces
 after: [anfs-49rxo]
+alias: [spool]
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T02:37:37+08:00"}
 ---

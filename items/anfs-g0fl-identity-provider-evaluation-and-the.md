@@ -6,6 +6,7 @@ kind: plan
 state: ready
 unit: deploy
 after: [anfs-hky9]
+alias: [rumba]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T21:26:07+08:00"}
 ---

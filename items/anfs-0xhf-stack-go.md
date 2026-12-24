@@ -5,7 +5,7 @@ title: "Log: agents/00-stack-go"
 kind: plan
 state: done
 unit: agents
-aka: [agents/00]
+alias: [agents/00]
 created: 2026-10-23
 ---
 

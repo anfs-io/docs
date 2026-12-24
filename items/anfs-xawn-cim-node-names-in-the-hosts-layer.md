@@ -5,6 +5,7 @@ title: "cim: node names in the hosts layer (hostname, /etc/hosts, pvecm updatece
 kind: plan
 state: ready
 unit: machine-images
+alias: [brook]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T21:41:45+08:00"}
 ---

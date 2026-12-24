@@ -6,6 +6,7 @@ kind: bug
 state: draft
 unit: agents
 needs: person
+alias: [cocoa]
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T00:28:18+08:00"}
 ---

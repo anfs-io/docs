@@ -7,6 +7,7 @@ state: ready
 unit: machine-images
 created: 2026-12-17
 needs: person
+alias: [quarry]
 generated: {by: claude-code, at: "2026-12-17T23:08:48+08:00"}
 ---
 

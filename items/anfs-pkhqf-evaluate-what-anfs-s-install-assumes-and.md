@@ -6,6 +6,7 @@ kind: idea
 state: draft
 unit: setup
 needs: person
+alias: [bottle]
 created: 2026-12-21
 generated: {by: claude-code, at: "2026-12-21T10:52:00+08:00"}
 ---

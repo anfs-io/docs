@@ -5,7 +5,7 @@ title: "Tier 1, the gate"
 kind: plan
 state: ready
 unit: factory-e2e
-aka: [factory-e2e/03]
+alias: [oyster, factory-e2e/03]
 created: 2026-10-10
 ---
 

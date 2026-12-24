@@ -5,7 +5,7 @@ title: "Retire ppm vm and ppm container"
 kind: plan
 state: done
 unit: machines
-aka: [machines/10]
+alias: [machines/10]
 created: 2026-12-15
 closed: 2026-12-24
 objective: "anfs-dev's `ppm vm` and `ppm container` retired: the round trips run from a `pmm.yml` (macOS) and a `compose.yml` (the Linux boxes) with plain `pmm`/`pcm` commands"

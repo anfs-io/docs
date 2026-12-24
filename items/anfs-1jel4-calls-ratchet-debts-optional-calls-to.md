@@ -6,6 +6,7 @@ kind: task
 state: draft
 unit: ppm
 needs: person
+alias: [lever]
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T12:58:20+08:00"}
 ---

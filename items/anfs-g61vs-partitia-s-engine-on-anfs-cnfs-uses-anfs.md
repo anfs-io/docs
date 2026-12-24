@@ -5,6 +5,7 @@ title: "Partitia's engine on anfs: cnfs uses anfs's tools through one contract, 
 kind: idea
 state: draft
 unit: toolkit-api
+alias: [flute]
 created: 2026-12-21
 generated: {by: claude-code, at: "2026-12-21T08:40:34+08:00"}
 ---

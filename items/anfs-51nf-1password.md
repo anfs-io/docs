@@ -5,7 +5,7 @@ title: "the 1Password plugin, in stack/op"
 kind: plan
 state: done
 unit: vsm
-aka: [vsm/02]
+alias: [vsm/02]
 created: 2026-12-12
 v1_status: "built"
 ---

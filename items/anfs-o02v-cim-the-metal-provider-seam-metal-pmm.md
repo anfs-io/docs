@@ -5,6 +5,7 @@ title: "cim: the metal provider seam, metal/pmm its first provider (G2)"
 kind: plan
 state: ready
 unit: machine-images
+alias: [mansion]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T21:41:44+08:00"}
 ---

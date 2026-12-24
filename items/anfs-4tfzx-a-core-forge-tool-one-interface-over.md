@@ -6,6 +6,7 @@ kind: plan
 state: draft
 unit: setup
 needs: person
+alias: [silo]
 refs: [anfs-bjxsp, anfs-pydub, anfs-5sio4, anfs-c3tc]
 created: 2026-12-22
 generated: {by: claude-code, at: "2026-12-22T03:23:25+08:00"}

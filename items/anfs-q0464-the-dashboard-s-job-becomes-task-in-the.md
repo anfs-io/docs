@@ -6,6 +6,7 @@ kind: task
 state: draft
 unit: ui
 after: [anfs-udzpy]
+alias: [muskrat]
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T02:02:38+08:00"}
 ---

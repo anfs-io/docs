@@ -5,7 +5,7 @@ title: "herdr via brew on Linux"
 kind: plan
 state: done
 unit: firstmate-foundation
-aka: [firstmate-foundation/01]
+alias: [firstmate-foundation/01]
 created: 2026-10-10
 v1_status: "complete"
 ---

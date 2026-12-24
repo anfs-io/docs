@@ -5,6 +5,7 @@ title: "pmm: a guest paused on io-error (host disk full) hangs provision and ssh
 kind: bug
 state: draft
 unit: machines
+alias: [camp]
 created: 2026-12-16
 generated: {by: claude-code, at: "2026-12-16T07:14:04+08:00"}
 ---

@@ -5,6 +5,7 @@ title: "A validate family in every tool: <tool> validate <kind>|config|installed
 kind: plan
 state: draft
 unit: toolkit-api
+alias: [parrot]
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T10:14:24+08:00"}
 ---

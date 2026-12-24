@@ -7,6 +7,7 @@ state: draft
 unit: machine-images
 after: [anfs-k1ur]
 tags: [deferred, zero-to-hero]
+alias: [driftwood]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T19:54:54+08:00"}
 ---

@@ -5,7 +5,7 @@ title: "machine files"
 kind: plan
 state: done
 unit: machines
-aka: [machines/01]
+alias: [machines/01]
 created: 2026-12-12
 objective: "pmm runs machines defined in a pmm.yml anywhere (found upwards from the current directory, or -f), several per file, identified by file and name, with shares relative to the file, a screen on tart (window or VNC) and provisioning on first up; pmm works on this Mac again first"
 v1_status: "built 2026-12-12, merged (core 855a50f, pmm 0.2.0; anfs-dev 9d4e69c); ROADMAP order 4"

@@ -5,6 +5,7 @@ title: "A curated, rated catalog of skills (and other resources) for subscribers
 kind: idea
 state: draft
 unit: catalog
+alias: [snipe]
 created: 2026-12-21
 generated: {by: claude-code, at: "2026-12-21T08:28:06+08:00"}
 ---

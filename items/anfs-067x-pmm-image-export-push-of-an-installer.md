@@ -6,6 +6,7 @@ kind: idea
 state: draft
 unit: machine-images
 after: [anfs-j00a]
+alias: [crimson]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T20:29:32+08:00"}
 ---

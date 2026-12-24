@@ -6,6 +6,7 @@ kind: bug
 state: draft
 unit: agents
 tags: [toolkit]
+alias: [rascal]
 created: 2026-10-24
 generated: {by: claude-code, at: "2026-12-15T19:57:07+08:00"}
 ---

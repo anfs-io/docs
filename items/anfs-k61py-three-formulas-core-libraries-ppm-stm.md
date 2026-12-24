@@ -5,6 +5,7 @@ title: "Three formulas: core (libraries, ppm, stm), anfs and fleet, each with an
 kind: plan
 state: draft
 unit: platform
+alias: [horn]
 created: 2026-12-23
 generated: {by: claude-code, at: "2026-12-23T11:08:20+08:00"}
 ---

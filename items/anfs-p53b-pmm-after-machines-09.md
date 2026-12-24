@@ -5,6 +5,7 @@ title: "pmm, after machines/09"
 kind: task
 state: draft
 unit: machines
+alias: [shovel]
 created: 2026-12-15
 ---
 

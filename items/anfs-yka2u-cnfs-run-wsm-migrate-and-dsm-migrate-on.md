@@ -5,6 +5,7 @@ title: "cnfs: run wsm migrate and dsm migrate on its spaces and docs stores (dsm
 kind: task
 state: ready
 unit: dsm
+alias: [laser]
 created: 2026-12-20
 ---
 

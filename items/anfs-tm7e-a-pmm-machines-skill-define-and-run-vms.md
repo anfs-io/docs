@@ -5,6 +5,7 @@ title: "A pmm-machines skill: define and run VMs (pmm.yml), beside pmm-images"
 kind: idea
 state: draft
 unit: machines
+alias: [skating]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T10:26:14+08:00"}
 ---

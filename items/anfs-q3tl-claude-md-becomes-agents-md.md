@@ -6,6 +6,7 @@ kind: idea
 state: draft
 unit: harnesses
 tags: [toolkit]
+alias: [ketchup]
 created: 2026-10-13
 ---
 

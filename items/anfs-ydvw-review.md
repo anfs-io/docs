@@ -5,7 +5,7 @@ title: "review pmm"
 kind: plan
 state: done
 unit: machines
-aka: [machines/02]
+alias: [machines/02]
 created: 2026-12-13
 closed: 2026-12-24
 objective: "Re-evaluate pmm's place in anfs now that it is a general tool, not the test boxes' engine — what it is for, a machine file in a format a dev/ops person already knows, test-only assumptions moved out of images and pmm, and ppm vm/ppm container retired for pmm.yml and compose.yml"

@@ -3,6 +3,7 @@ type: item
 id: anfs-vkaq
 title: "anfs's catalog: sources, resources and kinds, once and for all"
 needs: 
+alias: [signet]
 kind: plan
 state: draft
 unit: catalog

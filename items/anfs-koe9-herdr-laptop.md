@@ -5,7 +5,7 @@ title: "herdr on the laptop, with the three harnesses"
 kind: plan
 state: done
 unit: remote-agents
-aka: [remote-agents/01]
+alias: [remote-agents/01]
 created: 2026-12-12
 objective: "herdr-core runs on the laptop, declared by stack/herdr, and Claude Code, pi and opencode each run in it as agents with their keys, their herdr integration and their state visible; tmux stays beside it"
 v1_status: "verified 2026-12-12 (the person; log.md)"

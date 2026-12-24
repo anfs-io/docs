@@ -6,6 +6,7 @@ kind: plan
 state: ready
 unit: machines
 after: [anfs-k61py]
+alias: [rooster]
 created: 2026-12-23
 generated: {by: claude-code, at: "2026-12-23T22:02:07+08:00"}
 ---

@@ -5,7 +5,7 @@ title: "Review — cli/06: what a person sees"
 kind: plan
 state: ready
 unit: cli
-aka: [cli/06]
+alias: [circus, cli/06]
 created: 2026-12-14
 objective: "What a person at a terminal sees from each anfs tool, measured, and a standard for help, action output, lists, errors and colour that the tool skill and generator can take"
 v1_status: "review"

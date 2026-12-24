@@ -8,6 +8,7 @@ unit: website
 created: 2026-12-16
 generated: {by: claude-code, at: "2026-12-16T08:21:47+08:00"}
 needs: person
+alias: [aspen]
 ---
 
 # Bootstrap Cloudflare for anfs.io: account, R2 state, token, DNS under tofu

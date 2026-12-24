@@ -5,6 +5,7 @@ title: "cim: the secrets contract (site key from the vault, created credentials 
 kind: plan
 state: ready
 unit: secrets
+alias: [bronze]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T21:41:45+08:00"}
 ---

@@ -5,6 +5,7 @@ title: "infra tooling: what cnfs apps need for production deploy (provision pari
 kind: bug
 state: ready
 unit: report
+alias: [osprey]
 report: r-20261022-7
 created: 2026-10-23
 ---

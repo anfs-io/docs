@@ -5,6 +5,7 @@ title: "Q&A, the second pass: context on every question, discuss wakes the asker
 kind: plan
 state: draft
 unit: dsm
+alias: [inkwell]
 created: 2026-12-19
 generated: {by: claude-code, at: "2026-12-19T13:35:09+08:00"}
 ---

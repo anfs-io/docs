@@ -5,7 +5,7 @@ title: "A container's settings beside its definition: `containers/<name>/local.e
 kind: plan
 state: done
 unit: config
-aka: [config/04]
+alias: [config/04]
 created: 2026-10-21
 ---
 

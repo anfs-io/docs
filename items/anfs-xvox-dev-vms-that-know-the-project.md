@@ -5,6 +5,7 @@ title: "Dev VMs that know the project: credentials carried in, tooling detected"
 kind: idea
 state: draft
 unit: machines
+alias: [biscuit]
 created: 2026-12-16
 generated: {by: claude-code, at: "2026-12-16T02:20:55+08:00"}
 ---

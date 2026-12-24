@@ -5,6 +5,7 @@ title: "anfs.io: brand: name mark, palette, type and tone"
 kind: idea
 state: draft
 unit: website
+alias: [fossil]
 created: 2026-12-16
 generated: {by: claude-code, at: "2026-12-16T08:24:43+08:00"}
 ---

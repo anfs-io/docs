@@ -4,6 +4,7 @@ id: anfs-cpklj
 title: "Research: speech-to-text models for the ui's microphone (Sapphire, a pcm container, hosted)"
 kind: idea
 state: draft
+alias: [nutshell]
 created: 2026-12-23
 generated: {by: claude-code, at: "2026-12-23T03:02:08+08:00"}
 ---

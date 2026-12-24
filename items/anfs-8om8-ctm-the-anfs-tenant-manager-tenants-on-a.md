@@ -5,6 +5,7 @@ title: "ctm, the anfs tenant manager: tenants on a Proxmox cluster via OpenTofu 
 kind: plan
 state: draft
 unit: deploy
+alias: [lotus]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T20:04:09+08:00"}
 ---

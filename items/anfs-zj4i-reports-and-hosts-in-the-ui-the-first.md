@@ -5,6 +5,7 @@ title: "Reports and hosts in the ui: the first operational views"
 kind: idea
 state: draft
 unit: toolkit-api
+alias: [thrush]
 created: 2026-12-16
 generated: {by: claude-code, at: "2026-12-16T01:37:37+08:00"}
 ---

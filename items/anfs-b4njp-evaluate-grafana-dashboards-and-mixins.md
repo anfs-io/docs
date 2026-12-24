@@ -6,6 +6,7 @@ kind: plan
 state: draft
 unit: operations
 needs: person
+alias: [bracken]
 created: 2026-12-19
 generated: {by: claude-code, at: "2026-12-19T16:55:22+08:00"}
 ---

@@ -7,6 +7,7 @@ state: ready
 unit: ui
 after: [anfs-k61py]
 needs: person
+alias: [dream]
 created: 2026-12-23
 generated: {by: claude-code, at: "2026-12-23T22:53:42+08:00"}
 ---

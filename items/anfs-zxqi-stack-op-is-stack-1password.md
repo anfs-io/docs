@@ -6,6 +6,7 @@ kind: idea
 state: draft
 unit: stacks
 tags: [toolkit]
+alias: [tassel]
 created: 2026-12-14
 ---
 

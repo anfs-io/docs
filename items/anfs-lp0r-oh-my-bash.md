@@ -5,7 +5,7 @@ title: "stack/oh-my-bash, an enhancement on a bash that already stands alone"
 kind: plan
 state: done
 unit: shell-frameworks
-aka: [shell-frameworks/03]
+alias: [shell-frameworks/03]
 v1_status: "merged"
 ---
 

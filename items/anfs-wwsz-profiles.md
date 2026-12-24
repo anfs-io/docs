@@ -5,7 +5,7 @@ title: "Profiles: hosts and roles"
 kind: plan
 state: dropped
 unit: profiles
-aka: [profiles/01]
+alias: [profiles/01]
 created: 2026-10-13
 closed: 2026-12-24
 ---

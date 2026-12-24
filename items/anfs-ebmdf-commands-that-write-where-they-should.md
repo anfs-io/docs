@@ -6,6 +6,7 @@ kind: task
 state: draft
 unit: toolkit-api
 needs: person
+alias: [smith]
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T08:51:37+08:00"}
 ---

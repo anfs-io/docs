@@ -6,6 +6,7 @@ kind: task
 state: draft
 unit: remote-agents
 needs: person
+alias: [golf]
 created: 2026-12-15
 generated: {by: claude-code, at: "2026-12-15T19:45:43+08:00"}
 ---

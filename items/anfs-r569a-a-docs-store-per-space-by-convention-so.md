@@ -6,6 +6,7 @@ kind: idea
 state: draft
 unit: ui
 tags: [christmas-2026]
+alias: [auburn]
 created: 2026-12-23
 generated: {by: claude-code, at: "2026-12-23T03:58:48+08:00"}
 ---

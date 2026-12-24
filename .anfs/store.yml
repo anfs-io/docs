@@ -1,7 +1,7 @@
 # The docs store's own settings (dsm, FORMAT.md 2.6), beside its .anfs/id: its items' id
 # prefix, its documents' homes and types, its planned repos, what each priority means, its format.
 prefix: anfs
-format: "2.1"
+format: "2.6"
 # The glossaries (FORMAT.md 2.13): an avoided word in open work is info here until the open
 # items that name the old words are done (dsm validate -a lists them, ok rows)
 glossary:

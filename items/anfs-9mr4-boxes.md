@@ -5,7 +5,7 @@ title: "Boxes: a stack applied to a container or a VM"
 kind: plan
 state: ready
 unit: stacks
-aka: [stacks/04]
+alias: [barrel, stacks/04]
 created: 2026-10-19
 ---
 

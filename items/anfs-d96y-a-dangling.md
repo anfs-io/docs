@@ -6,6 +6,7 @@ kind: idea
 state: draft
 unit: harnesses
 tags: [toolkit]
+alias: [garnet]
 created: 2026-12-14
 ---
 

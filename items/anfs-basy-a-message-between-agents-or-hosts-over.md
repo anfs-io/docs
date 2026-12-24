@@ -5,6 +5,7 @@ title: "a message between agents or hosts over the bus"
 kind: idea
 state: draft
 needs: person
+alias: [lava]
 unit: remote-agents
 created: 2026-12-16
 generated: {by: claude-code, at: "2026-12-16T04:46:45+08:00"}

@@ -6,6 +6,7 @@ kind: idea
 state: draft
 unit: config
 after: [anfs-25m4x]
+alias: [taco]
 created: 2026-12-22
 generated: {by: claude-code, at: "2026-12-22T12:00:20+08:00"}
 ---

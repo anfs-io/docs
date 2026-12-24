@@ -5,6 +5,7 @@ title: "The anfs space organised into departments: technical and marketing, each
 kind: plan
 state: draft
 unit: wsm-spaces
+alias: [opal]
 created: 2026-12-22
 generated: {by: claude-code, at: "2026-12-22T19:02:57+08:00"}
 ---

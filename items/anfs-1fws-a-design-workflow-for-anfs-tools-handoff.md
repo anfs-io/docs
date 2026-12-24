@@ -7,6 +7,7 @@ state: ready
 unit: design
 created: 2026-12-16
 tags: [design]
+alias: [toolbox]
 generated: {by: claude-code, at: "2026-12-16T09:33:21+08:00"}
 ---
 

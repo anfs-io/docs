@@ -5,6 +5,7 @@ title: "dsm import gh <issue>: an issue filed with the forms becomes an item (is
 kind: idea
 state: draft
 unit: dsm
+alias: [camel]
 created: 2026-12-15
 generated: {by: claude-code, at: "2026-12-15T19:36:47+08:00"}
 ---

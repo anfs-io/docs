@@ -5,6 +5,7 @@ title: "cim: a NAS adopted as a service (truenas) is an unknown device in cim de
 kind: task
 state: draft
 unit: deploy
+alias: [falcon]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T22:59:19+08:00"}
 ---

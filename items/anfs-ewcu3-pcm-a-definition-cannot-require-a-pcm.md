@@ -5,6 +5,7 @@ title: "pcm: a resource cannot require a pcm version (telemetry 0.8.0 needs pcm 
 kind: task
 state: ready
 unit: pcm
+alias: [kiln]
 created: 2026-12-19
 generated: {by: claude-code, at: "2026-12-19T16:18:58+08:00"}
 ---

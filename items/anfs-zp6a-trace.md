@@ -5,7 +5,7 @@ title: "vsm secret trace"
 kind: plan
 state: draft
 unit: vsm
-aka: [vsm/06]
+alias: [juice, vsm/06]
 created: 2026-12-12
 objective: "When a command gets a value the person didn't expect, one command walks the chain (wrapper, name, file, reference, account, item, what the command received, the cache) and shows where it went another way, without ever showing a value"
 v1_status: "draft 2026-12-12 (asked by the person); not a blocker for anything else (tsm, cli, setup go ahead without it)"

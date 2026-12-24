@@ -5,6 +5,7 @@ title: "glitchtip bind and telemetry alert-webhook call anfsd from PATH, not the
 kind: bug
 state: draft
 unit: operations
+alias: [jasper]
 created: 2026-12-22
 generated: {by: claude-code, at: "2026-12-22T22:15:23+08:00"}
 ---

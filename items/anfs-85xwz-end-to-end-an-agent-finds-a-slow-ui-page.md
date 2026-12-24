@@ -6,6 +6,7 @@ kind: plan
 state: draft
 unit: operations
 after: [anfs-rlvxb]
+alias: [poet]
 created: 2026-12-22
 generated: {by: claude-code, at: "2026-12-22T19:25:00+08:00"}
 ---

@@ -6,6 +6,7 @@ kind: plan
 state: draft
 unit: machines
 after: [anfs-fxou]
+alias: [cello]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T17:41:16+08:00"}
 ---

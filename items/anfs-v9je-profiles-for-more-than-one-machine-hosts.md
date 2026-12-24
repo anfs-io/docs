@@ -6,6 +6,7 @@ kind: task
 state: draft
 unit: profiles
 tags: [now-units]
+alias: [redbird]
 created: 2026-10-14
 ---
 

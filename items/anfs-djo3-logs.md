@@ -5,7 +5,7 @@ title: "Log: pcm/06-logs"
 kind: plan
 state: done
 unit: pcm
-aka: [pcm/06]
+alias: [pcm/06]
 created: 2026-10-22
 ---
 

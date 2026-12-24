@@ -5,6 +5,7 @@ title: "pcm bind.bats 'bind, stopped' fails on main: its compose stub creates no
 kind: bug
 state: draft
 unit: pcm
+alias: [skunk]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T17:29:41+08:00"}
 ---

@@ -6,6 +6,7 @@ kind: idea
 state: draft
 unit: agents
 after: [anfs-k3ehi]
+alias: [gavel]
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T02:37:35+08:00"}
 ---

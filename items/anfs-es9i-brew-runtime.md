@@ -5,7 +5,7 @@ title: "Brew Runtime"
 kind: plan
 state: done
 unit: cross-platform
-aka: [cross-platform/02]
+alias: [cross-platform/02]
 created: 2026-10-10
 v1_status: "complete"
 ---

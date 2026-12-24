@@ -5,7 +5,7 @@ title: "(runs first) — `~/work`, `anfs work`, commands from packages, and the 
 kind: plan
 state: done
 unit: dev-source
-aka: [dev-source/02]
+alias: [dev-source/02]
 created: 2026-10-13
 v1_status: "built, awaiting review"
 ---

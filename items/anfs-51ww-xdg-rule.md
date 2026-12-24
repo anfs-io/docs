@@ -5,7 +5,7 @@ title: "The XDG rule, and every write into a config directory held to it"
 kind: plan
 state: done
 unit: config
-aka: [config/05]
+alias: [config/05]
 created: 2026-10-21
 ---
 

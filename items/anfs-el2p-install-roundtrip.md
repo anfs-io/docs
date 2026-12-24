@@ -5,7 +5,7 @@ title: "install round trip (no LLM)"
 kind: plan
 state: done
 unit: firstmate-foundation
-aka: [firstmate-foundation/04]
+alias: [firstmate-foundation/04]
 created: 2026-10-10
 v1_status: "complete"
 ---

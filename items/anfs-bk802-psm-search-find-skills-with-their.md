@@ -5,6 +5,7 @@ title: "psm search: find skills with their descriptions, repo facts and audits; 
 kind: plan
 state: draft
 unit: agents
+alias: [herring]
 created: 2026-12-22
 generated: {by: claude-code, at: "2026-12-22T19:02:08+08:00"}
 ---

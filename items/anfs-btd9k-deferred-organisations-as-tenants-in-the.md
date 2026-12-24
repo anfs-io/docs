@@ -6,6 +6,7 @@ kind: idea
 state: draft
 unit: ui
 after: [anfs-ky0g6]
+alias: [tin]
 created: 2026-12-22
 generated: {by: claude-code, at: "2026-12-22T13:35:31+08:00"}
 ---

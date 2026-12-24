@@ -5,6 +5,7 @@ title: "The resource standard: typed folders, priority, from:, install by addres
 kind: plan
 state: draft
 unit: catalog
+alias: [maroon]
 created: 2026-12-21
 generated: {by: claude-code, at: "2026-12-21T05:29:49+08:00"}
 ---

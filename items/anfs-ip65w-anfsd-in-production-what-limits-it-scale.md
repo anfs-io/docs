@@ -5,6 +5,7 @@ title: "anfsd in production: what limits it (scale, security, operations) and th
 kind: task
 state: draft
 unit: agents
+alias: [candy]
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T00:51:56+08:00"}
 ---

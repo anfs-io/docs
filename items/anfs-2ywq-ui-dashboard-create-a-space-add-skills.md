@@ -5,6 +5,7 @@ title: "ui dashboard: create a space, add skills, see the agents working"
 kind: plan
 state: draft
 unit: toolkit-api
+alias: [hobby]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T10:26:13+08:00"}
 ---

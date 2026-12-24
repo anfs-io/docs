@@ -6,6 +6,7 @@ kind: task
 state: draft
 unit: agents
 tags: [toolkit]
+alias: [bayou]
 created: 2026-12-15
 ---
 

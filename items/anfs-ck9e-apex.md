@@ -6,6 +6,7 @@ kind: idea
 state: draft
 unit: ovm
 tags: [sources]
+alias: [hook]
 created: 2026-10-23
 ---
 

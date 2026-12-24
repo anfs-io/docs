@@ -5,6 +5,7 @@ title: "Use cases across organisations: a consultancy on a client's bus, and a h
 kind: idea
 state: draft
 unit: tsm
+alias: [gravy]
 created: 2026-12-22
 generated: {by: claude-code, at: "2026-12-22T04:37:35+08:00"}
 ---

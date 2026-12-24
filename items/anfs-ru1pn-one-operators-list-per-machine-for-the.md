@@ -5,6 +5,7 @@ title: "One operators list per machine for the ui and Grafana (ANFS_UI_OPERATORS
 kind: idea
 state: draft
 unit: ui
+alias: [skylark]
 created: 2026-12-19
 generated: {by: claude-code, at: "2026-12-19T13:18:50+08:00"}
 ---

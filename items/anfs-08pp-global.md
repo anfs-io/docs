@@ -5,7 +5,7 @@ title: "the coordinator's hooks in the user's Claude settings"
 kind: plan
 state: done
 unit: agents
-aka: [agents/06b2]
+alias: [agents/06b2]
 created: 2026-10-24
 ---
 

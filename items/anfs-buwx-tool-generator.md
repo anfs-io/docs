@@ -5,7 +5,7 @@ title: "The tool generator, the checker and the skill"
 kind: plan
 state: done
 unit: cli
-aka: [cli/07]
+alias: [cli/07]
 created: 2026-12-14
 objective: "`anfs tool new` writes a conforming tool that installs and passes its tests at once; `anfs tool check` tests the mechanical rules; the anfs-tool skill says the rest"
 v1_status: "done"

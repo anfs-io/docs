@@ -5,7 +5,7 @@ title: "`ovm init` makes a vault workflow ready: pinned plugins, their settings,
 kind: plan
 state: done
 unit: ovm
-aka: [ovm/04b]
+alias: [ovm/04b]
 created: 2026-10-22
 ---
 

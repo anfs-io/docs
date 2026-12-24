@@ -6,6 +6,7 @@ kind: idea
 state: draft
 unit: agents
 needs: person
+alias: [collie]
 created: 2026-12-21
 generated: {by: claude-code, at: "2026-12-21T09:43:48+08:00"}
 ---

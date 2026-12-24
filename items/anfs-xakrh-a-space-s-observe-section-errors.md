@@ -5,6 +5,7 @@ title: "A space's observe: section: errors, telemetry and alerts for its service
 kind: plan
 state: ready
 unit: wsm-spaces
+alias: [olive]
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T11:41:47+08:00"}
 ---

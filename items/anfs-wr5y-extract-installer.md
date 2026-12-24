@@ -5,7 +5,7 @@ title: "Extract Installer and Stow Backend"
 kind: plan
 state: done
 unit: platform
-aka: [platform/02]
+alias: [platform/02]
 created: 2026-03-21
 v1_status: "complete"
 ---

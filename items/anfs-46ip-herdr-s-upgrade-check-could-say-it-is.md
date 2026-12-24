@@ -6,6 +6,7 @@ kind: idea
 state: draft
 unit: ppm
 tags: [toolkit]
+alias: [jazz]
 created: 2026-12-14
 ---
 

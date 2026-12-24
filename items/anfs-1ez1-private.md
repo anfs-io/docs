@@ -6,6 +6,7 @@ kind: idea
 state: draft
 unit: foundation
 tags: [sources]
+alias: [candle]
 created: 2026-10-13
 ---
 

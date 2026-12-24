@@ -5,6 +5,7 @@ title: "GitLab as a pcm container in stack (containers/gitlab, GitLab's official
 kind: idea
 state: ready
 unit: pcm
+alias: [pilgrim]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T10:26:16+08:00"}
 ---

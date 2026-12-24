@@ -5,7 +5,7 @@ title: "the bus: core/nats, the shipper, `anfs bus`"
 kind: plan
 state: done
 unit: agents
-aka: [agents/02a]
+alias: [agents/02a]
 created: 2026-10-23
 ---
 

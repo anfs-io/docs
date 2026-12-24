@@ -5,6 +5,7 @@ title: "Deferred: retroactive policy changes (redacting what was already readabl
 kind: idea
 state: draft
 unit: agents
+alias: [saffron]
 created: 2026-12-19
 generated: {by: claude-code, at: "2026-12-19T15:52:43+08:00"}
 ---

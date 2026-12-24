@@ -9,6 +9,7 @@ created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T12:23:26+08:00"}
 state: ready
 after: [anfs-1e99h]
+alias: [hockey]
 ---
 
 # Runs on any harness: anfsd runs declared work; agm pairs each harness's adapter with herdr's host

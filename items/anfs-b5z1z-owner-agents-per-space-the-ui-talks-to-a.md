@@ -5,6 +5,7 @@ title: "A coordinator per space: the ui talks to it over the bus, a button start
 kind: plan
 state: draft
 unit: agents
+alias: [cabin]
 created: 2026-12-20
 generated: {by: claude-code, at: "2026-12-20T14:35:12+08:00"}
 ---

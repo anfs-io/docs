@@ -5,7 +5,7 @@ title: "ppm software list; ppm upgrade -n as lists"
 kind: plan
 state: done
 unit: ppm
-aka: [ppm/02]
+alias: [ppm/02]
 created: 2026-12-14
 objective: "The software packages bring in is a first-class list (ppm software list), and ppm upgrade -n is that list and ppm list, as tables"
 v1_status: "built"

@@ -5,6 +5,7 @@ title: "anfs.io: light and dark themes"
 kind: idea
 state: draft
 unit: website
+alias: [fiddle]
 created: 2026-12-16
 generated: {by: claude-code, at: "2026-12-16T08:24:44+08:00"}
 ---

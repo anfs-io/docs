@@ -5,7 +5,7 @@ title: "Container Harness"
 kind: plan
 state: done
 unit: cross-platform
-aka: [cross-platform/02a]
+alias: [cross-platform/02a]
 created: 2026-10-10
 v1_status: "complete"
 ---

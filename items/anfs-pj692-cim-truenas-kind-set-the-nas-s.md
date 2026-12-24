@@ -5,6 +5,7 @@ title: "cim truenas kind: set the NAS's interfaces (static compute and storage a
 kind: task
 state: ready
 unit: machine-images
+alias: [lasso]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T23:49:36+08:00"}
 ---

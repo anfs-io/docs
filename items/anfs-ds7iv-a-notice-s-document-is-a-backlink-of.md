@@ -5,6 +5,7 @@ title: "A notice's document is a backlink of that document; the ui's document pa
 kind: task
 state: draft
 unit: dsm
+alias: [banyan]
 created: 2026-12-19
 generated: {by: claude-code, at: "2026-12-19T19:59:38+08:00"}
 ---

@@ -6,6 +6,7 @@ kind: idea
 state: draft
 unit: toolkit-api
 needs: person
+alias: [ladder]
 created: 2026-12-16
 generated: {by: claude-code, at: "2026-12-16T08:50:39+08:00"}
 ---

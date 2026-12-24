@@ -6,6 +6,7 @@ kind: idea
 state: draft
 unit: pcm
 tags: [toolkit]
+alias: [flagship]
 created: 2026-12-13
 ---
 

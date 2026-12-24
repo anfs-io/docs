@@ -5,6 +5,7 @@ title: "What the first managed unit showed"
 kind: idea
 state: draft
 unit: agm
+alias: [goblet]
 created: 2026-12-12
 ---
 

@@ -6,6 +6,7 @@ kind: idea
 state: draft
 unit: setup
 after: [anfs-nvjor]
+alias: [ember]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T10:26:13+08:00"}
 ---

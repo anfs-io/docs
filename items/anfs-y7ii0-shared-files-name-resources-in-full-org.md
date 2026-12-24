@@ -6,6 +6,7 @@ kind: plan
 state: ready
 unit: config
 after: [anfs-25m4x]
+alias: [sheriff]
 created: 2026-12-22
 generated: {by: claude-code, at: "2026-12-22T12:00:19+08:00"}
 ---

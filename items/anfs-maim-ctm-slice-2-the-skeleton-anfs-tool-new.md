@@ -6,6 +6,7 @@ kind: plan
 state: ready
 unit: deploy
 after: [anfs-4wig]
+alias: [mortar]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T20:42:59+08:00"}
 ---

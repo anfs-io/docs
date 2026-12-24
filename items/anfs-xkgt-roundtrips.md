@@ -5,7 +5,7 @@ title: "The round trips as \"a stack onto a target\""
 kind: plan
 state: ready
 unit: stacks
-aka: [stacks/05]
+alias: [wrench, stacks/05]
 created: 2026-10-19
 ---
 

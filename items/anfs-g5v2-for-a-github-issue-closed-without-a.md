@@ -6,6 +6,7 @@ kind: idea
 state: draft
 unit: report
 tags: [sources]
+alias: [phantom]
 created: 2026-10-23
 ---
 

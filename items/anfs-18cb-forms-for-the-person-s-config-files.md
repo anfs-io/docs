@@ -5,6 +5,7 @@ title: "Forms for the person's config files: space.yml first, from a schema that
 kind: plan
 state: draft
 unit: wsm-spaces
+alias: [laurel]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T11:07:25+08:00"}
 ---

@@ -6,6 +6,7 @@ kind: idea
 state: draft
 unit: setup
 needs: person
+alias: [locket]
 created: 2026-12-21
 generated: {by: claude-code, at: "2026-12-21T11:42:34+08:00"}
 ---

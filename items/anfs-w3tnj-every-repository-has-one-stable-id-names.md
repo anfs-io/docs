@@ -5,6 +5,7 @@ title: "Deferred: every repository has one stable id; names like core and stack 
 kind: idea
 state: draft
 unit: catalog
+alias: [shark]
 created: 2026-12-19
 generated: {by: claude-code, at: "2026-12-19T16:36:05+08:00"}
 ---

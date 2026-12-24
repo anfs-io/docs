@@ -5,7 +5,7 @@ title: "vsm item, and 01/02's open questions"
 kind: plan
 state: done
 unit: vsm
-aka: [vsm/03]
+alias: [vsm/03]
 created: 2026-12-12
 objective: "`vsm item` lists, adds and moves the items in the person's declared vaults, each beside the fnox references that use it; vsm status catches references to undeclared vaults; and vsm 01/02's open questions are closed"
 v1_status: "built 2026-12-12"

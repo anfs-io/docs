@@ -5,6 +5,7 @@ title: "anfs.io's features from the reports, published by an agent"
 kind: idea
 state: draft
 unit: report
+alias: [leather]
 created: 2026-12-16
 generated: {by: claude-code, at: "2026-12-16T02:11:06+08:00"}
 ---

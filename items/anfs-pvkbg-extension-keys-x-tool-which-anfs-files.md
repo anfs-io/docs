@@ -5,6 +5,7 @@ title: "space.yml's top-level keys are resources, each read by one tool (not x-<
 kind: idea
 state: draft
 unit: wsm-spaces
+alias: [ranch]
 created: 2026-12-20
 generated: {by: claude-code, at: "2026-12-20T05:40:58+08:00"}
 ---

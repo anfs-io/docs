@@ -8,6 +8,7 @@ unit: ppm
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T11:41:46+08:00"}
 needs: person
+alias: [snow]
 ---
 
 # ppm validate: no cycles in depends, and a tool calls only the packages it declares

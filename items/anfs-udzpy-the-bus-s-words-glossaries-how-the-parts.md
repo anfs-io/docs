@@ -5,6 +5,7 @@ title: "The bus's words: glossaries, How the parts talk, and the renames they as
 kind: task
 state: draft
 unit: agents
+alias: [ermine]
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T01:43:02+08:00"}
 ---

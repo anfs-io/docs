@@ -6,6 +6,7 @@ kind: plan
 state: draft
 unit: agents
 needs: person
+alias: [rivet]
 created: 2026-12-22
 generated: {by: claude-code, at: "2026-12-22T18:53:01+08:00"}
 ---

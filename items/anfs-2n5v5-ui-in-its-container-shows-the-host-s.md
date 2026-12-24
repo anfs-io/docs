@@ -5,6 +5,7 @@ title: "ui in its container shows the host's home as /Users/..., never ~ (Dir.ho
 kind: bug
 state: draft
 unit: ui
+alias: [solstice]
 created: 2026-12-19
 generated: {by: claude-code, at: "2026-12-19T09:20:44+08:00"}
 ---

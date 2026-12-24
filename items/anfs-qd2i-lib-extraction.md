@@ -5,7 +5,7 @@ title: "Lib Extraction & Space Removal"
 kind: plan
 state: done
 unit: foundation
-aka: [foundation/01]
+alias: [foundation/01]
 created: 2026-03-21
 v1_status: "complete"
 ---

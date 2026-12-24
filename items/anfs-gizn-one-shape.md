@@ -5,7 +5,7 @@ title: "One shape: the same groups, and every list alike"
 kind: plan
 state: done
 unit: cli
-aka: [cli/01]
+alias: [cli/01]
 created: 2026-10-19
 ---
 

@@ -5,6 +5,7 @@ title: "Event log retention: month files archived past a window, runs/ and anfsd
 kind: plan
 state: draft
 unit: agents
+alias: [rainfall]
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T01:22:20+08:00"}
 ---

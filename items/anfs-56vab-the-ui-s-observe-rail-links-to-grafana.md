@@ -6,6 +6,7 @@ kind: plan
 state: draft
 unit: ui
 after: [anfs-wt5vv]
+alias: [plow]
 created: 2026-12-19
 generated: {by: claude-code, at: "2026-12-19T12:42:54+08:00"}
 ---

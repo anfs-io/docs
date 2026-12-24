@@ -5,6 +5,7 @@ title: "cim backplane: no host-wide unprivileged_port_start=53; give the service
 kind: task
 state: ready
 unit: machine-images
+alias: [pepper]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T22:08:21+08:00"}
 ---

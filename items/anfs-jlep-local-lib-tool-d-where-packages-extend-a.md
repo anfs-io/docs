@@ -5,7 +5,7 @@ title: "`~/.local/lib/<tool>.d/`, where packages extend a tool"
 kind: plan
 state: done
 unit: agents
-aka: [units/agents/06-coordinator/lib-d.md, lib-d]
+alias: [units/agents/06-coordinator/lib-d.md, lib-d]
 created: 2026-10-28
 closed: 2026-10-28
 generated: {by: claude-code, at: "2026-12-15T19:54:12+08:00"}

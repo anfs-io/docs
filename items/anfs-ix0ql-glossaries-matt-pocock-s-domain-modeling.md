@@ -6,6 +6,7 @@ kind: idea
 state: draft
 needs: person
 tags: [christmas-2026]
+alias: [typhoon]
 created: 2026-12-23
 generated: {by: claude-code, at: "2026-12-23T04:54:58+08:00"}
 ---

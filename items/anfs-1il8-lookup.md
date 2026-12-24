@@ -5,7 +5,7 @@ title: "One lookup library"
 kind: plan
 state: done
 unit: machines
-aka: [machines/06]
+alias: [machines/06]
 created: 2026-12-15
 objective: "One lookup library and one rule for every kind's definitions — a tool's local origin first, then the sources in priority order; the same name in two sources, the higher wins (ppm's layering stays ppm's); a dependency resolves in the same or a lower source"
 v1_status: "done"

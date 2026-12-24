@@ -5,6 +5,7 @@ title: "ui shell after Cloudflare and Tailscale: hover rail, sections, Home noti
 kind: plan
 state: draft
 unit: ui
+alias: [salad]
 created: 2026-12-19
 generated: {by: claude-code, at: "2026-12-19T06:45:06+08:00"}
 ---

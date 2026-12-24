@@ -6,6 +6,7 @@ kind: idea
 state: draft
 unit: config
 tags: [sources]
+alias: [tweed]
 created: 2026-10-22
 ---
 

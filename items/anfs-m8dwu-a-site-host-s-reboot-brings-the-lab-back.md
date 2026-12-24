@@ -5,6 +5,7 @@ title: "A site host's reboot brings the lab back: pmm machines, pcm stacks and O
 kind: task
 state: draft
 unit: deploy
+alias: [glen]
 created: 2026-12-18
 generated: {by: claude-code, at: "2026-12-18T08:26:41+08:00"}
 ---

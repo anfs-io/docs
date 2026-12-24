@@ -5,7 +5,7 @@ title: "`ANFS_WORK=<job>`: a job's code on live data"
 kind: plan
 state: done
 unit: config
-aka: [config/03]
+alias: [config/03]
 created: 2026-10-21
 ---
 

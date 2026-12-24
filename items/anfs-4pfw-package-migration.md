@@ -5,7 +5,7 @@ title: "Package Migration"
 kind: plan
 state: done
 unit: cross-platform
-aka: [cross-platform/04]
+alias: [cross-platform/04]
 created: 2026-10-10
 v1_status: "complete"
 ---

@@ -5,6 +5,7 @@ title: "Items page and Home: where the time goes (RPC spawns, uncached wsm show,
 kind: task
 state: draft
 unit: ui
+alias: [felt]
 created: 2026-12-23
 generated: {by: claude-code, at: "2026-12-23T06:51:34+08:00"}
 ---

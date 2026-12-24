@@ -5,7 +5,7 @@ title: "Log: pcm/04-empty-image-list"
 kind: plan
 state: done
 unit: pcm
-aka: [pcm/04]
+alias: [pcm/04]
 created: 2026-10-22
 ---
 

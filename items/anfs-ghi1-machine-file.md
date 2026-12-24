@@ -5,7 +5,7 @@ title: "The machine file in Compose's terms; pcm's project files"
 kind: plan
 state: done
 unit: machines
-aka: [machines/07]
+alias: [machines/07]
 created: 2026-12-15
 objective: "pmm.yml in Compose's terms (with project networks as Compose has them), and pcm gets project files the same way — a compose.yml found upward, `pcm init`, `-a`, instances `<project>/<name>`"
 v1_status: "done (2026-12-15: core 43d1cad, anfs-dev 8dd0fe6; log.md)"

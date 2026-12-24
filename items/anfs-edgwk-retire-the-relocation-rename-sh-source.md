@@ -6,6 +6,7 @@ kind: idea
 state: draft
 unit: deploy
 needs: person
+alias: [railway]
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T18:00:49+08:00"}
 ---

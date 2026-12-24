@@ -6,6 +6,7 @@ kind: bug
 state: draft
 unit: stacks
 tags: [sources]
+alias: [deckhand]
 created: 2026-10-23
 ---
 

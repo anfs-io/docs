@@ -6,6 +6,7 @@ kind: idea
 state: draft
 unit: workflow
 tags: [toolkit]
+alias: [brooch]
 created: 2026-10-19
 ---
 

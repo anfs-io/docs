@@ -5,6 +5,7 @@ title: "cim writes ip_unprivileged_port_start in two sysctl files: one owner"
 kind: bug
 state: draft
 unit: deploy
+alias: [fairway]
 created: 2026-12-18
 generated: {by: claude-code, at: "2026-12-18T10:40:31+08:00"}
 ---

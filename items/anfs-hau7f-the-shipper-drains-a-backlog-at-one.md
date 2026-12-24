@@ -5,6 +5,7 @@ title: "The shipper drains a backlog at one scope's rate: batches taken fairly a
 kind: bug
 state: draft
 unit: agents
+alias: [frontier]
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T01:22:19+08:00"}
 ---

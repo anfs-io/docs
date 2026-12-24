@@ -5,7 +5,7 @@ title: "The proxmox provider"
 kind: plan
 state: dropped
 unit: deploy
-aka: [deploy/02]
+alias: [deploy/02]
 created: 2026-10-13
 closed: 2026-12-24
 ---

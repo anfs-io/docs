@@ -6,6 +6,7 @@ kind: plan
 state: draft
 unit: toolkit-api
 needs: person
+alias: [giraffe]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T15:05:29+08:00"}
 ---

@@ -6,6 +6,7 @@ kind: idea
 state: draft
 unit: dsm
 tags: [christmas-2026]
+alias: [tapir]
 created: 2026-12-23
 generated: {by: claude-code, at: "2026-12-23T03:53:08+08:00"}
 ---

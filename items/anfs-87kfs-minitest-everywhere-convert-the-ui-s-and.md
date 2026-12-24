@@ -5,6 +5,7 @@ title: "Minitest everywhere: convert the ui's and its plugins' RSpec suites, and
 kind: task
 state: draft
 unit: ui
+alias: [feather]
 created: 2026-12-21
 generated: {by: claude-code, at: "2026-12-21T10:47:12+08:00"}
 ---

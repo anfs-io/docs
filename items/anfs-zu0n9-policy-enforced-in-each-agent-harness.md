@@ -6,6 +6,7 @@ kind: plan
 state: draft
 unit: agents
 after: [anfs-m1y4f]
+alias: [terrier]
 created: 2026-12-22
 generated: {by: claude-code, at: "2026-12-22T18:44:45+08:00"}
 ---

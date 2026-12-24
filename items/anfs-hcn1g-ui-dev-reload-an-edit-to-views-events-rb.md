@@ -5,6 +5,7 @@ title: "ui dev reload: an edit to views/events.rb breaks pages until a restart (
 kind: bug
 state: draft
 unit: ui
+alias: [buckle]
 created: 2026-12-18
 generated: {by: claude-code, at: "2026-12-18T16:17:43+08:00"}
 ---

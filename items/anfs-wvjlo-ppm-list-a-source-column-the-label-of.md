@@ -6,6 +6,7 @@ kind: task
 state: draft
 unit: ppm
 tags: [christmas-2026]
+alias: [cafe]
 created: 2026-12-23
 generated: {by: claude-code, at: "2026-12-23T02:51:04+08:00"}
 ---

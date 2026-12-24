@@ -8,6 +8,7 @@ unit: toolkit-api
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T12:27:30+08:00"}
 after: [anfs-gptfs, anfs-g2buy, anfs-1e99h, anfs-l0jgc, anfs-98gdy]
+alias: [flicker]
 ---
 
 # Rebuild the SDK once the REST grammar and validate step 1 have landed

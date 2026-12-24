@@ -5,7 +5,7 @@ title: "pmm is not part of the default install"
 kind: plan
 state: dropped
 unit: machine-images
-aka: [machine-images/05]
+alias: [machine-images/05]
 created: 2026-10-13
 closed: 2026-12-24
 ---

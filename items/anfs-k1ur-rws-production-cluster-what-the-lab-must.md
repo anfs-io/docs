@@ -6,6 +6,7 @@ kind: task
 state: draft
 unit: machine-images
 needs: person
+alias: [waffle]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T19:54:53+08:00"}
 ---

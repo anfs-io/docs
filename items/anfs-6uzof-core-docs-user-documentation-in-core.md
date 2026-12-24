@@ -7,6 +7,7 @@ state: ready
 unit: docs-cleanup
 created: 2026-12-18
 repos: [core, stack]
+alias: [rowan]
 needs: [person]
 generated: {by: claude-code, at: "2026-12-18T11:45:48+08:00"}
 ---

@@ -5,6 +5,7 @@ title: "cnfs's cnfs and rjayroach's pjm still source ~/.local/lib/anfs, gone wit
 kind: bug
 state: draft
 after: [anfs-vlxf0]
+alias: [compass]
 created: 2026-12-21
 generated: {by: claude-code, at: "2026-12-21T19:33:17+08:00"}
 ---

@@ -5,6 +5,7 @@ title: "cim host apply counts a restart handler and a retrying journal-upload as
 kind: bug
 state: ready
 unit: deploy
+alias: [willow]
 created: 2026-12-18
 generated: {by: claude-code, at: "2026-12-18T02:09:52+08:00"}
 ---

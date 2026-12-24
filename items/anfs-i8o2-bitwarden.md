@@ -5,7 +5,7 @@ title: "Bitwarden, a second backend"
 kind: plan
 state: done
 unit: vsm
-aka: [vsm/05]
+alias: [vsm/05]
 created: 2026-12-12
 objective: "A second backend, Bitwarden, works through vsm and fnox end to end, so the plugin contract is proven on two backends and onboarding (setup/06) can offer either"
 v1_status: "done 2026-12-15 (stack 12c839b 5aa601f: vsm 0.8.0, bitwarden 0.3.0; log.md); live login and unlock by the person (log.md, the live test)"

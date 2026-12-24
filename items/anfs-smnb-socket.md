@@ -5,7 +5,7 @@ title: "The socket: `anfs rpc` reachable from containers, and pcm's grant"
 kind: plan
 state: done
 unit: toolkit-api
-aka: [toolkit-api/02]
+alias: [toolkit-api/02]
 created: 2026-10-19
 ---
 

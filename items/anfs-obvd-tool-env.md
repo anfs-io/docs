@@ -5,7 +5,7 @@ title: "Each tool's `<tool>.env`, one loader, `anfs.conf` gone"
 kind: plan
 state: done
 unit: config
-aka: [config/01]
+alias: [config/01]
 created: 2026-10-21
 ---
 

@@ -5,7 +5,7 @@ title: "`anfs report`: an issue with its diagnostics, filed where the machine sa
 kind: plan
 state: done
 unit: report
-aka: [report/01]
+alias: [report/01]
 created: 2026-10-22
 ---
 

@@ -5,6 +5,7 @@ title: "ui poller: review its robustness (a list's failure kept until the next r
 kind: task
 state: draft
 unit: ui
+alias: [plateau]
 created: 2026-12-22
 generated: {by: claude-code, at: "2026-12-22T14:23:06+08:00"}
 ---

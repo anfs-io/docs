@@ -5,6 +5,7 @@ title: "anfs implode refuses while a source clone is dirty or ahead"
 kind: bug
 state: ready
 unit: stacks
+alias: [pecan]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T16:49:49+08:00"}
 ---

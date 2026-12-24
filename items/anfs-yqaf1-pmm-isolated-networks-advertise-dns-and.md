@@ -5,6 +5,7 @@ title: "pmm: isolated networks advertise DNS and a gateway; guests with DHCP on 
 kind: bug
 state: draft
 unit: machine-images
+alias: [cave]
 created: 2026-12-18
 generated: {by: claude-code, at: "2026-12-18T00:02:41+08:00"}
 ---

@@ -5,6 +5,7 @@ title: "A cim plugin for the anfs ui, the first operator ui: a site's cloud, met
 kind: idea
 state: draft
 unit: deploy
+alias: [napkin]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T11:07:25+08:00"}
 ---

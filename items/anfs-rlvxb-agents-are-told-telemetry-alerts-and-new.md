@@ -6,6 +6,7 @@ kind: plan
 state: draft
 unit: operations
 after: [anfs-mszto]
+alias: [stagecoach]
 created: 2026-12-22
 generated: {by: claude-code, at: "2026-12-22T19:24:59+08:00"}
 ---

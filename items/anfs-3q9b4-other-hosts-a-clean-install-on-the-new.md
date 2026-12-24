@@ -5,6 +5,7 @@ title: "Other hosts: a clean install on the new layout, then anfs organization m
 kind: plan
 state: ready
 unit: deploy
+alias: [ocean]
 created: 2026-12-22
 generated: {by: claude-code, at: "2026-12-22T14:23:25+08:00"}
 ---

@@ -5,6 +5,7 @@ title: "Marketing ideas: the person's running list (collected as found)"
 kind: plan
 state: draft
 unit: website
+alias: [nickel]
 created: 2026-12-22
 generated: {by: claude-code, at: "2026-12-22T19:34:18+08:00"}
 ---

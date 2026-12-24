@@ -7,6 +7,7 @@ state: draft
 unit: machine-images
 after: [anfs-8wr6]
 tags: [deferred, zero-to-hero]
+alias: [sonnet]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T19:54:57+08:00"}
 ---

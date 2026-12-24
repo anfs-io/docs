@@ -6,6 +6,7 @@ kind: idea
 state: draft
 unit: ovm
 tags: [sources]
+alias: [hound]
 created: 2026-10-22
 ---
 

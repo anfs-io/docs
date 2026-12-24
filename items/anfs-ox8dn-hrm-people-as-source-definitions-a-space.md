@@ -5,6 +5,7 @@ title: "hrm: people as source resources, a space's seats, identity resolution, t
 kind: plan
 state: draft
 unit: catalog
+alias: [singer]
 created: 2026-12-21
 generated: {by: claude-code, at: "2026-12-21T05:56:53+08:00"}
 ---

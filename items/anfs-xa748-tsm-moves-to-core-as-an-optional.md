@@ -6,6 +6,7 @@ kind: plan
 state: draft
 unit: tsm
 needs: person
+alias: [sprinkle]
 created: 2026-12-21
 generated: {by: claude-code, at: "2026-12-21T21:42:43+08:00"}
 ---

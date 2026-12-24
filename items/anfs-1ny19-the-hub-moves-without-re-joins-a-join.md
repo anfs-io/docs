@@ -5,6 +5,7 @@ title: "The hub moves without re-joins: a join names the hub's role, and the hub
 kind: plan
 state: draft
 unit: remote-agents
+alias: [holly]
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T01:22:18+08:00"}
 ---

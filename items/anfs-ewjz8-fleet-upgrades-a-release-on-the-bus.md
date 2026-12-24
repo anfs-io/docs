@@ -9,6 +9,7 @@ after: [anfs-c1d9b]
 created: 2026-12-23
 generated: {by: claude-code, at: "2026-12-23T22:50:32+08:00"}
 needs: person
+alias: [hilltop]
 ---
 
 # Fleet upgrades: a release on the bus, staggered across nodes, each node's state in the fleet ui

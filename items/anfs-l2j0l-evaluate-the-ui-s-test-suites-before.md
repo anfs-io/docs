@@ -5,6 +5,7 @@ title: "Evaluate: the ui's test suites before Minitest and the Ruby SDK: what to
 kind: idea
 state: draft
 unit: ui
+alias: [kiwi]
 created: 2026-12-21
 generated: {by: claude-code, at: "2026-12-21T11:11:30+08:00"}
 ---
@@ -260,4 +261,3 @@ merged to the sdk's main; core@f0e0810 merged to main; not pushed:
   dsm's plugin 116, `chorus`'s 11; layering clean, no new allow lines.
 - The live ui needs only a restart (`pcm down ui && pcm up ui`): the source is mounted, the image
   and Gemfile did not change.
-

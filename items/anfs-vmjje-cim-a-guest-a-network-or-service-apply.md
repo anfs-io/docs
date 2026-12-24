@@ -5,6 +5,7 @@ title: "cim: a guest a network or service apply makes is replicated only at the 
 kind: idea
 state: draft
 unit: deploy
+alias: [matrix]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T22:59:19+08:00"}
 ---

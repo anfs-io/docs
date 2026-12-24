@@ -6,6 +6,7 @@ kind: task
 state: draft
 unit: deploy
 needs: person
+alias: [lily]
 created: 2026-12-22
 generated: {by: claude-code, at: "2026-12-22T15:03:48+08:00"}
 ---

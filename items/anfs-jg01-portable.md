@@ -5,7 +5,7 @@ title: "portable by default: one file per package in `sh/`, per-shell files only
 kind: plan
 state: done
 unit: shell-frameworks
-aka: [shell-frameworks/02]
+alias: [shell-frameworks/02]
 created: 2026-12-12
 v1_status: "merged"
 ---

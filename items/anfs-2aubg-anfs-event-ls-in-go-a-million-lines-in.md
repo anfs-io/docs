@@ -5,6 +5,7 @@ title: "anfs event ls in Go: a million lines in seconds, and -f --once without r
 kind: plan
 state: draft
 unit: agents
+alias: [heron]
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T01:22:15+08:00"}
 ---

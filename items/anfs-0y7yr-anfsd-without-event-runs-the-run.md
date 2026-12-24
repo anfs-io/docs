@@ -6,6 +6,7 @@ kind: plan
 state: draft
 unit: agents
 after: [anfs-k3ehi, anfs-591ku, anfs-cmkek, anfs-iwpr3, anfs-9h15d, anfs-zf3vi, anfs-d3bd6, anfs-6o1zb]
+alias: [noodle]
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T02:37:34+08:00"}
 ---

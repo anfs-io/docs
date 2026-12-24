@@ -5,6 +5,7 @@ title: "Dogfood: every organisation a tenant of the RWS cluster, its own VPC, de
 kind: idea
 state: draft
 tags: [christmas-2026]
+alias: [endive]
 created: 2026-12-23
 generated: {by: claude-code, at: "2026-12-23T02:34:40+08:00"}
 ---

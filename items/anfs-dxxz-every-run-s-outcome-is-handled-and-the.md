@@ -5,7 +5,7 @@ title: "Every run's outcome is handled, and the person is not the bottleneck"
 kind: plan
 state: done
 unit: agents
-aka: [units/agents/04-inbox/outcomes.md, outcomes]
+alias: [units/agents/04-inbox/outcomes.md, outcomes]
 created: 2026-10-24
 closed: 2026-10-24
 generated: {by: claude-code, at: "2026-12-15T19:54:11+08:00"}

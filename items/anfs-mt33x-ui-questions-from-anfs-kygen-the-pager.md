@@ -6,6 +6,7 @@ kind: task
 state: draft
 unit: ui
 needs: person
+alias: [moonlight]
 created: 2026-12-18
 generated: {by: claude-code, at: "2026-12-18T16:43:35+08:00"}
 ---

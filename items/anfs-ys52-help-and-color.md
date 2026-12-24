@@ -5,7 +5,7 @@ title: "Help, colour and output"
 kind: plan
 state: done
 unit: cli
-aka: [cli/03]
+alias: [cli/03]
 created: 2026-12-14
 objective: "Every tool's help, output, lists, errors and colour follow 06's standard; ppm first, as the reference"
 v1_status: "done"

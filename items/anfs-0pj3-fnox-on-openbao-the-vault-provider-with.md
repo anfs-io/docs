@@ -6,6 +6,7 @@ kind: plan
 state: ready
 unit: secrets
 after: [anfs-dnae]
+alias: [syrup]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T21:21:07+08:00"}
 ---

@@ -5,6 +5,7 @@ title: "Ideas lifted from the Chorus projects survey (identity, sessions, wakes,
 kind: plan
 state: draft
 unit: agm
+alias: [pancake]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T14:15:36+08:00"}
 ---

@@ -6,6 +6,7 @@ kind: plan
 state: draft
 unit: design
 needs: person
+alias: [bonfire]
 created: 2026-12-22
 generated: {by: claude-code, at: "2026-12-22T22:22:31+08:00"}
 ---

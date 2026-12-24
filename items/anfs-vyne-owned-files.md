@@ -5,7 +5,7 @@ title: "`anfs owner`, `anfs mv`, `anfs status`"
 kind: plan
 state: ready
 unit: linker
-aka: [linker/03]
+alias: [spice, linker/03]
 created: 2026-10-13
 ---
 

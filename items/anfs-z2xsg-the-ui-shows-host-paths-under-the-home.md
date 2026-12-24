@@ -5,6 +5,7 @@ title: "The ui shows host paths under the home as /Users/<name>, not ~: Dir.home
 kind: bug
 state: draft
 unit: ui
+alias: [freckle]
 created: 2026-12-19
 generated: {by: claude-code, at: "2026-12-19T20:55:07+08:00"}
 ---

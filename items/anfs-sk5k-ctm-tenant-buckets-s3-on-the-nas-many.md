@@ -7,6 +7,7 @@ state: draft
 unit: deploy
 after: [anfs-xwuo, anfs-en8v]
 tags: [deferred]
+alias: [tram]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T20:43:02+08:00"}
 ---

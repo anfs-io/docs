@@ -6,6 +6,7 @@ kind: idea
 state: draft
 unit: ui
 after: [anfs-tfja3]
+alias: [crater]
 created: 2026-12-22
 generated: {by: claude-code, at: "2026-12-22T08:43:49+08:00"}
 ---

@@ -6,6 +6,7 @@ kind: plan
 state: draft
 unit: setup
 after: [anfs-c5s5e]
+alias: [gibbon]
 created: 2026-12-22
 generated: {by: claude-code, at: "2026-12-22T04:41:17+08:00"}
 ---

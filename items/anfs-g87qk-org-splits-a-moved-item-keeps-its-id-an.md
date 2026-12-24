@@ -5,6 +5,7 @@ title: "Org splits: a moved item keeps its id; an item's commits in repos anothe
 kind: idea
 state: draft
 unit: dsm
+alias: [beagle]
 created: 2026-12-19
 generated: {by: claude-code, at: "2026-12-19T19:59:41+08:00"}
 ---

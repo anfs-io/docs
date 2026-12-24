@@ -5,6 +5,7 @@ title: "pim's first build: the tool, the blueprints and targets kinds, dns-zone,
 kind: plan
 state: ready
 unit: deploy
+alias: [judo]
 created: 2026-12-22
 generated: {by: claude-code, at: "2026-12-22T16:44:03+08:00"}
 ---

@@ -6,6 +6,7 @@ kind: bug
 state: draft
 unit: agents
 after: [anfs-r43pk]
+alias: [shelf]
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T01:10:44+08:00"}
 ---

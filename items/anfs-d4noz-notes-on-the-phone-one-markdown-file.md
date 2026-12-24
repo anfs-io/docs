@@ -6,6 +6,7 @@ kind: plan
 state: draft
 unit: ui
 needs: person
+alias: [potter]
 created: 2026-12-19
 generated: {by: claude-code, at: "2026-12-19T20:42:59+08:00"}
 ---

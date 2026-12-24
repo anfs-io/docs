@@ -6,6 +6,7 @@ kind: idea
 state: draft
 unit: docs-cleanup
 needs: person
+alias: [bison]
 created: 2026-12-22
 generated: {by: claude-code, at: "2026-12-22T15:12:00+08:00"}
 ---

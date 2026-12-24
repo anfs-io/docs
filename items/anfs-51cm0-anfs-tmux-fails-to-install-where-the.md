@@ -5,6 +5,7 @@ title: "anfs/tmux fails to install where the package root is not the home: tpm f
 kind: bug
 state: draft
 unit: setup
+alias: [frigate]
 created: 2026-12-22
 generated: {by: claude-code, at: "2026-12-22T22:49:33+08:00"}
 ---

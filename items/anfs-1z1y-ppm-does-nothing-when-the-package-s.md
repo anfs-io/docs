@@ -5,6 +5,7 @@ title: "ppm: `remove` does nothing when the package's directory is gone from its
 kind: bug
 state: draft
 unit: ppm
+alias: [charcoal]
 created: 2026-12-12
 ---
 

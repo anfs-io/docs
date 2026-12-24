@@ -5,7 +5,7 @@ title: "Sources.list Two-Column Format"
 kind: plan
 state: done
 unit: foundation
-aka: [foundation/02]
+alias: [foundation/02]
 created: 2026-03-21
 v1_status: "complete"
 ---

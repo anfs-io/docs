@@ -5,6 +5,7 @@ title: "Consumers' files: item ids in image READMEs, a stale skill key, records'
 kind: task
 state: ready
 unit: docs-cleanup
+alias: [tumbler]
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T18:20:07+08:00"}
 ---

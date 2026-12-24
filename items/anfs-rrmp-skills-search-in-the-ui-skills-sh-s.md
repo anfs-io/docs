@@ -5,6 +5,7 @@ title: "Skills search in the ui: skills.sh's registry as a searchable list, inst
 kind: idea
 state: draft
 unit: toolkit-api
+alias: [sigma]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T11:07:25+08:00"}
 ---

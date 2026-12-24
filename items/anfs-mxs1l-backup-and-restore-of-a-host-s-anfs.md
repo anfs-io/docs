@@ -5,6 +5,7 @@ title: "Backup and restore of a host's anfs state: the log, anfsd's records, the
 kind: plan
 state: draft
 unit: agents
+alias: [signpost]
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T01:22:17+08:00"}
 ---

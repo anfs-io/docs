@@ -5,7 +5,7 @@ title: "`-i, --interactive` on every command"
 kind: plan
 state: done
 unit: setup
-aka: [setup/01]
+alias: [setup/01]
 created: 2026-10-19
 ---
 

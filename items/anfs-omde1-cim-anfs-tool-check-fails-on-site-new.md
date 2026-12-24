@@ -5,6 +5,7 @@ title: "cim: anfs tool validate fails on site new and device define --help (too 
 kind: bug
 state: draft
 unit: deploy
+alias: [shelter]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T22:59:20+08:00"}
 ---

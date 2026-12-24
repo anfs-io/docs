@@ -5,7 +5,7 @@ title: "`pcm provision` / `pcm deprovision`: a service's hooks for a consumer ou
 kind: plan
 state: done
 unit: pcm
-aka: [pcm/02]
+alias: [pcm/02]
 created: 2026-10-22
 ---
 

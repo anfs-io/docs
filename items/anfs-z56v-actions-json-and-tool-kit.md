@@ -5,7 +5,7 @@ title: "actions speak JSON; the tool kit catches up"
 kind: plan
 state: done
 unit: cli
-aka: [cli/09]
+alias: [cli/09]
 created: 2026-12-14
 objective: "Every command that prints something has a --json form, actions included, from the same output helpers; and the anfs-tool skill, `anfs tool new` and `anfs tool check` carry every revision made since cli/07"
 v1_status: "done 2026-12-15 (A confirmed by the person, 2026-12-14; log.md)"

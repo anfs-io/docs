@@ -5,7 +5,7 @@ title: "Log — cli/02-ppm-status"
 kind: plan
 state: done
 unit: cli
-aka: [cli/02]
+alias: [cli/02]
 created: 2026-10-19
 ---
 

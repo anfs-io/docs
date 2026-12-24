@@ -5,6 +5,7 @@ title: "dsm export|import <tool>: adapters for beads, spec-kit, Backlog.md, Line
 kind: idea
 state: draft
 unit: dsm
+alias: [gulf]
 created: 2026-12-15
 generated: {by: claude-code, at: "2026-12-15T19:36:47+08:00"}
 ---

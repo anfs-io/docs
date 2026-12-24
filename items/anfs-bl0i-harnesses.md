@@ -5,7 +5,7 @@ title: "OpenCode and Pi: the same guard and brief in two more harnesses"
 kind: plan
 state: done
 unit: chorus
-aka: [chorus/02]
+alias: [chorus/02]
 created: 2026-12-11
 v1_status: "merged"
 ---

@@ -5,6 +5,7 @@ title: "core's cd.bats fails on main: its probe sources packages/anfs/, where _a
 kind: bug
 state: draft
 unit: shell-frameworks
+alias: [onion]
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T04:56:52+08:00"}
 ---

@@ -5,6 +5,7 @@ title: "dsm list: page server-side (--limit/--offset) with git's progress read o
 kind: idea
 state: draft
 unit: toolkit-api
+alias: [beetle]
 created: 2026-12-16
 generated: {by: claude-code, at: "2026-12-16T09:04:51+08:00"}
 ---

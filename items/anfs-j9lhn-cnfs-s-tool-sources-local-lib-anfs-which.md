@@ -5,6 +5,7 @@ title: "cnfs's tool sources ~/.local/lib/anfs, which core no longer installs: cn
 kind: bug
 state: draft
 unit: toolkit-api
+alias: [gumdrop]
 created: 2026-12-23
 generated: {by: claude-code, at: "2026-12-23T13:11:07+08:00"}
 ---

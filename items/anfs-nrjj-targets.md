@@ -5,7 +5,7 @@ title: "Targets, the tool, the provider contract"
 kind: plan
 state: dropped
 unit: deploy
-aka: [deploy/01]
+alias: [deploy/01]
 created: 2026-10-13
 closed: 2026-12-24
 ---

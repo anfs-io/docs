@@ -5,7 +5,7 @@ title: "Fold pim into pmm"
 kind: plan
 state: done
 unit: machine-images
-aka: [machine-images/01]
+alias: [machine-images/01]
 created: 2026-10-13
 v1_status: "complete"
 ---

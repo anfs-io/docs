@@ -6,6 +6,7 @@ kind: idea
 state: draft
 unit: catalog
 after: [anfs-46eb9, anfs-r43pk]
+alias: [cascade]
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T01:03:59+08:00"}
 ---

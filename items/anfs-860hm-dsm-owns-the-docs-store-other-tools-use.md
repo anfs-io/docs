@@ -5,6 +5,7 @@ title: "dsm owns the docs store: other tools use its commands, never its files; 
 kind: plan
 state: draft
 unit: dsm
+alias: [concert]
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T04:31:09+08:00"}
 ---

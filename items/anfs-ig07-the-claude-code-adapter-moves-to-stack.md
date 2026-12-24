@@ -5,7 +5,7 @@ title: "The Claude Code adapter moves to stack/claude"
 kind: plan
 state: done
 unit: agents
-aka: [units/agents/06-coordinator/to-stack.md, claude-to-stack]
+alias: [units/agents/06-coordinator/to-stack.md, claude-to-stack]
 created: 2026-10-27
 closed: 2026-10-27
 generated: {by: claude-code, at: "2026-12-15T19:54:11+08:00"}

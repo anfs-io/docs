@@ -5,6 +5,7 @@ title: "Layer publisher users scoped by space: cnfs publishes into cnfs's spaces
 kind: task
 state: draft
 unit: remote-agents
+alias: [tofu]
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T01:22:21+08:00"}
 ---

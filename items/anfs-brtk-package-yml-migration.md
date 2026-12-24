@@ -5,7 +5,7 @@ title: "Package.yml Migration"
 kind: plan
 state: done
 unit: foundation
-aka: [foundation/04]
+alias: [foundation/04]
 created: 2026-03-21
 v1_status: "complete"
 ---

@@ -5,6 +5,7 @@ title: "Publishing and news, project-agnostic: anfs, cnfs and lgat as the first 
 kind: idea
 state: draft
 unit: report
+alias: [jockey]
 created: 2026-12-16
 generated: {by: claude-code, at: "2026-12-16T03:08:46+08:00"}
 ---

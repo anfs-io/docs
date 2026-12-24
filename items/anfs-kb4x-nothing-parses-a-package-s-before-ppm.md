@@ -5,6 +5,7 @@ title: "Nothing parses a package's `package.yml` before ppm does"
 kind: idea
 state: draft
 unit: ppm
+alias: [ballot]
 created: 2026-12-11
 ---
 

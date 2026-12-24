@@ -5,6 +5,7 @@ title: "postgres, valkey and glitchtip publish on 0.0.0.0 by default: on a Mac t
 kind: bug
 state: draft
 unit: operations
+alias: [parlor]
 created: 2026-12-19
 generated: {by: claude-code, at: "2026-12-19T13:18:46+08:00"}
 ---

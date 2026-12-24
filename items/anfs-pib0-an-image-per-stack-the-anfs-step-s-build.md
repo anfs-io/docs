@@ -5,6 +5,7 @@ title: "an image per stack: the anfs step's build key follows its packages, not 
 kind: idea
 state: draft
 unit: machines
+alias: [wolf]
 created: 2026-12-16
 generated: {by: claude-code, at: "2026-12-16T08:15:48+08:00"}
 ---

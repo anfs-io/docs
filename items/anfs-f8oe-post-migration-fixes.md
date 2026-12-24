@@ -5,7 +5,7 @@ title: "Post-Migration Fixes"
 kind: plan
 state: done
 unit: foundation
-aka: [foundation/04a]
+alias: [foundation/04a]
 created: 2026-03-21
 v1_status: "complete"
 ---

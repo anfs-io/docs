@@ -6,6 +6,7 @@ kind: plan
 state: ready
 unit: config
 after: [anfs-25m4x, anfs-2l8z9, anfs-ky0g6]
+alias: [barber]
 created: 2026-12-22
 generated: {by: claude-code, at: "2026-12-22T09:52:35+08:00"}
 ---

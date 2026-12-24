@@ -5,7 +5,7 @@ title: "Push: exploration"
 kind: plan
 state: done
 unit: machines
-aka: [machines/05]
+alias: [machines/05]
 created: 2026-12-14
 closed: 2026-12-24
 objective: "Where pushing images lives, and to which kinds of repository, for pmm and pcm"

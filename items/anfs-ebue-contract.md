@@ -5,7 +5,7 @@ title: "fnox's precedence, written down, and `fnox_wrap` with a per-command pref
 kind: plan
 state: done
 unit: secrets
-aka: [secrets/01]
+alias: [secrets/01]
 created: 2026-12-12
 v1_status: "built"
 ---

@@ -5,7 +5,7 @@ title: "Log: toolkit-api/06-watch-loop"
 kind: plan
 state: done
 unit: toolkit-api
-aka: [toolkit-api/06]
+alias: [toolkit-api/06]
 created: 2026-10-23
 ---
 

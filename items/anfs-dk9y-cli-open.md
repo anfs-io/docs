@@ -5,7 +5,7 @@ title: "The open commands"
 kind: plan
 state: done
 unit: machines
-aka: [machines/04]
+alias: [machines/04]
 created: 2026-12-14
 closed: 2026-12-24
 objective: "Decide the five commands where pcm and pmm do not obviously share a meaning"

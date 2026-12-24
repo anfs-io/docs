@@ -6,6 +6,7 @@ kind: idea
 state: draft
 unit: container-images
 tags: [sources]
+alias: [lyric]
 created: 2026-10-23
 ---
 

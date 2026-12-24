@@ -7,6 +7,7 @@ state: draft
 unit: machine-images
 after: [anfs-v7oe, anfs-k4dd]
 tags: [deferred, zero-to-hero]
+alias: [cosmos]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T19:54:56+08:00"}
 ---

@@ -5,6 +5,7 @@ title: "Keep in view: wsm moves a space on disk and tells others (Claude Code's 
 kind: idea
 state: draft
 unit: wsm-spaces
+alias: [chimney]
 created: 2026-12-22
 generated: {by: claude-code, at: "2026-12-22T03:50:37+08:00"}
 ---

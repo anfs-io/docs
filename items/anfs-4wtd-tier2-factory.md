@@ -5,7 +5,7 @@ title: "Tier 2, the factory claim"
 kind: plan
 state: ready
 unit: factory-e2e
-aka: [factory-e2e/04]
+alias: [fusion, factory-e2e/04]
 created: 2026-10-10
 ---
 

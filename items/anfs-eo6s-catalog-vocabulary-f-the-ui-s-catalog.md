@@ -6,6 +6,7 @@ kind: plan
 state: draft
 unit: cli
 after: [anfs-mnbg]
+alias: [bagel]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T17:41:17+08:00"}
 ---

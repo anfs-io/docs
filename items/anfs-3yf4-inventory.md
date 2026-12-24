@@ -5,7 +5,7 @@ title: "inventory"
 kind: plan
 state: done
 unit: catalog
-aka: [resources/01]
+alias: [resources/01]
 created: 2026-12-13
 objective: "The facts, per tool, of where its definitions come from and how they resolve, to decide units/catalog.md's test and rule against"
 v1_status: "done 2026-12-13"

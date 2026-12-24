@@ -6,6 +6,7 @@ kind: idea
 state: draft
 unit: setup
 tags: [toolkit]
+alias: [garland]
 created: 2026-12-14
 ---
 

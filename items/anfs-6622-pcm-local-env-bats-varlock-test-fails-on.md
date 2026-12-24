@@ -5,6 +5,7 @@ title: "pcm-local-env.bats varlock test fails on main: varlock now prints X='loc
 kind: bug
 state: draft
 unit: config
+alias: [scarlet]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T15:12:57+08:00"}
 ---

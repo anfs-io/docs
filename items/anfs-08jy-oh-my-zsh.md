@@ -5,7 +5,7 @@ title: "plain zsh stands alone; oh-my-zsh and p10k become stack/oh-my-zsh"
 kind: plan
 state: done
 unit: shell-frameworks
-aka: [shell-frameworks/01]
+alias: [shell-frameworks/01]
 created: 2026-12-11
 v1_status: "merged"
 ---

@@ -5,6 +5,7 @@ title: "machines/09's macOS half: user_data on tart machines"
 kind: idea
 state: draft
 unit: machines
+alias: [plasma]
 created: 2026-12-15
 ---
 

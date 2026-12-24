@@ -6,6 +6,7 @@ kind: plan
 state: draft
 unit: agents
 needs: person
+alias: [hinge]
 created: 2026-12-20
 generated: {by: claude-code, at: "2026-12-20T07:56:59+08:00"}
 ---

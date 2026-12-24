@@ -5,7 +5,7 @@ title: "`lib/anfs/link.sh`, and stow out of ppm, wsm and the bootstrap"
 kind: plan
 state: done
 unit: linker
-aka: [linker/01]
+alias: [linker/01]
 created: 2026-10-13
 ---
 

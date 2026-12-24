@@ -6,6 +6,7 @@ kind: idea
 state: draft
 unit: linker
 tags: [toolkit]
+alias: [carob]
 created: 2026-12-15
 ---
 

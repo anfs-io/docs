@@ -5,6 +5,7 @@ title: "Milestone: move to production: anfsd running an organisation's hosts"
 kind: plan
 state: draft
 unit: operations
+alias: [hallway]
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T01:21:59+08:00"}
 ---

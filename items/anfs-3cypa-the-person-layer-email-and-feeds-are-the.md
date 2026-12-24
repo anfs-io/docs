@@ -5,6 +5,7 @@ title: "The person layer: email and feeds are the person's, scoped by organisati
 kind: idea
 state: draft
 tags: [christmas-2026]
+alias: [caper]
 created: 2026-12-23
 generated: {by: claude-code, at: "2026-12-23T02:32:44+08:00"}
 ---

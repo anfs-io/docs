@@ -5,6 +5,7 @@ title: "Federation: machines linked over the tailnet, scoped by organisation, NA
 kind: idea
 state: draft
 tags: [christmas-2026]
+alias: [ginger]
 created: 2026-12-23
 generated: {by: claude-code, at: "2026-12-23T02:49:23+08:00"}
 ---

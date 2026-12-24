@@ -5,7 +5,7 @@ title: "`move`: a resource to another source, with its history"
 kind: plan
 state: done
 unit: linker
-aka: [linker/05]
+alias: [linker/05]
 created: 2026-10-22
 ---
 

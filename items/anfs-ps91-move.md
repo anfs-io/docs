@@ -5,7 +5,7 @@ title: "Move the dev and test assets to the `anfs-dev` source"
 kind: plan
 state: done
 unit: dev-source
-aka: [dev-source/01]
+alias: [dev-source/01]
 created: 2026-10-13
 ---
 

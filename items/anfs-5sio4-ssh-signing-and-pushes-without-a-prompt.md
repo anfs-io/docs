@@ -6,6 +6,7 @@ kind: idea
 state: draft
 unit: setup
 needs: person
+alias: [thunder]
 created: 2026-12-21
 generated: {by: claude-code, at: "2026-12-21T13:57:39+08:00"}
 ---

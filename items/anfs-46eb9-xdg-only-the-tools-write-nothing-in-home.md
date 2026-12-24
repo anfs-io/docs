@@ -7,6 +7,7 @@ state: ready
 unit: setup
 after: [anfs-k61py]
 needs: person
+alias: [tractor]
 created: 2026-12-23
 generated: {by: claude-code, at: "2026-12-23T22:13:19+08:00"}
 ---

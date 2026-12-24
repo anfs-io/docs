@@ -5,7 +5,7 @@ title: "Trying a job in a box: `anfs work install|shell|reset`"
 kind: plan
 state: dropped
 unit: dev-source
-aka: [dev-source/03]
+alias: [dev-source/03]
 created: 2026-10-13
 closed: 2026-12-24
 ---

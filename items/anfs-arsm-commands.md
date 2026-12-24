@@ -5,7 +5,7 @@ title: "The commands, and space.yml's stanzas"
 kind: plan
 state: done
 unit: machines
-aka: [machines/08]
+alias: [machines/08]
 created: 2026-12-15
 objective: "The commands decided in 04 — `pmm logs`, pcm's `provision` renamed `bind`/`unbind`, `pmm init` on the new file — and space.yml's unused features dropped, with its `machines:`/`containers:` reference stanzas"
 v1_status: "done (decided 2026-12-15 with the person; built 2026-12-15: log.md)"

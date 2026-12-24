@@ -7,6 +7,7 @@ state: draft
 unit: agents
 needs: 
 repos: [runtime, core, anfs-dev, stack]
+alias: [tuna]
 created: 2026-12-17
 generated: {by: claude-code/2.1.347, at: "2026-12-17T16:58:31+08:00"}
 ---

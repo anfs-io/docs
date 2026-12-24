@@ -5,6 +5,7 @@ title: "UI improvements: the person's list from using the app (collected as foun
 kind: plan
 state: draft
 unit: ui
+alias: [songbird]
 created: 2026-12-22
 generated: {by: claude-code, at: "2026-12-22T19:30:14+08:00"}
 ---

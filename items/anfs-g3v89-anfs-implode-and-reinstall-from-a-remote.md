@@ -6,6 +6,7 @@ kind: plan
 state: draft
 unit: setup
 needs: person
+alias: [shrike]
 created: 2026-12-22
 generated: {by: claude-code, at: "2026-12-22T19:28:06+08:00"}
 ---

@@ -6,6 +6,7 @@ kind: plan
 state: ready
 unit: secrets
 after: [anfs-0pj3]
+alias: [pastry]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T21:21:08+08:00"}
 ---

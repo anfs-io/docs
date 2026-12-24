@@ -5,6 +5,7 @@ title: "anfs report to both GitHub and a local file"
 kind: idea
 state: draft
 unit: report
+alias: [ibis]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T14:28:10+08:00"}
 ---

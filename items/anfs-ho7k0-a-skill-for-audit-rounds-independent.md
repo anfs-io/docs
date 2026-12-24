@@ -4,6 +4,7 @@ id: anfs-ho7k0
 title: "A skill for audit rounds: independent audits, fix, blind re-audit, compare"
 kind: idea
 state: draft
+alias: [rover]
 created: 2026-12-23
 generated: {by: claude-code, at: "2026-12-23T03:20:44+08:00"}
 ---

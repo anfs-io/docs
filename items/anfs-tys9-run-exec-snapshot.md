@@ -5,7 +5,7 @@ title: "`pcm run`, and snapshots as a group"
 kind: plan
 state: done
 unit: container-images
-aka: [container-images/01]
+alias: [container-images/01]
 created: 2026-10-13
 closed: 2026-12-24
 ---

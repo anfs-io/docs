@@ -6,6 +6,7 @@ kind: idea
 state: draft
 unit: cli
 tags: [toolkit]
+alias: [stonewall]
 created: 2026-12-14
 ---
 

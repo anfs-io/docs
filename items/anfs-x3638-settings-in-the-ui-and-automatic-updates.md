@@ -8,7 +8,7 @@ unit: ui
 created: 2026-12-20
 generated: {by: claude-code, at: "2026-12-20T10:25:48+08:00"}
 needs: person
-aka: [anfs-c1d9b]
+alias: [lizard, anfs-c1d9b]
 refs: [anfs-lje1i, anfs-zpilh, anfs-dd5r, anfs-hgiui, anfs-ewjz8, anfs-0ha10, anfs-eg9ko]
 ---
 

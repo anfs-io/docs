@@ -5,7 +5,7 @@ title: "`vault.yml`, vault spaces, `links.yml`: `ovm space` replaces `ovm link`"
 kind: plan
 state: done
 unit: ovm
-aka: [ovm/04a]
+alias: [ovm/04a]
 created: 2026-10-22
 ---
 

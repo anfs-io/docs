@@ -5,6 +5,7 @@ title: "ppm: when a package needs a newer anfs, offer the upgrade and do it (-y:
 kind: plan
 state: draft
 unit: ppm
+alias: [butte]
 created: 2026-12-22
 generated: {by: claude-code, at: "2026-12-22T18:24:04+08:00"}
 ---

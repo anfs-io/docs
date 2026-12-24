@@ -6,6 +6,7 @@ kind: plan
 state: draft
 unit: catalog
 needs: person
+alias: [thermos]
 created: 2026-12-21
 generated: {by: claude-code, at: "2026-12-21T18:09:30+08:00"}
 ---

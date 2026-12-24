@@ -6,6 +6,7 @@ kind: plan
 state: draft
 unit: operations
 needs: person
+alias: [maple]
 created: 2026-12-19
 generated: {by: claude-code, at: "2026-12-19T15:10:15+08:00"}
 ---

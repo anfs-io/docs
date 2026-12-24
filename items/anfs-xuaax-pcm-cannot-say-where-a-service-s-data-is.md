@@ -5,6 +5,7 @@ title: "pcm cannot say where a service's data is (PCM_VOLUMES_HOME): cim compute
 kind: idea
 state: draft
 unit: pcm
+alias: [curlew]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T23:26:47+08:00"}
 ---

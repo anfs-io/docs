@@ -6,6 +6,7 @@ kind: plan
 state: ready
 unit: deploy
 after: [anfs-ty6n]
+alias: [honey]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T21:26:06+08:00"}
 ---

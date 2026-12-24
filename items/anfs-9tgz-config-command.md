@@ -5,7 +5,7 @@ title: "`<tool> config`: one command group from `lib/anfs/config.sh`, in every t
 kind: plan
 state: done
 unit: config
-aka: [config/02]
+alias: [config/02]
 created: 2026-10-21
 ---
 

@@ -5,7 +5,7 @@ title: "ui-in-core — log"
 kind: plan
 state: done
 unit: toolkit-api
-aka: [toolkit-api/00]
+alias: [toolkit-api/00]
 created: 2026-10-19
 ---
 

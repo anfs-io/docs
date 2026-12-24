@@ -5,7 +5,7 @@ title: "fixtures"
 kind: plan
 state: ready
 unit: factory-e2e
-aka: [factory-e2e/02]
+alias: [heath, factory-e2e/02]
 created: 2026-10-10
 ---
 

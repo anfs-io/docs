@@ -5,7 +5,7 @@ title: "safe to turn on dispatch"
 kind: plan
 state: done
 unit: agents
-aka: [agents/02d]
+alias: [agents/02d]
 created: 2026-10-24
 ---
 

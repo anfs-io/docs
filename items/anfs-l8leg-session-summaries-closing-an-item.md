@@ -5,6 +5,7 @@ title: "Session summaries: closing an item records its decisions and rejected op
 kind: plan
 state: draft
 unit: dsm
+alias: [lark]
 created: 2026-12-19
 generated: {by: claude-code, at: "2026-12-19T12:42:51+08:00"}
 ---

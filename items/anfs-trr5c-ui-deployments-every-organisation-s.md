@@ -5,6 +5,7 @@ title: "UI deployments: every organisation's deployments across providers, with 
 kind: idea
 state: draft
 tags: [christmas-2026]
+alias: [plank]
 created: 2026-12-23
 generated: {by: claude-code, at: "2026-12-23T02:42:45+08:00"}
 ---

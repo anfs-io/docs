@@ -6,6 +6,7 @@ kind: plan
 state: draft
 unit: deploy
 after: [anfs-w6lbp]
+alias: [porthole]
 created: 2026-12-22
 generated: {by: claude-code, at: "2026-12-22T17:15:00+08:00"}
 ---

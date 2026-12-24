@@ -5,7 +5,7 @@ title: "`pcm run <service> [--] <cmd...>`: a one-off container from a service's 
 kind: plan
 state: done
 unit: pcm
-aka: [pcm/01]
+alias: [pcm/01]
 created: 2026-10-22
 ---
 

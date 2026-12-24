@@ -5,7 +5,7 @@ title: "events: space ids, the log, `events ls`, and the report's events"
 kind: plan
 state: done
 unit: agents
-aka: [agents/01]
+alias: [agents/01]
 created: 2026-10-23
 ---
 

@@ -6,6 +6,7 @@ kind: plan
 state: ready
 unit: machine-images
 priority: 1
+alias: [gosling]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T19:37:55+08:00"}
 ---

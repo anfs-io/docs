@@ -6,6 +6,7 @@ kind: idea
 state: draft
 unit: agents
 needs: person
+alias: [emu]
 created: 2026-12-21
 generated: {by: claude-code, at: "2026-12-21T10:01:43+08:00"}
 ---

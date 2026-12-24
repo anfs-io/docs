@@ -5,6 +5,7 @@ title: "ppm: a renamed package (replaces:), so anfs/tailscale becomes anfs/tsm w
 kind: plan
 state: draft
 unit: ppm
+alias: [hummus]
 created: 2026-12-22
 generated: {by: claude-code, at: "2026-12-22T17:25:32+08:00"}
 ---

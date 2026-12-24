@@ -5,6 +5,7 @@ title: "rsm: reports as source resources, the reconcile process, scores and a ju
 kind: plan
 state: draft
 unit: report
+alias: [relic]
 created: 2026-12-21
 generated: {by: claude-code, at: "2026-12-21T05:29:35+08:00"}
 ---

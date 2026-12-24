@@ -6,6 +6,7 @@ kind: idea
 state: draft
 unit: vsm
 tags: [toolkit]
+alias: [gong]
 created: 2026-12-15
 ---
 

@@ -5,6 +5,7 @@ title: "cim site benchmark: fio for disks and pools, iperf3 between nodes on eac
 kind: plan
 state: ready
 unit: machine-images
+alias: [sandbar]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T21:58:40+08:00"}
 ---

@@ -5,6 +5,7 @@ title: "authentik as a cim service (pcm-authentik), so cim manages it and the si
 kind: task
 state: draft
 unit: deploy
+alias: [leopard]
 created: 2026-12-18
 generated: {by: claude-code, at: "2026-12-18T10:40:45+08:00"}
 ---

@@ -5,7 +5,7 @@ title: "Meta Library & Depends from YAML"
 kind: plan
 state: done
 unit: foundation
-aka: [foundation/05]
+alias: [foundation/05]
 created: 2026-03-21
 v1_status: "complete"
 ---

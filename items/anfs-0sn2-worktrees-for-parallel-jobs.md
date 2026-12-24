@@ -6,6 +6,7 @@ kind: task
 state: draft
 unit: dev-source
 tags: [now-units]
+alias: [pheasant]
 created: 2026-10-14
 ---
 

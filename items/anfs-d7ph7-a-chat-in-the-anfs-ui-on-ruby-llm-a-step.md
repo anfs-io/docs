@@ -5,6 +5,7 @@ title: "Deferred: a chat in the anfs ui on ruby_llm: a step toward parity with a
 kind: idea
 state: draft
 unit: ui
+alias: [yacht]
 created: 2026-12-19
 generated: {by: claude-code, at: "2026-12-19T13:02:37+08:00"}
 ---

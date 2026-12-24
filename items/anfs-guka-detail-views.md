@@ -5,7 +5,7 @@ title: "Detail views"
 kind: plan
 state: done
 unit: cli
-aka: [cli/08]
+alias: [cli/08]
 created: 2026-12-14
 objective: "Every detail view (show, info, a one-object status) prints through one library, by ppm show's rules, with --json from the same calls; the generator and anfs tool check hold new tools to it"
 v1_status: "done"

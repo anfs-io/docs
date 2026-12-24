@@ -6,6 +6,7 @@ kind: idea
 state: ready
 unit: ppm
 needs: person
+alias: [lawyer]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T16:49:51+08:00"}
 ---

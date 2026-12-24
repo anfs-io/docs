@@ -5,6 +5,7 @@ title: "SDK and API gaps from partitia-anfs: not-found, typed writes, actor, spe
 kind: task
 state: draft
 unit: toolkit-api
+alias: [crystal]
 created: 2026-12-23
 generated: {by: claude-code, at: "2026-12-23T13:11:06+08:00"}
 ---

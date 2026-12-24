@@ -5,6 +5,7 @@ title: "Each tool keeps its own SQLite index of its records, as dsm does, if a c
 kind: idea
 state: draft
 unit: toolkit-api
+alias: [weaver]
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T08:17:21+08:00"}
 ---

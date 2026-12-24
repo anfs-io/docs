@@ -6,6 +6,7 @@ kind: plan
 state: draft
 unit: wsm-spaces
 after: [anfs-hgiui]
+alias: [homestead]
 created: 2026-12-20
 generated: {by: claude-code, at: "2026-12-20T09:00:43+08:00"}
 refs: [anfs-hgiui, anfs-pvkbg, anfs-2h75h, anfs-kkeka, anfs-ici0c, anfs-zpilh, anfs-zzmqe]

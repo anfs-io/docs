@@ -5,7 +5,7 @@ title: "Fedora"
 kind: plan
 state: ready
 unit: distros
-aka: [distros/01]
+alias: [radish, distros/01]
 created: 2026-10-10
 ---
 

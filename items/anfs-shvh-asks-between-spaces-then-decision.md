@@ -5,7 +5,7 @@ title: "Asks between spaces, then decision dialogues"
 kind: plan
 state: draft
 unit: agents
-aka: [agents/07]
+alias: [bistro, agents/07]
 created: 2026-10-24
 generated: {by: claude-code, at: "2026-12-15T19:54:12+08:00"}
 ---

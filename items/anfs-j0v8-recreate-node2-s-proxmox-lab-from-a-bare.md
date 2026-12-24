@@ -5,6 +5,7 @@ title: "cim lab: a lab is a cim site on virtual metal, restored from its git rep
 kind: plan
 state: ready
 unit: machine-images
+alias: [decade]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T21:09:03+08:00"}
 ---

@@ -5,7 +5,7 @@ title: "`links:`, `files:` and `platforms:`: one vocabulary in `package.yml` and
 kind: plan
 state: done
 unit: linker
-aka: [linker/02]
+alias: [linker/02]
 created: 2026-10-21
 ---
 

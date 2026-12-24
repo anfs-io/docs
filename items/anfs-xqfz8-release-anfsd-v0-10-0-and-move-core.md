@@ -6,6 +6,7 @@ kind: task
 state: draft
 unit: agents
 needs: person
+alias: [lamp]
 created: 2026-12-20
 ---
 

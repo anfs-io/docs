@@ -6,6 +6,7 @@ kind: plan
 state: draft
 unit: agm
 needs: 
+alias: [fox]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T17:52:38+08:00"}
 ---

@@ -5,7 +5,7 @@ title: "Spaces by `space.yml`, path ids, no tracker, one root"
 kind: plan
 state: done
 unit: wsm-spaces
-aka: [wsm-spaces/01]
+alias: [wsm-spaces/01]
 created: 2026-10-21
 ---
 

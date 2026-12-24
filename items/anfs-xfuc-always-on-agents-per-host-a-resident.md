@@ -5,6 +5,7 @@ title: "Always-on agents per host: a resident daemon wakes headless runs; a lead
 kind: plan
 state: draft
 unit: agents
+alias: [mustard]
 created: 2026-12-16
 generated: {by: claude-code, at: "2026-12-16T21:56:24+08:00"}
 ---

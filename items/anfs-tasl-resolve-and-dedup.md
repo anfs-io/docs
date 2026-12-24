@@ -5,7 +5,7 @@ title: "Dependency Resolution & Deduplication"
 kind: plan
 state: done
 unit: production
-aka: [production/01]
+alias: [production/01]
 created: 2026-03-21
 v1_status: "complete"
 ---

@@ -5,6 +5,7 @@ title: "ctm's contract with cim: what a tenant operator gets from a site's cloud
 kind: plan
 state: draft
 unit: deploy
+alias: [sonar]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T01:22:49+08:00"}
 ---

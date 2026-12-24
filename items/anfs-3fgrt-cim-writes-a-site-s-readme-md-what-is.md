@@ -5,6 +5,7 @@ title: "cim writes a site's README.md: what is deployed, in prose and Mermaid, f
 kind: idea
 state: draft
 unit: deploy
+alias: [chess]
 created: 2026-12-18
 generated: {by: claude-code, at: "2026-12-18T09:24:24+08:00"}
 ---

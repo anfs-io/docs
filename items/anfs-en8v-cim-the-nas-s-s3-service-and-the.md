@@ -7,6 +7,7 @@ state: draft
 unit: deploy
 after: [anfs-xd44]
 tags: [deferred]
+alias: [gateway]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T20:43:03+08:00"}
 ---

@@ -5,6 +5,7 @@ title: "Survey: the Chorus-named agent projects (and close kin) vs anfs and chor
 kind: plan
 state: draft
 unit: agents
+alias: [vulture]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T14:02:07+08:00"}
 ---

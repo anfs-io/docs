@@ -6,6 +6,7 @@ kind: plan
 state: draft
 unit: machine-images
 after: [anfs-j00a]
+alias: [sugar]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T20:12:43+08:00"}
 ---

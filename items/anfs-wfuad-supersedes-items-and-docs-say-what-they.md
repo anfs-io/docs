@@ -5,6 +5,7 @@ title: "supersedes: items and docs say what they replace, lint holds both ends, 
 kind: plan
 state: ready
 unit: dsm
+alias: [taupe]
 created: 2026-12-19
 generated: {by: claude-code, at: "2026-12-19T12:42:50+08:00"}
 ---

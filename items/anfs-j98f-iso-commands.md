@@ -5,7 +5,7 @@ title: "One `iso` command group"
 kind: plan
 state: done
 unit: machine-images
-aka: [machine-images/04]
+alias: [machine-images/04]
 created: 2026-10-13
 v1_status: "complete"
 ---

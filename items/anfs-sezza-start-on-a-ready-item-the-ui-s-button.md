@@ -6,6 +6,7 @@ kind: plan
 state: draft
 unit: agm
 after: [anfs-nvjor]
+alias: [mink]
 created: 2026-12-19
 generated: {by: claude-code, at: "2026-12-19T13:03:59+08:00"}
 ---

@@ -5,6 +5,7 @@ title: "anfs report files to GitHub with the bug form's headings"
 kind: idea
 state: draft
 unit: report
+alias: [baker]
 created: 2026-12-15
 generated: {by: claude-code, at: "2026-12-15T19:36:48+08:00"}
 ---

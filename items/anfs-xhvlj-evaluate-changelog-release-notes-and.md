@@ -6,6 +6,7 @@ kind: idea
 state: draft
 unit: report
 needs: person
+alias: [magic]
 created: 2026-12-20
 generated: {by: claude-code, at: "2026-12-20T17:23:46+08:00"}
 refs: [anfs-2h75h, anfs-lje1i, anfs-dcp1f]

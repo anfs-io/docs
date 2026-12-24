@@ -6,6 +6,7 @@ kind: idea
 state: draft
 unit: cli
 tags: [toolkit]
+alias: [raft]
 created: 2026-12-15
 ---
 

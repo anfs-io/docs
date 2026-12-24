@@ -5,7 +5,7 @@ title: "Provisioners"
 kind: plan
 state: done
 unit: machine-images
-aka: [machine-images/03]
+alias: [machine-images/03]
 created: 2026-10-13
 v1_status: "complete"
 ---

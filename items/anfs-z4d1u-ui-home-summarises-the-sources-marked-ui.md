@@ -5,6 +5,7 @@ title: "ui: Home summarises the sources marked ui: true in sources.yml; a store'
 kind: idea
 state: draft
 unit: ui
+alias: [cement]
 created: 2026-12-22
 generated: {by: claude-code, at: "2026-12-22T09:20:22+08:00"}
 ---

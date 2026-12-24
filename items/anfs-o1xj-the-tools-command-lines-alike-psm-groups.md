@@ -6,6 +6,7 @@ kind: task
 state: draft
 unit: cli
 tags: [now-units]
+alias: [grove]
 created: 2026-10-19
 ---
 

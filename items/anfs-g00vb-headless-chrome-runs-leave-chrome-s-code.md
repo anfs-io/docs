@@ -4,6 +4,7 @@ id: anfs-g00vb
 title: "Headless Chrome runs leave Chrome's code_sign_clone copies behind: 765 GB, the disk full"
 kind: bug
 state: draft
+alias: [puffin]
 created: 2026-12-23
 generated: {by: claude-code, at: "2026-12-23T03:30:20+08:00"}
 ---

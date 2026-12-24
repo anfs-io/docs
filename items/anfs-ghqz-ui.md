@@ -5,7 +5,7 @@ title: "anfs-ui on the bus"
 kind: plan
 state: done
 unit: agents
-aka: [agents/03]
+alias: [agents/03]
 created: 2026-10-23
 ---
 

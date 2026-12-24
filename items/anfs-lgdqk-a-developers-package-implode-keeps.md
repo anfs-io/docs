@@ -8,6 +8,7 @@ unit: toolkit-api
 created: 2026-12-24
 after: [anfs-g3v89]
 needs: person
+alias: [tugboat]
 generated: {by: claude-code, at: "2026-12-24T11:03:39+08:00"}
 ---
 

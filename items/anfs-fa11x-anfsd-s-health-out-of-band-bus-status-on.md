@@ -5,6 +5,7 @@ title: "anfsd's health out of band: bus status on a timer, the person told when 
 kind: plan
 state: draft
 unit: operations
+alias: [teapot]
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T01:22:16+08:00"}
 ---

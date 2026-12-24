@@ -8,6 +8,7 @@ unit: ui
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T12:27:30+08:00"}
 after: [anfs-ts6zw]
+alias: [passage]
 ---
 
 # The ui framework on the rebuilt SDK: anfs-ui, the ui-kit and fleet-ui on its typed results

@@ -5,7 +5,7 @@ title: "The image directory is complete"
 kind: plan
 state: done
 unit: machine-images
-aka: [machine-images/02]
+alias: [machine-images/02]
 created: 2026-10-13
 v1_status: "complete"
 ---

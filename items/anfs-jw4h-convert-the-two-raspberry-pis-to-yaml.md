@@ -6,6 +6,7 @@ kind: task
 state: draft
 unit: config
 after: [anfs-3p0x, anfs-d7ro]
+alias: [dipper]
 created: 2026-12-16
 generated: {by: claude-code, at: "2026-12-16T16:50:22+08:00"}
 ---

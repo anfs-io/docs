@@ -5,6 +5,7 @@ title: "Phone section: point at serve.yml and tsm serve apply, not a hand-run ta
 kind: idea
 state: draft
 unit: ui
+alias: [yam]
 created: 2026-12-19
 generated: {by: claude-code, at: "2026-12-19T13:18:50+08:00"}
 ---

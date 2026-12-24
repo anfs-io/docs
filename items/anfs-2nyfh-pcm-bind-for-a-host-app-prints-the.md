@@ -5,6 +5,7 @@ title: "pcm: bind for a host app prints the network's host, valkey has no unbind
 kind: bug
 state: ready
 unit: pcm
+alias: [storm]
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T18:19:58+08:00"}
 ---

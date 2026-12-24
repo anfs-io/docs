@@ -5,6 +5,7 @@ title: "Pilot: LGAT's app errors in GlitchTip become bus events and items in its
 kind: plan
 state: draft
 unit: operations
+alias: [comb]
 created: 2026-12-16
 generated: {by: claude-code, at: "2026-12-16T22:13:03+08:00"}
 ---

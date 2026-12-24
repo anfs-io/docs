@@ -5,7 +5,7 @@ title: "Log: pcm/05-remove-when-down"
 kind: plan
 state: done
 unit: pcm
-aka: [pcm/05]
+alias: [pcm/05]
 created: 2026-10-22
 ---
 

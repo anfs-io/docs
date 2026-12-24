@@ -5,7 +5,7 @@ title: "The ui explains itself: status help, package descriptions, packages grou
 kind: plan
 state: done
 unit: agents
-aka: [units/agents/03-ui/help.md, ui-help]
+alias: [units/agents/03-ui/help.md, ui-help]
 created: 2026-10-25
 closed: 2026-10-25
 generated: {by: claude-code, at: "2026-12-15T19:54:11+08:00"}

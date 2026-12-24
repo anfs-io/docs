@@ -5,6 +5,7 @@ title: "Penpot as a pcm container (stack/containers/penpot), on Sapphire over th
 kind: plan
 state: ready
 unit: design
+alias: [skillet]
 created: 2026-12-16
 generated: {by: claude-code, at: "2026-12-16T11:28:09+08:00"}
 ---

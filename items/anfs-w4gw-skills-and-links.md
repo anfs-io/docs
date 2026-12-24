@@ -5,7 +5,7 @@ title: "`lib/anfs/skill.sh`, `wsm skill`, and `skills:` and `links:` in `space.y
 kind: plan
 state: done
 unit: wsm-spaces
-aka: [wsm-spaces/03]
+alias: [wsm-spaces/03]
 created: 2026-10-21
 ---
 

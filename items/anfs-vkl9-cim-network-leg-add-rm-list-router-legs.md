@@ -6,6 +6,7 @@ kind: task
 state: ready
 unit: deploy
 after: [anfs-xd44]
+alias: [puma]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T20:43:02+08:00"}
 ---

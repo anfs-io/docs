@@ -5,7 +5,7 @@ title: "Installer Bootstrap"
 kind: plan
 state: dropped
 unit: cross-platform
-aka: [cross-platform/01]
+alias: [cross-platform/01]
 created: 2026-10-10
 closed: 2026-12-24
 v1_status: "in_progress"

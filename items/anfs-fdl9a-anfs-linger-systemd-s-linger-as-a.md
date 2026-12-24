@@ -6,6 +6,7 @@ kind: task
 state: draft
 unit: ppm
 after: [anfs-k61py]
+alias: [quail]
 created: 2026-12-23
 generated: {by: claude-code, at: "2026-12-23T20:38:49+08:00"}
 ---

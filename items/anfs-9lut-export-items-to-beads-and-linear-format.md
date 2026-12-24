@@ -5,6 +5,7 @@ title: "Export items to beads and Linear (FORMAT.md 6's mapping)"
 kind: idea
 state: draft
 unit: dsm
+alias: [sprout]
 created: 2026-12-15
 generated: {by: claude-code, at: "2026-12-15T19:36:46+08:00"}
 ---

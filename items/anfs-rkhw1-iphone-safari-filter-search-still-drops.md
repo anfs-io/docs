@@ -5,6 +5,7 @@ title: "iPhone Safari: filter search still drops the keyboard per key; the x doe
 kind: bug
 state: draft
 unit: ui
+alias: [cocoon]
 created: 2026-12-20
 generated: {by: claude-code, at: "2026-12-20T08:57:09+08:00"}
 refs: [anfs-2zvbq]

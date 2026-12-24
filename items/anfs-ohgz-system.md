@@ -5,7 +5,7 @@ title: "`system`: the toolkit is a stack"
 kind: plan
 state: done
 unit: stacks
-aka: [stacks/02]
+alias: [stacks/02]
 created: 2026-10-19
 ---
 

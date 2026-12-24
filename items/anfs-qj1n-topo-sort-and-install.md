@@ -5,7 +5,7 @@ title: "Topological Sort & Installer Rewrite"
 kind: plan
 state: done
 unit: production
-aka: [production/02]
+alias: [production/02]
 created: 2026-03-21
 v1_status: "complete"
 ---

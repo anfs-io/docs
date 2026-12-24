@@ -5,6 +5,7 @@ title: "Glossary review: coordinator, harness, agent, capability, role and the o
 kind: task
 state: draft
 unit: agents
+alias: [stardust]
 created: 2026-12-24
 refs: [anfs-6g8un, anfs-1msga, anfs-860hm, anfs-iwpr3, anfs-tu6kr, anfs-98gdy, anfs-b5z1z]
 generated: {by: claude-code, at: "2026-12-24T12:09:03+08:00"}

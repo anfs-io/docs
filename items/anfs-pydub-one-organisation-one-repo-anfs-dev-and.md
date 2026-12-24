@@ -5,6 +5,7 @@ title: "One organisation, one repo: anfs-dev and anfs-admin merge into anfs-io/.
 kind: plan
 state: draft
 unit: catalog
+alias: [rooftop]
 created: 2026-12-22
 generated: {by: claude-code, at: "2026-12-22T02:46:38+08:00"}
 ---

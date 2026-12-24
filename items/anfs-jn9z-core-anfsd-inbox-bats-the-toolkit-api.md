@@ -5,6 +5,7 @@ title: "core anfsd inbox.bats: the toolkit API test fails on main"
 kind: bug
 state: draft
 unit: agents
+alias: [vase]
 created: 2026-12-15
 generated: {by: claude-code, at: "2026-12-15T19:45:43+08:00"}
 ---

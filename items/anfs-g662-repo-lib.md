@@ -5,7 +5,7 @@ title: "`lib/anfs/repo.sh`: one clone at one path, for `anfs src` and `wsm repo`
 kind: plan
 state: done
 unit: wsm-spaces
-aka: [wsm-spaces/02]
+alias: [wsm-spaces/02]
 created: 2026-10-21
 ---
 

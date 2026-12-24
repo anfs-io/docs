@@ -5,6 +5,7 @@ title: "cim cluster verify fails on one past replication failure, not only a cur
 kind: bug
 state: draft
 unit: deploy
+alias: [office]
 created: 2026-12-18
 generated: {by: claude-code, at: "2026-12-18T08:26:41+08:00"}
 ---

@@ -5,6 +5,7 @@ title: "anfs reads ppm's tracker and package.yml itself: through ppm list --json
 kind: plan
 state: draft
 unit: ppm
+alias: [windsock]
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T05:03:27+08:00"}
 ---

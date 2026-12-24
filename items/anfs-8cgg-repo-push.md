@@ -5,7 +5,7 @@ title: "`push`: `anfs src push` and `wsm repo push` on `lib/anfs/repo.sh`"
 kind: plan
 state: done
 unit: wsm-spaces
-aka: [wsm-spaces/04]
+alias: [wsm-spaces/04]
 created: 2026-10-22
 ---
 

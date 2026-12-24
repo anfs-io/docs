@@ -5,7 +5,7 @@ title: "Arch"
 kind: plan
 state: ready
 unit: distros
-aka: [distros/02]
+alias: [radar, distros/02]
 created: 2026-10-10
 ---
 

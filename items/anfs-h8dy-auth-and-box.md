@@ -5,7 +5,7 @@ title: "auth and the e2e box"
 kind: plan
 state: ready
 unit: factory-e2e
-aka: [factory-e2e/01]
+alias: [rocker, factory-e2e/01]
 created: 2026-10-10
 ---
 

@@ -5,6 +5,7 @@ title: "Resident RPC in anfsd: one server, method table from the OpenRPC schema,
 kind: task
 state: draft
 unit: ui
+alias: [spearmint]
 created: 2026-12-23
 refs: [anfs-z1jkv]
 generated: {by: claude-code, at: "2026-12-23T07:08:30+08:00"}

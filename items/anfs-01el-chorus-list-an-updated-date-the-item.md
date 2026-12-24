@@ -5,6 +5,7 @@ title: "dsm list: an updated date (the item file's last commit), for the ui's Up
 kind: idea
 state: draft
 unit: dsm
+alias: [scarf]
 created: 2026-12-16
 generated: {by: claude-code, at: "2026-12-16T09:46:31+08:00"}
 ---

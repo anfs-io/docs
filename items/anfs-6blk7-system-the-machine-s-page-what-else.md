@@ -5,6 +5,7 @@ title: "System, the machine's page: what else belongs on it, from what the CLI a
 kind: task
 state: draft
 unit: ui
+alias: [tennis]
 refs: [anfs-z1jkv, anfs-l2ulj, anfs-mszto]
 created: 2026-12-23
 generated: {by: claude-code, at: "2026-12-23T07:59:02+08:00"}

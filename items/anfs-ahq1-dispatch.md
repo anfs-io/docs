@@ -5,7 +5,7 @@ title: "dispatch, supervision, `access:`, and the report as a view"
 kind: plan
 state: done
 unit: agents
-aka: [agents/02b]
+alias: [agents/02b]
 created: 2026-10-23
 ---
 

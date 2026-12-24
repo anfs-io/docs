@@ -5,6 +5,7 @@ title: "Every machine-changing command takes -n: add it where missing, a tool ch
 kind: task
 state: draft
 unit: toolkit-api
+alias: [bugle]
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T10:25:58+08:00"}
 ---

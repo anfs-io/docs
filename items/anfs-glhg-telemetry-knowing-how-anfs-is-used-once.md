@@ -5,6 +5,7 @@ title: "Telemetry: knowing how anfs is used once it's released, with an opt-out"
 kind: idea
 state: draft
 unit: foundation
+alias: [whirlwind]
 created: 2026-12-16
 generated: {by: claude-code, at: "2026-12-16T02:49:56+08:00"}
 ---

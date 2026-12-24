@@ -6,6 +6,7 @@ kind: idea
 state: draft
 unit: agents
 tags: [toolkit]
+alias: [barley]
 created: 2026-10-24
 ---
 

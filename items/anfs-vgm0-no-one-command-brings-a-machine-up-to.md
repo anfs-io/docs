@@ -6,6 +6,7 @@ kind: idea
 state: draft
 unit: setup
 needs: person
+alias: [trout]
 created: 2026-12-15
 ---
 

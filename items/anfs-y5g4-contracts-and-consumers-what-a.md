@@ -6,6 +6,7 @@ kind: plan
 state: draft
 unit: catalog
 needs: person
+alias: [jelly]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T21:35:13+08:00"}
 ---

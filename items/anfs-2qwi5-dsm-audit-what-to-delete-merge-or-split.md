@@ -6,6 +6,7 @@ kind: task
 state: draft
 unit: dsm
 needs: person
+alias: [pickle]
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T04:13:30+08:00"}
 ---

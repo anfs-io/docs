@@ -6,6 +6,7 @@ kind: bug
 state: draft
 unit: ppm
 tags: [toolkit]
+alias: [minstrel]
 created: 2026-12-14
 ---
 

@@ -5,6 +5,7 @@ title: "Re-run ponytail-audit package by package: core, then stack"
 kind: task
 state: ready
 unit: audit
+alias: [upland]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T16:49:52+08:00"}
 ---

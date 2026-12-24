@@ -8,6 +8,7 @@ unit: agents
 after: [anfs-6gjf]
 needs: person
 repos: [runtime, core]
+alias: [outback]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T00:15:33+08:00"}
 ---

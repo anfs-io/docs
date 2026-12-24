@@ -7,6 +7,7 @@ state: draft
 unit: audit
 refs: [anfs-lje1i]
 needs: person
+alias: [apron]
 created: 2026-12-20
 generated: {by: claude-code, at: "2026-12-20T10:10:03+08:00"}
 ---

@@ -5,7 +5,7 @@ title: "PSM Package and Shell Function"
 kind: plan
 state: done
 unit: platform
-aka: [platform/03]
+alias: [platform/03]
 created: 2026-03-21
 v1_status: "complete"
 ---

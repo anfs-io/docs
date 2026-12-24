@@ -5,6 +5,7 @@ title: "Review sudo for organization users on their own machines (passwordless, 
 kind: idea
 state: draft
 unit: config
+alias: [stool]
 created: 2026-12-16
 generated: {by: claude-code, at: "2026-12-16T17:26:12+08:00"}
 ---

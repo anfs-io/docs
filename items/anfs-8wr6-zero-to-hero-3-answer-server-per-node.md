@@ -7,6 +7,7 @@ state: draft
 unit: machine-images
 after: [anfs-1o1r]
 tags: [deferred, zero-to-hero]
+alias: [goulash]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T19:54:55+08:00"}
 ---

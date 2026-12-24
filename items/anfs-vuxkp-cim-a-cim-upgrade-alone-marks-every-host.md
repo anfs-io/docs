@@ -5,6 +5,7 @@ title: "cim: a cim upgrade alone marks every host changed, blocking the cluster 
 kind: bug
 state: ready
 unit: deploy
+alias: [toast]
 created: 2026-12-18
 generated: {by: claude-code, at: "2026-12-18T00:31:40+08:00"}
 ---

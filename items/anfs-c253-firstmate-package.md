@@ -5,7 +5,7 @@ title: "`ai/firstmate` package"
 kind: plan
 state: done
 unit: firstmate-foundation
-aka: [firstmate-foundation/02]
+alias: [firstmate-foundation/02]
 created: 2026-10-10
 v1_status: "complete"
 ---

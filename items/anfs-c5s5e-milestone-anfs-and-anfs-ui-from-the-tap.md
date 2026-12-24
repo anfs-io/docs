@@ -5,6 +5,7 @@ title: "Milestone: anfs and anfs-ui from the tap, ppm restructured, a stable SDK
 kind: plan
 state: draft
 unit: setup
+alias: [atom]
 created: 2026-12-21
 generated: {by: claude-code, at: "2026-12-21T13:14:55+08:00"}
 ---

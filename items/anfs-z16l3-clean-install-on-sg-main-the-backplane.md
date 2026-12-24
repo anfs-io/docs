@@ -6,6 +6,7 @@ kind: plan
 state: draft
 unit: setup
 after: [anfs-d95zx]
+alias: [whisper]
 created: 2026-12-22
 generated: {by: claude-code, at: "2026-12-22T19:28:27+08:00"}
 ---

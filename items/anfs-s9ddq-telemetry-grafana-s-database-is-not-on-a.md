@@ -5,6 +5,7 @@ title: "telemetry: Grafana's database is not on a volume, so a recreate drops to
 kind: bug
 state: draft
 unit: operations
+alias: [mouse]
 created: 2026-12-22
 generated: {by: claude-code, at: "2026-12-22T22:11:27+08:00"}
 ---

@@ -5,6 +5,7 @@ title: "An LLM service for apps and agents (after anfs-f03d's budgets are proven
 kind: idea
 state: draft
 unit: agents
+alias: [bucket]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T01:22:49+08:00"}
 ---

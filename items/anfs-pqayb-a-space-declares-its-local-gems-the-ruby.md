@@ -4,6 +4,7 @@ id: anfs-pqayb
 title: "A space declares its local gems: the ruby block links them through gem-local at install"
 kind: task
 state: draft
+alias: [jade]
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T16:51:48+08:00"}
 ---

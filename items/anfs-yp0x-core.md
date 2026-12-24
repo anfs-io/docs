@@ -5,7 +5,7 @@ title: "vsm's core, user scope, against a stub plugin"
 kind: plan
 state: done
 unit: vsm
-aka: [vsm/01]
+alias: [vsm/01]
 created: 2026-12-12
 v1_status: "built"
 ---

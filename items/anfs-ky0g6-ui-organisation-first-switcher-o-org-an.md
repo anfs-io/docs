@@ -6,6 +6,7 @@ kind: plan
 state: draft
 unit: ui
 after: [anfs-25m4x, anfs-2l8z9]
+alias: [seashell]
 created: 2026-12-22
 generated: {by: claude-code, at: "2026-12-22T13:23:20+08:00"}
 ---

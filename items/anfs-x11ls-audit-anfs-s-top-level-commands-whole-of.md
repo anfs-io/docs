@@ -5,6 +5,7 @@ title: "Audit anfs's top-level commands: whole-of-anfs stays, the rest moves to 
 kind: idea
 state: draft
 tags: [christmas-2026]
+alias: [clover]
 created: 2026-12-23
 generated: {by: claude-code, at: "2026-12-23T05:29:46+08:00"}
 ---

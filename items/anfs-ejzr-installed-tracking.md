@@ -5,7 +5,7 @@ title: "Installed Package Tracking with Stale File Cleanup"
 kind: plan
 state: done
 unit: foundation
-aka: [foundation/06]
+alias: [foundation/06]
 created: 2026-03-21
 v1_status: "complete"
 ---

@@ -5,7 +5,7 @@ title: "pvm leaves core as `ovm`, in `stack/obsidian`; vaults stop being a resou
 kind: plan
 state: done
 unit: ovm
-aka: [ovm/01]
+alias: [ovm/01]
 created: 2026-10-21
 ---
 

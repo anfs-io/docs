@@ -5,6 +5,7 @@ title: "Fleet version skew: a hub and a leaf one release apart, tested; an incom
 kind: task
 state: draft
 unit: remote-agents
+alias: [drawer]
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T01:22:18+08:00"}
 ---

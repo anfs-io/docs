@@ -7,6 +7,7 @@ state: draft
 unit: agents
 created: 2026-12-18
 repos: [runtime, core]
+alias: [brownie]
 after: [anfs-krb5q]
 generated: {by: claude-code, at: "2026-12-18T14:44:09+08:00"}
 ---

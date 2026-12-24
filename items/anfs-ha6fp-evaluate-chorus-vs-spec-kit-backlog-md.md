@@ -6,6 +6,7 @@ kind: plan
 state: draft
 unit: dsm
 needs: person
+alias: [farmer]
 created: 2026-12-19
 generated: {by: claude-code, at: "2026-12-19T20:34:06+08:00"}
 refs:

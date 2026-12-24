@@ -5,7 +5,7 @@ title: "one values file per source"
 kind: plan
 state: done
 unit: secrets
-aka: [secrets/03]
+alias: [secrets/03]
 created: 2026-12-12
 objective: "The person's secrets are one values file per source, ~/.config/fnox/<source>.toml, naming the account providers vsm generates; no toml-only packages, no provider block in any values file, and fnox's cache set so a wrapped command rarely waits on 1Password"
 v1_status: "built 2026-12-12, merged (stack 0699099, 5525630; core 87b6adc)"

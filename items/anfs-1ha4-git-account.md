@@ -5,7 +5,7 @@ title: "`git account` and `ssh-key`: the first onboarding step as commands"
 kind: plan
 state: done
 unit: setup
-aka: [setup/03a]
+alias: [setup/03a]
 created: 2026-10-19
 ---
 

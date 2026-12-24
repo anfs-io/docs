@@ -5,7 +5,7 @@ title: "Install state: ppm's trackers, psm's record, and who asked"
 kind: plan
 state: ready
 unit: catalog
-aka: [resources/04]
+alias: [slipper, resources/04]
 created: 2026-12-14
 objective: "Decide whether psm should record what it installed the way ppm does, after judging whether ppm records it well"
 v1_status: "review"

@@ -6,6 +6,7 @@ kind: task
 state: draft
 unit: agents
 after: [anfs-k3ehi]
+alias: [satin]
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T02:37:06+08:00"}
 ---

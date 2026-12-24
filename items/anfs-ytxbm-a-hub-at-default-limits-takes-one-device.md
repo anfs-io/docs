@@ -5,6 +5,7 @@ title: "A hub at default limits takes one device: each staging stream reserves 1
 kind: bug
 state: draft
 unit: remote-agents
+alias: [pizza]
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T01:22:14+08:00"}
 ---

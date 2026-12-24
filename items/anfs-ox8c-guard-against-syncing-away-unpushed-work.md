@@ -5,6 +5,7 @@ title: "Guard against syncing away unpushed work"
 kind: task
 state: ready
 unit: remote-agents
+alias: [tunnel]
 created: 2026-12-15
 generated: {by: claude-code, at: "2026-12-15T20:04:08+08:00"}
 ---

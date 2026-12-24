@@ -5,6 +5,7 @@ title: "cim lab: create, restore, up, down, reset, verify, status; lab.yml (G1)"
 kind: plan
 state: ready
 unit: machine-images
+alias: [mitten]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T21:41:43+08:00"}
 ---

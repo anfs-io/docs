@@ -6,6 +6,7 @@ kind: idea
 state: draft
 unit: deploy
 after: [anfs-ak26]
+alias: [larkspur]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T20:45:22+08:00"}
 ---

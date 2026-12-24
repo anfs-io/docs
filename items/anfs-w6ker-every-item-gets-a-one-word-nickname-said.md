@@ -4,6 +4,7 @@ id: anfs-w6ker
 title: "Every item gets a one-word alias, said by voice and taken wherever an id is"
 kind: plan
 state: ready
+alias: [cabbage]
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T17:49:03+08:00"}
 ---

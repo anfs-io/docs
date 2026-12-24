@@ -6,6 +6,7 @@ kind: task
 state: draft
 unit: linker
 tags: [sources]
+alias: [soup]
 created: 2026-10-22
 ---
 

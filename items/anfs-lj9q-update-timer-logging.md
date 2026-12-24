@@ -5,7 +5,7 @@ title: "Update Timer, Debug Logging & User Messages"
 kind: plan
 state: done
 unit: foundation
-aka: [foundation/03]
+alias: [foundation/03]
 created: 2026-03-21
 v1_status: "complete"
 ---

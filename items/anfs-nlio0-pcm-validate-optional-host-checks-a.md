@@ -6,6 +6,7 @@ kind: idea
 state: draft
 unit: pcm
 after: [anfs-nqfrx]
+alias: [lamplight]
 created: 2026-12-22
 generated: {by: claude-code, at: "2026-12-22T02:54:47+08:00"}
 ---

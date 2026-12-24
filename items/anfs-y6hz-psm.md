@@ -6,6 +6,7 @@ kind: idea
 state: draft
 unit: harnesses
 tags: [sources]
+alias: [dazzle]
 created: 2026-10-23
 ---
 

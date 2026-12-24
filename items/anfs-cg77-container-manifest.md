@@ -5,7 +5,7 @@ title: "`container.yml`, the hook for every resource, pcm's memory"
 kind: plan
 state: done
 unit: stacks
-aka: [stacks/03]
+alias: [stacks/03]
 created: 2026-10-19
 ---
 

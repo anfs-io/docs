@@ -8,6 +8,7 @@ unit: toolkit-api
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T10:52:28+08:00"}
 needs: person
+alias: [cowbell]
 ---
 
 # One command grammar for every tool: REST methods, standard actions, alike in CLI, RPC, ui and bus

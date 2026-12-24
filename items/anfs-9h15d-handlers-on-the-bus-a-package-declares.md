@@ -6,6 +6,7 @@ kind: plan
 state: draft
 unit: agents
 after: [anfs-591ku, anfs-cmkek, anfs-iwpr3, anfs-zf3vi, anfs-6o1zb]
+alias: [swallow]
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T02:37:32+08:00"}
 ---

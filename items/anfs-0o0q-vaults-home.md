@@ -5,7 +5,7 @@ title: "`~/vaults` is where vaults are; no registry, no scan"
 kind: plan
 state: done
 unit: ovm
-aka: [ovm/03]
+alias: [ovm/03]
 created: 2026-10-21
 ---
 

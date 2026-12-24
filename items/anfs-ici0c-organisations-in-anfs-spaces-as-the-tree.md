@@ -5,6 +5,7 @@ title: "Organisations in anfs: spaces as the tree, docs stores, directives, coor
 kind: idea
 state: draft
 unit: agents
+alias: [snake]
 created: 2026-12-19
 generated: {by: claude-code, at: "2026-12-19T15:21:23+08:00"}
 ---

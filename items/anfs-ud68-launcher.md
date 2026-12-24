@@ -5,7 +5,7 @@ title: "`firstmate` launcher"
 kind: plan
 state: done
 unit: firstmate-foundation
-aka: [firstmate-foundation/03]
+alias: [firstmate-foundation/03]
 created: 2026-10-10
 v1_status: "complete"
 ---

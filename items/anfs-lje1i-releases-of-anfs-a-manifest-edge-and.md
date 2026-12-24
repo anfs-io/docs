@@ -5,6 +5,7 @@ title: "Releases of anfs: a manifest, edge and stable, the release manager's cyc
 kind: plan
 state: draft
 unit: audit
+alias: [chisel]
 created: 2026-12-20
 generated: {by: claude-code, at: "2026-12-20T08:51:55+08:00"}
 refs: [anfs-gvlp, anfs-dd5r, anfs-zzmqe, anfs-2h75h, anfs-hgiui]

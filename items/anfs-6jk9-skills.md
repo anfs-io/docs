@@ -5,7 +5,7 @@ title: "Skills: live source skills, npx for the rest"
 kind: plan
 state: done
 unit: catalog
-aka: [resources/03]
+alias: [resources/03]
 created: 2026-12-14
 objective: "One model for skills: a source's skills are live links, everything else is npx, and whoever asks for a skill sets its scope; psm records every install"
 v1_status: "done"

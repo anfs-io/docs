@@ -5,6 +5,7 @@ title: "cim on node2's lab: the lab as a cim site, the cluster layer adopting rw
 kind: plan
 state: ready
 unit: deploy
+alias: [kingdom]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T19:57:05+08:00"}
 ---

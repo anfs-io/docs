@@ -5,6 +5,7 @@ title: "ui plugins in a shipped image: versions, styles, remote hosts"
 kind: task
 state: draft
 unit: toolkit-api
+alias: [frost]
 created: 2026-12-16
 generated: {by: claude-code, at: "2026-12-16T04:28:25+08:00"}
 ---

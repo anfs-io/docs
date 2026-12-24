@@ -7,6 +7,7 @@ state: ready
 unit: machine-images
 priority: 1
 after: [anfs-whxu]
+alias: [hourglass]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T19:37:54+08:00"}
 ---

@@ -5,7 +5,7 @@ title: "simplify, or keep flexible (a review)"
 kind: plan
 state: draft
 unit: secrets
-aka: [secrets/04]
+alias: [polo, secrets/04]
 created: 2026-12-12
 objective: "A sanity check, with real use behind it, on whether the fnox config chain is simplified (a static config, fewer generated files) or kept flexible as built"
 v1_status: "draft 2026-12-12 (asked by the person); consider only after Bitwarden (vsm/05), tsm and remote-agents (herdr) are built and in use"

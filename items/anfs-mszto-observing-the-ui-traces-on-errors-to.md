@@ -5,6 +5,7 @@ title: "Observing the ui: traces on, errors to GlitchTip, alerts to an agent tha
 kind: plan
 state: draft
 unit: operations
+alias: [grebe]
 created: 2026-12-22
 generated: {by: claude-code, at: "2026-12-22T19:21:42+08:00"}
 ---

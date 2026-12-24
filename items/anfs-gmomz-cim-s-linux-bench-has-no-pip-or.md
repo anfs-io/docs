@@ -5,6 +5,7 @@ title: "cim's Linux bench has no pip or ensurepip: the tests that need Ansible a
 kind: task
 state: draft
 unit: deploy
+alias: [limestone]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T22:59:20+08:00"}
 ---

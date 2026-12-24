@@ -5,6 +5,7 @@ title: "cim: no layer gives storage local the snippets and import content the ki
 kind: task
 state: draft
 unit: deploy
+alias: [flask]
 created: 2026-12-18
 generated: {by: claude-code, at: "2026-12-18T00:18:46+08:00"}
 ---

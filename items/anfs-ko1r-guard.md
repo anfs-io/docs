@@ -5,7 +5,7 @@ title: "the guard: chorus knows its projects, and an agent is told before it cha
 kind: plan
 state: done
 unit: chorus
-aka: [chorus/01]
+alias: [chorus/01]
 created: 2026-12-11
 v1_status: "merged"
 ---

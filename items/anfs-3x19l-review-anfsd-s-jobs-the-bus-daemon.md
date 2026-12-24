@@ -5,6 +5,7 @@ title: "Review anfsd's jobs: the bus daemon against the work it took on before a
 kind: task
 state: draft
 unit: agents
+alias: [starfish]
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T01:12:36+08:00"}
 ---

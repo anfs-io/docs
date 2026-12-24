@@ -6,6 +6,7 @@ kind: plan
 state: draft
 unit: catalog
 needs: person
+alias: [valve]
 created: 2026-12-22
 generated: {by: claude-code, at: "2026-12-22T04:06:52+08:00"}
 ---

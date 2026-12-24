@@ -5,6 +5,7 @@ title: "The report's GitHub facts parse issues by the forms' headings, deduped b
 kind: idea
 state: draft
 unit: report
+alias: [lumber]
 created: 2026-12-15
 generated: {by: claude-code, at: "2026-12-15T19:36:47+08:00"}
 ---

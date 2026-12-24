@@ -6,6 +6,7 @@ kind: plan
 state: draft
 unit: agents
 after: [anfs-t1eky]
+alias: [monkey]
 refs: [anfs-wro23, anfs-5biq8]
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T15:09:06+08:00"}

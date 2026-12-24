@@ -4,6 +4,7 @@ id: anfs-of5oc
 title: "Move every cascade onto lib/anfs/layers.sh, one tool at a time, no change in behaviour"
 kind: task
 state: draft
+alias: [delta]
 created: 2026-12-23
 generated: {by: claude-code, at: "2026-12-23T07:45:15+08:00"}
 ---

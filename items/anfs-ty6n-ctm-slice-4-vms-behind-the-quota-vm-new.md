@@ -6,6 +6,7 @@ kind: plan
 state: ready
 unit: deploy
 after: [anfs-xwuo]
+alias: [knickknack]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T20:43:00+08:00"}
 ---

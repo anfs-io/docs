@@ -5,7 +5,7 @@ title: "`podman events` into the bus"
 kind: plan
 state: done
 unit: agents
-aka: [agents/02c]
+alias: [agents/02c]
 created: 2026-10-23
 ---
 

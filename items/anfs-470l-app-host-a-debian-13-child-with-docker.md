@@ -6,6 +6,7 @@ kind: task
 state: ready
 unit: machine-images
 needs: person
+alias: [cobble]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T15:09:49+08:00"}
 ---

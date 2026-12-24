@@ -5,6 +5,7 @@ title: "Deferred: hosted/remote/replicated SQLite (D1, Turso, rqlite, LiteFS, Li
 kind: idea
 state: draft
 unit: ui
+alias: [stream]
 created: 2026-12-22
 generated: {by: claude-code, at: "2026-12-22T09:04:36+08:00"}
 ---

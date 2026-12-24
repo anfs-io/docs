@@ -5,6 +5,7 @@ title: "Register question.asked and question.answered in anfs-io/events' type re
 kind: task
 state: draft
 unit: dsm
+alias: [prawn]
 created: 2026-12-19
 generated: {by: claude-code, at: "2026-12-19T13:23:26+08:00"}
 ---

@@ -5,7 +5,7 @@ title: "pcm and pmm: the commands they share"
 kind: plan
 state: done
 unit: machines
-aka: [machines/03]
+alias: [machines/03]
 created: 2026-12-14
 objective: "pcm and pmm share every command name whose meaning is the same, with the same syntax, flags and list semantics; nothing is stretched to hide what the underlying thing is"
 v1_status: "done"

@@ -5,7 +5,7 @@ title: "Declarative Dependencies"
 kind: plan
 state: done
 unit: cross-platform
-aka: [cross-platform/03]
+alias: [cross-platform/03]
 created: 2026-10-10
 v1_status: "complete"
 ---

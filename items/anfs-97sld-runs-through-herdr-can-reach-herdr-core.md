@@ -8,6 +8,7 @@ unit: agents
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T12:29:50+08:00"}
 after: [anfs-t1eky]
+alias: [tortoise]
 ---
 
 # Runs through herdr can reach herdr-core's socket: no HC_* in a run, the socket among its secrets

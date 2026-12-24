@@ -5,7 +5,7 @@ title: "Log: pcm/03-unclean-exit"
 kind: plan
 state: done
 unit: pcm
-aka: [pcm/03]
+alias: [pcm/03]
 created: 2026-10-22
 ---
 

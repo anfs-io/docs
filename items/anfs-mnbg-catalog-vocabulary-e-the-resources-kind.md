@@ -6,6 +6,7 @@ kind: plan
 state: draft
 unit: deploy
 after: [anfs-xau0]
+alias: [carton]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T17:41:17+08:00"}
 ---

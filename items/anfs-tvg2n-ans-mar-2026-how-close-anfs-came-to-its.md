@@ -5,6 +5,7 @@ title: "ans (Mar 2026): how close anfs came to its first vision, and what its do
 kind: task
 state: draft
 unit: website
+alias: [parcel]
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T00:15:26+08:00"}
 ---

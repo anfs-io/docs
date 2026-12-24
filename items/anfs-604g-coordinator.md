@@ -5,7 +5,7 @@ title: "a coordinator per space: `wsm lease`, `wsm listen`, Claude hooks, notifi
 kind: plan
 state: done
 unit: agents
-aka: [agents/06]
+alias: [agents/06]
 created: 2026-10-24
 closed: 2026-12-24
 ---

@@ -5,6 +5,7 @@ title: "Survey: dev-service VM images that don't containerize well (exercise pmm
 kind: plan
 state: draft
 unit: machine-images
+alias: [butler]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T11:11:49+08:00"}
 ---

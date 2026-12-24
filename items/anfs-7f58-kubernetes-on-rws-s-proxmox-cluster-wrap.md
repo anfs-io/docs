@@ -5,6 +5,7 @@ title: "Kubernetes on RWS's Proxmox cluster: wrap it (as anfs does) or use Helm 
 kind: idea
 state: draft
 unit: deploy
+alias: [attic]
 created: 2026-12-17
 generated: {by: claude-code, at: "2026-12-17T11:11:49+08:00"}
 ---

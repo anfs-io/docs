@@ -5,6 +5,7 @@ title: "Layering debts: where core names stack or a harness, each with the core 
 kind: plan
 state: draft
 unit: agents
+alias: [footpath]
 created: 2026-12-20
 refs: [anfs-umsto, anfs-hgiui, anfs-0l2b, anfs-2erw]
 generated: {by: claude-code, at: "2026-12-20T08:47:29+08:00"}

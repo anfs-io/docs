@@ -5,7 +5,7 @@ title: "declared wraps"
 kind: plan
 state: done
 unit: secrets
-aka: [secrets/02]
+alias: [secrets/02]
 created: 2026-12-12
 objective: "A package declares the variables its command reads in package.yml, and stack/fnox wraps every declared command at shell start from one generated file; no package ships a *-secrets.sh"
 v1_status: "built 2026-12-12, merged (core 5061984 and stack)"

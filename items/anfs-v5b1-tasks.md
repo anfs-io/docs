@@ -5,7 +5,7 @@ title: "`ovm tasks`: the open tasks of a vault, the source `pjm` pulls from"
 kind: plan
 state: done
 unit: ovm
-aka: [ovm/02]
+alias: [ovm/02]
 created: 2026-10-22
 ---
 

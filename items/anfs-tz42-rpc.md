@@ -5,7 +5,7 @@ title: "`anfs rpc`: the toolkit's API as a filter"
 kind: plan
 state: done
 unit: toolkit-api
-aka: [toolkit-api/01]
+alias: [toolkit-api/01]
 created: 2026-10-19
 ---
 

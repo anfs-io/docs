@@ -5,7 +5,7 @@ title: "Log: wsm-spaces/05-push-spec (r-20261023-1, core 589bacf, wsm 0.11.0)"
 kind: plan
 state: done
 unit: wsm-spaces
-aka: [wsm-spaces/05]
+alias: [wsm-spaces/05]
 created: 2026-10-23
 ---
 

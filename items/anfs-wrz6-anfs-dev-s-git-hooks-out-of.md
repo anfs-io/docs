@@ -6,6 +6,7 @@ kind: idea
 state: draft
 unit: config
 tags: [toolkit]
+alias: [condor]
 created: 2026-10-22
 ---
 

@@ -5,7 +5,7 @@ title: "the spec: our CloudEvents 1.0 profile, standalone, with conformance"
 kind: plan
 state: done
 unit: agents
-aka: [agents/05]
+alias: [agents/05]
 created: 2026-10-23
 closed: 2026-12-24
 ---

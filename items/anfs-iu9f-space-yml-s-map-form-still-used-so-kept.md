@@ -6,6 +6,7 @@ kind: idea
 state: draft
 unit: machines
 tags: [toolkit]
+alias: [stirrup]
 created: 2026-12-15
 ---
 

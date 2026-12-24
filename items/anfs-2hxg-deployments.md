@@ -5,7 +5,7 @@ title: "Deployments over OpenTofu"
 kind: plan
 state: dropped
 unit: deploy
-aka: [deploy/03]
+alias: [deploy/03]
 created: 2026-10-13
 closed: 2026-12-24
 ---

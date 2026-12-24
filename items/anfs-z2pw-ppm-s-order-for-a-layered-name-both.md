@@ -6,6 +6,7 @@ kind: idea
 state: draft
 unit: ppm
 tags: [toolkit]
+alias: [palace]
 created: 2026-12-13
 ---
 

@@ -5,7 +5,7 @@ title: "Environment Variable Bootstrap"
 kind: plan
 state: done
 unit: platform
-aka: [platform/01]
+alias: [platform/01]
 created: 2026-03-21
 v1_status: "complete"
 ---

@@ -6,6 +6,7 @@ kind: plan
 state: draft
 unit: docs-cleanup
 after: [anfs-2l8z9]
+alias: [grapevine]
 created: 2026-12-22
 generated: {by: claude-code, at: "2026-12-22T15:03:47+08:00"}
 ---

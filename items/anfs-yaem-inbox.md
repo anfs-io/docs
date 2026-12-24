@@ -5,7 +5,7 @@ title: "the inbox: approvals as events, `anfs inbox`, per-space `approvals:`"
 kind: plan
 state: done
 unit: agents
-aka: [agents/04]
+alias: [agents/04]
 created: 2026-10-23
 closed: 2026-12-24
 ---

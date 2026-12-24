@@ -6,6 +6,7 @@ kind: idea
 state: draft
 unit: ui
 needs: person
+alias: [guppy]
 created: 2026-12-19
 generated: {by: claude-code, at: "2026-12-19T06:28:22+08:00"}
 ---

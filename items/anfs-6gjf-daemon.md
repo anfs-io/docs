@@ -5,7 +5,7 @@ title: "the daemon: NATS, the shipper, dispatch, supervision (index)"
 kind: plan
 state: done
 unit: agents
-aka: [agents/02]
+alias: [agents/02]
 created: 2026-10-23
 closed: 2026-12-24
 ---

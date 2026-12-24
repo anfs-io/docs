@@ -5,7 +5,7 @@ title: "`anfs: enabled|none` per space, one default for the machine"
 kind: plan
 state: done
 unit: agents
-aka: [units/agents/06-coordinator/anfs-key.md, anfs-key]
+alias: [units/agents/06-coordinator/anfs-key.md, anfs-key]
 created: 2026-10-28
 closed: 2026-10-28
 generated: {by: claude-code, at: "2026-12-15T19:54:12+08:00"}

@@ -5,7 +5,7 @@ title: "anfs-ui talks to the toolkit API (reduced)"
 kind: plan
 state: done
 unit: toolkit-api
-aka: [toolkit-api/04]
+alias: [toolkit-api/04]
 created: 2026-10-19
 ---
 

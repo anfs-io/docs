@@ -7,6 +7,7 @@ state: draft
 unit: remote-agents
 after: [anfs-j9p7]
 needs: person
+alias: [tango]
 created: 2026-12-16
 generated: {by: claude-code, at: "2026-12-16T16:09:37+08:00"}
 ---

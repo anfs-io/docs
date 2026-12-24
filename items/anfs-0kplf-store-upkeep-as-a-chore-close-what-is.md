@@ -6,6 +6,7 @@ kind: plan
 state: draft
 needs: person
 tags: [deferred]
+alias: [headland]
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T17:44:42+08:00"}
 ---
