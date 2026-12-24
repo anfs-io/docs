@@ -123,3 +123,5 @@ and its record is current"; apply proposes `anfs profile apply`. `-y` does not t
       container and its formula are there; `anfs implode` leaves the `$HOME` diff clean
 - [ ] On this Mac, isolated HOME: the user's `host` package's `Brewfile` written as
       `roles/desktop.yml`, `anfs profile apply -n` lists the same formulas and casks
+
+Dropped by the person (2026-12-24, the triage of the ready items): hosts and roles: Superseded by the stacks unit 2026-10-19; its paths retired.
