@@ -100,3 +100,31 @@ When this is done:
 **Decided:** (the person, 2026-12-25) question 1 as recommended: the anfsd package ships a library of operations (`anfsd_pause`, `anfsd_resume`, `anfsd_agent_wish`, `anfsd_runs`, `anfsd_run_read`, ...) that agm sources instead of anfsd's paths; later the same as anfsd's Go commands.
 
 **Decided:** (the person, 2026-12-25) question 2: `wsm home move` is deleted. The move to XDG was a one-off: spaces live at `$XDG_DATA_HOME/anfs/spaces`, a standard; a person who wants them elsewhere links that path, and the other machines get fresh installs, so no one moves a spaces home again. Its rewrites of anfsd's and agm's files go with it.
+
+2026-12-24 (Claude): question 1 built and merged (fast-forward), not pushed: kernel `64c0f656`,
+`8cb686ae`.
+- anfs/anfsd ships `~/.local/lib/anfsd/anfsd.sh` (`links:`, `meta.keeps.library`): `anfsd_pid`,
+  `anfsd_reload` (SIGHUP), `anfsd_wake` (SIGUSR1), `anfsd_paused`, `anfsd_pause`, `anfsd_resume`,
+  `anfsd_agent_wish <id> <role> up|down <by>`, `anfsd_agent_state` (one TSV line, the pending
+  wish last), `anfsd_agent_log`, `anfsd_runs` (TSV), `anfsd_run_find`, `anfsd_run_read <id>
+  record|event|prompt|log [--follow]`, `anfsd_run_has`, `anfsd_run_pending`, `anfsd_run_cancel`,
+  `anfsd_redispatch_request`. agm's bin, runs.sh and upgrade.sh source it and name none of
+  anfsd's files; the two agm lines of `.ownership-allow` are gone (3 left: wsm's, the ui's two).
+- Claude's choices: two functions name a directory, never to read: `anfsd_run_where` (run show's
+  `Files:`, for a person) and `anfsd_agent_home` (the directory anfsd gives `agm __exec` as
+  `AGM_AGENT_DIR`: agm's own agent.json, attach's; status's `dir`). Without anfs/anfsd (agm's
+  base: anfsd is not its dependency) there is no state to read and what asks anfsd is 69; with an
+  anfs/anfsd older than its library (its anfs bus, no `lib/anfsd`: this Mac until the install)
+  what reads or asks anfsd is 69, `agm status` lists the agents as `unknown` (anfsd reads it), the
+  upgrade's before hook pauses nothing and says so. pause's help no longer names the flag's path
+  (the one text change: "The flag is anfsd's (anfs bus status says it)").
+- Behaviour: a diff of main's and the branch's agm on the same fixture state (run ls, show, logs,
+  unhandled, paused, pause, resume, stop, the files written): identical but the times and that
+  help line. Tests: agm's `runs.bats` 21, `upgrade.bats` 8, `agm.bats` 28 (pause and resume, up,
+  down, status, attach against files the tests make; new: without anfsd, an older anfsd, agm
+  names none of anfsd's files), anfsd's new `lib.bats` 5: all ok after the rebase; anfsd's
+  `inbox.bats` show fails the same on main. `tests/ownership.sh` and `tests/layering.sh` 0;
+  `anfs tool check agm, anfsd`: no new fail.
+- Live: `ppm install anfs/anfsd` (the person's: it restarts anfsd) links `~/.local/lib/anfsd`;
+  until then agm here says anfs/anfsd is older than agm (69). Later: the same in Go (`anfsd run
+  ls|show --json`, `anfsd pause|resume`, `anfsd agent up|down`), not built.
