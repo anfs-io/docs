@@ -51,6 +51,7 @@ Asked (answered below):
 
 ### 2026-12-24
 
+- rsm's facts.sh reads the version bumps from ppm git history ls --json (anfs-0iq1y, kernel a73fc66d): its .ownership-allow line for ppm:packages is gone.
 - Made by anfs-860hm step 1 (the check, kernel 0e5c9235, extensions 56bf855): its `:ppm:` debts.
 - Paid 18 of the 20 lines (kernel fb911107..57922bb5, one commit a caller; extensions
   707d236, d66a1b1, c2285d5). ppm gained `lib/ppm/installed.sh` (packages/ppm/tests/installed.bats):
