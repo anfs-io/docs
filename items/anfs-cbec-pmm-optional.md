@@ -3,10 +3,11 @@ type: item
 id: anfs-cbec
 title: "pmm is not part of the default install"
 kind: plan
-state: ready
+state: dropped
 unit: machine-images
 aka: [machine-images/05]
 created: 2026-10-13
+closed: 2026-12-24
 ---
 
 > **Superseded 2026-10-19 by the `stacks` unit (`units/stacks.md`).** Kept for the record.
@@ -63,3 +64,9 @@ core/pmm`.
       `ppm install core/pmm`; clean diff after implode
 
 Dropped by the person (2026-12-24, the triage of the ready items): Superseded 2026-10-19 by the stacks unit.
+
+## Log
+
+### 2026-12-24
+
+- state: ready → dropped (claude-code)
