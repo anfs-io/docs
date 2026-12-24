@@ -19,7 +19,7 @@ a bare `agm resume` on 2026-12-23 at 09:52 (meaning `agm resume -h`). No run sta
 Two causes:
 
 1. A sweep that checks help ran a command without `-h`: find which (an agent's sweep, or a tool
-   such as `anfs tool check`'s help levels) and make it never run a command bare.
+   such as `anfs tool validate`'s help levels) and make it never run a command bare.
 2. `agm resume` undoes the person's pause without asking. A pause made by hand (`By:
    shell:<user>`) is the person's: `agm resume` asks at a terminal, and refuses without one unless
    `-y`, saying who paused it and why. The same for any command that undoes a state the person

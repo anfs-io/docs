@@ -13,9 +13,9 @@ generated: {by: claude-code, at: "2026-12-23T05:29:46+08:00"}
 
 The person (2026-12-23): `anfs` risks becoming a dumping ground of commands that seemed useful
 once; the person's tendency is to formalise what was done a couple of times, which cuts both ways.
-Is `anfs tool` (new, check) necessary?
+Is `anfs tool` (new, validate) necessary?
 
-Claude (proposed, not decided): `anfs tool check` earns its place (it holds 20-odd tools to one
+Claude (proposed, not decided): `anfs tool validate` earns its place (it holds 20-odd tools to one
 standard; every agent brief ends with it); `anfs tool new` is a once-per-tool generator. A test
 for the top level: `anfs` holds what operates on anfs as a whole (organisations, sources, the
 install: setup, implode; the log, events, rpc); a command managing one kind of resource belongs to
@@ -50,7 +50,7 @@ release: the SDK is regenerated, nothing more. Event types are named by noun (`r
 | `shell init` (`anfs.shell.init`) | a shell's integration | C (rc files), shell packages | keep | `anfs` | every tool's snippets, band by band |
 | `log` (`anfs.log`) | the log every tool writes | C, D, A | keep | `anfs` | whole-of-anfs |
 | `rpc` | the toolkit's API | the ui, the SDK, cnfs | keep | `anfs` | whole-of-anfs |
-| `tool` new check (`anfs.tool.*`) | packages' tools against the standard | D, A (every brief ends with `anfs tool check`), the anfs-tool skill | move | the developer package, `anfs tool` | developer-only: a consumer never writes a tool. Through `anfs-<name>` its words and methods stay the same |
+| `tool` new validate (`anfs.tool.*`) | packages' tools against the standard | D, A (every brief ends with `anfs tool validate`), the anfs-tool skill | move | the developer package, `anfs tool` | developer-only: a consumer never writes a tool. Through `anfs-<name>` its words and methods stay the same |
 | `report` new diag check status ls show close reopen note wait (`anfs.report.*`) | bug reports about anfs's tools | C, A (the anfs-bug-report skill), runtime (post-merge creates and notes, the sink renders, close and reopen denied) | keep | `anfs` | its subject is anfs itself, and every consumer needs it. The word clashes with rsm's reports: question 3 |
 | `interaction` new ls (`anfs.interaction.*`) | candidates for a contract between layers | A, D (the anfs-interactions skill) | move | the developer package, `anfs interaction` | a developer's record of where contracts are missing. Or agm: question 5 |
 | `notify` (`anfs.notify`) | the person at this machine | anfsd's notify sink, tools, extensions' scripts | keep | `anfs` | the toolkit's one notifier, a primitive like the log |
@@ -129,7 +129,7 @@ The kind contract, proposed:
    then the ui over RPC (the space's rule).
 7. Its space section: when spaces declare it (agm's `agents:`), the tool contributes its part of
    space.yml at `wsm new -i` (the space-sections contract, proposed in anfs-3cypa, not built).
-8. Checked: `anfs tool check` gains the kind rules (its declaration matches its commands; list
+8. Checked: `anfs tool validate` gains the kind rules (its declaration matches its commands; list
    scopes and takes `--all`; show, path, completion), so a tool is held to the contract as to the
    standard.
 
@@ -151,9 +151,9 @@ psm's kind (keys beside SKILL.md), no new kind.
    sources.sh, reserved-names and the ui; pim declares its two kinds. Breaks nothing outside the
    kernel (`anfs source show` now counts people). Tests: resolve, sources, resource, registry,
    reserved bats; a new kinds.bats (a declared kind resolves, counts, is refused as a space name);
-   the ui's kinds tests; `anfs tool check` on pim.
+   the ui's kinds tests; `anfs tool validate` on pim.
 2. The contract written down: kernel AGENTS.md "A tool that owns a kind", the anfs-tool skill, the
-   kind rules in `anfs tool check`. Tests: tool.bats; check run over ppm pcm pmm psm wsm hrm rsm
+   kind rules in `anfs tool validate`. Tests: tool.bats; check run over ppm pcm pmm psm wsm hrm rsm
    vrm dvm pim, failures listed as items, not fixed here.
 3. stm: `distro/bin/stm` beside ppm (setup runs it before any package is installed) on stacks.sh
    unchanged, with `cd`, `new`, `validate`; `anfs stack` in Tools; ANFS_TOOLS gains stm; setup,

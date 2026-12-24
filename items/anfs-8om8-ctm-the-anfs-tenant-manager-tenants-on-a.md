@@ -92,7 +92,7 @@ The research, with sources, tables and the design in full:
    API. A guest from a published template boots on the tenant's network and gets out through the
    router.
 5. **Verify and drift.** Live pool use against the quota and the declarations, STATUS and NEXT,
-   events (`io.anfs.tenant.applied|failed|refused`), `anfs tool check` clean.
+   events (`io.anfs.tenant.applied|failed|refused`), `anfs tool validate` clean.
 6. **The ui.** `meta.rpc` and the plugin
    ([anfs-6t7b](anfs-6t7b-a-ctm-plugin-for-the-anfs-ui-a-tenant.md)), after
    [anfs-bb2n](anfs-bb2n-a-cim-plugin-for-the-anfs-ui-the-first.md) and the rpc secrets fix.

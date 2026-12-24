@@ -25,7 +25,7 @@ person's user but simply on, able to change that machine. The options weighed:
    failed, report filed, a message to the space's lead). Immediate, local, no idle cost; each host
    needs the tooling and credentials. Today's 2 invalid dispatch rules are this, half-built.
 3. **Scheduled runs**: systemd timers (catch up on missed runs, journal output) for routine work
-   (upgrades, `ppm check`, news gathering): option 2 with a clock as the trigger.
+   (upgrades, `ppm validate installed`, news gathering): option 2 with a clock as the trigger.
 4. **Long-lived interactive sessions** (Claude Code over Remote Control, as sapphire-main and
    Rws-sg-main today): the person's cockpit; tied to one login and kept alive by hand; doesn't
    scale to many hosts or owners.

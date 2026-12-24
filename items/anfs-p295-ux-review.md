@@ -175,7 +175,7 @@ and `wsm skill list` take about 2 s.
 ## Proposed standard
 
 Each rule is MUST, SHOULD or MAY, as in RFC 2119. A rule marked **[check]** can be tested
-mechanically by `anfs tool check` and `registry.bats` at `COLUMNS=80`; the rest need judgment
+mechanically by `anfs tool validate` and `registry.bats` at `COLUMNS=80`; the rest need judgment
 and go in the tool skill.
 
 ### H — Help: four levels
@@ -473,7 +473,7 @@ next: pcm logs glitchtip -f
 - a global `-v, --verbose` (A3). `ppm path -v` (every layer) and `pmm image build -v` already use
   `-v`: pmm's meaning is the same, ppm's is renamed (`--all`).
 - the colour map (C2) shared with table.sh and log.sh, and `--color` if D6 says so.
-- checks in `registry.bats` and `anfs tool check` for the rules marked **[check]**.
+- checks in `registry.bats` and `anfs tool validate` for the rules marked **[check]**.
 
 **table.sh (shared):** width-aware output with one flexible column truncated with `…` on a
 terminal (L2); the empty-list line (L4); the full status-tone map (C2, C4); an

@@ -103,7 +103,7 @@ Open:
   bats, not yet run against the real models.
 - `MODEL` is not a word of core's `columns.yml`, so `speech models`' first column is `SERVICE`;
   adding MODEL is a change in core.
-- Core's `anfs tool check` reports `claims: skip` for speech: its `grep | grep -q` under
+- Core's `anfs tool validate` reports `claims: skip` for speech: its `grep | grep -q` under
   `pipefail` takes SIGPIPE as no match when the tool's code is over the pipe's buffer.
 - Phonon-2 cannot read the browser's MP4/AAC or WebM: the router could convert with the
   parakeet environment's ffmpeg, or the ui sends WAV.

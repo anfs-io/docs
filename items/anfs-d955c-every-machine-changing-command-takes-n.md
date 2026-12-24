@@ -19,14 +19,14 @@ remove -n` include ppm's plan.
 1. `-n` (and `--dry-run`) on what lacks it: `pmm remove` (the networks it deletes named), `psm
    remove`, `wsm remove`, `ppm implode`, `anfs implode` (main's), then every other changing command
    in kernel's and extensions' tools; without `-y` at a terminal, the plan before the question.
-2. A rule in `anfs tool check`: a command marked as changing the machine with no `-n` fails.
+2. A rule in `anfs tool validate`: a command marked as changing the machine with no `-n` fails.
 3. Tests: each new `-n` changes nothing (fakes on PATH record calls) and lists the plan; the rule
    fails a test package without it.
 
 ## Log
 
 - 2026-12-24: kernel c491d6ca, 943be35d (merged). **The mark:** `cli_cmd ... --changes` (cli.sh;
-  `__changes` names them). **The rule:** `anfs tool check`'s `dry-run` row (`_tc_dry_run`,
+  `__changes` names them). **The rule:** `anfs tool validate`'s `dry-run` row (`_tc_dry_run`,
   self-contained, to move with the check to `anfs tool validate`, anfs-g2buy): a `--changes`
   command with no `-n, --dry-run` fails; one named as a change (install, remove, upgrade, up,
   down, apply, prune, implode...) declared neither `--changes` nor `--grant read` warns. In

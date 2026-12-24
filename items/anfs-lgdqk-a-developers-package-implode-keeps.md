@@ -76,7 +76,7 @@ searched the store for work done by hand, with the items it found cited below. N
 | Install from local clones or a branch | Uses `install.sh --tap <path> --sources <dir>` | No. install.sh already has it, and implode deletes the clones anyway | Test machines | Real in VMs (anfs-vlxf0, anfs-k61py T7, the implode bed). The steps done by hand (`brew trust`, `brew shellenv`) are install.sh's to fix |
 | Saving unsaved work before a wipe | Runs the unsaved-work scan; `--force` tars each repository | No. It runs before the implode, with anfs present: it is implode's | Each implode | Real (anfs-3q9b4; anfs-g3v89 phase 1) |
 | Backing up and restoring settings | `cp -a` or `tar` before a risky change | No. It is done before the change, while anfs is present | Occasionally | Real by hand (anfs-ov2uo, anfs-jw4h, k61py-before), each time a one-off. Not a tool |
-| Dangling links on a live machine | Finds and relinks `~/.local/bin` links that point nowhere | No. That is ppm's job (`ppm check`, anfs-f1sx) | Often | Real (anfs-ycgo, anfs-fzo46, anfs-b619). On a live install, sweep reports everything, as it should |
+| Dangling links on a live machine | Finds and relinks `~/.local/bin` links that point nowhere | No. That is ppm's job (`ppm validate installed`, anfs-f1sx) | Often | Real (anfs-ycgo, anfs-fzo46, anfs-b619). On a live install, sweep reports everything, as it should |
 | A rescue harness (mise's claude binary, a dead-man timer) | Restarts an agent session from outside anfs | It was for `--host`, which was dropped | — | Speculative now, and harness-specific. Dropped |
 
 ### 2. Constraints for the package
@@ -84,7 +84,7 @@ searched the store for work done by hand, with the items it found cited below. N
 - Plain bash. It must run under macOS's `/bin/bash` 3.2 and Linux bash, with no core
   library and no yq. jq is optional, used only where sweep uses it now. Each command has its own
   small help (sweep's usage block is the model). It accepts the flags `anfs` passes on (`-d`,
-  `--trace`, `--json`) and ignores the ones it does not use. `anfs tool check` holds tools to
+  `--trace`, `--json`) and ignores the ones it does not use. `anfs tool validate` holds tools to
   core's CLI standards, so it needs to know a standalone command is exempt (a mark in
   package.yml).
 - A package like any other. It has a package.yml and links into `~/.local/bin` (and a

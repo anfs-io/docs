@@ -1,7 +1,7 @@
 ---
 type: item
 id: anfs-kepb
-title: "anfs tool check over today's tools"
+title: "anfs tool validate over today's tools"
 kind: idea
 state: draft
 unit: cli
@@ -9,9 +9,9 @@ tags: [toolkit]
 created: 2026-12-14
 ---
 
-# anfs tool check over today's tools
+# anfs tool validate over today's tools
 
-**anfs tool check over today's tools** (2026-12-14, cli/07 step 5 and 4b; `anfs tool check` on
+**anfs tool validate over today's tools** (2026-12-14, cli/07 step 5 and 4b; `anfs tool check` on
 every package with a bin in core, stack and anfs-dev; fixed there: the `-h` global-flags line,
 `config list`'s flexible column, core/anfs's description, core's settings via the Internal
 heading). What is left, by rule:

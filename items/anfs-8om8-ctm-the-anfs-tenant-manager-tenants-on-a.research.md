@@ -307,7 +307,7 @@ The lab is node2: pve1-3 as `rws-lab` (pve-9 from anfs-6do3), `mgmt` 10.40.0.0/2
 stage 1). It becomes a cim site in [anfs-xd44](anfs-xd44-cim-on-node2-s-lab-the-lab-as-a-cim-site.md).
 
 1. **Unit**: bats with stand-ins for tofu and curl (cim's pattern, `tests/linux/` bench), the
-   quota arithmetic, resolution, `anfs tool check`; `tofu test` per kind with a mock provider.
+   quota arithmetic, resolution, `anfs tool validate`; `tofu test` per kind with a mock provider.
 2. **Lab, per slice, from a `pmm snapshot`**:
    1. cim makes `ctm@pve`, the zone and the templates pool.
    2. `ctm tenant new lgat` and `ctm tenant new acme`.

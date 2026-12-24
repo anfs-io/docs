@@ -13,5 +13,5 @@ generated: {by: claude-code, at: "2026-12-22T16:24:21+08:00"}
 
 Found designing blueprints (anfs-mnbg, 2026-12-22): a package's `categories:` are free text ("a new
 category needs no directory"), so a typo silently makes a category. As blueprints' will be: the
-categories a source uses are declared once, and `ppm` (and `anfs tool check`, the install) refuses
+categories a source uses are declared once, and `ppm` (and `anfs tool validate`, the install) refuses
 one not on the list, with "did you mean ...".

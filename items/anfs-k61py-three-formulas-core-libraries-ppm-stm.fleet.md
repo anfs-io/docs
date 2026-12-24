@@ -192,7 +192,7 @@ GitHub:
 - show, path, node list, node show: their text and `--json`; an unknown node is an error with
   `next: fleet node list`; every read before a join says "not joined" with `next: fleet join`.
 - bad ids and owners refused (64); `--origin` a missing directory refused.
-- `anfs tool check fleet` passes.
+- `anfs tool validate fleet` passes.
 
 ## Questions for the person
 

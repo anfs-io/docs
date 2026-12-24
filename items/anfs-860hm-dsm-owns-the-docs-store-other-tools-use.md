@@ -1,7 +1,7 @@
 ---
 type: item
 id: anfs-860hm
-title: "dsm owns the docs store: other tools use its commands, never its files; anfs tool check holds it"
+title: "dsm owns the docs store: other tools use its commands, never its files; anfs tool validate holds it"
 kind: plan
 state: draft
 unit: dsm
@@ -9,7 +9,7 @@ created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T04:31:09+08:00"}
 ---
 
-# dsm owns the docs store: other tools use its commands, never its files; anfs tool check holds it
+# dsm owns the docs store: other tools use its commands, never its files; anfs tool validate holds it
 
 The person's principle (2026-12-24): one tool keeps each kind of thing, and every other tool goes
 through its commands, its library's public functions or the toolkit API, never its files. For
@@ -74,7 +74,7 @@ one by one, each deleting its `.ownership-allow` lines.
 1. The check: `meta.kinds[].files` and `fields`, `meta.keeps` (files, trailers, library's public
    prefix) declared in dsm's, wsm's, ppm's, pcm's, psm's, agm's and anfsd's package.yml; the XDG
    directories and private `_functions` derived; `tests/ownership.sh` with `.ownership-allow`
-   seeded by `--print` in kernel and extensions; the `keeps` row in `anfs tool check`; the
+   seeded by `--print` in kernel and extensions; the `keeps` row in `anfs tool validate`; the
    pre-commit piece. ~400 lines.
 2. The audit's deletions first (anfs-2qwi5: the old shapes, format 1), then dsm's additions:
    `dsm new item --body - --aka --field --commit`, `dsm log`, lookup by alias, `dsm store show

@@ -50,10 +50,10 @@ Depends on: nothing. Runs as its own job beside `../items/anfs-ps91-move.md`, on
 Order (with the person, 2026-12-12): 03, 04, 05 before onboarding is looked at again
 (`units/setup.md`, plan 06).
 
-8. `07-tool-generator` (done 2026-12-14) — `anfs tool new`, `anfs tool check`, the anfs-tool skill.
+8. `07-tool-generator` (done 2026-12-14) — `anfs tool new`, `anfs tool validate`, the anfs-tool skill.
 9. `08-detail-views` (findings 2026-12-14; plan draft, not started) — `show`/`info`/one-object
    `status` through one library (`lib/anfs/detail.sh`) by `ppm show`'s rules, `--json` from the same
-   calls; the generator and `anfs tool check` hold new tools to it. Open questions in its plan.
+   calls; the generator and `anfs tool validate` hold new tools to it. Open questions in its plan.
 
 ## Decided (the person, 2026-12-14)
 
@@ -68,7 +68,7 @@ Order (with the person, 2026-12-12): 03, 04, 05 before onboarding is looked at a
   writes a conforming package (package.yml that parses, the tool on cli.sh/table.sh, config and
   `<tool>.env`, completion, `tests/<tool>.bats` with the temp HOME, README) that installs and passes
   its tests at once; core/anfs's own tests generate one and run it, so the template cannot
-  go stale. `anfs tool check <pkg>` tests the mechanical MUSTs. The skill
+  go stale. `anfs tool validate <pkg>` tests the mechanical MUSTs. The skill
   (`core/skills/anfs-tool`, RFC 2119 levels: MUST, SHOULD, MAY, MUST NOT) is: generate, check,
   and the rules that need judgment; the anfs-dev space asks for it. Being core's, anyone writing a
   tool in their own source (a user source, lgat) has it.
@@ -100,15 +100,15 @@ Order now: records (resources/05) lands; `03-help-and-color` (ppm first); `06-ux
 - [anfs-zpbb](../items/anfs-zpbb-anfs-src-update-a-git-failure-doesn-t.md) bug, ready: anfs src update: a git failure doesn't name its source
 - [anfs-x5mg](../items/anfs-x5mg-anfs-work-new-takes-the-shared-anfs-lock.md) bug, ready: anfs work new takes the shared anfs_lock, not its own
 - [anfs-o1xj](../items/anfs-o1xj-the-tools-command-lines-alike-psm-groups.md) task, draft: The tools' command lines alike (psm groups, `wsm repo`, one list shape)
-- [anfs-05xr](../items/anfs-05xr-anfs-tool-check-s-detail-json-and-detail.md) idea, draft: anfs tool check's detail-json and detail-text always skip
+- [anfs-05xr](../items/anfs-05xr-anfs-tool-check-s-detail-json-and-detail.md) idea, draft: anfs tool validate's detail-json and detail-text always skip
 - [anfs-a173](../items/anfs-a173-stack-ventoy-bats-3-and-4-fail-on-main.md) idea, draft: stack ventoy.bats 3 and 4 fail on main
-- [anfs-kepb](../items/anfs-kepb-anfs-tool-check-over-today-s-tools.md) idea, draft: anfs tool check over today's tools
+- [anfs-kepb](../items/anfs-kepb-anfs-tool-check-over-today-s-tools.md) idea, draft: anfs tool validate over today's tools
 - [anfs-o6te](../items/anfs-o6te-help-rows-one-column-too-wide.md) idea, draft: Help rows one column too wide
 - [anfs-nbk1](../items/anfs-nbk1-actions-that-print-their-own-lines-under.md) idea, draft: Actions that print their own lines under --json
 - [anfs-wkrn](../items/anfs-wkrn-anfs-ui-s-rpc-spec-not-run-for-cli-09.md) idea, draft: anfs-ui's rpc_spec not run for cli/09
 - [anfs-eo6s](../items/anfs-eo6s-catalog-vocabulary-f-the-ui-s-catalog.md) plan, draft: Catalog vocabulary (f): the catalog as a surface: a Catalog page and anfs catalog ls|search
 - [anfs-djhbn](../items/anfs-djhbn-anfs-log-s-start-line-records-a-secret.md) bug, draft: anfs.log's start line records a secret given as an option
-- [anfs-uu8aj](../items/anfs-uu8aj-tsm-fails-anfs-tool-check-four.md) task, draft: tsm fails anfs tool check: four undocumented settings, serve list wider than 80
+- [anfs-uu8aj](../items/anfs-uu8aj-tsm-fails-anfs-tool-check-four.md) task, draft: tsm fails anfs tool validate: four undocumented settings, serve list wider than 80
 - [anfs-gizn](../items/anfs-gizn-one-shape.md) plan, done: One shape: the same groups, and every list alike
 - [anfs-y84e](../items/anfs-y84e-ppm-status.md) plan, done: Log — cli/02-ppm-status
 - [anfs-ys52](../items/anfs-ys52-help-and-color.md) plan, done: Help, colour and output

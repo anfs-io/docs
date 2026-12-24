@@ -37,7 +37,7 @@ and move the declaration, rather than allowing it.
 
 Asked (answered below):
 
-1. `distro/lib/anfs/tool.sh` (`anfs tool check`, 12 lines): it lints the manifest of the package it
+1. `distro/lib/anfs/tool.sh` (`anfs tool validate`, 12 lines): it lints the manifest of the package it
    is pointed at, in a checkout, before ppm has installed it: version, a quoted description under
    80, `meta.anfs.min`, `meta.kinds`, `onboard:` questions, `meta.scripts`, and the sibling
    packages' titles. No ppm record is read. Recommended: core's to keep, as the item foresaw, the

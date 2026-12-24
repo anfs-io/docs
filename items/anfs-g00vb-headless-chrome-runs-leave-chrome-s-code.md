@@ -20,7 +20,7 @@ tests) are the likely source: each launch, killed rather than quit, leaves a cop
 The person clears it by hand (Chrome quit, the folder's contents removed).
 
 Fix: our headless runs use chrome-headless-shell (or Chromium), which does not make the clone;
-or quit Chrome cleanly; and a check (anfs tool check, or a doctor) that warns when the folder
+or quit Chrome cleanly; and a check (anfs tool validate, or a doctor) that warns when the folder
 grows. Find every place that launches Chrome headless (skills, ui tests, axi, agents' scripts).
 
 Screenshots and the binary to use (chrome-headless-shell or Chrome for Testing, which make no clone; chrome-devtools-axi), and every place we launch headless Chrome: [anfs-pi1lb](anfs-pi1lb-screenshots-firstmate-s-chrome-devtools.md).

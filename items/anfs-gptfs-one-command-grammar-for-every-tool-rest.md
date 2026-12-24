@@ -172,7 +172,7 @@ Today (the research, section 7): of the 59 actions with `-n`, 7 plans are tables
 the helpers, 41 free text; their `--json` is 5 table arrays, 6 hand-built objects, 30 JSON Lines
 (9 of them with rows) and 18 broken (text on stdout); 9 real runs print the plan's rows. The two
 rules disagree (the anfs-tool skill: silent on success, as mv; AGENTS.md's Messages: an item per
-thing and a summary), and `anfs tool check` runs `-n --json` without arguments, so every broken
+thing and a summary), and `anfs tool validate` runs `-n --json` without arguments, so every broken
 one passes (tool.sh:874-876).
 
 The proposal (Q11 to Q17), the validate family's shape (anfs-g2buy: THING RULE STATUS DETAIL)

@@ -43,7 +43,7 @@ shell-start snippet change the machine without declaring it or undoing it.
 3. `anfs bug new`: print only the id (and url) on stdout and the sentence and duplicates on
    stderr. Agents and the anfs-bug-report skill parse it.
 4. The mixed-stdout rule: a read command's messages go through `anfs_note`. Fix the eight, and
-   have `anfs tool check` flag `anfs_info`/`anfs_summary`/bare `echo` in a read-grant command.
+   have `anfs tool validate` flag `anfs_info`/`anfs_summary`/bare `echo` in a read-grant command.
    Should the rule go into the anfs-tool standard?
 5. `firstmate up`'s write to `~/.claude.json`: move it into install.sh with a post_remove undo,
    shown in the plan.

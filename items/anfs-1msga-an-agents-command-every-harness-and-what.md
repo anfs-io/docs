@@ -117,7 +117,7 @@ extensions ~/work/agm-extensions (7ee1624, 5), runtime ~/work/agm-runtime (17d34
 - space.yml `agents:` takes `agent:`, `run:`, `session:` (wsm's schema, anfsd's parser).
 - `extensions/agents/coordinator` (claude, run always, interactive, budget 5).
 
-**Phase 2, the CLI** (kernel `packages/agm`, `anfs tool check agm` passing)
+**Phase 2, the CLI** (kernel `packages/agm`, `anfs tool validate agm` passing)
 - `agm ls|show`, `harness ls|show`, `host ls`, `sync [-n]`, `check`, `up|down|status [space]`,
   `attach <space>/<role>`, `__exec` (anfsd's), and anfs agent's commands: `run ls|show|logs|stop`,
   `rules`, `match`, `unhandled`, `redispatch`, `pause`, `resume`, `paused`. `anfs-agent` removed;

@@ -34,7 +34,7 @@ and the packages' READMEs against what changed since the last release.
 ## Where the rules live: one truth, three readers
 
 - **Checks in the tools**, for every commit: whatever can be checked is (the layering ratchet,
-  lint, `anfs tool check`, schema validation, FORMAT versions). A rule that can be a check
+  lint, `anfs tool validate`, schema validation, FORMAT versions). A rule that can be a check
   becomes one.
 - **AGENTS.md**, for the agent working in that repo now: a few imperative lines and a pointer per
   rule, no rationale (it is in every session's context).

@@ -434,7 +434,7 @@ One line per command. Options are on each command's `--help`.
 | Command | Purpose |
 | --- | --- |
 | `anfs tool new <name>` | A new tool to the standard |
-| `anfs tool check <package>...` | Tools against the standard's mechanical rules |
+| `anfs tool validate [tool] <package>...` | Tools against the standard's mechanical rules |
 | `anfs callback list [tool]` | Who listens to which tool's callbacks |
 | `anfs hook status\|install\|uninstall [repo...]` | Repos wired to core's git hook runner (`core.hooksPath`) |
 

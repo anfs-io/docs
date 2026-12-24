@@ -25,7 +25,7 @@ Proposed (Claude):
 - Agents: `-y` upgrades; the policy (anfs-m1y4f) may hold an anfs upgrade for the person.
 
 Also found: pim declared `min: 0.51.0` while the anfs giving its kinds is 0.51.0-dev.7 (a dev
-version sorts before its release); fixed in extensions 993631f. `anfs tool check` could warn when
+version sorts before its release); fixed in extensions 993631f. `anfs tool validate` could warn when
 a package's min is above the anfs it is developed against.
 
 ## Built (Claude, 2026-12-22, kernel branch flywa)
@@ -44,7 +44,7 @@ installer.sh's `_install_check_anfs_min`:
   the original arguments; `PPM_ANFS_UPGRADED` marks that run, which stops instead of upgrading again.
 - The hint follows the install: never brew's on a checkout.
 - The seam: `ppm_anfs_upgrade_allowed`, allowing everything today; anfs-m1y4f plugs in there.
-- `anfs tool check` has an `anfs.min` row: warn when the min is above the anfs the package is
+- `anfs tool validate` has an `anfs.min` row: warn when the min is above the anfs the package is
   developed against (the package's own source's release.yml when it is core, else core's).
 
 ## Decisions on the questions

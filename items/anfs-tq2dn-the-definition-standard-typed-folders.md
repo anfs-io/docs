@@ -91,7 +91,7 @@ part from the start, through definition.sh.
 2. `anfs_def_rec_put` writes the entry whole from the call (a key not given is dropped,
    `installed_at` kept), as psm's did. Kept.
 3. definition.sh is for flat types; spaces' nested names stay resolve.sh's. Kept until a second nested type exists.
-4. `anfs tool check` counts `anfs_def_claim`, `anfs_def_rec_put` and `_unclaim` as recording who
+4. `anfs tool validate` counts `anfs_def_claim`, `anfs_def_rec_put` and `_unclaim` as recording who
    asked, and does not count definition.sh itself as core/anfs's own recording. Kept.
 5. Parse and list now restore the caller's `ANFS_SRC_ACTIVE` with its other `ANFS_SRC_*` (the
    skills versions did not). Kept.
@@ -103,7 +103,7 @@ record calls it; rsm's and vrm's lists follow rule 1 (REPORT, RELEASE). Done in 
 **Decided:** (the person, 2026-12-21) one shared vocabulary for every list's columns, in one file
 of configuration the check reads; no exempt lists. Done in core 2515f50 and stack ad6c541: the
 file is core/anfs's `~/.config/anfs/columns.yml` (`kinds:`, `rows:`, `columns:`); tool.sh's
-`anfs_tool_columns` is the check, run by registry.bats over core and by `anfs tool check` (a new
+`anfs_tool_columns` is the check, run by registry.bats over core and by `anfs tool validate` (a new
 `columns` row) over any package, stack's included; core AGENTS.md "Lists and --json" says the
 rule. Headers renamed, keys kept, no aliases:
 
