@@ -5,7 +5,6 @@ title: "anfsd's and nats's state read around them: agm, wsm, anfs bug, anfs-bus,
 kind: plan
 state: draft
 unit: agents
-needs: person
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T05:03:35+08:00"}
 ---
@@ -96,3 +95,5 @@ When this is done:
   on main (an `mcp` directory left among a session's files). `anfs tool check` anfsd, nats, core,
   claude: no new fail (anfsd's 6 as on main). `tests/ownership.sh` 0 on both checkouts. Merged
   `--ff-only`; nothing to reinstall.
+
+**Decided:** (the person, 2026-12-25) question 1 as recommended: the anfsd package ships a library of operations (`anfsd_pause`, `anfsd_resume`, `anfsd_agent_wish`, `anfsd_runs`, `anfsd_run_read`, ...) that agm sources instead of anfsd's paths; later the same as anfsd's Go commands.
