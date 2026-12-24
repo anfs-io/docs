@@ -411,6 +411,36 @@ Asked (answered below): the questions below, each worded so "yes" takes the reco
 
 ### 2026-12-24
 
+- Q18 b timing, before and after paging: lists are kept reads, paging saves little; the console's uncached shows (dsm show 0.9-2.8 s) are the cost
+  Timing (kernel packages/ui/tests/timing.sh, N=20 after 2 warm-up, sequential, ms p50/p95/max; load 4-7).
+  Before: the live ui (9292) and anfs-console (3960), 17:00. After: a trial ui on 9393 with the paging
+  merges (kernel c988147b) and the console on testbed main with pagy, 17:33.
+
+  | endpoint | ui before | ui after | console before | console after |
+  |---|---|---|---|---|
+  | home | 18/48/64 | 19/44/44 | 21/29/29 | 15/16/22 |
+  | items | 44/82/83 | 42/49/76 | 31/43/57 | 33/49/49 |
+  | items?state=ready | 39/45/75 | 39/69/70 | 34/40/42 | 34/36/37 |
+  | item | 28/32/33 | 28/33/239 | 1313/2227/3273 | 1274/2162/2379 |
+  | questions | 5/13/16 | 5/7/8 | 19/22/25 | 15/18/18 |
+  | documents | 14/18/23 | 6/7/8 | 24/35/45 | 23/25/26 |
+  | document | 12/21/27 | 12/22/22 | 2700/4284/5297 | 2805/4447/4727 |
+  | reports | 5/5/6 | 5/5/5 | 15/17/20 | 16/19/20 |
+
+  What the time goes to (each request's traceparent, continued by both apps; the console's Rails log by
+  trace id; Tempo has no host port and Grafana needs a login, so the spans themselves were not read):
+  - Warm, both apps answer lists in 5-45 ms: they serve kept reads (the ui's 15 s stale-while-revalidate
+    read, the console's 20 s ReadCache). A list never waits on dsm when warm, so paging changes little:
+    the rendered page is smaller (ui documents 14 -> 6 ms), the read is the same.
+  - dsm list costs ~400 ms whole or paged (--limit 50 --offset 50: 393 ms): process start and the
+    index's freshness check, not rows. Paging in dsm saves nothing per request at 900 items.
+  - The console's slow pages are uncached shows: item 1.3 s p50 = dsm show (873 ms from the CLI) plus
+    the layout's rail reads (Views 0.5-1.7 s); document 2.8 s p50 = dsm show of a document (2.8 s from
+    the CLI: dsm doc is 2.9 s too). The ui's item and document are warm reads (12-28 ms).
+  - Cold first hits: ui home 19 s, items 2.2 s, docs 3-4.7 s; console home 2.6 s, document 7.6 s.
+  Next by cost: dsm show of a document (2.8 s) and dsm doc (2.9 s); the console keeping its shows.
+  Trace ids of the slowest requests: kept in the run's output (before 0f4340ea... item, 1c7b045d...
+  document; after d6ee115d... item, 3bc7c121... document).
 - state: draft → ready (claude-code)
 
 Added 2026-12-25 (the person: to settle with this item's questions): agm's commands that do not fit the grammar: (1) two sends: `agm send` to a session and `agm message send` to a space's coordinator (decided: `agm session send`); (2) noun-less dispatch verbs `pause`, `resume`, `paused` (proposed `agm dispatch pause|resume|show`); (3) `unhandled`, `rules`, `redispatch`, `match` without a shared noun (proposed `agm dispatch rules ls`, `agm dispatch match`, `agm run new <event>` for redispatch, unhandled folded into `message ls` as a kind); (4) `work cd|env|path`, three reads of one job. Also on the list: `anfs service ls|show|restart` (every package's services, systemctl-like: anfs-wro23 Q12).
