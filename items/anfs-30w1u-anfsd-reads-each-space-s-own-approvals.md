@@ -55,3 +55,17 @@ Asked (answered below):
   its own steps (approvals is then no policy there).
 
 **Decided:** (the person, 2026-12-25) as recommended: a tightening, inherited or not, is accepted without asking; only a loosening asks at a terminal.
+
+2026-12-24 (Claude): the decision built and merged (fast-forward), not pushed: runtime `706670b`,
+kernel `87e00063` (AGENTS.md).
+- internal/space: `Approvals.Tightens` (no step `auto` that the policy in force has `person`).
+  internal/land's comparePolicy: a tightening (the space's own, inherited through `wsm policy ls`,
+  or an invalid approvals: read as all person) is in force at once, `by: anfsd (a tightening: no
+  consent needed)`, logged, a pending request superseded; a loosening, or a change that loosens
+  any step, is requested as before (terminal). README and AGENTS.md say it.
+- Tests: `go test ./internal/land/... ./internal/space/... ./internal/supervise/ ./cmd/anfsd/`
+  ok (TestPolicy's invalid case now in force without asking; new TestPolicyTightening: own,
+  inherited, a loosening then a tightening superseding it, mixed; TestTightens). The runtime's
+  layering hits are main's 7, none in these files.
+- Live: rebuild anfsd from runtime main into `~/.local/share/anfsd/dev/anfsd`, then `anfs bus
+  restart anfsd` (the person's); not done here.
