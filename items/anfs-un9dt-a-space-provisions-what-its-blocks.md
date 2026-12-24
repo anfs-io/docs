@@ -3,7 +3,7 @@ type: item
 id: anfs-un9dt
 title: "A space provisions what its blocks declare: owners apply and remove, record who asked, prune orphans"
 kind: plan
-state: draft
+state: ready
 unit: wsm-spaces
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T12:43:30+08:00"}
@@ -30,3 +30,9 @@ Asked (answered below):
 1. The words: "provision" and "deprovision" become glossary terms (the developers' and the consumers': what a space's blocks do on install and remove), or we say "install" and "remove" a space and need no new word? Recommended: no new word; install and remove a space, since the commands are wsm's install and remove and "provision" would be a second word for the same act (to settle in the glossary grilling, anfs-wro23).
 
 **Decided:** (the person, 2026-12-25, anfs-wro23 Q27) no new word: install and remove a space; its blocks' packages apply and remove their parts.
+
+## Log
+
+### 2026-12-24
+
+- state: draft → ready (claude-code)
