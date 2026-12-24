@@ -49,3 +49,5 @@ Asked (answered below):
   approval.given/done/failed as today), the summary from those. anfs-bus's inbox row counts
   through the same library (anfsd's own package: fine).
 - state: draft → ready (claude-code)
+
+The REST grammar was decided 2026-12-25 (its names are all this item needs, Q4), so `after: anfs-gptfs` is dropped.
