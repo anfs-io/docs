@@ -290,3 +290,5 @@ the ones it needs, and the toolkit API's `watch` stays until then.
 - The harnesses: `claude --help`, `opencode run --help` (and its binary's strings for
   `OPENCODE_CONFIG_CONTENT`, `external_directory`), `pi --help`, the strings of `agy` 1.3.3
   (`--add-dir`, `--sandbox`, `--print-timeout`, headless denials), on this Mac.
+
+Closed done by the coordinator (2026-12-24, triage of the ready items): NATS, shipper, dispatch, supervision (index): Index of 02a–02d, all built (runtime anfsd, nats); retired words (daemon, roles).
