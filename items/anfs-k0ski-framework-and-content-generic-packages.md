@@ -70,6 +70,10 @@ layered-package conflict found during anfs-k61py).
 
 ## Log
 
+### 2026-12-24
+
+- Bug found and fixed (kernel@16ada1d5): ppm install --reinstall -c ran the remove half's hooks (pre_remove, remove_<os>, post_remove); the switch-over's reinstall deleted the person's oh-my-zsh and oh-my-bash clones through their post_remove. -c now runs no hook in either half, and -n -c plans no hook line; packages/ppm/tests/config-only.bats covers it.
+
 ### 2026-12-23
 
 - state: draft → ready (claude-code)
