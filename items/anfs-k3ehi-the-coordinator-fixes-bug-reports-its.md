@@ -3,9 +3,10 @@ type: item
 id: anfs-k3ehi
 title: "The coordinator fixes bug reports: its tools, its instructions, the bug-fix skill's brief"
 kind: task
-state: draft
+state: done
 unit: agents
 created: 2026-12-24
+closed: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T02:36:24+08:00"}
 ---
 
@@ -88,6 +89,10 @@ Not woken: `wsm event ls --type report.created` in the space (none: the report w
 
 ## Log
 
+### 2026-12-24
+
+- state: draft → done (claude-code)
+
 - Built (claude-code, 2026-12-24), merged to main, not pushed: extensions 952287a (the skill
   `skills/bug-fix/SKILL.md`, two parts: the coordinator's steps and the subagent's brief from
   `prompts/report-created.md`; anfs/coordinator: Agent, Edit, Write, `agm work`, git add and
@@ -112,3 +117,5 @@ Not woken: `wsm event ls --type report.created` in the space (none: the report w
 skipped: `anfs bug` is being retired into `agm message` (anfs-iwpr3, anfs-tu6kr), and the bug-fix
 skill is proven when a report arrives as a message instead. The runbook above is kept for that
 proof, its first step rewritten then.
+
+**Decided:** (the person, 2026-12-25) closed: the skill and brief are in place, the proof skipped (decided earlier); agm message (anfs-iwpr3) starts now.

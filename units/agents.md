@@ -101,7 +101,6 @@ and 04. 01 only writes the log and reads it, in the format 02 ships as is.
 - [anfs-hau7f](../items/anfs-hau7f-the-shipper-drains-a-backlog-at-one.md) bug, draft: The shipper drains a backlog at one scope's rate: batches taken fairly across scopes
 - [anfs-ip65w](../items/anfs-ip65w-anfsd-in-production-what-limits-it-scale.md) task, draft: anfsd in production: what limits it (scale, security, operations) and the items to make it ready
 - [anfs-iwpr3](../items/anfs-iwpr3-the-inbox-and-approvals-in-agm-requests.md) plan, draft: The inbox and approvals in agm: requests by the tools, performed by the CLI that answers
-- [anfs-k3ehi](../items/anfs-k3ehi-the-coordinator-fixes-bug-reports-its.md) task, draft: The coordinator fixes bug reports: its tools, its instructions, the bug-fix skill's brief
 - [anfs-l0jgc](../items/anfs-l0jgc-anfsd-s-hard-coded-tool-calls-become.md) plan, draft: anfsd's hard-coded tool calls become declared callbacks: lander, sink, post-merge, webhook sources
 - [anfs-mxs1l](../items/anfs-mxs1l-backup-and-restore-of-a-host-s-anfs.md) plan, draft: Backup and restore of a host's anfs state: the log, anfsd's records, the bus's users; a drill
 - [anfs-n6t6q](../items/anfs-n6t6q-audit-an-off-host-append-only-copy-of.md) plan, draft: Audit: an off-host, append-only copy of each host's event log; a rewritten month file detected
@@ -134,6 +133,7 @@ and 04. 01 only writes the log and reads it, in the format 02 ships as is.
 - [anfs-9gzap](../items/anfs-9gzap-cc-remembers-its-claude-code-session-per.md) task, done: cc remembers its Claude Code session per shell: cc-resume with no argument resumes it
 - [anfs-t7toz](../items/anfs-t7toz-anfsd-s-report-sink-commits-with-chorus.md) bug, done: anfsd's report sink commits with Chorus-Item:, which dsm does not read: Dsm-Item:
 - [anfs-7ojcd](../items/anfs-7ojcd-runtime-follow-anfs-25m4x-org-name-keys.md) bug, done: runtime: follow anfs-25m4x (org/name keys, sources by label, anfs source update)
+- [anfs-k3ehi](../items/anfs-k3ehi-the-coordinator-fixes-bug-reports-its.md) task, done: The coordinator fixes bug reports: its tools, its instructions, the bug-fix skill's brief
 - [anfs-vbp1v](../items/anfs-vbp1v-people-and-roles-as-records-in-a-source.md) plan, dropped: People and roles as records in a source, so who decided and who answered is first-class
 - [anfs-m1y4f](../items/anfs-m1y4f-policy-what-agents-may-do-at-four-layers.md) plan, dropped: Policy: what agents may do, at four layers (kernel, machine, organisation, space), with tests
 <!-- /dsm:items -->
