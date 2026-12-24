@@ -39,6 +39,8 @@ the coordinator or the person its reader, NATS only carries it. `anfs inbox` goe
 
 ### 2026-12-24
 
+- No anfs bug calls left (no-bug-calls): runtime 9e047a8 (post-merge files no report, the lander closes none, already-fixed and not-a-bug go to the inbox; outcome closed and an approval's report, close and closed gone), kernel e2518c0a (anfs inbox, anfs bus status, wsm wait: no report or noted; AGENTS.md), events 5472dd5 (REGISTRY.md: report.created, report.closed and approval.requested's report gone), anfs 2c605aa (the anfs space's fix rules and prompts/report-created.md gone)
+  Left: the SDK's generated anfs.bug.* (containers/ui and fleet-ui vendor) for the regeneration; the spec's examples and the tests that use report.* as a sample type (released fixtures, generic); dsm's legacy report: field (20 items carry it); psm's record still has anfs/anfs-bug-report asked for by stack:anfs/system and stack:anfs/bus (~/.local/state/psm/skills.yml; no stack.yml lists it, re-applying the stacks clears it); the anfs space's maintainer role and post_merge: comment for wsm migrate (anfs-fz216). Other organisations' files that name it: none found.
 - `anfs bug` deleted (claude-code, 2026-12-24): `agm message send` starts from nothing
   Merged to main, not pushed: kernel ca26d4ad (lib/anfs/report.sh, report.bats and its fixture,
   skills/anfs-bug-report and the system stack's claim on it, ANFS_REPORT_TO, report.created out of
