@@ -156,3 +156,5 @@ anfs-ch4yp was, then on the Mac's installed app and the phone.
 - Open: the key pair (step 7); anfsd passes no `--link` yet, so a push opens `/` (runtime);
   fleet-ui not vendored again; a push through a real browser and push service not tried (the
   person's); the glossary's "notification" not widened.
+
+**Decided:** (the person, 2026-12-25) on the ui agent's report, yes to all: the badge counts the rail's Work number; auto-reload by the ui process's boot id; a push opens what it is about (anfsd passes the link, a runtime change, with anfs-1e99h's work); "notification" widens in the consumers' glossary to a push to the person's devices (the desktop's or a phone's); the VAPID key is the person's (tier 3, the desk list), with routes `{on: message.sent, notify: person}` and `{on: approval.requested, notify: person}`.
