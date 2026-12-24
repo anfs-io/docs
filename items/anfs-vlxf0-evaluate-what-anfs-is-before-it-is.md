@@ -661,3 +661,9 @@ ppm stays the engine, as decided. Noted with it, not decided:
 - open: whether a personal `.anfs` is public or private;
 - with no "personal" tool beside it, `anfs package` alone could later replace the ppm name (not
   proposed now).
+
+## Log
+
+### 2026-12-24
+
+- extensions@032fc1a: anfs/beads deleted, superseded by dsm (the person, 2026-12-25); it was never installed, and nothing named it but dsm's FORMAT.md comparison and the 0.51 release notes, kept as the record
