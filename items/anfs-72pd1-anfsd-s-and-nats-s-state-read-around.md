@@ -66,6 +66,20 @@ When this is done:
 
 ### 2026-12-24
 
+- wsm home move deleted (the person, 2026-12-25: the move to XDG was a one-off; spaces and jobs are XDG's, a standard; elsewhere is a link); merged, not pushed:
+  - kernel `5569f10d` (−979 lines): `wsm home move` (`--to`, `--back`, `home.moves`, implode's note),
+    agm's `__home_move`, the old places `anfs_spaces_home` and `anfs_work_home` read (`~/spaces`,
+    `~/work`: status `old`), the shell snippet's `WSM_SPACES_HOME_SHELL` mark and move wrapper, the
+    guide "Move your spaces and jobs", wsm's `anfsd:state` ownership line and `home.bats`'s layering
+    line; `home.bats` and `core/tests/work.bats` (a job now in the XDG work home) cover what is left.
+  - extensions `1f4112c` (−215): anfs/claude's `wsm.d/claude/home` (the project folders and
+    `.claude.json` keys a move renamed, anfs-dnde2's link fix) and its `home.bats`; the hook's
+    `wsm config get` fallback for a wsm without `wsm home path`.
+  - Left: `wsm home list` and `wsm home path` (the shell snippet and the claude hook read path);
+    `WSM_SPACES_HOME` and `ANFS_WORK_HOME` (read by the libraries, the hook's gate and ~55 test
+    files). Recommended: they go too (tests set XDG_DATA_HOME, the hook computes the path), a
+    follow-up. The SDK (anfs-io/sdk's schema, the ui's vendored copy) still lists `wsm.home.move`
+    until it is generated again.
 - Made by anfs-860hm step 1 (the check, kernel 0e5c9235, extensions 56bf855): its anfsd, nats and
   event log debts.
 

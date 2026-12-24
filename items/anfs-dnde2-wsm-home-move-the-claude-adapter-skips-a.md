@@ -28,6 +28,7 @@ linked project folder.
 
 ### 2026-12-24
 
+- Its move part is gone: the claude adapter's home script (e3182b9's link fix with it) went with wsm home move, extensions 1f4112c (anfs-72pd1).
 - state: draft → done (claude-code): merged in extensions e3182b9
 
 - Fixed (claude-code, 2026-12-24), merged to extensions main (ff), not pushed: extensions e3182b9.
