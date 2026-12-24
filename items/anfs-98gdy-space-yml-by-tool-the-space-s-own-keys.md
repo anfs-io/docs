@@ -124,3 +124,5 @@ Asked (answered below):
     so? Recommended: yes.
 
 **Decided:** (the person, 2026-12-25) all eleven as recommended. Q1 supersedes anfs-pvkbg's decision of 2026-12-20 (keys by resource): blocks keyed by package. Q5 moves `mcp` from wsm's keys to agm's block. Q8 names the coordinator's harness `agm.agents.coordinator.harness` (the machine's setting becomes agm's) and answers anfs-xakrh's Q2 and Q3: no `observe:` term, one `telemetry:` block, the telemetry package's, wiring GlitchTip too. The migration is `wsm migrate`, run by the person per source, with `-n` showing each file's diff.
+
+**Decided:** (the person, 2026-12-25) Claude runs `wsm migrate` on every space.yml when the format lands (the person delegates it; `-n` first, each diff shown in the report).

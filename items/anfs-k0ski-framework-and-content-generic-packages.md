@@ -138,3 +138,5 @@ person's (content, as built); content packages share the framework's name (prior
 `ppm install tmux` installs anfs/tmux and rjayroach/tmux). zsh, bash and cli are marked `common`
 (a layer mark: they stay in anfs-io/stack). Still open: the index file approach for git and
 ghostty.
+
+**Decided:** (the person, 2026-12-25) the split stands, but the content does not go to a personal repository the person maintains: it is published in anfs itself as a reference, the person's own working config that also shows others what can be customised and how, to start from and change. Only what is specific to the person's infrastructure stays out of it (host names, internal addresses and hosts in ssh, the tailnet, anything internal), in a small private repository of the person's that overrides the reference. Personal but harmless values are fine in public (git's user email). Secret stores: the reference names no vault paths or item references of the person's; it gets a placeholder example, and the real one stays in the private override (rjayroach's fnox secrets file is never read by an agent). Ready for an agent.
