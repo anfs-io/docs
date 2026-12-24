@@ -102,7 +102,9 @@ are the tool's own words (`skills`, `agents` where a kind is one; `stores`, `hoo
    `sections`, not the file (anfs-860hm Q5, decided: commands only)? Recommended: yes.
 8. Q8: The keys waiting land once, in their blocks: `dsm.notices` (anfs-860hm Q6 decided the
    section; this sets only where), the coordinator's harness as `agm.agents.coordinator.harness`
-   (wsm ls's HARNESS column stays the lease holder's, what runs), anfsd's rules as `anfsd.rules`
+   (anfs-6g8un decided it is named or inherited, the machine's setting under the root's, and left
+   its key's name to this review: a yes names it, and the machine's setting becomes agm's; wsm
+   ls's HARNESS column stays the lease holder's, what runs), anfsd's rules as `anfsd.rules`
    (`dispatch:` and `notify:` refused), and anfs-xakrh's `observe:` as one `telemetry:` block,
    the telemetry package's, wiring GlitchTip too (its container has no package)? Recommended:
    yes. A yes answers anfs-xakrh Q2 (no new term) and Q3 (one owner) this way; that item is

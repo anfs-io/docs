@@ -285,8 +285,12 @@ has (id 10 of 13, repositories 13 of 13), which a person looks for first.
   GlitchTip is a container only (extensions `containers/glitchtip`), telemetry a package
   (`packages/telemetry`), so in (c) it is one `telemetry:` block (`errors:` through GlitchTip,
   `alerts:` through Grafana, each naming its service), with no new term.
-- The coordinator's harness: `agm.agents.coordinator.harness`. wsm ls's HARNESS column stays the
-  coordinator lease holder's kind (what runs); the wanted value is read from agm's block.
+- The coordinator's harness: `agm.agents.coordinator.harness`. anfs-6g8un (decided 2026-12-25):
+  a space names its coordinator harness or inherits its parent's, a root that names none the
+  machine's setting, none anywhere no coordinator; `wsm validate space` fails one not installed
+  or unable to coordinate; the key's and the setting's names were left to this review. In (c) the
+  machine's setting is agm's too. wsm ls's HARNESS column stays the coordinator lease holder's
+  kind (what runs); the wanted value is read from agm's block.
 - anfsd's rules: `anfsd.rules`; `dispatch:` (old) and `notify:` (not read: a notification is a
   rule) are refused. Both rules are off (anfs-3x19l), and `post_merge` too: the block may shrink
   to `approvals` and `access` as anfs-3x19l's steps land.
