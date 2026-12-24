@@ -8,7 +8,6 @@ unit: report
 after: [anfs-k3ehi]
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T02:37:09+08:00"}
-needs: person
 ---
 
 # report.created carries its item, and a report filed in no space reaches the owning space
@@ -23,7 +22,7 @@ package): only what the coordinator needs until that lands is done here.
 
 Why: the coordinator is woken by the report and needs its item to work on it.
 
-**Needs the person:** this Mac's `ANFS_REPORT_TO` is `~/.local/state/anfs/reports/reports.md`, in no
+Asked (answered below): this Mac's `ANFS_REPORT_TO` is `~/.local/state/anfs/reports/reports.md`, in no
 space, so a report filed here wakes no coordinator and is no item. The decided stopgap
 (anfs-3x19l's recommendation 10) is the machine's value pointing at the anfs docs store until
 messages (anfs-tu6kr) route reports by package. Recommended, once, at your terminal:
@@ -46,3 +45,5 @@ store's items.
   bug-fix skill already reads `item` (step 1). The routing half is the question above. Tests:
   `packages/core/tests/report.bats` 53/53 (the item named by the event with anfsd down and up,
   none on a leaf); events `tools/check --no-schema` ok (check-jsonschema is not installed here).
+
+**Decided:** (the person, 2026-12-25) not applied: `ANFS_REPORT_TO` stays unset (the person skipped the proof through `anfs bug`, anfs-k3ehi), and a report makes no item until `agm message` lands (anfs-860hm Q4).
