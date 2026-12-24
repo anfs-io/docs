@@ -25,3 +25,5 @@ Found on node2 (2026-12-18): after telemetry 0.5.0 (stack 3813e0f: a new Grafana
   role (pcm_definition_name, pcm_definition_dir, then tasks_from: record after its up). A site
   with no record yet plans one pcm up. Tests: pcm-telemetry, 5/5. (claude-code)
 - node2 proves it: `cim service plan telemetry` shows the pcm up; apply; plan again = no changes.
+
+Closed done by the coordinator (2026-12-24, triage of the ready items): a new version plans no change: Done: extensions 80f8638, d14dbf8 (cim 0.11.0), proven on node2.
