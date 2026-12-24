@@ -7,7 +7,6 @@ state: ready
 unit: wsm-spaces
 after: [anfs-46eb9]
 created: 2026-12-24
-needs: person
 generated: {by: claude-code, at: "2026-12-24T03:45:14+08:00"}
 ---
 
@@ -30,12 +29,13 @@ that space. A setting (it inherits; any space may change it): `wsm: {on_enter: a
 
 **Decided:** (the person, 2026-12-24) the default is `ask`.
 
-**Needs the person:** there is no `wsm run` (the Decided names it as a hook point): entering is
-`wsm enter [SPACE]`, which `wsm cd` and agm's start hook run. Recommendation: no `wsm run`; if a
-command that runs something in a space is wanted, `wsm run [SPACE] -- <cmd>` is `wsm enter`, then
-the command in the space's directory (as `agm work run`), a small item of its own. Also: an agent's
-start runs `wsm enter` inside the start hook's 15 s (anfs/claude's START_TIMEOUT), so with `auto`
-a slow clone can be cut off; recommendation: keep it (ask, the default, never clones there), and
+**Decided:** (the person, 2026-12-25) `wsm run` replaces `wsm enter`, for its larger scope:
+`wsm run [SPACE] [-- CMD...]` completes the space as `wsm.on_enter` says, then runs CMD in the
+space's directory with its environment (no CMD: the completion alone); SPACE defaults to the space
+at `.`; the exit status is CMD's. `wsm enter` goes, with no alias (nothing in production); `wsm cd`
+and agm's start hook run `wsm run`.
+
+The start hook's 15 s (anfs/claude's START_TIMEOUT) stays: `ask`, the default, never clones there;
 raise it only if a space using `auto` hits it.
 
 ## Log
@@ -69,3 +69,23 @@ raise it only if a space using `auto` hits it.
   failsafe.bats: all pass. core's cd.bats fails on main before and after (anfs-p1yzv). `anfs tool
   check packages/wsm`: no new fail; help-time unchanged (91 ms before and after, the same run).
   The events repository's `tools/check --no-schema` ok (check-jsonschema is not on this machine).
+
+### 2026-12-25
+
+- built and merged (fast-forward), not pushed (claude-code): kernel 606c1d80, extensions df90104,
+  events 7aaf914. `wsm run [-n] [SPACE] [-- CMD...]`
+  (kernel `packages/wsm`, `cmd_run`): the completion (`_space_complete`, what `wsm enter` did),
+  then CMD exec'd in the space's directory with `ANFS_SPACE` its id (the events CMD logs are the
+  space's), what the completion said on stderr, CMD's exit status; a failed completion still runs
+  CMD. No CMD: the completion alone, its output and status as before. `-n` and `--json` are the
+  completion's (64 with a CMD); a CMD with no SPACE outside every installed space: 1. `wsm enter`
+  gone (64). The help topic is `wsm help entering` (`wsm help run` shows the command: a command
+  shadows a topic of its name, as `enter`'s did). The lock is `$WSM_STATE_HOME/run/`. `wsm cd`
+  (wsm.sh) and anfs/claude's start hook run `wsm run`; README, AGENTS.md, the schema's
+  description, the events registry's text. The event stays `space.completed` (its data names no
+  command).
+- Tests: wsm `run.bats` (was enter.bats; 12: plus CMD from elsewhere with SPACE, its directory,
+  ANFS_SPACE, stderr and exit status; no SPACE from a subdirectory, outside every space, the usage
+  errors), `skills.bats`, anfs/claude `guard.bats`: all pass. core's `cd.bats` fails on main
+  before and after (anfs-p1yzv). `anfs tool check packages/wsm`: no new fail; `tests/ownership.sh`
+  0.
