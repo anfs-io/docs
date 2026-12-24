@@ -154,6 +154,7 @@ Plans: `../items/anfs-tz42-rpc.md`, `02-socket`; then anfs-ui's client (plan 04,
 - [anfs-772j](../items/anfs-772j-extract-anfs-web-the-shared-roda-base.md) plan, ready: Extract anfs-web: the shared Roda base gem and base image target in core (anfs-ui unchanged)
 - [anfs-z9ih](../items/anfs-z9ih-anfs-rpc-runs-a-declared-tool-through.md) task, ready: anfs rpc runs a declared tool through fnox exec (its meta.fnox.wrap)
 - [anfs-0iq1y](../items/anfs-0iq1y-the-gates-fast-static-checks-at-commit.md) plan, ready: The gates: fast static checks at commit, the whole at release; versions bumped at release only
+- [anfs-gptfs](../items/anfs-gptfs-one-command-grammar-for-every-tool-rest.md) plan, ready: One command grammar for every tool: REST methods, standard actions, alike in CLI, RPC, ui and bus
 - [anfs-4ojg](../items/anfs-4ojg-anfs-ui-who-may-write-from-the-tailnet.md) idea, draft: anfs-ui: who may write from the tailnet (phone read-only?)
 - [anfs-lm04](../items/anfs-lm04-ui-plugins-in-a-shipped-image-versions.md) task, draft: ui plugins in a shipped image: versions, styles, remote hosts
 - [anfs-pu32](../items/anfs-pu32-news-what-the-podcasts-say-gathered-once.md) idea, draft: News: what the podcasts say, gathered once, shown in the ui
@@ -171,7 +172,6 @@ Plans: `../items/anfs-tz42-rpc.md`, `02-socket`; then anfs-ui's client (plan 04,
 - [anfs-dwzba](../items/anfs-dwzba-a-write-through-rpc-says-who-the-ui-s.md) task, draft: A write through RPC says who: the ui's viewer in each call, and in approval.given's actor
 - [anfs-ebmdf](../items/anfs-ebmdf-commands-that-write-where-they-should.md) task, draft: Commands that write where they should print: a writes audit of kernel and extensions (2026-12-25)
 - [anfs-g2buy](../items/anfs-g2buy-a-validate-family-in-every-tool-tool.md) plan, draft: A validate family in every tool: <tool> validate <kind>|config|installed, one row shape for all
-- [anfs-gptfs](../items/anfs-gptfs-one-command-grammar-for-every-tool-rest.md) plan, draft: One command grammar for every tool: REST methods, standard actions, alike in CLI, RPC, ui and bus
 - [anfs-lgdqk](../items/anfs-lgdqk-a-developers-package-implode-keeps.md) plan, draft: A developers' package implode keeps: standalone tools for when anfs is gone or broken, sweep first
 - [anfs-qf7y4](../items/anfs-qf7y4-each-tool-keeps-its-own-sqlite-index-of.md) idea, draft: Each tool keeps its own SQLite index of its records, as dsm does, if a command gets slow
 - [anfs-ts6zw](../items/anfs-ts6zw-rebuild-the-sdk-once-the-rest-grammar.md) task, draft: Rebuild the SDK once the REST grammar and validate step 1 have landed

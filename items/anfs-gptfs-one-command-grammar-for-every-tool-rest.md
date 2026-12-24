@@ -3,7 +3,7 @@ type: item
 id: anfs-gptfs
 title: "One command grammar for every tool: REST methods, standard actions, alike in CLI, RPC, ui and bus"
 kind: plan
-state: draft
+state: ready
 unit: toolkit-api
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T10:52:28+08:00"}
@@ -408,6 +408,10 @@ Asked (answered below): the questions below, each worded so "yes" takes the reco
     `anfs_run` (cim's `$ cmd` on stderr goes); one footer, from the library? Recommended: yes.
 
 ## Log
+
+### 2026-12-24
+
+- state: draft → ready (claude-code)
 
 Added 2026-12-25 (the person: to settle with this item's questions): agm's commands that do not fit the grammar: (1) two sends: `agm send` to a session and `agm message send` to a space's coordinator (decided: `agm session send`); (2) noun-less dispatch verbs `pause`, `resume`, `paused` (proposed `agm dispatch pause|resume|show`); (3) `unhandled`, `rules`, `redispatch`, `match` without a shared noun (proposed `agm dispatch rules ls`, `agm dispatch match`, `agm run new <event>` for redispatch, unhandled folded into `message ls` as a kind); (4) `work cd|env|path`, three reads of one job. Also on the list: `anfs service ls|show|restart` (every package's services, systemctl-like: anfs-wro23 Q12).
 
