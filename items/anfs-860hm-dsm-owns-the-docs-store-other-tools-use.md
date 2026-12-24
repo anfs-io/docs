@@ -126,6 +126,23 @@ one by one, each deleting its `.ownership-allow` lines.
 
 ### 2026-12-24
 
+- Commit trailers: dsm reads the split form, the commit-msg piece refuses it, the index keeps every trailer (kernel d4ae622f)
+  One reader, kernel `packages/dsm/home/.local/lib/dsm/trailers.awk`, for the index, `dsm commits`,
+  progress without the index and the commit-msg piece: a trailer is a `Key: value` line (folded
+  lines continue) in a paragraph after the subject whose every line is one; prose never counts.
+  Counts on this store's repos (the 2026-12-23 window, +0800, `dsm commits --since @1797955200
+  --until @1798041600`): 286 of 458 commits named an item before, 447 after (the 161); all time
+  1632 of 4027 before, 2020 after; progress (code repos only) 252 items with progress before, 256
+  after, their merged commits 802 → 859, unmerged 19 → 20; index and files agree.
+  The commit-msg piece, in a repo a store counts: a `Dsm-Item:` in a paragraph above the last is
+  refused, naming the fix (one block at the end, `git commit --trailer`, the message kept); none at
+  all stays a warning. The index (schema 11) keeps every trailer (`commit_trailers`: key, value,
+  final); `dsm commits --trailer KEY[=VALUE]` (key in any case, `--json`) filters through it, the
+  messages read when there is no index (2474 commits with this session's `Claude-Session`).
+  Tests: commands, index, hooks, search pass (32); the whole dsm suite 132 (search.bats's schema 10 → 11); ownership.sh 0; tool
+  check unchanged. bench 1k median of 9, show/show.json/list (s): before 0.487/0.549/0.458 and
+  0.513/0.582/0.436, after 0.476/0.576/0.456 and 0.483/0.555/0.475 (noise). Layering: the
+  pre-commit now runs; dsm.sh's two `claude-code` examples dropped, the tests use `Agent-Session`.
 - rsm onto dsm's commands, its 8 allow lines removed
   rsm's 8 `.ownership-allow` lines removed (kernel `f1a3adac`, `e5e2676a`): rsm sources no dsm
   library and reads none of the store's files. dsm gained `new doc -n` (where it would write: path,
