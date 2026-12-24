@@ -56,3 +56,9 @@ shell-start snippet change the machine without declaring it or undoing it.
    `wsm install` says its exclude lines.
 9. The undeclared install-time writes (pmm-network, tsm, podman, surfpool's completion): a
    separate item under the changes-shown-and-reversible rule?
+
+## Log
+
+### 2026-12-24
+
+- (claude-code) Findings 1 and 2 (cim plan writes; cim's reads rewrite run directories unlocked) fixed as anfs-s8v6a and anfs-hjbae (extensions eab8af8). Finding 3 (anfs bug's stdout) skipped: anfs bug is being retired. Finding 11 (cim's reads start the site's agent; accept-new adds host keys to cim's known_hosts) stays open: only site.pub's rewrite was stopped.
