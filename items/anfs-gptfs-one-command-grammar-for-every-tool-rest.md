@@ -407,6 +407,38 @@ Asked (answered below): the questions below, each worded so "yes" takes the reco
     removal list, vrm bump's rows move to stdout; tsm's prompt to stderr); children only through
     `anfs_run` (cim's `$ cmd` on stderr goes); one footer, from the library? Recommended: yes.
 
+## The tools' jobs
+
+One job a tool, in the order above (kernel, then extensions), each in one merge with the SDK
+regenerated, the ui and fleet-ui re-vendored and fixed, their tests and the Chrome check (the
+same-merge rule). Every job does, besides its renames listed under "The renames":
+- sets `CLI_NOUN` (its first kind's noun) and declares its commands with it in full, so its
+  methods become `<tool>.<noun>.<verb>` (the ui's and partitia's calls follow);
+- declares every noun as a kind (`meta.kinds`, Q8), drops each `--alias` and `--grant read`
+  (the verbs file gives them), names a short form's command by its verb (`session new` →
+  `session create`), gives each `-n` verb `--changes` and `-n`;
+- moves its actions to the plan shape (`anfs_change` and friends; its `anfs_item` lines and
+  hand-built JSON go), its questions to `anfs_confirm` after the plan, its exit codes to Q16's;
+- renames the event types it emits (the core list above: `notice.final` → `notice.finalized`
+  in dsm, `agent.message` → `message.sent` in agm, ...);
+- ends with `anfs tool validate`'s `grammar` row ok.
+
+The jobs, with what each adds to its renames:
+- anfs: `organization add|set`, `source add|set|update`, `catalog kinds`, `log`, `bug *`, `event
+  validate` (above); the doors' tool-name aliases go (`anfs package` stays); `anfs-ui` →
+  `anfs ui` (`CLI_TOOL`, methods `anfs.ui.*`); (C) `anfs service list|show|restart`, every
+  package's services. anfs bus, anfs inbox, anfs tool: as listed.
+- ppm, psm, pcm, pmm, wsm, dsm, cxm, hrm, dvm, rsm, vrm, iso, tsm: as listed (dsm and wsm: a
+  partitia hand-back each, its calls renamed).
+- agm: as listed, and `session take` → `session claim` (claim/release in the verbs file); (A)
+  space.yml's dispatch `rules:` → `anfsd.routes`, `agm rules` → `agm dispatch route list`; (B)
+  `agm dispatch pause|resume|show`, `match` → `agm dispatch -n <event>`, `redispatch` → `agm
+  session create --event <id>`, unhandled work a message kind, `agm session send`.
+- extensions: pim, cim, ovm, vsm, opm, bitwarden, remotefs, gem-local, git-account, ssh-key,
+  ventoy, pikvm: as listed.
+- other organisations' sources (cnfs/anfs, lgat, rws, roteoh, rjayroach): their own jobs, by
+  their spaces; nothing breaks before the last core job.
+
 ## Log
 
 ### 2026-12-24
@@ -454,3 +486,38 @@ Added 2026-12-25 (the person: to settle with this item's questions): agm's comma
 The person (2026-12-25): after the SDK is rebuilt, both the anfs ui and cnfs partitia's anfs engine and its test apps are rebuilt. The ui under the same-merge rule; partitia (a cnfs repo, the person's go) checked in a copy, its changes handed back.
 
 **Decided:** (the person, 2026-12-25) Q18 (added: paging in the uis and the SDK), b: core's list library adds `--offset` and a total count beside `--after` (agents and scripts keep the cursor; the uis use the offset); the SDK has one page type (rows, total, the next cursor, the offset) with `each_page`; the anfs ui and cnfs's apps page with pagy (one gem in Roda and Rails), the ui-kit's in-memory `Anfs::Pager` replaced. Adds to anfs-2osq0, reverses none of it. The person's go on the timing comparison (the anfs ui against cnfs testbed's anfs-console, same endpoints, telemetry on both).
+
+Core's release (claude-code), merged in steps that each left main working (kernel unless named):
+- 440cf1cf, sdk a9ef070, c9ec5f8b: the SDK caught up (agm.message.*, the validate family, list
+  paging, roles retired), vendored into the ui and fleet-ui, their typed reads fixed.
+- extensions cad17e3, 04f3674c, sdk 808bf9d, 5dde63c3: `lib/anfs/verbs` (92 verbs; a tool's own
+  verbs are scope `own`, so core names no tool), a command's grant and short form from its verb,
+  an `--arg` name a word (refused at load: wsm run's `cmd`, pim's and vsm's validate args).
+- 0842760e: the implicit noun (`CLI_NOUN`; `cli_cmd "item list"` typed `dsm list`, method
+  `dsm.item.list`) and `anfs tool validate`'s `grammar` row. No tool sets `CLI_NOUN` yet, so no
+  method changed.
+- 0660e432 and the store's GLOSSARY.md: standard method, action (consumers'), verb (developers').
+- 431edfea: the plan shape, log.sh's `anfs_change`, `anfs_changes_plan`, `anfs_changes_end`,
+  `anfs_changes_from` (rows, `-q`, JSON Lines, `next:`, exit 1 on failed or refused, nesting).
+- 4476d5f7, extensions d167335, sdk 0b4370f, b183001a: the config group `config list|show|update|remove` (typed `ls`, `set`, `rm`).
+
+Each RPC change regenerated the SDK and re-vendored the ui and fleet-ui in the same step; the ui's
+tests (396 runs: only the known AppActions, AppRunningJob, HelpContents), fleet-ui's (24), the
+agm, pcm, pmm, dsm and fleet plugins', and a headless Chrome check of the pages they feed (two
+sizes, light and dark, no console errors) passed each time.
+
+Transitional, on purpose (other organisations' tools load cli.sh too): cli.sh still accepts a
+declared `--alias` and `--grant read` and the grammar row fails them; a declared `--grant read`
+on a write verb stays a read (a dispatched run could not do it otherwise). The last core job,
+after every tool's job: cli.sh refuses `--alias` and `--grant read` at load, and `CLI_NOUN`
+defaults to the package's first kind's noun. Still to write in core then: the grammar row's
+event check (an emitted type's verb in the past tense) and Q13's fixture run of each `-n`.
+
+**Needs the person:** cnfs partitia's anfs engine (`partitia/anfs`, read-only to agents) against
+the SDK of this release, checked in a scratch copy: 74 runs, 1 failure. To change, a cnfs write:
+`partitia-anfs.gemspec` `~> 0.51.0.dev` → `~> 0.52.0.dev`; `Gemfile.lock`'s anfs-sdk
+`0.51.0.dev.7` → `0.52.0.dev.1` (`bundle update anfs-sdk`); `test/.../errors_test.rb:60`'s
+`needs anfs 0\.51\.x` → `0\.52\.x`. It calls dsm.answer, ask, doc, list, new.item, question,
+show, state and wsm.list, new, show: none renamed by core; the dsm and wsm jobs rename them
+(dsm.new.item → dsm.item.create, dsm.state → dsm.item.update, ...), each a hand-back like this
+one. Rec: yes, the three changes as listed.
