@@ -3,9 +3,10 @@ type: item
 id: anfs-dre3
 title: "cim: yq prints 'default output is now auto' 4x per run; pass -oy"
 kind: task
-state: ready
+state: done
 unit: machine-images
 created: 2026-12-17
+closed: 2026-12-24
 generated: {by: claude-code, at: "2026-12-17T22:08:22+08:00"}
 ---
 
@@ -18,4 +19,5 @@ Seen on node2 (cim 0.6.0, anfs-xd44's log): newer yq warns that its default outp
 
 ### 2026-12-24
 
+- state: ready → done (claude-code)
 - Done: extensions c7ade82 (cim 0.14.7): the warning fires on yq -p with a file and no -o; the 16 such calls (cluster.sh, play.sh, telemetry.sh, tofu.sh, cmd/layered.sh) say -oy, as router's verify.sh did. Test: cim.bats "every yq call cim makes with -p names its output", Linux bench. Core's own yq calls are left to anfs-gptfs's core job.
