@@ -194,12 +194,27 @@ it itself"): a spec, `--all` and `--space` pass a source link over, and naming o
   warnings as on main).
 - **Commits**: kernel 7eaed240.
 
-**Needs the person:** `wsm repo install` with a source link (by its id, or a space's install):
-the link is the space's, but a source not cloned yet is cloned through sources.sh
-(`gitsrc_update`, `anfs source pull`'s code; a url: on the entry adds the source first,
-anfs-mtsyn). Refuse it as push does (`clone it with anfs source pull <source>`) or keep it? Rec:
-keep: it only creates a missing clone, never changes one, and `wsm install` on a new machine
-needs it.
+**Decided:** (the person, 2026-12-26) `wsm repo install` keeps cloning a source a `source:`
+entry names that is not cloned yet (through sources.sh's `gitsrc_update`, as `anfs source pull`):
+it only creates a missing clone, never changes one, and `wsm install` on a new machine needs it.
+Nothing to build.
+
+**Decided:** (the person, 2026-12-26) `wsm repo ssh` goes entirely (no alias, no message): a space's
+clones' origin is not wsm's to switch. `anfs source ssh` keeps the `ssh` verb (anfs-gptfs renames
+it, separately).
+
+## Built (2026-12-26): repo ssh gone
+
+- **wsm**: `cmd_repo_ssh` and its `cli_cmd` gone; the repositories topic and the active space's
+  comment no longer name it. `anfs_repo_ssh` (lib/anfs/repo.sh) stays: `anfs source ssh` uses it.
+- **Docs**: wsm's README (its row, the active space's list of actions), kernel AGENTS.md, the
+  space schema's `url` description, core's `verbs` (the `ssh` row names `anfs source ssh` only).
+- **Tests**: manage.bats' repo ssh test and sources.bats' check gone; repos, scope, sources, list,
+  manage 94 ok; ownership, layering, calls ok; `anfs tool validate tool packages/wsm` 0 fails; the
+  SDK's 85 runs ok (RuboCop's 2 offenses are on main too). No caller in agm, extensions or
+  cnfs/technical's partitia and testbed.
+- **Commits**: kernel 69c658d0, sdk f1bcd60 (`wsm.repo.ssh` gone from the schema and the stubs),
+  kernel b0ba2c0d (ui and fleet-ui vendor sdk f1bcd60). The live ui picks it up at its next restart.
 
 **Needs the person:** `wsm ls` marking the active space (a column or a `*`): Claude did not
 build it; the list starts at it and its stderr line names it. Rec: no mark.
@@ -209,3 +224,6 @@ build it; the list starts at it and its stderr line names it. Rec: no mark.
 - 2026-12-26 (claude-code): the person decided wsm never pushes a source; `repo push` passes source
   links over and refuses one by id, pointing to `anfs source push` (kernel 7eaed240); `repo
   install`'s cloning of a missing source handed back.
+- 2026-12-26 (claude-code): the person kept repo install's cloning of a missing source; `wsm repo
+  ssh` removed, `wsm.repo.ssh` gone from the SDK and the ui's copies (kernel 69c658d0, b0ba2c0d; sdk
+  f1bcd60).
