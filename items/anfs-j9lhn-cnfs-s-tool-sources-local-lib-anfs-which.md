@@ -23,6 +23,10 @@ docs (the anfs-tool skill) so the next tool outside anfs gets it right.
 
 ## Log
 
+### 2026-12-25
+
+- cnfs's half is on cnfs/anfs's main and origin/main (b0a3a8e); left: anfs's half, ANFS_LIB said in the anfs-tool skill
+
 ### 2026-12-23
 
 - cnfs's half fixed (claude-code), in cnfs/anfs b0a3a8e on branch `anfs-j9lhn-lib`, ff-merged into
