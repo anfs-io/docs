@@ -24,3 +24,9 @@ Build `dsm store path [store]` and `dsm store cd [store]` the way `anfs source p
   store dsm`); the binary's `cmd_store_cd` says the function is missing.
 - Completion: the store names and the spaces.
 - Tests: dsm's bats, core's cd.bats. Docs: dsm's help and README, the dsm skill's command list.
+
+## Log
+
+### 2026-12-25
+
+- Built and merged: kernel 11a0359c (dsm store path|cd, the dsm.sh wrapper, store show by a space; commands.bats, core's cd.bats pass; anfs tool validate dsm no new rows)
