@@ -372,15 +372,23 @@ prices.
    Rec: yes.
 4. Tier 3 is enforced in code before bosun becomes the default anywhere: bash commands classified,
    tier 3 an `approval.requested` that waits for your `go`, headless included. Rec: yes.
-5. A provider adapter in bosun (Anthropic first; Bedrock, Vertex, an OpenAI-compatible endpoint or
-   a local model later) and a per-turn model routing that `agm.coordinator.model` grows into. Rec:
-   yes.
+5. Per-turn model routing in bosun, which `agm.coordinator.model` grows into, over the provider
+   library's contract (Q9): Anthropic first (the API, Bedrock, Vertex, Foundry), an
+   OpenAI-compatible endpoint or a local model later. Rec: yes.
 6. Becoming the default waits on a week's measured spend and quality against Claude Code on the
    same space, and is then one line (bosun's `meta.harness.priority` above anfs/claude's), never a
    core change. Rec: yes.
-7. bosun stays Ruby, not the Claude Agent SDK, and calls models through its own thin provider
-   port with its own loop: the anthropic gem behind it for Claude (the API, Bedrock, Vertex,
-   Foundry), RubyLLM behind it for other providers and the prices, added with the first one (Q5);
-   option d of "Provider library" above. Rec: yes.
+7. bosun stays Ruby, not the Claude Agent SDK, owns its loop, and calls models only through the
+   provider library's contract (Q9); that library's adapters are the anthropic gem for Claude
+   and RubyLLM for the other providers and the prices, RubyLLM's added with Q5's first provider.
+   Rec: yes.
 8. File stage 2's gaps (6, 8, 10, 15, 17) as one task item after lilac, and superpowers 2, 3, 4, 6
    as plan items with their dependencies, once these answers are in. Rec: yes.
+9. Asked (answered below): two projects. bosun, the harness, is one, with its own APIs and
+   abilities; the provider library is another gem and package, with its own contract (a turn in;
+   blocks, usage and a stop reason out; what each model can do, Claude's own fields passed through)
+   and its adapters. bosun depends on the contract only; the contract is settled once two adapters
+   exist. Its name goes through the domain-modeling skill.
+
+**Decided:** (the person, 2026-12-25, Q9) yes: the harness and the provider library are two
+projects; Q5 and Q7 are reworded to it.
