@@ -3,10 +3,11 @@ type: item
 id: anfs-yka2u
 title: "cnfs: run wsm migrate and dsm migrate on its spaces and docs stores (dsm 0.1.0)"
 kind: task
-state: ready
+state: done
 unit: dsm
 alias: [laser]
 created: 2026-12-20
+closed: 2026-12-25
 ---
 
 # cnfs: run wsm migrate and dsm migrate on its spaces and docs stores (dsm 0.1.0)
@@ -34,3 +35,9 @@ On a host with core and stack pulled, and `ppm install core/dsm` done:
    before (it should match).
 4. From then on, commits carry `Dsm-Item: <id>`. A host still on `stack/chorus` 0.33 writes
    `Chorus-Item:`: run `dsm migrate` again once it is updated, so those commits get mapped too.
+
+## Log
+
+### 2026-12-25
+
+- state: ready → done (claude-code): done in cnfs: its spaces are marketing and technical, their space.yml by today's blocks (cnfs/anfs 09fe102, wsm migrate; e12449f); technical's docs store migrated (cnfs docs 510f9f4 dsm migrate, a870e6b 2.1, dbe232d 2.6), dsm validate clean; marketing has no docs store
