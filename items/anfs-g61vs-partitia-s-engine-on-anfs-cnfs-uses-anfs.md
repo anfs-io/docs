@@ -45,3 +45,9 @@ it needs an engine (a Partitia engine, cnfs's) that talks to anfs directly.
 3. The first verbs: spaces, people, records and reports, in that order?
 4. Events for Partitia now, or verbs only at first?
 5. Send AppWork a pointer now, or once the anfs side's first verbs exist?
+
+## Log
+
+### 2026-12-25
+
+- cnfs's follow-up, the engine itself (partitia-anfs): cnfs-w3o9 in cnfs/technical's store (moved from anfs-qprbt); this item keeps anfs's side, the contract and its questions
