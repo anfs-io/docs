@@ -190,6 +190,111 @@ context it assembles and the per-thread state, and the choice of it stays the ca
 5. The rest as their dependencies land: 5 after anfs-gptfs's core, 1 bus-direct and 12 after
    anfs-1e99h, 9 with the REGISTRY's new types, 7, 10, 11 any time.
 
+## Provider library: RubyLLM against the anthropic gem
+
+The question (2026-12-25): should bosun call models through RubyLLM (rubyllm.com, crmne/ruby_llm)
+instead of Anthropic's `anthropic` gem; the person leans to RubyLLM. Read 2026-12-25, nothing
+installed, no request sent with a key: bosun's Gemfile, `agent.rb`, `context.rb`, `session.rb`,
+`commands.rb` and its fakes; both gems' rubygems and GitHub pages; RubyLLM's docs and its Anthropic
+protocol's source; the Claude platform docs.
+
+What bosun uses of the API today (extensions `packages/bosun`, `lib/bosun`): its own loop
+(`Agent#run`: stream a reply, run the tool calls, append, repeat), streaming through
+`client.beta.messages.stream` with `accumulated_message`, three cache breakpoints (the last tool,
+the system prompt, the newest block), on-demand compaction (beta `compact-2026-09-04`, a
+`compaction` request, `stop_reason: compaction`, the signed block kept), `count_tokens` after a
+compaction, usage with cache reads and writes and `iterations`, the stop reasons `tool_use`,
+`max_tokens` and `refusal` with `stop_details`, the gem's retries and typed errors
+(`Anthropic::Errors::APIError`), and sessions saved as the API's blocks and reloaded as the gem's
+`BetaMessage` types. Prices are a hand-kept table (`Commands::PRICES`). Its tests run the real gem
+against `FakeAPI` (a WEBrick Messages API, SSE included) or use `FakeClient` in its place.
+
+| Need | anthropic gem 2.25.0 | RubyLLM 2.3.0 |
+|---|---|---|
+| Released | 2026-12-22; 8 releases since 2026-12-07, generated from the API's spec | 2026-12-23; about monthly (2.0.0 2026-09-18, 2.1.0 10-08, 2.2.0 11-10) |
+| Prompt caching (breakpoints) | any `cache_control` on any block, as the API has it | `with_caching`, `cache_until_here(ttl:)`; it places the markers |
+| Adaptive thinking, effort, display | every field the API has, the day it ships | `with_thinking(effort:, display:)`: low to high documented, xhigh and max not |
+| Thinking blocks round-tripped | blocks are the API's, unchanged | kept raw (`raw_content`, `raw_reasoning`), replayed unchanged on the same provider |
+| Preserved thinking's prefix check (append-only) | the history is ours, so it holds | system messages are all hoisted into the top-level `system`, so a mid-conversation one changes the prefix |
+| Mid-conversation system messages, per-message effort | yes | no (hoisted, as above) |
+| Compaction | on demand (`compact-2026-09-04`) and at a threshold | threshold only, `compact-2026-01-12` as a `context_management` edit, or its own summary elsewhere |
+| Usage, cache tokens | the API's object, `iterations` included | normalized: input, output, cache read and write by TTL, thinking; no `iterations` |
+| Stop reasons, refusal | the API's, `stop_details` included | mapped: `refusal` to `:content_filter`, `model_context_window_exceeded` to `:max_tokens`, `pause_turn` kept |
+| Refusal fallbacks | server-side `fallbacks`, `BetaRefusalFallbackMiddleware` | its own `with_fallbacks` (a retry on another model) |
+| Server tools (web search, fetch, code execution) | yes | yes (`with_provider_tools`) |
+| MCP connector | yes | yes, and its own MCP client (built in since 2.1.0; ruby_llm-mcp before) |
+| Files API, batches, token counting, citations, structured outputs, tool_choice, parallel calls | yes | yes, each (provider coverage, source audit 2026-11-06) |
+| Message threads, task budgets, advisor, eager input streaming | yes | not found; only by rewriting the payload in `before_request` |
+| The 1M context | the model's, nothing to set | the same |
+| Owning the loop | it is ours (Tool Runner optional) | `generate`, `run_tools`, `step` drive it one move at a time; or `ask`/`complete` with approvals, `around_tool_call`, `rounds:`, a dollar cap |
+| Claude on Bedrock, Vertex, Foundry | `BedrockMantleClient`, `BedrockClient`, `VertexClient`, `FoundryClient` | yes (Bedrock in Messages format since 2.2.0) |
+| OpenAI, Gemini, Ollama and others | no | 28 providers, OpenAI-compatible endpoints, a provider-gem generator |
+| Model registry, prices, cost | `models.list` (context, capabilities), no prices | a registry with prices, `deprecated?`, `shutdown_date`, `config.price`, `tokens`/`cost` per message |
+| Rails | none | optional (`acts_as_chat`, durable agents on Active Record); plain Ruby works |
+| Runtime dependencies | base64, connection_pool, opentelemetry-api, standardwebhooks | base64, faraday (+ multipart, net_http, retry), json, logger, marcel, schematist, zeitwerk |
+| Health, license | Anthropic's, 22 open issues, Apache-2.0 | one maintainer's (crmne), 4,549 stars, 12 open issues, 17.9M downloads, MIT |
+| Tests | our `FakeAPI` at the HTTP level, as now | `RubyLLM::TestHelper` (`stub_replies`, `prevent_stray_requests`, Minitest); an Anthropic base URL for a fake server not documented |
+
+Findings:
+
+- RubyLLM is healthy and capable, more than its reputation as a chat wrapper: one maintainer
+  but small issue counts and steady releases (rubygems versions, read 2026-12-25:
+  https://rubygems.org/gems/ruby_llm/versions; releases, 2.0.0 to 2.3.0:
+  https://github.com/crmne/ruby_llm/releases; repository: 4,549 stars, 12 open issues, pushed
+  2026-12-24). Its `Chat` has `generate` (one request, no tools run), `run_tools` and `step`, so
+  a harness can keep its own loop, and `before_request` may change the rendered payload
+  (`lib/ruby_llm/chat.rb`, main, read 2026-12-25).
+- Its Anthropic protocol trails the API on what a long-running coordinator needs
+  (`lib/ruby_llm/protocols/anthropic/chat.rb`, main, read 2026-12-25): every system message is
+  pulled into the top-level `system` (`separate_messages`, `build_system_content`), compaction is
+  the threshold edit on `compact-2026-01-12`, usage has no `iterations`, and refusals are mapped
+  to `:content_filter`. On models with preserved thinking, a changed `system` fails the prefix
+  check (https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks),
+  and the docs' way to add an instruction to a running conversation is a mid-conversation system
+  message at its end
+  (https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/change-tools-or-instructions,
+  https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages): that is
+  exactly what a coordinator woken by events all day does each turn.
+- The anthropic gem follows the API within days: 2.18.0 to 2.25.0 between 2026-12-07 and
+  2026-12-22 (https://rubygems.org/gems/anthropic/versions, read 2026-12-25), and it carries
+  Claude's other hosts (Bedrock Mantle, Vertex, Foundry clients). bosun already uses the betas
+  RubyLLM lacks (on-demand compaction,
+  https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand).
+- What RubyLLM adds that bosun wants is breadth: 28 providers behind one call, a model registry
+  with prices and shutdown dates, and normalized usage and cost
+  (https://rubyllm.com/provider-coverage/, source audit 2026-11-06;
+  https://rubyllm.com/thinking/, https://rubyllm.com/testing/, read 2026-12-25). That is
+  superpower 8's need, and the hand-kept `PRICES` table's replacement.
+- Much of the rest of RubyLLM (its automatic loop, approvals, durable agents, skills, sandboxes,
+  code execution) is what bosun keeps itself or what this plan puts in agm and anfsd (the tiers,
+  `anfsd.approvals`, waiting threads as agm's contract); taking it would put those contracts in a
+  gem instead of in their layer.
+
+The options:
+
+- a) The anthropic gem only. Every Claude feature, no change, no second provider: Q5 and
+  superpower 8 stop at Claude's hosts.
+- b) RubyLLM only. Every provider, but the Claude features above only through `before_request`
+  rewrites of its payload, and bosun's history moves to its `Message` model. Migration M–L:
+  `agent.rb`, `context.rb`, `session.rb` (stored sessions change shape), `guardrails.rb`, the
+  costs in `commands.rb`, `settings.rb`, and the fakes with about 10 test files.
+- c) RubyLLM as the provider layer, the anthropic gem or raw requests for Claude-specific
+  features. Two models of one conversation, and every Claude turn needs the second anyway:
+  the cost of b and a together.
+- d) bosun's own thin provider port (a turn in, the API's blocks, usage in tokens and a stop
+  reason out) with adapters: the anthropic gem for Claude (the API, Bedrock, Vertex, Foundry),
+  RubyLLM for the rest, chosen per turn by the model's provider; RubyLLM's registry prices every
+  turn. Migration S for the port (the request, compaction and `count_tokens` in `agent.rb`, the
+  client in `settings.rb`, the stop reasons; `FakeAPI` and its tests stay as they are), then M
+  for the RubyLLM adapter with Q5 (blocks to and from its messages, its `TestHelper` or a fake
+  OpenAI-compatible endpoint for the tests).
+
+Recommendation: d. Claude, the model bosun runs on first and longest, keeps every feature the day
+it ships and the append-only history that preserved thinking and the cache depend on; the other
+providers and the prices come from RubyLLM, where it is the better library; and the loop, the
+tiers and the waiting stay bosun's and their layers'. RubyLLM is added when the first other
+provider is built (Q5, stage 4), not before.
+
 **Needs the person:**
 
 1. bosun is the coordinator harness only: coding work goes to the harness that suits it (Claude
@@ -207,7 +312,9 @@ context it assembles and the per-thread state, and the choice of it stays the ca
 6. Becoming the default waits on a week's measured spend and quality against Claude Code on the
    same space, and is then one line (bosun's `meta.harness.priority` above anfs/claude's), never a
    core change. Rec: yes.
-7. bosun stays Ruby on the anthropic gem, not the Claude Agent SDK, for one language with the ui
-   and code the organisation owns. Rec: yes.
+7. bosun stays Ruby, not the Claude Agent SDK, and calls models through its own thin provider
+   port with its own loop: the anthropic gem behind it for Claude (the API, Bedrock, Vertex,
+   Foundry), RubyLLM behind it for other providers and the prices, added with the first one (Q5);
+   option d of "Provider library" above. Rec: yes.
 8. File stage 2's gaps (6, 8, 10, 15, 17) as one task item after lilac, and superpowers 2, 3, 4, 6
    as plan items with their dependencies, once these answers are in. Rec: yes.
