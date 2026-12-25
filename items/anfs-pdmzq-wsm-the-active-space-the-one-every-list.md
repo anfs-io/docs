@@ -54,6 +54,12 @@ wsm names a space anywhere, a name that matches no space exits 1 naming it; it r
 space for that command. `--all-spaces` goes entirely (no alias). `all` becomes a reserved space
 name.
 
+**Decided:** (the person, 2026-12-26) wsm pushing sources should not be possible: `wsm repo push`
+pushes a space's own repositories only; a source (a `source:` entry, linked into a space) is pushed
+with `anfs source push`. This reverses the 2026-12-25 choice above ("for a source link, wsm pushes
+it itself"): a spec, `--all` and `--space` pass a source link over, and naming one still resolves
+(never "no repository") and exits 1 pointing to `anfs source push <source>`.
+
 ## Plan
 
 - [x] Reproduce `--all` and `-a` in a temp HOME with fakes.
@@ -64,6 +70,7 @@ name.
 - [x] Tests (scope.bats, list.bats, sources.bats, agm's stubs), ownership, layering, calls, `anfs tool validate`.
 - [x] The SDK regenerated and the ui's and fleet-ui's copies vendored again (the params changed).
 - [x] `--space SPACES` in place of `--all-spaces`; `all` reserved (2026-12-26).
+- [x] `repo push` never pushes a source; naming one points to `anfs source push` (2026-12-26).
 
 ## Built (2026-12-25)
 
@@ -162,5 +169,43 @@ name.
   `wsm.space.list(**filters)`: a `space` filter there now selects spaces (an unknown name exits 1
   rather than listing none).
 
+## Built (2026-12-26): no source pushed by wsm
+
+- **repo push**: a `source:` entry is passed over again by a spec, `--all` (`-a`) and `--space`
+  (and so is not in the usage error's list of ones ahead). Named by its id as `repo ls` prints it
+  (`cnfs/technical/anfs`), it exits 1 before anything is pushed, `-n` too: `wsm:
+  cnfs/technical/anfs is the source cnfs/anfs, linked in: push it with anfs source push cnfs/anfs`,
+  `next: anfs source push cnfs/anfs` (the source's id as `anfs source ls` shows it). A space
+  whose only entry is a source link: `no repositories in space '<id>'`, as before 2632302d.
+- **Gone**: the push-a-source path (the source's clone through the link, each clone once,
+  `_push_sources_say`); wsm calls no `anfs source push` internals beyond `anfs_repo_push_cli`,
+  which its own push always used.
+- **The other verbs**: `repo ls` and `repo show` read a source link (unchanged, marked by its
+  `source` column); `repo ssh` passes it over (`anfs source ssh`'s, unchanged); `repo move` moves
+  the link and the space.yml entry, never the clone (unchanged). There is no `repo pull` or `repo
+  remove`; `wsm remove` takes the link only. `repo install` is the person's (below).
+- **No RPC change**: no method or param changed; only `repo push`'s help text, which the SDK's
+  generated comment for it repeats (it is regenerated with the next schema change).
+- **Docs**: wsm's help (`repo push`, the repositories topic), README, kernel AGENTS.md.
+- **Tests**: scope.bats (four: push refuses a source link by id, `-n` and with a space's own
+  repository too, nothing pushed; `--all` and a spec skip it; `--all --space` and `--space all`
+  skip it; repo show reads it) and sources.bats' source entry test; scope, sources, repos, list:
+  56 ok. ownership, layering, calls ok; `anfs tool validate tool packages/wsm` 0 fails (its
+  warnings as on main).
+- **Commits**: kernel 7eaed240.
+
+**Needs the person:** `wsm repo install` with a source link (by its id, or a space's install):
+the link is the space's, but a source not cloned yet is cloned through sources.sh
+(`gitsrc_update`, `anfs source pull`'s code; a url: on the entry adds the source first,
+anfs-mtsyn). Refuse it as push does (`clone it with anfs source pull <source>`) or keep it? Rec:
+keep: it only creates a missing clone, never changes one, and `wsm install` on a new machine
+needs it.
+
 **Needs the person:** `wsm ls` marking the active space (a column or a `*`): Claude did not
 build it; the list starts at it and its stderr line names it. Rec: no mark.
+
+## Log
+
+- 2026-12-26 (claude-code): the person decided wsm never pushes a source; `repo push` passes source
+  links over and refuses one by id, pointing to `anfs source push` (kernel 7eaed240); `repo
+  install`'s cloning of a missing source handed back.
