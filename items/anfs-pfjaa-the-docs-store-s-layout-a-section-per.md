@@ -242,6 +242,75 @@ release; (6) the ui's Documents and Glossary pages by section and domain, the ds
 - **Open branches** that touch moved files conflict: migrate when no job has the store open.
 - **Upstream skills** that write files beside code are caught only by `[consumers]`'s warning.
 
+## The discussion of 2026-12-26: dsm as the store layer
+
+The person, before answering Q1-16 (in the coordinator's session): dsm should manage the store and
+nothing of its content. Items and units are one tool's content, as reports (rsm), context (cxm) and
+releases (vrm) are others'; a `dsm glossary` command gives dsm too much knowledge of content. dsm
+is the lowest layer of the document stack; each tool above it declares its document types and asks
+dsm to store them, as tools contribute blocks to space.yml; items and units move to a tool of
+their own. With no leaks between layers, a document's content can be rendered per audience (after
+a release: a changelog for developers, a manual for users, marketing for the website, notes for
+agents). The coordinator's diagram:
+
+```mermaid
+flowchart TB
+  subgraph R["Renditions: one source, an output per audience"]
+    direction LR
+    rel["vrm: changelog (developers)"]
+    rep["rsm: reports (the person)"]
+    help["ui Help, manual (users)"]
+    web["website (marketing)"]
+    agt["agents' notes (agents)"]
+  end
+  subgraph C["Content tools: each declares and owns its types"]
+    direction LR
+    work["work tool: items, units, logs, catalog"]
+    words["glossary, decisions (domain-modeling)"]
+    ctx["cxm: context"]
+    regi["register: notices"]
+    rs["rsm, vrm: reports, releases"]
+  end
+  subgraph S["dsm: the store"]
+    dsm["types from declarations · placement, ids, aliases · schema check · search · git history and trailers · questions · validate · migrate · store ls/cd"]
+  end
+  pkg["package.yml meta: documents (each tool's types)"] -.->|declares| dsm
+  R -->|"read via the owner's commands or dsm's query"| C
+  C -->|"create, read, update by type"| S
+  S --> repo[("the space's docs repo: store.yml, a block per tool")]
+```
+
+Asked (answered below):
+
+17. Rework this proposal on the layered design: dsm the store layer only (types declared in each
+    package's `package.yml`, a block per tool in `store.yml`), items, units and logs moved to a new
+    tool, reads across layers only through the owner's commands or dsm's query, renditions per
+    audience; Q1-16 asked again against it, the new tool's name, who owns glossaries and ADRs and
+    where questions to the person live as questions. Rec: yes.
+18. One store per space now (`role:` declared by every type, default `docs`), or a store per role.
+    Rec: one; replaced by Q19.
+19. The principle: a store is its own context and a space only one of its consumers. (1) The rule
+    "no store here: the nearest above" is the consumer's (wsm's), not dsm's. (2) dsm's core works
+    on a store path and needs no wsm. (3) The repositories whose commits a store's items count are
+    the store's to declare, not its space's. (4) Settings split by subject: about the documents,
+    the owning tool's block in `store.yml`; about how a consumer uses the store, the consumer's
+    binding. (5) Q18 follows from it: several stores by role are several bindings on the consumer's
+    side. Rec: yes.
+20. A store found by walking up the directories, `docs/` a fixed path, no binding in space.yml.
+    Rec: yes; dropped by Q22.
+21. The store's marker: `store.yml` at the store's root (`id:` a key of it, `.anfs/` gone, the
+    commits map the work tool's data), or `.anfs/store.yml` in any repo. Rec: the root.
+22. How a space names its store: (a) dsm's block, singular, `dsm: {store: <repo name>}`, a store
+    per role later `dsm: {stores: {<role>: <repo>}}`; (b) `role:` on `repositories` entries (the old
+    shape anfs-98gdy removed); (c) Q20's walk. Rec: a.
+
+**Decided:** (the person, 2026-12-26) Kept as they are (the coordinator explained what exists):
+a space with no store reads the nearest store above it; a space's writes go to its one store only;
+`register:` is no store of its own, the register tool's settings are its block (point 3 of the
+discussion). Q22 a: dsm's block names the store, singular, `dsm: {store: <repo name>}`, the repo
+named and cloned anything; a store per role later in dsm's block; Q20 dropped; Q21's root
+`store.yml` kept as the marker. Q18 replaced by Q19. Q17 and Q19 are open.
+
 **Needs the person:**
 
 1. The organising rule: a section per kind of document, named by its noun, written by one tool, under that
