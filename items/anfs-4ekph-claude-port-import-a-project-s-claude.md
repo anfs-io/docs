@@ -3,11 +3,12 @@ type: item
 id: anfs-4ekph
 title: "claude-port: import a project's Claude Code sessions from another Mac, as a claude package tool"
 kind: task
-state: ready
+state: done
 unit: harnesses
 needs: person
 alias: [hammer]
 created: 2026-12-25
+closed: 2026-12-25
 generated: {by: claude-code, at: "2026-12-25T15:32:51+08:00"}
 ---
 
@@ -55,3 +56,38 @@ memory and uploads; the handoff prompt) are separate from the generic ones (ssh,
 checks, the undo record, BOOTSTRAP.md's facts).
 
 ## Log
+
+### 2026-12-25
+
+- state: ready → done (claude-code)
+Built: `claude-port` in the claude package (extensions, 0.8.0), on core's libraries, `anfs tool
+validate` every row ok; `packages/claude/tests/port.bats`, 28 cases, every one the notes list as
+tested and more. The original `~/claude-port` and its notes are untouched.
+
+- **The commands** (the grammar, anfs-gptfs): what the tool keeps is imports (`meta.kinds`:
+  `imports`, class state, noun `import`), so the import is `claude-port import create HOST
+  --from DIR` (typed `import new`) and undo is `claude-port import remove [ID]` (`import rm`):
+  create's inverse in core's verbs file, an import's DELETE. `import list` and `import show` are
+  the kind's list and show; `help bootstrap` the topic on BOOTSTRAP.md and the handoff note.
+  `session import` was the other shape: it would need a sessions kind with its own list and show,
+  and its undo has no verb.
+- **Where things live**: undo records `~/.local/state/claude-port/imports/<YYYYmmdd-HHMMSS>/`,
+  staging `~/.local/state/claude-port/staging/<random>` (copied into place, never moved, so it
+  need not share Claude's filesystem), the dry run's preview
+  `~/.local/state/claude-port/preview/BOOTSTRAP.md`, the run lock beside them; the ssh control
+  socket stays in `/tmp` (macOS's socket path limit). One setting, `CLAUDE_PORT_PATH`: the folders
+  put first on PATH on each side to find claude.
+- **What differs from the original, and why**: the plan and the run are THING CHANGE STATUS
+  DETAIL rows (`session:<id>`, `uploads:<id>`, `memory:<file>`, `bootstrap:BOOTSTRAP.md`), with
+  `--json`, notes on stderr, the next step a `next:` line (core's plan shape); a conflict exits 1
+  (a refused row), not 3; `-f` is `--force` (the siblings' meaning) and `--from` has no short
+  form, so an old `-f DIR` is a usage error, never a force; undo removes only the folders the
+  import made (the original pruned any empty folder under the project's and left an empty
+  `uploads/`); undo with `--force` over files changed since asks first (`-y`), a plain undo does
+  not; one run at a time (a lock), and a staging folder a killed run left is removed by the next;
+  a connection lost while writing BOOTSTRAP.md now stops the run with nothing changed (the
+  original would write one with its facts missing); checksums are SHA-256. The checks and the
+  install run in the tool (bash 5); the scripts sent to the old Mac are the original's, still
+  bash 3.2.
+- Not done: a run between two real Macs, resuming there, Linux. The person's first real import
+  is the end-to-end test: `claude-port import create <old Mac> --from <dir> -n` first.
