@@ -32,3 +32,7 @@ Expected: an organisation's name resolves from anywhere, as it does outside one;
 still resolve first inside a space.
 
 ## Log
+
+### 2026-12-25
+
+- fixed: kernel a09e1f9b (wsm _spec_named takes an organisation's own name after the walk), merged ff-only
