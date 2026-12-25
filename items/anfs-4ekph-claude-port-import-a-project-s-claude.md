@@ -91,3 +91,29 @@ tested and more. The original `~/claude-port` and its notes are untouched.
   bash 3.2.
 - Not done: a run between two real Macs, resuming there, Linux. The person's first real import
   is the end-to-end test: `claude-port import create <old Mac> --from <dir> -n` first.
+
+### 2026-12-25, the redesign
+
+Before the first real run the person approved a redesign (the plan, as written): built as one
+more merge in extensions (claude 0.9.0) and one in the kernel, `anfs tool validate` every row
+ok, `tests/import.bats` 32 cases, the claude suite 95 of 96 (hook.bats's wsm.anfs, failing on
+main too). The original `~/claude-port` stays as the fallback.
+
+- **Renamed** `claude-import` (the command, `~/.config/claude-import`,
+  `~/.local/state/claude-import`, `CLAUDE_IMPORT_PATH`, the completion, the tests), no
+  compatibility for the old name. The item's title keeps the old one.
+- **The commands**: `import create SOURCE [--from DIR] [--to DIR] [-s ID]... [--name NAME]`
+  checks SOURCE with `ssh -G` (nothing connects) and saves a plan, named by a word no import
+  here has (`next: claude-import run NAME -n`); `import run NAME [-n] [-f]`, `-n` the whole
+  rehearsal with its result recorded on the import, a second run of a made import refused (73,
+  `next:` its remove); `import list` (planned, rehearsed, imported, changed, partial), `import
+  show NAME` (the sessions with their resume lines), `import remove NAME` (undoes a made import,
+  deletes a plan's record). `-i` on create asks for SOURCE, `--from` and the sessions, then
+  confirms. The end of `run` and `show` list each session's id, date, the first 60 characters of
+  its first prompt (text output only: never the log, a record or `--json`) and its resume line.
+- **The names**: dsm's alias words moved to core, `lib/anfs/words`, which any tool may read; dsm
+  reads them there. `IMPORT` (a row) and `SESSIONS` (a column) added to core's columns.yml.
+- **Differs from the plan**: the state word is `changed`, not "changed since"; `partial` stays
+  (a run that stopped part way); FROM and TO are `--json`/`--columns` keys, not shown (80
+  columns); two repositories merge, not one (the word list and the column words are core's);
+  of two made imports, the later is taken back first (refused otherwise, as before).
