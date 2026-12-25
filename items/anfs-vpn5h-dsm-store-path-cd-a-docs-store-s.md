@@ -3,9 +3,10 @@ type: item
 id: anfs-vpn5h
 title: "dsm store path|cd: a docs store's directory, and the shell's cd into it"
 kind: task
-state: draft
+state: done
 alias: [jungle]
 created: 2026-12-25
+closed: 2026-12-25
 generated: {by: claude-code, at: "2026-12-25T20:19:31+08:00"}
 ---
 
@@ -29,4 +30,5 @@ Build `dsm store path [store]` and `dsm store cd [store]` the way `anfs source p
 
 ### 2026-12-25
 
+- state: draft → done (claude-code)
 - Built and merged: kernel 11a0359c (dsm store path|cd, the dsm.sh wrapper, store show by a space; commands.bats, core's cd.bats pass; anfs tool validate dsm no new rows)
