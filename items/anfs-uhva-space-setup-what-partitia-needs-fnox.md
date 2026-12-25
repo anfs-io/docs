@@ -118,3 +118,9 @@ Recent failures in the log (~/.local/state/anfs/anfs.log):
 2026-10-22T17:33:03-0400 partitia[29190] start: 29190-1792704783 engine check
 2026-10-22T17:33:03-0400 partitia[29190] end: 29190-1792704783 1
 ```
+
+## Log
+
+### 2026-12-25
+
+- cnfs's follow-up, the manual test of cnfs services with fnox against 1Password: cnfs-1jqz in cnfs/technical's store
