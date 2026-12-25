@@ -311,6 +311,16 @@ discussion). Q22 a: dsm's block names the store, singular, `dsm: {store: <repo n
 named and cloned anything; a store per role later in dsm's block; Q20 dropped; Q21's root
 `store.yml` kept as the marker. Q18 replaced by Q19. Q17 and Q19 are open.
 
+**Decided:** (the person, 2026-12-26) Q27 yes: step 1 is extracting wim (work item manager) from
+dsm, changing nothing else (items, aliases, logs, the after graph, units, their decisions and the
+catalog, the ui's records pages move; the store, docs, search, index, git, questions, validate,
+migrate and config stay; notices stay for now); a plan first, an inventory and the contract
+reviewed before any code; then a review of the layering; then this item's remaining questions
+(Q1-26) are taken again. Q17 is replaced by this; Q19 and Q21-26's contract and selection points
+wait for the review. Discussed and kept for then: Q23 (contract in package.yml, configuration in
+store.yml), Q24 (no new file: space.yml and store.yml only), Q25 (a setting in the context it is
+about), Q26 (selection by query, audiences on the content).
+
 **Needs the person:**
 
 1. The organising rule: a section per kind of document, named by its noun, written by one tool, under that
