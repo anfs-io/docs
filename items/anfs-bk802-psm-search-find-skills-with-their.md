@@ -37,7 +37,7 @@ for the ui with a search box, to start with.
 - Installing from the ui, in this item (the person, 2026-12-22): the ui is always inside an
   organisation (anfs-ky0g6), so a skill goes into one of that organisation's spaces. Install asks
   which space (the organisation's spaces, from `wsm list` scoped to it, the root space first; the
-  current space preselected when the page was reached from one), then shows what will change: the
+  active space preselected when the page was reached from one), then shows what will change: the
   `space.yml` entry to add (`repo:` and `skills:`), the skill's SKILL.md and file list, its
   scripts and the tools it asks for. The person confirms; the ui adds the declaration (a write
   method over RPC, `--grant` write, through wsm, which commits it in the space's source) and runs

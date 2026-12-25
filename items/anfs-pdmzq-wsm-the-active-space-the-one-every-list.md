@@ -4,6 +4,7 @@ id: anfs-pdmzq
 title: "wsm: the active space, the one every list and repo command follows from the directory"
 kind: plan
 state: ready
+needs: person
 tags: [christmas-2026]
 alias: [nozzle]
 created: 2026-12-25
@@ -49,10 +50,63 @@ ls` prints resolves in every `repo` verb; for a source link, wsm pushes it itsel
 
 ## Plan
 
-- [ ] Reproduce `--all` and `-a` in a temp HOME with fakes.
-- [ ] One function, the active space, in wsm; every list and every action on several things uses it.
-- [ ] The widening flag.
-- [ ] A source link's id in push and show.
-- [ ] The glossary term and the rename through docs and help.
-- [ ] Tests (scope.bats, manage.bats), ownership, layering, calls, `anfs tool validate wsm`.
-- [ ] The SDK regenerated and the ui's and fleet-ui's copies vendored again, if the params change.
+- [x] Reproduce `--all` and `-a` in a temp HOME with fakes.
+- [x] One function, the active space, in wsm; every list and every action on several things uses it.
+- [x] The widening flag.
+- [x] A source link's id in push and show.
+- [x] The glossary term and the rename through docs and help.
+- [x] Tests (scope.bats, list.bats, sources.bats, agm's stubs), ownership, layering, calls, `anfs tool validate`.
+- [x] The SDK regenerated and the ui's and fleet-ui's copies vendored again (the params changed).
+
+## Built (2026-12-25)
+
+- **Reproduced** (temp HOME, local bare remotes): `--all` works, from a space's clone too (`-n
+  --all` would push every space's ahead ones: the bug was point 1, not `--all`); `-a` was not
+  declared (`-all` is `-a` then `l`: `unknown option '-a'`). `-a` is now `--all`'s short form.
+- **The function**: wsm's `_active_space [SPEC] [list|action]`, which `_ls_scope` (wsm ls's, the
+  space and below) became and `_spec_scope` (repo ls's and skill ls's, the organisation) is gone
+  into: a SPEC named wins; none, with `ANFS_SCOPE=directory`, the command typed (scope.sh's
+  `ANFS_SCOPE_RUN`) and no `--all-spaces`, the current directory's space and its subspaces (an
+  organisation's root space or folder: the organisation; outside every organisation: every
+  space). A list says it on stderr (`cnfs/technical and below (from the current directory);
+  --all-spaces for every space`); an action with `-v` or `-n` (scope.sh's `anfs_scope_note`).
+- **Per command**: `ls`, `repo ls`, `repo show`, `skill ls`, `policy ls` (lists) and `repo push`,
+  `repo install`, `repo ssh`, `skill install`, `mcp apply` (actions on several spaces' things):
+  the active space and below. `repo push --all` in cnfs/technical/partitia pushes cnfs/technical's.
+  Unchanged, already the directory's: `event ls`, `exec`, `install`, `validate`, `migrate` (the
+  space at `.`); `show`, `path`, `cd`, `remove`, `create`, `repo move` (a bare name from the
+  directory, anfs-xt1ee). Unchanged by meaning: `implode` (the machine), `skill show`, `skill
+  remove`, `id create`, `section list` (an argument required). A subspace's folder now scopes
+  to the subspace, not its organisation (anfs-xt1ee's open question, settled by point 1).
+- **The widening flag**: `--all-spaces` (no short form), on every command that follows the
+  active space. By the REST grammar a list's narrowing is its arguments (`[pattern...]`: a SPEC
+  names another space) and a flag means one thing in a tool: wsm's lists' `-a`/`--all` ("every
+  organisation's") is renamed to it, since `repo push --all` means every one ahead; psm, pcm and
+  ppm keep their organisation-level `--all` (other tools). agm, which calls `wsm ls|repo ls|skill
+  ls --all --json` (the guard, its hooks, `validate installed`, `mcp list --all`), calls
+  `--all-spaces` in the same commit.
+- **A source link** (the person's bug): `repo push` takes a `source:` entry's id as `repo ls`
+  prints it (`cnfs/technical/anfs`), in a spec and in `--all` too, and pushes the source's clone
+  itself, by the same helper `anfs source push` is (lib/anfs/repo.sh's `anfs_repo_push_cli`: the
+  same command, so no second tool is run), each clone once when none is named, and says so on
+  stderr (`wsm: cnfs/technical/anfs is the source cnfs/anfs: its clone, ~/..., as anfs source push
+  cnfs/anfs pushes it`; not with `--json`). This reverses "push passes a source over". `repo show`
+  reads its id (the same clone in two spaces is no duplicate); `--new` never writes one into a
+  source (`no id (a source's: not written)`). `repo install` took it already; `repo ssh` still
+  passes it over (`anfs source ssh`'s).
+- **The term**: `active space` in the consumers' glossary (kernel `docs/concepts/glossary.md`),
+  Avoid: current space, the space you are in, the space around you; the uses renamed in the kernel's
+  README, AGENTS.md, communication.md, events.md, the dsm guide, wsm's README and help, agm's
+  comment. "scope" is not under Avoid: it is the developers' term for an event subject's token.
+- **Tests**: scope.bats (three new: push in a space, `-a`/`--all`/`--all-spaces`, outside every
+  organisation; repo ls|show, policy ls, repo install in a subspace, another tool's run; a source
+  link pushed and shown), list.bats and sources.bats (the new flag, the source link), agm's
+  agm.bats, guard.bats, hooks.bats (their wsm stubs).
+
+- **Commits**: kernel 2632302d (wsm, agm, docs, glossary), sdk bb65af0 (the schema and the Ruby
+  stubs: wsm's `all_spaces`; the export from main also brought `anfs.source.path` and
+  `dsm.store.path|cd`, there since kernel 2b942b53 and 11a0359c), kernel a0d4eb7c (ui and
+  fleet-ui vendor sdk bb65af0). The live ui picks up the vendored SDK at its next restart.
+
+**Needs the person:** `wsm ls` marking the active space (a column or a `*`): Claude did not
+build it; the list starts at it and its stderr line names it. Rec: no mark.

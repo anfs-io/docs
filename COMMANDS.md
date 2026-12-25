@@ -259,7 +259,7 @@ Every tool appends events to a log per space (`~/.local/state/anfs/events/`). an
 
 ```bash
 anfs bus status                            # nats, jetstream, anfsd, shipper, recorder, dispatch, harnesses, podman, notify, inbox, post-merge
-wsm events ls                              # the space you are in
+wsm events ls                              # the active space
 anfs event ls -f                          # every space, as it happens
 anfs event ls --type 'package.*' --since 1h
 anfs event ls --type 'container.*' -f     # containers, as podman reports them
@@ -540,7 +540,7 @@ One line per command. Options are on each command's `--help`.
 | `wsm repo <list\|show\|install\|ssh\|push\|move>` | The repositories spaces declare (`show`: each one's id) |
 | `wsm skill <list\|show\|install\|remove>` | The skills spaces declare |
 | `wsm mcp apply` | Hand the spaces' MCP servers to each harness's adapter |
-| `wsm event list` | The event log of the space around you |
+| `wsm event list` | The event log of the active space |
 | `wsm move <spec> <source>` | Move a space to another source, with its history |
 | `wsm config <list\|show\|update\|remove>` | Settings in `~/.config/wsm` |
 | `wsm implode` | Unlink every space, delete wsm's state |
