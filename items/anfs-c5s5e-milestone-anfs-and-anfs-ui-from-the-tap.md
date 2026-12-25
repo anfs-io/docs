@@ -33,3 +33,9 @@ moves into a Debian VM on this Mac; test VMs run as siblings on this Mac, starte
 Pro: no nested virtualization; the Mac travels and must hold everything needed); node2 is for
 cluster testing. The docs store is shared from the Mac into the dev VM, one copy for both.
 Open: signing and pushing from the dev VM without a prompt every few minutes (anfs-5sio4).
+
+## Log
+
+### 2026-12-25
+
+- step 4, cnfs's Partitia engine: cnfs-w3o9 in cnfs/technical's store (moved from anfs-qprbt)
