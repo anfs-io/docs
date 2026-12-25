@@ -3,10 +3,11 @@ type: item
 id: anfs-tylra
 title: "wsm cd/path: an organisation's name fails inside its scope when it has no root space"
 kind: bug
-state: ready
+state: done
 repos: [anfs/kernel]
 alias: [ochre]
 created: 2026-12-25
+closed: 2026-12-25
 generated: {by: claude-code, at: "2026-12-25T18:53:15+08:00"}
 ---
 
@@ -35,4 +36,5 @@ still resolve first inside a space.
 
 ### 2026-12-25
 
+- state: ready → done (claude-code)
 - fixed: kernel a09e1f9b (wsm _spec_named takes an organisation's own name after the walk), merged ff-only
