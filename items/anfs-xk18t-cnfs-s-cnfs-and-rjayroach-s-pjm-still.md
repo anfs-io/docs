@@ -3,10 +3,11 @@ type: item
 id: anfs-xk18t
 title: "cnfs's cnfs and rjayroach's pjm still source ~/.local/lib/anfs, gone with the distro step"
 kind: bug
-state: draft
+state: done
 after: [anfs-vlxf0]
 alias: [compass]
 created: 2026-12-21
+closed: 2026-12-25
 generated: {by: claude-code, at: "2026-12-21T19:33:17+08:00"}
 ---
 
@@ -28,3 +29,9 @@ path:
 Each takes core's preamble (the block in core AGENTS.md, under ANFS_WORK) and sources everything
 after it from `$_anfs_lib` / `$ANFS_LIB_DIR`. cnfs is edited by cnfs's own agents only: this
 item is the pointer for them; rjayroach's is the person's.
+
+## Log
+
+### 2026-12-25
+
+- state: draft → done (claude-code): cnfs's cnfs finds lib/anfs as anfs's tools do: cnfs/anfs b0a3a8e, on main and origin/main; rjayroach's pjm entry script no longer sources lib/anfs (only its tests/helper.bash still defaults to ~/.local/lib/anfs, the person's)
