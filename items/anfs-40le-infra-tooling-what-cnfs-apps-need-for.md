@@ -115,3 +115,9 @@ Installed packages:
 | user/pvm | 0.1.0 |
 | user/ssh | 0.1.1 |
 | utils/ventoy | 0.1.0 |
+
+## Log
+
+### 2026-12-25
+
+- cnfs's follow-up, its production deploy (database, target, secrets path): cnfs-23rq in cnfs/technical's store
