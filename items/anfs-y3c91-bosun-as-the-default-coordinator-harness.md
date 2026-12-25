@@ -295,6 +295,72 @@ providers and the prices come from RubyLLM, where it is the better library; and 
 tiers and the waiting stay bosun's and their layers'. RubyLLM is added when the first other
 provider is built (Q5, stage 4), not before.
 
+## Where a provider library constrains bosun, and where it does not
+
+The person asked (2026-12-25): if bosun does compaction and the rest itself, why can it not sit on
+RubyLLM? It can. The constraint is never what bosun decides; it is who writes the request's bytes.
+
+```mermaid
+flowchart TB
+  subgraph H["bosun: the coordinator (ours, any provider)"]
+    direction TB
+    L["The loop: a turn, its tool calls, the next turn"]
+    P["The policy: tiers, approvals, guard, run profiles"]
+    T["Threads and waiting, the person's protocol, the asks"]
+    E["Events in, events out: agm, anfsd, the bus"]
+    C["Context: what to keep, when to compact, the cascade's prompt"]
+    S["Sessions on disk, spend, model per turn"]
+  end
+  K["The provider contract: a turn in (history, tools, hints); blocks, usage and a stop reason out; what the model can do"]
+  H --> K
+  K --> A1["Adapter: the anthropic gem"]
+  K --> A2["Adapter: RubyLLM"]
+  A1 --> W1["Claude: API, Bedrock, Vertex, Foundry"]
+  A2 --> W2["OpenAI, Gemini, Ollama and 25 more"]
+```
+
+Each of bosun's abilities falls in one of two kinds:
+
+```mermaid
+flowchart LR
+  subgraph O["Bosun decides: any library is fine"]
+    o1["Owning the loop (RubyLLM: generate, step)"]
+    o2["Tool approvals, tiers, waiting threads"]
+    o3["When to compact and what to keep"]
+    o4["Client-side compaction: a summary turn, the history rewritten"]
+    o5["Costs, model choice per turn"]
+  end
+  subgraph R["Needs the request's exact shape: the library must pass it through"]
+    r1["A system message mid-conversation, kept in place"]
+    r2["Cache breakpoints where bosun puts them"]
+    r3["Thinking blocks replayed byte for byte (the prefix check)"]
+    r4["Server-side compaction (compact-2026-09-04), its signed block"]
+    r5["New API fields the week they ship: budgets, threads, advisor"]
+  end
+```
+
+- What bosun decides, it decides on top of any library: the loop, the tiers, the threads, the
+  events, when to compact. RubyLLM's `generate` and `step` leave the loop to bosun, so nothing on
+  the left is constrained.
+- What it calls "compaction" today is Anthropic's server-side on-demand compaction: bosun asks, the
+  API writes a signed summary block that must be sent back as it is. RubyLLM has the older
+  threshold form only. bosun could instead compact client-side (a summary turn, then the history
+  rewritten), which works on any provider, at the cost of the server's cheaper, signed summary and
+  a cache rebuild after each compaction.
+- The real constraint is RubyLLM's rendering of its normalized `Chat` into a request: it hoists
+  every system message to the top. A coordinator woken by events adds an instruction each turn; the
+  docs' way is a system message at the end, and moving it to the top changes the prefix, which
+  breaks the cache and preserved thinking's prefix check every turn (cost and quality, not only a
+  feature).
+- `before_request` lets bosun rewrite RubyLLM's payload, so each item on the right is possible on
+  RubyLLM, as a patch on its rendering that each of its releases may break. With the contract,
+  the anthropic adapter writes Claude's request directly and RubyLLM renders the rest, where those
+  features do not exist anyway.
+
+So: bosun on RubyLLM alone works, with five payload patches to keep; bosun on the contract keeps
+Claude's request exact with no patches, and RubyLLM still carries every other provider and the
+prices.
+
 **Needs the person:**
 
 1. bosun is the coordinator harness only: coding work goes to the harness that suits it (Claude
