@@ -48,6 +48,12 @@ cnfs/technical/anfs` says `no repository 'cnfs/technical/anfs' (wsm repo ls)`. E
 ls` prints resolves in every `repo` verb; for a source link, wsm pushes it itself or hands it to
 `anfs source push`, and the message says what runs.
 
+**Decided:** (the person, 2026-12-26) `--all-spaces` is replaced by `--space <space>,<space>,...`,
+the keyword `all` meaning every space, for fine-grained selection of several spaces: each named as
+wsm names a space anywhere, a name that matches no space exits 1 naming it; it replaces the active
+space for that command. `--all-spaces` goes entirely (no alias). `all` becomes a reserved space
+name.
+
 ## Plan
 
 - [x] Reproduce `--all` and `-a` in a temp HOME with fakes.
@@ -57,6 +63,7 @@ ls` prints resolves in every `repo` verb; for a source link, wsm pushes it itsel
 - [x] The glossary term and the rename through docs and help.
 - [x] Tests (scope.bats, list.bats, sources.bats, agm's stubs), ownership, layering, calls, `anfs tool validate`.
 - [x] The SDK regenerated and the ui's and fleet-ui's copies vendored again (the params changed).
+- [x] `--space SPACES` in place of `--all-spaces`; `all` reserved (2026-12-26).
 
 ## Built (2026-12-25)
 
@@ -107,6 +114,53 @@ ls` prints resolves in every `repo` verb; for a source link, wsm pushes it itsel
   stubs: wsm's `all_spaces`; the export from main also brought `anfs.source.path` and
   `dsm.store.path|cd`, there since kernel 2b942b53 and 11a0359c), kernel a0d4eb7c (ui and
   fleet-ui vendor sdk bb65af0). The live ui picks up the vendored SDK at its next restart.
+
+## Built (2026-12-26): --space
+
+`--all-spaces` (above) is gone, replaced as the person decided.
+
+- **The form**: `--space SPACES`, a comma list, on every command that follows the active space
+  (`ls`, `repo ls|show|install|ssh|push`, `skill ls|install`, `mcp apply`, `policy ls`). Each is
+  a space as wsm names one anywhere (an id; a name from the active space, as `_spec_named` takes
+  it; an organisation's name, its spaces; a glob, as a filter takes one), each with its
+  subspaces; `all` (any case) every space. One that names no space exits 1 naming it (`wsm:
+  --space: no space 'beta/nope'`, `next: wsm ls --space all`); with a SPEC (or names to `repo
+  push`), given twice, or empty: 64. `repo push --space a,b` still needs `--all` (names or
+  `--all`, as before). wsm's `_space_flag`, in `_active_space`; a spec may be a comma list inside
+  wsm (`_spec_parse`, `_spec_match_path`).
+- **The grammar's fit**: the lists (`ls`, `repo ls`, `skill ls`, `policy ls`) have a `space` key,
+  so `--space VALUES` was already theirs, the filter flag (cli.sh's `--<key> VALUES`; a command may
+  not declare an `--opt` of a key's name): wsm uses it, read from `CLI_FILTER[space]` as the active
+  space and taken off, so the rows are chosen by space rather than filtered by the column
+  (`--space acme` from inside `beta` lists acme's, which a filter of beta's rows could not). The
+  actions have no `space` key and declare `--opt "--space SPACES"`. In the schema the lists keep
+  their `space` filter param; the actions gain `space`; `all_spaces` goes. An RPC array for a
+  list's `space` (the filter's repeated flags, AND) is refused (64): a list of spaces is one value,
+  `"a,b"`.
+- **Short form**: none. `-s` is `--source` on `wsm cd` and `wsm path`, and a filter flag has no
+  short form.
+- **all reserved**: a new kind of line in core's `distro/lib/anfs/reserved-names`, `<word> name
+  <tool>` (a tool's keyword where a space is named), `all name wsm`. `_space_name_reserved` refuses
+  it at every level, the organisation's segment too (`wsm create acme/all`, 64; `wsm validate`, an
+  error on `id`); `anfs organization create all` refuses it (sources.sh's `gitsrc_reserved_name`,
+  `_gitsrc_reserved`; its message now "a reserved word, the ui's or a tool's"). The ui reads only
+  `top` and `resource` lines. No existing space or organisation is named `all` (`wsm ls --space
+  all`, `anfs organization ls`).
+- **agm**: the guard, its hooks, `validate installed` and `mcp list` call `--space all`; `mcp list
+  SPEC --all` passes the SPEC alone (wsm refuses both).
+- **Docs**: wsm's help and README ("The active space"), kernel AGENTS.md, the glossary's active
+  space, sources-and-the-catalog.md (the reserved `all`).
+- **Tests**: scope.bats (four new: `--space a,b` on the lists and actions, names, an organisation,
+  a glob; `--space all` and the reserved name in create and validate; an unknown name, a SPEC with
+  it, twice, empty, `--all-spaces` refused; `repo push --all --space a,b`) and list.bats, 38 ok;
+  reserved.bats, organization.bats 24 ok; sources, repos, validate, mcp ok; agm's agm.bats,
+  guard.bats, hooks.bats 51 ok; ownership, layering, calls ok; `anfs tool validate` wsm as on main
+  (agm's grammar fail, `job add|new|list|remove`, is on main too); the SDK's 85 runs ok.
+- **Commits**: kernel 65a1733f (wsm, agm, core's reserved-names and sources.sh, docs), sdk
+  14d0554 (the schema and the stubs), kernel dbdf6c4d (ui and fleet-ui vendor sdk 14d0554). The
+  live ui picks up the vendored SDK at its next restart. cnfs's partitia calls
+  `wsm.space.list(**filters)`: a `space` filter there now selects spaces (an unknown name exits 1
+  rather than listing none).
 
 **Needs the person:** `wsm ls` marking the active space (a column or a `*`): Claude did not
 build it; the list starts at it and its stderr line names it. Rec: no mark.
