@@ -26,3 +26,9 @@ the SDK or the toolkit API lacks:
 7. Each call takes 0.8–4.8 s.
 8. The SDK's `exec:` pipe passes the caller's whole environment to `anfs rpc` (pass a minimal one).
 9. anfs-sdk is on no gem server, so a consumer's CI cannot install it.
+
+## Log
+
+### 2026-12-25
+
+- cnfs's follow-up, the engine adapting as these close: cnfs-w3o9 (moved from anfs-qprbt)
