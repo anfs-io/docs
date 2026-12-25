@@ -3,10 +3,11 @@ type: item
 id: anfs-ucuop
 title: "Routing is the path's: a ui's GET params only filter, sort, page or search"
 kind: task
-state: ready
+state: done
 unit: ui
 alias: [bellows]
 created: 2026-12-25
+closed: 2026-12-25
 generated: {by: claude-code, at: "2026-12-25T18:44:39+08:00"}
 ---
 
@@ -90,6 +91,10 @@ dsm already followed the rule (anfs-r569a: `DsmUi.carry`, no `?repo=` on a link;
 POST's body).
 
 ## Log
+
+### 2026-12-25
+
+- state: ready → done (claude-code)
 
 - 2026-12-25: merged (ff) sdk 55b2b91 (ui-kit: `Facets.except(*keys)`, the page updates at `/updates/<show>`,
   Sort and Pager no longer drop `show`, Telemetry leaves `/updates/...` untraced; the README's rule).
