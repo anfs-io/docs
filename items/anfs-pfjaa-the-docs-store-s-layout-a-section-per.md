@@ -1,0 +1,276 @@
+---
+type: item
+id: anfs-pfjaa
+title: "The docs store's layout: a section per kind of document, each written by one tool (format 3)"
+kind: plan
+state: draft
+unit: dsm
+needs: person
+alias: [venture]
+created: 2026-12-25
+generated: {by: claude-code, at: "2026-12-25T20:31:24+08:00"}
+---
+
+# The docs store's layout: a section per kind of document, each written by one tool (format 3)
+
+The standard layout of every docs store, decided here in anfs: anfs's, cnfs's and rws's stores follow it,
+then every organisation's. It supersedes [fern (anfs-534os)](anfs-534os-dsm-several-builders-glossaries-a-store.md)'s
+glossaries and gives [jungle (anfs-vpn5h)](anfs-vpn5h-dsm-store-path-cd-a-docs-store-s.md)'s
+`dsm store cd|path` its second argument. A design and no code: the work is filed as child items once Q1-Q16 are answered.
+
+## The problem: a kitchen sink
+
+The store began as `units/` and `items/`; every kind since was dropped wherever its writer put it.
+Counted 2026-12-25 (`find`, files by kind):
+
+- **anfs's root holds 10 files beside README.md, of 6 types and none**: two roadmaps, a deliverable, the glossary, two guides
+  (`AGENT-NATIVE-OVERVIEW.md`, `COMMANDS.md`), a note, a review (`AGENT-NATIVE-REVIEW.md`), format 1's
+  `MIGRATION.md`, an untyped `BACKLOG.md` stub that says it moved, and a `.DS_Store`.
+- **Directories no rule names**: anfs's `dev-process/` (guides and notes), `reviews/` (one standalone review),
+  `notes/` holding six evaluations that are research (`cim-eval.md`, `herdr-eval.md`, ...); cnfs's
+  `glossaries/partitia.md` (a glossary typed `note` so lint skips it), `experts/` (17 files for outside
+  experts), `notes/archive/adrs` and `plans`.
+- **The same thing named three ways**: decisions are `adr/` in anfs and rws, `adrs/` in cnfs; a unit's log is
+  `.log.md`, `.progress-log.md` and `.patrol-log.md` in one cnfs unit (9 units have two or three).
+- **Attachment parts invented per writer**: anfs's items have 14 part names beyond FORMAT's (`.04a-log`,
+  `.polish-log`, `.time-log`, `.statusline-log`, `.fleet`, `.flows`, `.critique`, `.audit-core`, `.inventory`,
+  `.residue`, a `.residue-remove.sh`); 1,124 Markdown files in `items/`: 928 items, 196 attachments.
+- **A release in three places**: vrm's record in the store (`releases/anfs-0.51.0.md`), rsm's release notes
+  as a report (`reports/2026-12-23T2127-release-notes.md`), consumers' "What's new" in kernel
+  (`docs/releases/0-51.md`). Reports are one flat directory of every entry's runs.
+- **One glossary a store**, so cnfs cannot say IAM Account and CRM Account; agents' documents (store
+  AGENTS.md in cnfs only, the space's AGENTS.md in its source, skills) follow no rule.
+- **Agents choose paths.** `dsm doc create` places what it covers, but a unit, a unit's attachment, a
+  decision, a glossary term, a roadmap line and a moved document have no command, so the writer picks
+  a path (below, "What dsm places today").
+
+## What makes wsm's design clean, applied here
+
+1. **Few nouns, each one thing, named for what it is** (organisation, space, source, repository): a
+   store's top-level directory is a **section** named by the noun a reader looks for, never by a tool.
+2. **Every key has one owner** (space.yml's blocks by package, anfs-98gdy): every section has one tool
+   that writes it, and `.anfs/store.yml` is keyed by tool the same way.
+3. **Convention, not configuration**: the sections and their names are the format's, the same in every
+   store; a store declares only what is its own (an extra section, its products).
+4. **Named, never pathed** (`wsm cd <space>`, ids not paths): `dsm store cd|path <store> [section]`, and
+   the agent names a document's type, never its path.
+5. **One copy, linked** (a source linked into a space): users' docs stay in the product they describe;
+   the store names them as a linked section and reads them.
+6. **The tree reads up** (a subspace's store holds what differs): unchanged.
+7. **Checked against a schema** (`wsm validate`): `dsm validate` fails a file outside its section.
+
+**The organising rule: a section per kind of document, named by its noun, written by one tool, under
+that tool's key in store.yml.** By tool alone was weighed seriously and rejected for paths: dsm owns
+nine of the twelve kinds, so `dsm/` would be the kitchen sink renamed; tool names leak into what people
+browse (GitHub, the ui) and break on a rename (`units/chorus.md` outlived chorus). It is right for
+*configuration and ownership*, which is where it is used. By audience fails because the work is read by
+everyone and a release has two audiences; by lifecycle splits one reader's search over three directories.
+Audience and lifecycle are each section's attributes, shown by `dsm store show`, not directories.
+
+## The tree
+
+```
+<store>/                    OWNER   AUDIENCE                 HOLDS                                LIFECYCLE
+├── README.md               dsm     people: the front door   what the project is; sections table  living; table generated
+├── AGENTS.md               dsm     agents: the front door   the map, the rules; sections table   living; table generated
+├── .anfs/                  dsm     dsm                      id, store.yml, commits-map, migration.md  dsm's own
+├── roadmap/                dsm     the person, developers   roadmap*.md, deliverable.md          living
+├── units/                  dsm     developers, agents       <unit>.md, its catalog, attachments  idea → active → done (derived)
+├── items/                  dsm     developers, agents       <id>-<slug>.md, attachments, qa.yml  draft → ready → done|dropped
+├── decisions/              dsm     developers, agents       ADRs (MADR 4)                        proposed → accepted (frozen)
+├── glossary/               dsm     developers, agents       shared.md, <domain>.md               living, a term a commit
+├── standards/              dsm     developers, agents       standards                            draft → stable → deprecated
+├── guides/                 dsm     developers, agents       developers' guides                   draft → stable → deprecated
+├── notes/                  dsm     anyone                   working notes, notes/archive/        free; promoted or archived
+├── reports/<entry>/        rsm     the person               <YYYY-MM-DDTHHMM>.md                 generated, never edited
+├── releases/               vrm     the person, developers   <release>-<version>.md, .notes.md    generated, never edited
+├── context/                cxm     agents                   a space's context documents          generated
+└── (linked) consumers/<product> → <product repo>/docs/    users: concepts, guides, glossary, "What's new"   versioned with the code
+```
+
+- **The root holds the two front doors only.** Their sections tables are generated between markers
+  (`dsm store render`, as a unit's item list is: the one kind of generated text committed).
+- **A store's own section** (cnfs's `experts/`) is declared in `dsm.sections` with its audience and the
+  types it holds; an undeclared top-level directory is a fail.
+- **Items and units keep their paths**: 1,124 files and every `Dsm-Item:` stay put; ids, not paths, find them.
+
+## Audiences, and agents' documents
+
+- **Users (consumers)** read the product's docs: its repo's `docs/` (kernel's concepts, guides, reference,
+  releases, its glossary), versioned and installed with the code, so the ui's Help reads the copy that
+  matches the installed version. The store names each product in `dsm.products` and lints its words.
+- **Developers** read the store: everything above but `consumers/`.
+- **Agents read the same documents as people: no variants, no generated copies.** What is the agents'
+  alone lives in three fixed places: the store's AGENTS.md (the map), the repos' and spaces' AGENTS.md
+  (wsm's files, where harnesses look), and skills (psm's, in sources: procedures that link a standard or
+  guide, never restate it). A guide may end with an `## Agents` heading for what only an agent needs;
+  no `audience:` front matter, since the section says it.
+
+## Glossaries: a domain each, DDD's bounded contexts
+
+- **A domain** (DDD's bounded context; "context" is taken by cxm's documents, Q7) is a part of the store's
+  work with words of its own: `glossary/<domain>.md`, `type: glossary`, `units: [...]` in its front matter.
+  A unit is in one domain at most; `glossary/shared.md` holds the words every domain uses.
+- **A term is unique within its domain**, so IAM's Account and CRM's Account are both terms; a shared
+  term is never redefined by a domain; outside its domain a term is said qualified ("IAM Account").
+- **Avoided words are scoped**: a domain's in its units' items and documents, the shared glossary's everywhere.
+- **The consumers' glossary is a product's**, in its user docs (`docs/concepts/glossary.md`), terms unique
+  per product; a developers' glossary links a consumers' term, never defines it.
+- **Everything else stays in the store** (the person, against Pocock's layout): no `GLOSSARY.md`,
+  `CONTEXT.md` or `docs/adr/` beside the code; the store's tree (space.yml) ties the words to the repos.
+- anfs's domains, from its glossary's groups: shared, fleets, bus, agents, docs. cnfs's: shared (URN,
+  partition, tenant, engine, host app) and each engine or gem with words of its own (iam, crm, books,
+  bookings, tenanted, ...), the person's 2026-12-25 view. rws: shared only, until it needs more.
+
+## Releases, reports, items, units, logs, attachments
+
+- **A release is written once in each audience's place**: vrm's record `releases/<release>-<version>.md`,
+  its notes as its attachment `releases/<release>-<version>.notes.md` (rsm's release-notes output, no
+  longer in `reports/`), and consumers' "What's new" in the product's `docs/releases/` (vrm's `notes.publish`).
+- **Reports by entry**: `reports/<entry>/<YYYY-MM-DDTHHMM>.md`, so a report's history is one directory.
+- **Attachment parts are a closed set**, for items and units alike: `log`, `research`, `review`,
+  `findings`, each with an optional `-<topic>` (`.log-progress.md`, `.review-workos-2026-12-18.md`), plus
+  `.qa.yml` and one directory `.<part>/` for raw evidence (transcripts, scripts, screenshots).
+- **A document attaches to its work** when it serves one item or unit (an evaluation is research of the
+  item that asked for it); only what serves none is a note.
+
+## How tools find their part: store.yml by tool
+
+```yaml
+# dsm: the store, its sections, its work and its documents
+dsm:
+  prefix: cnfs
+  format: "3"
+  priorities: {1: a small team would miss it in the first week of daily use}
+  planned: [marketing, social]
+  products: {partitia: cnfs/partitia, appwork: cnfs/appwork}   # linked sections: consumers/<product>
+  sections: {experts: {audience: domain experts, types: [note, guide]}}   # the store's own
+  glossary: {vocabulary: warning}
+# rsm: its settings for this store's reports (a block only when a tool has one)
+rsm: {}
+```
+
+dsm's keys move under `dsm:` (as anfs-98gdy moved space.yml's); each tool reads only its block, and
+each block is checked by its package's `store.schema.yml` (as `section.schema.yml` checks space.yml's).
+Tools still write through dsm (`dsm doc create --from`, anfs-860hm), so the section's path is dsm's alone.
+
+## The agent names the type, dsm places it
+
+The person's model holds for most kinds today and becomes a rule: **an agent says what a document is;
+dsm chooses its path, its front matter and its name** (`--name` at most a file name).
+
+- **What dsm places today**: items (`dsm create`), an item's research, review and findings (`--attach`),
+  adr, standard, guide, the one glossary and note (`dsm doc create --type`), a tool's report, release and
+  context (`--from`), log lines (`dsm log create`), questions (`dsm ask`), notices (`dsm notice post`).
+- **What agents write by hand, so the path is theirs**: units, a unit's attachments (cnfs's 10 reviews),
+  a unit's decision `### D<n>.`, glossary terms, catalog rows, roadmap lines, attachment directories and
+  other parts, and any move or retype (the anfs root's guides, `reviews/`, `notes/*-eval.md` came so).
+- **Missing commands**: `dsm unit create`; `dsm create --attach <part> <unit|item>` for every part and
+  `--attach files`; `dsm decision create --unit`; `dsm glossary create <domain> --units` and `dsm glossary
+  term add|set <domain|product> <term>`; `dsm feature create <unit>`; `dsm roadmap add <id> --now|next|later`;
+  `dsm doc move <path> --type` (re-homed, links rewritten); `dsm store init` and `dsm store render`.
+
+## Skills, and how DDD and grilling become dsm material
+
+The **dsm skill owns the store's design**: a Layout section (the rule, the sections, "name the type"),
+and `references/setup.md` for a new store, which an agent setting up a space follows: `wsm create -i`
+asks dsm's block (own store or the parent's), then `dsm store init -i` asks the store's questions (its
+prefix, its products and their repos, its first domains, grilled with the person). No new skill:
+orient reads a store, domain-modeling writes words, both through the dsm skill's commands.
+
+| Output of a grilling session | Written by | As | Command |
+|---|---|---|---|
+| a design to decide | the session talking with the person | a plan item, its questions | `dsm create --kind plan --needs person`, `dsm ask` |
+| an evaluation behind it | a subagent | the item's research | `dsm create --attach research` |
+| a word settled (the person's answer) | that session, domain-modeling | a term in its domain's or product's glossary | `dsm glossary term add` |
+| a domain found | that session | `glossary/<domain>.md` | `dsm glossary create` |
+| a decision in one unit / across units | that session | a unit's `D<n>` / an ADR | `dsm decision create --unit` / `dsm doc create --type adr` |
+| what happened | any | the item's log | `dsm log create` |
+
+A subagent never settles a word or a decision: it proposes them as the item's questions. Upstream
+`grill-with-docs` calls `domain-modeling` by name and so gets ours, which writes only through dsm.
+
+## Sections and `dsm store cd|path`
+
+`dsm store path [store] [section] [product|domain]`, and `cd` the same through dsm's shell function
+(jungle): `dsm store cd anfs items`, `dsm store path cnfs glossary iam` (the file), `dsm store cd cnfs
+consumers partitia` (partitia's `docs/`). A first argument that is a section's name and no store's is the
+current store's section (`dsm store cd decisions`); a prefix may not be a section's name. `dsm store show`
+lists `SECTION OWNER AUDIENCE TYPES FILES PATH`; completion offers stores, then sections, then products or domains.
+
+## What `dsm validate` checks
+
+- **[layout]** (fail): a root file other than the front doors; a top-level directory that is no section;
+  a typed document outside the section that holds its type (fix: `dsm doc move`).
+- **[attachment]**: a part outside the closed set (fail); **[front-door]**: a sections table out of date (warn).
+- **[glossary]** per domain and product: a term once in its domain (fail), a shared term redefined
+  (fail), a unit in two domains (fail), `units:` resolve (fail); **[vocabulary]** scoped to the domain.
+- **[store]**: each block of store.yml against its tool's schema; an unknown block (warn).
+- **[consumers]**: each product's repo is in the tree and has its `docs/` (fail); a `GLOSSARY.md`,
+  `CONTEXT.md` or `docs/adr/` in a repo of the tree (warn: it belongs in the store).
+
+## The migration: format 3, one `dsm migrate --to 3`
+
+Paths move, so this is format 3, one step per store and no compatibility (nothing is in production): it
+includes 2.6's steps (rws is at 2.1), writes the moves with `git mv`, rewrites links (`--move`'s code),
+and records old → new in `.anfs/migration.md`. The person runs it on each store, the end-to-end test,
+when no job has the store open (`agm job list`).
+
+- **anfs**: the two guides → `guides/`; `AGENT-NATIVE.md` → `notes/`; `AGENT-NATIVE-REVIEW.md` and
+  `reviews/claude-settings.md` → their item's review, else `notes/`; `ROADMAP*.md`, `DELIVERABLE.md` →
+  `roadmap/`; `MIGRATION.md` → `.anfs/`; `BACKLOG.md` and `.DS_Store` deleted; `adr/` → `decisions/`;
+  `dev-process/` → `guides/` and `notes/` by type; `notes/*-eval.md` → research of the item its
+  `items:` names (else stays); the odd parts renamed to the set; reports into `reports/<entry>/`, the
+  release notes beside their release; `GLOSSARY.md` split into `glossary/` (the split proposed as questions).
+- **cnfs**: `adrs/` → `decisions/` (names kept, `docs.adr` gone); `glossaries/partitia.md` → `glossary/`
+  domains; units' logs to `.log-<topic>.md`; `experts/` declared a section; AGENTS.md given the table.
+- **rws**: `adr/` → `decisions/`; `products: {infra: rws/infra}`; 2.1 → 3.
+
+## Size
+
+Large, six child items in order: (1) FORMAT.md 3, store.yml by tool, sections, `[layout]`, `dsm store
+show|render|init`; (2) domains (fern's work, reshaped); (3) the placement commands; (4) `dsm migrate --to
+3`, then the person runs it on the three stores; (5) rsm's reports by entry and vrm's notes beside the
+release; (6) the ui's Documents and Glossary pages by section and domain, the dsm and domain-modeling skills.
+
+## Risks
+
+- **Links outside the store** (code READMEs, AGENTS.md, skills naming `docs/adr/...`) are not rewritten:
+  the migration lists every hit it finds in the tree's repos (`rg -L`) for a follow-up commit there.
+- **A flag day**: an older dsm misreads a format 3 store, so every host updates dsm before the store's pull.
+- **The glossary split needs judgement**: which domain a term and a unit belong to is the person's, asked once.
+- **Open branches** that touch moved files conflict: migrate when no job has the store open.
+- **Upstream skills** that write files beside code are caught only by `[consumers]`'s warning.
+
+**Needs the person:**
+
+1. The organising rule: a section per kind of document, named by its noun, written by one tool, under that
+   tool's key in store.yml; not directories named by tool, audience or lifecycle. Rec: yes.
+2. The sections and their names are the format's, the same in every store (cnfs's `adrs/` goes); a store's
+   own section only by `dsm.sections`. Rec: yes.
+3. `adr/` becomes `decisions/` (MADR's own default, `dsm decision`'s noun), ADR file names kept. Rec: yes.
+4. The root holds README.md and AGENTS.md only, their sections tables generated; the roadmaps and the
+   deliverable go to `roadmap/`. Rec: yes.
+5. Users' docs stay in each product's repo, versioned and installed with it (the ui's Help reads them), named
+   by `dsm.products` as linked sections `consumers/<product>`; every developers' document is in the store. Rec: yes.
+6. Agents read the people's documents, no variants; agents' own material only in AGENTS.md, skills (linking,
+   never restating) and an optional closing `## Agents` heading. Rec: yes.
+7. "Domain" names DDD's bounded context in the store (`glossary/<domain>.md`), since "context" is cxm's;
+   Avoid: context, bounded context. Rec: yes.
+8. Domains as proposed: `glossary/shared.md` and `glossary/<domain>.md` with `units:`, a unit in one domain,
+   terms unique within a domain, avoided words scoped; fern (anfs-534os) dropped, superseded by this. Rec: yes.
+9. The first domains: anfs's shared, fleets, bus, agents, docs; cnfs's shared plus each engine or gem with
+   words of its own; rws's shared; the unit mapping proposed in child item 2. Rec: yes.
+10. "Section" is a store's top-level part, and `dsm section` and `wsm section` (which print a space.yml block)
+    become `dsm block` and `wsm block`, the glossary's word, so neither tool has two meanings. Rec: yes.
+11. A release's notes beside its record (`releases/<release>-<version>.notes.md`), not in `reports/`; reports
+    by entry, `reports/<entry>/<YYYY-MM-DDTHHMM>.md`. Rec: yes.
+12. `.anfs/store.yml` by tool: dsm's keys under `dsm:`, a block per tool that has settings here, each checked
+    by its package's `store.schema.yml`. Rec: yes.
+13. "The agent names the type, dsm places it" as a rule, and the missing commands listed above built before
+    the migration, so after it no agent writes a path. Rec: yes.
+14. The dsm skill owns the store's design (a Layout section, `references/setup.md` for a new store with `dsm
+    store init -i`); no new skill. Rec: yes.
+15. Format 3 by one `dsm migrate --to 3` a store, no compatibility, run by you on anfs, cnfs and rws as the
+    end-to-end test once child items 1-4 are merged. Rec: yes.
+16. File the six child items in the order under Size, each `after` the one before, when these are answered. Rec: yes.
