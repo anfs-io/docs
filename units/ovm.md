@@ -260,6 +260,7 @@ source at its release tag; nothing was tried in a running Obsidian).
 - [anfs-w2yw](../items/anfs-w2yw-pvm-left-core-as-stack-s.md) idea, draft: pvm left core as stack's `ovm` (`units/ovm.md`).
 - [anfs-ck9e](../items/anfs-ck9e-apex.md) idea, draft: apex
 - [anfs-5hi9](../items/anfs-5hi9-review-pjm-what-it-is-where-it-lives.md) task, draft: Review pjm: what it is, where it lives (rjayroach's source), keep, move or remove
+- [anfs-fblv4](../items/anfs-fblv4-ovm-moves-to-rjayroach-s-source-a-person.md) plan, draft: ovm moves to rjayroach's source; a person's links into a space become wsm's, outside space.yml
 - [anfs-b619](../items/anfs-b619-pvm-to-ovm.md) plan, done: pvm leaves core as `ovm`, in `stack/obsidian`; vaults stop being a resource
 - [anfs-0o0q](../items/anfs-0o0q-vaults-home.md) plan, done: `~/vaults` is where vaults are; no registry, no scan
 - [anfs-v5b1](../items/anfs-v5b1-tasks.md) plan, done: `ovm tasks`: the open tasks of a vault, the source `pjm` pulls from
