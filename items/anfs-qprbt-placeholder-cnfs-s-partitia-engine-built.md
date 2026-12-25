@@ -3,9 +3,10 @@ type: item
 id: anfs-qprbt
 title: "Placeholder: cnfs's Partitia engine built on the anfs SDK; cnfs development moves to this Mac"
 kind: idea
-state: draft
+state: dropped
 alias: [nutmeg]
 created: 2026-12-23
+closed: 2026-12-25
 generated: {by: claude-code, at: "2026-12-23T03:07:39+08:00"}
 ---
 
@@ -27,3 +28,9 @@ engine check`), merged into partitia's main locally, not pushed (the person revi
 anfs-g61vs's questions, unanswered, taken as Claude's choices for the person to review: same host
 first; verbs in the order spaces, records, reports, people; no events yet. What the SDK lacks is
 reported here, not changed in anfs's repos by that agent.
+
+## Log
+
+### 2026-12-25
+
+- state: draft → dropped (claude-code): moved to cnfs-w3o9 (cnfs/technical's docs store)
