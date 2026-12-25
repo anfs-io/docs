@@ -443,6 +443,10 @@ The jobs, with what each adds to its renames:
 
 ## Log
 
+### 2026-12-26
+
+- anfs source ssh removed (the person's decision; the --ssh rename dropped): the command, gitsrc_ssh, anfs_repo_ssh and anfs_repo_ssh_url, the verbs file's ssh row, their tests and docs; anfs.source.ssh gone from the SDK and the ui's and fleet-ui's copies; kernel a41d2b10, 71b66efb; sdk 7df03f6
+
 ### 2026-12-24
 
 - part B merged: agm job (was agm work), ANFS_JOB, $XDG_DATA_HOME/anfs/jobs, runtime's route names; kernel 93628eaa, extensions 968e986, anfs/anfs 7966bb3, runtime 9280fc3, sdk 4b15373; the coordinator moves the jobs home, repairs the worktrees, rebuilds anfsd
@@ -681,6 +685,10 @@ Asked (answered below): `anfs source ssh` (a source's remote from https to ssh) 
 a) `anfs source update [<source>...] --ssh`. b) a verb `ssh` added to the verbs file. Rec: a.
 
 **Decided:** (the person, 2026-12-24) a: `anfs source update [<source>...] --ssh`.
+
+**Decided:** (the person, 2026-12-26) the `--ssh` rename is dropped and `anfs source ssh` is removed
+entirely (no alias, no message), as `wsm repo ssh` was (anfs-pdmzq): anfs does not switch a
+source's remote; `ANFS_GITHUB_SSH=true` clones over ssh. No `--ssh` anywhere.
 
 ppm's job (claude-code), merged: kernel 5e68a676, sdk 9204710, extensions 4b4164d.
 - `CLI_NOUN=package`: `package list|show|install|upgrade|remove|prune|path|cd|move|implode`, typed
