@@ -328,10 +328,14 @@ at rws's store (its migration to 2.6) later.
 f63b0a3, its unit lists rendered ba90306; old head 58a5bac; dsm validate clean; not pushed), so the
 chorus path and the 2.6 alias step are deleted in the job.
 
-**Needs the person:** two new verbs in core's `lib/anfs/verbs`, `commit` and `resolve` (dsm's
+Q8. Asked (answered below): two new verbs in core's `lib/anfs/verbs`, `commit` and `resolve` (dsm's
 `record commit`, a tool's own commit of what it wrote through the store layer; `record resolve`, an
-id or alias to its record): the grammar wants a command's last word a verb. Rec: yes. And the
-landing (`merge: person`) in the order the log gives, then the cnfs changes (tier 3).
+id or alias to its record): the grammar wants a command's last word a verb. Rec: yes.
+
+**Decided:** (the person, 2026-12-26) Q8 yes: `commit` and `resolve` join core's verbs.
+
+**Needs the person:** the landing (`merge: person`) in the order the log gives, then the cnfs
+changes (tier 3).
 
 ## Log
 
