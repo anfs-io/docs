@@ -26,6 +26,12 @@ id). Beside the rail and the filters the list's pane is 874 px at 1440, so Title
 (anfs-rp3dk): it predates it. The kit had no way to say "this column takes the rest, the others
 their content's width".
 
+## Decisions
+
+**Decided:** (dimple Q1, the person, 2026-12-27) Waiting on, the column the person acts on, is one
+of the last to hide. As the list narrows the columns hide in this order: Kind, then Updated, then
+Unit, then Waiting on; ID, Title, State and Priority stay.
+
 ## Log
 
 ### 2026-12-27
