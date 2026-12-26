@@ -80,4 +80,3 @@ item.state = "done"; item.save              # wim.item.update, the changed field
 6. The ui's plugins and routes on the models, where they read or write records (the drift removed).
 7. The cnfs patch for partitia (handed back).
 
-**Blocked by:** nothing.
