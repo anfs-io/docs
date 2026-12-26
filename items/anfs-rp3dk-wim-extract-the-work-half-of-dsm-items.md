@@ -5,7 +5,7 @@ title: "wim: extract the work half of dsm (items, units, the graph) into its own
 kind: plan
 state: draft
 unit: dsm
-needs: person
+
 alias: [mambo]
 created: 2026-12-26
 generated: {by: claude-code, at: "2026-12-26T08:05:10+08:00"}
@@ -324,4 +324,6 @@ Asked (answered below):
 **Decided:** (the person, 2026-12-26) yes to Q1-6, as recommended. Q7 is open: the person looks
 at rws's store (its migration to 2.6) later.
 
-**Needs the person:** Q7.
+**Decided:** (the person, 2026-12-26) Q7 go: rws's store migrated to 2.6 by the coordinator (rws/docs
+f63b0a3, its unit lists rendered ba90306; old head 58a5bac; dsm validate clean; not pushed), so the
+chorus path and the 2.6 alias step are deleted in the job.
