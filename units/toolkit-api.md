@@ -174,7 +174,6 @@ Plans: `../items/anfs-tz42-rpc.md`, `02-socket`; then anfs-ui's client (plan 04,
 - [anfs-qf7y4](../items/anfs-qf7y4-each-tool-keeps-its-own-sqlite-index-of.md) idea, draft: Each tool keeps its own SQLite index of its records, as dsm does, if a command gets slow
 - [anfs-ts6zw](../items/anfs-ts6zw-rebuild-the-sdk-once-the-rest-grammar.md) task, draft: Rebuild the SDK once the REST grammar and validate step 1 have landed
 - [anfs-j46zc](../items/anfs-j46zc-anfs-model-s-gaps-from-anfs-console.md) task, draft: anfs-model's gaps from anfs-console: question and document shows, space create's commit
-- [anfs-sbfx0](../items/anfs-sbfx0-anfs-model-generated-activemodel-models.md) plan, draft: anfs-model: generated ActiveModel models over the SDK, apps keep only routes and permissions
 - [anfs-l9ep](../items/anfs-l9ep-ui-in-core.md) plan, done: ui-in-core — log
 - [anfs-tz42](../items/anfs-tz42-rpc.md) plan, done: `anfs rpc`: the toolkit's API as a filter
 - [anfs-smnb](../items/anfs-smnb-socket.md) plan, done: The socket: `anfs rpc` reachable from containers, and pcm's grant
@@ -191,5 +190,6 @@ Plans: `../items/anfs-tz42-rpc.md`, `02-socket`; then anfs-ui's client (plan 04,
 - [anfs-etut4](../items/anfs-etut4-the-skills-cli-from-homebrew-called.md) task, done: The skills CLI from Homebrew, called directly: no npx, no registry lookup per call
 - [anfs-fzo46](../items/anfs-fzo46-retire-anfs-dev-builder-commands-to-the.md) plan, done: Retire anfs/dev: builder commands to the kernel, bench to vrm, boxes deleted, e2e to tests/
 - [anfs-vez6n](../items/anfs-vez6n-a-performance-history-benchmarks-timed.md) plan, done: A performance history: benchmarks timed on fixtures, a release step, anfs tool bench
+- [anfs-sbfx0](../items/anfs-sbfx0-anfs-model-generated-activemodel-models.md) plan, done: anfs-model: generated ActiveModel models over the SDK, apps keep only routes and permissions
 - [anfs-772j](../items/anfs-772j-extract-anfs-web-the-shared-roda-base.md) plan, dropped: Extract anfs-web: the shared Roda base gem and base image target in core (anfs-ui unchanged)
 <!-- /dsm:items -->
