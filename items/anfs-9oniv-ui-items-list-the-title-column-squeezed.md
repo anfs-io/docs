@@ -36,6 +36,7 @@ Unit, then Waiting on; ID, Title, State and Priority stay.
 
 ### 2026-12-27
 
+- fixed (dimple Q1): kernel 6274d77b, wim's list hides Kind below a 64rem list, Updated below 56rem, Unit below 48rem, Waiting on below 42rem; ID, Title, State, Priority stay (no ui-kit change: a column's width: already carries its hide). Tests: wim's plugin tests 109 runs, 0 failures (the new one fails before); ownership, layering, calls pass. Headless (Playwright's headless shell) after anfs ui restart, 200: 1440 filters open (876 px list) Waiting on shown, Kind and Updated hidden, Title 270; 1440 folded all columns; 1280 (716) also Unit hidden; 1024 (460) also Waiting on hidden, Title 109; 390 the phone's rows. Screenshots /private/tmp/claude-501/s/890545998482/scratchpad/title-col/order-*.png. Coordinator's agent.
 - state: draft → done (claude-code)
 - fixed: sdk b83820c (ui-kit: a Column's main: takes the free width, the others their content's; the box a container), kernel fdd056cb (ui, fleet-ui: the ui-kit vendored again), d944c489 (wim's list: Title main, columns hide by the list's width)
   - Predates the split: dsm's plugin at kernel 7e082e14 had the same widths (the id's w-44 since 5aaee1ee, 2026-12-25).
