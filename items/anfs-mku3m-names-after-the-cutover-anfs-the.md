@@ -80,6 +80,10 @@ and rws's .anfs; not the tap's (it waits for the next release); then this Mac up
 
 ## Log
 
+### 2026-12-27
+
+- Its unmerged branch (144767d) moved from work/ to ~/.local/share/anfs/jobs/mku3m/homebrew-tap (navy's cleanup, 2026-12-27): kept for this item, not merged.
+
 - Built (claude-code, 2026-12-24) on branch mku3m in each repo, rebased on each main after the
   0.51.0 release, not merged, not pushed: kernel 42552f5e (3 commits), extensions dfb0613, anfs
   c5d9ad5, homebrew-tap 144767d, docs store d676635 (the developers' glossary). The rename:
