@@ -233,3 +233,13 @@ in place of its own (`org.owns?`, the children regex); the live push stays. Done
 sdk's schema exported again from that anfs and generated (wim.item.update's `if`, the
 `version` fields: a commit on the sdk branch then), the sdk landed; then the kernel's ui commit
 (4), the ui rebuilt (`pcm build ui && pcm up ui`); the cnfs patch last.
+
+## Log
+
+### 2026-12-27
+
+- Landed: kernel main a1aeb5a5, sdk main 47c8605 (milestone ff-merged; the branches and worktrees removed)
+  - kernel@0418b854 cli.sh cli_field_err; @02d50485 wim version and --if; @97a2b930 wsm version; @c60eb10d and @a1aeb5a5 the SDK and ui-kit vendored again (sdk@47c8605).
+  - sdk@0d2b475 Stale, field errors, the cache; @769f367 anfs-model; @be89c58 ui-kit through the client's cache; @511f238, @7194714 and @47c8605 the schema, stubs and models again (the models' version and if: now wim's and wsm's).
+  - Checked: wim, wsm list/manage/reserved and core verbs.bats green; ui and fleet-ui suites as main (the ui's 3 known fails); the ui restarted, /anfs/technical/items 200; Anfs::Item.where(space: "anfs/technical", state: "draft").count under the read grant (404).
+  - Still to do: the cnfs patch, partitia-anfs onto anfs-model (refreshed against partitia's main: the coordinator's scratchpad, milestone/cnfs-v2.patch); not pushed.
