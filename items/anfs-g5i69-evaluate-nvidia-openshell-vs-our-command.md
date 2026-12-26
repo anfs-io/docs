@@ -227,3 +227,9 @@ PCM_CONTAINERS_HOME=~/work/openshell-spike/containers \
 
 The token then lives only in the gateway's encrypted store; the box gets a placeholder. The run's
 result (a commit on `job/<name>`, or the error) settles recommendation 3.
+
+## Log
+
+### 2026-12-27
+
+- Its unmerged branch (aaa5d02) moved from work/ to ~/.local/share/anfs/jobs/g5i69/extensions (navy's cleanup, 2026-12-27): kept for this item, not merged.
