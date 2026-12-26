@@ -52,6 +52,7 @@ reached on localhost and the tailnet only; never outside-facing. Its conventions
 - [anfs-6i0px](../items/anfs-6i0px-anfs-ui-restart-unloads-the-launchd.md) bug, draft: anfs ui restart unloads the launchd agent, then cannot load it again, leaving 9292 down
 - [anfs-9w6ck](../items/anfs-9w6ck-fleet-ui-breaks-on-the-regenerated-sdk.md) bug, draft: fleet-ui breaks on the regenerated SDK: views index typed results as hashes
 - [anfs-q0464](../items/anfs-q0464-the-dashboard-s-job-becomes-task-in-the.md) task, draft: The dashboard's job becomes task in the ui: Anfs::Jobs, its pages, labels and the old /jobs routes
+- [anfs-1vd41](../items/anfs-1vd41-the-ui-s-tests-run-natively-no-podman.md) task, draft: The ui's tests run natively: no podman image for a ui that runs natively
 - [anfs-1kqgu](../items/anfs-1kqgu-core-ui-s-kinds-row-actions-to-the-roda.md) task, done: core ui's kinds' row actions to the Roda conventions: the verb on the resource, the CSRF token
 - [anfs-1nui0](../items/anfs-1nui0-chorus-ui-item-pages-404-for-5-character.md) bug, done: chorus UI: item pages 404 for 5-character ids (the id route allows 4 only)
 - [anfs-37q5x](../items/anfs-37q5x-anfs-ui-and-the-tenant-console.md) idea, done: anfs-ui and the tenant console: OpenTelemetry to pcm's telemetry stack (evaluation)
