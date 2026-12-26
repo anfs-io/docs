@@ -3,11 +3,11 @@ type: item
 id: anfs-71xty
 title: "An organisation's sources.yml with repositories:, read in place (no links in ~/.config/anfs)"
 kind: plan
-state: draft
+state: dropped
 unit: config
-needs: person
 alias: [tailor]
 created: 2026-12-27
+closed: 2026-12-27
 generated: {by: claude-code, at: "2026-12-27T02:31:33+08:00"}
 ---
 
@@ -22,6 +22,8 @@ a link, `~/.config/anfs/organizations/<org>.yml`, made by `anfs source pull`. Th
 similar file that also clones repositories, calls its list `repositories:`.
 
 ## Questions
+
+Asked (answered below):
 
 1. **The file is `sources.yml` and its list is `repositories:`,** as space.yml's: each entry one
    repository of the organisation (a source, in the glossary's words). `organization.yml` goes;
@@ -40,3 +42,13 @@ similar file that also clones repositories, calls its list `repositories:`.
    pull`; every organisation's default source renamed (anfs, cnfs, lgat, rjayroach, roteoh, rws:
    their `.anfs` repos), no compatibility with the old name (nothing is in production).
 2. The glossary and docs; the links removed on this Mac.
+
+**Decided:** (the person, 2026-12-27) closed: what is settled stays (`organization.yml`, its
+`sources:` and `organizations:` keys, the links in `~/.config/anfs/organizations/`); none of Q1-4 is
+taken.
+
+## Log
+
+### 2026-12-27
+
+- state: draft → dropped (claude-code)

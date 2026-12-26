@@ -302,7 +302,6 @@ None left: the draft's seven were answered on 2026-10-21 (decisions 8–14).
 - [anfs-6622](../items/anfs-6622-pcm-local-env-bats-varlock-test-fails-on.md) bug, draft: pcm-local-env.bats varlock test fails on main: varlock now prints X='local'
 - [anfs-tb0df](../items/anfs-tb0df-deferred-from-the-addressing-review.md) idea, draft: Deferred: from the addressing review: trust, organisations off GitHub, cross-org delegation, knobs
 - [anfs-61j5z](../items/anfs-61j5z-the-paths-register-where-every-activity.md) plan, draft: The paths register: where every activity's files go, read by tools, agents and the ui
-- [anfs-71xty](../items/anfs-71xty-an-organisation-s-sources-yml-with.md) plan, draft: An organisation's sources.yml with repositories:, read in place (no links in ~/.config/anfs)
 - [anfs-vssaf](../items/anfs-vssaf-tools-directories-under-anfs-base-anfs.md) plan, draft: Tools' directories under anfs: <base>/anfs/tools/<name> in every XDG base
 - [anfs-obvd](../items/anfs-obvd-tool-env.md) plan, done: Each tool's `<tool>.env`, one loader, `anfs.conf` gone
 - [anfs-9tgz](../items/anfs-9tgz-config-command.md) plan, done: `<tool> config`: one command group from `lib/anfs/config.sh`, in every tool with settings
@@ -323,4 +322,5 @@ None left: the draft's seven were answered on 2026-10-21 (decisions 8–14).
 - [anfs-t0r8s](../items/anfs-t0r8s-resource-addresses-once-and-for-all-the.md) idea, done: Resource addresses once and for all: the organisation as the namespace, repos as storage
 - [anfs-z4sd7](../items/anfs-z4sd7-clean-up-the-organisations-anfs-repos.md) task, done: Clean up the organisations' .anfs repos: old source lists, core/ and stack/ names, also:
 - [anfs-5pzvj](../items/anfs-5pzvj-one-core-library-for-layered-settings.md) task, done: One core library for layered settings and policies with provenance (layers.sh), adopted
+- [anfs-71xty](../items/anfs-71xty-an-organisation-s-sources-yml-with.md) plan, dropped: An organisation's sources.yml with repositories:, read in place (no links in ~/.config/anfs)
 <!-- /dsm:items -->
