@@ -109,6 +109,7 @@ and 04. 01 only writes the log and reads it, in the format 02 ships as is.
 - [anfs-udzpy](../items/anfs-udzpy-the-bus-s-words-glossaries-how-the-parts.md) task, draft: The bus's words: glossaries, How the parts talk, and the renames they ask for
 - [anfs-wro23](../items/anfs-wro23-glossary-review-coordinator-harness.md) task, draft: Glossary review: coordinator, harness, agent, capability, role and the other agents' words
 - [anfs-qhu8q](../items/anfs-qhu8q-evaluate-chat-as-a-first-class-client-of.md) plan, draft: Evaluate: chat as a first-class client of the anfs Studio (Slack, Teams, Google Chat and others)
+- [anfs-y4jla](../items/anfs-y4jla-evaluate-paperclip-vs-anfs-changelog.md) idea, draft: Evaluate: Paperclip vs anfs (changelog, approach, audience, extensions): a peer, lift its mechanisms
 - [anfs-0xhf](../items/anfs-0xhf-stack-go.md) plan, done: Log: agents/00-stack-go
 - [anfs-fg1v](../items/anfs-fg1v-events.md) plan, done: events: space ids, the log, `events ls`, and the report's events
 - [anfs-6gjf](../items/anfs-6gjf-daemon.md) plan, done: the daemon: NATS, the shipper, dispatch, supervision (index)
