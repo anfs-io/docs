@@ -3,11 +3,12 @@ type: item
 id: anfs-9oniv
 title: "ui items list: the Title column squeezed to a character or a few at desktop widths"
 kind: bug
-state: draft
+state: done
 unit: ui
 repos: [anfs/kernel, anfs/sdk]
 alias: [dimple]
 created: 2026-12-26
+closed: 2026-12-27
 generated: {by: claude-code, at: "2026-12-26T23:59:22+08:00"}
 ---
 
@@ -29,6 +30,7 @@ their content's width".
 
 ### 2026-12-27
 
+- state: draft → done (claude-code)
 - fixed: sdk b83820c (ui-kit: a Column's main: takes the free width, the others their content's; the box a container), kernel fdd056cb (ui, fleet-ui: the ui-kit vendored again), d944c489 (wim's list: Title main, columns hide by the list's width)
   - Predates the split: dsm's plugin at kernel 7e082e14 had the same widths (the id's w-44 since 5aaee1ee, 2026-12-25).
   - Tests: ui-kit test/views/list_table_test.rb (4 runs, 0 failures; fails before: no main:), wim's plugin tests 108 runs, 0 failures (the new one fails before); tests/ownership.sh, layering.sh, calls.sh pass. Run on the host's ruby (no podman), nats stubbed.
