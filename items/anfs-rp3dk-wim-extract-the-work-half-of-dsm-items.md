@@ -5,7 +5,6 @@ title: "wim: extract the work half of dsm (items, units, the graph) into its own
 kind: plan
 state: draft
 unit: dsm
-needs: person
 alias: [mambo]
 created: 2026-12-26
 generated: {by: claude-code, at: "2026-12-26T08:05:10+08:00"}
@@ -334,13 +333,31 @@ id or alias to its record): the grammar wants a command's last word a verb. Rec:
 
 **Decided:** (the person, 2026-12-26) Q8 yes: `commit` and `resolve` join core's verbs.
 
-**Needs the person:** the landing (`merge: person`) in the order the log gives, then the cnfs
-changes (tier 3).
+Q9. Asked (answered below): the landing (`merge: person`) in the order the log gives. Rec: yes.
+
+**Decided:** (the person, 2026-12-26, through the coordinator) Q9 go: land it.
+
+Q10. Asked (answered below): the cnfs changes (tier 3), the patch the job wrote. Rec: yes.
+
+**Decided:** (the person, 2026-12-26, through the coordinator) Q10 go: sent to cnfs/technical's
+coordinator (agm message a5ad98c5; the patch at `~/.local/share/anfs/work/wim-cnfs.patch`) to apply
+on branches and fast-forward, no push.
 
 ## Log
 
 ### 2026-12-26
 
+- Landed (ff-only, not pushed): sdk 25d8038, kernel a53afb62, extensions 2d818ac, anfs/anfs f4eb7e2,
+  runtime 34a03ca, docs (this commit); nozzle-src 5915396e on the kernel. Old heads in the
+  scratchpad's old-heads.txt: sdk cfd6a42, kernel 7e082e14, extensions af12d36, anfs/anfs 7966bb3,
+  runtime 9280fc3, docs 3e03242.
+  After: the schema exported from the installed tools (sdk 25d8038; DriftTest passes) and vendored
+  into ui and fleet-ui; wim and its skill installed, dsm reinstalled, the ui restarted. Fixed on
+  the way: dsm's ui plugin's `:item_id` matcher kept wim's plugin from loading (now `:record_id`);
+  the index and the store's version did not follow the record types, so stores indexed before wim
+  was installed said 0 items (now the types are in both, with a test). dsm 94/94, wim 65/65.
+  dsm validate + wim validate: anfs 0 fails; cnfs clean (186 records, 27 documents; 21 units, 165
+  items); rws clean (20 records, 3 documents; 6 units, 14 items). Left for the person: push.
 - The job built on branch wim in six repos; handed back to the coordinator, not landed
   Branches `wim` (not landed, not pushed): kernel (main..wim), sdk, extensions, anfs/anfs, runtime, and
   this docs store's. Landing order, each `git rebase main` then `git merge --ff-only`: sdk, kernel,
