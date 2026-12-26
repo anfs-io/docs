@@ -3,11 +3,12 @@ type: item
 id: anfs-vrahl
 title: "kinds: a failed build wrote a register of #watch lines only"
 kind: bug
-state: draft
+state: done
 unit: config
 repos: [kernel]
 alias: [hawthorn]
 created: 2026-12-27
+closed: 2026-12-27
 generated: {by: claude-code, at: "2026-12-27T05:10:30+08:00"}
 ---
 
@@ -30,6 +31,7 @@ register written; and its load then reads nothing).
 
 ### 2026-12-27
 
+- state: draft → done (claude-code)
 - fixed: kernel b43e5428, c0aaaca8, e5c5c383 (job kinds-partial), ff-merged; core reinstalled, the live register has pcm's, pmm's, psm's and wsm's rows
   The kinds build (and the sections one) now checks every step's status (ppm list, the tracker's
   manifests, both yq calls: no process substitution), requires a kind row when an installed package

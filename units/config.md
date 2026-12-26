@@ -301,7 +301,6 @@ None left: the draft's seven were answered on 2026-10-21 (decisions 8–14).
 - [anfs-zm2r](../items/anfs-zm2r-review-sudo-for-organization-users-on.md) idea, draft: Review sudo for organization users on their own machines (passwordless, scoped, or none)
 - [anfs-6622](../items/anfs-6622-pcm-local-env-bats-varlock-test-fails-on.md) bug, draft: pcm-local-env.bats varlock test fails on main: varlock now prints X='local'
 - [anfs-tb0df](../items/anfs-tb0df-deferred-from-the-addressing-review.md) idea, draft: Deferred: from the addressing review: trust, organisations off GitHub, cross-org delegation, knobs
-- [anfs-vrahl](../items/anfs-vrahl-kinds-a-failed-build-wrote-a-register-of.md) bug, draft: kinds: a failed build wrote a register of #watch lines only
 - [anfs-obvd](../items/anfs-obvd-tool-env.md) plan, done: Each tool's `<tool>.env`, one loader, `anfs.conf` gone
 - [anfs-9tgz](../items/anfs-9tgz-config-command.md) plan, done: `<tool> config`: one command group from `lib/anfs/config.sh`, in every tool with settings
 - [anfs-ca1h](../items/anfs-ca1h-work-switch.md) plan, done: `ANFS_WORK=<job>`: a job's code on live data
@@ -322,6 +321,7 @@ None left: the draft's seven were answered on 2026-10-21 (decisions 8–14).
 - [anfs-z4sd7](../items/anfs-z4sd7-clean-up-the-organisations-anfs-repos.md) task, done: Clean up the organisations' .anfs repos: old source lists, core/ and stack/ names, also:
 - [anfs-5pzvj](../items/anfs-5pzvj-one-core-library-for-layered-settings.md) task, done: One core library for layered settings and policies with provenance (layers.sh), adopted
 - [anfs-61j5z](../items/anfs-61j5z-the-paths-register-where-every-activity.md) plan, done: The paths register: where every activity's files go, read by tools, agents and the ui
+- [anfs-vrahl](../items/anfs-vrahl-kinds-a-failed-build-wrote-a-register-of.md) bug, done: kinds: a failed build wrote a register of #watch lines only
 - [anfs-vssaf](../items/anfs-vssaf-tools-directories-under-anfs-base-anfs.md) plan, done: Tools' directories under anfs: <base>/anfs/tools/<name> in every XDG base
 - [anfs-71xty](../items/anfs-71xty-an-organisation-s-sources-yml-with.md) plan, dropped: An organisation's sources.yml with repositories:, read in place (no links in ~/.config/anfs)
 <!-- /dsm:items -->
