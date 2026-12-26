@@ -130,3 +130,26 @@ them again at the new place); the person's files (`*.local.env`, pcm's `containe
 2. The migration (data, state, cache), with pcm's containers-down guard.
 3. Config: the paths, every source's `home/.config/<tool>/`, the migration.
 4. This Mac moved (the person's go), then each other host.
+
+## The move (this Mac, 2026-12-27)
+
+Landed: kernel c5c1d7a5 (kinds: no register written without ppm's tracker), 130357dd (the SDK
+vendored again), 39440c85; extensions 8eed8d6; runtime abb15b2; sdk b78c616; anfs 39a630e; cnfs
+6f264e6; lgat 00c2d45; rjayroach 4e88acd. Every directory moved; three more than the plan named
+(cnfs's data and state, rpi-imager's cache). Back up and answering: the containers, nats, anfsd,
+the ui, node-exporter and vm-mac. The log is the coordinator's agent's move.log.
+
+**Needs the person:** split-deb/deb, tapstep-deb/deb and vm-ui/ui are down. Their manifests
+(`~/scratch/<name>/pmm.yml`) name `image: core/debian-13`, renamed `anfs/debian-13` on 2026-12-22
+(kernel e7d081e0), so `pmm up` refuses them (`pmm validate machine`). Their disks and state.yml
+already point at the new paths. Change the image to `anfs/debian-13`, then
+`pmm up -y split-deb/deb tapstep-deb/deb vm-ui/ui`.
+
+**Needs the person:** bitwarden was held back. Its state (keychain, agent.log) stays in
+`~/.local/state/bitwarden`, which its own code names. Its config's link went, and the new one
+comes back with `ppm install -y --reinstall anfs/bitwarden`, which reloads its agent.
+`~/.config/tailscale` stays too.
+
+- `images/truenas/README.md` (extensions) still names `~/.local/state/pmm/...`. A change to that
+  file runs pmm's image check, which already fails here (anfs/pmm-installers is not installed).
+- `~/.local/share/nats/cli` belongs to the NATS CLI itself, not to anfs/nats. It stays.
