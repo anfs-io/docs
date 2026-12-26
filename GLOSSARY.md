@@ -188,9 +188,10 @@ that leaf's spaces.
 ### record
 
 What happened or what is known, written over time by a tool or an agent into a docs store: items,
-reports' output, notices, contexts.
+reports' output, notices, contexts. dsm's noun for any of them (`dsm show`, `dsm list`, `dsm
+record create`), whose files dsm keeps and whose fields the tool that declares its type owns.
 
-- Decided: anfs-x11ls
+- Decided: anfs-x11ls, anfs-rp3dk
 
 ### state
 
@@ -279,12 +280,19 @@ the person skips it.
 
 ### dsm
 
-The docs store manager, anfs/dsm: a space's records (items, units, documents, questions and
-notices) in its docs store, and `dsm validate` over them. It reads an item's progress from the
-commits whose trailer names it.
+The docs store manager, anfs/dsm: a space's docs stores, every record's files in them, its
+documents, questions and notices, and `dsm validate` over the store. The items and units are
+wim's.
 
 - Old names: chorus (the records' commands, until anfs-hgiui; the trailer was Chorus-Item)
-- Decided: anfs-hgiui, anfs-ov2uo
+- Decided: anfs-hgiui, anfs-ov2uo, anfs-rp3dk
+
+### wim
+
+The work item manager, anfs/wim: a docs store's items and units, their catalogs, the `after:`
+graph and their progress, read from the commits whose trailer names them; dsm keeps their files.
+
+- Decided: anfs-rp3dk
 
 ### format
 
