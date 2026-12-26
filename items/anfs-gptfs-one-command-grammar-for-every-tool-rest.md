@@ -441,6 +441,103 @@ The jobs, with what each adds to its renames:
 - other organisations' sources (cnfs/anfs, lgat, rws, roteoh, rjayroach): their own jobs, by
   their spaces; nothing breaks before the last core job.
 
+## Grammar sweep (2026-12-27)
+
+The person's go (Q22): every tool's commands against core's grammar (`lib/anfs/verbs`, `anfs tool
+validate`'s `grammar` row), run on main in a temp HOME for each package that ships a tool (kernel,
+extensions, cnfs/anfs, rjayroach/anfs; anfs, ppm and stm, in `distro/bin`, by tool.sh's
+`_tc_grammar` by hand), and the SDK's schema (458 methods) against the RPC form
+`<tool>.<noun>.<verb>`. The grammar row passes for anfs-callback, anfs-tool, anfs-ui, claude-import,
+cxm, dsm, dvm, hrm, iso, pcm, pmm, ppm, psm, rsm, tsm, vrm, wim and wsm. Kind: **plain** (the
+grammar or a decision settles it; built on the `grammar` branches, or the plan's own job),
+**choice** (a question below), **note** (nothing to change here).
+
+| What | Tool | Proposed | Kind |
+| --- | --- | --- | --- |
+| `job new` (`agm.job.new`): `new` only create's short form | agm | `job create`, typed `new` (`agm.job.create`) | plain, built |
+| `job list`, `job remove` declare `--alias ls`, `rm`; `job list\|show\|path` `--grant read` | agm | dropped: the verbs give them | plain, built |
+| `job add` ends in no verb | agm | `job repo create <job> <repo...>` | choice (Q24) |
+| `dispatch dispatch -n` (`agm.dispatch.dispatch`): the noun and the verb one word | agm | `dispatch route check <event...>` | choice (Q25) |
+| no `CLI_NOUN`; `list`, `remove` `--alias`; `list\|show\|path` `--grant read` | stm | `CLI_NOUN=stack` (`stm.stack.list\|show\|install\|remove\|path`), typed as before | plain, built |
+| `node list` `--alias ls`; `show`, `path`, `node list\|show` `--grant read` | fleet | dropped | plain, built |
+| no `CLI_NOUN`: `join`, `leave`, `show`, `path` name the fleet, not a node | fleet | stays the tool's own (`fleet.join`) | choice (Q27) |
+| `answer`, scope `own`, used by dsm (`record answer`) and agm (`message answer`) | verbs | `standard` (the file's rule: a second tool wants it) | plain, built |
+| `notify send\|show\|subscription ...`: no kind names `notify` | anfs | `notification ...` (decided 2026-12-24) | plain, not built: anfsd runs `anfs notify send` (runtime, in another agent's work) |
+| `<tool> validate <kind>\|config\|installed` (39 methods: `pmm.validate.image`, `*.validate.config` ×15, `*.validate.installed` ×6, ...): the verb before its noun | 15 tools | `<tool> <kind> validate`, `config validate`, `installation validate` | choice (Q23) |
+| `anfs.version`, `anfs.detach`, `anfs.detached`: the API's own, no command; `detach` and `version` no verbs | anfs rpc | `rpc.version`, `rpc.detach`, `rpc.detached` | choice (Q26) |
+| `<tool> <verb>` with no noun where the tool has an implicit one: `dsm.search\|count\|migrate`, `wim.count`, `wsm.migrate`, `psm.cd`, `pcm.init`, `pmm.init`, `agm.apply`, `anfs.setup\|logs\|upgrade` | 9 tools | stay the tool's own | choice (Q27) |
+| `add`, `public`; `list --alias ls` | ssh-key | `create`, `show` (the plan's) | plain, the plan's job |
+| `add`; `list`, `remove` `--alias` | git-account | `create` | plain, the plan's job |
+| `source add`; `source` no kind; `--alias`; `source remove` `--changes` without `-n` | gem-local | `source create`; a state kind; `-n` | plain, the plan's job |
+| `add`, `mount`, `umount`; four `--alias` | remotefs | `create`, `up`, `down` | plain, the plan's job |
+| `list`, `remove` `--alias` (`rm destroy`) | opm | dropped (the plan's: `destroy` goes) | plain, the plan's job |
+| `agent`; `apikey set\|rm` by their short forms; `lock\|unlock\|login\|logout` `--changes` without `-n` | bitwarden | `__agent`; `apikey update\|remove`; `-n` | plain, the plan's job |
+| `rw`, `ro`, `copy-id`; `msd` no kind; `msd list --alias`; `msd connect\|disconnect\|reset\|setup` without `-n` | pikvm | `unlock`, `lock`, `key create`; a state kind; `-n` | plain, the plan's job |
+| `plugin sync`; `disk`, `plugin` no kinds; five `--alias` | ventoy | `plugin apply`; state kinds | plain, the plan's job |
+| `sync`, `docs`, `tasks`, `space add`, `mint`; `new`; `space` no kind; `--alias`; `init` without `-n` | ovm | the plan's (`apply`, `doc list`, `task list`, `space create`); `mint` not in the plan: a question for ovm's job | plain, the plan's job |
+| `vault add`, `item add`, `secret add`; `account\|vault\|item\|secret` no kinds; five `--alias`; `vault record`, `stamp` without `-n` | vsm | `create` each; state kinds; `-n` | plain, the plan's job |
+| `plan`; `deployment` no kind; `--alias`; `--grant read` ×8; no `CLI_NOUN` | pim | `deployment apply -n` (the plan's); `CLI_NOUN=blueprint` | plain, the plan's job |
+| `plan`, `kinds`, `site key\|agent`, `host log`, `host\|cluster\|network\|service plan`, `media add\|detach`; `site new`, `media rm`; seven nouns no kind; six `--alias`; 15 `--changes` without `-n` | cim | the plan's (`apply -n`, `kind list`, `site key show`, `site env`, `host logs`, `<layer> apply -n`, `media create\|disconnect\|remove`) | plain, the plan's job |
+| `*.git.status\|check\|diff\|history.list\|show` in every tool with records | 20 tools | the git group (anfs-0iq1y): outside the grammar; one copy each is a duplication question, not a grammar one | note |
+| `dsm.notice.post\|respond\|finalize\|withdraw`, `wim.item.promote\|verify`, `agm.session.claim\|attach\|watch\|wait`, `ppm.file.protect\|unprotect\|adopt\|claim\|release`, `pcm.container.bind\|unbind`, `pmm.image.export\|import`, `cxm.context.gather`, `dsm.search`, `fleet.join\|leave`, `anfs.setup`, `wsm.migrate`, `dsm.migrate` | | every verb is in the verbs file (standard: claim, attach, wait, adopt, release, bind, unbind, export, import, search, join, leave, setup, migrate; own: post, respond, finalize, withdraw, promote, verify, watch, protect, unprotect, gather); `dsm index` is outside (decided); `anfs.detach` is Q26 | note |
+| `rpc.discover` | anfs rpc | OpenRPC's own name | note |
+| anfs-bus: `__grammar` exit 69 (no anfsd in a temp HOME) | anfs bus | its job was done (start, stop, test-notify); unread here | note |
+| cnfs (`bootstrap`, `smoke`, `db schema` ... 11 without a verb), pjm (exit 69); firstmate, rpi-imager (not on cli.sh), bosun (a script) | other sources | their own jobs, by their spaces (the plan) | note |
+
+**Needs the person:** Q23 to Q27, below.
+
+Asked: the questions below, each worded so "yes" takes the recommendation.
+
+23. Q23: The validate family's order. Q1 says every command ends in its verb; anfs-g2buy Q2 (the
+    person, 2026-12-25) made `<tool> validate <kind>|config|installed`, which the grammar row
+    leaves out (`validate *`), so 39 methods are `<tool>.validate.<noun>` and the SDK's models
+    (sdk `milestone`, anfs-model) cannot hang `validate` on the record. a) keep it. b) `<tool>
+    <kind> validate` (`pmm image validate`, `pmm.image.validate`), `config validate`, and
+    `installed` a noun, `installation validate`; `<tool> validate` stays the first kind's (`ppm
+    validate` is `ppm package validate`). Reverses g2buy Q2 (main has it in core's cli_standard,
+    validate.sh, the git hook runner's `validate <kind> --staged`, `anfs validate`, the release
+    gate, every tool's help, README and skill). Rec: b, one mapping for the four layers.
+24. Q24: `agm job add <job> <repo...>` (another repo joins a job) ends in no verb. a) `agm job
+    repo create <job> <repo...>` (a job's repos a sub-resource, `agm.job.repo.create`; its
+    remove when wanted). b) `agm job update <job> repos+=<repo>`. c) `agm job create` on an
+    existing job adds the repos (the plan's first wording). Rec: a.
+25. Q25: `agm dispatch -n <event>` (decided (B), 2026-12-25) is declared `dispatch dispatch`, the
+    method `agm.dispatch.dispatch`. a) keep it. b) `agm dispatch route check <event...>`: a read
+    (check: a verdict on what is about to happen), `agm.dispatch.route.check`, beside `route
+    list`. c) `agm event dispatch -n`, a noun agm does not keep. Reverses (B)'s typed form. Rec: b.
+26. Q26: The API's own methods `anfs.version`, `anfs.detach`, `anfs.detached` have no command and
+    name no verb. a) keep them. b) `rpc.version`, `rpc.detach`, `rpc.detached`, beside
+    `rpc.discover` (JSON-RPC reserves `rpc.` for the API's own); the SDK's version check, the
+    ui's Restart and partitia's version check follow (a cnfs hand-back). c) `anfs.call.create|
+    show`, `anfs.version.show`. Rec: b.
+27. Q27: A top-level verb that acts on the tool's whole domain, not one of its first kind, stays
+    `<tool>.<verb>` with no implicit noun: `dsm search|count|migrate`, `wim count`, `wsm migrate`,
+    `psm cd`, `pcm init`, `pmm init`, `agm apply`, `anfs setup|logs|upgrade`, and fleet's `join|
+    leave|show|path` (this machine's fleet), so fleet needs no `CLI_NOUN` and the grammar row
+    takes a tool whose first kind's commands all name it (`fleet node list|show`) as it takes a
+    state kind's? Rec: yes; the other way gives each its noun (`fleet node join`, as tsm's, `wim
+    item count`), one by one.
+
+Built (claude-code, 2026-12-27), not landed, on branches `grammar` (`~/.local/share/anfs/jobs/grammar`):
+- kernel 2b425bed (agm job create), 167f8da1 (fleet's grants and alias), fd94a6ee (stm's
+  `CLI_NOUN=stack`, the SDK vendored into the ui and fleet-ui), d7fbec62 (answer standard); sdk
+  8761c91 (the schema spliced from the job's agm and stm, the stubs, the ui-kit's Stacks kind on
+  `stm.stack.list`). No cnfs call is renamed (partitia and testbed call no `agm.job.*`,
+  `stm.*`): no hand-back.
+- Tests (temp HOME): agm job.bats 37 ok; stm stacks.bats and rename.bats 55 of 56 (49, on main
+  too); fleet.bats 21 ok; core verbs.bats 6 ok; ownership, layering, calls ok; `anfs tool
+  validate`: stm's grammar row ok, agm's fails only on `job add` (Q24), fleet's only on its noun
+  (Q27); the SDK's rake 85 runs, 0 failures (RuboCop's two LineLength offenses are main's:
+  fake.rb, fake_test.rb). The ui's, fleet-ui's and the ui-kit's Minitest not run (the dev image
+  is podman's); the Stacks kind's `list_method` checked in plain Ruby.
+- Landing: after sdk and kernel `milestone`. Overlap: kernel `AGENTS.md` (merges clean) and the
+  four `VENDORED` files of `containers/ui` and `containers/fleet-ui` (conflict: vendor again);
+  sdk none by file, but milestone's `generator/lib/anfs_sdk_generator/model.rb` OVERRIDES
+  `"stm" => { name: "Stack" }` (stm's implied noun) goes once stm names it, and its generated
+  models (`model/lib/anfs/model/generated/agm.rb`, `stm.rb`) are made again: rebase sdk on
+  milestone, `bin/export-schema` from installed tools (or the splice again), `bin/generate`,
+  then kernel's ui and fleet-ui vendored again. Restart the ui after the merge (its vendored SDK).
+
 ## Log
 
 ### 2026-12-26
