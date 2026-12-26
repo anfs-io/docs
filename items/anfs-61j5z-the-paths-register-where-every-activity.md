@@ -180,6 +180,7 @@ No uncommitted or unpushed work in any git repo left under scratch/ (7 repos: 4 
 
 ### 2026-12-27
 
+- Cleanup done (the person's go, Q9-Q11): 37 merged worktrees and their branches removed, 15 empty dirs; screenshots and scripts moved to ~/.cache/anfs/jobs/<job>/scratch; x11ls-stm-tap and dsm-store-cnfs-anfs removed (patches in the coordinator's scratchpad); g00vb landed (kernel 8b40d308, extensions e961fe2); mku3m, g5i69, lkb23 and 9s6kb's branches moved to jobs/<item>/; the cnfs-testbed clone removed (its 5 commits are in cnfs/technical's testbed); ~/work removed; ~/scratch is vm-mac only (gui: vnc now). Left: milestone's worktrees (its landing), the machine happy.
 - Landed the register, anfs path, agm job path scratch|vms and the ui's Jobs; the cleanup inventory written
   Steps 1, 2 (navy's part), 4 and the rule landed (ff-only on each main; nothing pushed):
 
