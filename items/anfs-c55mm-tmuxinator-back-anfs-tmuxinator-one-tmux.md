@@ -129,6 +129,10 @@ Asked (answered below):
 
 ## Log
 
+### 2026-12-27
+
+- built the design (Q1-8): anfs/tmuxinator renamed anfs/mx 0.2.0 (gem and mise toml gone; depends tmux, agm, wsm: calls.sh holds a package to what it calls; layer agents-extensions), the tool mx, noun session: list, show, create (-n, --continue, --name, --root, -- passthrough, MX_HARNESS_ARGS), remove (asks, -y, 77), attach. Windows carry @mx_space/@mx_harness/@mx_remote; the command is typed into the window's shell (send-keys -l, %q-quoted); a live coordinator is found in its tmux pane by its pid's ancestry. claude 0.11.0 declares meta.harness.start (--remote-control {name} -n {name}; --continue); mx reads it through ppm list --meta harness --json. Commits: extensions e2fc6fb (claude), cb46f37 (mx), deba7d4 (harness lookup fix, found in the live -n), dbd4146 (--name completion); kernel a7fb939d (layering.sh: mx is an ordinary word, Tailwind's mx-auto, else the ui views fail it). ff-merged, not pushed. Tests: mx.bats 15/15 (fake tmux, wsm, agm, ppm, ps); a real-tmux run on tmux -L mx-test-1 in a temp HOME (windows, cwd, options, the typed argv, idempotence, remove), server killed; anfs tool validate mx 0 fails; ppm validate package ok; calls.sh, ownership.sh, layering.sh (+ layering.bats) clean; claude bats 99/104, the 5 fails (hook.bats 1-4, guard.bats 27) the same on main. ppm remove anfs/tmuxinator (its toml unlinked; the gem stays in mise's installs), ppm install anfs/mx; live: mx session list (anfs, cnfs/technical, rws/technical live in tmux session 3) and create -n for lgat/, --name technical, --root, lgat/next --continue: no session created. anfs/claude installed is 0.10.0 (outdated): mx reads the source's declaration, so no upgrade is needed for it. Left open for the person's first live run.
+
 - 2026-12-27 (claude-code): found the removals (above); restored anfs/tmuxinator in extensions
   (`17b3978`, test fix `800dc3a`), ff-merged to main, not pushed; `ppm validate package
   anfs/tmuxinator` ok (layer common, no cycle); `ppm validate installed` ok; its bats 4/4 in a temp
