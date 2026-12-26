@@ -1,0 +1,38 @@
+# The questions of anfs-c55mm and their answers (FORMAT.md 2.10). Written by dsm ask and
+# dsm answer (the ui's answer panel is dsm answer): not by hand.
+type: qa
+item: anfs-c55mm
+rounds:
+  - round: 1
+    asked_by:
+      harness: claude-code
+      session: bb8e0cfc-1831-4b46-bed3-4b5fc5cabbe4
+    asked_at: "2026-12-27T02:17:23+08:00"
+    questions:
+      - id: Q1
+        prompt: 'Q1. The spaces project is ERB shipped by anfs/tmuxinator (~/.config/tmuxinator/anfs/spaces.yml), generated at each start from wsm ls --json, not a wsm or agm command writing a file (core cannot name tmuxinator; a written file goes stale). Rec: yes'
+        type: bool
+        state: open
+      - id: Q2
+        prompt: 'Q2. spaces= takes wsm''s --space grammar unchanged (a list, an organisation''s, all); none given, wsm''s default (the active space and its subspaces). Only installed spaces get a window. Rec: yes'
+        type: bool
+        state: open
+      - id: Q3
+        prompt: 'Q3. A space whose coordinator is live: (a) no window; (b) a window with a shell in its directory and no agent, so the layout is the same each time. Rec: b'
+        type: select
+        options:
+          - a
+          - b
+        state: open
+      - id: Q4
+        prompt: 'Q4. Each window runs the space''s coordinator harness as agm names it (agm session show --json, its package''s meta.harness.command), never a fixed claude; harness none or anfs none: a shell. Rec: yes'
+        type: bool
+        state: open
+      - id: Q5
+        prompt: 'Q5. These agents are tmux''s, not agm''s session host''s (herdr-core). (a) accept it, said in the README; (b) each window runs agm session create (the agent on herdr, the window empty); (c) tmux as a session host again, reversing anfs-1msga. Rec: a'
+        type: select
+        options:
+          - a
+          - b
+          - c
+        state: open
