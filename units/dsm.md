@@ -35,6 +35,8 @@ Its open items came here from the units they were filed under before dsm had its
 - [anfs-z0xaj](../items/anfs-z0xaj-dsm-notice-reads-from-the-index-and-the.md) task, draft: dsm notice reads from the index and the store finder's cached tree, not wsm each read
 - [anfs-2qwi5](../items/anfs-2qwi5-dsm-audit-what-to-delete-merge-or-split.md) task, draft: dsm audit: what to delete, merge or split (ponytail-audit, 2026-12-24)
 - [anfs-860hm](../items/anfs-860hm-dsm-owns-the-docs-store-other-tools-use.md) plan, draft: dsm owns the docs store: other tools use its commands, never its files; anfs tool validate holds it
+- [anfs-pfjaa](../items/anfs-pfjaa-the-docs-store-s-layout-a-section-per.md) plan, draft: The docs store's layout: a section per kind of document, each written by one tool (format 3)
+- [anfs-rp3dk](../items/anfs-rp3dk-wim-extract-the-work-half-of-dsm-items.md) plan, draft: wim: extract the work half of dsm (items, units, the graph) into its own tool, nothing else changed
 - [anfs-939eo](../items/anfs-939eo-chorus-index-awk-over-every-path-hits.md) bug, done: dsm index: awk over every path hits ARG_MAX past ~8k files (links, tasks, needs lost)
 - [anfs-yka2u](../items/anfs-yka2u-cnfs-run-wsm-migrate-and-dsm-migrate-on.md) task, done: cnfs: run wsm migrate and dsm migrate on its spaces and docs stores (dsm 0.1.0)
 - [anfs-2nyqr](../items/anfs-2nyqr-dsm-show-3-4-s-notice-list-1-9-s.md) plan, done: dsm show (3.4 s), notice list (1.9 s), questions (0.6 s): read from the index and the store cache
