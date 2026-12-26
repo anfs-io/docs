@@ -173,6 +173,7 @@ Plans: `../items/anfs-tz42-rpc.md`, `02-socket`; then anfs-ui's client (plan 04,
 - [anfs-lgdqk](../items/anfs-lgdqk-a-developers-package-implode-keeps.md) plan, draft: A developers' package implode keeps: standalone tools for when anfs is gone or broken, sweep first
 - [anfs-qf7y4](../items/anfs-qf7y4-each-tool-keeps-its-own-sqlite-index-of.md) idea, draft: Each tool keeps its own SQLite index of its records, as dsm does, if a command gets slow
 - [anfs-ts6zw](../items/anfs-ts6zw-rebuild-the-sdk-once-the-rest-grammar.md) task, draft: Rebuild the SDK once the REST grammar and validate step 1 have landed
+- [anfs-sbfx0](../items/anfs-sbfx0-anfs-model-generated-activemodel-models.md) plan, draft: anfs-model: generated ActiveModel models over the SDK, apps keep only routes and permissions
 - [anfs-l9ep](../items/anfs-l9ep-ui-in-core.md) plan, done: ui-in-core — log
 - [anfs-tz42](../items/anfs-tz42-rpc.md) plan, done: `anfs rpc`: the toolkit's API as a filter
 - [anfs-smnb](../items/anfs-smnb-socket.md) plan, done: The socket: `anfs rpc` reachable from containers, and pcm's grant
