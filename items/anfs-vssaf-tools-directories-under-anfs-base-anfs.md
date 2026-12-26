@@ -153,3 +153,9 @@ comes back with `ppm install -y --reinstall anfs/bitwarden`, which reloads its a
 - `images/truenas/README.md` (extensions) still names `~/.local/state/pmm/...`. A change to that
   file runs pmm's image check, which already fails here (anfs/pmm-installers is not installed).
 - `~/.local/share/nats/cli` belongs to the NATS CLI itself, not to anfs/nats. It stays.
+
+## Log
+
+### 2026-12-27
+
+- Moved on this Mac: kernel 39440c85 (+c5c1d7a5, 130357dd), extensions 8eed8d6, runtime abb15b2, sdk b78c616, anfs 39a630e, cnfs 6f264e6, lgat 00c2d45, rjayroach 4e88acd landed; all checks pass except three qemu machines down (core/debian-13 in their manifests)
