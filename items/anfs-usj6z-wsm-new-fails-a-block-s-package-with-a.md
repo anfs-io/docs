@@ -27,3 +27,20 @@ Fix at the declaration (as the kinds register's flags, anfs-x11ls): `meta: secti
 section.schema.yml, command: true}`; `command: true` only where the command has `section` (agm,
 dsm, psm); without it the package declares the schema alone and `wsm create` leaves its block to
 the cascade, else out.
+
+## Log
+
+### 2026-12-27
+
+- fixed: job fix-usj6z, kernel c4c809d2 (meta.section {schema, command: true}; only agm, dsm, psm give their blocks)
+  Reproduced in a temp HOME: a package linking a command without `section` made `wsm create` fail
+  with `plain section show failed (exit 64); nothing done`. Fixed in lib/anfs/sections.sh: the build
+  takes the package's command for its block's tool only when its declaration says `command: true`;
+  every kernel package.yml declares `section: {schema: section.schema.yml}` (agm, dsm, psm with
+  `command: true`). Tests: core sections.bats and wsm sections.bats (a command with no section
+  command; the kernel's own declarations with their commands linked), 27/27; wsm validate, repos,
+  manage, ids, install, scope, events, 130/130; after the rebase sections, validate, manage 78/78;
+  ownership, layering, calls clean. Reinstalled core, agm, cxm, dsm, hrm, pcm, pmm, psm, rsm, wsm;
+  anfsd's install is by hand (the person's): nothing in its code changed, only its package.yml.
+  Live read: `wsm section list lgat/usj6z-check` asks agm, dsm, psm only.
+  Coordinator's agent, 2026-12-27.
