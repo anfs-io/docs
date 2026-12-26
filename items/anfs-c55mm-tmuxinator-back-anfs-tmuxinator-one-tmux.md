@@ -7,7 +7,6 @@ state: ready
 unit: agm
 alias: [basalt]
 created: 2026-12-27
-needs: person
 generated: {by: claude-code, at: "2026-12-27T02:13:05+08:00"}
 ---
 
@@ -80,7 +79,7 @@ rws/technical, whose coordinators were live.
 
 ## Recommendations
 
-**Needs the person:** Q1 to Q5 (`dsm ask` beside this item).
+Q1 to Q5, replaced by the design below.
 
 1. **Where it lives (Q1).** The project is ERB in anfs/tmuxinator, generated at each start from
    `wsm ls --json`, not a wsm or agm command writing a file: core cannot name tmuxinator, and a
@@ -101,6 +100,32 @@ rws/technical, whose coordinators were live.
 
 Extra panes (logs, the ui) are left to a person's own project (a content package's ERB); none in
 the first cut.
+
+## The design (decided)
+
+The person, 2026-12-27, replacing Q1-5 above: a tool `mx` for coordinator sessions in tmux, driving
+tmux directly (no tmuxinator).
+
+Asked (answered below):
+1. The package: `anfs/tmuxinator` renamed `anfs/mx`, the tool `mx`, depending on tmux only; the
+   tmuxinator gem goes. Rec: yes.
+2. The grammar: `mx session list|show|create|remove|attach`. Rec: yes.
+3. Choosing spaces: a space argument with completion from wsm's spaces (`lgat/` an organisation's
+   every space, `lgat/next` one), `--name <name>` that space in every organisation, `--root` each
+   organisation's top space; mx asks wsm (`wsm ls --space ... --json`), never reads machine.yml.
+   Rec: yes.
+4. The layout: one tmux session per organisation, a window per space named by its path. Rec: yes.
+5. New by default, `--continue` resumes, each through the harness's declared flags. Rec: yes.
+6. Remote Control always on, named by the space, through the harness's declaration (the claude
+   package declares `--remote-control {name}` and `--continue`); mx names no harness. Rec: yes.
+7. A space whose coordinator is live gets no second one: `create` reports it live and where;
+   `list` merges tmux's windows with agm's coordinators (space, tmux session and window, live or
+   not, harness, Remote Control name). Rec: yes.
+8. Options for the harness: everything after `--` passed through unchanged; `MX_HARNESS_ARGS` in
+   `~/.config/anfs/tools/mx/mx.env` the default (`mx session create lgat/ --
+   --dangerously-skip-permissions`). Rec: yes.
+
+**Decided:** (the person, 2026-12-27) Q1-8 yes (y all); the earlier Q1-5 are replaced by these.
 
 ## Log
 
