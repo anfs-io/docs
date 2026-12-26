@@ -60,6 +60,13 @@ with `anfs source push`. This reverses the 2026-12-25 choice above ("for a sourc
 it itself"): a spec, `--all` and `--space` pass a source link over, and naming one still resolves
 (never "no repository") and exits 1 pointing to `anfs source push <source>`.
 
+**Decided:** (the person, 2026-12-26) `wsm repo` skips source links entirely: every `repo` verb
+(`ls`, `show`, `push`, `install`, `move`; lists, `--all`, `-a`, `--space`, a spec) leaves a
+`source:` entry out, by the rule (a `source:` entry, never the name `anfs`); naming one by its id
+exits 1 with `<id> is the source <source>, linked in: anfs source ls|push <source>` and its
+`next:` line. Sources are `anfs source`'s (`ls`, `push`). This reverses the earlier choice that `ls`
+and `show` keep showing source links; `repo install` keeps cloning a missing source (above).
+
 ## Plan
 
 - [x] Reproduce `--all` and `-a` in a temp HOME with fakes.
@@ -216,6 +223,38 @@ it, separately).
 - **Commits**: kernel 69c658d0, sdk f1bcd60 (`wsm.repo.ssh` gone from the schema and the stubs),
   kernel b0ba2c0d (ui and fleet-ui vendor sdk f1bcd60). The live ui picks it up at its next restart.
 
+## Built (2026-12-26): wsm repo skips source links
+
+- **Landed** (kernel 86615610, sdk cfd6a42, kernel 55df998e: ui and fleet-ui vendor it): `wsm ls
+  --json` gains `sources`, each space's `source:` entries by path, `{source, name, dir (the
+  source's clone), status (the link's)}`, `{}` for none: how another tool finds the sources a space
+  works on, with its space, without `repo ls`. agm's guard takes a space's own repositories from
+  `repo ls` (a row with `source` left out) and its sources from `ls --json`'s `sources`; an
+  `except` may still name one by its path. The live guard still covers `anfs/kernel`,
+  `anfs/extensions`, `anfs/anfs` (`agm guard show anfs`).
+- **Held, on kernel branch `nozzle-src`** (worktree `~/.local/share/anfs/work/nozzle-src-kernel`,
+  rebased on 55df998e; commit "wsm repo leaves source links out"): every `repo` verb leaves source
+  links out; `repo ls` loses `source` and `source_dir`; by id, `_repo_source_refuse` exits 1
+  (`push`: `anfs source push <source>`; `show`, `install`, `move`, a bare name to `move` too: `anfs
+  source ls <source>`); `repo move` no longer moves a link (its path still taken in the space);
+  `repo install` lists no link already there. `wsm show` keeps a source among the space's
+  repositories, `source` named (the ui's space page reads it there). Tests: scope.bats (new: repo
+  ls leaves it out, by a spec, `acme/`, `--space`; show by id and `--new`; install by id and a
+  missing link made), sources.bats, repo-move.bats, manage.bats; repos, scope, sources, list,
+  manage, repo-move, install and agm's guard, hooks, agm: 189 ok.
+- **Why held**: dsm counts a space's sources among its store's repos only through `wsm repo list
+  --json`'s source rows (stores.sh's `_pj_lists`): merged alone, the anfs store would stop counting
+  kernel, extensions and anfs commits. dsm's files are out of this job (the wim job is in them):
+  `_pj_lists` must first add each space's `wsm ls --json` `sources` entry (`<space>/<path>`, its
+  `dir`, `name`, space) as it adds a wsm repository now. Then merge `nozzle-src`, export the
+  schema (`wsm.repo.list` loses `source`, `source_dir`; descriptions) and vendor it.
+- **repo install's cloning of a missing source** is `_space_links`, shared by `wsm install` and
+  `wsm repo install` (both clone a missing source, then link it).
+- **Other callers checked**: agm's job (sources first from `anfs source`, then `repo list`'s
+  clones), pim's deployments (a space's own repositories), the ui's Repositories kind (repo ls's
+  rows) and space page (`wsm show`'s repos): none needs a source from `repo ls`. dsm's ui plugin
+  reads `wsm.repo.list` too (dsm's files: unchecked beyond that).
+
 **Needs the person:** `wsm ls` marking the active space (a column or a `*`): Claude did not
 build it; the list starts at it and its stderr line names it. Rec: no mark.
 
@@ -227,3 +266,6 @@ build it; the list starts at it and its stderr line names it. Rec: no mark.
 - 2026-12-26 (claude-code): the person kept repo install's cloning of a missing source; `wsm repo
   ssh` removed, `wsm.repo.ssh` gone from the SDK and the ui's copies (kernel 69c658d0, b0ba2c0d; sdk
   f1bcd60).
+- 2026-12-26 (claude-code): the person decided `wsm repo` skips source links; `wsm ls --json`'s
+  `sources` and agm's guard on it landed (kernel 86615610, 55df998e; sdk cfd6a42); the repo verbs'
+  change is on kernel branch `nozzle-src`, held until dsm's store tree reads `sources`.
