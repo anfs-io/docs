@@ -80,3 +80,141 @@ item.state = "done"; item.save              # wim.item.update, the changed field
 6. The ui's plugins and routes on the models, where they read or write records (the drift removed).
 7. The cnfs patch for partitia (handed back).
 
+
+## Plan
+
+Written by the coordinator's agent, 2026-12-27, from the schema the sdk holds (anfs 0.52.0-dev.1,
+core's tools) and the code as it is on main.
+
+### The inventory
+
+**The rule (Q2).** A noun (a tool's command group, or the tool itself for stm) with `list` and
+`show` is a model. Its key is the show's one argument (`x-anfs-arg`), the row field of the same
+name, else `id` when the argument is `ref` or `id`. `list` is `where`/`all`, `show` `find`, `create`
+`create`, `update` `save` (the changed fields only), `remove` `destroy`. Every other verb is an
+instance method when it takes the key (`item.promote`, `machine.up`), else a class method. A list
+param that is a row field is a filter (globs); the others (`space`, `repo`, `up`, `at`, `spec`,
+`sort`, `limit`, ...) are options; a model found through a `space:` or `repo:` keeps it (its
+scope) for its show, its save and its destroy.
+
+**Fit by the rule** (key in brackets): agm guard [space], harness [harness], hook [space], job
+[job], message [id], session [session]; anfs event [event], kind [kind], organization
+[organization], service [service], source [source], ui collection [collection], ui plugin
+[package]; cxm context [space]; dsm notice [id], record [id], store [store]; fleet node [node];
+pcm container [container]; pmm image [image], machine [machine], network [network]; ppm package
+[package]; psm skill [skill]; wim item [id]; wsm event [event], skill [skill], space [space]; and
+each tool's `git history` [commit], read only.
+
+**Fit with an override** (what the grammar cannot say): wsm repo (show's argument is
+`spec-or-repository`: the key is `repository`); stm (its noun is implied: `Stm::Stack`, key
+`stack`); wsm space's tree (`Space.where(organization:)` is `wsm.space.list(spec: "<org>/")`;
+`space.children` the spaces one segment under its path, from the path, never the `parent`
+column); dsm record's version is its `blob` (its `version` is the store's).
+
+**Do not fit** (no model; the SDK's methods as they are): each tool's `config` (a setting's
+show is a string, its update takes no key: settings, not records); anfs catalog and dsm record
+question (a key of two arguments: `kind resource`, `id question`); nouns with a list and no show:
+dsm doc and decision, wim unit, feature and decision, pcm and pmm snapshot, anfs notify
+subscription and callback, agm skip, interaction, mcp and dispatch route, psm agent, ppm category,
+dependency and software, cxm record, tsm serve, dsm git branch; nouns with no list: tsm node, pcm
+machine, agm section, dsm section, psm section, wsm section, wsm id, wsm file, ppm file. A unit
+(wim unit list, no show) is the first to want one: a `wim unit show` makes it a model at the
+next generate.
+
+**Names.** Each model is `Anfs::Model::<Tool>::<Noun>` (`Anfs::Model::Wsm::Space`; a group of
+two words is one name: `Anfs::Model::Anfs::UiPlugin`), and a noun only one tool has is also
+`Anfs::<Noun>` (`Anfs::Space`, `Anfs::Item`), unless the ui-kit or the ui has that name already
+(Catalog, Kind, Plugin, Store: those stay namespaced; the ui-kit's tests hold it so).
+
+**Generated, checked in**, as the stubs are: `bin/generate` renders `model/lib/anfs/model/generated/`
+from the schema (a template per model); the overrides are hand-written in
+`model/lib/anfs/model/overrides/`, loaded after. The drift test holds the generated files to the
+schema.
+
+### Not a database (Q3)
+
+`where` returns a Relation: filters merged, nothing sent until it is read (`to_a`, `each`,
+`first`, `count`), then one list call; a key that is neither a filter nor an option of the
+list's command raises `Anfs::Model::UnknownFilter` (naming the command's). `limit`, `offset`,
+`after` and `order` are the command's (`--limit`, `--sort`): a page comes back with its `total`
+and `next_cursor`. No association is read behind an attribute: a relation is a method that says
+it calls (`space.children`, `space.items`), and `preload(:items)` reads it for every row in one
+list call when the target's filter takes globs; one that cannot be one call raises.
+
+### Versions and stale edits (Q4)
+
+- **Convention (core, AGENTS.md "The toolkit API"):** a record's `show` and `list` rows carry
+  `version`, an opaque string that changes when the record does (for a file in git: its blob);
+  the command that changes it takes `--if <version>` and, when the record is no longer at that
+  version, changes nothing and exits **75** ("changed since it was read"), the exit wim and dsm
+  already use for it.
+- **dsm's store layer** has it: `dsm record show|list` give `blob`, `dsm record update --if
+  <blob>` exits 75. Kept as it is (its `version` is the store's, which wim's cache reads).
+- **wim:** `wim show` and `wim list --json` gain `version` (the item's blob, which wim already
+  reads); `wim update --if <version>` refuses with 75 when the item's blob is another (before any
+  write), then hands dsm `--if` as now.
+- **wsm:** `wsm space show` and `wsm space list --json` gain `version` (its space.yml's blob in its
+  source). wsm has no `space update` yet, so nothing takes `--if` there; the first command that
+  rewrites a space.yml for a caller takes it.
+- **The SDK:** exit 75 is `Anfs::SDK::Stale` (a `CallFailed`). **The model** sends `if: version`
+  on save when its update command takes `if` and the record has a version, and raises
+  `Anfs::Model::StaleObjectError` on `Stale`; `reload` reads it again.
+
+### Field errors (Q5)
+
+- **The shape (core's cli.sh):** `cli_field_err [--exit N] <field> <code> <message>`: a usage
+  error (64; `--exit` another: 1, 73) that names the field it is about and a code, one word
+  (`invalid`, `required`, `taken`, `unknown`, `too_long`). On a terminal it reads as
+  `cli_usage_err` does; under `--json` (every call through the API) stderr's last line is one
+  JSON object, `{"error":"<message>","field":"<field>","code":"<code>"}`, so the API's error
+  message (the last stderr line, both servers) carries it with no change to either server.
+- **The SDK** reads a RemoteError's message that is such an object: `message` is its error,
+  `field` and `field_code` its other two (and the same keys in `data`, should a server lift them
+  there later).
+- **The model:** a save or create refused with a field (`CallFailed#field`) is
+  `errors.add(field, code, message:)` and `false` (`save!` raises `Anfs::Model::RecordInvalid`);
+  any other error raises as the SDK's.
+- **wim and wsm adopt it first:** wim's update, create and log create (each value's check, an
+  unknown field, a taken alias: `taken`, exit 73); wsm's space create (the name: `invalid`,
+  `reserved`, `taken`). The other tools as they are touched.
+
+### The cache's move (Q6)
+
+- `Anfs::SDK::Cache` (`ruby/lib/anfs/sdk/cache.rb`): the ui-kit's ReadCache as it is, kept
+  `ttl` seconds, served stale up to `stale_ttl` while one thread reads it again, one read for
+  concurrent askers, `clear` (a read begun before it is not kept), its clock injectable.
+- **The client:** `Anfs.client(cache: Anfs::SDK::Cache.new)` shares one cache; `client.cached`
+  is the same client whose read-grant calls go through it (key: method and params); every write
+  through the client, streaming or not, clears it when it returns. A read again that fails with
+  the tool's error forgets the value; one that cannot reach the API keeps it served (the ui-kit's
+  policy, unchanged).
+- **The ui-kit:** `Anfs::RPC` builds its client with the cache; `rpc.cached` and a plugin's `read`
+  go through `client.cached`; `ReadCache` keeps only what is not a read (a plugin's counts,
+  `cached(key, ttl)`) as an `SDK::Cache`. The models read through the client they are given
+  (`Anfs::Model.client`): the ui gives them `rpc.client.cached`, IRB an uncached one.
+
+### The ui (step 6)
+
+`organization_routes.rb`: an organisation's spaces are `Anfs::Space.where(organization:)` and a
+space's sub-spaces `space.children` (the `org.owns?` filter over the polled rows and the children
+regex go); `space?` is `Anfs::Space.exists?`. A plugin's read or write of an item (wim's
+state and priority actions) is the model's request (`item.save_request`, a job's as now). The
+ui's bundle gains activemodel (its dev image is built again: the person's).
+
+### Commits, in order (each `Dsm-Item: anfs-sbfx0`)
+
+1. docs: this plan.
+2. kernel `milestone`: cli.sh's field error, and the convention in core's AGENTS.md; wim's
+   `version` and `--if`, its field errors; wsm's `version`, its field errors; their bats and
+   help.
+3. sdk `milestone`: the SDK's `Stale`, field errors on RemoteError, `SDK::Cache` and the client's
+   `cached`; then anfs-model (generator, templates, runtime, generated models, overrides, tests);
+   then the ui-kit on the SDK's cache.
+4. kernel `milestone`: the ui and fleet-ui vendor the SDK, ui-kit and anfs-model again; the ui's
+   routes and wim's plugin on the models; the ui's Gemfile.
+5. The cnfs patch for partitia (handed back, tier 3).
+
+**Landing (the person's, `merge: person`):** the kernel's commit 2 first, installed; then the
+sdk's schema exported again from that anfs and generated (wim.item.update's `if`, the
+`version` fields: a commit on the sdk branch then), the sdk landed; then the kernel's ui commit
+(4), the ui rebuilt (`pcm build ui && pcm up ui`); the cnfs patch last.
