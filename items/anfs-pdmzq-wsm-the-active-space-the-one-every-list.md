@@ -78,6 +78,7 @@ and `show` keep showing source links; `repo install` keeps cloning a missing sou
 - [x] The SDK regenerated and the ui's and fleet-ui's copies vendored again (the params changed).
 - [x] `--space SPACES` in place of `--all-spaces`; `all` reserved (2026-12-26).
 - [x] `repo push` never pushes a source; naming one points to `anfs source push` (2026-12-26).
+- [x] Source links a space's repositories again in every `repo` verb; each clone pushed once (2026-12-27).
 
 ## Built (2026-12-25)
 
@@ -210,6 +211,13 @@ Nothing to build.
 clones' origin is not wsm's to switch. `anfs source ssh` keeps the `ssh` verb (anfs-gptfs renames
 it, separately).
 
+**Decided:** (the person, 2026-12-27) source links are a space's repositories again, for every
+`wsm repo` verb (`ls`, `show`, `push` by name, spec, `-a`/`--all` and `--space`, `install`,
+`move`), as before the exclusion: "if the user has made that symlink into sources, it's because
+they want them there", so `wsm repo push -a` in a space with the anfs link pushes it. This reverses
+the two 2026-12-26 decisions above that wsm never pushes a source and that `wsm repo` skips source
+links.
+
 ## Built (2026-12-26): repo ssh gone
 
 - **wsm**: `cmd_repo_ssh` and its `cli_cmd` gone; the repositories topic and the active space's
@@ -276,6 +284,29 @@ it, separately).
   `anfs tool validate wsm` ok. `nozzle-src` merges with it cleanly (git merge-tree).
 - **The live spaces keep their relative links** until the person runs `wsm install` on them.
 
+## Built (2026-12-27): source links back in wsm repo
+
+- **Undone** (kernel 4a8abbe6): 5915396e (every `repo` verb left source links out) and 7eaed240
+  (`repo push` never pushed a source), by behaviour, not whole commits: `repo ls` has its `source`
+  and `source_dir` columns again, `repo show` reads a link's id (`--new` never writes one), `repo
+  install` links one by its id, `repo move` moves its link, `repo push` takes it by id, spec,
+  `-a`/`--all` and `--space` and pushes the source's clone as `anfs source push` does, said on
+  stderr. `_repo_source_refuse` gone. Kept: `repo ssh` gone (69c658d0), `--space`, the absolute
+  links, the wim split.
+- **Pushed once**: `repo push` pushes each clone once by its canonical directory, named or not (a
+  source linked into two spaces, or named by both ids, is one row and one push), so a row's `pushed
+  N` is what its upstream gained. scope.bats' new test checks the bare remote's count.
+- **Kept**: `wsm ls --json`'s `sources`, agm's guard and dsm's `_pj_lists` (kernel 15f4b25f) and
+  its and wim's ui plugins' reads of it: each sets repo ls's source rows aside and reads the same
+  sources from ls, so they are right with the rows back and need no second change; only their
+  comments changed.
+- **SDK**: sdk 0bbc074 (`wsm.repo.list`'s `source`, `source_dir` back; the descriptions), kernel
+  1def6061 (ui and fleet-ui vendor it). The live ui picks it up at its next restart.
+- **Tests**: wsm scope (18), repos, sources, list, manage, repo-move, install: 135 ok; agm guard,
+  hooks, agm: 51 ok; dsm store-records, store-config, store-migrate: 12 ok; ownership, layering,
+  calls ok; `anfs tool validate tool packages/wsm` 0 fails; the SDK's 85 runs ok. The live `wsm
+  repo ls` in the anfs space lists `anfs/kernel`, `anfs/extensions`, `anfs/anfs`.
+
 **Needs the person:** `wsm ls` marking the active space (a column or a `*`): Claude did not
 build it; the list starts at it and its stderr line names it. Rec: no mark.
 
@@ -293,3 +324,5 @@ build it; the list starts at it and its stderr line names it. Rec: no mark.
 - 2026-12-26 (claude-code): wsm's links made absolute (a space's files, its skills', file adopt's;
   `source:` links were already): kernel 7e082e14, wsm 0.52.0-dev.2; the live spaces relink on the
   person's next `wsm install`.
+- 2026-12-27 (claude-code): the person reversed the source-link exclusion; `wsm repo` takes source
+  links again in every verb, each clone pushed once (kernel 4a8abbe6, 1def6061; sdk 0bbc074).
