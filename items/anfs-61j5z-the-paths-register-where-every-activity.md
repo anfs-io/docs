@@ -5,7 +5,6 @@ title: "The paths register: where every activity's files go, read by tools, agen
 kind: plan
 state: draft
 unit: config
-needs: person
 alias: [navy]
 created: 2026-12-27
 generated: {by: claude-code, at: "2026-12-27T02:31:17+08:00"}
@@ -36,6 +35,8 @@ vm:      {base: data,  path: jobs/<job>/vms/<name>}    # a test VM's pmm project
 
 ## Questions
 
+Asked (answered below):
+
 1. One register in core, read by `paths.sh`; `<TOOL>_*_HOME` stay only as test overrides.
    Decided: yes.
 2. **Asked through the interface the person uses too:** a register entry that is a resource is a
@@ -58,6 +59,14 @@ vm:      {base: data,  path: jobs/<job>/vms/<name>}    # a test VM's pmm project
    one), rather than every `<tool>.env` at the top. Rec: yes.
 7. **Agents' rule:** never choose a directory; `agm job` or `anfs path`. In AGENTS.md and the agm
    skill. Rec: yes.
+
+8. **This host's roots:** `~/.config/anfs/machine.yml` gets `paths:`, overriding the register's
+   roots only (spaces, sources, jobs, scratch, a base's tools; the templates under them fixed);
+   precedence `ANFS_*` environment, then machine.yml, then the register; changed only by
+   `anfs path update <root>=<dir>`, which moves the content, relinks the spaces and refuses a
+   non-empty target; `anfs path` says which layer each path came from. Rec: yes.
+
+**Decided:** (the person, 2026-12-27) Q2-7 yes, Q8 yes.
 
 ## Steps
 
