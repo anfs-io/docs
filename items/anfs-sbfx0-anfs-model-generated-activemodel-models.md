@@ -201,7 +201,7 @@ regex go); `space?` is `Anfs::Space.exists?`. A plugin's read or write of an ite
 state and priority actions) is the model's request (`item.save_request`, a job's as now). The
 ui's bundle gains activemodel (its dev image is built again: the person's).
 
-**Needs the person:** the build found this part wrong (2026-12-27). An organisation's pages read
+Q9. Asked (answered below): the build found this part wrong (2026-12-27). An organisation's pages read
 the poller's snapshot (`store.rows("spaces")`: one `wsm space list` for every page, pushed live
 through the hub), not a call per page; a model read there would trade the poll for a read per
 request. wim's actions are already the SDK's typed calls (`wim.item.update(id:, assignment:,
@@ -210,6 +210,11 @@ costs the ui activemodel (a dev image rebuild) for nothing it lacks. Built inste
 the ui-kit vendored again into ui and fleet-ui (the kit's reads through the client's cache). Rec:
 keep the ui on its poller and the SDK's calls; the models are for IRB, partitia and the
 components (Q7), and the ui adopts them where a page reads or writes one record outside the poll.
+
+**Decided:** (the person, 2026-12-27) Q9 b: the ui keeps its poller's snapshot and builds models from its rows
+(a constructor from snapshot rows), using the models' scoping (`organization`, `children`, `ancestors`)
+in place of its own (`org.owns?`, the children regex); the live push stays. Done with the components item
+(Q7), when the ui starts rendering models and activemodel enters its image.
 
 ### Commits, in order (each `Dsm-Item: anfs-sbfx0`)
 
