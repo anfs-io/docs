@@ -5,7 +5,6 @@ title: "wim: extract the work half of dsm (items, units, the graph) into its own
 kind: plan
 state: draft
 unit: dsm
-
 alias: [mambo]
 created: 2026-12-26
 generated: {by: claude-code, at: "2026-12-26T08:05:10+08:00"}
