@@ -326,3 +326,34 @@ at rws's store (its migration to 2.6) later.
 **Decided:** (the person, 2026-12-26) Q7 go: rws's store migrated to 2.6 by the coordinator (rws/docs
 f63b0a3, its unit lists rendered ba90306; old head 58a5bac; dsm validate clean; not pushed), so the
 chorus path and the 2.6 alias step are deleted in the job.
+
+**Needs the person:** two new verbs in core's `lib/anfs/verbs`, `commit` and `resolve` (dsm's
+`record commit`, a tool's own commit of what it wrote through the store layer; `record resolve`, an
+id or alias to its record): the grammar wants a command's last word a verb. Rec: yes. And the
+landing (`merge: person`) in the order the log gives, then the cnfs changes (tier 3).
+
+## Log
+
+### 2026-12-26
+
+- The job built on branch wim in six repos; handed back to the coordinator, not landed
+  Branches `wim` (not landed, not pushed): kernel (main..wim), sdk, extensions, anfs/anfs, runtime, and
+  this docs store's. Landing order, each `git rebase main` then `git merge --ff-only`: sdk, kernel,
+  extensions (its main moved: rebase), anfs/anfs, runtime, docs; nozzle-src (995fcb15) right after.
+  3e741e07 (sources from `wsm ls --json`) lands with it.
+
+  - Checks: dsm and wim suites green; callers' files (rsm, cxm, vrm freeze, core resolve, source,
+    system, wsm reserved, tests/ownership) green but main's known fails (resolve 31, system 6, wsm
+    reserved.bats). tests/ownership.sh, layering.sh, calls.sh pass. SDK rake test: only DriftTest
+    (against the installed anfs, until it is installed). Runtime go tests pass. The ui's and the
+    plugins' Minitest not run (no ui bundle on this host).
+  - dsm validate + wim validate on the anfs, cnfs and rws stores: the same findings as main's dsm
+    validate; the clean row is one per tool now.
+  - Bench (ms, 1k/5k/20k; gate 2x main's dsm): list 249/349/673 (734/2524/14756), a page 231/273/414
+    (472/558/1524), show 504/555/866 (1014/1076/1408).
+  - The SDK's schema was spliced from the job's tools (no installed anfs): run bin/export-schema and
+    bin/generate after install; vendor it again into the ui and fleet-ui if the sdk is rebased.
+  - cnfs (tier 3, not written): partitia's anfs engine, testbed's anfs-console and cnfs/technical/docs
+    call wim.item.* and dsm.record.*; the patch is the coordinator's hand-back.
+  - Left: dsm's `[lint: migrate]` and the old settings file's read name `dsm migrate`, whose path is
+    deleted (Q7); dsm still names items/ and units/ in `_fmt_load`, refs, the index, qa.sh, search.
