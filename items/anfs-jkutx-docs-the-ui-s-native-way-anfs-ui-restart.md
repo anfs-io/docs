@@ -25,6 +25,15 @@ the container way says it is on hold. Tests of pcm's own handling of a ui contai
 
 ### 2026-12-27
 
+- The toolkit's failure page and comments say the native way
+  - sdk@65040a1: Views::Failure's missing gem is the config's new rebuild_command (natively
+    restart_command, anfs ui restart; a container's pcm build and up), the view names no pcm;
+    stale.rb's and markdown.rb's comments say the native way. test/views/failure_test.rb checks the
+    page's text natively (no pcm) and in a container.
+  - kernel@2f770fc6: the ui-kit vendored again (ui, fleet-ui).
+  - Tests: ui-kit 103 runs, 4 F 1 E (known on main); ui 399 runs, 3 F (known on main); RuboCop: only
+    offenses outside these files; ownership, layering, calls 0. anfs ui restart: /rws 200.
+  - Left: nothing of the item; the container way's own files stay on hold.
 - The pcm words in code: the bus-broken message, Help's missing docs, the Restart's late line
   - sdk@d6786c8: the stale banner gives the restart controller its late words
     (Views::StaleBanner.late: the config's restart_command and new logs_command, logs_says) and its
