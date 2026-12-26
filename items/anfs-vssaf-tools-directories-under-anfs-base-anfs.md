@@ -5,7 +5,6 @@ title: "Tools' directories under anfs: <base>/anfs/tools/<name> in every XDG bas
 kind: plan
 state: draft
 unit: config
-needs: person
 alias: [marvel]
 created: 2026-12-27
 generated: {by: claude-code, at: "2026-12-27T00:20:37+08:00"}
@@ -36,6 +35,8 @@ local.env files).
 
 ## Questions
 
+Asked (answered below):
+
 1. **The rule:** everything of anfs's lives in its one directory per XDG base; a tool's (or app's,
    or daemon's) directories are `<base>/anfs/tools/<name>`, keyed by its package name
    (`~/.local/share/anfs/tools/pcm`, `~/.cache/anfs/tools/dsm`). Rec: yes.
@@ -47,6 +48,12 @@ local.env files).
    with its containers down, and says so rather than moving under them. Rec: yes.
 4. **Other hosts:** each host's move is its own step: node2's lab keeps OpenBao's state in pcm's
    volumes, so its move is the person's go (tier 3), never automatic. Rec: yes.
+
+**Decided:** (the person, 2026-12-27) Q1 yes; Q2 yes (config too, after data, state and cache).
+Q3: no backwards compatibility and no link left at the old path: on this Mac the coordinator's agent
+brings pcm's containers and pmm's machines down, moves everything, brings them back up and tests.
+Q4: the other hosts are reinstalled from scratch (vanilla), so there is no migration for them; this
+Mac is the only one moved.
 
 ## Steps
 
