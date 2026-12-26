@@ -44,3 +44,8 @@ against anfs-bjxsp's first decision (automation never uses the person's account)
    Rec: yes.
 3. Whether to narrow the tier-3 rule for fleet hosts (reads, say, as tier 1), or keep a go for
    each. Rec: keep the go until the account exists, then decide.
+
+**Decided:** (the person, 2026-12-26) for now, by hand: the person makes one key pair for agents,
+copies its public key to each host (sapphire, node2, bp1) and adds the hosts to the ssh config;
+agents use that key. This item's packages (Q1-3) wait for the fleet work, built in its context, not
+before.
