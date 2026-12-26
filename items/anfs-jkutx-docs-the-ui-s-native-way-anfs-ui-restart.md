@@ -25,6 +25,19 @@ the container way says it is on hold. Tests of pcm's own handling of a ui contai
 
 ### 2026-12-27
 
+- The pcm words in code: the bus-broken message, Help's missing docs, the Restart's late line
+  - sdk@d6786c8: the stale banner gives the restart controller its late words
+    (Views::StaleBanner.late: the config's restart_command and new logs_command, logs_says) and its
+    wait (restart_wait: 60 s native, 180 s a container's down and up); once late the page keeps
+    asking and reloads when the app answers (a start that installs its bundle is slow). The poll's
+    decision is public/restart.js, tested under node; the banner's words by a ui-kit Minitest.
+  - kernel@1c647800: Anfs::Bus::REINSTALL says reinstall anfs/nats, the ui looks again every minute
+    (it reads the password at each connect); Help's missing docs say the docs/ of the source its
+    app is in (anfs ui status: app); kit.rb's native logs_says "anfs ui logs"; the ui-kit vendored
+    again (ui, fleet-ui). Tests: ui 399 runs, the 3 known fails of main; ui-kit 4 F, 1 E known;
+    ownership, layering, calls 0. anfs ui restart: /help 200, / its 302 to the home page (200).
+  - Left: views/failure.rb's "pcm build ui && pcm up ui" (the toolkit's failure page), stale.rb's
+    and markdown.rb's comments.
 - state: ready → done (claude-code)
 - Docs say the native way (anfs ui restart, status); the container way on hold
   - kernel@952c4754: AGENTS.md (3), containers/ui/README.md (11), the anfs-ui-page skill, dsm's
