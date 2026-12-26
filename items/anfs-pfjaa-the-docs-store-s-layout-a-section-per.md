@@ -5,6 +5,7 @@ title: "The docs store's layout: a section per kind of document, each written by
 kind: plan
 state: draft
 unit: dsm
+after: [anfs-rp3dk]
 needs: person
 alias: [venture]
 created: 2026-12-25
