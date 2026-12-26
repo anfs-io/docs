@@ -110,3 +110,9 @@ Open:
   parakeet environment's ffmpeg, or the ui sends WAV.
 - Hotwords for Phonon-2 (a glossary per space) through the endpoint: its CLI takes them; whether
   its server does was not checked.
+
+## Log
+
+### 2026-12-27
+
+- Its unmerged branch (2f5bf5e) moved from work/ to ~/.local/share/anfs/jobs/lkb23/extensions (navy's cleanup, 2026-12-27): kept for this item, not merged.
