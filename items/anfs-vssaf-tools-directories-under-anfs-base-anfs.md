@@ -3,10 +3,11 @@ type: item
 id: anfs-vssaf
 title: "Tools' directories under anfs: <base>/anfs/tools/<name> in every XDG base"
 kind: plan
-state: draft
+state: done
 unit: config
 alias: [marvel]
 created: 2026-12-27
+closed: 2026-12-27
 generated: {by: claude-code, at: "2026-12-27T00:20:37+08:00"}
 ---
 
@@ -139,16 +140,24 @@ vendored again), 39440c85; extensions 8eed8d6; runtime abb15b2; sdk b78c616; anf
 (cnfs's data and state, rpi-imager's cache). Back up and answering: the containers, nats, anfsd,
 the ui, node-exporter and vm-mac. The log is the coordinator's agent's move.log.
 
-**Needs the person:** split-deb/deb, tapstep-deb/deb and vm-ui/ui are down. Their manifests
+Asked (answered below): split-deb/deb, tapstep-deb/deb and vm-ui/ui are down. Their manifests
 (`~/scratch/<name>/pmm.yml`) name `image: core/debian-13`, renamed `anfs/debian-13` on 2026-12-22
 (kernel e7d081e0), so `pmm up` refuses them (`pmm validate machine`). Their disks and state.yml
 already point at the new paths. Change the image to `anfs/debian-13`, then
 `pmm up -y split-deb/deb tapstep-deb/deb vm-ui/ui`.
 
-**Needs the person:** bitwarden was held back. Its state (keychain, agent.log) stays in
+Asked (answered below): bitwarden was held back. Its state (keychain, agent.log) stays in
 `~/.local/state/bitwarden`, which its own code names. Its config's link went, and the new one
 comes back with `ppm install -y --reinstall anfs/bitwarden`, which reloads its agent.
 `~/.config/tailscale` stays too.
+
+**Decided:** (the person, 2026-12-27) Q6: bitwarden reinstalled (config at
+`~/.config/anfs/tools/bitwarden/`, its vault locked until the person unlocks it). Q7: the test VMs
+split-deb, tapstep-deb, vm-ui and implode-bed removed with pmm (about 16 GB), the first three's
+`~/scratch` projects deleted, implode-bed's moved aside (a local test tap with one unpushed commit);
+the rest of `~/scratch` and `~/work` go to navy's cleanup (anfs-61j5z). The GlitchTip MCP needs no
+credentials (its token comes from `pcm bind` through its header helper; checked, the server answers
+200): it reconnects when the person restarts the sessions, after the running agents land.
 
 - `images/truenas/README.md` (extensions) still names `~/.local/state/pmm/...`. A change to that
   file runs pmm's image check, which already fails here (anfs/pmm-installers is not installed).
@@ -158,4 +167,5 @@ comes back with `ppm install -y --reinstall anfs/bitwarden`, which reloads its a
 
 ### 2026-12-27
 
+- state: draft → done (claude-code)
 - Moved on this Mac: kernel 39440c85 (+c5c1d7a5, 130357dd), extensions 8eed8d6, runtime abb15b2, sdk b78c616, anfs 39a630e, cnfs 6f264e6, lgat 00c2d45, rjayroach 4e88acd landed; all checks pass except three qemu machines down (core/debian-13 in their manifests)
