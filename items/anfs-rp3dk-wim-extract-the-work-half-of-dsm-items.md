@@ -304,7 +304,7 @@ two or three days of agent work in one job.
 - **The ownership rule** is looser for dsm (it may write any `store: dsm` kind's files); held by dsm
   naming no path or field literally, which `tests/ownership.sh` checks.
 
-**Needs the person:**
+Asked (answered below):
 
 1. The name: **wim**, the work item manager, its noun `item`, a package in kernel (`anfs/wim`) beside
    dsm. Rec: yes.
@@ -320,3 +320,8 @@ two or three days of agent work in one job.
    record with an id. Rec: yes.
 7. Delete, not move, `dsm migrate`'s chorus path (all three stores are off it) and its 2.6 alias step,
    after you run `dsm migrate --to 2.6` in rws's store (still at 2.1) before the job. Rec: yes.
+
+**Decided:** (the person, 2026-12-26) yes to Q1-6, as recommended. Q7 is open: the person looks
+at rws's store (its migration to 2.6) later.
+
+**Needs the person:** Q7.
