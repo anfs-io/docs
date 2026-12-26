@@ -3,10 +3,11 @@ type: item
 id: anfs-usj6z
 title: "wsm new fails: a block's package with a command but no section command is called"
 kind: bug
-state: ready
+state: done
 repos: [kernel]
 alias: [funnel]
 created: 2026-12-27
+closed: 2026-12-27
 generated: {by: claude-code, at: "2026-12-27T04:50:33+08:00"}
 ---
 
@@ -32,6 +33,7 @@ the cascade, else out.
 
 ### 2026-12-27
 
+- state: ready → done (claude-code): fixed in kernel c4c809d2
 - fixed: job fix-usj6z, kernel c4c809d2 (meta.section {schema, command: true}; only agm, dsm, psm give their blocks)
   Reproduced in a temp HOME: a package linking a command without `section` made `wsm create` fail
   with `plain section show failed (exit 64); nothing done`. Fixed in lib/anfs/sections.sh: the build
