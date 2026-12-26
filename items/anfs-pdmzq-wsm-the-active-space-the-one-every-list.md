@@ -255,6 +255,27 @@ it, separately).
   rows) and space page (`wsm show`'s repos): none needs a source from `repo ls`. dsm's ui plugin
   reads `wsm.repo.list` too (dsm's files: unchecked beyond that).
 
+## Built (2026-12-26): wsm's links absolute
+
+- **Landed** (kernel 7e082e14, wsm 0.52.0-dev.2): a relative `space.yml` link broke when a space
+  moved to another depth (rws -> rws/technical). `lib/anfs/link.sh` gains `ANFS_LINK_ABSOLUTE` (a
+  shell variable, never exported: wsm sets it, ppm does not): plan, apply, `anfs_link_one` and
+  `anfs_res_link` write the target's canonical path; a relative link to the right file is
+  `replace` (the check marks it `_ANFS_REDO`, was `_ANFS_ABS`), so the next `wsm install`
+  rewrites it; an absolute one already right stays; a non-link is never overwritten.
+- **Each link wsm makes**: a space's files (`space.yml` and the rest) were relative, now absolute;
+  its skills' links (`.agents/skills/<name>`, the harnesses' folders) were relative, now absolute;
+  `wsm file adopt`'s link back was relative, now absolute; a `source:` entry's link (and `repo
+  move`'s) was absolute already, to the source's directory where anfs keeps it.
+- **Readers**: wsm's (`_leftovers_scan`, `_points_into`, `anfs_link_src_state`), `job.sh`,
+  `commit.sh`, `rename.sh` and `cli.sh` take either form; agm, dsm and the ui read through the link.
+- **Tests**: core link.bats (new: absolute mode), install.bats (new: a relative link rewritten,
+  idempotent, a file never overwritten; a moved directory keeps its links), skills.bats (a
+  relative skill link rewritten), move.bats; install, sources, list, manage, repo-move, move,
+  skills, validate, core link, resource, skill, ppm plan: all ok; ownership, layering, calls and
+  `anfs tool validate wsm` ok. `nozzle-src` merges with it cleanly (git merge-tree).
+- **The live spaces keep their relative links** until the person runs `wsm install` on them.
+
 **Needs the person:** `wsm ls` marking the active space (a column or a `*`): Claude did not
 build it; the list starts at it and its stderr line names it. Rec: no mark.
 
@@ -269,3 +290,6 @@ build it; the list starts at it and its stderr line names it. Rec: no mark.
 - 2026-12-26 (claude-code): the person decided `wsm repo` skips source links; `wsm ls --json`'s
   `sources` and agm's guard on it landed (kernel 86615610, 55df998e; sdk cfd6a42); the repo verbs'
   change is on kernel branch `nozzle-src`, held until dsm's store tree reads `sources`.
+- 2026-12-26 (claude-code): wsm's links made absolute (a space's files, its skills', file adopt's;
+  `source:` links were already): kernel 7e082e14, wsm 0.52.0-dev.2; the live spaces relink on the
+  person's next `wsm install`.
