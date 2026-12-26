@@ -141,7 +141,7 @@ full, `notes/shell-sort.md` marked adopted), is not started. None of it is pushe
   for `ppm doctor`.
 - This Mac: stack/obsidian installed at 0.1.0 (predates ovm), so its wsm callback is not
   registered; a stale `wsm -> core/pvm` callback (`anfs_callback_unregister wsm core/pvm`).
-- This Mac has no anfsd, NATS or UI (`ppm install anfsd`, `pcm up ui`); modern anfs was built and
+- This Mac has no anfsd, NATS or UI (`ppm install anfsd`, `ppm install anfs/ui`); modern anfs was built and
   tested on another Mac.
 - avante's key is in the Private 1Password vault, which service accounts cannot read: it resolves
   only on this Mac, not on remote hosts.

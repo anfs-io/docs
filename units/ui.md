@@ -81,3 +81,4 @@ reached on localhost and the tailnet only; never outside-facing. Its conventions
 - [anfs-kc7ri](../items/anfs-kc7ri-wsm-show-and-psm-ls-one-yq-over-the.md) task, done: wsm show and psm ls: one yq over the installed packages' package.yml, not one per package
 - [anfs-ucuop](../items/anfs-ucuop-routing-is-the-path-s-a-ui-s-get-params.md) task, done: Routing is the path's: a ui's GET params only filter, sort, page or search
 - [anfs-9oniv](../items/anfs-9oniv-ui-items-list-the-title-column-squeezed.md) bug, done: ui items list: the Title column squeezed to a character or a few at desktop widths
+- [anfs-jkutx](../items/anfs-jkutx-docs-the-ui-s-native-way-anfs-ui-restart.md) task, done: Docs: the ui's native way (anfs ui restart), not pcm build, up or down ui

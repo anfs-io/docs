@@ -77,7 +77,7 @@ stm install bus ui        # stm remove ui, stm remove bus take them away again
 anfs bus status
 ```
 
-Without it nothing is lost: every tool writes its events to the log files (`anfs event ls`), and anfsd ships their history when it first starts. The dashboard depends on the bus: `pcm up ui` installs core/nats and core/anfsd with it.
+Without it nothing is lost: every tool writes its events to the log files (`anfs event ls`), and anfsd ships their history when it first starts. The dashboard (anfs/ui, the service `io.anfs.ui`) does not depend on the bus: it hears events when anfs/nats and anfs/anfsd are installed (its container way, on hold, installed them with `pcm up ui`).
 
 **What you should see:** `anfs setup --check` lists each step and exits 0 when nothing is left to do. `anfs source list` shows one row per source: alias, status (`clean`, `dirty`, `unpushed`), URL, list (`user` or `system`) and what it provides (`packages containers machines skills spaces stacks`). `anfs bus status` shows every row `ok`.
 
