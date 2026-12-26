@@ -259,3 +259,9 @@ What deploying docs.anfs.io needs, for the person:
    is built from and publishes `docs-site/dist-ui/` as a release asset (or an artifact) the ui's
    Containerfile fetches into the folder Roda serves at `/help`; the image never builds it. For the
    dev ui, a pcm bind hook runs the same build from the local checkouts.
+
+## Log
+
+### 2026-12-27
+
+- Its unmerged branch (a719519) moved from work/ to ~/.local/share/anfs/jobs/9s6kb/website (navy's cleanup, 2026-12-27): kept for this item, not merged.
