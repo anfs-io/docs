@@ -220,7 +220,7 @@ weakens CSRF protection, so when it is used, the CSRF check reads the overridden
 
 In anfs-ui a write runs a tool's command as a job (the Activity page lists it), through the
 toolkit API. The route maps the verb on the resource onto that job: `PATCH /items/:id` with
-`state=done` runs `dsm update <id> state=done`. The argv is built from typed, checked parameters,
+`state=done` runs `wim update <id> state=done`. The argv is built from typed, checked parameters,
 never from a string.
 
 ```ruby
@@ -231,7 +231,7 @@ r.is :item_id do |id|
 end
 
 # what each write runs: the action's block gets the params with subject (the id); nil is a 422
-action("state") { |params, anfs| anfs.dsm.item.update(id: params["subject"], assignment: ["state=#{params["state"]}"]) if ... }
+action("state") { |params, anfs| anfs.wim.item.update(id: params["subject"], assignment: ["state=#{params["state"]}"]) if ... }
 ```
 
 The plugin's `action` blocks stay the mechanism, and `plugin_act(verb, subject)` (core/ui) is

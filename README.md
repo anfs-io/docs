@@ -38,7 +38,7 @@ This repository is for **developers**, the people who build or extend [anfs](htt
 - [AGENT-NATIVE-REVIEW.md](AGENT-NATIVE-REVIEW.md): a review of that plan and its first implementation, with recommendations.
 - [ROADMAP.md](ROADMAP.md): the master checklist for the toolkit: images, one API, deployment, in order.
 - [ROADMAP-apps.md](ROADMAP-apps.md): the second roadmap: apps, infrastructure, components.
-- [items/](items/): every piece of work, one file each: plans, bugs, ideas and tasks (`dsm list`, `dsm list --unit <unit>`, `dsm show <id>`). What was BACKLOG.md is here; [MIGRATION.md](MIGRATION.md) maps the old paths and entries to their ids.
+- [items/](items/): every piece of work, one file each: plans, bugs, ideas and tasks (`wim list`, `wim list --unit <unit>`, `wim show <id>`). What was BACKLOG.md is here; [MIGRATION.md](MIGRATION.md) maps the old paths and entries to their ids.
 
 ### Directories
 
@@ -68,11 +68,11 @@ dev-process/        how anfs itself is developed: the tracking format, the dev l
 
 Ids are `anfs-<base36>` (`anfs-7k3q`), random and permanent. An open item also has an alias, one
 plain word (`falcon`) taken wherever its id is, and said for it (`falcon Q3`); an item made from a
-format 1 plan keeps its old name there too (`alias:`: `dsm show machines/09` finds it). Whether
+format 1 plan keeps its old name there too (`alias:`: `wim show machines/09` finds it). Whether
 an item is active or merged comes from git: every commit for it carries the trailer `Dsm-Item:
 <id>` (one line per item; commits from before dsm, under the old trailer, through
 `.anfs/commits-map.tsv`). New work:
-`dsm new item --kind <kind> --unit <unit> <title>`; commit only your paths
+`wim new --kind <kind> --unit <unit> <title>`; commit only your paths
 (`git commit --only -- <paths>`).
 
 Docs written before the repos merged use old names: see [notes/old-names.md](notes/old-names.md).
