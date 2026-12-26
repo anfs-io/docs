@@ -3,16 +3,17 @@ type: item
 id: anfs-61j5z
 title: "The paths register: where every activity's files go, read by tools, agents and the ui"
 kind: plan
-state: draft
+state: done
 unit: config
 alias: [navy]
 created: 2026-12-27
+closed: 2026-12-27
 generated: {by: claude-code, at: "2026-12-27T02:31:17+08:00"}
 ---
 
 # The paths register: where every activity's files go, read by tools, agents and the ui
 
-**Needs the person:** a go on the cleanup (below, "Cleanup (proposed)"): remove the 37 merged worktrees and the empty dirs; for each "ask" row, keep, land or drop.
+Asked (answered below): a go on the cleanup (below, "Cleanup (proposed)"): remove the 37 merged worktrees and the empty dirs; for each "ask" row, keep, land or drop.
 
 Where every activity's files go, written once and read by tools, agents and the ui: no tool or
 agent chooses a directory. From the person, 2026-12-27, after marvel (anfs-vssaf) put each tool's
@@ -176,10 +177,14 @@ Machines' disks: `~/.local/share/anfs/tools/pmm/machines/<project>/<machine>/dis
 
 No uncommitted or unpushed work in any git repo left under scratch/ (7 repos: 4 taps, distro-rehearse/repo, extroot-deb/core, distro-proof/src/anfs-dev).
 
+**Decided:** (the person, 2026-12-27) the cleanup: Q9-Q12 go (x11ls-stm-tap, dsm-store-cnfs-anfs,
+the cnfs-testbed clone and the machine happy removed); the rest as the log says.
+
 ## Log
 
 ### 2026-12-27
 
+- state: draft → done (claude-code)
 - Cleanup done (the person's go, Q9-Q11): 37 merged worktrees and their branches removed, 15 empty dirs; screenshots and scripts moved to ~/.cache/anfs/jobs/<job>/scratch; x11ls-stm-tap and dsm-store-cnfs-anfs removed (patches in the coordinator's scratchpad); g00vb landed (kernel 8b40d308, extensions e961fe2); mku3m, g5i69, lkb23 and 9s6kb's branches moved to jobs/<item>/; the cnfs-testbed clone removed (its 5 commits are in cnfs/technical's testbed); ~/work removed; ~/scratch is vm-mac only (gui: vnc now). Left: milestone's worktrees (its landing), the machine happy.
 - Landed the register, anfs path, agm job path scratch|vms and the ui's Jobs; the cleanup inventory written
   Steps 1, 2 (navy's part), 4 and the rule landed (ff-only on each main; nothing pushed):
