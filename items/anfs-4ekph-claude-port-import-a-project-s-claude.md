@@ -57,6 +57,32 @@ checks, the undo record, BOOTSTRAP.md's facts).
 
 ## Log
 
+### 2026-12-26
+
+- Linux, either side (claude 0.10.0, extensions af12d36): what assumed a Mac is gone; the conversations' directories rewritten to here's
+  What assumed a Mac: the wording (another Mac, the old Mac), BOOTSTRAP.md's machines (no system;
+  `hostname -s` with no fallback), `CLAUDE_IMPORT_PATH` (no Linuxbrew), ssh asking for a tty with
+  the script on stdin, the source directory always its physical path, and the conversations kept
+  the old machine's directories (`/home/ansible/spaces` in every `cwd` and path). Already per side
+  and portable: each home (`~/...` in the plan), `CLAUDE_CONFIG_DIR`, the project folder's encoded
+  name (worked out there), the tools the scripts use (`date -r FILE`, `find -mmin`, no `stat` or
+  `sed -i`; `shasum` or `sha256sum` here), the control socket in `/tmp`, the handoff's
+  `--fork-session --no-session-persistence` (both in claude 2.1.358's help). Nothing of the
+  keychain, `~/Library` or credentials is copied.
+
+  Changed: "machine" throughout; BOOTSTRAP.md's table has a System column (`sw_vers`,
+  `/etc/os-release`) and says when the operating system changed; `uname -n` when there is no
+  `hostname`; Linuxbrew on `CLAUDE_IMPORT_PATH`; `ssh -T`; the logical path when only it has a
+  sessions' folder (Claude Code started through a link); the staged `.jsonl` files (subagents' too)
+  have the old project, sessions', memory's and uploads' directories rewritten to here's in one
+  pass, whole paths only, each file's time kept, so a later import is still the start of the copy
+  here. `import.bats` 39 of 39 (six new Linux cases: node2's shape, `uname`, `hostname`, `id` faked
+  per side); the claude suite 98 of 103, the five failing on main too (guard.bats 1-4, hook.bats's
+  wsm.anfs); `anfs tool validate` 0 fails; ownership and calls pass. GNU sed itself untried here
+  (none installed): the first real import from node2 is the end-to-end test,
+  `claude-import create ansible@node2 --from ~/spaces --to ~/.local/share/anfs/spaces/rws/technical`
+  (or `node2`, its ssh config's User ansible), then `claude-import run NAME -n`.
+
 ### 2026-12-25
 
 - state: ready → done (claude-code)
