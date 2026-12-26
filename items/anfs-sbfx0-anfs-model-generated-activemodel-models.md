@@ -238,6 +238,7 @@ sdk's schema exported again from that anfs and generated (wim.item.update's `if`
 
 ### 2026-12-27
 
+- Q11 go (the person, 2026-12-27): the refreshed cnfs patch (/private/tmp/claude-501/s/890545998482/scratchpad/milestone/cnfs-v2.patch, against partitia 6a77147) sent to cnfs/technical's coordinator to apply and test.
 - Landed: kernel main a1aeb5a5, sdk main 47c8605 (milestone ff-merged; the branches and worktrees removed)
   - kernel@0418b854 cli.sh cli_field_err; @02d50485 wim version and --if; @97a2b930 wsm version; @c60eb10d and @a1aeb5a5 the SDK and ui-kit vendored again (sdk@47c8605).
   - sdk@0d2b475 Stale, field errors, the cache; @769f367 anfs-model; @be89c58 ui-kit through the client's cache; @511f238, @7194714 and @47c8605 the schema, stubs and models again (the models' version and if: now wim's and wsm's).
