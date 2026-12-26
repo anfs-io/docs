@@ -24,3 +24,14 @@ id). Beside the rail and the filters the list's pane is 874 px at 1440, so Title
 (about 714 px at 1280: nothing). The same widths were in dsm's plugin before the split
 (anfs-rp3dk): it predates it. The kit had no way to say "this column takes the rest, the others
 their content's width".
+
+## Log
+
+### 2026-12-27
+
+- fixed: sdk b83820c (ui-kit: a Column's main: takes the free width, the others their content's; the box a container), kernel fdd056cb (ui, fleet-ui: the ui-kit vendored again), d944c489 (wim's list: Title main, columns hide by the list's width)
+  - Predates the split: dsm's plugin at kernel 7e082e14 had the same widths (the id's w-44 since 5aaee1ee, 2026-12-25).
+  - Tests: ui-kit test/views/list_table_test.rb (4 runs, 0 failures; fails before: no main:), wim's plugin tests 108 runs, 0 failures (the new one fails before); tests/ownership.sh, layering.sh, calls.sh pass. Run on the host's ruby (no podman), nats stubbed.
+  - Headless (Playwright's chromium headless shell) on the live ui after `anfs ui restart`: Title 74 px before at 1440, 0 at 1280 and 1024; after 281 at 1440 (386 with the filters folded, every column), 239 at 1280, 195 at 1024, 123 at 768; the phone's rows (390) as they were; no page errors. Screenshots: /private/tmp/claude-501/s/890545998482/scratchpad/title-col/before-*.png, /private/tmp/claude-501/s/890545998482/scratchpad/title-col/after-*.png.
+  - Other lists (Spaces, Skills, Events, dsm's, agm's) keep the fixed layout until they declare a main column.
+  - Coordinator's agent, 2026-12-27.
