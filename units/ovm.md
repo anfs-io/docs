@@ -73,9 +73,9 @@ installed, its `~/.local/bin/pvm` dangling and its wsm listener registered as `u
 - **The behaviour is pvm's, renamed.** Commands, options, exit codes, list keys and the
   registry format are unchanged. Plain-markdown vaults still work; "Obsidian" is the name, not a
   restriction. Obsidian-specific commands are later plans.
-- **The marker is `ovm.yml`; the state is `$XDG_STATE_HOME/ovm`; variables are `OVM_*`.** No
+- **The marker is `ovm.yml`; the state is `$XDG_STATE_HOME/anfs/tools/ovm`; variables are `OVM_*`.** No
   fallback to `pvm.yml` (alpha: no backward compatibility), and no migration code: the
-  person's one vault is moved by hand after merge (`mv ~/.local/state/pvm ~/.local/state/ovm`, `pvm.yml` renamed
+  person's one vault is moved by hand after merge (`mv ~/.local/state/pvm ~/.local/state/anfs/tools/ovm`, `pvm.yml` renamed
   to `ovm.yml` in apex). Ids are kept, so links and document ids are the same.
 - **Vaults are found as today**: the marker, the registry, `ovm scan [dir...]`, the vault you
   stand in. Nothing reads a source. No `vaults/` directory, no `vaults:` key, no source
@@ -113,7 +113,7 @@ In this order: 03 → 04a → 04b → 02 (decided 2026-10-22).
 | --- | --- | --- |
 | 01 | `01-pvm-to-ovm` | Merged 2026-10-21. `ovm` in `stack/obsidian`, pvm's tests with it; every vault-as-resource tie out of core, anfs-ui and the docs; `user/pjm` on ovm |
 | 03 | `03-vaults-home` | `~/vaults` (`OVM_VAULTS_HOME`) is the list of vaults; a vault elsewhere is a `links:` entry in the person's repo; registry, `scan`, `remove`, `prune` go |
-| 04a | `04a-vault-spaces` | `ovm.yml` → `vault.yml` (`spaces_path`, `exclude`, the vocabulary); vault spaces; `~/.config/ovm/links.yml` (+ `links.local.yml`); `ovm space list\|add\|remove\|link\|unlink` (and `apply` for wsm's events) replaces `ovm link`; `docs`' space is the vault space; `validate` reads the vocabulary |
+| 04a | `04a-vault-spaces` | `ovm.yml` → `vault.yml` (`spaces_path`, `exclude`, the vocabulary); vault spaces; `~/.config/anfs/tools/ovm/links.yml` (+ `links.local.yml`); `ovm space list\|add\|remove\|link\|unlink` (and `apply` for wsm's events) replaces `ovm link`; `docs`' space is the vault space; `validate` reads the vocabulary |
 | 04b | `04b-workflow-init` | `ovm init` places pinned Templater, Shell commands and Meta Bind (cached, sha256-checked), copies our settings and templates when missing; `init --update`; the per-device clicks said plainly |
 | 02 | `02-tasks` | `ovm tasks`: open `- [ ]` lines of a vault, a vault space, a wsm space (through `links.yml`) or a dir, in pjm's ten-key contract; `user/pjm`'s source line |
 
@@ -140,7 +140,7 @@ documents by id.
 4. **Vault spaces**: a folder directly under `spaces_path` (in `vault.yml`, default `spaces`),
    named freely. Vault spaces and wsm spaces are many-to-many. *Revised the same day:* the links
    are **not** in `vault.yml`, and wsm knows nothing about vaults: ovm is the only bridge. They
-   are the person's declaration in `~/.config/ovm/links.yml` (CONFIG; their repo's obsidian layer
+   are the person's declaration in `~/.config/anfs/tools/ovm/links.yml` (CONFIG; their repo's obsidian layer
    can ship it; `links.local.yml` beside it for one machine):
 
    ```yaml
@@ -242,7 +242,7 @@ source at its release tag; nothing was tried in a running Obsidian).
   `--json`, `-i`, help and completion work as stack's other tools'.
 - anfs-ui has no Vaults or Vault links panel and its suite passes.
 - On this Mac, after the person installs `stack/obsidian`, removes `user/pvm` and moves apex by
-  hand (`mv ~/.local/state/pvm ~/.local/state/ovm`, `pvm.yml` → `ovm.yml`, `ovm scan`): `ovm list`
+  hand (`mv ~/.local/state/pvm ~/.local/state/anfs/tools/ovm`, `pvm.yml` → `ovm.yml`, `ovm scan`): `ovm list`
   shows `apex`, `ovm link list` shows its link into `anfs/` as `ok`, and `anfs callbacks wsm`
   lists `stack/obsidian` and nothing stale.
 

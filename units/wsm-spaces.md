@@ -95,7 +95,7 @@ for levels the sources no longer have (`lgat/spikes/{tech,orig}`, `cnfs/dev`, `u
    `wsm repo` verbs align with `anfs src` where cheap; `-n` everywhere is linker plan 04's sweep,
    not duplicated here.
 10. **`lib/anfs/skill.sh`**: the core of psm moves into a library used by `psm` (unchanged
-    behaviour: global `-g`, the sources' top-level `skills/`, `~/.config/psm` configs; psm and
+    behaviour: global `-g`, the sources' top-level `skills/`, `~/.config/anfs/tools/psm` configs; psm and
     `skills/` stay) and by a new `wsm skill install|list|remove`, which installs a space's skills
     into the space's directory (the `skills` CLI without `-g`, run with the space directory as
     cwd). Shared: agent detection (ppm trackers' `meta.agent`), building rows, calling the CLI
@@ -125,9 +125,9 @@ for levels the sources no longer have (`lgat/spikes/{tech,orig}`, `cnfs/dev`, `u
 
 ### After review (2026-10-21)
 
-12. **No migration code.** The new wsm ignores the old state in `~/.local/state/wsm` (it neither
+12. **No migration code.** The new wsm ignores the old state in `~/.local/state/anfs/tools/wsm` (it neither
     reads nor deletes it). After the merge the person (or the orchestrator, by hand) deletes
-    `~/.local/state/wsm` and the stale directories the old levels left (`~/spaces/lgat/spikes/
+    `~/.local/state/anfs/tools/wsm` and the stale directories the old levels left (`~/spaces/lgat/spikes/
     {tech,orig}`, `~/spaces/cnfs/dev`, `~/spaces/user/dev`): plan 01's Verification lists the
     steps. The leftover walk's one-level limit stays, documented: those four are below its reach.
 13. **`-f` moves what is in the way aside** (a backup under `$WSM_STATE_HOME/backup/`), as ppm;

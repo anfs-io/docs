@@ -9,7 +9,7 @@ v1_status: "plans 01–05 written 2026-10-21; decisions taken with the person 20
 One file, `~/.config/anfs/anfs.conf`, holds every tool's settings. It is shipped by `core/anfs`,
 so a machine whose `system` stack installs only some tools still gets pmm's settings, and a tool
 cannot ship or document its own. Overrides go in `anfs.local.conf`, which install.sh seeds as a
-side effect. pcm has a second settings scheme of its own (`~/.config/pcm/env/<name>.env`). Nothing
+side effect. pcm has a second settings scheme of its own (`~/.config/anfs/tools/pcm/env/<name>.env`). Nothing
 lists what is set, where it came from, or lets a person set one without opening a file. And there
 is no way to run a job's code (`~/work/<job>/`) against the live install's data short of copying
 files around.
@@ -56,7 +56,7 @@ Depends on: `../items/anfs-w4gw-skills-and-links.md` and `../items/anfs-iy80-lin
   anfs, ppm, pcm, pmm, psm, wsm; anfs-dev's `anfs-work`, `anfs-hooks`; stack's `opm`, `remotefs`,
   `ssh-key`, `tsm`, `pikvm`, `ventoy`, `ovm`, `gem-local`, `git-account` (and user's `pjm`,
   outside this unit). `rpi-imager`, `firstmate` and `bip39` do not source it.
-- **pcm**: `PCM_ENV_HOME` (`~/.config/pcm/env`); `export_env_overrides` (`runtime.sh`) exports
+- **pcm**: `PCM_ENV_HOME` (`~/.config/anfs/tools/pcm/env`); `export_env_overrides` (`runtime.sh`) exports
   `<name>.env`'s lines below the environment, before varlock resolves `.env.schema`;
   `ingress_hosts` reads it; `pcm show` (`inspect.sh`) prints its path; the cloudflare-tunnel
   edge's `write_token` writes `TUNNEL_TOKEN` into `cloudflared.env` on `pcm up`. The local source
@@ -119,7 +119,7 @@ stack's opm settings are renamed in the same move (decision 10): `OP_SHARED_VAUL
    eval" (`mise env`, `anfs work env`), so not `env`. *Revised after review (2026-10-21), replacing
    a single `anfs config` over every tool:* `lib/anfs/config.sh` supplies the group and every tool
    declares it through `cli.sh`, scoped to that tool: `pcm config set PCM_HEALTH_TIMEOUT=300`
-   writes `~/.config/pcm/pcm.local.env`. The `anfs` seam gives `anfs container config …` for free.
+   writes `~/.config/anfs/tools/pcm/pcm.local.env`. The `anfs` seam gives `anfs container config …` for free.
    `anfs config` covers anfs's own settings (`ANFS_*`, `HOMEBREW_*`); `anfs config list --all`
    lists every installed tool's, with a TOOL column, through the library in one process. stack's
    tools on `cli.sh` (ovm, tsm, ventoy, remotefs, pikvm, opm) get it too. Names are full (the
@@ -136,8 +136,8 @@ stack's opm settings are renamed in the same move (decision 10): `OP_SHARED_VAUL
    only, never from a settings file. `anfs config list` shows it. It replaces any `anfs work use` idea.
    The hand-over is tiny and identical in every tool (a shared preamble), and covers stack's tools
    on `lib/anfs`.
-4. **pcm's per-container settings**: `PCM_ENV_HOME` and `~/.config/pcm/env/` go. A container's
-   settings are `~/.config/pcm/containers/<name>/local.env`. A directory under `containers/` is a
+4. **pcm's per-container settings**: `PCM_ENV_HOME` and `~/.config/anfs/tools/pcm/env/` go. A container's
+   settings are `~/.config/anfs/tools/pcm/containers/<name>/local.env`. A directory under `containers/` is a
    definition only when it has a `compose.yml`; one with only `local.env` is settings for a
    container defined in any source (the catalogue and completion skip it). Precedence:
    environment > `local.env` > the definition's `.env.schema` defaults (decision 9 adds pcm's state
@@ -151,7 +151,7 @@ stack's opm settings are renamed in the same move (decision 10): `OP_SHARED_VAUL
 6. **No backward compatibility and no migration code anywhere.** Each plan's Verification lists
    the by-hand steps "for the person after merge".
 7. **Local definition directories stay in CONFIG**, for pcm and pmm alike:
-   `~/.config/pcm/containers/<name>/` and `~/.config/pmm/machines/<name>/` (and pmm's
+   `~/.config/anfs/tools/pcm/containers/<name>/` and `~/.config/anfs/tools/pmm/machines/<name>/` (and pmm's
    `machines/images/`, `machines/networks/`) remain the unversioned, highest-priority `local`
    source. A definition is what the user declares; the precedent is podman Quadlet
    (`~/.config/containers/systemd`) and systemd user units. What a container keeps (volumes)
@@ -243,7 +243,7 @@ stack's opm settings are renamed in the same move (decision 10): `OP_SHARED_VAUL
 - **stack's `tsm`** sets `TSM_CONFIG_HOME` to tailscale's directory (`~/.config/tailscale`), not
   its own. Plan 01 renames that variable `TSM_TAILSCALE_HOME` (no shim), so `TSM_CONFIG_HOME` is
   tsm's own and holds `tsm.env`; tailscale's config stays where it is. Its install hook names a file
-  that never existed (`~/.config/ppm/ppm.local.conf`); plan 01 corrects it to `tsm.local.env`.
+  that never existed (`~/.config/anfs/tools/ppm/ppm.local.conf`); plan 01 corrects it to `tsm.local.env`.
 - **stack's `opm`** reads `OP_SHARED_VAULT`, `OP_SA_CREDENTIALS_VAULT`, `OP_PROVISION_TAG`,
   `OPM_TAG`: names not all prefixed by the tool. Renamed (decision 10).
 
@@ -276,15 +276,15 @@ None left: the draft's seven were answered on 2026-10-21 (decisions 8–14).
   environment; with `core/pcm`, `PCM_HEALTH_TIMEOUT=300 pcm …` beats `pcm.local.env`, which beats
   `pcm.env`.
 - `pcm config list` on a temp home shows pcm's settings with FROM; `pcm config set
-  PCM_HEALTH_TIMEOUT=300` (or `anfs container config set …`) writes `~/.config/pcm/pcm.local.env`;
+  PCM_HEALTH_TIMEOUT=300` (or `anfs container config set …`) writes `~/.config/anfs/tools/pcm/pcm.local.env`;
   `get` reads it back; `unset` removes the line; `eval "$(pcm config list --export)"` sets them;
   `pcm config set PMM_INSTALL=x` is refused; `anfs config list --all` shows every installed tool's.
 - `ANFS_WORK=<job> pcm list` runs the job's pcm and the job's `lib/anfs` against the live data,
   says `anfs: running job <job>` once on stderr, and a tool the job lacks runs as installed;
   `ANFS_WORK` in `anfs.local.env` has no effect.
-- The tunnel token is in `$PCM_STATE_HOME`, mode 0600, and nothing under `~/.config/pcm` is
+- The tunnel token is in `$PCM_STATE_HOME`, mode 0600, and nothing under `~/.config/anfs/tools/pcm` is
   written by `pcm up`.
-- `pcm show <name>` names `~/.config/pcm/containers/<name>/local.env`; a directory there with only
+- `pcm show <name>` names `~/.config/anfs/tools/pcm/containers/<name>/local.env`; a directory there with only
   `local.env` is not in `pcm list` or completion.
 - Core `AGENTS.md` has the XDG rule; plan 05's log lists every finding and what was done with it.
 

@@ -63,7 +63,7 @@ core/debian-13
   provision   10-base.sh       .../machines/images/debian-13/provision/10-base.sh
               finalize         (pmm) ~/.local/lib/pmm/defaults/finalize.sh
   test        .../machines/images/debian-13/test.sh
-  logs        ~/.local/state/pmm/logs/debian-13-arm64/
+  logs        ~/.local/state/anfs/tools/pmm/logs/debian-13-arm64/
 ```
 
 `show` is the plan of a build: every file it will read, in the order it will use them. Read it
@@ -87,14 +87,14 @@ A build downloads what is missing. `pmm iso pull debian-13-arm64` does it ahead 
 ```
 $ pmm image build --test debian-13
 == build core/debian-13 (arm64) -> 393470e5bd6a8b69
-Installing debian (hvf); log: ~/.local/state/pmm/logs/debian-13-arm64/install.log
+Installing debian (hvf); log: ~/.local/state/anfs/tools/pmm/logs/debian-13-arm64/install.log
   installing, 1m: Configuring linux-image-6.12.107+deb13-arm64 (arm64)
 Installed in 116s
 Booting; waiting for ssh
 == 10-base.sh (14s)
 == finalize (1s)
 Shutting down
-Built core/debian-13 (arm64) in 160s: ~/.local/share/pmm/images/debian-13/arm64/393470e5bd6a8b69.qcow2
+Built core/debian-13 (arm64) in 160s: ~/.local/share/anfs/tools/pmm/images/debian-13/arm64/393470e5bd6a8b69.qcow2
 == test core/debian-13 (arm64, 393470e5bd6a8b69) with .../debian-13/test.sh
   | ok  built by pmm: image=debian-13 arch=arm64 built=2026-10-13T19:56:46Z
   | ok  ssh is running
@@ -126,7 +126,7 @@ Almost always you want a **child**: another image's build with your steps on top
 
 ```
 $ pmm image new web --from debian-13
-Created local/web: ~/.config/pmm/machines/images/web
+Created local/web: ~/.config/anfs/tools/pmm/machines/images/web
 ```
 
 That is an `image.yml` (`from: debian-13`), an empty `provision/` and a README, in your `local`
@@ -161,13 +161,13 @@ local/web ok
 
 $ pmm image show web
 local/web
-  definition  ~/.config/pmm/machines/images/web
+  definition  ~/.config/anfs/tools/pmm/machines/images/web
   from        core/debian-13
   ...
   provision   10-base.sh       .../core/machines/images/debian-13/provision/10-base.sh
-              50-motd.sh       ~/.config/pmm/machines/images/web/provision/50-motd.sh
+              50-motd.sh       ~/.config/anfs/tools/pmm/machines/images/web/provision/50-motd.sh
               finalize         (pmm) ~/.local/lib/pmm/defaults/finalize.sh
-  test        ~/.config/pmm/machines/images/web/test.sh
+  test        ~/.config/anfs/tools/pmm/machines/images/web/test.sh
 ```
 
 `show` lists the parent's steps and yours, in the order a machine got them.
@@ -180,8 +180,8 @@ Booting; waiting for ssh
 == 50-motd.sh (0s)
 == finalize (1s)
 Shutting down
-Built local/web (arm64) in 30s: ~/.local/share/pmm/images/web/arm64/ab67d1fffde554fe.qcow2
-== test local/web (arm64, ab67d1fffde554fe) with ~/.config/pmm/machines/images/web/test.sh
+Built local/web (arm64) in 30s: ~/.local/share/anfs/tools/pmm/images/web/arm64/ab67d1fffde554fe.qcow2
+== test local/web (arm64, ab67d1fffde554fe) with ~/.config/anfs/tools/pmm/machines/images/web/test.sh
   | ok  motd
 Tested local/web (arm64)
 ```
@@ -194,7 +194,7 @@ Thirty seconds: a child is an overlay on its parent's disk, so there is no insta
 $ pmm run web --name web1 --cpus 2 --memory 2G
 Created web1 from local/web (ab67d1fffde554fe); pmm up web1
 Started web1 (arm64, hvf); waiting for ssh
-web1 is up: pmm shell web1  (ssh -p 2222 pmm@127.0.0.1 -i ~/.local/share/pmm/keys/debian-13/id_ed25519)
+web1 is up: pmm shell web1  (ssh -p 2222 pmm@127.0.0.1 -i ~/.local/share/anfs/tools/pmm/keys/debian-13/id_ed25519)
 
 $ pmm exec web1 -- cat /etc/motd
 hello from web
@@ -244,7 +244,7 @@ image of the **same name**, built on that name:
 
 ```
 $ pmm image new debian-13 --from debian-13
-Created local/debian-13: ~/.config/pmm/machines/images/debian-13
+Created local/debian-13: ~/.config/anfs/tools/pmm/machines/images/debian-13
 
 $ printf '#!/bin/bash\nset -euo pipefail\necho mine > /etc/mine\n' \
     > "$(pmm image path debian-13)/provision/50-mine.sh"
@@ -283,7 +283,7 @@ Core's build was not redone, and `web` got a new key because its parent's change
 
 ```
 $ pmm image prune
-Deleting ~/.local/share/pmm/images/web/arm64/ab67d1fffde554fe.qcow2
+Deleting ~/.local/share/anfs/tools/pmm/images/web/arm64/ab67d1fffde554fe.qcow2
 Pruned (1 superseded disks)
 ```
 
@@ -308,8 +308,8 @@ A provisioner is an executable named for its extension, with three verbs. This o
 `.tgz` a step: the archive, unpacked over `/` in the guest.
 
 ```bash
-mkdir -p ~/.config/pmm/provisioners
-cat > ~/.config/pmm/provisioners/tgz <<'EOF'
+mkdir -p ~/.config/anfs/tools/pmm/provisioners
+cat > ~/.config/anfs/tools/pmm/provisioners/tgz <<'EOF'
 #!/usr/bin/env bash
 set -euo pipefail
 source "$HOME/.local/lib/anfs/bash.sh"
@@ -320,7 +320,7 @@ case "${1:-}" in
   *)           echo "tgz: unknown verb '${1:-}'" >&2; exit 1 ;;
 esac
 EOF
-chmod +x ~/.config/pmm/provisioners/tgz
+chmod +x ~/.config/anfs/tools/pmm/provisioners/tgz
 ```
 
 | Verb | Is asked |
@@ -338,8 +338,8 @@ $ COPYFILE_DISABLE=1 tar -C /tmp/t -czf "$(pmm image path site)/provision/50-sit
 $ pmm image show site
   from        local/debian-13 <- core/debian-13
   provision   10-base.sh       .../core/machines/images/debian-13/provision/10-base.sh
-              50-mine.sh       ~/.config/pmm/machines/images/debian-13/provision/50-mine.sh
-              50-site.tgz      ~/.config/pmm/machines/images/site/provision/50-site.tgz
+              50-mine.sh       ~/.config/anfs/tools/pmm/machines/images/debian-13/provision/50-mine.sh
+              50-site.tgz      ~/.config/anfs/tools/pmm/machines/images/site/provision/50-site.tgz
               finalize         (pmm) ~/.local/lib/pmm/defaults/finalize.sh
 
 $ pmm image build -v site
@@ -385,7 +385,7 @@ Not run for this walk; plan 03's log has the run. Only `sources: host` has been 
 $ pmm image remove -y site web debian-13
 ```
 
-`pmm implode -y` removes everything pmm made: machines, builds, and `~/.config/pmm`, which is
+`pmm implode -y` removes everything pmm made: machines, builds, and `~/.config/anfs/tools/pmm`, which is
 where your `local` resources and provisioners are. Keep what you want in a source first.
 
 ## What to try that this walk does not

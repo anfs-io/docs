@@ -28,8 +28,8 @@ and tools should inventory before pmm's plans go on.
 | Source directory | Tool | Also defined outside sources |
 | --- | --- | --- |
 | `packages/` | ppm | - |
-| `containers/` | pcm | `~/.config/pcm/containers` (local) |
-| `machines/` (+ `images/`, `networks/`, `profiles.yml`) | pmm | `~/.config/pmm/machines` (local); a project's `pmm.yml` |
+| `containers/` | pcm | `~/.config/anfs/tools/pcm/containers` (local) |
+| `machines/` (+ `images/`, `networks/`, `profiles.yml`) | pmm | `~/.config/anfs/tools/pmm/machines` (local); a project's `pmm.yml` |
 | `skills/` | psm | local configs; remote repos through npx |
 | `spaces/` | wsm | a space's `skills:` pull from npx |
 | `stacks/` | anfs | - |
@@ -58,18 +58,18 @@ one resolution, and "where did this come from" is always a file to open.
 1. **Top-level kinds stay**: packages, containers, skills, spaces, stacks, images (each passes the
    test, or would once named).
 2. **Become pmm's settings or a project's**: `profiles.yml` (pmm config, shipped by core/pmm, a
-   person's in `~/.config/pmm/`); machine definitions in sources (dropped: machines live in a
+   person's in `~/.config/anfs/tools/pmm/`); machine definitions in sources (dropped: machines live in a
    project's `pmm.yml`; anfs-dev's test box becomes a `pmm.yml`); networks (a `pmm.yml`'s
    `networks:`, as Compose's, plus `network create`; none are defined in any source).
 3. **The ISO catalog** is reference data images name: kept in sources as data, not a kind with a
-   lifecycle; its local file moves beside its settings (`~/.config/iso/`).
+   lifecycle; its local file moves beside its settings (`~/.config/anfs/tools/iso/`).
 4. **One lookup library and one rule** for every kind: a local origin first where the tool has one,
    then sources; same name in two sources shadows (the higher wins), except ppm's layering (the one
    kind that uses it); a dependency resolves in the same or a lower source everywhere (pcm's
    `x-pcm.depends_on` changes). `resolve.sh` and `catalog.sh` become one.
 5. **psm has one origin**: skills are definitions in sources (and local); a remote skill is a
    definition pointing at its repo (`skills/<name>/skill.yml: {from: npx:mattpocock/skills}`), not
-   psm's own `~/.config/psm/*.yml`; psm records what it installed. A space's `skills:` names skills
+   psm's own `~/.config/anfs/tools/psm/*.yml`; psm records what it installed. A space's `skills:` names skills
    (which may point at a remote), not npx repos directly.
 6. **Stack tools' own config is not a resource** (vsm, ovm, cim...): fine as it is; vsm
    writing into a source checkout is flagged for vsm's review (secrets/04).
@@ -93,7 +93,7 @@ one resolution, and "where did this come from" is always a file to open.
 ## Decided (2026-12-13)
 
 - **Profiles are pmm's settings**, not a resource kind: core/pmm ships the standard shapes in its
-  config (`~/.config/pmm/`), a person's own beside them; `machines/profiles.yml` leaves the sources.
+  config (`~/.config/anfs/tools/pmm/`), a person's own beside them; `machines/profiles.yml` leaves the sources.
 
 - **Skills (2026-12-14):** a source's skill is live, linked as its whole directory into every place
   it is installed (user scope, a space, a harness's folder), never copied and never through npx;
@@ -110,7 +110,7 @@ one resolution, and "where did this come from" is always a file to open.
   `<space>/postgres`, `<project>/postgres`).
 - **Machines stay in sources** as reusable definitions (a Postgres configured a certain way, a
   surfpool box), as containers do.
-- **Profiles** are YAML: core/pmm ships `~/.config/pmm/profiles.yml`; a larger host adds
+- **Profiles** are YAML: core/pmm ships `~/.config/anfs/tools/pmm/profiles.yml`; a larger host adds
   `profiles.local.yml` beside it, merged by name; `stack/machines/profiles.yml` goes.
 - **pcm and pmm** share commands where the meaning is the same and never hide the underlying
   thing (machines/03-05).
@@ -140,7 +140,7 @@ one resolution, and "where did this come from" is always a file to open.
 
 - **The ISO catalog (3)** is reference data, not a kind with a lifecycle: entries stay in sources
   (`<source>/isos/isos.yml`), images name them; `iso` stays in core/anfs (pmm, ventoy and cim use
-  its store); the local catalog moves from `~/.config/anfs/isos.yml` to `~/.config/iso/`. "Good
+  its store); the local catalog moves from `~/.config/anfs/isos.yml` to `~/.config/anfs/tools/iso/`. "Good
   enough for now", to review later (BACKLOG).
 - **One lookup library (4)**: `resolve.sh` and `catalog.sh` become one; a tool's local origin
   first, then sources in order; the same name in two sources, the higher wins (ppm's layering

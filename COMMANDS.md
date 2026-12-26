@@ -207,7 +207,7 @@ Run `anfs bug wait` in the background: it waits on events (`report.closed`, `sou
 
 Whoever merges the fix closes it: `anfs bug close <id> --commit <sha>`. Under a dispatch rule with `land:`, anfsd closes it after you approve the landing, or by itself when the agent says it was already fixed or is not a bug. `anfs bug close <id> --reason TEXT` closes one with no fix (status `closed`); `anfs bug reopen <id>` opens a wrong close again.
 
-After each merge into core's main, anfsd runs core's full suite on main in the background (a space's `post_merge:`; anfs-dev's names core). A failure files a report against the first failing file's package, which the space's dispatch rule picks up; the same tests failing again on a later commit add a note to that report (`anfs bug note <id> --body-file -`) rather than filing another. `anfs bus status` shows the last result per source (`post-merge core`), and `~/.local/state/anfsd/post-merge/core/<commit>/output.log` the whole run.
+After each merge into core's main, anfsd runs core's full suite on main in the background (a space's `post_merge:`; anfs-dev's names core). A failure files a report against the first failing file's package, which the space's dispatch rule picks up; the same tests failing again on a later commit add a note to that report (`anfs bug note <id> --body-file -`) rather than filing another. `anfs bus status` shows the last result per source (`post-merge core`), and `~/.local/state/anfs/tools/anfsd/post-merge/core/<commit>/output.log` the whole run.
 
 `anfs bug ls [--status=open]`: the reports, or only the open ones.
 
@@ -225,9 +225,9 @@ agm interaction ls                          # AT SPACE KIND LAYERS ROT WHAT, the
 agm interaction ls --since 7d --layer cnfs
 ```
 
-`--kind` is `ask`, `dialogue`, `relay`, `workaround` or `other`; `--rot` is `high`, `medium` or `low`. The space and role it is run from and the Claude Code session are recorded with it. Each note is one line in `~/.local/state/agm/interactions/<YYYY-MM>.jsonl`. In a dispatched run the note is printed, not written.
+`--kind` is `ask`, `dialogue`, `relay`, `workaround` or `other`; `--rot` is `high`, `medium` or `low`. The space and role it is run from and the Claude Code session are recorded with it. Each note is one line in `~/.local/state/anfs/tools/agm/interactions/<YYYY-MM>.jsonl`. In a dispatched run the note is printed, not written.
 
-**What you should see:** `note` prints `noted <id> in ~/.local/state/agm/interactions/<month>.jsonl`. `ls` ends with the count, `N candidates`.
+**What you should see:** `note` prints `noted <id> in ~/.local/state/anfs/tools/agm/interactions/<month>.jsonl`. `ls` ends with the count, `N candidates`.
 
 ## Approve what agents did (inbox)
 
@@ -542,7 +542,7 @@ One line per command. Options are on each command's `--help`.
 | `wsm mcp apply` | Hand the spaces' MCP servers to each harness's adapter |
 | `wsm event list` | The event log of the active space |
 | `wsm move <spec> <source>` | Move a space to another source, with its history |
-| `wsm config <list\|show\|update\|remove>` | Settings in `~/.config/wsm` |
+| `wsm config <list\|show\|update\|remove>` | Settings in `~/.config/anfs/tools/wsm` |
 | `wsm implode` | Unlink every space, delete wsm's state |
 
 ### anfsd

@@ -27,7 +27,7 @@ but 1Password. fnox is already multi-provider, so the tool on top of it is too.
      its scope lifecycle (the person's existing service accounts), and then goes.
 2. **The user scope first.** A solid user-scoped design and build comes before spaces (today's
    scope lifecycle) and before ssh (decision 9).
-3. **vsm's own files, in its own directory:** `~/.config/vsm/accounts.yml` and `vaults.yml`, from one
+3. **vsm's own files, in its own directory:** `~/.config/anfs/tools/vsm/accounts.yml` and `vaults.yml`, from one
    source per OS user. That source's layer of stack/vsm ships them (`rjayroach/packages/vsm/`). A
    second organisation (RWS) is a separate OS user on the host, with its own `~/.config` and
    sources. vsm finds the source to write to by following the `vaults.yml` link to its checkout.

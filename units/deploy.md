@@ -69,7 +69,7 @@ blueprints/
 - Plan, then apply that plan: `pim plan` saves a plan, `pim apply` applies it as saved,
   refused when the blueprint's commit moved since. State and run logs per deployment, a run lock.
 - The folder rule: what belongs to an organisation is `<tool>/<org>/<name>`: pim's state is
-  `~/.local/state/pim/<org>/<space path>/<name>/`.
+  `~/.local/state/anfs/tools/pim/<org>/<space path>/<name>/`.
 - Blueprints are our own thin compositions of the official providers; a published module only
   inside one, where it carries real weight. Small blueprints that depend on each other.
 - Cloudflare static sites on Workers with static assets, not Pages.
