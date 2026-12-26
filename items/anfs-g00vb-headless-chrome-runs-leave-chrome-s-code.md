@@ -28,6 +28,23 @@ Screenshots and the binary to use (chrome-headless-shell or Chrome for Testing, 
 
 ## Log
 
+### 2026-12-27
+
+- Rebased onto main and merged ff-only: kernel@8b40d308, extensions@e961fe2
+  - kernel@8b40d308 (was e625941): the skill's description keeps main's "anfs/wim's ui/ is the
+    example", now "headless browser check".
+  - extensions@e961fe2 (was adf74a8), firstmate 0.1.8 (main had 0.1.7 already): the browser and
+    browser.env under main's `~/.local/share/anfs/tools/firstmate` (8eed8d6), not
+    `~/.local/share/firstmate`; package.yml keeps main's layer and service_path.
+  - Tests: `packages/firstmate/tests/browser.bats` 6/6 (npx stub, temp HOME); kernel
+    `tests/ownership.sh`, `layering.sh`, `calls.sh` pass. No other `channel: "chrome"` or Google
+    Chrome launch in kernel, extensions or the sdk's ui-kit. anfs/firstmate is not installed here
+    and both skills are linked live: nothing to reinstall.
+  - On 2026-12-27 one `code_sign_clone` (2.9 GB) is left, against 341 (765 GB) on 2026-12-23.
+
+  Left: the warning when the clone folder grows waits on anfs-pi1lb Q7 (not yet answered); Linux
+  libraries for Chrome for Testing; the agents' ad-hoc scripts outside the sources.
+
 ### 2026-12-23
 
 The person approved anfs-pi1lb's recommendations 1-5 for this bug. On branches `g00vb`, not merged
