@@ -238,6 +238,7 @@ sdk's schema exported again from that anfs and generated (wim.item.update's `if`
 
 ### 2026-12-27
 
+- Done: cnfs applied it (partitia ab03099, testbed c6d067c, cnfs-1ngm; engine 33/0, console 52/0, not pushed). The gaps anfs-console filled are their own item.
 - Q12 go (the person, 2026-12-27): cnfs/technical merges partitia's anfs-model branch (the person's local Gemfile edits discarded; the same line is on the branch) and moves anfs-console onto it (cnfs-1ngm).
 - Q11 go (the person, 2026-12-27): the refreshed cnfs patch (/private/tmp/claude-501/s/890545998482/scratchpad/milestone/cnfs-v2.patch, against partitia 6a77147) sent to cnfs/technical's coordinator to apply and test.
 - Landed: kernel main a1aeb5a5, sdk main 47c8605 (milestone ff-merged; the branches and worktrees removed)
