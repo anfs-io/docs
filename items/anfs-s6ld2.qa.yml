@@ -26,7 +26,10 @@ rounds:
       - id: Q3
         prompt: 'Option 3: one shared check in lib/anfs/validate.sh, run by anfs tool validate, ppm validate package and pcm validate container: #!/bin/bash in a host script fails (image guest steps allowed); a 3.2 claim outside the named bootstrap set fails. Rec: yes.'
         type: bool
-        state: open
+        state: answered
+        answered_by: claude-code
+        answered_at: "2026-12-28T07:04:22+08:00"
+        value: true
       - id: Q4
         prompt: 'Option 4: drop the 3.2 test cases in postgres''s upgrade.bats and authentik''s bind.bats now; minimal test PATHs start with the floor bash, fixed as each file is touched (no sweep). Rec: yes.'
         type: bool
