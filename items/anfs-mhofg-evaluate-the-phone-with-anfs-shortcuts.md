@@ -165,3 +165,9 @@ Asked (answered below):
 **Decided:** (the person, 2026-12-27) y all: Q1 yes (the push keys are the person's step in their
 secrets manager, then an agent adds the routes and the writers); Q2 yes; Q3 yes (a plan, with Q7's
 install flow); Q4 yes; Q5 kiv, until Q1-3 are in use; Q6 yes; Q8 yes.
+
+## Log
+
+### 2026-12-27
+
+- The person (2026-12-27): building this does not wait on fleet, but the person's own testing of it comes after fleet (the push keys, the phone's pairing, a host's state are fleet's).
