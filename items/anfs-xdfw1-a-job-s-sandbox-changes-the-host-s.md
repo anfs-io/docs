@@ -3,11 +3,12 @@ type: item
 id: anfs-xdfw1
 title: "A job's sandbox changes the host's services: anfs ui up rewrites the live ui"
 kind: bug
-state: draft
+state: done
 unit: agm
 tags: [fleet]
 alias: [griddle]
 created: 2026-12-27
+closed: 2026-12-27
 generated: {by: claude-code, at: "2026-12-27T12:07:09+08:00"}
 ---
 
@@ -42,6 +43,7 @@ and `-n` stay allowed. No override.
 
 ### 2026-12-27
 
+- state: draft → done (claude-code)
 - fixed: kernel dea77021, ff-merged, job sandbox-guard removed (claude-code, 2026-12-27)
   Tests: packages/core/tests/host.bats (11, new) and ui.bats (+1: __serve in a sandbox) pass; service, unit-home, service-path, conf, rpc, bus, tsm and ppm's suites pass but for fails also on main (ppm list.bats 20, move.bats 3,4,7, validate.bats 12,15; runner.bats 7,17 and isolation.bats 9-10 on other suites); ownership, layering and calls ok; anfs tool validate: no new rows. The full suite (paths.sh maps to everything) was not run: the person's, before a release.
   The guard holds only in the user's own HOME (a test's HOME, under a harness a sandboxed shell started, is no sandbox's), so suites run from a sandbox still pass.
