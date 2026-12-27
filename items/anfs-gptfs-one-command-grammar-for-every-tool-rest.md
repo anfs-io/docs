@@ -1048,3 +1048,5 @@ routes (wake a coordinator, run a handler) in `agm.routes`; notify routes stay a
 send|show` (channels folded into show), `anfs subscription list|create|remove`. Q36 yes: `wim log
 create <item>` (`wim.log.create`). Q35 asked back: is it the Q&A on items (`items/<id>.qa.yml`,
 anfs-nvjor)? Yes: Q35 renames only its commands.
+
+**Decided:** (the person, 2026-12-27) Q35 moved out to anfs-31njv, decided later: it does not block the sweep, and dsm's ask, answer and wait stay as they are until it is.
