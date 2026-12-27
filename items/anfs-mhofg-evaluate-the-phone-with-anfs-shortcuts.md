@@ -5,7 +5,6 @@ title: "Evaluate: the phone with anfs (Shortcuts, Siri, push, the PWA, Remote Co
 kind: idea
 state: draft
 unit: ui
-needs: person
 alias: [pocket]
 created: 2026-12-27
 generated: {by: claude-code, at: "2026-12-27T10:50:25+08:00"}
@@ -156,9 +155,13 @@ Shortcuts by what the person does: glance (what's open, by voice; status; a morn
 idea, a photo as an attachment), tell (a space's coordinator), lookup (an item's summary read
 aloud, a search), and context (a Focus or CarPlay: asks read aloud while driving, answered by voice).
 
-Asked:
+Asked (answered below):
 
 8. The phone's path is anfs's own channel, harness-neutral: every Shortcut and the PWA talk to
    anfs (asks on items, answers by alias, agm messages, approvals), so they work the same whatever
    harness runs the coordinator; a harness's own app (Claude's Remote Control) is an extra, never
    required. Rec: yes.
+
+**Decided:** (the person, 2026-12-27) y all: Q1 yes (the push keys are the person's step in their
+secrets manager, then an agent adds the routes and the writers); Q2 yes; Q3 yes (a plan, with Q7's
+install flow); Q4 yes; Q5 kiv, until Q1-3 are in use; Q6 yes; Q8 yes.
