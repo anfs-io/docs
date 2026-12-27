@@ -8,7 +8,7 @@ description: "The developers' words for anfs, one per concept, with where each w
 
 For developers of anfs: the words of its internals, its format and its workflow, one per concept,
 with where each was settled. A word a person using anfs meets (source, resource, kind, space,
-item, unit, the bus, Help, ...) is in the consumers' glossary, kernel's
+item, unit, epic, the bus, Help, ...) is in the consumers' glossary, kernel's
 [`docs/concepts/glossary.md`](https://github.com/anfs-io/system/blob/main/docs/concepts/glossary.md),
 and never defined twice. A term is settled by the person: an agent proposes it and writes it here
 in the commit of the item that settled it (FORMAT.md 2.13; the `domain-modeling` skill).
@@ -277,6 +277,11 @@ the person skips it.
 - Decided: anfs-1cmao, anfs-ov2uo, anfs-yf77n
 
 ## The docs store's format
+
+Item, unit, epic and sub-epic are the consumers' words (kernel's `docs/concepts/glossary.md`,
+"Where you work"): a unit a part of the project, an epic an outcome across units, two axes and
+never a hierarchy (anfs-pfjaa Q30). An epic was a milestone of DELIVERABLE.md (`M<n>`); its
+record is anfs-e1zqi.
 
 ### dsm
 
