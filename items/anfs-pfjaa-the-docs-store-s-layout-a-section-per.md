@@ -516,6 +516,10 @@ keep their names. The rename joins Q40's job.
 **Decided:** (the person, 2026-12-27) Q35 yes: **document type**, what a document store's documents
 are (fields, valid values, workflow), declared in its `store.yml`; Avoid: schema, data config.
 
+**Decided:** (the person, 2026-12-27) Q37 yes: **meta** [developers'], the `meta:` part of a
+package's manifest: what its tool is (kinds, block and its schema, RPC, ui, git records, layer,
+document types and their defaults), never edited by a person; Avoid: metadata, manifest.
+
 ## Validation and linting (the person's direction, 2026-12-27)
 
 Every layer of Q32 is checked, and each store's round is done only when its checks are built and
