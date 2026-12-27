@@ -116,3 +116,9 @@ Asked (answered below):
    lands. Rec: yes.
 
 **Decided:** (the person, 2026-12-27) Q4 yes: a job's environment by contribution, its own plan after dowel.
+
+## Log
+
+### 2026-12-27
+
+- Built and ff-merged into kernel main (e62e5479): agm.sh's directory hook (zsh chpwd, bash PROMPT_COMMAND, interactive only, never with AGM_AGENT) turns a job's sandbox on when the shell enters the job or its scratch and restores every variable on leaving; agm's lifecycle hooks note agents' edits and start in a job (lib/agm/presence.sh, AGM_JOB_AGENT_IDLE), which keep it off; agm job sandbox show (NAME BEFORE AFTER, --json) and remove. sandbox.bats 11/11; job, hooks, guard, headless, agm bats pass; ownership, layering, calls clean. The snippet and agm are links into the kernel clone, so new shells have it from the merge on, without a reinstall.
