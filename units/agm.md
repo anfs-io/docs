@@ -22,4 +22,5 @@ the units they were filed under before agm had its own (anfs-ov2uo).
 - [anfs-s148](../items/anfs-s148-ideas-lifted-from-the-chorus-projects.md) plan, draft: Ideas lifted from the Chorus projects survey (identity, sessions, wakes, messages, verdicts, waits)
 - [anfs-sezza](../items/anfs-sezza-start-on-a-ready-item-the-ui-s-button.md) plan, draft: Start on a ready item: the ui's button wakes the coordinating session, as an approval typed in chat
 - [anfs-1v8a2](../items/anfs-1v8a2-job-sandboxes-one-mise-toml-at-the-jobs.md) plan, draft: Job sandboxes: one mise.toml at the jobs' root isolates a job that opted in
+- [anfs-f0rz0](../items/anfs-f0rz0-a-job-s-environment-by-contribution.md) plan, draft: A job's environment by contribution: packages and spaces declare job variables; pcm's job instances
 <!-- /dsm:items -->

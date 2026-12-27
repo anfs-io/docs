@@ -1,0 +1,39 @@
+---
+type: item
+id: anfs-f0rz0
+title: "A job's environment by contribution: packages and spaces declare job variables; pcm's job instances"
+kind: plan
+state: draft
+unit: agm
+after: [anfs-1v8a2]
+alias: [tailor]
+created: 2026-12-27
+generated: {by: claude-code, at: "2026-12-27T11:27:28+08:00"}
+---
+
+# A job's environment by contribution: packages and spaces declare job variables; pcm's job instances
+
+Decided on dowel (anfs-1v8a2) Q4 (the person, 2026-12-27): a job's environment is contributed, as
+space.yml's blocks are, so any organisation's stack works in a job without anfs knowing it.
+
+## Spec
+
+- **Packages declare their job variables** in `package.yml` (a `meta:` key, as `section:` and
+  `kinds:` are), each a value that may use the job's name, number and directories: pmm's sockets
+  and ssh ports (moved out of agm's hard-coded `_aj_job_env`), the round trips' root, gem-local's
+  gems directory (`RUBY_LOCAL_GEMS_HOME`, its links to the job's worktrees, so Bundler loads the
+  branch's gems), pcm's.
+- **A space adds its own** in agm's block of its `space.yml` (cnfs's service endpoints, a port by
+  the job's number).
+- **`agm job env` prints the sum, `agm job run` and the sandbox hook (dowel) set it.**
+- **pcm runs a job's own instance** of a container in a sandboxed shell: its name suffixed by the
+  job's number, its ports offset (as pmm's 2222 + 100n), its volumes in the sandbox, its seed by
+  the container's own hook; `pcm down` in the job takes it away; the live instance is never
+  touched.
+
+## Plan
+
+A spike first, in cnfs: partitia and appwork on a job's branch, `RUBY_LOCAL_GEMS_HOME` pointing
+at the job's gems, a job's own authentik seeded with test data, cnfs's endpoint variable; the
+person tries it in the sandbox. Then the contract (the declaration's shape, checked by `ppm
+validate`), pmm's variables moved, pcm's job instances, gem-local's directory.
