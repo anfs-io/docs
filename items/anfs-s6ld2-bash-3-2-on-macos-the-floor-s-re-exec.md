@@ -5,6 +5,7 @@ title: "Bash 3.2 on macOS: the floor's re-exec keeps PATH, so hooks and children
 kind: plan
 state: draft
 unit: cross-platform
+after: [anfs-384f5]
 needs: person
 alias: [shebang]
 created: 2026-12-28
@@ -159,7 +160,11 @@ a `BASH_VERSINFO` guard in `cli.sh` (too late: a tool's own top level runs befor
 
 ## Questions
 
-Asked beside this item (`dsm question list anfs-s6ld2`):
+Asked (answered below): beside this item (`dsm question list anfs-s6ld2`).
+
+**Decided** (the person, 2026-12-28): Q1–6 yes; Q7 no (no host-wide PATH change); Q8 no: the existing
+3.2-shaped code is converted in one sweep, with the rest of this item, after planet (anfs-384f5)
+has moved the spaces and the session has restarted.
 
 - Q1: option 1, `bash.sh` exports the floor bash's directory (Homebrew's `opt/bash/bin`) first on
   PATH. Rec: yes.
