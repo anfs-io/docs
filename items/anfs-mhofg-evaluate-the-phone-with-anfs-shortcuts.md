@@ -1,0 +1,117 @@
+---
+type: item
+id: anfs-mhofg
+title: "Evaluate: the phone with anfs (Shortcuts, Siri, push, the PWA, Remote Control; AppleScript)"
+kind: idea
+state: draft
+unit: ui
+needs: person
+alias: [pocket]
+created: 2026-12-27
+generated: {by: claude-code, at: "2026-12-27T10:50:25+08:00"}
+---
+
+# Evaluate: the phone with anfs (Shortcuts, Siri, push, the PWA, Remote Control; AppleScript)
+
+## Summary
+
+AppleScript is the wrong layer for this. It runs only on the Mac, and anfs is already a CLI on the
+Mac, so anything AppleScript could do there the CLI does better. On the phone the levers are Shortcuts
+(Siri, the Action button, Back Tap, the share sheet, automations), the PWA's Web Push and badge, and the
+Claude app's Remote Control push with its `claude://code/<session>` links. The best path from the phone
+into anfs is the CLI over SSH on the tailnet, under the toolkit API's grants. Most of the value costs
+no code at all: push, the badge and writing from the phone are built (anfs-k8nhl, anfs-0ha10) but
+switched off on this Mac. After that, one small command lets a few Shortcuts reach the toolkit
+API safely, and voice works through Siri's dictation into commands that already exist. A native iOS
+app (widgets, Live Activities, action buttons on notifications) is the one thing that would add more,
+and it is not worth building.
+
+Research and sources: the attached research document.
+
+## What anfs offers the phone today
+
+- The ui is an installable web app: a manifest (`standalone`, two shortcuts that iOS ignores), a
+  service worker with an offline page, the icon's badge (what waits on you), and "Notify me here"
+  (Web Push through `anfs notify`'s web-push channel: a title and a link, nothing else). It is
+  served on the tailnet over HTTPS by `tailscale serve`, which proxies to loopback.
+- Writes from the tailnet are allowed only for a login in the writers list (the
+  `Tailscale-User-Login` header, trusted only through the serve: anfs-0ha10). tsm has no
+  `policy` command yet, so the list is `ANFS_UI_WRITERS`, which is unset. The phone is read-only
+  today, so ladder (anfs-4ojg) is answered by that design.
+- Push is not on. `anfs notify show` reports no VAPID key (`ANFS_SECRETS_CMD` is unset) and 0
+  subscriptions. `anfs bus status` reports `notify ok, osascript; no space turns any on`: no
+  space has an `anfsd.routes` `notify: person` rule, so even the Mac's own notifications are
+  silent.
+- What a phone could answer in the ui: dsm's questions (`dsm answer`, the docs plugin's answer
+  form). Messages and approvals on the Waiting page show only `agm message answer <id>`, so they
+  cannot be answered by tapping.
+- The CLI a Shortcut could call: `agm message send|count|answer`, `wim list`, `dsm question ls`,
+  `mx show` (a coordinator's window and its Remote Control), and `anfs rpc --grant read|write`,
+  the toolkit API as JSON-RPC on stdin (its `--token` is the socket's TCP mode, which is not
+  HTTP). macOS's sshd is listening. Tailscale SSH is off, and the macOS GUI build of Tailscale
+  cannot serve it anyway.
+- The person's asks to the coordinator (`<alias> Q<n>`, answered `y`, `go`, `kiv`) are chat
+  text in the Claude Code session, which the phone reaches through Remote Control. They are not
+  anfs events, and no anfs notification fires for them.
+
+## What the platform allows (2026)
+
+- An iOS PWA gets Web Push (installed to the Home Screen; the permission asked from a tap),
+  Declarative Web Push (18.4+: `navigate` and `app_badge` in the payload), the Badging API
+  (updated while handling a push), and notifications that follow Focus. It gets no action
+  buttons on a notification, no Web Share Target, no background sync, and no widget or Live
+  Activity. Speech recognition in standalone mode is unreliable, but keyboard dictation works in
+  any text field. iOS 26 opens every Home Screen site as a web app. Safari 27 added nothing for
+  web apps.
+- The Claude iOS app offers "Ask Claude" (Siri, the share sheet, Shortcuts), the Action button's
+  "Open Claude", Control Center controls, a widget and custom widgets (beta). Its deep links,
+  `claude://code/{session-id}` and `https://claude.ai/code/...`, open a Remote Control session.
+  It has no "start a voice conversation" intent. Remote Control forwards permission prompts and
+  AskUserQuestion to the phone and pushes them when `/config`'s "Push when actions required" and
+  "Push when Claude decides" are on. `CLAUDE_CLIENT_PRESENCE_FILE` holds pushes back while you
+  are present. Delivery is reported to be unreliable at times.
+- Shortcuts' Run Script over SSH takes a key generated in Shortcuts (ed25519, never imported),
+  runs one command and returns its output. Tailscale's Shortcuts actions (Connect, Get Status)
+  can come first. `shortcuts run <name>` over SSH is the only way to run a Mac shortcut from the
+  phone. Dictation inside an Action-button shortcut reportedly falls back to a text field, while
+  Siri by phrase dictates.
+
+## The ideas, weighed
+
+| Idea | Value to the person | Effort | Platform limit | Fits "the command, then its ui" |
+|---|---|---|---|---|
+| Turn on push, rules and writers | High: "needs you" reaches the phone, and taps can answer | Settings only; the keys are the person's (secrets) | One tap opens a page; no buttons on the notification | Yes: all built |
+| Claude's push for chat asks, anfs's for its own | High: no double pings; each answer lands where it is typed | None (two `/config` toggles) | Claude's push is reported flaky | Yes |
+| Shortcuts over SSH into `anfs rpc` | High for voice: "Hey Siri, what's open", "tell the coordinator…" | Small: one command for a forced-command SSH key, then Shortcuts recipes in docs | A key per phone; Shortcuts holds it | Yes: a command first; Shortcuts are clients like the ui |
+| Share-sheet capture | Medium: a link or a thought to the coordinator, filed by it | Tiny once the SSH command exists | No PWA share target, so Shortcuts is the only way | Yes (`agm message send`) |
+| Action button: open the coordinator's session | Medium: one press into the live session | Tiny: `mx show --json` gives the session, then `claude://code/<id>` | None known | Yes (mx) |
+| Answer messages and approvals on the Waiting page; badge from the push | Medium-high: approvals from the phone by tapping | Small (`agm message answer` exists) | None | Yes |
+| Presence: at the Mac or away | Medium: OS notification at the desk, push away; Claude's pushes held back at the desk | Medium: a design question | Focus automations may still ask to run | Yes, if it is a command first |
+| Native iOS app, widgets, Live Activities | Notification buttons, a lock-screen count | Large: Swift, App Store, APNs | — | No: a second ui |
+| AppleScript for anfs features | Low: the CLI already does it | — | Mac only | No |
+| ntfy, Pushover, Bark | Action buttons (some) | Small | A third party's relay; Web Push is already built | No: a second notifier |
+
+**Needs the person:**
+
+1. Turn on what is built. Generate the push keys in your secrets manager and set
+   `ANFS_SECRETS_CMD` (the guide `dashboard-app.md`; your hands, because secrets are involved).
+   Then an agent adds `anfsd.routes` rules for `message.sent` and `approval.requested` to this
+   space's `space.yml` and sets `ANFS_UI_WRITERS` to your tailnet login. You then tap "Notify me
+   here" on the phone. Rec: yes.
+2. Split the pushes by where the answer goes. Claude's Remote Control push covers the asks in a
+   coordinator's chat (turn on its two `/config` toggles). anfs's Web Push covers approvals,
+   messages and dsm questions. The same thing is never pushed twice. Rec: yes.
+3. File a plan for the phone's Shortcuts. It starts with one command: `anfs rpc` behind a
+   forced-command SSH key, one key per grant, restricted to the tailnet (`from=`) with no pty. Then
+   four documented Shortcuts: "What's open" (Siri speaks the counts), "Tell the coordinator"
+   (dictated, then `agm message send`), "Capture" in the share sheet (a message to the
+   coordinator, who files it), and the Action button opening the coordinator's session
+   (`mx show`, then `claude://code/<id>`). Rec: yes.
+4. Answer messages and approvals on the ui's Waiting page with buttons (`agm message answer`
+   through the write grant), and put the count in the push (`app_badge`) so the icon is right
+   while the app is closed. Rec: yes.
+5. Presence: one signal for whether you are at the Mac or away, set by the Mac's idle state or a
+   phone Focus through a Shortcut. It would route `anfs notify` (OS notification or push) and hold
+   back Claude's pushes (`CLAUDE_CLIENT_PRESENCE_FILE`). Rec: kiv, until 1–3 are used.
+6. Build none of these: a native iOS app, widgets or Live Activities; anfs features in
+   AppleScript; a third-party push service. Rec: yes.
