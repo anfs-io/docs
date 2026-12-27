@@ -986,3 +986,20 @@ pmm's job (claude-code), merged: kernel dddfd35b, sdk 6d0c589.
 **Decided:** (the person, 2026-12-27) Q23 b: the standard already says it (every command ends in
 its verb), so `<tool> <kind> validate`, reversing g2buy Q2's exception. Q27 yes: a verb that acts
 on the tool's whole domain keeps no implied noun.
+
+**The person (2026-12-27), on Q24-25:** `agm job worktree create` is very long; something like
+`agm worktree create ... --job <job>` instead, and perhaps a standard limiting how deep a command
+goes. Likewise Q25: `agm route check|list`, if routes belong to nothing but dispatch. Both kiv,
+reviewed at the keyboard before anything is built, with a new question:
+
+28. Q28: A depth standard: a command is `<tool> <noun> <verb>` (a method `<tool>.<noun>.<verb>`),
+    one noun; a resource inside another becomes a noun of its own, named for itself, its parent a
+    flag or an argument (`agm worktree create <repo> --job <job>`, the job the current
+    directory's by default; `agm route list|check`; `anfs notify`'s subscriptions, dsm's
+    questions alike). Today 367 of 461 methods are already that deep; the deeper are 59 + 8: every
+    tool's standard `git history list|show` (kept as the standard family, or flattened), `anfs
+    <ui|bus|tool|callback> ...` (tools under the umbrella, counted as the tool), and a handful
+    (`agm.dispatch.route.list`, `anfs.notify.subscription.*`, `dsm.record.question.*`,
+    `dsm.git.branch.list`). To check for Q25: routes are anfsd's (space.yml's `anfsd.routes`, the
+    rules `anfs bus status` counts), so who lists and checks them, agm or anfsd, is part of it.
+    Rec: yes.
