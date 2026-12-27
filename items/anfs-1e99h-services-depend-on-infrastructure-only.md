@@ -50,7 +50,11 @@ are one rule (a block is read only by its package, so another learns it from the
 the bus has two kinds of value (state whose only home is KV, and projections of files); and the
 fleet (tomorrow's epic) puts several hosts on one bus.
 
-Asked (5-11 from the review, 12-14 the coordinator's; each worded so yes takes the Rec):
+Asked (answered below) (5-11 from the review, 12-14 the coordinator's; each worded so yes takes the Rec).
+
+**Decided** (the person, 2026-12-28): y all, Q5-14 as recommended, Q7 a. Order: Q10's space.yml fix after
+planet's phase 2 (planet-2 fast-forwards anfs/anfs to a pinned commit); Q5 with cowbell's step 4; Q11 after
+cowbell's agm work; the rest a build job after planet.
 
 5. Dispatch routes (cowbell Q33, `agm.routes`) and the coordinator reach anfsd from agm's KV
    bucket: agm reads its own block and publishes each space's into its bucket when it changes;
