@@ -520,6 +520,11 @@ are (fields, valid values, workflow), declared in its `store.yml`; Avoid: schema
 package's manifest: what its tool is (kinds, block and its schema, RPC, ui, git records, layer,
 document types and their defaults), never edited by a person; Avoid: metadata, manifest.
 
+**Decided:** (the person, 2026-12-27) Q38 a: a **setting** is a value stated at a level, the
+person's (`~/.config/anfs/tools/<tool>`, every space) or a space's block (it and the spaces below);
+the glossary's definition widened, its page saying which wins (the order checked across the tools
+first); policy stays the word for a value only tightened.
+
 ## Validation and linting (the person's direction, 2026-12-27)
 
 Every layer of Q32 is checked, and each store's round is done only when its checks are built and
