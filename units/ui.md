@@ -53,6 +53,7 @@ reached on localhost and the tailnet only; never outside-facing. Its conventions
 - [anfs-9w6ck](../items/anfs-9w6ck-fleet-ui-breaks-on-the-regenerated-sdk.md) bug, draft: fleet-ui breaks on the regenerated SDK: views index typed results as hashes
 - [anfs-q0464](../items/anfs-q0464-the-dashboard-s-job-becomes-task-in-the.md) task, draft: The dashboard's job becomes task in the ui: Anfs::Jobs, its pages, labels and the old /jobs routes
 - [anfs-1vd41](../items/anfs-1vd41-the-ui-s-tests-run-natively-no-podman.md) task, draft: The ui's tests run natively: no podman image for a ui that runs natively
+- [anfs-9qapf](../items/anfs-9qapf-the-phone-s-shortcuts-anfs-rpc-over-ssh.md) plan, draft: The phone's Shortcuts: anfs rpc over SSH, anfs phone, four Shortcuts, the Phone page
 - [anfs-mhofg](../items/anfs-mhofg-evaluate-the-phone-with-anfs-shortcuts.md) idea, draft: Evaluate: the phone with anfs (Shortcuts, Siri, push, the PWA, Remote Control; AppleScript)
 - [anfs-1kqgu](../items/anfs-1kqgu-core-ui-s-kinds-row-actions-to-the-roda.md) task, done: core ui's kinds' row actions to the Roda conventions: the verb on the resource, the CSRF token
 - [anfs-1nui0](../items/anfs-1nui0-chorus-ui-item-pages-404-for-5-character.md) bug, done: chorus UI: item pages 404 for 5-character ids (the id route allows 4 only)
