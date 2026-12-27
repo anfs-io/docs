@@ -5,7 +5,7 @@ title: "The base and the `bus` stack: what is left"
 kind: task
 state: draft
 unit: agents
-tags: [toolkit]
+tags: [toolkit, fleet]
 alias: [bayou]
 created: 2026-12-15
 ---
