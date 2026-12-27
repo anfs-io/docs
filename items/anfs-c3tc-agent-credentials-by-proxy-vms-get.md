@@ -8,6 +8,7 @@ unit: secrets
 created: 2026-12-16
 generated: {by: claude-code, at: "2026-12-16T15:51:56+08:00"}
 after: [anfs-i7wc]
+tags: [fleet]
 alias: [crocus]
 ---
 
