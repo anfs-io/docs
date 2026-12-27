@@ -21,6 +21,7 @@ the units they were filed under before agm had its own (anfs-ov2uo).
 - [anfs-mwz3](../items/anfs-mwz3-evaluate-orca-orca-dev-vs-anfs-gaps-lift.md) plan, draft: Evaluate: Orca (orca.dev) vs anfs (gaps, lift, incorporate)
 - [anfs-s148](../items/anfs-s148-ideas-lifted-from-the-chorus-projects.md) plan, draft: Ideas lifted from the Chorus projects survey (identity, sessions, wakes, messages, verdicts, waits)
 - [anfs-sezza](../items/anfs-sezza-start-on-a-ready-item-the-ui-s-button.md) plan, draft: Start on a ready item: the ui's button wakes the coordinating session, as an approval typed in chat
+- [anfs-6koq4](../items/anfs-6koq4-jobs-named-for-their-item-an-agent-s.md) plan, draft: Jobs named for their item; an agent's presence ends with its session
 - [anfs-f0rz0](../items/anfs-f0rz0-a-job-s-environment-by-contribution.md) plan, draft: A job's environment by contribution: packages and spaces declare job variables; pcm's job instances
 - [anfs-xdfw1](../items/anfs-xdfw1-a-job-s-sandbox-changes-the-host-s.md) bug, draft: A job's sandbox changes the host's services: anfs ui up rewrites the live ui
 - [anfs-zkc7z](../items/anfs-zkc7z-a-stopped-agent-is-an-event-who-why-and.md) plan, draft: A stopped agent is an event: who, why, and what it was doing; a stall seen before the stop
