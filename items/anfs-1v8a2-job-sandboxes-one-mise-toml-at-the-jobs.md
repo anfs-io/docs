@@ -74,10 +74,15 @@ shell package) exports the sandbox's variables on entering and restores the old 
 Nothing is written, nothing goes stale, other shells and agents never see it. mise stays for the
 tools it pins.
 
-Asked:
+Asked (answered below):
 
 3. The sandbox follows the person's shell: entering a job that has a sandbox (made once by
    `agm job sandbox create`, removed with the job or by `agm job sandbox remove`) exports its
    XDG and ANFS homes and puts its worktrees' tools first on PATH, in that interactive shell only;
    leaving restores them; a session of agm's working in the job (its session records) makes it
    say so and stay off; a prompt marker shows when it is on; no file is written. Rec: yes.
+
+**Decided:** (the person, 2026-12-27) Q3 yes, the sandbox following the person's shell, and
+simpler: no `agm job sandbox create` step. The person enters a job only to try its commands
+(reading diffs is the agents'), so every job is sandboxed when the person's interactive shell
+enters it, the sandbox made on the first entry, unless an agent is working there.
