@@ -1005,3 +1005,13 @@ reviewed at the keyboard before anything is built, with a new question:
     Rec: yes.
 
 **Decided:** (the person, 2026-12-27) Q26 b: the API's own methods are `rpc.version`, `rpc.detach`, `rpc.detached`, beside `rpc.discover`.
+
+**Q26 reopened** (the person, 2026-12-27): does `rpc.version` read as the RPC's own version; should
+it be namespaced under anfs? The coordinator: JSON-RPC 2.0 reserves names starting `rpc.` "for
+rpc-internal methods and extensions"; `anfs.version` returns more than the API's version (anfs's,
+the release's, every installed tool's), so `rpc.version` would misname it, while detach and
+detached are the API's own mechanism (calls that outlive a request), which is what `rpc.` is for.
+
+29. Q29: Q26 split: `anfs.version` becomes `anfs.version.show` (anfs's installation, the tool
+    grammar; the SDK's check reads its `version`), and `anfs.detach|detached` become
+    `rpc.detach|detached` (the API's own mechanism, beside `rpc.discover`). Rec: yes.
