@@ -1036,3 +1036,8 @@ directory's by default, in place of `agm job add`. Q25 yes: the routes move into
 space.yml (`agm.routes`, beside `agm.coordinator` and `agm.hooks`; a `wsm migrate` step rewrites
 `anfsd.routes`), anfsd the engine that runs them; `agm route list|check <event...>` (check reads
 only), `agm dispatch pause|resume|show` unchanged. Every question of the sweep is answered.
+
+**Decided:** (the person, 2026-12-27) Q31 yes: `agm sandbox show|remove [--job <job>]` in place of
+dowel's `agm job sandbox show|remove`. And Q32 (asked in the talk): the coordinator is its own
+noun, every space having one: `agm coordinator claim|release|show` in place of `agm session
+claim|release` and `agm session show <space>`.
