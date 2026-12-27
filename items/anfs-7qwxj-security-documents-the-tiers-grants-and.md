@@ -5,7 +5,6 @@ title: "Security documents: the tiers, grants and trust, a consumers' page and a
 kind: plan
 state: draft
 unit: agents
-needs: person
 alias: [eclipse]
 created: 2026-12-27
 generated: {by: claude-code, at: "2026-12-27T12:07:57+08:00"}
@@ -47,11 +46,15 @@ what is damaging), and the trust between hosts (mayfly, anfs-nxnc8).
   private file then a user's settings over anfs's defaults; their words into both glossaries
   (domain-modeling): tier, routine, damaging, grant, guard, approval, trust.
 
-Asked:
+Asked (answered below):
 
 1. The tiers move from the person's private instructions into anfs as its default policy, each
    organisation able to tighten them, with a consumers' page and a developers' standard as above.
    Rec: yes.
+
+**Decided:** (the person, 2026-12-27) Q1 yes: the tiers become anfs's default policy, each
+organisation able to tighten them, with a consumers' page and a developers' standard; the four open
+security designs are still reviewed with it (bowling, anfs-gdrxe).
 
 ## Log
 
