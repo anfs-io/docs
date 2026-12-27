@@ -6,7 +6,6 @@ kind: plan
 state: draft
 unit: config
 after: [anfs-61j5z]
-needs: person
 alias: [planet]
 created: 2026-12-27
 generated: {by: claude-code, at: "2026-12-27T17:26:29+08:00"}
@@ -78,7 +77,7 @@ anfs/postgres); a built image is a definition's artifact, gigabytes, used by eve
 machines, so by the definition, not the user; a job's number (its ports, 9292+100n) stays
 host-wide.
 
-Asked:
+Asked (answered below):
 
 8. The layout by organisation above: `organizations/<org>/<kind>/...` beside `sources/` and
    `tools/`, each organisation's directories made as its kinds need them (the register gives each
@@ -99,3 +98,9 @@ Asked:
     to cnfs on `tools/cnfs/apps`; the last move, settled with fleet's nodes and tailor's job
     instances in view, then one `anfs migrate` step per tool, no compatibility links, run by the
     person. Rec: yes.
+
+**Decided:** (the person, 2026-12-27) y all: Q8-14 as recommended (organizations/<org>/<kind>/...,
+the name organizations, published against run, a shared service run by one organisation and named
+by address by the others (each its own where tenancy needs it), built images by definition in the
+cache, jobs under their organisation with a host-wide number, Q14's carry-overs). And: the
+coordinator may stop containers, machines and services to make the migration clean and quick.
