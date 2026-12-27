@@ -1003,3 +1003,5 @@ reviewed at the keyboard before anything is built, with a new question:
     `dsm.git.branch.list`). To check for Q25: routes are anfsd's (space.yml's `anfsd.routes`, the
     rules `anfs bus status` counts), so who lists and checks them, agm or anfsd, is part of it.
     Rec: yes.
+
+**Decided:** (the person, 2026-12-27) Q26 b: the API's own methods are `rpc.version`, `rpc.detach`, `rpc.detached`, beside `rpc.discover`.
