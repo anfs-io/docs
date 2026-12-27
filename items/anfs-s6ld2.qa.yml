@@ -40,7 +40,10 @@ rounds:
       - id: Q5
         prompt: 'Option 5: write the standard in kernel AGENTS.md''s bash floor block, and a line each in the anfs-tool, pcm-containers and pmm-images skills. Rec: yes.'
         type: bool
-        state: open
+        state: answered
+        answered_by: claude-code
+        answered_at: "2026-12-28T07:04:24+08:00"
+        value: true
       - id: Q6
         prompt: 'Option 6: anfs/zsh ships a $ZDOTDIR/.zshenv putting Homebrew and ~/.local/bin on PATH for zsh -c (ssh remote commands), as its own item; it changes your live shell, so its merge waits for your go. Rec: yes.'
         type: bool
