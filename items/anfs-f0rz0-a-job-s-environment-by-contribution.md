@@ -37,3 +37,9 @@ A spike first, in cnfs: partitia and appwork on a job's branch, `RUBY_LOCAL_GEMS
 at the job's gems, a job's own authentik seeded with test data, cnfs's endpoint variable; the
 person tries it in the sandbox. Then the contract (the declaration's shape, checked by `ppm
 validate`), pmm's variables moved, pcm's job instances, gem-local's directory.
+
+## Log
+
+### 2026-12-27
+
+- The person (2026-12-27): the ui too. A job's ui is a contributor like pcm's containers: ANFS_UI_PORT by the job's number (9292 + 100n), ANFS_UI_APP the job's worktree, run in the foreground or as a job-named service (never the live io.anfs.ui label); and two of a container (two authentiks), each job's on its own ports and names. Until then the host's services refuse in a sandbox (a guard, being fixed).
