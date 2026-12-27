@@ -115,3 +115,28 @@ Research and sources: the attached research document.
    back Claude's pushes (`CLAUDE_CLIENT_PRESENCE_FILE`). Rec: kiv, until 1–3 are used.
 6. Build none of these: a native iOS app, widgets or Live Activities; anfs features in
    AppleScript; a third-party push service. Rec: yes.
+
+## Installing the Shortcuts (the person's question, 2026-12-27)
+
+The person: how would the Shortcuts get onto the phone, as seamlessly as possible, alongside the
+PWA? The coordinator's answer:
+- A PWA cannot install Shortcuts (no web API), so they are separate from "Add to Home Screen"; the
+  closest to seamless is a **Phone page in the ui** listing them, each an **Add** button: a signed
+  `.shortcut` file opens Shortcuts' own Add sheet (one tap, one confirm; import questions fill
+  anything per phone once). The Mac signs them (`shortcuts sign`, macOS's own), built by a command
+  first (`anfs phone ...`), the page on top; versioned with anfs, so the page can say which are
+  out of date and re-adding replaces.
+- **Pairing first**: Shortcuts' SSH action uses a key it generates on the phone (never imported),
+  so the first shortcut sends its public key to the ui (the person's tailnet login, the write
+  grant), and the command installs it as a forced-command key (`from=` the tailnet, no pty).
+- **What iOS keeps manual**: personal automations (a time, a Focus, a place) are made in the
+  Automation tab, pointing at an installed shortcut; the Action button and Back Tap are assigned in
+  Settings; Siri needs nothing (a shortcut's name is its phrase). The page says the two steps for each.
+- Open: whether a shortcut can be compiled from text (the file format is Apple's, undocumented) or
+  is authored once by hand in Shortcuts and exported into the repo; the spike decides.
+
+Asked:
+
+7. Q3's plan includes the install flow: an `anfs phone` command that pairs a phone and serves
+   signed Shortcuts, then the ui's Phone page (Add buttons, pairing first, the manual steps for
+   automations, the Action button and Back Tap), the shortcuts versioned with anfs. Rec: yes.
