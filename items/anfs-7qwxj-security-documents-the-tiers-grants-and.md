@@ -52,3 +52,9 @@ Asked:
 1. The tiers move from the person's private instructions into anfs as its default policy, each
    organisation able to tighten them, with a consumers' page and a developers' standard as above.
    Rec: yes.
+
+## Log
+
+### 2026-12-27
+
+- Q1 kiv (the person, 2026-12-27, away from the keyboard): read with the four open security designs, anfs-gdrxe.
