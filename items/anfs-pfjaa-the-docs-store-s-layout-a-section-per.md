@@ -405,3 +405,9 @@ Asked:
 15. Format 3 by one `dsm migrate --to 3` a store, no compatibility, run by you on anfs, cnfs and rws as the
     end-to-end test once child items 1-4 are merged. Rec: yes.
 16. File the six child items in the order under Size, each `after` the one before, when these are answered. Rec: yes.
+
+## Log
+
+### 2026-12-27
+
+- Q29: the person asked for a spike before deciding (2026-12-27): job workflow-spike, a branch never merged, wim with states by category, declared transitions and packaged hooks, tried by hand in a sandbox (two demo stores: marketing with 3 states, product with 5) that cannot reach the installed tools or the real HOME.
