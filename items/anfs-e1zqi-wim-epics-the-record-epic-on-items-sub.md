@@ -42,7 +42,9 @@ kernel 0e57b93e, never merged).
   items list; the commands first, the ui plugin on top through RPC.
 - **DELIVERABLE's milestones migrated**: M1-M8 become epics, each `Done when` its body, the
   person's `Status` dropped for the derived one; the units' `milestones:` field goes (an item, not
-  a unit, serves an epic); DELIVERABLE.md retired.
+  a unit, serves an epic); DELIVERABLE.md retired. The four plans titled "Milestone:" (anfs-rdnl3,
+  anfs-djez2, anfs-c5s5e, anfs-uay60) become epics too, the open items and units that name them
+  "the milestone" reworded (`dsm validate`'s vocabulary rows list them).
 
 ## Questions
 
@@ -67,8 +69,10 @@ kernel 0e57b93e, never merged).
 7. The ui is shale's (anfs-n1et1), after this one: the epics in order, each with its progress and
    sub-epics, the roadmap's page in place of `ROADMAP*.md` and `DELIVERABLE.md`. Rec: yes.
 8. DELIVERABLE's M1-M8 become epics with `wim epic create`, their open items given `epic:` by
-   `wim update` from a mapping you review first; the units' `milestones:` field removed from the
-   format and the units; DELIVERABLE.md retired, no compatibility. Rec: yes.
+   `wim update` from a mapping you review first, and the four "Milestone:" plans (anfs-rdnl3,
+   anfs-djez2, anfs-c5s5e, anfs-uay60) likewise, their items given `epic:`; the units'
+   `milestones:` field removed from the format and the units; DELIVERABLE.md retired, no
+   compatibility. Rec: yes.
 
 When these are answered and the items round has settled the storage, the work is filed as child
 items: the record and its lint (FORMAT.md), the commands, the migration, then shale.
