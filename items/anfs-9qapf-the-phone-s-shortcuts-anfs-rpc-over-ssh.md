@@ -37,3 +37,9 @@ through Shortcuts calling the CLI over SSH on the tailnet, anfs's own channel, h
 A spike first: whether a Shortcut can be compiled from text (the file format is Apple's,
 undocumented) or is authored once by hand and its export kept in the repo; then the command and
 its tests, the Shortcuts, the page.
+
+## Log
+
+### 2026-12-27
+
+- The person (2026-12-27): building this does not wait on fleet, but the person's own testing of it comes after fleet (the push keys, the phone's pairing, a host's state are fleet's).
