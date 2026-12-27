@@ -438,4 +438,5 @@ it again at the keyboard before anything is implemented or the glossaries change
 
 ### 2026-12-27
 
+- Q29 spike built: job workflow-spike, kernel 0e57b93e (branch, never merged); demo in ~/.cache/anfs/jobs/workflow-spike/scratch (README.md), tried by cd under dowel's sandbox. States by category, declared transitions and guards, hooks from installed packages' lib/wim.d; wim suite green, 6 new tests
 - Q29: the person asked for a spike before deciding (2026-12-27): job workflow-spike, a branch never merged, wim with states by category, declared transitions and packaged hooks, tried by hand in a sandbox (two demo stores: marketing with 3 states, product with 5) that cannot reach the installed tools or the real HOME.
