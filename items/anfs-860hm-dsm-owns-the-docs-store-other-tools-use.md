@@ -124,6 +124,10 @@ Asked (answered below):
 
 ## Log
 
+### 2026-12-28
+
+- Decided (the person, 2026-12-28): Q9 and Q10 (the review's) y all. Q9: package.yml the one declaration of a document type's tool and place; a child store's store.yml only its values; dsm validate refuses an undeclared type (built in venture's items round). Q10: a record's path stays; bodies through --json; wsm ls --json's file goes after its callers; a ratchet in tests/ownership.sh.
+
 ### 2026-12-24
 
 - Q5: dsm's keeps.library gone (anfs/kernel f5259545); the calls ratchet (tests/calls.sh, anfs-vkbjd) flags a tool loading another package's library; anfsd's waits on anfs-1e99h
