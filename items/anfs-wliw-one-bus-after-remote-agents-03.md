@@ -6,6 +6,7 @@ kind: task
 state: draft
 unit: remote-agents
 needs: person
+tags: [fleet]
 alias: [junction]
 created: 2026-12-15
 ---
