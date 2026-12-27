@@ -380,6 +380,24 @@ the store supports deterministically: a tag vocabulary the store declares (its v
 sub-store's `store.yml`, so validate catches a misspelt tag), and an epic, either a kind the
 store adds (Q29's store-defined values) or a parent of items; settled with the items sub-store.
 
+**Units and epics** (the person's question, 2026-12-27): with epics (fleet), units would still be
+needed as collections of related items, belonging to the epic? The coordinator: the consumers'
+glossary defines a unit as "a group of items that share one objective, with the decisions made along
+the way", but the 50 units are used as parts of the project (agm, ui, dsm, pcm, setup), long-lived,
+each holding its decisions (`D<n>`) and feature catalog; that is a component, not an objective. An
+epic (fleet) crosses several of them (pmm, tsm, agm, ui, setup), so units under an epic would
+scatter each part's decisions over epics; two axes instead, and the groups inside an epic (fleet's
+three use cases) are child epics.
+
+Asked:
+
+30. Two axes, not a hierarchy: a **unit** is a part of the project (long-lived: its decisions, its
+    feature catalog; the glossary's definition changed to say so), an **epic** an outcome that
+    crosses units, ordered against other epics, done when its items are (derived); an item has one
+    unit and at most one epic; the groups inside an epic are child epics. "Epic" enters both
+    glossaries (Avoid: milestone, initiative; DELIVERABLE's `M<n>` milestones fold into epics).
+    Rec: yes.
+
 **Needs the person:**
 
 1. The organising rule: a section per kind of document, named by its noun, written by one tool, under that
