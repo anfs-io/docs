@@ -86,3 +86,31 @@ Asked (answered below):
 simpler: no `agm job sandbox create` step. The person enters a job only to try its commands
 (reading diffs is the agents'), so every job is sandboxed when the person's interactive shell
 enters it, the sandbox made on the first entry, unless an agent is working there.
+
+## Other organisations' jobs: cnfs (the person's question, 2026-12-27)
+
+The person: in cnfs a job spans partitia, appwork and the rest, and may need a container (authentik)
+seeded with test data and variables of its own (a service's endpoint); does the sandbox serve that?
+What holds today and what does not:
+- **Repos**: yes. Jobs are the host's, for any space's repos (`agm job new <job> cnfs/partitia
+  cnfs/appwork ...`), and the sandbox covers them.
+- **Tools**: anfs's shell tools, yes (the worktrees' `packages/*/home/.local/bin` first on PATH).
+  A gem's code, no: gem-local links `~/.local/share/gems/<gem>` to the main checkouts, so a Ruby
+  command in a job runs main's code. partitia's Gemfiles already read `RUBY_LOCAL_GEMS_HOME`, so
+  a job's own gems directory, its links to the job's worktrees, fixes it.
+- **Containers**: no. pcm's containers are the host's (podman), fixed names and ports, so a job's
+  authentik collides with the live one. agm's job number already gives pmm its own sockets and
+  ports (`PMM_SSH_PORT_BASE`, 2222 + 100n); pcm has nothing alike. A job's instance needs its name
+  suffixed by the job's number, its ports offset, its volumes in the sandbox, its seed as the
+  container's own hook.
+- **Variables of its own** (an endpoint): nothing declares them. agm's `_aj_job_env` hard-codes
+  pmm's and the round trips'.
+
+Asked:
+
+4. A job's environment is contributed, as space.yml's blocks are: each package declares its job
+   variables (pcm its containers' names and ports by the job's number, gem-local its gems
+   directory, pmm what agm hard-codes today), a space adds its own in agm's block of space.yml
+   (cnfs's endpoints), and `agm job env` and the sandbox hook print and set their sum; pcm runs a
+   job's own instance of a container in a sandboxed shell. Filed as its own plan after dowel
+   lands. Rec: yes.
