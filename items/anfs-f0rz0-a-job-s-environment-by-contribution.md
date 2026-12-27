@@ -42,4 +42,6 @@ validate`), pmm's variables moved, pcm's job instances, gem-local's directory.
 
 ### 2026-12-27
 
+- anfs-xdfw1: a sandbox refuses the host's services, pointing here for a job's own instances (kernel dea77021)
+  The refusal's message names tailor: "a job's own instances come with tailor (anfs-f0rz0: a job's environment by contribution, ports by the job's number)". What tailor needs to give for the ui: a job's ui on a port of its own with its plugins and data (from a sandbox, __serve today loads no plugins: the sandbox has no packages installed), and its own state, since a foreground __serve outside a sandbox shares the live ui's tailwind.css (anfs/ui's README, "A job's ui, in the foreground").
 - The person (2026-12-27): the ui too. A job's ui is a contributor like pcm's containers: ANFS_UI_PORT by the job's number (9292 + 100n), ANFS_UI_APP the job's worktree, run in the foreground or as a job-named service (never the live io.anfs.ui label); and two of a container (two authentiks), each job's on its own ports and names. Until then the host's services refuse in a sandbox (a guard, being fixed).
