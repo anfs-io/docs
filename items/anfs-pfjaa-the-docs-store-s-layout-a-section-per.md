@@ -513,6 +513,9 @@ name (Avoid: docs store, documents store, the naked "store"), dsm the document s
 store inside another a child document store; `store.yml`, `dsm store ...` and the `docs` repository
 keep their names. The rename joins Q40's job.
 
+**Decided:** (the person, 2026-12-27) Q35 yes: **document type**, what a document store's documents
+are (fields, valid values, workflow), declared in its `store.yml`; Avoid: schema, data config.
+
 ## Validation and linting (the person's direction, 2026-12-27)
 
 Every layer of Q32 is checked, and each store's round is done only when its checks are built and
