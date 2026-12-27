@@ -47,7 +47,10 @@ rounds:
       - id: Q6
         prompt: 'Option 6: anfs/zsh ships a $ZDOTDIR/.zshenv putting Homebrew and ~/.local/bin on PATH for zsh -c (ssh remote commands), as its own item; it changes your live shell, so its merge waits for your go. Rec: yes.'
         type: bool
-        state: open
+        state: answered
+        answered_by: claude-code
+        answered_at: "2026-12-28T07:04:25+08:00"
+        value: true
       - id: Q7
         prompt: 'Option 7: change the Mac''s PATH host-wide (/etc/paths order or launchctl config user path; sudo, reboot). Rec: no (option 1 makes it unnecessary).'
         type: bool
