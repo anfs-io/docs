@@ -3,10 +3,11 @@ type: item
 id: anfs-6koq4
 title: "Jobs named for their item; an agent's presence ends with its session"
 kind: plan
-state: draft
+state: done
 unit: agm
 alias: [chipmunk]
 created: 2026-12-27
+closed: 2026-12-27
 generated: {by: claude-code, at: "2026-12-27T12:11:12+08:00"}
 ---
 
@@ -37,6 +38,7 @@ Asked (answered below):
 
 ### 2026-12-27
 
+- state: draft → done (claude-code): built, merged (kernel d3d73c94, extensions 2558440)
 - built and merged: kernel d3d73c94 (agm job new --item/--name, update name=/item=, the commit-msg check, presence ended at stop and session remove), extensions 2558440 (claude adapter stop at SessionEnd/SubagentStop, bug-fix --item)
   - Tests: agm job, sandbox, hooks, guard, headless and agm bats 127/127; claude guard and settings bats pass but guard.bats 1-4 and hook.bats "wsm.anfs beats WSM_ANFS", which fail on main too. calls, layering, ownership: 0. anfs tool validate agm: grammar fails as on main (job add, new, list, show); job update passes.
   - agm depends on wim now (--item reads wim show --json).
