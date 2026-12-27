@@ -5,7 +5,7 @@ title: "anfs onboard's apply walk, for a newcomer"
 kind: idea
 state: draft
 unit: setup
-tags: [toolkit]
+tags: [toolkit, fleet]
 alias: [garland]
 created: 2026-12-14
 ---
