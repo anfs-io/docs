@@ -55,6 +55,7 @@ reached on localhost and the tailnet only; never outside-facing. Its conventions
 - [anfs-1vd41](../items/anfs-1vd41-the-ui-s-tests-run-natively-no-podman.md) task, draft: The ui's tests run natively: no podman image for a ui that runs natively
 - [anfs-9qapf](../items/anfs-9qapf-the-phone-s-shortcuts-anfs-rpc-over-ssh.md) plan, draft: The phone's Shortcuts: anfs rpc over SSH, anfs phone, four Shortcuts, the Phone page
 - [anfs-mhofg](../items/anfs-mhofg-evaluate-the-phone-with-anfs-shortcuts.md) idea, draft: Evaluate: the phone with anfs (Shortcuts, Siri, push, the PWA, Remote Control; AppleScript)
+- [anfs-n1et1](../items/anfs-n1et1-the-order-of-epics-seen-in-the-ui-the.md) idea, draft: The order of epics, seen in the ui: the person's roadmap by epic, not by item
 - [anfs-1kqgu](../items/anfs-1kqgu-core-ui-s-kinds-row-actions-to-the-roda.md) task, done: core ui's kinds' row actions to the Roda conventions: the verb on the resource, the CSRF token
 - [anfs-1nui0](../items/anfs-1nui0-chorus-ui-item-pages-404-for-5-character.md) bug, done: chorus UI: item pages 404 for 5-character ids (the id route allows 4 only)
 - [anfs-37q5x](../items/anfs-37q5x-anfs-ui-and-the-tenant-console.md) idea, done: anfs-ui and the tenant console: OpenTelemetry to pcm's telemetry stack (evaluation)
