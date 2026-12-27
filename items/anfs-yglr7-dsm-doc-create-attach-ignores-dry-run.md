@@ -25,3 +25,18 @@ Expected, as the non-attach path and `dsm doc create -h` say:
 - `--replace` writes over an existing attachment (`--from`'s, as the non-attach path);
 - `--commit`, `-m`, `--trailer` commit it with `Dsm-Item: <id>`; the options that are not an
   attachment's (`--type`, `--name`, `--unit`, `--items`) are refused, not ignored.
+
+## Log
+
+### 2026-12-27
+
+- fixed: job fix-yglr7, kernel eb53456c (dsm: doc create --attach honours -n, --from, --replace and --commit)
+  Reproduced in a temp HOME: -n wrote the skeleton; --from with --replace refused (73). Now an
+  attachment is written as a document is: -n writes nothing (73 as the write; --json id, path,
+  type, exists, url), --from merges its front matter (type, date, the description given),
+  --replace writes over (--from's), --commit commits with Dsm-Item: <id>; --type, --name, --unit,
+  --items refused. Test in packages/dsm/tests/docs.bats (fails before, passes after).
+  docs.bats + commands.bats: 1..24, all ok (main's own runs show an intermittent unrelated fail
+  under load, a different test each run); ownership, layering, calls: rc 0; anfs tool validate:
+  the same rows as main. ff-merged to kernel main, anfs/dsm reinstalled. Not pushed.
+  By the coordinator's agent, 2026-12-27.
