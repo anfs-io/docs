@@ -109,6 +109,21 @@ coordinator may stop containers, machines and services to make the migration cle
 
 ### 2026-12-28
 
+- phase 1 done live: pcm's volumes moved after the stale PCM_VOLUMES_HOME export was fixed; planet-2 rebased, planet-2.sh hardened
+  planet-1.sh's run moved pmm's (images, keys, vm-mac) but not pcm's: pcm's shell integration
+  (20-tools/pcm.sh) exported PCM_VOLUMES_HOME as tools/pcm/volumes, which pcm takes for the person's own
+  tree, so __migrate skipped silently (tmux's global environment held older PCM_* too: cleared). Fixed
+  on planet-1 and merged live: kernel b7c7993c (no export; __migrate says when that setting keeps the
+  volumes), a832207e (migrate's gate is validate's layout rows only; a kind's name fails only under its
+  own tool: rpi-imager's downloaded images are its own); extensions f9fdd17 (glitchtip's mcp-headers
+  never starts glitchtip); anfs ff4343b (technical's grafana and glitchtip MCP servers off: uncomment
+  in space.yml and wsm mcp apply to turn them back on). The hooks fails (rjayroach, lgat, cnfs,
+  roteoh/anfs: no core.hooksPath) predated planet (the rule since 2026-12-24, their pulls unreachable):
+  pointed at the runner. Re-run: pcm's six volumes to organizations/rjayroach/containers/<n>/volumes/<n>,
+  validate's layout ok, the services and the four containers up on the new places, ui answers, vm-mac's
+  record and key resolve. planet-2 rebased on it (kernel e69e2f42, extensions fa6429f, anfs 1ffd74d);
+  planet-2.sh pinned to them, clears stale tool env, links every declared step before -n and checks
+  the plan names the spaces, the jobs and the session's Claude Code folder.
 - planet split into planet-1 and planet-2; phase 1's real run stopped: the glitchtip MCP's bind restarts the containers; scripts planet-1.sh, planet-2.sh in the job's scratch
   Split: kernel planet-1 = 42798ea5 (register's organization, machine, container, image; kinds' path:;
   migrate frame and core passes; implode keeps organizations/), 5751f598 pcm, 4143c7a2 pmm, 5518a764
