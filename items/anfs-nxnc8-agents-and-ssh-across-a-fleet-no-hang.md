@@ -6,6 +6,7 @@ kind: plan
 state: draft
 unit: remote-agents
 needs: person
+tags: [fleet]
 alias: [mayfly]
 created: 2026-12-27
 generated: {by: claude-code, at: "2026-12-27T11:54:39+08:00"}
