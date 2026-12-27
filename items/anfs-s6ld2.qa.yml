@@ -62,4 +62,8 @@ rounds:
       - id: Q8
         prompt: 'The existing 3.2-shaped code outside the bootstrap set (postgres upgrade, authentik bind, the ${a[@]+...} idiom) is converted when next changed, not swept. Rec: yes.'
         type: bool
-        state: open
+        state: answered
+        answered_by: claude-code
+        answered_at: "2026-12-28T07:04:27+08:00"
+        value: false
+        note: 'the person: convert it all in one sweep, after planet''s move to the new layout and the session''s restart'
