@@ -104,3 +104,16 @@ the name organizations, published against run, a shared service run by one organ
 by address by the others (each its own where tenancy needs it), built images by definition in the
 cache, jobs under their organisation with a host-wide number, Q14's carry-overs). And: the
 coordinator may stop containers, machines and services to make the migration clean and quick.
+
+## Log
+
+### 2026-12-27
+
+- planet built in job planet, unmerged: the register by organisation, anfs migrate with a step per tool, tests
+  Job planet (kernel, extensions, anfs), not merged: paths.sh and every tool are linked, so a merge is live at once and the tools would look for the data where migrate has not yet put it. The coordinator merges it and runs `anfs migrate` with the person, services stopped.
+
+  - The paths register: organization (data, cache), space organizations/<org>/spaces/<path>, job organizations/<org>/jobs/<job> (a job names its organisation), scratch and vm (machines/) under the job, machine, container, image (cache images/<org>/<name>/<arch>). The kinds register's path: names each instance kind's activity (organizations, spaces, jobs, machines, containers, images).
+  - `anfs migrate [-n] [-y]` (lib/anfs/migrate.sh): every step's --check first (one refusal, nothing moved), the packages' steps (meta: migrate) in order: wsm 10, agm 20, pmm 30, pcm 40, mise 80, gem-local 85, claude 90, pi 91, opencode 92; then core's passes over the map: links (absolute and relative), git worktrees' .git and gitdir files, anfs's settings and records and the services' units; ends with `anfs validate installed` (layout rows: an old place fails, legacy under tools/ warns).
+  - Tests: core path, migrate, migrate-host (wsm, agm, pmm, pcm steps on a fake host), scope, events (its two fails on main now pass), system; each step's own bats; layering, ownership, calls clean in kernel and extensions.
+  - Legacy, kept (Q14, the person's go): tools/pcm/sources/core a clean clone of maxcole/core-pcm (main = origin/main, nothing unpushed, no stash, last 2026-09-28); tools/psm/cnfs a clean clone of cnfs-io/psm (nothing unpushed, no stash, last 2026-03-21); tools/psm/services/psm/postgres three empty directories; tools/psm/skills/pcm-containers/SKILL.md a dangling link into ~/.local/share/ppm/pdt-ppm; tools/psm/.installed/cnfs/postgres.yml a record; tools/cnfs/apps empty.
+  - Fleet's nodes keep nothing on a host: a node is a definition in its organisation's source (nodes/<node>/node.yml, machine.yml linked to it); no organizations/<org>/nodes.
