@@ -1,0 +1,50 @@
+---
+type: item
+id: anfs-1v8a2
+title: "Job sandboxes: one mise.toml at the jobs' root isolates a job that opted in"
+kind: plan
+state: draft
+unit: agm
+needs: person
+alias: [dowel]
+created: 2026-12-27
+generated: {by: claude-code, at: "2026-12-27T11:10:58+08:00"}
+---
+
+# Job sandboxes: one mise.toml at the jobs' root isolates a job that opted in
+
+**Needs the person:** 
+
+The person (2026-12-27), on the workflow spike: rather than a script to source or a `mise.toml`
+in each job, one `mise.toml` at the jobs' root, which every job inherits, sets the environment from
+the job the shell is in, so `cd` into a job isolates the person's tools from the real ones.
+
+## Verified (the coordinator, mise 2026.12.15, in a scratch tree)
+
+- mise reads every `mise.toml` from the current directory up and merges them, so one at
+  `~/.local/share/anfs/jobs/` applies in a job and any depth below it, and a repo's own
+  `mise.toml` in a worktree (the kernel's) merges with it rather than replacing it.
+- The job is derived in the template, not by a script: `{{cwd}}` less `{{config_root}}`, its
+  first segment; `exec()` tests whether the job has opted in. `_.source` scripts did not see the
+  shell's directory and exported nothing, so templates it is.
+
+## The design proposed
+
+- **Opt-in per job**: a job is sandboxed only when it has a sandbox (`agm job new --sandbox`, a
+  `sandbox/` in its scratch); every other job, and every agent working in one, sees the real
+  environment. Its XDG homes (and `ANFS_*`) point into the sandbox, and the worktrees' tool
+  directories go first on PATH (mise's `_.path`); HOME is never changed.
+- **Two roots**: the worktrees are `~/.local/share/anfs/jobs/<job>`, the scratch
+  `~/.cache/anfs/jobs/<job>/scratch` (the paths register), so the same file sits at both roots,
+  their places taken from the register (`anfs path show`), which machine.yml's `paths:` may move.
+- **Declared, not by hand**: agm's package ships the file (it owns jobs), so it is shown in the
+  plan and removed with agm; `mise trust` of it is part of the install.
+- To check in the build: what agm's guard and the session hooks do when a shell in a sandboxed
+  job runs them; the prompt's marker; a sandboxed job's `agm job env` variables included.
+
+Asked:
+
+1. agm ships one `mise.toml` at the jobs' root and the scratch root, which sandboxes a job that
+   opted in (`agm job new --sandbox`): its XDG and ANFS homes in the sandbox, its worktrees' tools
+   first on PATH, HOME unchanged; other jobs untouched. The workflow spike moves onto it once it
+   lands. Rec: yes.
