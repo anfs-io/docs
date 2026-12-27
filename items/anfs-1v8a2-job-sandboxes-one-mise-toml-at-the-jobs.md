@@ -54,7 +54,7 @@ so no agent meets an unexpected environment. Instead the person turns a sandbox 
 command, run from inside it, which writes the job's `mise.toml`; and off again, which removes it,
 named by the CLI's grammar (standard verbs, never enable/disable).
 
-Asked:
+Asked (answered below):
 
 2. `agm job sandbox create|show|remove [job]`, the job the current directory's when not given:
    create makes the sandbox in the job's scratch and writes a `mise.toml` in the job's directory
@@ -62,3 +62,22 @@ Asked:
    visible marker, HOME unchanged), then trusts them; show says whether it is on and where it
    points; remove deletes the two files and leaves the sandbox's data to `agm job remove` (or
    `--purge`). Rec: yes.
+
+**Decided:** (the person, 2026-12-27) Q2 replaced: better still, entering the job turns the
+sandbox on and leaving turns it off, with no command each time; when an agent is working in the
+job, it says so and does not turn it on.
+
+The coordinator's refinement: not a file written on entering and removed on leaving (two shells
+in one job, or a shell that dies before it leaves, would leave the file for agents to meet), but
+the environment itself, in the person's shell alone: an interactive zsh's directory hook (anfs's
+shell package) exports the sandbox's variables on entering and restores the old ones on leaving.
+Nothing is written, nothing goes stale, other shells and agents never see it. mise stays for the
+tools it pins.
+
+Asked:
+
+3. The sandbox follows the person's shell: entering a job that has a sandbox (made once by
+   `agm job sandbox create`, removed with the job or by `agm job sandbox remove`) exports its
+   XDG and ANFS homes and puts its worktrees' tools first on PATH, in that interactive shell only;
+   leaving restores them; a session of agm's working in the job (its session records) makes it
+   say so and stay off; a prompt marker shows when it is on; no file is written. Rec: yes.
