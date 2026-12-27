@@ -8,6 +8,7 @@ unit: tsm
 created: 2026-12-23
 generated: {by: claude-code, at: "2026-12-23T23:31:42+08:00"}
 after: [anfs-0ha10, anfs-02x3x]
+tags: [fleet]
 alias: [onyx]
 ---
 
