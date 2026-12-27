@@ -37,3 +37,13 @@ tailor (anfs-f0rz0). service.sh's and rpc.sh's writes, loads, stops, removals an
 so every package's service gets it; the host-wide tools call `anfs_host_command_ok` (a
 `--changes` command, not under `-n`) before their command runs. Reads (status, show, logs, list)
 and `-n` stay allowed. No override.
+
+## Log
+
+### 2026-12-27
+
+- fixed: kernel dea77021, ff-merged, job sandbox-guard removed (claude-code, 2026-12-27)
+  Tests: packages/core/tests/host.bats (11, new) and ui.bats (+1: __serve in a sandbox) pass; service, unit-home, service-path, conf, rpc, bus, tsm and ppm's suites pass but for fails also on main (ppm list.bats 20, move.bats 3,4,7, validate.bats 12,15; runner.bats 7,17 and isolation.bats 9-10 on other suites); ownership, layering and calls ok; anfs tool validate: no new rows. The full suite (paths.sh maps to everything) was not run: the person's, before a release.
+  The guard holds only in the user's own HOME (a test's HOME, under a harness a sandboxed shell started, is no sandbox's), so suites run from a sandbox still pass.
+  Not covered: an agent session started from a sandboxed shell inherits ANFS_SANDBOX and gets the same refusals (its homes are the sandbox's, HOME the live one: right, but worth knowing). agm's headless.sh `systemctl --user kill` of a run's unit is left alone (a run's own unit, not a service).
+  A job's ui today: anfs/ui's README, "A job's ui, in the foreground". From the sandbox it works, its bundle, pidfile and styles in the sandbox, but loads no plugins and reads the sandbox's empty homes. Outside a sandbox, __serve with the live ANFS_UI_STATE_HOME rebuilds the live ui's tailwind.css (served on each request) from the job's app: the README says to give it its own state; a guard for that is tailor's (anfs-f0rz0) or an item of its own.
