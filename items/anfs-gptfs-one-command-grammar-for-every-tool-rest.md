@@ -1025,3 +1025,5 @@ detached are the API's own mechanism (calls that outlive a request), which is wh
     (detach) and `anfs.call.show` (detached), the tool grammar's noun and verbs, `anfs.call.list`
     and `anfs.call.remove` (cancel) later at no new shape, a model in the SDK like any other;
     `rpc.` kept for `rpc.discover` alone. Rec: b.
+
+**Decided:** (the person, 2026-12-27) Q30 b: a detached call is `anfs.call.create|show` (list and remove later); `rpc.` stays for `rpc.discover` alone. Q26 and Q29 settle on `anfs.version.show` and `anfs.call.*`.
