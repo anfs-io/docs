@@ -170,6 +170,11 @@ install flow); Q4 yes; Q5 kiv, until Q1-3 are in use; Q6 yes; Q8 yes.
 
 ### 2026-12-27
 
+- Q1 and Q4 built: anfs/technical's anfsd routes tell the person of message.sent and approval.requested (anfs 8a2c084; bus status: 2 rules; anfs bus test sent via osascript); ANFS_UI_WRITERS is the tailnet login; the ui restarted, /rws 200
+  Waiting on you: a button per answer a message's kind takes (Approve and Refuse, Redispatch and Dismiss). Each runs agm message answer <id> <answer> --via ui -y as the ui's job; the browser confirms first; writers only; agm's refusal is shown under the buttons (kernel 2f8abbe6). anfs notify send --badge N puts app_badge in the push, and the ui-kit's service worker sets it (sdk 14b4a23, vendored again into ui and fleet-ui).
+  Tests: the wim plugin's 114 runs (1 failure, also on main: hides_kind_first); the ui's rake (4 failures, all also on main); webpush.bats and notify.bats 15 of 15; sw_test.mjs 5 of 5; ownership, layering and calls ok.
+  Headless check (Playwright's headless shell, a trial ui on the plugin's fixtures) at 1440x900 and 390x844, light and dark: the buttons are 96x36, and 96x44 on a phone; both confirms were asked; a refusal and a needs-a-terminal line were shown; no page errors.
+  Still open: who passes --badge (Q9). The push keys are the person's step.
 - The person (2026-12-27): building this does not wait on fleet, but the person's own testing of it comes after fleet (the push keys, the phone's pairing, a host's state are fleet's).
 
 ## Who sends the badge's count (2026-12-27)
