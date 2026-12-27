@@ -1015,3 +1015,13 @@ detached are the API's own mechanism (calls that outlive a request), which is wh
 29. Q29: Q26 split: `anfs.version` becomes `anfs.version.show` (anfs's installation, the tool
     grammar; the SDK's check reads its `version`), and `anfs.detach|detached` become
     `rpc.detach|detached` (the API's own mechanism, beside `rpc.discover`). Rec: yes.
+
+**Decided:** (the person, 2026-12-27) Q29, its first half: `anfs.version` becomes
+`anfs.version.show`. Its second half reopened: why should detach and detached be `rpc.`, not anfs's?
+
+30. Q30: A detached call (a call that outlives its request) is a resource of anfs's: a)
+    `rpc.detach|detached`, an extension in JSON-RPC's reserved namespace (allowed: the spec keeps
+    `rpc.` for "rpc-internal methods and extensions"; nothing overloaded); b) `anfs.call.create`
+    (detach) and `anfs.call.show` (detached), the tool grammar's noun and verbs, `anfs.call.list`
+    and `anfs.call.remove` (cancel) later at no new shape, a model in the SDK like any other;
+    `rpc.` kept for `rpc.discover` alone. Rec: b.
