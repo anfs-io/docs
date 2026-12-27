@@ -171,3 +171,23 @@ install flow); Q4 yes; Q5 kiv, until Q1-3 are in use; Q6 yes; Q8 yes.
 ### 2026-12-27
 
 - The person (2026-12-27): building this does not wait on fleet, but the person's own testing of it comes after fleet (the push keys, the phone's pairing, a host's state are fleet's).
+
+## Who sends the badge's count (2026-12-27)
+
+Q4 is built: the buttons on Waiting on you, `anfs notify send --badge N` (the push's `app_badge`),
+and the service worker that sets it. Nothing passes `--badge` yet. The icon's number is the rail's
+Work count (items that need you, questions, notices: `wim count` and `dsm count`, summed by the ui).
+anfsd's notify sink sends the pushes, and it knows only its own inbox (approvals and unhandled
+work, which the Work count leaves out), so it cannot pass that number.
+
+**Needs the person:**
+
+9. Which count goes in a push, and who works it out. (a) One command for "what waits on you",
+   `anfs waiting count` (core, summing what each package declares: wim's items, dsm's questions
+   and notices, agm's messages). anfsd's sink passes its total as `--badge`, and the ui's badge
+   reads the same command, so the two always match. (b) The service worker fetches the ui's
+   count when a push arrives, and the payload's `app_badge` is only the fallback. Nothing to
+   compute at send time, but it needs the phone to reach the ui over the tailnet at that moment.
+   (c) anfsd passes its inbox count (approvals and unhandled work) as it is, so the closed icon
+   counts something different from the open app. Rec: a. It also brings the messages into the
+   icon's number, which today leaves them out even though Waiting on you lists them.
