@@ -6,6 +6,7 @@ kind: plan
 state: draft
 unit: dsm
 needs: person
+tags: [ui, onboarding]
 alias: [funnel]
 created: 2026-12-27
 generated: {by: claude-code, at: "2026-12-27T14:05:17+08:00"}
