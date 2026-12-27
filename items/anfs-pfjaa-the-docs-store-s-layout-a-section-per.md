@@ -497,6 +497,9 @@ above and below for any depth; subspace becomes child space and sub-epic child e
 Q34 replaced. The rename (the glossaries, wsm, the docs, the store) is one job after planet
 (anfs-384f5) lands, which moves the same files.
 
+**Decided:** (the person, 2026-12-27) Q31 yes: Q1-16 retired; what survives is asked again in the
+store's round it belongs to, each dropped one a line why.
+
 ## Validation and linting (the person's direction, 2026-12-27)
 
 Every layer of Q32 is checked, and each store's round is done only when its checks are built and
