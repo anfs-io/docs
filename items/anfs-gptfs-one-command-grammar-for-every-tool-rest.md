@@ -227,7 +227,7 @@ again. S under a day's agent run, M one job with callers in several repos, L sev
 
 - [x] 1. The item's text against the decisions through Q36 (this section and the standard
   above). Docs only. S.
-- [ ] 2. The grammar branches rebuilt on main: kernel 167f8da1 (fleet), d7fbec62 (`answer`
+- [x] 2. The grammar branches rebuilt on main: kernel 167f8da1 (fleet), d7fbec62 (`answer`
   standard) and fd94a6ee's stm part; 2b425bed dropped (step 3 redoes it); sdk 8761c91's ui-kit
   Stacks kind, the `stm` override dropped. S.
 - [ ] 3. agm's grammar job: `job create`; `agm worktree create|list|remove` (Q24); `agm sandbox
@@ -616,6 +616,7 @@ Built (claude-code, 2026-12-27), not landed, on branches `grammar` (`~/.local/sh
 
 ### 2026-12-27
 
+- step 2 merged: kernel dadc40a1 (fleet, was 167f8da1), 5a947b57 (answer standard, was d7fbec62), 4ec4ef54 (stm CLI_NOUN=stack, fd94a6ee's stm part), 622dfeaa (the ui-kit vendored again into the ui and fleet-ui); sdk 43c26dd (the ui-kit's Stacks kind on stm.stack.list). Dropped: 2b425bed (step 3 redoes it), fd94a6ee's vendored SDK and 8761c91's schema and stubs (made again at the end, anfs-ts6zw). The generator's `"stm" => { name: "Stack" }` override stays until then: dropped over the schema's stm.list, the models' drift test fails (an empty class name). Tests: stacks.bats, rename.bats, fleet.bats, verbs.bats 84 of 85 (stacks 49, on main too); ownership, layering, calls ok; the SDK's 95 runs (RuboCop's two are main's), the models' 32, the ui-kit's core_kinds 3; `anfs tool validate` fleet: grammar fails only on its noun (Q27, core's last job). The live ui's Stacks page calls stm.list until `anfs ui restart`
 - step 1: the standard (shape, Nesting, the four layers), the validate rows, the dsm rows now wim's, the core events (agent.message → session.input, never message.sent), the renames and the jobs rewritten to the decisions through Q36; the landing order (steps 1-9) the task list. Logged by hand: `wim log create` fails on this item (dsm record update's `printf | yq --front-matter=extract` takes SIGPIPE on a text over the pipe's buffer, 97 KB here)
 
 ### 2026-12-26
