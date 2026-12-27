@@ -32,3 +32,14 @@ Asked (answered below):
    only for a session that died without one. Rec: yes.
 
 **Decided:** (the person, 2026-12-27) Q1 yes, Q2 yes.
+
+## Log
+
+### 2026-12-27
+
+- built and merged: kernel d3d73c94 (agm job new --item/--name, update name=/item=, the commit-msg check, presence ended at stop and session remove), extensions 2558440 (claude adapter stop at SessionEnd/SubagentStop, bug-fix --item)
+  - Tests: agm job, sandbox, hooks, guard, headless and agm bats 127/127; claude guard and settings bats pass but guard.bats 1-4 and hook.bats "wsm.anfs beats WSM_ANFS", which fail on main too. calls, layering, ownership: 0. anfs tool validate agm: grammar fails as on main (job add, new, list, show); job update passes.
+  - agm depends on wim now (--item reads wim show --json).
+  - Live check: workflow-spike renamed venture-workflow (item anfs-pfjaa): worktree at 0e57b93e, clean; its scratch moved, paths inside it fixed.
+  - The person's: `agm apply` writes the SessionEnd and SubagentStop stop handlers into ~/.claude/settings.json (claude settings status says outdated until then). Until it runs, a Claude Code session's presence still ends after AGM_JOB_AGENT_IDLE.
+  - Not done: the ui's Jobs page does not show the item yet.
