@@ -54,7 +54,11 @@ rounds:
       - id: Q7
         prompt: 'Option 7: change the Mac''s PATH host-wide (/etc/paths order or launchctl config user path; sudo, reboot). Rec: no (option 1 makes it unnecessary).'
         type: bool
-        state: open
+        state: answered
+        answered_by: claude-code
+        answered_at: "2026-12-28T07:04:26+08:00"
+        value: false
+        note: 'the person: yes to the rec, no host-wide PATH change'
       - id: Q8
         prompt: 'The existing 3.2-shaped code outside the bootstrap set (postgres upgrade, authentik bind, the ${a[@]+...} idiom) is converted when next changed, not swept. Rec: yes.'
         type: bool
