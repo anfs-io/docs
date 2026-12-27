@@ -500,6 +500,12 @@ Q34 replaced. The rename (the glossaries, wsm, the docs, the store) is one job a
 **Decided:** (the person, 2026-12-27) Q31 yes: Q1-16 retired; what survives is asked again in the
 store's round it belongs to, each dropped one a line why.
 
+The person on Q33 (2026-12-27): never the naked "store": "<something> store" is common in anfs
+(secret store, key-value store, iso store), so the term stays qualified, docs store or documents
+store. Q33 replaced by: a) **docs store** kept (dsm's own name, 79 uses, nothing renamed); b)
+**documents store**. Either way a docs store inside another is a child docs store (Q40), the file
+stays `store.yml` and the commands `dsm store ...` (dsm's own namespace). Rec: a.
+
 ## Validation and linting (the person's direction, 2026-12-27)
 
 Every layer of Q32 is checked, and each store's round is done only when its checks are built and
