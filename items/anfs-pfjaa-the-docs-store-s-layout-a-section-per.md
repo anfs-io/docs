@@ -401,6 +401,9 @@ Asked:
 Q30 kiv (the person, 2026-12-27, on the phone): a yes in principle, not decided; the person reviews
 it again at the keyboard before anything is implemented or the glossaries change.
 
+**Decided:** (the person, 2026-12-27, at the keyboard) Q30 yes, with one change: the groups inside
+an epic are **sub-epics** (not child epics), as subspace and sub-store are.
+
 **Needs the person:**
 
 1. The organising rule: a section per kind of document, named by its noun, written by one tool, under that
