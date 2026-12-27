@@ -179,3 +179,9 @@ has moved the spaces and the session has restarted.
 - Q8: the existing 3.2-shaped code outside the bootstrap set (postgres's `upgrade`, authentik's
   `bind`, the `${a[@]+…}` idiom): converted when next changed, as the floor's rule already says
   for parallel arrays. Rec: yes.
+
+## Log
+
+### 2026-12-28
+
+- Order (the person, 2026-12-28): after planet and the remaining fleet prep items, just before the fleet epic's first build item; placed when the fleet epic is laid out.
