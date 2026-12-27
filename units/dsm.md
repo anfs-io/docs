@@ -37,6 +37,7 @@ Its open items came here from the units they were filed under before dsm had its
 - [anfs-860hm](../items/anfs-860hm-dsm-owns-the-docs-store-other-tools-use.md) plan, draft: dsm owns the docs store: other tools use its commands, never its files; anfs tool validate holds it
 - [anfs-pfjaa](../items/anfs-pfjaa-the-docs-store-s-layout-a-section-per.md) plan, draft: The docs store's layout: a section per kind of document, each written by one tool (format 3)
 - [anfs-rp3dk](../items/anfs-rp3dk-wim-extract-the-work-half-of-dsm-items.md) plan, draft: wim: extract the work half of dsm (items, units, the graph) into its own tool, nothing else changed
+- [anfs-31njv](../items/anfs-31njv-the-q-a-on-items-one-question-noun-every.md) plan, draft: The Q&A on items: one question noun, every ask a question, in the ui and onboarding
 - [anfs-e1zqi](../items/anfs-e1zqi-wim-epics-the-record-epic-on-items-sub.md) plan, draft: wim epics: the record, epic: on items, sub-epics, their order, derived progress, the commands
 - [anfs-939eo](../items/anfs-939eo-chorus-index-awk-over-every-path-hits.md) bug, done: dsm index: awk over every path hits ARG_MAX past ~8k files (links, tasks, needs lost)
 - [anfs-yka2u](../items/anfs-yka2u-cnfs-run-wsm-migrate-and-dsm-migrate-on.md) task, done: cnfs: run wsm migrate and dsm migrate on its spaces and docs stores (dsm 0.1.0)
