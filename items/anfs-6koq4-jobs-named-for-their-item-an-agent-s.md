@@ -12,8 +12,6 @@ generated: {by: claude-code, at: "2026-12-27T12:11:12+08:00"}
 
 # Jobs named for their item; an agent's presence ends with its session
 
-**Needs the person:** 
-
 The person (2026-12-27): a job's name should say which item it is for; `workflow-spike` says
 nothing of venture (anfs-pfjaa), so its path is meaningless at a glance. Today a job's name is
 whatever its maker typed (grammar, milestone, workflow-spike, dowel, sandbox-guard; the bug-fix
