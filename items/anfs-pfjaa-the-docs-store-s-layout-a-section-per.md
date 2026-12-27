@@ -451,6 +451,36 @@ Asked:
     above it). The test: true of the documents, the store; what the tool is, the package; how one
     person likes it, theirs; how one space uses it, the space. Replaces Q23-26. Rec: yes.
 
+**Decided:** (the person, 2026-12-27) Q32 yes. And the word: a store is a **store**; it is a
+substore only when spoken of relative to the store it is in, as a space is a space and a subspace
+only relative to its parent. The glossary terms for Q28-32 to be defined (below).
+
+Asked (the glossary for Q28-32; each term's audience in brackets, written once settled):
+
+33. **store** [consumers']: documents kept in git and described by the `store.yml` at their root;
+    a space's store holds a store for each type of document (items, units, decisions). "docs store"
+    becomes its old name. Avoid: docs store, section. Rec: yes.
+34. **substore** [consumers']: a store inside another store, said only relative to it. Spelled as
+    subspace is (its Avoid: sub-space): substore, Avoid: sub-store; and sub-epic becomes **subepic**
+    by the same rule (today's glossary, kernel 882e3c43, fixed). Rec: yes.
+35. **document type** [consumers']: what a store's documents are, declared in its `store.yml`: their
+    fields, the valid values (kinds, states, tags) and their workflow; Q32's "data". Avoid: schema
+    (JSON Schema's word), data config. Rec: yes.
+36. **workflow** [consumers']: a document type's states and the moves allowed between them, each
+    state in one of its tool's categories. Settled with Q29 (and **category** with it). Rec: then.
+37. **meta** [developers']: what a package's `package.yml` declares of its tool (the document types
+    and kinds it keeps, its default document types, its settings' schemas), shipped and never
+    edited by a person. Rec: yes.
+38. The person's layer against **setting** (consumers': "a value a space inherits and may change
+    freely"): a) a setting is a value stated at a level, the person's
+    (`~/.config/anfs/tools/<tool>`, every space) or a space's block (it and below), the glossary's
+    definition widened; b) a new word, **preference**, for the person's, "setting" a space's only.
+    Rec: a: the tools already say settings and `config`, and the levels are the distinction.
+39. Two collisions the document types expose: **kind** (consumers': a resource's folder, pcm's
+    `containers/`) and **state** (developers': a machine's XDG working data) are also an item's
+    `kind:` and `state:`. The glossary terms become **resource kind** and **machine state** (Old
+    names: kind, state), freeing kind and state to be fields a document type defines. Rec: yes.
+
 ## Log
 
 ### 2026-12-27
