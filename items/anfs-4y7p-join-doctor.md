@@ -5,6 +5,7 @@ title: "tsm/01: join, doctor, device ls"
 kind: plan
 state: draft
 unit: tsm
+tags: [fleet]
 alias: [teal, tsm/01]
 created: 2026-12-12
 objective: "On a Mac or a Linux dev host, `tsm join` puts the host on the person's tailnet with SSH the platform's way, `tsm doctor` says whether the phone can reach it and why not, and `tsm device ls` shows the tailnet"
