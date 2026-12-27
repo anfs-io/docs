@@ -12,7 +12,10 @@ rounds:
       - id: Q1
         prompt: 'Option 1: bash.sh exports the floor bash''s directory (Homebrew''s opt/bash/bin) first on PATH, after a re-exec and on macOS when PATH''s bash is /bin/bash, so every child of an anfs tool runs bash 5. Rec: yes.'
         type: bool
-        state: open
+        state: answered
+        answered_by: claude-code
+        answered_at: "2026-12-28T07:04:21+08:00"
+        value: true
       - id: Q2
         prompt: 'Option 2: a script started by an anfs tool inherits the floor and needs no guard (resource hooks are plain bash 5); one started by anything else (a harness, git, launchd, a person) sources bash.sh first; agm''s Claude Code hook loses its 3.2 exception. Rec: yes.'
         type: bool
