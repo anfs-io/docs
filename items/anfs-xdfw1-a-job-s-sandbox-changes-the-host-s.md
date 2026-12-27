@@ -5,6 +5,7 @@ title: "A job's sandbox changes the host's services: anfs ui up rewrites the liv
 kind: bug
 state: draft
 unit: agm
+tags: [fleet]
 alias: [griddle]
 created: 2026-12-27
 generated: {by: claude-code, at: "2026-12-27T12:07:09+08:00"}
