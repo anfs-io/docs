@@ -233,7 +233,8 @@ again. S under a day's agent run, M one job with callers in several repos, L sev
 - [ ] 3. agm's grammar job: `job create`; `agm worktree create|list|remove` (Q24); `agm sandbox
   show|remove` (Q31); `agm coordinator claim|release|show` (Q32, with extensions bosun, claude,
   herdr and the docs); `agm route list|check` (Q25's commands; `agm.dispatch.dispatch` goes).
-  New kinds: worktrees, coordinators. M.
+  New kinds: worktrees, coordinators. M. Landed but the sandbox (Q31): kernel aabf3fc2 on the
+  job cowbell-agm, waiting on the person's go (it changes agm.sh, the shell's hook).
 - [ ] 4. The routes' home (Q25 as Q33 b settles it): dispatch routes in `agm.routes`, notify
   routes stay anfsd's (`anfsd.routes`, or `anfsd.notify`); runtime's space parsing, the agm and
   anfsd block schemas, a `wsm migrate` step, this space's space.yml, dashboard-app.md. anfsd
@@ -616,6 +617,7 @@ Built (claude-code, 2026-12-27), not landed, on branches `grammar` (`~/.local/sh
 
 ### 2026-12-27
 
+- step 3 merged but the sandbox: kernel afd55f2e (`agm job create`, `new` its short form; `agm worktree create|list|remove [--job]` in place of `job add`; `agm coordinator claim|release|show` in place of session's, `session show` a session's alone; `agm route list|check` in place of `dispatch route list` and `dispatch -n`, check a read; the help topic `coordinators`, the group taking `help coordinator`), extensions 088b38f (bosun, claude's hook and brief, mx, herdr, bug-fix), anfs 5ae7076 (space.yml); no aliases, every caller updated. Held on the job cowbell-agm for the person's go: kernel aabf3fc2 and extensions 33dafcf, `agm sandbox show|remove [--job]` and its plumbing `agm sandbox __env|__roots` (Q31), since agm.sh's hook calls them and a shell that sourced the old agm.sh loses its sandbox until a new shell. Tests: agm's 13 bats files in full, rpc, bus, mx, bosun's coordinator.bats, ok; claude hook.bats 22 and rpc-declared.bats 13 fail on main too; bosun's Minitest not run (no test bundle); ownership, layering, calls ok; `anfs tool validate` agm ok. runtime's comments still name `agm dispatch route list` and `-n` (step 4)
 - step 2 merged: kernel dadc40a1 (fleet, was 167f8da1), 5a947b57 (answer standard, was d7fbec62), 4ec4ef54 (stm CLI_NOUN=stack, fd94a6ee's stm part), 622dfeaa (the ui-kit vendored again into the ui and fleet-ui); sdk 43c26dd (the ui-kit's Stacks kind on stm.stack.list). Dropped: 2b425bed (step 3 redoes it), fd94a6ee's vendored SDK and 8761c91's schema and stubs (made again at the end, anfs-ts6zw). The generator's `"stm" => { name: "Stack" }` override stays until then: dropped over the schema's stm.list, the models' drift test fails (an empty class name). Tests: stacks.bats, rename.bats, fleet.bats, verbs.bats 84 of 85 (stacks 49, on main too); ownership, layering, calls ok; the SDK's 95 runs (RuboCop's two are main's), the models' 32, the ui-kit's core_kinds 3; `anfs tool validate` fleet: grammar fails only on its noun (Q27, core's last job). The live ui's Stacks page calls stm.list until `anfs ui restart`
 - step 1: the standard (shape, Nesting, the four layers), the validate rows, the dsm rows now wim's, the core events (agent.message → session.input, never message.sent), the renames and the jobs rewritten to the decisions through Q36; the landing order (steps 1-9) the task list. Logged by hand: `wim log create` fails on this item (dsm record update's `printf | yq --front-matter=extract` takes SIGPIPE on a text over the pipe's buffer, 97 KB here)
 

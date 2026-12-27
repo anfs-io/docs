@@ -168,7 +168,7 @@ wsm show tech             # its state, files, repositories and id (the event log
 A **job** is `~/work/<job>/`: a git worktree per repo, all on the branch `<job>`.
 
 ```bash
-agm job new fix-pcm-logs core             # worktree of core on a new branch fix-pcm-logs
+agm job create fix-pcm-logs core          # worktree of core on a new branch fix-pcm-logs
 agm job ls                                # JOB BRANCH REPOS STATUS NUMBER
 agm job run fix-pcm-logs core -- packages/anfs/tests/all   # run with the job's isolation variables
 ANFS_JOB=fix-pcm-logs pcm ls              # try the job's copy of a tool on live data
@@ -288,7 +288,7 @@ agm session show anfs-dev                  # who holds it (exit 0 when live)
 agm session ls --coordinator=yes           # the sessions that hold one
 ```
 
-The first session prints a short brief; any later session in the space prints one line naming the holder. When the holder ends, the next session to take a prompt takes it over (`agm session release` gives it up without ending the session). Events are delivered from where the last holder left off, so nothing between two holders is missed.
+The first session prints a short brief; any later session in the space prints one line naming the holder. When the holder ends, the next session to take a prompt takes it over (`agm coordinator release` gives it up without ending the session). Events are delivered from where the last holder left off, so nothing between two holders is missed.
 
 Turning it off:
 
@@ -302,7 +302,7 @@ For a space, `agm: {coordinator: {harness: none}}` in its `space.yml`, then `wsm
 
 **Other tools as holders.** The lease is not Claude-specific: `agm session take` prints a claim id, and `agm __listen --claim <id>` (a harness adapter's) waits for the events that wake the coordinator, prints the batch and exits (0 events, 1 the lease was lost, 3 `--max` passed). Dispatched runs never hold it.
 
-**What you should see:** every session's status line shows `space: <space> coordinator: yes|no`. `agm session show <space>` shows the holder `listening` while it waits and `working` once woken.
+**What you should see:** every session's status line shows `space: <space> coordinator: yes|no`. `agm coordinator show <space>` shows the holder `listening` while it waits and `working` once woken.
 
 ## Troubleshoot
 
@@ -393,8 +393,9 @@ One line per command. Options are on each command's `--help`.
 | Command | Purpose |
 | --- | --- |
 | `agm session list [--coordinator=yes]` | The sessions on the session host: SESSION SPACE HARNESS HOST COORDINATOR STATUS AGE |
-| `agm session show [session\|space]` | A session, or a space's coordinator: who holds it, since when |
-| `agm session take`, `agm session release` | The space here's coordinator, for this session; given up (the session goes on) |
+| `agm session show <session>` | A session: its space, harness, host, status |
+| `agm coordinator show [space]` | A space's coordinator: who holds it, since when |
+| `agm coordinator claim`, `agm coordinator release` | The space here's coordinator, for this session; given up (the session goes on) |
 | `agm session attach <session\|space>` | Join a session (a space: its coordinator's) |
 | `agm session send <to> <text>` | A message to a session (a space: its coordinator), in at its idle |
 | `agm run list [spec]` | The runs anfsd's dispatch started |
@@ -402,8 +403,8 @@ One line per command. Options are on each command's `--help`.
 | `agm run logs [-f] <run>` | A run's output as text |
 | `agm run stop [run]` | Stop a run |
 | `agm unhandled` | The events a rule turned away for its queue or rate |
-| `agm rules [spec]` | The installed spaces' dispatch rules |
-| `agm match ...` | What each rule would do with an event; starts nothing |
+| `agm route list [--space=]` | The installed spaces' dispatch routes |
+| `agm route check ...` | What each route would do with an event; starts nothing |
 | `agm redispatch [--again] [--note TEXT] <event> [rule]` | A run for an event after all |
 | `agm interaction new --kind K --layers A,B --what T` | A candidate for a structured exchange between layers |
 | `agm interaction list [--since WHEN] [--kind K] [--layer L]` | The candidates, newest last |
@@ -424,8 +425,9 @@ One line per command. Options are on each command's `--help`.
 
 | Command | Purpose |
 | --- | --- |
-| `agm job new [--from REF] <job> [repo...]` | A job: a worktree of each repo on a new branch |
-| `agm job add <job> <repo>...` | Another repo joins a job |
+| `agm job create [--from REF] <job> [repo...]` | A job: a worktree of each repo on a new branch (`new` for short) |
+| `agm worktree create <repo>... [--job <job>]` | Another repo joins a job (default: the job here) |
+| `agm worktree list [--job <job>]`, `agm worktree remove <repo>... [--job <job>]` | A job's repos; one leaves it |
 | `agm job list` | Every job and its status |
 | `agm job show <job>` | One job: worktrees, commits ahead, dirty or not |
 | `agm job path <job> [repo]` | Print the job's directory, or one worktree |

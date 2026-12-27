@@ -254,7 +254,7 @@ One agent execution that dispatch started, with a record under anfsd's state and
 
 The mechanism by which an agent session holds a space's coordinator: a claim in
 `$ANFS_STATE_HOME/leases/<space id>/coordinator.json`, renewed while its holder lives, so two never
-act as it at once. `agm session claim|release|show` are its commands, `agm __listen` its holder's
+act as it at once. `agm coordinator claim|release|show` are its commands, `agm __listen` its holder's
 wait (`wsm lease` and `wsm wait` until anfs-5biq8).
 
 - Decided: anfs-wro23, anfs-5biq8
