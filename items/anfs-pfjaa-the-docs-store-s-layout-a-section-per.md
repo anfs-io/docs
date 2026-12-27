@@ -481,6 +481,17 @@ Asked (the glossary for Q28-32; each term's audience in brackets, written once s
     `kind:` and `state:`. The glossary terms become **resource kind** and **machine state** (Old
     names: kind, state), freeing kind and state to be fields a document type defines. Rec: yes.
 
+The person (2026-12-27): "substore" and "subepic" sound bogus, and perhaps "subspace" does too;
+since "parent space" is already used, parent and child for every tree. Q34 is replaced by:
+
+40. One pair of words for every tree (spaces, stores, epics): the thing is its noun alone (a space, a
+    store, an epic); only for the relation it is the **parent** or the **child** (a child space, a
+    child store, a child epic), and the top is the **root** (the root space, as today). "Below"
+    and "above" for every level (a space inherits from the spaces above it; `--space` takes the
+    spaces below). Renamed: subspace (Old names: subspace, sub-space; about 200 uses in code and
+    docs, 123 in the store, dsm lint's vocabulary rule finding the rest), sub-epic (Q30's change
+    reversed, kernel 882e3c43's glossary fixed), sub-store and substore never entering. Rec: yes.
+
 ## Validation and linting (the person's direction, 2026-12-27)
 
 Every layer of Q32 is checked, and each store's round is done only when its checks are built and
