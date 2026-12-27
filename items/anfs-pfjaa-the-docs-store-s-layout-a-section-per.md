@@ -437,6 +437,20 @@ an epic are **sub-epics** (not child epics), as subspace and sub-store are.
     end-to-end test once child items 1-4 are merged. Rec: yes.
 16. File the six child items in the order under Size, each `after` the one before, when these are answered. Rec: yes.
 
+Asked:
+
+31. Q1-16 retired: what survives is asked again in the sub-store round it belongs to (Q7-9's
+    domains in the glossary round, Q11 in reports and releases, Q12 and Q15-16 in the store's own
+    round), each dropped one a line why. Rec: yes.
+32. Where a setting lives (the person's frame for Q23-26, 2026-12-27): **data** (what the documents
+    are: kinds, states, transitions, tags, fields) is the sub-store's `store.yml`, true wherever the
+    store is consumed; **tool settings** in three layers: the package's meta (`package.yml`, what the
+    tool is: the document types it owns, its categories and standard set, its settings' schema,
+    never edited), the person's (`~/.config/anfs/tools/<tool>`, preferences), and a space's or
+    subspace's (its block in space.yml, how this space uses the tool, a subspace tightening what is
+    above it). The test: true of the documents, the store; what the tool is, the package; how one
+    person likes it, theirs; how one space uses it, the space. Replaces Q23-26. Rec: yes.
+
 ## Log
 
 ### 2026-12-27
