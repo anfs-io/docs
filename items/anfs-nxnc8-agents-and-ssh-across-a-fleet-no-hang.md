@@ -46,3 +46,9 @@ that held a push today). ssh's defaults add no timeout to a dead route.
 5. **Trust stays the person's tiers**: another host is tier 3 in the person's rules today; a fleet
    membership may lower that for its members' declared purposes, decided explicitly, never by
    default.
+
+## Log
+
+### 2026-12-27
+
+- Related: anfs-zkc7z, a stopped agent as an event, so a hang's cause is recorded, not reconstructed.
