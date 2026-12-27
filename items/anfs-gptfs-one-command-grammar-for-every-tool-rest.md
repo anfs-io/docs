@@ -1041,3 +1041,10 @@ only), `agm dispatch pause|resume|show` unchanged. Every question of the sweep i
 dowel's `agm job sandbox show|remove`. And Q32 (asked in the talk): the coordinator is its own
 noun, every space having one: `agm coordinator claim|release|show` in place of `agm session
 claim|release` and `agm session show <space>`.
+
+**Decided:** (the person, 2026-12-27; written "Q25 b", the question that amends Q25) Q33 b: dispatch
+routes (wake a coordinator, run a handler) in `agm.routes`; notify routes stay anfsd's
+(`anfsd.routes`, or renamed `anfsd.notify` in the build), core's notify. Q34 yes: `anfs notification
+send|show` (channels folded into show), `anfs subscription list|create|remove`. Q36 yes: `wim log
+create <item>` (`wim.log.create`). Q35 asked back: is it the Q&A on items (`items/<id>.qa.yml`,
+anfs-nvjor)? Yes: Q35 renames only its commands.
