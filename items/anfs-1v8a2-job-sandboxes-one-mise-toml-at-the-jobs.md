@@ -121,6 +121,8 @@ Asked (answered below):
 
 ### 2026-12-27
 
+- anfs-xdfw1: in a sandbox the host's services and host-wide resources are refused (core's anfs_host_ok; kernel dea77021)
+  HOME stays the live one, so service.sh and rpc.sh refuse every write, load, stop, removal and signal, and ppm, pcm, tsm, anfs ui, anfs bus, anfs implode and service restart, pmm's networks and implode and tart's changes refuse their changes there; reads and -n go on. agm's README says it under "Trying a job's commands in its sandbox".
 - state: draft → done (claude-code)
 - Built and ff-merged into kernel main (e62e5479): agm.sh's directory hook (zsh chpwd, bash PROMPT_COMMAND, interactive only, never with AGM_AGENT) turns a job's sandbox on when the shell enters the job or its scratch and restores every variable on leaving; agm's lifecycle hooks note agents' edits and start in a job (lib/agm/presence.sh, AGM_JOB_AGENT_IDLE), which keep it off; agm job sandbox show (NAME BEFORE AFTER, --json) and remove. sandbox.bats 11/11; job, hooks, guard, headless, agm bats pass; ownership, layering, calls clean. The snippet and agm are links into the kernel clone, so new shells have it from the merge on, without a reinstall.
 
