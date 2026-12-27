@@ -506,6 +506,13 @@ store. Q33 replaced by: a) **docs store** kept (dsm's own name, 79 uses, nothing
 **documents store**. Either way a docs store inside another is a child docs store (Q40), the file
 stays `store.yml` and the commands `dsm store ...` (dsm's own namespace). Rec: a.
 
+**Decided:** (the person, 2026-12-27) Q33: **document store**, by the common form "<singular
+noun> store" (document store, key-value store, object store, secret store; anfs's own secret store,
+key-value store and iso store alike), bitten now while it is early: docs store becomes its old
+name (Avoid: docs store, documents store, the naked "store"), dsm the document store manager, a
+store inside another a child document store; `store.yml`, `dsm store ...` and the `docs` repository
+keep their names. The rename joins Q40's job.
+
 ## Validation and linting (the person's direction, 2026-12-27)
 
 Every layer of Q32 is checked, and each store's round is done only when its checks are built and
