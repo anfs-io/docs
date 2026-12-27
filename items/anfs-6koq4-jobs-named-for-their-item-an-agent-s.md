@@ -5,7 +5,6 @@ title: "Jobs named for their item; an agent's presence ends with its session"
 kind: plan
 state: draft
 unit: agm
-needs: person
 alias: [chipmunk]
 created: 2026-12-27
 generated: {by: claude-code, at: "2026-12-27T12:11:12+08:00"}
@@ -25,7 +24,7 @@ last edit or start (`AGM_JOB_AGENT_IDLE`), so the person's sandbox stays off tha
 the agent's session has ended; the session's end should clear it at once (agm's stop hook), the
 30 minutes only a fallback for a session that died.
 
-Asked:
+Asked (answered below):
 
 1. A job is named for its item: `agm job new` takes `--item <id>` (or is run with one) and names
    the job `<alias>-<word>` (`venture-workflow`), records the item in `.job.yml`, puts its
@@ -33,3 +32,5 @@ Asked:
    is renamed by `agm job update <job> name=<new>` (worktrees, branch and scratch moved). Rec: yes.
 2. An agent's presence in a job ends when its session ends (the stop hook), the 30 minutes kept
    only for a session that died without one. Rec: yes.
+
+**Decided:** (the person, 2026-12-27) Q1 yes, Q2 yes.
