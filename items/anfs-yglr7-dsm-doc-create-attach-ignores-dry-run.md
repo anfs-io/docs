@@ -3,10 +3,11 @@ type: item
 id: anfs-yglr7
 title: "dsm doc create --attach ignores --dry-run, --from and --replace"
 kind: bug
-state: ready
+state: done
 unit: dsm
 alias: [cyan]
 created: 2026-12-27
+closed: 2026-12-27
 generated: {by: claude-code, at: "2026-12-27T10:53:57+08:00"}
 ---
 
@@ -30,6 +31,7 @@ Expected, as the non-attach path and `dsm doc create -h` say:
 
 ### 2026-12-27
 
+- state: ready → done (claude-code): fixed in kernel eb53456c
 - fixed: job fix-yglr7, kernel eb53456c (dsm: doc create --attach honours -n, --from, --replace and --commit)
   Reproduced in a temp HOME: -n wrote the skeleton; --from with --replace refused (73). Now an
   attachment is written as a document is: -n writes nothing (73 as the write; --json id, path,
