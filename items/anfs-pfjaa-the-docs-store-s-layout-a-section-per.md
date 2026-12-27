@@ -322,6 +322,42 @@ wait for the review. Discussed and kept for then: Q23 (contract in package.yml, 
 store.yml), Q24 (no new file: space.yml and store.yml only), Q25 (a setting in the context it is
 about), Q26 (selection by query, audiences on the content).
 
+## The sub-store design (2026-12-27): one kind of document at a time
+
+The person, after wim's extraction (step 1, landed): resume the store's design from the glossary up,
+one sub-store at a time. A store holds **sub-stores**, one per document type; each sub-store has
+its own `store.yml` saying what its documents are: the valid front matter, and for a field with a
+closed set, its valid values. Today that knowledge is in three places: FORMAT.md's tables (prose),
+each tool's code (wim's `WM_KINDS="plan bug idea task"`, `WM_STATES` in `wim.sh`, enforced by
+`lint.sh`), and `package.yml`'s `meta.kinds` (files, place, id, alias, field *names*, no values);
+the store's own `.anfs/store.yml` holds only prefix, format and the glossary's level.
+
+An items sub-store's `store.yml`, for illustration only:
+
+```yaml
+type: item          # the type its documents are
+owner: wim          # the one tool that writes them
+place: "{id}-{slug}.md"
+id: prefix
+fields:
+  kind:     {required: true, enum: [plan, bug, idea, task]}
+  state:    {required: true, enum: [draft, ready, done, dropped]}
+  unit:     {ref: units}
+  after:    {list: true, ref: items}
+  priority: {integer: [0, 4]}
+```
+
+The order proposed: the store itself (what every sub-store shares, its `store.yml`'s shape), then
+items, units, decisions, glossary, standards and guides, notes, reports, releases, context,
+attachments.
+
+Asked:
+
+28. The word: the store's top-level part is a **sub-store** (the person's word), not venture's
+    "section": it has a `store.yml` of its own, so it describes itself and could live elsewhere
+    (a product's users' docs, linked in), and "section" stays free of space.yml's sections (Q10
+    withdrawn). Rec: yes.
+
 **Needs the person:**
 
 1. The organising rule: a section per kind of document, named by its noun, written by one tool, under that
