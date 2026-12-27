@@ -37,17 +37,23 @@ implode --host` is dropped (a fleet runs it over ssh, as Ansible would).
 ### The shape
 
 ```
-<tool> [<noun> [<sub-noun>]] <verb> [<id>...] [<field>=<value>...] [flags] [-- <passed on>]
+<tool> [<noun>] <verb> [<id>...] [<field>=<value>...] [flags] [-- <passed on>]
 ```
 
+- One noun (Q28): a method is `<tool>.<noun>.<verb>`, never deeper. A tool under the anfs
+  umbrella (`anfs ui`, `anfs bus`, `anfs tool`, `anfs callback`) counts as the tool (`anfs ui
+  plugin list` is `anfs.ui.plugin.list`); the standard git family (`git history list|show`,
+  `git status|diff|check`, dsm's `git branch list`) is exempt.
 - Every command ends in a verb: a standard method or an action in core's verbs file. A noun
   alone is never a command (`dsm doc` is `dsm doc list`).
 - A noun is singular, the noun of a kind its package declares (`meta.kinds[].noun`); its
   collection, the kind's `name`, is the plural the ui and the toolkit use.
 - The tool's first kind's noun is implicit at its top level, on the command line only: `ppm
-  install` is `ppm package install`, `dsm list` is `dsm item list` (Q3).
-- A sub-resource is named after its parent, its parent's id first: `dsm log create <item>
-  <text>`, `pmm snapshot list <machine>`, `hrm seat create <space> <role> <person>`.
+  install` is `ppm package install`, `wim list` is `wim item list` (Q3). A verb that acts on the
+  tool's whole domain keeps no implied noun (`dsm search`, `wim count`, `fleet join`: Q27).
+- A resource inside another is a noun of its own, named for itself; its parent is its first
+  argument or a flag (Q28): `wim log create <item> <text>`, `pmm snapshot list <machine>`, `agm
+  worktree create <repo...> [--job <job>]` (the job the current directory's by default).
 
 ### The standard methods
 
@@ -95,16 +101,16 @@ already); its event `<noun>.<past>`.
 | `dispatch`, `send` | hand an event to its rule's run; a message to a session | write | `dispatch` | | `dispatched`, `sent` |
 | `test` | exercise a live thing (anfs-g2buy) | write | | | `tested` |
 | `join`/`leave`, `lock`/`unlock`, `login`/`logout`, `connect`/`disconnect`, `claim`/`release`, `approve`/`refuse`, `revoke` | pairs: each the other's inverse | write | yes | the pair | past tense |
-| `validate` | is it right (anfs-g2buy's family) | read | | | |
-| `check` | a verdict on what is about to happen (`git check <hook>`, `agm guard check`) | read | | | |
+| `validate` | is it right (anfs-g2buy's family), last as every verb: `<tool> <kind> validate`, `config validate`, `installation validate`; `<tool> validate` the first kind's (Q23 b) | read | | | |
+| `check` | a verdict on what is about to happen (`git check <hook>`, `agm guard check`, `agm route check <event>`) | read | | | |
 | `status` | how a running thing is now | read | | | |
 | `logs`, `ps` | a thing's output; its running instances | read (`logs -f`: write) | | | |
 | `search`, `count`, `wait` | records matching words; what waits, counted; block until it happens | read | | | |
 | `path` | its directory | read | | | |
 | `cd`, `shell`, `attach`, `edit` | the shell's cd; an interactive shell in it; a terminal on a session; its definition in $EDITOR | terminal | | | |
 
-A tool's own verbs (the domain's: dsm's `promote`, `verify`, `ask`, `answer`, `notice post|
-respond|finalize|withdraw`, `graph`; vrm's `cut`, `gate`, `freeze`, `record`; cxm's `gather`;
+A tool's own verbs (the domain's: dsm's `ask`, `notice post|respond|finalize|withdraw`; wim's
+`promote`, `verify`; `answer` is standard, dsm's and agm's; vrm's `cut`, `gate`, `freeze`, `record`; cxm's `gather`;
 cim's `discover`, `define`, `prepare`, `enroll`, `use`; agm's `merge`, `watch`; vsm's `stamp`;
 opm's `rotate`; pcm's and pmm's `reset`, `bind`/`unbind`, `resize`; ovm's `link`/`unlink`; ppm's
 `protect`/`unprotect`) are in the verbs file too, marked as one tool's, with their meaning.
@@ -117,14 +123,18 @@ to the glossaries goes through the domain-modeling skill.
 
 ### Nesting
 
-- A sub-resource is a noun owned by a parent, named after it (`dsm log`, `pmm snapshot`, `hrm
-  seat`, `agm work`'s repos); its methods take the parent's id first. RPC
-  `dsm.item.log.create`, ui `POST /items/<id>/log`, event `log.created` with the item as its
-  subject.
-- At most two nouns deep (`ppm file adopt`, `wsm repo push`, `pikvm msd connect`): a third is a
-  flag or a field.
-- `dsm log`, by the person's example: a create on the item's log, `dsm log create <id> <text>`
-  (RPC `dsm.item.log.create`); `anfs bug note` is the same, `anfs bug log create`.
+One noun deep (Q28): a resource inside another is a noun of its own, named for itself, never a
+sub-noun under its parent.
+- Its methods take the parent as the first argument or a flag: `wim log create <item> <text>`
+  (RPC `wim.log.create`, Q36), `pmm snapshot list <machine>`, `hrm seat create <space> <role>
+  <person>`, `agm worktree create <repo...> [--job <job>]` (Q24), `agm sandbox show [--job
+  <job>]` (Q31). Its event is its own noun's (`log.created`), the parent its subject.
+- The parent's flag defaults to the current directory's where there is one (a job's worktree).
+- A noun that reads badly bare at the tool's top level is named for what it is, not nested:
+  `anfs subscription` (a subscription is only ever to notifications, Q34), `agm coordinator`
+  (every space has one, Q32), `agm route` (Q25).
+- Exempt: the umbrella tools under anfs, counted as the tool (`anfs.ui.plugin.list`), and the
+  standard git family (`<tool>.git.history.list`, `dsm.git.branch.list`).
 
 ### One grammar across the four layers
 
@@ -136,8 +146,9 @@ both ways, so the SDK's names, the ui's routes and the bus's subjects are never 
 | --- | --- | --- | --- |
 | `ppm list` | `ppm.package.list` | GET `/<org>/packages` | |
 | `ppm install jq` | `ppm.package.install` | POST `/packages/jq/install` | `package.installed` (`anfs.machine.anfs.package.installed`) |
-| `dsm update anfs-x state=done` | `dsm.item.update` | PATCH `/items/anfs-x` | `item.updated` |
-| `dsm log create anfs-x "..."` | `dsm.item.log.create` | POST `/items/anfs-x/log` | `log.created` |
+| `wim update anfs-x state=done` | `wim.item.update` | PATCH `/items/anfs-x` | `item.updated` |
+| `wim log create anfs-x "..."` | `wim.log.create` | POST `/items/anfs-x/log` | `log.created` |
+| `agm worktree create sdk` | `agm.worktree.create` | POST `/worktrees` | `worktree.created` |
 | `pcm up postgres` | `pcm.container.up` | POST `/containers/postgres/up` | `container.started` (anfsd's follower) |
 | `wsm repo push acme` | `wsm.repo.push` | POST `/repos/acme/push` | `repo.pushed` |
 | `anfs bus up` | `anfs.bus.up` | | `bus.started` |
@@ -148,9 +159,11 @@ A tool that is a door's sub-tool is named with its door: `anfs ui`, never `anfs-
 ### What stays outside the grammar
 
 `help`, `completion`, the plumbing (`__schema`, `__argv`, `__grant`, undeclared `__<name>`, and a
-service's entry point: `bitwarden __agent`), `anfs rpc` (the API itself), `dsm index` (decided),
+service's entry point: `bitwarden __agent`), `anfs rpc` (the API itself: `rpc.` is kept for
+`rpc.discover` alone; the API's other methods are anfs's nouns, `anfs.version.show` and a
+detached call's `anfs.call.create|show`, Q29, Q30), `dsm index` (decided),
 the git group (anfs-0iq1y's, a group of every tool with records), `anfs shell init` and `env`
-(what a shell evals, the convention shells share: `agm work env`, `cim site env`), and a wrapper
+(what a shell evals, the convention shells share: `agm job env`, `cim site env`), and a wrapper
 named for the CLI it wraps, its words passed on (`anfs bus nats`, `tsm status`).
 
 ### How `anfs tool validate` holds it
@@ -158,7 +171,9 @@ named for the CLI it wraps, its words passed on (`anfs bus nats`, `tsm status`).
 anfs-g2buy renames `anfs tool check` to `anfs tool validate`; its new `grammar` row fails:
 
 - a command whose last word is no method or verb of the verbs file (a noun alone);
-- a verb before its noun, or a noun its package declares nowhere (Q8);
+- a verb before its noun (`validate <kind>` too: Q23 b), or a noun its package declares nowhere
+  (Q8);
+- a second noun (Q28), outside the umbrella tools and the git family;
 - `--alias` in a declaration (the short forms come from the verbs file);
 - `--grant` in a declaration (the verb gives it): a list, show, path, logs, status or validate
   declared a write cannot happen;
@@ -204,121 +219,177 @@ next: ppm remove jq
 - One library (log.sh's row, table.sh's columns) prints the rows, the footer, the summary, the
   next; the plan before every question; the exit codes below.
 
+## Landing order
+
+The review's (2026-12-27, [the review](anfs-gptfs-one-command-grammar-for-every-tool-rest.review.md),
+section 6). Each step is one job, merged with the SDK regenerated and the ui and fleet-ui vendored
+again. S under a day's agent run, M one job with callers in several repos, L several jobs.
+
+- [x] 1. The item's text against the decisions through Q36 (this section and the standard
+  above). Docs only. S.
+- [ ] 2. The grammar branches rebuilt on main: kernel 167f8da1 (fleet), d7fbec62 (`answer`
+  standard) and fd94a6ee's stm part; 2b425bed dropped (step 3 redoes it); sdk 8761c91's ui-kit
+  Stacks kind, the `stm` override dropped. S.
+- [ ] 3. agm's grammar job: `job create`; `agm worktree create|list|remove` (Q24); `agm sandbox
+  show|remove` (Q31); `agm coordinator claim|release|show` (Q32, with extensions bosun, claude,
+  herdr and the docs); `agm route list|check` (Q25's commands; `agm.dispatch.dispatch` goes).
+  New kinds: worktrees, coordinators. M.
+- [ ] 4. The routes' home (Q25 as Q33 b settles it): dispatch routes in `agm.routes`, notify
+  routes stay anfsd's (`anfsd.routes`, or `anfsd.notify`); runtime's space parsing, the agm and
+  anfsd block schemas, a `wsm migrate` step, this space's space.yml, dashboard-app.md. anfsd
+  rebuilt and restarted (the person's step). M.
+- [ ] 5. One-noun leftovers: `dsm question list|show` (`dsm.question.*`, Q28), `wim log create`
+  (`wim.log.create`, Q36), the dsm and wim ui plugins, then the testbed hand-back. S.
+- [ ] 6. The API's own: `anfs.version.show`, `anfs.call.create|show` (Q29, Q30; kernel
+  `distro/bin/anfs`; the SDK's client, fake and tests; the ui's About and Restart; the ui-kit;
+  runtime's tests), shipped with the SDK in one release. Restarting the ui is the person's step.
+  M.
+- [ ] 7. `anfs notification send|show` and `anfs subscription list|create|remove` (Q34, in place
+  of 2026-12-24's sub-nouns), the ui's notifications, anfsd's `anfs notify send` (runtime), the
+  routes' `notify:`. M.
+- [ ] 8. Q23 b's validate order across the 15 tools (`<tool> <kind> validate`, `config validate`,
+  `installation validate`), the git hook runner, `anfs validate`, the release gate, docs and
+  skills, and the SDK generator's `validate_`. Done last and alone: it touches every tool's help.
+  L.
+- [ ] 9. The remaining tools' jobs of "The renames" (extensions: pim, cim, ovm, vsm, opm and the
+  small ones), the events' renames, and core's last job (refuse `--alias`/`--grant read`,
+  `CLI_NOUN` default, the grammar row's event, `-n` fixture and one-noun checks). L.
+
 ## The renames
 
 One job a tool, each deleting the old names (no compatibility aliases), and each doing its tool's
 anfs-g2buy rows in the same job (marked g2buy; anfs-0iq1y's `vrm bump` too); `ls`, `rm`, `new`,
 `set`, `mv` and `cp` come from cli.sh, so a rename to `create` or `update` is typed as before.
 Core first, in one release, then the SDK and the ui, then the tools. 172 renames in 31 tools,
-19 of them anfs-g2buy's; 12 core changes; 10 event types.
+19 of them anfs-g2buy's; 12 core changes; 10 event types. What is left is in the steps (Landing
+order, above); a line marked done landed in its tool's job (the log).
+
+Superseded since, read with the decisions: every `validate <kind>`, `validate config` and
+`validate installed` below is `<kind> validate`, `config validate`, `installation validate`
+(Q23 b, step 8), the ones marked done included; dsm's item commands are wim's (anfs-rp3dk);
+nothing is two nouns deep (Q28).
 
 Core (kernel `distro/lib/anfs`, then `sdk`, `containers/ui`, `events`):
 
-- [ ] cli.sh: the short forms declared once (`list` `ls`, `remove` `rm`, `create` `new`, `update`
-  `set`, `move` `mv`, `copy` `cp`), shown in help and completion from the verb; `--alias`
-  refused in a declaration.
-- [ ] cli.sh: the verbs file (`lib/anfs/verbs`, one line each: name, method or action,
-  grant, `-n`, inverse, past tense, meaning, standard or one tool's); `cli_cmd` takes the grant
-  from its last word's verb, `--grant` refused (`--grant-write-if` stays: logs `-f`).
-- [ ] cli.sh: the first kind's noun implicit (the declaration is `cli_cmd "item list"`, typed
-  `dsm list`; `CLI_NOUN`, else the package's first `meta.kinds` noun); methods.sh names the
-  method in full (Q3).
-- [ ] cli.sh: an `--arg` spec checked (`[a-z][a-z0-9_-]*`, `[]`, `...`), refused otherwise; wsm
-  run's `[-- cmd...]` becomes `[cmd...]`.
-- [ ] cli.sh: the git group only in a tool whose package declares `meta.kinds`, and never in a
-  door's sub-tool (`anfs bus`, `anfs callback`, `anfs inbox`, `anfs tool`, `anfs ui`): 20 groups
-  go.
-- [ ] cli.sh: the config group `config list|show|update|remove` (typed `config ls`, `config set
-  NAME=VALUE` as today) (Q7).
-- [ ] log.sh, table.sh: the plan shape, one library for every action's plan and run (Q11-Q13).
-- [ ] tool.sh: `anfs tool validate`'s `grammar` row (with anfs-g2buy's rename).
-- [x] anfs: the doors' tool-name aliases go (`anfs ppm` ... `anfs wsm`); `anfs ui`'s sub-tool is
-  `anfs ui` (`CLI_TOOL`).
-- [ ] sdk: `bin/export-schema && bin/generate` after core, then after each tool's job.
-- [ ] ui: the row verbs and the PATCH fields follow (the kinds' `subjects:`, DsmUi's WRITES,
-  agm's state); dsm's answer `POST /items/<id>/questions/<q>` (a sub-resource's update).
-- [ ] events (REGISTRY.md and the emitters): `notice.final` → `notice.finalized`, `notify.test`
-  → `bus.tested`, `agent.message` → `message.sent`, `agent.delivered` → `message.delivered`,
-  `source.updated` → `source.pulled`, `guard.skipped` → `skip.created` (and `skip.removed`),
+- done: cli.sh: the short forms declared once (`list` `ls`, `remove` `rm`, `create` `new`,
+  `update` `set`, `move` `mv`, `copy` `cp`), shown in help and completion from the verb.
+  To do (step 9): `--alias` refused in a declaration.
+- done: cli.sh: the verbs file (`lib/anfs/verbs`, one line each: name, method or action, grant,
+  `-n`, inverse, past tense, meaning, standard or one tool's); `cli_cmd` takes the grant from its
+  last word's verb. To do (step 9): `--grant` refused (`--grant-write-if` stays: logs `-f`).
+- done: cli.sh: the first kind's noun implicit (`CLI_NOUN`: the declaration `cli_cmd "item list"`,
+  typed `wim list`); methods.sh names the method in full (Q3). To do (step 9): `CLI_NOUN` defaults
+  to the package's first `meta.kinds` noun.
+- done: cli.sh: an `--arg` spec checked (`[a-z][a-z0-9_-]*`, `[]`, `...`), refused otherwise.
+- done: cli.sh: the git group only in a tool whose package declares `meta.kinds`, never in a
+  door's sub-tool.
+- done: cli.sh: the config group `config list|show|update|remove` (typed `config ls`, `config set
+  NAME=VALUE`) (Q7).
+- done: log.sh, table.sh: the plan shape, one library for every action's plan and run (Q11-Q13).
+- done: tool.sh: `anfs tool validate`'s `grammar` row. To do (step 9): its event check, Q13's
+  fixture run of each `-n`, and Q28's one noun.
+- done: anfs: the doors' tool-name aliases go (`anfs ppm` ... `anfs wsm`); `anfs ui` (`CLI_TOOL`).
+- the API's own (Q29, Q30; step 6): `anfs.version` → `anfs.version.show`; `anfs.detach` →
+  `anfs.call.create`, `anfs.detached` → `anfs.call.show` (list and remove later); `rpc.` stays for
+  `rpc.discover` alone.
+- sdk: `bin/export-schema && bin/generate` after core, then after each tool's job.
+- ui: the row verbs and the PATCH fields follow (the kinds' `subjects:`, DsmUi's WRITES, agm's
+  state).
+- events (REGISTRY.md and the emitters): `notice.final` → `notice.finalized` (done, dsm's job),
+  `notify.test` → `bus.tested`, `agent.message` → `session.input` (decided 2026-12-24; never
+  `message.sent`, which is a note to a space's coordinator and, since pocket, notifies the
+  person's phone), `agent.delivered` → `message.delivered`, `source.updated` → `source.pulled`,
+  `guard.skipped` → `skip.created` (and `skip.removed`; done, agm's job),
   `organization.added|changed` and `source.added|changed` → `.created|.updated`; `report.*` per
   Q8.
 
 The tools, in the order their users meet them (kernel, then extensions):
 
-- [ ] anfs (13): `organization add` → `organization create`; `organization set` → `organization
-  update`; `source add` → `source create`; `source set` → `source update`; `source update` → `source
-  pull`; `catalog kinds` → `kind list`; `log` → `logs`; `bug status` → `bug show`; `bug note` → `bug
-  log create`; `bug diag` → `bug new -n`; `bug check` → `validate installed`, `validate config`
-  (g2buy); `event validate` → `validate events` (g2buy); the doors' tool-name aliases go (`anfs ppm`
-  ... `anfs wsm`: `anfs package` stays)
-- [x] anfs bus (3): `start` → `up`; `stop` → `down`; `test-notify` → `test`
-- [ ] anfs inbox (2): `redispatch` → `dispatch`; `summary` → `count`
-- [ ] anfs tool (1): `check` → `validate` (g2buy)
-- [x] anfs-ui (5): `anfs-ui` → `anfs ui` (its CLI_TOOL: methods `anfs.ui.*`); `start` → `up`; `stop`
-  → `down`; `plugins` → `plugin list`; `collections` → `collection list`
-- [x] ppm (5): `validate` → `validate package` (g2buy); `check` → `validate installed` (g2buy);
-  `deps` → `dependency list`; `file add` → `file adopt`; `file reset` → `file release`
-- [x] psm (5): `install`'s alias `add` goes; `list`'s alias `status` goes; `sync` → `apply`;
-  `update` → `upgrade`; `section` → `section show`
-- [x] pcm (4): `down`'s alias `stop` goes; `outdated` → `upgrade -n`; `machine supported` → `machine
-  show`; `validate` → `validate container` (g2buy)
-- [x] pmm (5): `down`'s alias `stop` goes; `shell`'s alias `ssh` goes; `provision` → `apply`;
-  `validate` → `validate machine` (g2buy); `image validate` → `validate image` (g2buy)
-- [x] wsm (11): `new` → `create`; `add` → `file adopt`; `run` → `exec`; `sections` → `section list`;
-  `section` → `section show`; `id` → `show` (its id), `id create` (`--new`); `repo id` → `repo
-  show`; `mcp sync` → `mcp apply`; `lease holder` → `lease show`; `wait` → `event wait`; `validate`
-  → `validate space` (g2buy)
-- [x] dsm (18): `new item` → `create` (typed `dsm new`); `new doc` → `doc create` (typed `dsm doc
-  new`); `doc` → `doc list`; `decision` → `decision list`; `feature` → `feature list`; `next` →
-  `list --unblocked`; `counts` → `count`; `log` → `log create`; `state` → `update <id>
-  state=<state>` (Q6); `set` → `update <id> <field>=<value>` (Q6); `question` → `question list`,
-  `question show` (alias `qa` goes); `notice final` → `notice finalize`; `unit sync` → `unit
-  render`; `format github` → `format render github`; `store spaces` → `store list` (a SPACE column);
-  `section` → `section show`; `lint` → `validate` (g2buy); `graph` → `graph show`
-- [ ] agm (20): `send` → `message send`; `sync` → `apply`; `check` → `validate installed` (g2buy);
-  `session stop` → `session remove`; `session read` → `session logs`; `skip new` → `skip create`;
-  `skip end` → `skip remove`; `section` → `section show`; `run stop` → `run cancel`; `unhandled` →
-  `run list --status=rejected`; `rules` → `rule list`; `redispatch` → `event dispatch`; `match` →
-  `event dispatch -n`; `pause` → `dispatch pause`; `resume` → `dispatch resume`; `paused` →
-  `dispatch status`; `work new` → `work create`; `work add` → `work create <job> <repo>`; `work run`
-  → `work exec`; `interaction new` → `interaction create`
-- [x] cxm (4): `new` → `create`; `summary set` → `summary update`; `history` → `record list`;
-  `validate` → `validate context` (g2buy)
-- [x] hrm (7): `add` → `create`; `seats` → `seat list`; `seat` → `seat create`; `unseat` → `seat
+- anfs (13), done but the events: `organization add` → `organization create`; `organization set`
+  → `organization update`; `source add` → `source create`; `source set` → `source update`; `source
+  update` → `source pull`; `catalog kinds` → `kind list`; `log` → `logs`; `anfs bug` and `event
+  validate` gone before their renames; the doors' tool-name aliases go (`anfs package` stays).
+  To do: `notify send|show` → `notification send|show` (channels folded into show), `notify
+  subscription list|create|remove` → `subscription list|create|remove` (Q34, step 7); anfsd's
+  `anfs notify send` follows (runtime).
+- anfs bus (3), done: `start` → `up`; `stop` → `down`; `test-notify` → `test`
+- anfs inbox (2): gone before its renames
+- anfs tool (1), done: `check` → `validate` (g2buy)
+- anfs ui (5), done: `anfs-ui` → `anfs ui` (its CLI_TOOL: methods `anfs.ui.*`); `start` → `up`;
+  `stop` → `down`; `plugins` → `plugin list`; `collections` → `collection list`
+- ppm (5), done: `validate` → `validate package` (g2buy; Q23 b: `package validate`); `check` →
+  `validate installed` (g2buy; Q23 b: `installation validate`); `deps` → `dependency list`; `file
+  add` → `file adopt`; `file reset` → `file release`
+- psm (5), done: `install`'s alias `add` goes; `list`'s alias `status` goes; `sync` → `apply`;
+  `update` → `upgrade`; `section` → `section show`; `agent list|remove` → `harness list|remove`
+- pcm (4), done: `down`'s alias `stop` goes; `outdated` → `upgrade -n`; `machine supported` →
+  `machine show`; `validate` → `validate container` (g2buy; Q23 b: `container validate`)
+- pmm (5), done: `down`'s alias `stop` goes; `shell`'s alias `ssh` goes; `provision` → `apply`;
+  `validate` → `validate machine`, `image validate` → `validate image` (g2buy; Q23 b: `machine
+  validate`, `image validate` again)
+- wsm (11), done: `new` → `create`; `add` → `file adopt`; `run` → `exec`; `sections` → `section
+  list`; `section` → `section show`; `id` → `show` (its id), `id create` (`--new`); `repo id` →
+  `repo show`; `mcp sync` → `mcp apply`; `lease holder`, `wait` are agm's; `validate` → `validate
+  space` (g2buy; Q23 b: `space validate`)
+- dsm (18), done, the item's commands since moved to wim (anfs-rp3dk): `new item` → `create`
+  (`wim create`, typed `wim new`); `new doc` → `doc create` (typed `dsm doc new`); `doc` → `doc
+  list`; `decision` → `decision list`; `feature` → `feature list` (wim's); `next` → `list
+  --unblocked` (wim's); `counts` → `count`; `log` → `log create` (wim's: `wim log create <item>`,
+  `wim.log.create`, Q36, step 5); `state`, `set` → `update <id> <field>=<value>` (Q6; wim's for
+  items); `question` → `question list`, `question show` (alias `qa` goes; `dsm.question.list|show`
+  by Q28, step 5; ask, answer and wait stay as they are, anfs-31njv); `notice final` → `notice
+  finalize`; `unit sync` → `unit render` (wim's); `store spaces` → `store list`; `section` →
+  `section show`; `lint` → `validate` (g2buy); `graph` → `graph show` (wim's)
+- agm (20), part A and B done: `send` → `message send`; `sync` → `apply`; `check` → `validate
+  installed` (g2buy; Q23 b: `installation validate`); `session take|new|stop|read` →
+  `session claim|create|remove|logs`; `skip new|end` → `skip create|remove`; `section` → `section
+  show`; `run` folded into session (`redispatch` → `session create --event <id>`); `unhandled` →
+  `message list --kind=unhandled`; `pause|resume|paused` → `dispatch pause|resume|show`; `work` →
+  `job`; `interaction new` → `interaction create`. To do (step 3): `job new` → `job create`
+  (typed `new`); `job add` → `worktree create|list|remove <repo...> [--job <job>]` (Q24); `job
+  sandbox show|remove` → `sandbox show|remove [--job <job>]` (Q31); `session claim|release`,
+  `session show <space>` → `coordinator claim|release|show` (Q32; `session show <id>` stays);
+  `dispatch route list` → `route list`, `dispatch -n <event>` (`agm.dispatch.dispatch`) → `route
+  check <event...>`, a read (Q25). Step 4: the dispatch routes' home `agm.routes` (Q25, Q33 b).
+- cxm (4), done: `new` → `create`; `summary set` → `summary update`; `history` → `record list`;
+  `validate` → `validate context` (g2buy; Q23 b: `context validate`)
+- hrm (7), done: `add` → `create`; `seats` → `seat list`; `seat` → `seat create`; `unseat` → `seat
   remove`; `whoami` → `show` (no person: you); `resolve` → `show --identity`; `lint` → `validate`
   (g2buy)
-- [x] dvm (1): `lint` → `validate` (g2buy)
-- [x] rsm (5): `space` → `entry list`; `facts` → `fact list`; `activity` → `activity show`;
-  `history` → `output list`; `check` → `validate output` (g2buy)
-- [x] vrm (3): `head` → `part update <release> <part> head=<commit>`; `perf` → `perf list`; `bump`
-  goes (anfs-0iq1y)
-- [x] iso (4): `pull`'s alias `get` goes; `catalog add` → `catalog create`; `catalog update` →
+- dvm (1), done: `lint` → `validate` (g2buy)
+- rsm (5), done: `space` → `entry list`; `facts` → `fact list`; `activity` → `activity show`;
+  `history` → `output list`; `check` → `validate output` (g2buy; Q23 b: `output validate`)
+- vrm (3), done: `head` → `part update <release> <part> head=<commit>`; `perf` → `perf list`;
+  `bump` goes (anfs-0iq1y)
+- iso (4), done: `pull`'s alias `get` goes; `catalog add` → `catalog create`; `catalog update` →
   `catalog pull`; `src list|path|cd` → `source list|path|cd`
-- [x] tsm (4): `set` → `apply`; `show` → `render`; `info` → `show`; `prereqs` → `validate installed
-  (rows), a help topic`
-- [ ] pim (3): `blueprint check` → `validate blueprint` (g2buy); `plan` → `deployment apply -n`;
-  `apply` → `deployment apply`
-- [ ] cim (12): `plan`, `<layer> plan` → `apply -n`, `<layer> apply -n`; `verify`, `<layer> verify`,
-  `media verify` → `test`, `<layer> test`, `media test` (g2buy); `kinds` → `kind list`; `host log` →
-  `host logs`; `host ssh` → `host shell`; `host update` → `host upgrade`; `media add` → `media
+- tsm (4), done: `set` → `apply`; `show` → `render`; `info` → `show`; `prereqs` → `validate
+  installed` (rows; Q23 b: `installation validate`), a help topic
+- stm, fleet (the sweep's): stm's `CLI_NOUN=stack`; fleet's grants and alias from the verbs
+  (step 2)
+- pim (3): `blueprint check` → `blueprint validate` (g2buy, Q23 b); `plan` → `deployment apply
+  -n`; `apply` → `deployment apply`
+- cim (12): `plan`, `<layer> plan` → `apply -n`, `<layer> apply -n`; `verify`, `<layer> verify`,
+  `media verify` → `test`, `<layer> test`, `media test` (g2buy); `kinds` → `kind list`; `host log`
+  → `host logs`; `host ssh` → `host shell`; `host update` → `host upgrade`; `media add` → `media
   create`; `media rm` → `media remove`; `media attach` → `media connect`; `media detach` → `media
   disconnect`; `site key` → `site key show`; `site agent` → `site env`
-- [ ] ovm (8): `new` → `create`; `sync` → `apply`; `update` → `upgrade`; `docs` → `doc list`;
+- ovm (8): `new` → `create`; `sync` → `apply`; `update` → `upgrade`; `docs` → `doc list`;
   `tasks` → `task list`; `show <doc>` → `doc show`; `space add` → `space create`; `validate` →
-  `validate vault` (g2buy)
-- [ ] vsm (8): `init` → `setup`; `vault add` → `vault create`; `vault create` → `vault apply`;
+  `vault validate` (g2buy, Q23 b)
+- vsm (8): `init` → `setup`; `vault add` → `vault create`; `vault create` → `vault apply`;
   `vault record` → `vault import`; `item add` → `item create`; `item move`'s `mv` from cli.sh;
   `secret add` → `secret create`; `status` → `validate` and `status` (g2buy)
-- [ ] opm (2): `remove`'s alias `destroy` goes; `link` → `init`
-- [ ] bitwarden (3): `apikey set` → `apikey update`; `apikey rm` → `apikey remove`; `agent` →
+- opm (2): `remove`'s alias `destroy` goes; `link` → `init`
+- bitwarden (3): `apikey set` → `apikey update`; `apikey rm` → `apikey remove`; `agent` →
   `__agent`
-- [ ] remotefs (3): `add` → `create`; `mount` → `up`; `umount` → `down`
-- [ ] gem-local (1): `source add` → `source create`
-- [ ] git-account (1): `add` → `create`
-- [ ] ssh-key (2): `add` → `create`; `public` → `show`
-- [ ] ventoy (3): `copy`'s `cp` from cli.sh; `disk prepare` → `disk install`; `plugin sync` →
+- remotefs (3): `add` → `create`; `mount` → `up`; `umount` → `down`
+- gem-local (1): `source add` → `source create`
+- git-account (1): `add` → `create`
+- ssh-key (2): `add` → `create`; `public` → `show`
+- ventoy (3): `copy`'s `cp` from cli.sh; `disk prepare` → `disk install`; `plugin sync` →
   `plugin apply`
-- [ ] pikvm (6): `update` → `upgrade`; `run` → `exec`; `rw` → `unlock`; `ro` → `lock`; `copy-id` →
+- pikvm (6): `update` → `upgrade`; `run` → `exec`; `rw` → `unlock`; `ro` → `lock`; `copy-id` →
   `key create`; `msd with` → `msd exec`
 
 Asked (answered below): the questions below, each worded so "yes" takes the recommendation.
@@ -422,7 +493,7 @@ same-merge rule). Every job does, besides its renames listed under "The renames"
 - moves its actions to the plan shape (`anfs_change` and friends; its `anfs_item` lines and
   hand-built JSON go), its questions to `anfs_confirm` after the plan, its exit codes to Q16's;
 - renames the event types it emits (the core list above: `notice.final` → `notice.finalized`
-  in dsm, `agent.message` → `message.sent` in agm, ...);
+  in dsm, `agent.message` → `session.input` in agm, never `message.sent`, ...);
 - ends with `anfs tool validate`'s `grammar` row ok.
 
 The jobs, with what each adds to its renames:
@@ -433,9 +504,12 @@ The jobs, with what each adds to its renames:
 - ppm, psm, pcm, pmm, wsm, dsm, cxm, hrm, dvm, rsm, vrm, iso, tsm: as listed (dsm and wsm: a
   partitia hand-back each, its calls renamed).
 - agm: as listed, and `session take` → `session claim` (claim/release in the verbs file); (A)
-  space.yml's dispatch `rules:` → `anfsd.routes`, `agm rules` → `agm dispatch route list`; (B)
-  `agm dispatch pause|resume|show`, `match` → `agm dispatch -n <event>`, `redispatch` → `agm
-  session create --event <id>`, unhandled work a message kind, `agm session send`.
+  space.yml's dispatch `rules:` → `anfsd.routes` (built), now the dispatch routes in agm's block,
+  `agm.routes`, and the notify routes anfsd's (Q25, Q33 b: step 4); `agm rules` → `agm route
+  list` (Q25; was `agm dispatch route list`); (B) `agm dispatch pause|resume|show`, `match` →
+  `agm route check <event...>`, a read (Q25; was `agm dispatch -n <event>`), `redispatch` → `agm
+  session create --event <id>`, unhandled work a message kind, `agm session send`; `agm job
+  create`, `agm worktree`, `agm sandbox`, `agm coordinator` (Q24, Q31, Q32: step 3).
 - extensions: pim, cim, ovm, vsm, opm, bitwarden, remotefs, gem-local, git-account, ssh-key,
   ventoy, pikvm: as listed.
 - other organisations' sources (cnfs/anfs, lgat, rws, roteoh, rjayroach): their own jobs, by
@@ -454,18 +528,18 @@ grammar or a decision settles it; built on the `grammar` branches, or the plan's
 
 | What | Tool | Proposed | Kind |
 | --- | --- | --- | --- |
-| `job new` (`agm.job.new`): `new` only create's short form | agm | `job create`, typed `new` (`agm.job.create`) | plain, built |
-| `job list`, `job remove` declare `--alias ls`, `rm`; `job list\|show\|path` `--grant read` | agm | dropped: the verbs give them | plain, built |
-| `job add` ends in no verb | agm | `job repo create <job> <repo...>` | choice (Q24) |
-| `dispatch dispatch -n` (`agm.dispatch.dispatch`): the noun and the verb one word | agm | `dispatch route check <event...>` | choice (Q25) |
-| no `CLI_NOUN`; `list`, `remove` `--alias`; `list\|show\|path` `--grant read` | stm | `CLI_NOUN=stack` (`stm.stack.list\|show\|install\|remove\|path`), typed as before | plain, built |
-| `node list` `--alias ls`; `show`, `path`, `node list\|show` `--grant read` | fleet | dropped | plain, built |
-| no `CLI_NOUN`: `join`, `leave`, `show`, `path` name the fleet, not a node | fleet | stays the tool's own (`fleet.join`) | choice (Q27) |
-| `answer`, scope `own`, used by dsm (`record answer`) and agm (`message answer`) | verbs | `standard` (the file's rule: a second tool wants it) | plain, built |
-| `notify send\|show\|subscription ...`: no kind names `notify` | anfs | `notification ...` (decided 2026-12-24) | plain, not built: anfsd runs `anfs notify send` (runtime, in another agent's work) |
-| `<tool> validate <kind>\|config\|installed` (39 methods: `pmm.validate.image`, `*.validate.config` ×15, `*.validate.installed` ×6, ...): the verb before its noun | 15 tools | `<tool> <kind> validate`, `config validate`, `installation validate` | choice (Q23) |
-| `anfs.version`, `anfs.detach`, `anfs.detached`: the API's own, no command; `detach` and `version` no verbs | anfs rpc | `rpc.version`, `rpc.detach`, `rpc.detached` | choice (Q26) |
-| `<tool> <verb>` with no noun where the tool has an implicit one: `dsm.search\|count\|migrate`, `wim.count`, `wsm.migrate`, `psm.cd`, `pcm.init`, `pmm.init`, `agm.apply`, `anfs.setup\|logs\|upgrade` | 9 tools | stay the tool's own | choice (Q27) |
+| `job new` (`agm.job.new`): `new` only create's short form | agm | `job create`, typed `new` (`agm.job.create`) | plain, step 3 (built on the old branch, dropped) |
+| `job list`, `job remove` declare `--alias ls`, `rm`; `job list\|show\|path` `--grant read` | agm | dropped: the verbs give them | plain, step 3 |
+| `job add` ends in no verb | agm | `worktree create\|list\|remove <repo...> [--job <job>]` (`agm.worktree.*`) | decided (Q24), step 3 |
+| `dispatch dispatch -n` (`agm.dispatch.dispatch`): the noun and the verb one word | agm | `route check <event...>`, a read, beside `route list` (`agm.route.*`) | decided (Q25), step 3 |
+| no `CLI_NOUN`; `list`, `remove` `--alias`; `list\|show\|path` `--grant read` | stm | `CLI_NOUN=stack` (`stm.stack.list\|show\|install\|remove\|path`), typed as before | plain, step 2 |
+| `node list` `--alias ls`; `show`, `path`, `node list\|show` `--grant read` | fleet | dropped | plain, step 2 |
+| no `CLI_NOUN`: `join`, `leave`, `show`, `path` name the fleet, not a node | fleet | stays the tool's own (`fleet.join`) | decided (Q27) |
+| `answer`, scope `own`, used by dsm (`record answer`) and agm (`message answer`) | verbs | `standard` (the file's rule: a second tool wants it) | plain, step 2 |
+| `notify send\|show\|subscription ...`: no kind names `notify` | anfs | `notification send\|show`, `subscription list\|create\|remove` (2026-12-24, Q34) | decided, step 7: anfsd runs `anfs notify send` (runtime) |
+| `<tool> validate <kind>\|config\|installed` (39 methods: `pmm.validate.image`, `*.validate.config` ×15, `*.validate.installed` ×6, ...): the verb before its noun | 15 tools | `<tool> <kind> validate`, `config validate`, `installation validate` | decided (Q23 b), step 8 |
+| `anfs.version`, `anfs.detach`, `anfs.detached`: the API's own, no command; `detach` and `version` no verbs | anfs rpc | `anfs.version.show`, `anfs.call.create\|show` | decided (Q29, Q30), step 6 |
+| `<tool> <verb>` with no noun where the tool has an implicit one: `dsm.search\|count\|migrate`, `wim.count`, `wsm.migrate`, `psm.cd`, `pcm.init`, `pmm.init`, `agm.apply`, `anfs.setup\|logs\|upgrade` | 9 tools | stay the tool's own | decided (Q27) |
 | `add`, `public`; `list --alias ls` | ssh-key | `create`, `show` (the plan's) | plain, the plan's job |
 | `add`; `list`, `remove` `--alias` | git-account | `create` | plain, the plan's job |
 | `source add`; `source` no kind; `--alias`; `source remove` `--changes` without `-n` | gem-local | `source create`; a state kind; `-n` | plain, the plan's job |
@@ -479,12 +553,12 @@ grammar or a decision settles it; built on the `grammar` branches, or the plan's
 | `plan`; `deployment` no kind; `--alias`; `--grant read` ×8; no `CLI_NOUN` | pim | `deployment apply -n` (the plan's); `CLI_NOUN=blueprint` | plain, the plan's job |
 | `plan`, `kinds`, `site key\|agent`, `host log`, `host\|cluster\|network\|service plan`, `media add\|detach`; `site new`, `media rm`; seven nouns no kind; six `--alias`; 15 `--changes` without `-n` | cim | the plan's (`apply -n`, `kind list`, `site key show`, `site env`, `host logs`, `<layer> apply -n`, `media create\|disconnect\|remove`) | plain, the plan's job |
 | `*.git.status\|check\|diff\|history.list\|show` in every tool with records | 20 tools | the git group (anfs-0iq1y): outside the grammar; one copy each is a duplication question, not a grammar one | note |
-| `dsm.notice.post\|respond\|finalize\|withdraw`, `wim.item.promote\|verify`, `agm.session.claim\|attach\|watch\|wait`, `ppm.file.protect\|unprotect\|adopt\|claim\|release`, `pcm.container.bind\|unbind`, `pmm.image.export\|import`, `cxm.context.gather`, `dsm.search`, `fleet.join\|leave`, `anfs.setup`, `wsm.migrate`, `dsm.migrate` | | every verb is in the verbs file (standard: claim, attach, wait, adopt, release, bind, unbind, export, import, search, join, leave, setup, migrate; own: post, respond, finalize, withdraw, promote, verify, watch, protect, unprotect, gather); `dsm index` is outside (decided); `anfs.detach` is Q26 | note |
+| `dsm.notice.post\|respond\|finalize\|withdraw`, `wim.item.promote\|verify`, `agm.session.claim\|attach\|watch\|wait`, `ppm.file.protect\|unprotect\|adopt\|claim\|release`, `pcm.container.bind\|unbind`, `pmm.image.export\|import`, `cxm.context.gather`, `dsm.search`, `fleet.join\|leave`, `anfs.setup`, `wsm.migrate`, `dsm.migrate` | | every verb is in the verbs file (standard: claim, attach, wait, adopt, release, bind, unbind, export, import, search, join, leave, setup, migrate; own: post, respond, finalize, withdraw, promote, verify, watch, protect, unprotect, gather); `dsm index` is outside (decided); `anfs.detach` is `anfs.call.create` (Q30) | note |
 | `rpc.discover` | anfs rpc | OpenRPC's own name | note |
 | anfs-bus: `__grammar` exit 69 (no anfsd in a temp HOME) | anfs bus | its job was done (start, stop, test-notify); unread here | note |
 | cnfs (`bootstrap`, `smoke`, `db schema` ... 11 without a verb), pjm (exit 69); firstmate, rpi-imager (not on cli.sh), bosun (a script) | other sources | their own jobs, by their spaces (the plan) | note |
 
-**Needs the person:** Q23 to Q27, below.
+Asked (answered below): Q23 to Q27.
 
 Asked: the questions below, each worded so "yes" takes the recommendation.
 
@@ -539,6 +613,10 @@ Built (claude-code, 2026-12-27), not landed, on branches `grammar` (`~/.local/sh
   then kernel's ui and fleet-ui vendored again. Restart the ui after the merge (its vendored SDK).
 
 ## Log
+
+### 2026-12-27
+
+- step 1: the standard (shape, Nesting, the four layers), the validate rows, the dsm rows now wim's, the core events (agent.message → session.input, never message.sent), the renames and the jobs rewritten to the decisions through Q36; the landing order (steps 1-9) the task list. Logged by hand: `wim log create` fails on this item (dsm record update's `printf | yq --front-matter=extract` takes SIGPIPE on a text over the pipe's buffer, 97 KB here)
 
 ### 2026-12-26
 
