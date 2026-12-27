@@ -373,6 +373,13 @@ Asked:
     an alias released) keys off the category; the store names, orders and adds its own states and
     their allowed transitions. Rec: yes.
 
+**For the items round** (the person, 2026-12-27): a tag the person uses for a body of work
+(`fleet`: every item about a machine's state, keys, the tailnet) and an epic (fleet's three use
+cases: personal, package manager only; a single user on anfs; a fleet on anfs) should be things
+the store supports deterministically: a tag vocabulary the store declares (its valid values in the
+sub-store's `store.yml`, so validate catches a misspelt tag), and an epic, either a kind the
+store adds (Q29's store-defined values) or a parent of items; settled with the items sub-store.
+
 **Needs the person:**
 
 1. The organising rule: a section per kind of document, named by its noun, written by one tool, under that
