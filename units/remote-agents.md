@@ -102,6 +102,7 @@ To write after tsm/01. Likely:
 - [anfs-niugp](../items/anfs-niugp-the-runtime-readme-s-words-host-and-leaf.md) task, draft: The runtime README's words: host and leaf for device, organisation for layer, logs for emits
 - [anfs-s8jzv](../items/anfs-s8jzv-rename-anfs-bus-layers-and-the-bus-s.md) task, draft: Rename ANFS_BUS_LAYERS and the bus's other "layer" words in code and the event spec to organisation
 - [anfs-ytxbm](../items/anfs-ytxbm-a-hub-at-default-limits-takes-one-device.md) bug, draft: A hub at default limits takes one device: each staging stream reserves 1 GiB of JetStream's 2 GiB
+- [anfs-nxnc8](../items/anfs-nxnc8-agents-and-ssh-across-a-fleet-no-hang.md) plan, draft: Agents and SSH across a fleet: no hang, ask the other host, narrow keys, every remote call seen
 - [anfs-koe9](../items/anfs-koe9-herdr-laptop.md) plan, done: herdr on the laptop, with the three harnesses
 - [anfs-9i7j](../items/anfs-9i7j-chorus-notify-other-hosts-approval.md) idea, done: chorus-notify: other hosts' approval.requested and run.resolved, without doubling
 - [anfs-l00k](../items/anfs-l00k-one-bus.md) plan, done: One bus across two Macs
