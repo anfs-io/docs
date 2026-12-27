@@ -19,7 +19,10 @@ rounds:
       - id: Q2
         prompt: 'Option 2: a script started by an anfs tool inherits the floor and needs no guard (resource hooks are plain bash 5); one started by anything else (a harness, git, launchd, a person) sources bash.sh first; agm''s Claude Code hook loses its 3.2 exception. Rec: yes.'
         type: bool
-        state: open
+        state: answered
+        answered_by: claude-code
+        answered_at: "2026-12-28T07:04:22+08:00"
+        value: true
       - id: Q3
         prompt: 'Option 3: one shared check in lib/anfs/validate.sh, run by anfs tool validate, ppm validate package and pcm validate container: #!/bin/bash in a host script fails (image guest steps allowed); a 3.2 claim outside the named bootstrap set fails. Rec: yes.'
         type: bool
