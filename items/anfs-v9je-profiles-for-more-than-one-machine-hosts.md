@@ -5,7 +5,7 @@ title: "Profiles for more than one machine (hosts, roles, software)"
 kind: task
 state: draft
 unit: profiles
-tags: [now-units]
+tags: [now-units, fleet]
 alias: [redbird]
 created: 2026-10-14
 ---
