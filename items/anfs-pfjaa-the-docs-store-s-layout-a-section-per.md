@@ -525,6 +525,14 @@ person's (`~/.config/anfs/tools/<tool>`, every space) or a space's block (it and
 the glossary's definition widened, its page saying which wins (the order checked across the tools
 first); policy stays the word for a value only tightened.
 
+The person on Q39 (2026-12-27): kind and state are scoped as "document store" is, and the fields
+stay naked as they are. Q39 replaced by: the glossaries hold only scoped terms: **resource kind**,
+**state kind**, **record kind** (the kinds register's three classes; the register stays "the kinds
+register"), **item kind** (plan, bug, idea, task); **workflow state** (a document's place in its
+workflow, with Q36) and **XDG state** (a machine's working data; the developers' "state" its old
+name); the front matter's `kind:` and `state:`, the register's `class:` values and the commands keep
+their names. Rec: yes.
+
 ## Validation and linting (the person's direction, 2026-12-27)
 
 Every layer of Q32 is checked, and each store's round is done only when its checks are built and
