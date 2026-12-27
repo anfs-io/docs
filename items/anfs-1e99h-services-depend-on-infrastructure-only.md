@@ -39,7 +39,53 @@ Asked (answered below):
 
 **Decided:** (the person, 2026-12-25) Q4: yes, built after the REST grammar (anfs-gptfs) is decided (its names only; not its implementation); anfsd's Go commands (anfs-72pd1's later step) are not needed. All four answered.
 
-## Log
+## The review of 2026-12-27, against what was decided since
+
+The review (attached, docs 1f5d342): Q1-Q4 hold and are built (the KV bucket per owner, the pause
+in KV failing closed, with its test); spec bullets 1 and 2 were done another way (roles retired,
+kernel 2515632b; the pause a key agm writes, 50dd81b6). Not built: anfsd's reads through its
+library (agm sources it, on every prompt), anfsd's calls to wsm (`ls`, `policy ls`) and agm (`job
+path`, `session watch`), and `depends: [nats, agm, linger]`. The coordinator's additions: Q5 and Q6
+are one rule (a block is read only by its package, so another learns it from the owner's bucket);
+the bus has two kinds of value (state whose only home is KV, and projections of files); and the
+fleet (tomorrow's epic) puts several hosts on one bus.
+
+Asked (5-11 from the review, 12-14 the coordinator's; each worded so yes takes the Rec):
+
+5. Dispatch routes (cowbell Q33, `agm.routes`) and the coordinator reach anfsd from agm's KV
+   bucket: agm reads its own block and publishes each space's into its bucket when it changes;
+   anfsd watches it as it watches the pause; `agm route check` keeps anfsd's one matcher. Built in
+   one job with cowbell's step 4 (the routes' move), so anfsd never reads agm's block. Rec: yes.
+6. The spaces, anfsd's own block (notify routes, approvals) and the merged policies reach anfsd from
+   wsm's bucket, so anfsd stops calling `wsm ls` and `wsm policy ls`. With Q5 the rule: a block is
+   read only by its package; any other learns it from its owner's bucket. Rec: yes.
+7. anfsd's reads (approvals, unhandled work, runs, the summary, redispatch): a) state in anfsd's
+   bucket, read with anfsd down, redispatch a key, the library and agm's 18 stubs gone; b) NATS
+   request/reply, failing while anfsd is down; c) its RPC socket. Rec: a (Q2's rule: current
+   state in KV, events on the stream); the prompt hook's KV read is measured first.
+8. `agm session watch` is agm's own user service, not anfsd's child. Rec: yes.
+9. An ask's `message.sent` carries its job's directory and repos, so anfsd stops calling `agm job
+   path`. Rec: yes.
+10. Pocket's two routes tell the person twice of every ask (`message.sent` kind approval, then
+    `approval.requested`): the `message.sent` route narrows to kinds note and report. A live fix
+    of anfs/anfs's space.yml, then `anfs bus reload` (the person's). Rec: yes.
+11. In a job's sandbox the acts that are events (`agm message answer`, `send --ask`) and agm's KV
+    writes (`agm dispatch pause`) refuse in one line, as the host's services do (anfs-xdfw1),
+    instead of being lost in the sandbox's spool. Rec: yes.
+12. (the open ask) The bus stays optional for agm and wsm: each publishes to its bucket only when
+    anfs/nats is installed, and needs it only for what talks to anfsd (exit 69 otherwise), the base
+    keeping no bus (2026-12-15). Rec: yes.
+13. Two kinds of value on the bus, named: **state** whose only home is KV (the pause, the breaker,
+    anfsd's reads of Q7) and **projections** of a file that stays the truth (routes, spaces,
+    policies, handlers: space.yml and package.yml in git). A projection is republished in full by
+    its owner on a change, when the bus is installed or anfsd starts (a ppm callback, as the
+    handlers' is), and on request; anfsd with a projection missing dispatches nothing for it
+    (failing closed, as the pause); validate compares each projection with its file. Rec: yes.
+14. The fleet puts several hosts on one bus: a key whose value is one host's (the pause, a run, a
+    session watch) carries the host (`dispatch.pause.<host>`), a fleet-wide one does not; which is
+    which decided in the fleet epic, haven's keys built host-ready now. Rec: yes.
+
+
 
 ### 2026-12-24
 
@@ -68,4 +114,4 @@ The REST grammar was decided 2026-12-25 (its names are all this item needs, Q4),
 
 The person (2026-12-25): `anfsd inbox` (agm message answer and send --ask's transport today) is removed by this work, not kept: the bus delivers answers, then the command and answer.json go (anfs-5biq8).
 
-**Needs the person:** agm and the bus. The item says agm depends on nats; the person said the base has no bus (2026-12-15), and agm is in the base. As built, agm uses anfs/nats's `kv.sh` when it is installed and says so (exit 69, "the bus (anfs/nats) is not installed here") for `pause`, `resume` and `paused` without it; `agm message answer` and `send --ask` need only the event log; agm's package.yml does not depend on anfs/nats. Recommendation: keep it so (the bus optional for agm, needed only by what talks to anfsd).
+**Needs the person** (Q12 below, numbered 2026-12-27): agm and the bus. The item says agm depends on nats; the person said the base has no bus (2026-12-15), and agm is in the base. As built, agm uses anfs/nats's `kv.sh` when it is installed and says so (exit 69, "the bus (anfs/nats) is not installed here") for `pause`, `resume` and `paused` without it; `agm message answer` and `send --ask` need only the event log; agm's package.yml does not depend on anfs/nats. Recommendation: keep it so (the bus optional for agm, needed only by what talks to anfsd).
