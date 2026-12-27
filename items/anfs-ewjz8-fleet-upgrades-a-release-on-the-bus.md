@@ -9,6 +9,7 @@ after: [anfs-c1d9b]
 created: 2026-12-23
 generated: {by: claude-code, at: "2026-12-23T22:50:32+08:00"}
 needs: person
+tags: [fleet]
 alias: [hilltop]
 ---
 
