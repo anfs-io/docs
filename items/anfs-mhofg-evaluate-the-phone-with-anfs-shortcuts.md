@@ -135,8 +135,30 @@ PWA? The coordinator's answer:
 - Open: whether a shortcut can be compiled from text (the file format is Apple's, undocumented) or
   is authored once by hand in Shortcuts and exported into the repo; the spike decides.
 
-Asked:
+Asked (answered below):
 
 7. Q3's plan includes the install flow: an `anfs phone` command that pairs a phone and serves
    signed Shortcuts, then the ui's Phone page (Add buttons, pairing first, the manual steps for
    automations, the Action button and Back Tap), the shortcuts versioned with anfs. Rec: yes.
+
+**Decided:** (the person, 2026-12-27) Q7 yes.
+
+## What the Shortcuts could do, harness-neutral (2026-12-27)
+
+The person: when they work through the Claude app the flow is good, but a user whose harness is not
+Claude has no Claude endpoint on the phone; harness apps (Codex, Gemini) will have their own, so
+the angle is anfs's own facilities, usable from the phone whatever the harness. The coordinator's
+view: anfs's channel is already harness-neutral (asks recorded on items, answers by alias, agm
+messages, approvals, the docs store, events), so the phone talks to anfs, and any harness's
+coordinator reads the answer when it wakes; a harness's own app is an extra, never the path.
+Shortcuts by what the person does: glance (what's open, by voice; status; a morning brief), answer
+(an ask by voice, "venture Q29 yes"; an approval from its push), capture (share sheet, a dictated
+idea, a photo as an attachment), tell (a space's coordinator), lookup (an item's summary read
+aloud, a search), and context (a Focus or CarPlay: asks read aloud while driving, answered by voice).
+
+Asked:
+
+8. The phone's path is anfs's own channel, harness-neutral: every Shortcut and the PWA talk to
+   anfs (asks on items, answers by alias, agm messages, approvals), so they work the same whatever
+   harness runs the coordinator; a harness's own app (Claude's Remote Control) is an extra, never
+   required. Rec: yes.
