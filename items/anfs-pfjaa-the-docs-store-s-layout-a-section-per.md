@@ -398,6 +398,9 @@ Asked:
     glossaries (Avoid: milestone, initiative; DELIVERABLE's `M<n>` milestones fold into epics).
     Rec: yes.
 
+Q30 kiv (the person, 2026-12-27, on the phone): a yes in principle, not decided; the person reviews
+it again at the keyboard before anything is implemented or the glossaries change.
+
 **Needs the person:**
 
 1. The organising rule: a section per kind of document, named by its noun, written by one tool, under that
