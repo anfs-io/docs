@@ -533,6 +533,11 @@ workflow, with Q36) and **XDG state** (a machine's working data; the developers'
 name); the front matter's `kind:` and `state:`, the register's `class:` values and the commands keep
 their names. Rec: yes.
 
+**Decided:** (the person, 2026-12-27) Q39 yes: resource kind, state kind, record kind, item kind,
+workflow state and XDG state, scoped as document store is; the fields, `class:` values and commands
+keep their names. The glossary of Q28-40 (Q33, Q35, Q37-40) is written in one job with Q40's
+rename, after planet (anfs-384f5) lands; Q36 (workflow, category) waits on Q29.
+
 ## Validation and linting (the person's direction, 2026-12-27)
 
 Every layer of Q32 is checked, and each store's round is done only when its checks are built and
