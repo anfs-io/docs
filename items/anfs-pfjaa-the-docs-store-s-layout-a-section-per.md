@@ -351,12 +351,27 @@ The order proposed: the store itself (what every sub-store shares, its `store.ym
 items, units, decisions, glossary, standards and guides, notes, reports, releases, context,
 attachments.
 
-Asked:
+Asked (answered below):
 
 28. The word: the store's top-level part is a **sub-store** (the person's word), not venture's
     "section": it has a `store.yml` of its own, so it describes itself and could live elsewhere
     (a product's users' docs, linked in), and "section" stays free of space.yml's sections (Q10
     withdrawn). Rec: yes.
+
+**Decided:** (the person, 2026-12-27) Q28 yes: a store's top-level part is a sub-store, each with
+its own `store.yml`; Q10 withdrawn. And the person's direction: an organisation's valid values
+(its states, its kinds) are the store's, in the sub-store's `store.yml`, since the store describes
+itself; the tools become pluggable, wim shipping its standard set (state transitions, before and
+after a change such as done), so one store's workflow can differ from another's (marketing with
+three states, product with five).
+
+Asked:
+
+29. Tools bind to a state's **category**, never its name: each state a sub-store's `store.yml`
+    lists declares one of a closed set the tool defines (wim's: `open`, `active`, `done`,
+    `dropped`), and wim's behaviour (the ready queue, blocked, a unit's derived progress, `closed:`,
+    an alias released) keys off the category; the store names, orders and adds its own states and
+    their allowed transitions. Rec: yes.
 
 **Needs the person:**
 
