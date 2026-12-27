@@ -492,6 +492,11 @@ since "parent space" is already used, parent and child for every tree. Q34 is re
     docs, 123 in the store, dsm lint's vocabulary rule finding the rest), sub-epic (Q30's change
     reversed, kernel 882e3c43's glossary fixed), sub-store and substore never entering. Rec: yes.
 
+**Decided:** (the person, 2026-12-27) Q40 yes: parent and child for every tree, root for the top,
+above and below for any depth; subspace becomes child space and sub-epic child epic (old names);
+Q34 replaced. The rename (the glossaries, wsm, the docs, the store) is one job after planet
+(anfs-384f5) lands, which moves the same files.
+
 ## Validation and linting (the person's direction, 2026-12-27)
 
 Every layer of Q32 is checked, and each store's round is done only when its checks are built and
