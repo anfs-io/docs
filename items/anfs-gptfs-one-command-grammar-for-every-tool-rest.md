@@ -1027,3 +1027,12 @@ detached are the API's own mechanism (calls that outlive a request), which is wh
     `rpc.` kept for `rpc.discover` alone. Rec: b.
 
 **Decided:** (the person, 2026-12-27) Q30 b: a detached call is `anfs.call.create|show` (list and remove later); `rpc.` stays for `rpc.discover` alone. Q26 and Q29 settle on `anfs.version.show` and `anfs.call.*`.
+
+**Decided:** (the person, 2026-12-27) Q28 yes: a command is `<tool> <noun> <verb>`, one noun; the
+umbrella tools under anfs count as the tool; the standard git family (`git history list|show`,
+`git status|diff|check`, dsm's `git branch list`) is exempt; dsm's questions become `dsm question
+list|show`. Q24 yes: `agm worktree create|list|remove <repo...> [--job <job>]`, the job the current
+directory's by default, in place of `agm job add`. Q25 yes: the routes move into agm's block of
+space.yml (`agm.routes`, beside `agm.coordinator` and `agm.hooks`; a `wsm migrate` step rewrites
+`anfsd.routes`), anfsd the engine that runs them; `agm route list|check <event...>` (check reads
+only), `agm dispatch pause|resume|show` unchanged. Every question of the sweep is answered.
