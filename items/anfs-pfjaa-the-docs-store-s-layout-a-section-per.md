@@ -481,6 +481,23 @@ Asked (the glossary for Q28-32; each term's audience in brackets, written once s
     `kind:` and `state:`. The glossary terms become **resource kind** and **machine state** (Old
     names: kind, state), freeing kind and state to be fields a document type defines. Rec: yes.
 
+## Validation and linting (the person's direction, 2026-12-27)
+
+Every layer of Q32 is checked, and each store's round is done only when its checks are built and
+tested:
+
+- **A store's `store.yml`** against its tool's meta: the document type's shape, every state in one
+  of the tool's categories (Q29), transitions naming real states, refs naming real stores
+  (`dsm validate`, the store's own check).
+- **Every document** against its store's document type: required fields, closed values (kinds,
+  states, tags: a misspelt `fleet` caught), refs that resolve, and a state reached by an allowed
+  move (the owning tool's `validate`, composed by `dsm validate`; on commit by the pre-commit hook).
+- **A space's block** against its package's schema (wsm validate, as today), and **the person's
+  settings** against the tool's settings schema (the tool's `config validate`).
+- **The words:** `dsm lint`'s glossary and vocabulary rules over every store, an avoided word in
+  open work reported (Q33-39's old names: docs store, sub-store, section).
+- **The migration:** `dsm migrate` ends with validate and lint at zero fails, the end-to-end test.
+
 ## Log
 
 ### 2026-12-27
