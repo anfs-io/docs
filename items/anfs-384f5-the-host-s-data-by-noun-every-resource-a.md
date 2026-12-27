@@ -107,6 +107,23 @@ coordinator may stop containers, machines and services to make the migration cle
 
 ## Log
 
+### 2026-12-28
+
+- planet split into planet-1 and planet-2; phase 1's real run stopped: the glitchtip MCP's bind restarts the containers; scripts planet-1.sh, planet-2.sh in the job's scratch
+  Split: kernel planet-1 = 42798ea5 (register's organization, machine, container, image; kinds' path:;
+  migrate frame and core passes; implode keeps organizations/), 5751f598 pcm, 4143c7a2 pmm, 5518a764
+  path.bats; the spaces and jobs roots unchanged. planet-2 on top: 734f6d7f the flip, 6c96fbc3 wsm/dsm,
+  0ab22a94 agm, fc5d8c26 docs, 193c35b1 the interim host's migrate (a job's old vms/ mapped to its
+  machines/, so pmm's records follow). extensions planet-1 a93bb92 (container READMEs), planet-2 on top
+  (claude, ruby, pi, opencode, mise). anfs/anfs: planet-2 only. Tests: migrate suites at each tip, and a
+  chain (planet-1's migrate then planet's) on one fake host: pass; core, pmm and pcm suites at planet-1
+  fail only where main does.
+  Real run stopped at its first step: pcm down holds only seconds. A Claude Code session in
+  anfs/technical reconnects glitchtip's MCP server, whose headersHelper runs `pcm bind glitchtip`,
+  which starts glitchtip, postgres and valkey again (anfsd too, while it runs). Nothing merged or moved;
+  services and the four containers put back as before (ui answers). Phase 1 is now a script too,
+  scratch/planet-1.sh, for the same sitting as planet-2.sh, every session closed.
+
 ### 2026-12-27
 
 - planet built in job planet, unmerged: the register by organisation, anfs migrate with a step per tool, tests
