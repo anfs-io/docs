@@ -106,7 +106,7 @@ What holds today and what does not:
 - **Variables of its own** (an endpoint): nothing declares them. agm's `_aj_job_env` hard-codes
   pmm's and the round trips'.
 
-Asked:
+Asked (answered below):
 
 4. A job's environment is contributed, as space.yml's blocks are: each package declares its job
    variables (pcm its containers' names and ports by the job's number, gem-local its gems
@@ -114,3 +114,5 @@ Asked:
    (cnfs's endpoints), and `agm job env` and the sandbox hook print and set their sum; pcm runs a
    job's own instance of a container in a sandboxed shell. Filed as its own plan after dowel
    lands. Rec: yes.
+
+**Decided:** (the person, 2026-12-27) Q4 yes: a job's environment by contribution, its own plan after dowel.
