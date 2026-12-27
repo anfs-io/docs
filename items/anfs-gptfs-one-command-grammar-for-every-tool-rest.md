@@ -982,3 +982,7 @@ pmm's job (claude-code), merged: kernel dddfd35b, sdk 6d0c589.
   through Playwright's headless shell, two sizes, light and dark, no console errors. Partitia
   calls no `pmm.*` method: no hand-back.
 - Not moved to the plan shape: pmm's actions (a triage agent's area): renames only.
+
+**Decided:** (the person, 2026-12-27) Q23 b: the standard already says it (every command ends in
+its verb), so `<tool> <kind> validate`, reversing g2buy Q2's exception. Q27 yes: a verb that acts
+on the tool's whole domain keeps no implied noun.
