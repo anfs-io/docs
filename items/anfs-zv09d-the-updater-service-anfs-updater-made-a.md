@@ -62,4 +62,5 @@ renames wait. `~/anfs-updater` stays the runner, outside anfs, never moved.
 
 ### 2026-12-28
 
+- Built and merged ff-only to kernel main (60ed7508): anfs/updater (packages/updater: the runner copied to ~/anfs-updater, its own launchd agent io.anfs-updater or systemd .service/.path), the runner's submit/follow/resume/service and [after], upgrade.sh's hand-over (anfs __upgrade_step). Tests: upgrade.bats 18, updater.bats 6, updates.bats 4, agm upgrade.bats, bash-floor/bash, self-test 31 on bash 3.2 and 5. Not installed here: the person's ppm install anfs/updater.
 - state: draft → ready (claude-code)
