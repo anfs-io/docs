@@ -7,8 +7,8 @@ description: "The developers' words for anfs, one per concept, with where each w
 # Glossary
 
 For developers of anfs: the words of its internals, its format and its workflow, one per concept,
-with where each was settled. A word a person using anfs meets (source, resource, kind, space,
-item, unit, epic, the bus, Help, ...) is in the consumers' glossary, kernel's
+with where each was settled. A word a person using anfs meets (source, resource kind, space,
+document store, item, unit, epic, the bus, Help, ...) is in the consumers' glossary, kernel's
 [`docs/concepts/glossary.md`](https://github.com/anfs-io/system/blob/main/docs/concepts/glossary.md),
 and never defined twice. A term is settled by the person: an agent proposes it and writes it here
 in the commit of the item that settled it (FORMAT.md 2.13; the `domain-modeling` skill).
@@ -17,7 +17,7 @@ in the commit of the item that settled it (FORMAT.md 2.13; the `domain-modeling`
 
 ### developer
 
-Someone, or an agent, who builds or extends anfs, and reads the docs store: its conventions,
+Someone, or an agent, who builds or extends anfs, and reads the document store: its conventions,
 internals, plans and decisions.
 
 - Avoid: builder
@@ -64,6 +64,15 @@ A package's `meta.layer`, which `ppm validate` checks its dependencies against: 
 - Avoid: the anfs layer, the anfs-extensions layer
 - Old names: anfs, anfs-extensions (the marks; validate still reads them, with a warning)
 - Decided: anfs-k61py, anfs-mku3m
+
+### meta
+
+The `meta:` part of a package's `package.yml`: what its tool is (its kinds, its block and that
+block's schema, its RPC, ui and git records, its layer, the document types it keeps and their
+defaults), never edited by a person.
+
+- Avoid: metadata, manifest (the whole package.yml)
+- Decided: anfs-pfjaa Q37
 
 ### rename stub
 
@@ -187,18 +196,34 @@ that leaf's spaces.
 
 ### record
 
-What happened or what is known, written over time by a tool or an agent into a docs store: items,
+What happened or what is known, written over time by a tool or an agent into a document store: items,
 reports' output, notices, contexts. dsm's noun for any of them (`dsm show`, `dsm list`, `dsm
 record create`), whose files dsm keeps and whose fields the tool that declares its type owns.
 
 - Decided: anfs-x11ls, anfs-rp3dk
 
-### state
+### record kind
 
-Working data on a machine (its XDG state): disposable and rebuildable, such as leases, caches, an
-index or a run's log.
+A kind of the kinds register's class `record`: a type of record a tool declares and dsm keeps in
+a document store, such as items, units or notices.
 
-- Decided: anfs-x11ls
+- Decided: anfs-x11ls, anfs-pfjaa Q39
+
+### state kind
+
+A kind of the kinds register's class `state`: a collection a tool keeps and its commands name,
+with no files of a source or a document store of its own, such as sources or an item's log.
+
+- Decided: anfs-gptfs, anfs-pfjaa Q39
+
+### XDG state
+
+Working data on a machine, under its XDG state and cache directories: disposable and rebuildable,
+such as leases, caches, an index or a run's log.
+
+- Avoid: machine state
+- Old names: state (the developers' word)
+- Decided: anfs-x11ls, anfs-pfjaa Q39
 
 ### manifest
 
@@ -210,7 +235,7 @@ one exists (pcm's `compose.yml` with `x-pcm`).
 ### cascade
 
 The five layers a setting or a hook is read through, the later winning (a policy only where it
-is stricter): the machine's defaults, the organisation, the ancestor spaces, the space, the
+is stricter): the machine's defaults, the organisation, the spaces above, the space, the
 machine's overrides.
 
 - Decided: anfs-1msga, anfs-5pzvj, anfs-r43pk
@@ -276,32 +301,34 @@ the person skips it.
 - Old names: chorus (the guard, the skips and a session's brief, until anfs-1cmao)
 - Decided: anfs-1cmao, anfs-ov2uo, anfs-yf77n
 
-## The docs store's format
+## The document store's format
 
-Item, unit, epic and sub-epic are the consumers' words (kernel's `docs/concepts/glossary.md`,
+Item, unit, epic and child epic are the consumers' words (kernel's `docs/concepts/glossary.md`,
 "Where you work"): a unit a part of the project, an epic an outcome across units, two axes and
-never a hierarchy (anfs-pfjaa Q30). An epic was a milestone of DELIVERABLE.md (`M<n>`); its
+never a hierarchy (anfs-pfjaa Q30). So are document store, document type, item kind, workflow
+state, resource kind and child space (anfs-pfjaa Q33, Q35, Q39, Q40; their old names in
+[old names](notes/old-names.md)), and setting, widened to the person's level (Q38). An epic was a milestone of DELIVERABLE.md (`M<n>`); its
 record is anfs-e1zqi.
 
 ### dsm
 
-The docs store manager, anfs/dsm: a space's docs stores, every record's files in them, its
+The document store manager, anfs/dsm: a space's document stores, every record's files in them, its
 documents, questions and notices, and `dsm validate` over the store. The items and units are
 wim's.
 
-- Old names: chorus (the records' commands, until anfs-hgiui; the trailer was Chorus-Item)
-- Decided: anfs-hgiui, anfs-ov2uo, anfs-rp3dk
+- Old names: chorus (the records' commands, until anfs-hgiui; the trailer was Chorus-Item), the docs store manager
+- Decided: anfs-hgiui, anfs-ov2uo, anfs-rp3dk, anfs-pfjaa Q33
 
 ### wim
 
-The work item manager, anfs/wim: a docs store's items and units, their catalogs, the `after:`
+The work item manager, anfs/wim: a document store's items and units, their catalogs, the `after:`
 graph and their progress, read from the commits whose trailer names them; dsm keeps their files.
 
 - Decided: anfs-rp3dk
 
 ### format
 
-The rules a docs store follows, FORMAT.md in anfs/dsm, its version declared in the store's
+The rules a document store follows, FORMAT.md in anfs/dsm, its version declared in the store's
 `.anfs/store.yml`.
 
 - Decided: anfs-v19zc
@@ -312,8 +339,8 @@ A store's items' id prefix, which is also its name.
 
 ### tree
 
-The repositories whose commits count for a store's items: its space's, and those of subspaces
-with no store of their own.
+The repositories whose commits count for a document store's items: its space's, and those of the
+spaces below it with no document store of their own.
 
 - Decided: anfs-49apq, anfs-mtsyn
 

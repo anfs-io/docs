@@ -23,4 +23,8 @@ Docs written before the repos merged use the old names. Unfinished units have be
 | rjayroach's package `agents` (anfs-mku3m) | `rjayroach/agents-conf` |
 | `chorus`, `stack/chorus` (the agent layer; `units/chorus.md`, dropped; anfs-1cmao, anfs-ov2uo, anfs-yf77n) | its pieces' owners: the records dsm (anfs-hgiui); the guard, skips and a session's start agm's lifecycle hooks; reports rsm; dispatch and notify anfsd; the harness adapters anfs/claude, anfs/opencode, anfs/pi; the `chorus` stack core's `bus` and `ui` |
 | trailer `Chorus-Item:`, chorus format 2 | `Dsm-Item:`, format 2 (dsm's FORMAT.md) |
-| a milestone of DELIVERABLE.md (`M<n>`), a unit's `milestones:` (anfs-pfjaa Q30) | an epic, its groups sub-epics (the record: anfs-e1zqi) |
+| a milestone of DELIVERABLE.md (`M<n>`), a unit's `milestones:` (anfs-pfjaa Q30) | an epic, its groups child epics (the record: anfs-e1zqi) |
+| docs store, documents store; sub-store, substore never used (anfs-pfjaa Q33, Q40) | document store; one inside another a child document store; dsm the document store manager (`store.yml`, `dsm store`, the `docs` repository keep their names) |
+| subspace, sub-space; sub-epic, subepic (anfs-pfjaa Q40; Q30's sub-epic reversed) | child space, child epic: parent, child and root for every tree, above and below for any depth |
+| kind (a resource's), state (the developers': a machine's working data) (anfs-pfjaa Q39) | resource kind, XDG state; with state kind, record kind, item kind and workflow state, the glossaries' terms are scoped (the fields `kind:`, `state:`, the register's `class:` values and the commands keep their names) |
+| schema, data config (for what a store's documents are; anfs-pfjaa Q35) | document type |
