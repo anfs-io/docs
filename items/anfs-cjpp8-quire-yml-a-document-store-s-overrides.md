@@ -3,11 +3,12 @@ type: item
 id: anfs-cjpp8
 title: "quire.yml: a document store's overrides of Quire's defaults, read by wim, never by the store engine"
 kind: plan
-state: ready
+state: dropped
 unit: dsm
 after: [anfs-vpwr0]
 alias: [bluebell]
 created: 2026-12-28
+closed: 2026-12-28
 generated: {by: claude-code, at: "2026-12-28T18:19:49+08:00"}
 ---
 
@@ -39,3 +40,9 @@ its own.
   (anfs-860hm) Q9 (a child document store's `store.yml` holding its values).
 
 **Measured** (pasture Q27, its Plan step 5): on main first, then on its branch, on the same machine: `wim list`, `wim show`, `dsm show`, `dsm search` and `dsm validate` on this document store's items, agm's prompt hook, and the ui's item pages (the list and an item's page); the before and after in its log and its merge.
+
+## Log
+
+### 2026-12-28
+
+- state: ready → dropped (claude-code): padlock (anfs-60e8g) Q8: bluebell and egret one job; folded into egret (anfs-ucbxp)
