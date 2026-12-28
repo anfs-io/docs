@@ -5,7 +5,7 @@ title: "Upstream (fnox): the Bitwarden session in bw's argv"
 kind: idea
 state: draft
 unit: vsm
-tags: [toolkit]
+tags: [toolkit, fleet]
 alias: [stapler]
 created: 2026-12-15
 ---
