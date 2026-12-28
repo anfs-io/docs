@@ -6,6 +6,7 @@ kind: plan
 state: draft
 unit: secrets
 needs: person
+tags: [fleet]
 alias: [sardine]
 created: 2026-12-28
 generated: {by: claude-code, at: "2026-12-28T10:26:08+08:00"}
