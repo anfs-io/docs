@@ -154,6 +154,7 @@ Rec: go, in that order, so a watch runs throughout.
 
 ### 2026-12-28
 
+- Q8 built, not merged (a live service moves): kernel d9cb6c18, runtime c20a1c5 on cowbell-routes; needs the person's go (the item's Q8 section).
 - Q13's validate landed: agm validate installed has a projection row a space (ok, fail when not on the bus or not as space.yml says, warn for a space gone) and wsm projection validate the same for wsm's; each owner's apply and validate share one plan. kernel cb24e2f3. Live: every projection ok.
 - Q6 landed: wsm projection apply publishes the installed spaces into wsm's bucket (space.<host>.<id>: each row, its blocks as sections, its policy rows; spaces.<host>: the list), on install/remove, anfs bus up/restart/reload and anfsd's clock; wsm is a KV owner (nats reloaded, SIGHUP); anfsd's Discover reads them, no wsm ls or policy ls; the list missing loads no space. kernel b6ad0cad, runtime 1ddb9f9, events 2620af2; anfsd rebuilt and restarted: 11 spaces, 3 notify routes, dispatch paused.
 - Q9 landed: agm message send --ask's message.sent carries job_dir and the job's repos (every repo when none asked; the job must exist); anfsd's RequestManual reads the job there (absolute, clean, ending in the job's name), no agm job path, Lander.Agm gone; an ask without it is approval.failed. kernel 58c9f91b, runtime 9a17f97, events 7161f0a.
