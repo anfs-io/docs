@@ -19,7 +19,7 @@ optic (anfs-akuyt), [dill (anfs-l3ntf)](anfs-l3ntf-milestone-the-anfs-ui-at-back
 (anfs-m8uj0) and the ui bugs (anfs-54g1f, anfs-7hf2x, anfs-zdd5z, anfs-0326r), against the
 proposed order (1a pasture's follow-ups 1-6 then optic; 1b the ui on anfs-model's records with
 54g1f and 7hf2x; 2 dill's phase 1 rest; 3 the debts and the ratchet; 4 phase 2a on its branch).
-Read-only; every claim checked against kernel main 96a2c208, sdk f651288 and the docs store at
+Read-only; every claim checked against kernel main 96a2c208, sdk f651288 and the document store at
 6b40b2d. Paths are under `~/.local/share/anfs/sources/anfs/kernel/` unless named.
 
 ## Spec
@@ -77,7 +77,7 @@ which is said plainly.
    plugin; `containers/ui/Gemfile` has no activemodel; `sdk/model/anfs-model.gemspec` depends on
    activemodel >= 7.1), so it is a new gem in the ui, which the Gemfile's rule says is reviewed,
    and an `anfs ui restart`, which installs it (`containers/ui/README.md:124`): both the person's.
-   (ii) It waits on piglet (anfs-j46zc: anfs-model has no question or document model, the two
+   (ii) It waits on piglet (anfs-j46zc: anfs-model has no models for questions or documents, the two
    records the ui shows most) and flicker (anfs-ts6zw, the SDK rebuilt after the REST grammar,
    blocked by anfs-gptfs, anfs-g2buy, anfs-1e99h, anfs-l0jgc). (iii) 1a changes what anfs-model is
    generated from: hearth puts Quire's schema under `wim.item.show`'s result (the schema is
@@ -143,7 +143,7 @@ which is said plainly.
    alone), and the clash of the word goes to the domain-modeling session.
 
 10. egret's base is stale and wider than Q7. The spike (kernel 0e57b93e) is 70 commits behind main,
-    keeps the workflow in `items/store.yml` (Q6 a says `quire.yml`), teaches dsm's lint to skip it
+    keeps the workflow in a `store.yml` inside `items/` (Q6 a says `quire.yml`), teaches dsm's lint to skip it
     (its `format.sh` hunk: the engine learning a sub-store's file), adds transition guards (`by:
     person`, packaged guards) and move hooks (`lib/wim/hooks/`, executables run on a move), and 61
     lines of `write.sh`, which zinc removes. Guards and hooks are not in Q7. Rec: egret is written
@@ -193,7 +193,7 @@ which is said plainly.
     generated:" (`bin/dsm:287`) where wim's `WM_KEY_ORDER` (`write.sh:16`) places it elsewhere,
     and quotes with its own writer. Rec: each 1a item says its undo (`git revert` of its merge on
     kernel main, and a revert of any store commit it made), and each merge is followed by a smoke on
-    a scratch clone of the docs store (`wim create`, `update`, `log create`, `wim validate`, `dsm
+    a scratch clone of the document store (`wim create`, `update`, `log create`, `wim validate`, `dsm
     validate`, the front matter of twenty items diffed before and after) before the next job starts.
 
 17. The timings plan misses the slow reads, the write path and its own tooling. Measured here today
