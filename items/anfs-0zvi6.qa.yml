@@ -49,7 +49,10 @@ rounds:
       - id: Q7
         prompt: 'Q7. Lists: a space named (flag or ANFS_SPACE) narrows the typed command''s lists whatever ANFS_SCOPE says; ANFS_SCOPE keeps governing the directory alone; a tool another tool runs is never narrowed by the environment, while a command acting on one space follows it in any process (as an event does today). Rec: yes.'
         type: bool
-        state: open
+        state: answered
+        answered_by: human:robertroach
+        answered_at: "2026-12-28T11:48:40+08:00"
+        value: true
       - id: Q8
         prompt: 'Q8. The directory is one walk in every tool: the logical path first (a source link inside a space is in that space), then the canonical; dsm''s repository lookup stays as the store step. Today wsm path, wsm exec, agm''s hooks and cxm fail in technical/kernel. Rec: yes.'
         type: bool
