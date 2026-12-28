@@ -240,7 +240,8 @@ again. S under a day's agent run, M one job with callers in several repos, L sev
   anfsd block schemas, a `wsm migrate` step, this space's space.yml, dashboard-app.md. anfsd
   rebuilt and restarted (the person's step). M.
 - [ ] 5. One-noun leftovers: `dsm question list|show` (`dsm.question.*`, Q28), `wim log create`
-  (`wim.log.create`, Q36), the dsm and wim ui plugins, then the testbed hand-back. S.
+  (`wim.log.create`, Q36), the dsm and wim ui plugins, then the testbed hand-back. S. Landed
+  but the testbed hand-back (kernel a7cd378a, e08c94a6; the hand-back is in the log, cnfs's).
 - [ ] 6. The API's own: `anfs.version.show`, `anfs.call.create|show` (Q29, Q30; kernel
   `distro/bin/anfs`; the SDK's client, fake and tests; the ui's About and Restart; the ui-kit;
   runtime's tests), shipped with the SDK in one release. Restarting the ui is the person's step.
