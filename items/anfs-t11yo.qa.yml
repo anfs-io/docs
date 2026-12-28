@@ -1,0 +1,62 @@
+# The questions of anfs-t11yo and their answers (FORMAT.md 2.10). Written by dsm ask and
+# dsm answer (the ui's answer panel is dsm answer): not by hand.
+type: qa
+item: anfs-t11yo
+rounds:
+  - round: 1
+    asked_by:
+      harness: claude-code
+      session: bb8e0cfc-1831-4b46-bed3-4b5fc5cabbe4
+    asked_at: "2026-12-28T11:10:43+08:00"
+    questions:
+      - id: Q1
+        prompt: 'Q1. The words round (silver''s Q18, with lamb Q4 and Q13; the prose''s Q1-Q19 are answered). own, consumers'' glossary: how anfs meets a part that is anfs itself, with no other software under it: its spaces, agents'' sessions and jobs, coordinator and dispatch, document store, and the agreements every tool keeps. Avoid: native, built-in, first-party; "owner" stays avoided for a kind''s tool. See: architecture/own-wrap-plug.md. Rec: yes.'
+        type: bool
+        state: open
+      - id: Q2
+        prompt: 'Q2. wrap, consumers'': a thin layer of anfs''s opinions over one program chosen on purpose, that program''s own commands passed through, such as pcm over Podman or the bus over NATS JetStream; the program may change, never multiply. Avoid: shim, facade, abstraction layer. Rec: yes.'
+        type: bool
+        state: open
+      - id: Q3
+        prompt: 'Q3. plug, consumers'': a contract one anfs tool fronts, each implementation an adapter package anfs finds and never names, such as vsm''s secrets backends or agm''s harnesses. Avoid: plugin (the dashboard''s word for a package''s pages), provider, driver (a seam inside one tool), pluggable alone. Rec: yes.'
+        type: bool
+        state: open
+      - id: Q4
+        prompt: 'Q4. plug by protocol, consumers'': a plug whose contract is an open standard, so anything that speaks it works with no adapter: OTLP, CloudEvents, JSON-RPC and OpenRPC, Web Push, MCP, git and Markdown, compose files. Avoid: protocol plug, standards-based integration. Rec: yes.'
+        type: bool
+        state: open
+      - id: Q5
+        prompt: 'Q5. bridge, consumers'': a package at the edge that carries events between anfs''s bus and an organisation''s own bus (Kafka, AMQP, a cloud''s queue); events cross, the bus''s state never does. Avoid: connector, gateway, relay (SPEC''s outbox relay is a publisher, not a bridge). Rec: yes.'
+        type: bool
+        state: open
+      - id: Q6
+        prompt: 'Q6. The four together: (a) no word of their own: own, wrap, plug and plug by protocol are each a term, the page says "the ways anfs meets what is under it"; (b) one more term, relation, for the kind they are. "rule" is not available (a validate''s rule). Rec: a (fewer terms; nothing yet needs to name the set).'
+        type: select
+        options:
+          - a
+          - b
+        state: open
+      - id: Q7
+        prompt: 'Q7. contract and adapter move from the developers'' glossary to the consumers'' (the consumers'' page and the harness term already use them), with plain definitions: contract, what one anfs tool says any implementation must do, in anfs''s words; adapter, a package''s side of a contract, which anfs finds and never names. The developers'' GLOSSARY.md keeps a See, never a second definition. Rec: yes.'
+        type: bool
+        state: open
+      - id: Q8
+        prompt: 'Q8. backend is never a term alone (the person, Q18): each is scoped, a kind of adapter that stores or runs for the tool fronting it, and bare "backend" goes under adapter''s Avoid. Rec: yes.'
+        type: bool
+        state: open
+      - id: Q9
+        prompt: 'Q9. secrets backend, consumers'': the password manager vsm keeps your secrets in, an adapter package such as 1Password or Bitwarden. Avoid: backend alone, vault (vsm''s word for a part inside one), provider, vsm plugin. Rec: yes.'
+        type: bool
+        state: open
+      - id: Q10
+        prompt: 'Q10. task backend (lamb Q13), consumers'': where a document store''s items are kept, an adapter of wim''s contract: native items first, Backlog.md the second. Avoid: backend alone, task store, tracker. Rec: yes.'
+        type: bool
+        state: open
+      - id: Q11
+        prompt: 'Q11. The native task backend''s name (lamb Q4; Quire is the document store''s placeholder brand and quire.io is taken): (a) "native items" now, a plain term with no brand, the brand settled on its own after a name check; (b) Quire settled now as the brand, the term "Quire''s native items"; (c) another name (say which). Rec: a (the term must not wait on a trademark check).'
+        type: select
+        options:
+          - a
+          - b
+          - c
+        state: open
