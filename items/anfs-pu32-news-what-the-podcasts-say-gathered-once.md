@@ -74,3 +74,6 @@ data), cold start (tags from the user's spaces and installed packages), and expl
   releases and pricing belong in the news feed. Watch for independent calibration results (its
   own are self-reported), pricing after 2026-12-31, and whether the pinned version holds. It is
   the trial first-pass judge for reports (anfs-koj0a) and a candidate for ranking this feed.
+- 2026-12-28, the person (lamb, anfs-gbdqc, y all): **follow Backlog.md** (MrLesk/Backlog.md, MIT) as
+  the upstream of task backend 2 (spectrum, anfs-tm7x2): its CLI's JSON schema and data version on
+  each release (the backend pins 2.1.x), and its terminal ui.
