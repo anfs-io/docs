@@ -8,6 +8,7 @@ unit: dsm
 alias: [concert]
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T04:31:09+08:00"}
+needs: person
 ---
 
 # dsm owns the document store: other tools use its commands, never its files; anfs tool validate holds it
@@ -121,6 +122,32 @@ Asked (answered below):
    `.ownership-allow` as a ratchet beside `.layering-allow`, failing from day one on new hits only?
    Recommended: yes; also warn when a tool's `--json` hands out a path to its own manifest
    (`wsm ls --json`'s `file`), since a path in a variable is what grep cannot see.
+
+## Q10's last part: wsm ls --json's file (2026-12-28)
+
+Built of Q10: the ratchet's hand-out rule, rsm's bodies through dsm, hrm's block from wsm's
+sections, dvm without the file (kernel 5f02bda4; the log). Not built: wsm ls --json's `file` going.
+Its callers, found first as Q10 asked, use it three ways, and only the first has a replacement:
+
+- read a block by its path: hrm's seats (moved to `sections.hrm`); rsm's entries read `rsm.reports`
+  from the space.yml that `dsm store show --json`'s `file` names (dsm passes wsm's on);
+- write a block: `hrm seat create|remove` write `hrm.people` into the file (wsm has no command that
+  writes a package's block);
+- watch it, to know when a cache is stale without running wsm: agm's guard cache
+  (guard.sh), agm's hooks (hooks.sh), dsm's stores (stores.sh, PJ_WATCH); `stamp` says the same,
+  but only by running `wsm ls` (0.7 s), which is what the caches are there to skip (the guard runs
+  on every edit).
+
+Also: agm's `_agm_space` keeps it as AGM_SFILE (coordinator.sh's _CO_SFILE), wsm's projection on
+the bus carries it (`space.<host>.<id>`, runtime's projection.go lists it), and the SDK's generated
+wsm model has the attribute (it follows the schema). No cnfs caller reads it.
+
+**Needs the person:** how `file` goes. a) Keep it as the space.yml's path for writing a package's
+own block and for watching, never parsed by another tool for another's block (the allow lines stay
+until wsm has the commands); b) wsm gains `wsm space block update <space> <package> <path>=<value>`
+(a package writes its own block through wsm) and the caches key on a stamp wsm keeps cheaply (one
+file per host it rewrites on any space.yml change, which they watch), then `file` goes with its
+allow lines. Rec: b, as its own item after this one closes; a until then.
 
 ## Log
 
