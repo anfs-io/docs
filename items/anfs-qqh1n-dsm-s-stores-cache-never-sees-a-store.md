@@ -21,6 +21,10 @@ Fix: a space not installed has the place of its space.yml link watched (`#a`), a
 
 ## Log
 
+### 2026-12-28
+
+- Alias sardine renamed buzzard (pasture Q13's note, filed as walnut, anfs-wzp7s: an alias is never reused): sardine had been given again to anfs-ftkl4, which keeps it, this item being closed and named nowhere by it.
+
 ### 2026-12-27
 
 - state: ready → done (claude-code)
