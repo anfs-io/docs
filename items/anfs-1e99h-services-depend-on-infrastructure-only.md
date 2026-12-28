@@ -158,6 +158,7 @@ Rec: go, in that order, so a watch runs throughout.
 
 ### 2026-12-28
 
+- Q11 landed (kernel ed28ce74): core's anfs_bus_ok (paths.sh, beside anfs_host_ok) refuses in one line, in a job's sandbox, what the host's anfsd must see; agm calls it for message answer, send --ask, dispatch pause and resume, route apply, session create --event and a headless session remove. Reads and -n go on. Tests: host.bats, message.bats, headless.bats.
 - Q7 b landed: anfsd publishes its state as keys in its bucket (summary, unhandled, run, approval, anfsd), agm's watch keeps a copy (agm __mirror) that agm reads; requests are session.create/session.remove keys answered by anfsd; anfsd log; anfsd's library and agm's stubs gone. runtime 63547c1, events e034401, kernel 771f46b3, extensions ee7d08c. Live: anfsd rebuilt and restarted, ppm install -r anfs/agm (the watch runs the mirror). The prompt hook: agm message count --json 30 ms a call (29 before), its file read 0.02 ms (0.16). The ~/.local/lib/anfsd link stays dangling until anfs/anfsd is installed again (by hand: the person's).
 - Q8 built, not merged (a live service moves): kernel d9cb6c18, runtime c5172db on cowbell-routes; needs the person's go (the item's Q8 section).
 - Q13's validate landed: agm validate installed has a projection row a space (ok, fail when not on the bus or not as space.yml says, warn for a space gone) and wsm projection validate the same for wsm's; each owner's apply and validate share one plan. kernel cb24e2f3. Live: every projection ok.
