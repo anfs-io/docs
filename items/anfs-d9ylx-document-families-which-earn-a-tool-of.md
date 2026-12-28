@@ -68,8 +68,8 @@ bridge, not an adapter.
 and the store layer under them; each family with behaviour has its tool between the two.
 
 **Layered view, v1** (the person's shape, 2026-12-28, for review; dsm left out on purpose, placed
-next). Three layers, each calling only the one below; a tool's backends are ours (Quire
-<family>, placeholders) and an outside offering where one exists.
+next). Three layers, each calling only the one below; a tool's backends are ours (`Quire <family>`,
+placeholders) and an outside offering where one exists.
 
 ```mermaid
 flowchart TB
