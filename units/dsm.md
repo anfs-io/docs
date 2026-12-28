@@ -39,7 +39,6 @@ Its open items came here from the units they were filed under before dsm had its
 - [anfs-e1zqi](../items/anfs-e1zqi-wim-epics-the-record-epic-on-items-sub.md) plan, draft: wim epics: the record, epic: on items, sub-epics, their order, derived progress, the commands
 - [anfs-akuyt](../items/anfs-akuyt-dsm-s-readers-as-consumers-of-wim-s.md) plan, draft: dsm's readers as consumers of wim's contract: index, Q&A, refs, attachments, validate
 - [anfs-d9ylx](../items/anfs-d9ylx-document-families-which-earn-a-tool-of.md) plan, draft: Document families: which earn a tool of their own, as items have wim; the rest stay types under dsm
-- [anfs-hobec](../items/anfs-hobec-wim-s-own-terminal-ui-over-the-contract.md) idea, draft: wim's own terminal ui over the contract, only if lamb's trial shows terminal use
 - [anfs-939eo](../items/anfs-939eo-chorus-index-awk-over-every-path-hits.md) bug, done: dsm index: awk over every path hits ARG_MAX past ~8k files (links, tasks, needs lost)
 - [anfs-yka2u](../items/anfs-yka2u-cnfs-run-wsm-migrate-and-dsm-migrate-on.md) task, done: cnfs: run wsm migrate and dsm migrate on its spaces and docs stores (dsm 0.1.0)
 - [anfs-2nyqr](../items/anfs-2nyqr-dsm-show-3-4-s-notice-list-1-9-s.md) plan, done: dsm show (3.4 s), notice list (1.9 s), questions (0.6 s): read from the index and the store cache
@@ -58,6 +57,7 @@ Its open items came here from the units they were filed under before dsm had its
 - [anfs-1edxb](../items/anfs-1edxb-jira-asana-and-other-large-installed.md) idea, dropped: Jira, Asana and other large-installed-base ticket systems as task backends, after Linear
 - [anfs-2nzpk](../items/anfs-2nzpk-trial-rws-s-document-store-converted-in.md) task, dropped: Trial: RWS's document store converted, in Backlog.md's app, then through anfs
 - [anfs-gbdqc](../items/anfs-gbdqc-evaluate-backlog-md-2-1-vs-the-document.md) plan, dropped: Pluggable task backends: wim's contract; Quire (native) first, then Backlog.md, then Linear
+- [anfs-hobec](../items/anfs-hobec-wim-s-own-terminal-ui-over-the-contract.md) idea, dropped: wim's own terminal ui over the contract, only if lamb's trial shows terminal use
 - [anfs-l6q2n](../items/anfs-l6q2n-evaluate-river-s-quire-contract-against.md) plan, dropped: Evaluate: river's Quire contract against Backlog.md 2.1.1 and our code (critical)
 - [anfs-tm7x2](../items/anfs-tm7x2-backlog-md-task-backend-its-cli-pinned.md) plan, dropped: Backlog.md task backend (its CLI pinned to 2.1.x) and wim export|import
 - [anfs-wlhl8](../items/anfs-wlhl8-wim-s-task-contract-capabilities.md) plan, dropped: wim's task contract: capabilities, conformance suite, Quire's native items behind it

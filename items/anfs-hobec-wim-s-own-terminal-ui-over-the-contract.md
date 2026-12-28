@@ -3,11 +3,12 @@ type: item
 id: anfs-hobec
 title: "wim's own terminal ui over the contract, only if lamb's trial shows terminal use"
 kind: idea
-state: draft
+state: dropped
 unit: dsm
 after: [anfs-2nzpk]
 alias: [emblem]
 created: 2026-12-28
+closed: 2026-12-28
 generated: {by: claude-code, at: "2026-12-28T11:26:52+08:00"}
 ---
 
@@ -18,3 +19,9 @@ person 2026-12-28: Q12 c. The trial (Q9) uses the backend's own terminal ui (Bac
 projects; none for Quire). Only if the trial shows the person works in the terminal: wim's own
 terminal ui over the contract (a board and an item view), one for every backend, never one per
 backend. Read the trial's record first; dropped if it says no.
+
+## Log
+
+### 2026-12-28
+
+- state: draft → dropped (claude-code): dropped (the person, 2026-12-28): task backends for Backlog.md and Jira closed after trowel's (anfs-l6q2n) critical eval; the Quire idea goes on in an item of its own
