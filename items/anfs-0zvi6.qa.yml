@@ -56,7 +56,10 @@ rounds:
       - id: Q8
         prompt: 'Q8. The directory is one walk in every tool: the logical path first (a source link inside a space is in that space), then the canonical; dsm''s repository lookup stays as the store step. Today wsm path, wsm exec, agm''s hooks and cxm fail in technical/kernel. Rec: yes.'
         type: bool
-        state: open
+        state: answered
+        answered_by: human:robertroach
+        answered_at: "2026-12-28T11:48:40+08:00"
+        value: true
       - id: Q9
         prompt: 'Q9. A record id with a store''s prefix is read from that store from anywhere (dsm show anfs-pdmzq, wim show, agm job create --item from ~), before an active space is needed; an alias still needs one. Rec: yes.'
         type: bool
