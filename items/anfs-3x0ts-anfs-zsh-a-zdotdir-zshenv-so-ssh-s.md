@@ -5,7 +5,6 @@ title: "anfs/zsh: a $ZDOTDIR/.zshenv, so ssh's remote commands find Homebrew and
 kind: task
 state: dropped
 unit: cross-platform
-needs: person
 alias: [butter]
 created: 2026-12-28
 closed: 2026-12-28
