@@ -30,3 +30,9 @@ a high-quality ui for the AI tools in the anfs ui app, lifted from what Backlog.
 
 Filled in from elk's write-up and its answers. Then pocket's milestone (anfs-mhofg's discussions:
 the ui on the phone, the PWA, push), then fleet.
+
+## Log
+
+### 2026-12-28
+
+- Built in two jobs (the person, 2026-12-28): phase 1, the plumbing, one job merged to main: wim graph show's --all, ready next and in scope (elk Q2), the recommended item (Q3), wim stats --json (Q8), the ui on anfs-model's records, the path glue (anfs-54g1f), plain /items/graph and /items/stats routes, the ui serving a document's images (anfs-7hf2x), each step timed before and after. Phase 2, the ui, a second job from that clean main: elk Q4-Q7, Q9-Q14.
