@@ -66,3 +66,18 @@ up), not stop and start, which are no verbs of `lib/anfs/verbs`.
 
 `anfs service down --all --save -n` and `anfs service up --saved -n` print their plans; the
 tests pass; merged ff-only. Never run against the live machine by an agent.
+
+## Log
+
+### 2026-12-28
+
+- Built and merged: anfs service down --save / up --saved, agm's hook
+  Merged to kernel main ff-only (32d456b8, 8bd3aa63), not pushed.
+
+  - The commands are `anfs service down [service...] [--all] [--save] [-n]` and `anfs service up [service...] [--saved] [-n]`: down and up are the verbs register's (start and stop are no verbs of lib/anfs/verbs, anfs-gptfs).
+  - Order: the packages' dependencies (ppm show, followed through) plus meta.service.after (anfs/ui: after anfsd). On this machine: bitwarden node-exporter ui anfsd agm-watch nats.
+  - Hook: meta.save {order, run}; agm's is `agm __save` (lib/agm/save.sh). Saved file: ~/.local/state/anfs/tools/anfs/services/saved.json (anfs path show tool anfs --state).
+  - agm session create --continue: the harness's meta.harness.start.continue words.
+  - Resume of a host session is in its space's directory (the host gives no session's cwd); a harness's resume by its own conversation id would need a declaration (start.resume) no harness has yet.
+  - Tests: core service-save.bats 14/14, service.bats, host.bats, verbs.bats pass; agm save.bats 15/15, agm.bats 27/27; settings.bats 1 fails as on main (names not of this change). anfs tool validate: agm's grammar row fails as on main (session.input, message.delivered); ui, core ok. ownership, layering, calls pass.
+  - Not run against the live machine (its -n neither).
