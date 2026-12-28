@@ -1,0 +1,34 @@
+---
+type: item
+id: anfs-ftkl4
+title: "vsm redesigned for three actors: a fleet owner, an individual with a laptop and a phone, an end user"
+kind: plan
+state: draft
+unit: secrets
+needs: person
+alias: [sardine]
+created: 2026-12-28
+generated: {by: claude-code, at: "2026-12-28T10:26:08+08:00"}
+---
+
+# vsm redesigned for three actors: a fleet owner, an individual with a laptop and a phone, an end user
+
+**Needs the person:** 
+
+## Spec
+
+vsm, anfs's credentials tool, redesigned within the fleet epic (the person, 2026-12-28). It came
+from the days when the end user and the machine were mixed; the redesign starts from the three
+actors who would use one credentials layer:
+
+- **a fleet owner**: an organisation, or a person, owning several machines (fleet's actor);
+- **an individual**: a laptop and a phone;
+- **an end user**: someone who only uses the package manager.
+
+Its backends today: Bitwarden, 1Password and fnox (a package). silver (anfs-t11yo) names one
+secrets contract for core as its third plug-first candidate (three shapes today; anfs-6g8un item
+10; silo, anfs-4tfzx, Q4); that candidate is this item's, not silver's to build. Related: crocus
+(anfs-c3tc, agent credentials by proxy), sailor (anfs-qopfp, agents' own ssh keys), orbit
+(anfs-uue6h, the push keys).
+
+To do: the review and its questions, when the fleet epic is laid out.

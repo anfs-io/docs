@@ -137,6 +137,7 @@ After the merge, the person: a new shell, then `pi` and `opencode` against Anthr
 - [anfs-c3tc](../items/anfs-c3tc-agent-credentials-by-proxy-vms-get.md) plan, draft: Agent credentials by proxy: VMs get placeholders, the host injects the real values
 - [anfs-j9te](../items/anfs-j9te-openbao-in-production-the-key-from.md) plan, draft: OpenBao in production: the key from 1Password, recovery keys, restore drill, audit
 - [anfs-qnx7](../items/anfs-qnx7-vsm-openbao-plugin-a-vault-is-a-kv-v2.md) plan, draft: vsm openbao plugin (a vault is a KV v2 mount)
+- [anfs-ftkl4](../items/anfs-ftkl4-vsm-redesigned-for-three-actors-a-fleet.md) plan, draft: vsm redesigned for three actors: a fleet owner, an individual with a laptop and a phone, an end user
 - [anfs-ebue](../items/anfs-ebue-contract.md) plan, done: fnox's precedence, written down, and `fnox_wrap` with a per-command prefix
 - [anfs-rut0](../items/anfs-rut0-declared.md) plan, done: declared wraps
 - [anfs-u8k0](../items/anfs-u8k0-values.md) plan, done: one values file per source
