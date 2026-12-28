@@ -57,6 +57,10 @@ checks, the undo record, BOOTSTRAP.md's facts).
 
 ## Log
 
+### 2026-12-28
+
+- Alias hammer renamed jigsaw (pasture Q13's note, walnut anfs-wzp7s: an alias is never reused): hammer was given again to anfs-olgam, which keeps it, this item being closed.
+
 ### 2026-12-26
 
 - Linux, either side (claude 0.10.0, extensions af12d36): what assumed a Mac is gone; the conversations' directories rewritten to here's
