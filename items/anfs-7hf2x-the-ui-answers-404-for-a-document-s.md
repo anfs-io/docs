@@ -3,7 +3,7 @@ type: item
 id: anfs-7hf2x
 title: "The ui answers 404 for a document's images: elk's screenshots do not show"
 kind: bug
-state: draft
+state: ready
 unit: ui
 alias: [peacock]
 created: 2026-12-28
@@ -40,4 +40,5 @@ person and the coordinator):
 
 ### 2026-12-28
 
+- state: draft → ready (claude-code): padlock (anfs-60e8g) Q4, Q15: dill's phase 1, now
 - padlock (anfs-60e8g) applied: a dsm read of an attachment's file, type by extension, size-capped, base64 in --json, bats first, then the route, with its own fixture image (Q15); now, in dill's phase 1 (Q4); proven as dill's Plan says (Q5 amended); the screenshots stay until its fixture and 2a's review (Q19).
