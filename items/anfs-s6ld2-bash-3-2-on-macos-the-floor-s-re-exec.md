@@ -184,4 +184,5 @@ has moved the spaces and the session has restarted.
 
 ### 2026-12-28
 
+- Order (the person, 2026-12-28, later): built now, after planet landed and before fleet's prep items; replaces the earlier 'just before fleet' note.
 - Order (the person, 2026-12-28): after planet and the remaining fleet prep items, just before the fleet epic's first build item; placed when the fleet epic is laid out.
