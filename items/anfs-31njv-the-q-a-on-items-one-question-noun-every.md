@@ -37,3 +37,9 @@ Asked:
 3. Onboarding (narwhal, anfs-jba9g): a new person's first answers (an organisation's settings,
    its glossary's first words) are asked as questions in the ui, the walkthrough's form.
    Rec: yes.
+
+## Log
+
+### 2026-12-28
+
+- Keeps its alias funnel; the closed anfs-usj6z, which had it first, is now cobra (pasture Q13's note, walnut anfs-wzp7s: aliases never reused).
