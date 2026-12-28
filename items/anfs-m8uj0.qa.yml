@@ -55,7 +55,10 @@ rounds:
       - id: Q7
         prompt: 'Q7. The peek is a native `<dialog>` holding a Turbo frame of the item page''s body, opened by `?item=<id>`; not ruby_ui''s Sheet. Rec: yes.'
         type: bool
-        state: open
+        state: answered
+        answered_by: human:robertroach
+        answered_at: "2026-12-28T17:53:24+08:00"
+        value: true
       - id: Q8
         prompt: 'Q8. Stats sits on a new `wim stats --json`, its times from git and the `.qa.yml` answers, its window counting shared with `rsm activity show`, so a report''s numbers are the page''s. Rec: yes.'
         type: bool
