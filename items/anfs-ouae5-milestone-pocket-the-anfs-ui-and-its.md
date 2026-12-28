@@ -1,7 +1,7 @@
 ---
 type: item
 id: anfs-ouae5
-title: "Milestone: pocket, the anfs ui and its notifications on the phone"
+title: "Epic: pocket, the anfs ui and its notifications on the phone"
 kind: plan
 state: draft
 unit: ui
@@ -11,7 +11,7 @@ created: 2026-12-28
 generated: {by: claude-code, at: "2026-12-28T16:59:36+08:00"}
 ---
 
-# Milestone: pocket, the anfs ui and its notifications on the phone
+# Epic: pocket, the anfs ui and its notifications on the phone
 
 ## Spec
 

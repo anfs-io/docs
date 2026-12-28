@@ -1,7 +1,7 @@
 ---
 type: item
 id: anfs-uay60
-title: "Milestone: organisations as code: .anfs records, delegation, references, work across organisations"
+title: "Epic: organisations as code: .anfs records, delegation, references, work across organisations"
 kind: plan
 state: draft
 unit: setup
@@ -11,7 +11,7 @@ created: 2026-12-22
 generated: {by: claude-code, at: "2026-12-22T04:41:17+08:00"}
 ---
 
-# Milestone: organisations as code: .anfs records, delegation, references, work across organisations
+# Epic: organisations as code: .anfs records, delegation, references, work across organisations
 
 **Decided:** (the person, 2026-12-22) a milestone to work towards, after anfs-c5s5e; not started
 now: its prerequisites come first.

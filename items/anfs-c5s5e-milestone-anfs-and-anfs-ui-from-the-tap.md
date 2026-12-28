@@ -1,7 +1,7 @@
 ---
 type: item
 id: anfs-c5s5e
-title: "Milestone: anfs and anfs-ui from the tap, ppm restructured, a stable SDK, then the Partitia engine"
+title: "Epic: anfs and anfs-ui from the tap, ppm restructured, a stable SDK, then the Partitia engine"
 kind: plan
 state: draft
 unit: setup
@@ -9,7 +9,7 @@ alias: [atom]
 created: 2026-12-21
 generated: {by: claude-code, at: "2026-12-21T13:14:55+08:00"}
 ---
-# Milestone: anfs and anfs-ui from the tap, ppm restructured, a stable SDK, then the Partitia engine
+# Epic: anfs and anfs-ui from the tap, ppm restructured, a stable SDK, then the Partitia engine
 
 **Decided:** (the person, 2026-12-21) the milestone now:
 

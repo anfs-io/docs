@@ -1,7 +1,7 @@
 ---
 type: item
 id: anfs-djez2
-title: "Milestone: move to production: anfsd running an organisation's hosts"
+title: "Epic: move to production: anfsd running an organisation's hosts"
 kind: plan
 state: draft
 unit: operations
@@ -11,7 +11,7 @@ created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T01:21:59+08:00"}
 ---
 
-# Milestone: move to production: anfsd running an organisation's hosts
+# Epic: move to production: anfsd running an organisation's hosts
 
 **Decided:** (the person, 2026-12-24) no organisation is in production yet: anfs, cnfs,
 LGAT and RWS are all in heavy development, a proving ground, so there are no backports and no

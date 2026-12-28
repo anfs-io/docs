@@ -1,7 +1,7 @@
 ---
 type: item
 id: anfs-rdnl3
-title: "Milestone: a newcomer deploys a website from the ui (docs, org pages, pim, one Deploy button)"
+title: "Epic: a newcomer deploys a website from the ui (docs, org pages, pim, one Deploy button)"
 kind: plan
 state: draft
 unit: deploy
@@ -11,7 +11,7 @@ created: 2026-12-22
 generated: {by: claude-code, at: "2026-12-22T16:51:32+08:00"}
 ---
 
-# Milestone: a newcomer deploys a website from the ui (docs, org pages, pim, one Deploy button)
+# Epic: a newcomer deploys a website from the ui (docs, org pages, pim, one Deploy button)
 
 The person, 2026-12-22: the cherry on top, and the first infrastructure anfs puts into the world.
 

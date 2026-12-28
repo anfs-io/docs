@@ -1,7 +1,7 @@
 ---
 type: item
 id: anfs-l3ntf
-title: "Milestone: the anfs ui at Backlog.md's quality for the AI tools"
+title: "Epic: the anfs ui at Backlog.md's quality for the AI tools"
 kind: plan
 state: draft
 unit: ui
@@ -11,7 +11,7 @@ created: 2026-12-28
 generated: {by: claude-code, at: "2026-12-28T16:59:19+08:00"}
 ---
 
-# Milestone: the anfs ui at Backlog.md's quality for the AI tools
+# Epic: the anfs ui at Backlog.md's quality for the AI tools
 
 ## Spec
 
