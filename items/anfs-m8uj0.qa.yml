@@ -97,7 +97,10 @@ rounds:
       - id: Q13
         prompt: 'Q13. Lamb''s L6 (keys) leaves this plan: our `?` list, j/k, S, P, ⌘K and ⌘. already go further than Backlog.md''s web ui. Rec: yes.'
         type: bool
-        state: open
+        state: answered
+        answered_by: human:robertroach
+        answered_at: "2026-12-28T17:56:09+08:00"
+        value: true
       - id: Q14
         prompt: 'Q14. The board''s drag (state by `wim update` over RPC) and lanes by unit come after Flow, the peek and Stats (step 5), not first. Rec: yes.'
         type: bool
