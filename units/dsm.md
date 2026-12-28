@@ -20,6 +20,7 @@ Its open items came here from the units they were filed under before dsm had its
 - [anfs-89xei](../items/anfs-89xei-the-document-layers-debts-refactored.md) plan, ready: The document layers' debts optic left, refactored, the timings taken again (sagebrush's third)
 - [anfs-l2a6f](../items/anfs-l2a6f-the-units-decisions-and-the-glossary-s.md) task, ready: The units' decisions and the glossary's items read through wim, by dsm's declared route
 - [anfs-o3ny7](../items/anfs-o3ny7-the-store-engine-s-write-boundary-wim.md) task, ready: The store engine's write boundary: wim hands it values, not text (write.sh's writer goes)
+- [anfs-s38n0](../items/anfs-s38n0-quire-and-what-it-means-for-dsm-and-wim.md) plan, ready: Quire: anfs's document types, their package and overrides, and the document layers
 - [anfs-tzel4](../items/anfs-tzel4-the-store-side-ratchet-dsm-s-store.md) task, ready: The store-side ratchet: dsm's store engine naming another kind's field or place fails
 - [anfs-ucbxp](../items/anfs-ucbxp-tools-bind-to-a-workflow-state-s.md) plan, ready: A store's workflow in quire.yml: tools bind to a state's category, never its name
 - [anfs-vpwr0](../items/anfs-vpwr0-the-quire-package-quire-s-specification.md) plan, ready: The quire package: Quire's specification, JSON Schema and standard document types
@@ -47,7 +48,6 @@ Its open items came here from the units they were filed under before dsm had its
 - [anfs-akuyt](../items/anfs-akuyt-dsm-s-readers-as-consumers-of-wim-s.md) plan, draft: dsm's readers as consumers of wim's contract: index, Q&A, refs, attachments, validate
 - [anfs-d9ylx](../items/anfs-d9ylx-document-families-which-earn-a-tool-of.md) plan, draft: Document families: which earn a tool of their own, as items have wim; the rest stay types under dsm
 - [anfs-fpf99](../items/anfs-fpf99-dsm-s-blocked-lint-reads-words-in-a.md) bug, draft: dsm's blocked lint reads words in a linked item's slug as ids
-- [anfs-s38n0](../items/anfs-s38n0-quire-and-what-it-means-for-dsm-and-wim.md) plan, draft: Quire: anfs's document types, their package and overrides, and the document layers
 - [anfs-939eo](../items/anfs-939eo-chorus-index-awk-over-every-path-hits.md) bug, done: dsm index: awk over every path hits ARG_MAX past ~8k files (links, tasks, needs lost)
 - [anfs-yka2u](../items/anfs-yka2u-cnfs-run-wsm-migrate-and-dsm-migrate-on.md) task, done: cnfs: run wsm migrate and dsm migrate on its spaces and docs stores (dsm 0.1.0)
 - [anfs-2nyqr](../items/anfs-2nyqr-dsm-show-3-4-s-notice-list-1-9-s.md) plan, done: dsm show (3.4 s), notice list (1.9 s), questions (0.6 s): read from the index and the store cache

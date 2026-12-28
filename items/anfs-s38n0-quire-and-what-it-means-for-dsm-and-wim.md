@@ -3,7 +3,7 @@ type: item
 id: anfs-s38n0
 title: "Quire: anfs's document types, their package and overrides, and the document layers"
 kind: plan
-state: draft
+state: ready
 unit: dsm
 alias: [pasture]
 created: 2026-12-28
@@ -523,6 +523,7 @@ log; kernel f5fbac00: AGENTS.md "Layering" and "One tool keeps each kind",
 
 ### 2026-12-28
 
+- state: draft → ready (claude-code): padlock (anfs-60e8g) Q18: every question answered, needs off, its follow-ups filed and chained
 - padlock (anfs-60e8g) applied: Plan step 2 names the follow-ups as they now stand, the Quire chain in their `after:` (pendant and bluebell dropped, sagebrush split in three: bangle anfs-1vgw0, island anfs-l2a6f); step 3 optic after zinc; step 5 widened by padlock Q17; a Decided line for padlock Q3 reversing Q13's configurable ids; state ready (Q18).
 - Filed its follow-ups in order (Plan step 2): hearth anfs-vpwr0, bluebell anfs-cjpp8, egret anfs-ucbxp, zinc anfs-o3ny7, pendant anfs-9dfza, walnut anfs-wzp7s, turnip anfs-s8q3a, sagebrush anfs-89xei, resin anfs-tzel4; optic after hearth, zinc its counterpart; dill told of turnip and sagebrush. The words: Quire, workflow, category in the consumers' glossary, store engine and the document layers in the developers'; the AGENTS.md block and docs/architecture/document-layers.md (kernel 96a2c208, job pasture-layers, ff-merged, removed). Cream's views v1 and v2 marked superseded. Alias duplicates funnel, sardine and tailor fixed (walnut's log). needs: person off: every question answered.
 - Made the one item for Quire, the document types and the document layers (the person, 2026-12-28): venture (anfs-pfjaa) dropped and merged in (its decided rules section 6; its Q29, Q36, Q34 as Q7-Q9; its rounds, the items round next, section 7); Q3 decided and Q5 rewritten from the person's review, Q4 (quire data only) and Q6 (the overrides' file) asked, Q20 no new term, Q26 the store words (venture Q33 against the person's 'plain store'), Q27 the timing rule (Plan step 5). Q1-Q27 renumbered; title changed, file name kept. crag and shale now after this item; optic, elk and cream point here.
