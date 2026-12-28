@@ -192,6 +192,26 @@ that leaf's spaces.
 - Decided: anfs-udzpy
 - See: the runtime's README (anfs-io/runtime)
 
+### state (the bus's)
+
+A value whose only home is a key in its owner's KV bucket on the bus: what holds until it changes
+(dispatch's pause, the breaker, anfsd's records of approvals and runs), as against an event, which
+says what happened. Its owner alone writes it; a reader that cannot read it fails closed.
+
+- Decided: anfs-1e99h Q13
+- See: the events spec, SPEC.md §13 (anfs-io/events)
+
+### projection
+
+The owner's copy, on the bus, of a file that stays the truth: a key in its KV bucket that another
+tool reads instead of the file, since a block is read only by its package (wsm's of the installed
+spaces, `wsm projection apply`; agm's of each space's coordinator and routes, `agm route apply`).
+Published in full on a change, when the bus is installed or anfsd starts, and on request; one that
+is missing describes nothing (failing closed).
+
+- Decided: anfs-1e99h Q5, Q6, Q13
+- See: the events spec, SPEC.md §13 and REGISTRY.md (anfs-io/events)
+
 ## Where data lives
 
 ### record
