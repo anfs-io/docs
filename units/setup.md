@@ -47,7 +47,7 @@ are ordinary commands, and a manifest at each level says which to run.
 
 | Question | Command | Notes |
 | --- | --- | --- |
-| Your GitHub / GitLab / other account? | `git account add -i` (`--host`, `--user`) | checks `<host>/<user>.keys` for public keys |
+| Your GitHub / GitLab / other account? | `git account create -i` (`--host`, `--user`) | checks `<host>/<user>.keys` for public keys |
 | Your public key | `ssh key add -i` | "I don't know" → a new key pair. Keys at the host but no private key here → a new key (or one from the password manager) |
 | A password manager? | `secrets add -i` (a provider: 1Password, Bitwarden, KeePassXC, age, the OS keychain) | "I don't know / none" → a no-subscription one: age or KeePassXC (local), Vaultwarden (remote: a pcm container) |
 | Your org's space? Its name? | `wsm create -i` | `wsm file adopt` moves files into a source |
