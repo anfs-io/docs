@@ -12,7 +12,10 @@ rounds:
       - id: Q1
         prompt: 'Q1. Three public classes (setting, path, context value), everything else internal. Rec: yes.'
         type: bool
-        state: open
+        state: answered
+        answered_by: human:robertroach
+        answered_at: "2026-12-28T16:23:16+08:00"
+        value: true
       - id: Q2
         prompt: 'Q2. `ANFS_` on every public name, a tool''s settings included (`PCM_HEALTH_TIMEOUT` to `ANFS_PCM_HEALTH_TIMEOUT`); no internal name starts `ANFS_`. Rec: yes.'
         type: bool
