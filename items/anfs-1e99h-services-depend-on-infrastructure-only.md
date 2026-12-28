@@ -8,6 +8,7 @@ unit: agents
 alias: [haven]
 created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T11:41:45+08:00"}
+needs: person
 ---
 
 # Services depend on infrastructure only: agm and anfsd talk over the bus, not each other
@@ -119,6 +120,21 @@ The REST grammar was decided 2026-12-25 (its names are all this item needs, Q4),
 The person (2026-12-25): `anfsd inbox` (agm message answer and send --ask's transport today) is removed by this work, not kept: the bus delivers answers, then the command and answer.json go (anfs-5biq8).
 
 **Answered** (Q12, the person, 2026-12-28: yes; it was numbered 2026-12-27): agm and the bus. The item says agm depends on nats; the person said the base has no bus (2026-12-15), and agm is in the base. As built, agm uses anfs/nats's `kv.sh` when it is installed and says so (exit 69, "the bus (anfs/nats) is not installed here") for `pause`, `resume` and `paused` without it; `agm message answer` and `send --ask` need only the event log; agm's package.yml does not depend on anfs/nats. Recommendation: keep it so (the bus optional for agm, needed only by what talks to anfsd).
+
+## Q7: the prompt hook's KV read, measured (2026-12-28)
+
+Measured on this Mac against a throwaway nats-server (the pinned v2.15.1, a temp HOME), 20 reads
+each: the prompt hook today (`agm message count --json`, reading anfsd's `inbox/summary.json`)
+takes 29 ms a prompt in all, its file read 0.16 ms. The same summary as a key in anfsd's bucket,
+read through kv.sh (`anfs_kv_get`: the nats CLI, a temp file, the port and password read): 36 ms
+(the nats CLI alone 16 ms). Q7 a as written puts that on every prompt: about 65 ms where it is 29.
+
+**Needs the person:** Q7 a with the read where? (a) as decided: the hook reads anfsd's key on
+every prompt (+36 ms a prompt); (b) anfsd's state in its bucket as decided, and agm's session
+watch (its own service, Q8) mirrors the summary key into agm's own state file as it changes, so
+the hook reads agm's file (0.2 ms) and anfsd's library still goes; (c) keep anfsd's summary file
+for the hook alone. Rec: b (Q7 a's rule kept, the hook as fast as today; it needs Q8 landed).
+Q7's build waits for this answer; Q5, Q6 and Q9 are landed, Q8 and Q13's validate go on.
 
 ## Log
 
