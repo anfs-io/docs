@@ -48,3 +48,9 @@ of one link per package, as `<tool>.d` is now; `<tool>.d` goes, `anfs_lib_ext` r
 `renames` moved the tools' own libraries (the rest of the spec) and left the adapters and core's
 git hook runner (`anfs-git-hooks`, named by every repo's `core.hooksPath`) in `~/.local/lib`
 (paths.sh's `_ANFS_LIB_LOCAL`) until this is answered.
+
+## Log
+
+### 2026-12-29
+
+- Landed 2026-12-29 by ~/anfs-updater (run 20261228T221125Z-95608, done and verified): job renames ff-merged, kernel 40061af3, extensions d1f35dd, anfs 619449f, runtime 6b54c97, sdk e35bfb4; anfsd rebuilt; anfs migrate relinked 16 packages and rewrote 3 local.env files. Two runs before rolled back cleanly: macOS chmod refused -- after the mode (fixed in 40061af3 with a test), then the ui check ran 1 s after its start (the plan now waits 60 s). Open: the person's questions on this item, the old names in cnfs, lgat and rws files (11 said), the SDK schema re-export.
