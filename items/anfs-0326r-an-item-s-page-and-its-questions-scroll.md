@@ -3,10 +3,11 @@ type: item
 id: anfs-0326r
 title: "An item's page and its questions scroll together: each pane should scroll on its own"
 kind: bug
-state: draft
+state: done
 unit: ui
 alias: [wayside]
 created: 2026-12-28
+closed: 2026-12-28
 generated: {by: claude-code, at: "2026-12-28T18:15:30+08:00"}
 ---
 
@@ -25,4 +26,5 @@ committed on its own.
 
 ### 2026-12-28
 
+- state: draft → done (claude-code)
 - The ui-kit's .pane-layout (sdk 2043f7e): from 64rem an app shell, each child of the layout its own scroll container, top bar, rail, tabs and crumbs fixed; the filter pages' flex: none scoped to pages with a filter layout. wim's item page and dsm's notice page use it (kernel 26ba5924); under 64rem the page scrolls as one, unchanged. Checked headless at 1440 and 1100, light and dark: wheel over the item scrolls it 1500px, the questions stay at 0, then the questions scroll and the item stays; the window never moves; 390 and 900 scroll as one page. Items list, Events, a document, a unit, Home, a space and Skills lay out as before; no page errors. New wim test (questions_test: the two panes); wim's plugin suite: only main's own failure; dsm's suite errors on main too (its questions page not a kind in the test image), so the notice page is unchecked in a browser (no store here has notices). Takes effect at the next anfs ui restart.
