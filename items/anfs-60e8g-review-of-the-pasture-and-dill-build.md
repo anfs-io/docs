@@ -239,6 +239,8 @@ which is said plainly.
 
 **Decided:** (the person, 2026-12-28) Q11 yes (resin lands first, its allow-list today's debts each with the item removing it, optic or sagebrush, pendant's id copies included); Q12 yes (each job's agent writes and logs its item's Plan before code; sagebrush split in three: the feature catalog parsed once, the units' decisions and the glossary's items through wim, what optic left); Q13 yes (turnip right after hearth; bluebell's own item kind left out until a store asks).
 
+**Decided:** (the person, 2026-12-28) Q4 yes (1b is 7hf2x and 54g1f only, now, beside the rename job; the move onto anfs-model an item of its own after piglet and flicker; 54g1f's path(record) over today's results until then); Q5 yes, as amended (the ui's suite in the dev image, the person's podman exception; a job's own ui on its own port, its state in the job's scratch, never on the live bus; no test gems on the host); Q14 yes (wim stats owns the counting, rsm reads `wim stats --json`); Q15 yes (a dsm read of an attachment's file, type by extension, size-capped, base64 in --json, bats first, then the route; its own fixture image).
+
 ## Verdict
 
 Start with changes. hearth (with 6 and 7), resin (11) and walnut (2, 8) can start now; optic waits
