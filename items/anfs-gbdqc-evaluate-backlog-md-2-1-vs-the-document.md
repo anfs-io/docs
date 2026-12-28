@@ -167,7 +167,12 @@ Risks: a lowest common denominator (the union, capabilities and the overlay answ
 churn (nine releases in nine days: pinned, fixtures, one package); a CLI call per read (the index
 caches); two writers on one Backlog.md project (its `--revision` and our `--if`).
 
-**Needs the person:**
+Asked (answered below):
+
+**Decided** (the person, 2026-12-28): y all, Q12 c. With it: Jira, Asana and the other ticket systems with a
+large installed base join the task backends after Linear (the log); the words of Q4 and Q13 are settled
+with silver's (anfs-t11yo's questions); the diagram is replaced by the document families eval's; the
+adapter's path is silver's amended Q8 (`~/.local/lib/anfs/tools/wim/<contract>/<package>`).
 
 1. Task backends behind wim's command contract (cowbell's grammar, the SDK's types), every
    consumer (the ui over RPC, agm, dsm's questions, anfsd) using only that. Rec: yes.
