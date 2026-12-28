@@ -20,7 +20,10 @@ rounds:
       - id: Q2
         prompt: 'Q2. Flow''s extra data comes from the command: `wim graph show --json` gains `--all`, `ready_next` and `in_scope`; the page computes only the layout. Rec: yes.'
         type: bool
-        state: open
+        state: answered
+        answered_by: human:robertroach
+        answered_at: "2026-12-28T17:44:35+08:00"
+        value: true
       - id: Q3
         prompt: 'Q3. Flow''s recommended item is the head of `wim list --unblocked` (ready, not blocked, by priority, then unblocks, then oldest), shown with its reason in words. Rec: yes.'
         type: bool
