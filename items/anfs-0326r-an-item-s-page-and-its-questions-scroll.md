@@ -20,3 +20,9 @@ whose panes are each their own scroll container: the item's content in the middl
 own, the questions' side panel on its own, the rail and the header staying put. A headless browser
 check that scrolling one pane leaves the other where it was. Before dill's (anfs-l3ntf) work,
 committed on its own.
+
+## Log
+
+### 2026-12-28
+
+- The ui-kit's .pane-layout (sdk 2043f7e): from 64rem an app shell, each child of the layout its own scroll container, top bar, rail, tabs and crumbs fixed; the filter pages' flex: none scoped to pages with a filter layout. wim's item page and dsm's notice page use it (kernel 26ba5924); under 64rem the page scrolls as one, unchanged. Checked headless at 1440 and 1100, light and dark: wheel over the item scrolls it 1500px, the questions stay at 0, then the questions scroll and the item stays; the window never moves; 390 and 900 scroll as one page. Items list, Events, a document, a unit, Home, a space and Skills lay out as before; no page errors. New wim test (questions_test: the two panes); wim's plugin suite: only main's own failure; dsm's suite errors on main too (its questions page not a kind in the test image), so the notice page is unchecked in a browser (no store here has notices). Takes effect at the next anfs ui restart.
