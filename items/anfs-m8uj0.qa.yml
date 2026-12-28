@@ -104,4 +104,8 @@ rounds:
       - id: Q14
         prompt: 'Q14. The board''s drag (state by `wim update` over RPC) and lanes by unit come after Flow, the peek and Stats (step 5), not first. Rec: yes.'
         type: bool
-        state: open
+        state: answered
+        answered_by: human:robertroach
+        answered_at: "2026-12-28T17:56:10+08:00"
+        value: false
+        note: 'reworded and taken (the person, 2026-12-28): no drag and drop; the board is for viewing, a state change comes from the peek''s buttons or the item page through wim update; lanes by unit kept as a view'
