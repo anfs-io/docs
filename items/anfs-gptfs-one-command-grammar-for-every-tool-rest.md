@@ -282,6 +282,16 @@ does what wsm install does); `session.input` to `session.sent` (agm session send
 it and the row names it. (3) Q13's fixture run: where a package says what to run each `-n`
 with. Rec: `tests/dry-run.tsv` in the package (a command and its arguments a line), run by the
 dry-run row in its temp HOME.
+**Needs the person:** bitwarden's job (2026-12-28), done on its branch and not merged: the
+installed `~/Library/LaunchAgents/io.anfs.bitwarden.plist` runs `bitwarden agent`, which the job
+renames `__agent` (its service argv in lib/bitwarden/session.sh). extensions is linked, so a merge
+is live at once: the next start of the service (a login, a restart) would run a command that is
+gone, and no agent would end a session at its timeout. Branch `cowbell-bitwarden` (extensions
+b5798e2, job cowbell-bitwarden: bitwarden.bats 19/19, vsm-plugin.bats 14/14, validate grammar
+ok). Rec: merge it (`git merge --ff-only cowbell-bitwarden` in extensions, after a rebase onto
+main), then at once `ppm install bitwarden` (post_install writes the plist again with
+`__agent` and reloads the service; the session it holds is locked when it stops), then `agm job
+remove cowbell-bitwarden -y`.
 
 ## The renames
 
