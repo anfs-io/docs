@@ -34,8 +34,8 @@ anfs. The person liked Backlog.md's terminal ui.
 
 ## Where it sits (the coordinator's sketch, 2026-12-28, for the person before the questions)
 
-Quire names the whole document store (dsm and wim, all its document types), not only its tasks;
-its native items are one task backend among several. dsm keeps its wide remit and asks wim for
+Quire (placeholder) is our native task backend, the equivalent of Backlog.md, Linear and Jira: not
+the document store, which keeps its own name (the person, 2026-12-28, correcting the coordinator). dsm keeps its wide remit and asks wim for
 items; wim alone knows which task backend a store uses.
 
 ```mermaid
@@ -45,14 +45,14 @@ flowchart TB
     agm["agm, anfsd"]
     agents["agents, the person (CLI)"]
   end
-  subgraph quire["Quire (placeholder): the document store"]
+  subgraph store["The document store"]
     dsm["dsm, the document store manager<br/>layout, document types, index and search,<br/>refs, Q&A, glossaries, validate"]
     docs[("documents: glossaries, ADRs, guides,<br/>marketing, reports, research")]
     wim["wim, the work items manager<br/>the task contract: list, show, create, update;<br/>units, epics, the board"]
     dsm --- docs
   end
   subgraph backends["Task backends: one package each, meta.wim.backend"]
-    native["Quire items (native)<br/>items/ in the document store"]
+    native["Quire (placeholder), native<br/>items/ in the document store"]
     blmd["Backlog.md<br/>a project's backlog/, its CLI pinned"]
     linear["Linear (later)<br/>its API, the token in vsm"]
   end
@@ -72,9 +72,9 @@ flowchart TB
   included, read through wim), search, refs, Q&A and validation. It does not pick task backends.
 - **wim** owns items and their contract; the store's `store.yml` names the task backend for its
   items (Q7), and wim dispatches to it.
-- **Quire against Backlog.md**: Quire's task side (wim over its native items) does what Backlog.md
-  does; Quire as a whole is wider (documents, glossaries, Q&A, a tree of stores). So backend 1 is
-  "Quire's native items", and Q4 and Q13 name it so.
+- **Quire against Backlog.md**: one for one. Quire is wim's native task backend, as Backlog.md,
+  Linear and Jira are others; the document store around it (documents, glossaries, Q&A, a tree of
+  stores) is dsm's and is not Quire.
 
 ## Plan
 

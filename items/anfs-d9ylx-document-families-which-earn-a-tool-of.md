@@ -77,7 +77,7 @@ flowchart TB
     agents["agents, the person: the CLI"]
     agm["agm, anfsd"]
   end
-  subgraph quire["Quire (placeholder): the document store"]
+  subgraph store["The document store"]
     dsmi["dsm, the one interface<br/>show, list, search, ask, validate, over every family"]
     subgraph tools["Family tools: each its own actions and rules"]
       wim["wim: work<br/>items, units, epics, logs"]
@@ -93,7 +93,7 @@ flowchart TB
     files[("git and Markdown: the store, its child stores")]
   end
   subgraph tb["Task backends: an adapter package each"]
-    native["Quire items (native)"]
+    native["Quire (placeholder), native"]
     blmd["Backlog.md"]
     linear["Linear (later)"]
     jira["Jira, Asana, others (later)"]
