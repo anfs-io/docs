@@ -3,11 +3,12 @@ type: item
 id: anfs-1edxb
 title: "Jira, Asana and other large-installed-base ticket systems as task backends, after Linear"
 kind: idea
-state: draft
+state: dropped
 unit: dsm
 after: [anfs-z5jx6]
 alias: [moon]
 created: 2026-12-28
+closed: 2026-12-28
 generated: {by: claude-code, at: "2026-12-28T11:26:37+08:00"}
 ---
 
@@ -21,3 +22,9 @@ Each a package behind wim's contract, as Linear is: remote, its token in vsm, it
 declared (no path, no commits, not offline), its workflow states onto Q29's categories, the overlay
 keeping what it lacks. Jira first (the largest installed base), then Asana; others as a project
 asks. An evaluation of each API before it is built.
+
+## Log
+
+### 2026-12-28
+
+- state: draft → dropped (claude-code): dropped (the person, 2026-12-28): task backends for Backlog.md and Jira closed after trowel's (anfs-l6q2n) critical eval; the Quire idea goes on in an item of its own

@@ -37,7 +37,6 @@ Its open items came here from the units they were filed under before dsm had its
 - [anfs-rp3dk](../items/anfs-rp3dk-wim-extract-the-work-half-of-dsm-items.md) plan, draft: wim: extract the work half of dsm (items, units, the graph) into its own tool, nothing else changed
 - [anfs-31njv](../items/anfs-31njv-the-q-a-on-items-one-question-noun-every.md) plan, draft: The Q&A on items: one question noun, every ask a question, in the ui and onboarding
 - [anfs-e1zqi](../items/anfs-e1zqi-wim-epics-the-record-epic-on-items-sub.md) plan, draft: wim epics: the record, epic: on items, sub-epics, their order, derived progress, the commands
-- [anfs-1edxb](../items/anfs-1edxb-jira-asana-and-other-large-installed.md) idea, draft: Jira, Asana and other large-installed-base ticket systems as task backends, after Linear
 - [anfs-akuyt](../items/anfs-akuyt-dsm-s-readers-as-consumers-of-wim-s.md) plan, draft: dsm's readers as consumers of wim's contract: index, Q&A, refs, attachments, validate
 - [anfs-d9ylx](../items/anfs-d9ylx-document-families-which-earn-a-tool-of.md) plan, draft: Document families: which earn a tool of their own, as items have wim; the rest stay types under dsm
 - [anfs-hobec](../items/anfs-hobec-wim-s-own-terminal-ui-over-the-contract.md) idea, draft: wim's own terminal ui over the contract, only if lamb's trial shows terminal use
@@ -56,6 +55,7 @@ Its open items came here from the units they were filed under before dsm had its
 - [anfs-941c](../items/anfs-941c-chorus-export-import-tool-adapters-for.md) idea, dropped: dsm export|import <tool>: adapters for beads, spec-kit, Backlog.md, Linear
 - [anfs-9lut](../items/anfs-9lut-export-items-to-beads-and-linear-format.md) idea, dropped: Export items to beads and Linear (FORMAT.md 6's mapping)
 - [anfs-5dab](../items/anfs-5dab-chorus-0-14-fixes-from-cnfs-s-conversion.md) task, dropped: dsm: the fixes from cnfs's conversion to format 2 (appwork's feedback)
+- [anfs-1edxb](../items/anfs-1edxb-jira-asana-and-other-large-installed.md) idea, dropped: Jira, Asana and other large-installed-base ticket systems as task backends, after Linear
 - [anfs-2nzpk](../items/anfs-2nzpk-trial-rws-s-document-store-converted-in.md) task, dropped: Trial: RWS's document store converted, in Backlog.md's app, then through anfs
 - [anfs-gbdqc](../items/anfs-gbdqc-evaluate-backlog-md-2-1-vs-the-document.md) plan, dropped: Pluggable task backends: wim's contract; Quire (native) first, then Backlog.md, then Linear
 - [anfs-l6q2n](../items/anfs-l6q2n-evaluate-river-s-quire-contract-against.md) plan, dropped: Evaluate: river's Quire contract against Backlog.md 2.1.1 and our code (critical)
