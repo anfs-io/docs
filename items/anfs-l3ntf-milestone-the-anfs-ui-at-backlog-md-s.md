@@ -35,5 +35,6 @@ the ui on the phone, the PWA, push), then fleet.
 
 ### 2026-12-28
 
+- Pasture's (anfs-s38n0) follow-ups placed in this milestone (2026-12-28): turnip (anfs-s8q3a, pasture Q14: the ui's states, priorities and file pattern from wim's commands) is part of phase 1, the plumbing; sagebrush (anfs-89xei, pasture Q15: the document layers' debts refactored, the timings taken again) sits after phase 1 lands and before phase 2 starts.
 - Phase 2 split again (the person, 2026-12-28): 2a delivers elk Q4-Q9 (the graph's drafts and lit paths, the layout ported, the peek, the colour roles) on its branch, then a review by the person; 2b, a separate job after, takes Q10-Q14 once they are answered (Q12's ⌘K liked; Q14's drag and drop doubted).
 - Built in two jobs (the person, 2026-12-28): phase 1, the plumbing, one job merged to main: wim graph show's --all, ready next and in scope (elk Q2), the recommended item (Q3), wim stats --json (Q8), the ui on anfs-model's records, the path glue (anfs-54g1f), plain /items/graph and /items/stats routes, the ui serving a document's images (anfs-7hf2x), each step timed before and after. Phase 2, the ui, a second job from that clean main: elk Q4-Q7, Q9-Q14.
