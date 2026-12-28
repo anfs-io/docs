@@ -5,7 +5,6 @@ title: "Architecture review: how every tool fits, and where anfs wraps, plugs or
 kind: plan
 state: draft
 unit: design
-after: [anfs-s6ld2]
 needs: person
 alias: [silver]
 created: 2026-12-28
