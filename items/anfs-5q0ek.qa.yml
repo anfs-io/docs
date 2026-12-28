@@ -144,7 +144,10 @@ rounds:
         options:
           - a
           - b
-        state: open
+        state: answered
+        answered_by: human:robertroach
+        answered_at: "2026-12-28T16:23:31+08:00"
+        value: a
       - id: Q19
         prompt: 'Q19. A domain-modeling session on the words: "context value" (or another) and "internal variable" for the classes, beside **setting**; and whether "paths register" and "root" become developers'' terms. Rec: yes.'
         type: bool
