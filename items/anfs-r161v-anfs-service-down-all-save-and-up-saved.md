@@ -3,10 +3,11 @@ type: item
 id: anfs-r161v
 title: "anfs service down --all --save and up --saved: services and agents' sessions round an upgrade"
 kind: task
-state: ready
+state: done
 unit: cli
 alias: [alpha]
 created: 2026-12-28
+closed: 2026-12-28
 generated: {by: claude-code, at: "2026-12-28T22:36:28+08:00"}
 ---
 
@@ -71,6 +72,7 @@ tests pass; merged ff-only. Never run against the live machine by an agent.
 
 ### 2026-12-28
 
+- state: ready → done (claude-code)
 - Built and merged: anfs service down --save / up --saved, agm's hook
   Merged to kernel main ff-only (32d456b8, 8bd3aa63), not pushed.
 
