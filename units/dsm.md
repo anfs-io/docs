@@ -39,7 +39,6 @@ Its open items came here from the units they were filed under before dsm had its
 - [anfs-rp3dk](../items/anfs-rp3dk-wim-extract-the-work-half-of-dsm-items.md) plan, draft: wim: extract the work half of dsm (items, units, the graph) into its own tool, nothing else changed
 - [anfs-31njv](../items/anfs-31njv-the-q-a-on-items-one-question-noun-every.md) plan, draft: The Q&A on items: one question noun, every ask a question, in the ui and onboarding
 - [anfs-e1zqi](../items/anfs-e1zqi-wim-epics-the-record-epic-on-items-sub.md) plan, draft: wim epics: the record, epic: on items, sub-epics, their order, derived progress, the commands
-- [anfs-livyz](../items/anfs-livyz-wim-log-create-fails-on-a-large-item-the.md) bug, draft: wim log create fails on a large item: the front matter read through a pipe gets SIGPIPE
 - [anfs-gbdqc](../items/anfs-gbdqc-evaluate-backlog-md-2-1-vs-the-document.md) plan, draft: Pluggable task backends: wim's contract; Quire (native) first, then Backlog.md, then Linear
 - [anfs-939eo](../items/anfs-939eo-chorus-index-awk-over-every-path-hits.md) bug, done: dsm index: awk over every path hits ARG_MAX past ~8k files (links, tasks, needs lost)
 - [anfs-yka2u](../items/anfs-yka2u-cnfs-run-wsm-migrate-and-dsm-migrate-on.md) task, done: cnfs: run wsm migrate and dsm migrate on its spaces and docs stores (dsm 0.1.0)
@@ -50,6 +49,7 @@ Its open items came here from the units they were filed under before dsm had its
 - [anfs-dtfmd](../items/anfs-dtfmd-dsm-search-its-sql-goes-to-a-guessable.md) bug, done: dsm search: its SQL goes to a guessable /tmp name the sqlite3 shell then runs
 - [anfs-gdn12](../items/anfs-gdn12-dsm-a-new-item-can-take-a-notice-s-id-in.md) bug, done: dsm: a new item can take a notice's id in a store that is also the register (anfs/docs)
 - [anfs-wck8u](../items/anfs-wck8u-dsm-an-unquoted-dsm-agent-breaks-the.md) bug, done: dsm: an unquoted DSM_AGENT breaks the generated: line of the front matter it writes
+- [anfs-livyz](../items/anfs-livyz-wim-log-create-fails-on-a-large-item-the.md) bug, done: wim log create fails on a large item: the front matter read through a pipe gets SIGPIPE
 - [anfs-qqh1n](../items/anfs-qqh1n-dsm-s-stores-cache-never-sees-a-store.md) bug, done: dsm's stores cache never sees a store that appears after it was built (a space moved or installed)
 - [anfs-yglr7](../items/anfs-yglr7-dsm-doc-create-attach-ignores-dry-run.md) bug, done: dsm doc create --attach ignores --dry-run, --from and --replace
 - [anfs-5dab](../items/anfs-5dab-chorus-0-14-fixes-from-cnfs-s-conversion.md) task, dropped: dsm: the fixes from cnfs's conversion to format 2 (appwork's feedback)
