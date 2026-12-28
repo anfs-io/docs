@@ -111,3 +111,9 @@ Answer in the ui (the questions beside this item) or here: `elk Q<n>`.
 
 **Needs the person:** the answers to Q1-Q14 above (a batch; `y all` takes every Rec). Then step 1
 starts with wim's three fields.
+
+## Log
+
+### 2026-12-28
+
+- Design write-up of Backlog.md 2.1.1's web ui attached (research): Flow first (computed and drawn, against wim graph show: depth and unblocks are the same maths; missing ready_next, in_scope, --all), the other screens, Statistics (charts read against the dataviz skill; their stage palette fails the validator), tokens, motion, states, the mapping onto ruby_ui and the ui-kit, what not to lift, the licence. 43 screens of the live demo (headless shell, GETs only) and 10 of ours. Plan rewritten on wim's commands, Flow first; Q1-Q14 asked beside the item.
