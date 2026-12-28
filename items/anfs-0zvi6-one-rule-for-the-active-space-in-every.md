@@ -215,6 +215,20 @@ shows the plan; the branches are left unmerged, with what the person must do at 
 
 ## Log
 
+### 2026-12-29
+
+- renames job rebased onto main; main's new code on the decided names; migrate's relink order fixed; not merged: needs the person's go
+  Job `renames` rebased onto main (alpha's service save, magma's updater, the dsm attachment, the ui's kinds); not merged, not pushed.
+
+  - Heads: kernel fdd86203 (was f3d6f72d), sdk e35bfb4 (was 75c5feb); extensions d1f35dd, anfs 619449f, runtime 6b54c97 unchanged (their mains had not moved). Each is a fast-forward of its main.
+  - Conflicts (kernel): upgrade.sh, upgrade.bats, dsm README (pug's pass taken again on main's text: the map re-applied); anfs.env (main's service and upgrade settings beside the Context heading, its internals under Internal); agm's bin (save.sh sourced from lib/anfs/tools/agm); agm.env (AGM_SAVE_WAIT a setting, not Context). sdk: none.
+  - New on main, by the rules: ANFS_UPDATER -> ANFS_UPDATER_BIN; AGM_SAVE_WAIT -> ANFS_AGM_SAVE_WAIT; DSM_ATTACHMENT_MAX -> ANFS_DSM_ATTACHMENT_MAX; _ANFS_SERVICE_STATE/_HOOKS/_AFTER/_DEPS, _ANFS_SVC_PID, _ANFS_SVS_ARGV, _AGM_SAVE_POLL, _AGM_SAVE_AGM; ANFS_UPDATER_FAILED a context value; renames.tsv has the settable ones. save.sh under lib/anfs/tools/agm. dsm attachment show takes the shared --space; agm __save restore names each session's saved space. ~/anfs-updater reads no renamed variable anfs sets: unchanged (its self-test 31/31 with a TMPDIR without a trailing slash; 30/31 with macOS's default TMPDIR, as on main: a path compare of "T//x" with "T/x").
+  - Found and fixed: after the merge, anfs migrate's checks ran pmm's and pcm's new code before the relink, whose libraries were not yet at ~/.local/lib/anfs/tools/<tool>: migrate refused (75), so the plan's apply would have rolled back. Each library still flat is now given its package's (ANFS_<TOOL>_LIB_HOME) for the checks and steps (fdd86203, with a migrate-host test, red without it).
+  - Suites (temp HOME, fakes first, bats by file): core service-save, upgrade, settings, config, validate, migrate, migrate-host, bash, scope, service, service-path, path, events, job, upgrade-leftovers; every agm, dsm, updater and updates file; pcm, pmm, wsm and agm migrate: pass or fail as on main (job 13, config 17, upgrade-leftovers 1-3, wsm migrate 1 and 4), but agm listen-idle 2, a timing test whose listener must reach its lease check within 0.6 s: both trees take about 0.6 s (measured within 10 ms of each other), main passes it narrowly, the branch fails it. ownership, layering, calls pass; anfs tool validate agm, dsm, core: no row worse than main. Not run: the SDK's tests (its bundle's gems are not installed here).
+  - anfs migrate -n in a temp HOME mimicking this machine (its links, its local.env names, the environment's old names, the tools on PATH): 16 libraries relinked (ppm install -r -c -s -y of 16 packages), 3 local.env files rewritten (anfsd, dsm, vsm), 11 old names in the environment said, nothing to move; wsm's, agm's, pmm's and pcm's steps ran.
+  - upgrade.plan: [record] checks each renames is a fast-forward of its main; apply and rollback as before (the same 16-package reinstall). ~/anfs-updater run upgrade.plan -n: 15 record, 8 apply, 4 verify, 10 rollback steps, in order.
+  - After the merge: the SDK's schema exported again from the merged kernel (bin/export-schema).
+
 ### 2026-12-28
 
 - renames job built (pigeon, pug, weasel), suites pass or fail as on main; not merged: needs the person's go
