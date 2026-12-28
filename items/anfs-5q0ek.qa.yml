@@ -29,7 +29,10 @@ rounds:
         options:
           - a
           - b
-        state: open
+        state: answered
+        answered_by: human:robertroach
+        answered_at: "2026-12-28T16:23:29+08:00"
+        value: a
       - id: Q4
         prompt: 'Q4. `ANFS_<NAME>` is core''s alone: a tool''s name is reserved against core''s first words and the bases, and an extension or a resource never uses core''s form for its own (`ANFS_SHELL`, `ANFS_GRAFANA_RUN`, `ANFS_IMAGE_*` move to their owners''). Rec: yes.'
         type: bool
