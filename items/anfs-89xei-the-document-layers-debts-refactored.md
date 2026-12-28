@@ -31,6 +31,6 @@ pattern meanwhile (Q10).
   as far as no family tool is needed for it; and any reader still going to files.
 - **The timings taken again** (Q15, Q27): the same measures as on main before, reported beside
   pasture's first ones.
-- Done, the ratchet (the ninth follow-up) has an empty allow-list (Q16).
+- Done, the ratchet (resin, anfs-tzel4) has an empty allow-list (Q16).
 
 **Measured** (pasture Q27, its Plan step 5): on main first, then on its branch, on the same machine: `wim list`, `wim show`, `dsm show`, `dsm search` and `dsm validate` on this document store's items, agm's prompt hook, and the ui's item pages (the list and an item's page); the before and after in its log and its merge.

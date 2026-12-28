@@ -23,7 +23,7 @@ A ratchet holds the store side, as `tests/ownership.sh` does (pasture Q16).
   (wim's `state`, `alias`, `items/` ...), read from the kinds' declarations, so a new break
   fails at once.
 - **The allow-list**: `<path>:<kind>:<what> <item-id>`, only shrinking; empty once the debts
-  refactor (the eighth follow-up) lands, so this item lands after it with none.
+  refactor (sagebrush, anfs-89xei) lands, so this item lands after it with none.
 - Run by `anfs tool validate dsm` and its own bats, beside ownership, layering and calls.
 
 **Measured** (pasture Q27, its Plan step 5): on main first, then on its branch, on the same machine: `wim list`, `wim show`, `dsm show`, `dsm search` and `dsm validate` on this document store's items, agm's prompt hook, and the ui's item pages (the list and an item's page); the before and after in its log and its merge.

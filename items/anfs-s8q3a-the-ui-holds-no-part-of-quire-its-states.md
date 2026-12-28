@@ -24,7 +24,7 @@ pattern come from wim's commands, so a document store's own workflow (Q7) reache
 - **What goes** (pasture section 3): the states and priorities as constants (`wim/ui/lib/wim_ui.rb:12-13`,
   `filters.rb:21`, `views/items.rb:262`, `:292`, `plugin.rb:193`) and the store engine's encoding
   held by a client (`wim_ui.rb:19`, `ITEM_FILE`); the id pattern (`wim_ui.rb:15`) the store
-  engine's, given out by its command (the fifth follow-up).
+  engine's, given out by its command (pendant, anfs-9dfza).
 - **The command first** (the space's rule): what the ui needs that wim's commands do not give is a
   command (or a `--json` key) of wim's, tested, before the ui uses it.
 

@@ -25,7 +25,7 @@ idea" to reuse one).
   and `wim create` gives a word no item of the document store has had. A closed item made active
   again keeps its word.
 - **The words are Quire's** (Q13): their list overridable in the document store's `quire.yml`
-  (the second follow-up).
+  (bluebell, anfs-cjpp8).
 - **The lint** (`[lint: alias]`): an alias two items have, open or closed, is an error.
 - **The consumers' glossary**: alias's "it passes to another item once this one is closed" goes, in
   this item's commit.
