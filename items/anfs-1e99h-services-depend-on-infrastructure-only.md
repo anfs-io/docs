@@ -141,12 +141,12 @@ Q7's build waits for this answer; Q5, Q6 and Q9 are landed, Q8 and Q13's validat
 Built on the job cowbell-routes, not merged: kernel d9cb6c18 (anfs/agm's install writes and loads
 `io.anfs.agm-watch` / `anfs-agm-watch.service`, running `agm __watch`, with the backoff anfsd's
 sessionwatch had; `agm validate installed` has its row; `anfs bus status` loses its row and
-anfsd.env `ANFSD_WATCH`), runtime c20a1c5 (`internal/sessionwatch` and `ANFSD_WATCH` gone). Suites
+anfsd.env `ANFSD_WATCH`), runtime c5172db (`internal/sessionwatch` and `ANFSD_WATCH` gone). Suites
 ok: agm.bats 26, upgrade.bats 8, headless.bats 22, bus.bats 30, anfsd.bats 12, `go test ./...`.
 It moves a live service: merged and anfsd rebuilt, nothing runs the watch until `ppm install -r
 anfs/agm` loads the new one (the pid lock, 75, lets the two run side by side in between).
 
-**Needs the person:** the go to land Q8: ff-merge kernel d9cb6c18 and runtime c20a1c5, `ppm
+**Needs the person:** the go to land Q8: ff-merge kernel d9cb6c18 and runtime c5172db, `ppm
 install -r anfs/agm` (loads `io.anfs.agm-watch`), then rebuild and restart anfsd (its watch ends).
 Rec: go, in that order, so a watch runs throughout.
 
@@ -154,7 +154,7 @@ Rec: go, in that order, so a watch runs throughout.
 
 ### 2026-12-28
 
-- Q8 built, not merged (a live service moves): kernel d9cb6c18, runtime c20a1c5 on cowbell-routes; needs the person's go (the item's Q8 section).
+- Q8 built, not merged (a live service moves): kernel d9cb6c18, runtime c5172db on cowbell-routes; needs the person's go (the item's Q8 section).
 - Q13's validate landed: agm validate installed has a projection row a space (ok, fail when not on the bus or not as space.yml says, warn for a space gone) and wsm projection validate the same for wsm's; each owner's apply and validate share one plan. kernel cb24e2f3. Live: every projection ok.
 - Q6 landed: wsm projection apply publishes the installed spaces into wsm's bucket (space.<host>.<id>: each row, its blocks as sections, its policy rows; spaces.<host>: the list), on install/remove, anfs bus up/restart/reload and anfsd's clock; wsm is a KV owner (nats reloaded, SIGHUP); anfsd's Discover reads them, no wsm ls or policy ls; the list missing loads no space. kernel b6ad0cad, runtime 1ddb9f9, events 2620af2; anfsd rebuilt and restarted: 11 spaces, 3 notify routes, dispatch paused.
 - Q9 landed: agm message send --ask's message.sent carries job_dir and the job's repos (every repo when none asked; the job must exist); anfsd's RequestManual reads the job there (absolute, clean, ending in the job's name), no agm job path, Lander.Agm gone; an ask without it is approval.failed. kernel 58c9f91b, runtime 9a17f97, events 7161f0a.
