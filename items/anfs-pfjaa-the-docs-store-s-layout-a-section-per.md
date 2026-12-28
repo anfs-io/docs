@@ -380,10 +380,10 @@ the store supports deterministically: a tag vocabulary the store declares (its v
 sub-store's `store.yml`, so validate catches a misspelt tag), and an epic, either a kind the
 store adds (Q29's store-defined values) or a parent of items; settled with the items sub-store.
 
-**Blocked by:** the items round waits for wim's task contract, [river (anfs-wlhl8)](anfs-wlhl8-wim-s-task-contract-capabilities.md),
-and dsm's readers on it, [optic (anfs-akuyt)](anfs-akuyt-dsm-s-readers-as-consumers-of-wim-s.md): lamb's (anfs-gbdqc) Q8 order,
-decided 2026-12-28; the round is then held on the contract, and the Backlog.md backend (spectrum,
-anfs-tm7x2) after it.
+**Blocked by:** the items round waits for Quire and the layers from client to store, [pasture (anfs-s38n0)](anfs-s38n0-quire-and-what-it-means-for-dsm-and-wim.md),
+and dsm's readers on wim's commands, [optic (anfs-akuyt)](anfs-akuyt-dsm-s-readers-as-consumers-of-wim-s.md): river (anfs-wlhl8),
+the task contract it waited for before, was dropped 2026-12-28 with the Backlog.md and Jira task
+backends; the round is then held on Quire's item model.
 
 **Units and epics** (the person's question, 2026-12-27): with epics (fleet), units would still be
 needed as collections of related items, belonging to the epic? The coordinator: the consumers'
