@@ -380,6 +380,11 @@ the store supports deterministically: a tag vocabulary the store declares (its v
 sub-store's `store.yml`, so validate catches a misspelt tag), and an epic, either a kind the
 store adds (Q29's store-defined values) or a parent of items; settled with the items sub-store.
 
+**Blocked by:** the items round waits for wim's task contract, [river (anfs-wlhl8)](anfs-wlhl8-wim-s-task-contract-capabilities.md),
+and dsm's readers on it, [optic (anfs-akuyt)](anfs-akuyt-dsm-s-readers-as-consumers-of-wim-s.md): lamb's (anfs-gbdqc) Q8 order,
+decided 2026-12-28; the round is then held on the contract, and the Backlog.md backend (spectrum,
+anfs-tm7x2) after it.
+
 **Units and epics** (the person's question, 2026-12-27): with epics (fleet), units would still be
 needed as collections of related items, belonging to the epic? The coordinator: the consumers'
 glossary defines a unit as "a group of items that share one objective, with the decisions made along
