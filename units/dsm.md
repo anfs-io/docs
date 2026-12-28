@@ -43,7 +43,6 @@ Its open items came here from the units they were filed under before dsm had its
 - [anfs-rp3dk](../items/anfs-rp3dk-wim-extract-the-work-half-of-dsm-items.md) plan, draft: wim: extract the work half of dsm (items, units, the graph) into its own tool, nothing else changed
 - [anfs-31njv](../items/anfs-31njv-the-q-a-on-items-one-question-noun-every.md) plan, draft: The Q&A on items: one question noun, every ask a question, in the ui and onboarding
 - [anfs-e1zqi](../items/anfs-e1zqi-wim-epics-the-record-epic-on-items-sub.md) plan, draft: wim epics: the record, epic: on items, sub-epics, their order, derived progress, the commands
-- [anfs-60e8g](../items/anfs-60e8g-review-of-the-pasture-and-dill-build.md) task, draft: Review of the pasture and dill build plans: what to change before the unattended build
 - [anfs-akuyt](../items/anfs-akuyt-dsm-s-readers-as-consumers-of-wim-s.md) plan, draft: dsm's readers as consumers of wim's contract: index, Q&A, refs, attachments, validate
 - [anfs-d9ylx](../items/anfs-d9ylx-document-families-which-earn-a-tool-of.md) plan, draft: Document families: which earn a tool of their own, as items have wim; the rest stay types under dsm
 - [anfs-fpf99](../items/anfs-fpf99-dsm-s-blocked-lint-reads-words-in-a.md) bug, draft: dsm's blocked lint reads words in a linked item's slug as ids
@@ -60,6 +59,7 @@ Its open items came here from the units they were filed under before dsm had its
 - [anfs-livyz](../items/anfs-livyz-wim-log-create-fails-on-a-large-item-the.md) bug, done: wim log create fails on a large item: the front matter read through a pipe gets SIGPIPE
 - [anfs-qqh1n](../items/anfs-qqh1n-dsm-s-stores-cache-never-sees-a-store.md) bug, done: dsm's stores cache never sees a store that appears after it was built (a space moved or installed)
 - [anfs-yglr7](../items/anfs-yglr7-dsm-doc-create-attach-ignores-dry-run.md) bug, done: dsm doc create --attach ignores --dry-run, --from and --replace
+- [anfs-60e8g](../items/anfs-60e8g-review-of-the-pasture-and-dill-build.md) task, done: Review of the pasture and dill build plans: what to change before the unattended build
 - [anfs-941c](../items/anfs-941c-chorus-export-import-tool-adapters-for.md) idea, dropped: dsm export|import <tool>: adapters for beads, spec-kit, Backlog.md, Linear
 - [anfs-9lut](../items/anfs-9lut-export-items-to-beads-and-linear-format.md) idea, dropped: Export items to beads and Linear (FORMAT.md 6's mapping)
 - [anfs-5dab](../items/anfs-5dab-chorus-0-14-fixes-from-cnfs-s-conversion.md) task, dropped: dsm: the fixes from cnfs's conversion to format 2 (appwork's feedback)

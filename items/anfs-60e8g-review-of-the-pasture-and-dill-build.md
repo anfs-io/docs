@@ -3,11 +3,11 @@ type: item
 id: anfs-60e8g
 title: "Review of the pasture and dill build plans: what to change before the unattended build"
 kind: task
-state: draft
+state: done
 unit: dsm
-needs: person
 alias: [padlock]
 created: 2026-12-28
+closed: 2026-12-28
 generated: {by: claude-code, at: "2026-12-28T18:38:41+08:00"}
 ---
 
@@ -250,3 +250,9 @@ for Q1's answer, pendant for Q3's, 1b for Q4 and Q5; Q18's reconciling is done b
 starts.
 
 **Needs the person:** Q1-Q19 above (a batch; `y all` takes every Rec).
+
+## Log
+
+### 2026-12-28
+
+- state: draft → done (claude-code): every question answered; applied by the reconcile pass
