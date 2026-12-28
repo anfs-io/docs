@@ -153,6 +153,7 @@ allow lines. Rec: b, as its own item after this one closes; a until then.
 
 ### 2026-12-28
 
+- Step 7 landed: dsm's index reads the event log through core's cursor (anfs_event_from from meta's event_cursor; freshness by the new anfs_event_cursor_current, one stat), one row per event id (schema 17, event_files gone), its .ownership-allow line gone; core's cursor reader skips a large offset with dd (dsm show on this store 1.05 s before and after, 20663 events either way). The skills' half was done before (extensions cd04a1e, 2d818ac; kernel 67e87f70): method.md, bug-fix and project-eval use wim and dsm, no file edits. kernel d593cd3a. Tests: dsm index 7, search 7, qa, commands, wim index ok; core events.bats 40 ok (one new); ownership, layering, calls ok.
 - Decided (the person, 2026-12-28): Q9 and Q10 (the review's) y all. Q9: package.yml the one declaration of a document type's tool and place; a child store's store.yml only its values; dsm validate refuses an undeclared type (built in venture's items round). Q10: a record's path stays; bodies through --json; wsm ls --json's file goes after its callers; a ratchet in tests/ownership.sh.
 
 ### 2026-12-24
