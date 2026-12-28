@@ -44,3 +44,9 @@ Waits for pasture's answers (its Q4-Q6 and Q10 shape this; Q8's id grammar is it
 then venture's items round (anfs-pfjaa).
 
 Size (*unsure*, lamb): medium.
+
+## Log
+
+### 2026-12-28
+
+- Retargeted (2026-12-28) to pasture (anfs-s38n0): after: anfs-wlhl8 (dropped) to anfs-s38n0; the spec and plan rewritten to the layers (dsm's commands a client of wim; the store engine keeps bytes, not meaning), the overlay and other backends gone, the readers cited from pasture's section 3. Title kept (wim update sets no title): its word contract is river's.
