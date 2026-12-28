@@ -65,6 +65,7 @@ reached on localhost and the tailnet only; never outside-facing. Its conventions
 - [anfs-mi44z](../items/anfs-mi44z-a-space-s-page-does-not-scroll-while-the.md) bug, draft: A space's page does not scroll while the pointer is over its repositories' box
 - [anfs-olgam](../items/anfs-olgam-a-walk-through-of-the-anfs-ui-with-the.md) task, draft: A walk-through of the anfs ui with the person: each part and its UX name
 - [anfs-ouae5](../items/anfs-ouae5-milestone-pocket-the-anfs-ui-and-its.md) plan, draft: Epic: pocket, the anfs ui and its notifications on the phone
+- [anfs-rj986](../items/anfs-rj986-the-ui-plugin-for-joins-after-the-cli.md) idea, draft: The ui plugin for joins, after the CLI walk-through and a review of the uses and security
 - [anfs-1kqgu](../items/anfs-1kqgu-core-ui-s-kinds-row-actions-to-the-roda.md) task, done: core ui's kinds' row actions to the Roda conventions: the verb on the resource, the CSRF token
 - [anfs-1nui0](../items/anfs-1nui0-chorus-ui-item-pages-404-for-5-character.md) bug, done: chorus UI: item pages 404 for 5-character ids (the id route allows 4 only)
 - [anfs-37q5x](../items/anfs-37q5x-anfs-ui-and-the-tenant-console.md) idea, done: anfs-ui and the tenant console: OpenTelemetry to pcm's telemetry stack (evaluation)
