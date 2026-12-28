@@ -230,18 +230,19 @@ again. S under a day's agent run, M one job with callers in several repos, L sev
 - [x] 2. The grammar branches rebuilt on main: kernel 167f8da1 (fleet), d7fbec62 (`answer`
   standard) and fd94a6ee's stm part; 2b425bed dropped (step 3 redoes it); sdk 8761c91's ui-kit
   Stacks kind, the `stm` override dropped. S.
-- [ ] 3. agm's grammar job: `job create`; `agm worktree create|list|remove` (Q24); `agm sandbox
+- [x] 3. agm's grammar job: `job create`; `agm worktree create|list|remove` (Q24); `agm sandbox
   show|remove` (Q31); `agm coordinator claim|release|show` (Q32, with extensions bosun, claude,
   herdr and the docs); `agm route list|check` (Q25's commands; `agm.dispatch.dispatch` goes).
-  New kinds: worktrees, coordinators. M. Landed but the sandbox (Q31): kernel aabf3fc2 on the
-  job cowbell-agm, waiting on the person's go (it changes agm.sh, the shell's hook).
-- [ ] 4. The routes' home (Q25 as Q33 b settles it): dispatch routes in `agm.routes`, notify
+  New kinds: worktrees, coordinators. M. Landed (2026-12-27): kernel afd55f2e, extensions 088b38f,
+  anfs 5ae7076; the sandbox (Q31) kernel aabf3fc2 and extensions 33dafcf since, on main.
+- [x] 4. The routes' home (Q25 as Q33 b settles it): dispatch routes in `agm.routes`, notify
   routes stay anfsd's (`anfsd.routes`, or `anfsd.notify`); runtime's space parsing, the agm and
   anfsd block schemas, a `wsm migrate` step, this space's space.yml, dashboard-app.md. anfsd
-  rebuilt and restarted (the person's step). M.
-- [ ] 5. One-noun leftovers: `dsm question list|show` (`dsm.question.*`, Q28), `wim log create`
+  rebuilt and restarted (the person's step). M. Landed (2026-12-28): kernel 46d9ce39, runtime
+  57b4158, events 145514c, anfs e75637f; anfsd rebuilt and restarted.
+- [x] 5. One-noun leftovers: `dsm question list|show` (`dsm.question.*`, Q28), `wim log create`
   (`wim.log.create`, Q36), the dsm and wim ui plugins, then the testbed hand-back. S. Landed
-  but the testbed hand-back (kernel a7cd378a, e08c94a6; the hand-back is in the log, cnfs's).
+  (kernel a7cd378a, e08c94a6); the testbed hand-back is cnfs's to make (in the log).
 - [x] 6. The API's own: `anfs.version.show`, `anfs.call.create|show` (Q29, Q30; kernel
   `distro/bin/anfs`; the SDK's client, fake and tests; the ui's About and Restart; the ui-kit;
   runtime's tests), shipped with the SDK in one release. M. Landed with step 7 (2026-12-28): kernel
