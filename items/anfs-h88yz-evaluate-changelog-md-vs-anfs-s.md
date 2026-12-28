@@ -125,3 +125,9 @@ shale for Now, Next, Later (Q7).
 **Follow**: none; changelog.md shows no activity since 2024 and the conventions are settled.
 
 **Sources**: in [the research](anfs-h88yz-evaluate-changelog-md-vs-anfs-s.research.md), read 2026-12-28.
+
+## Log
+
+### 2026-12-28
+
+- Kept in view (the person, 2026-12-28): the horizontal spread across document families waits; work goes down one vertical first, the ticketing system with several task backends (lamb, anfs-gbdqc). Its questions wait.
