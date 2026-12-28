@@ -32,4 +32,10 @@ secrets contract for core as its third plug-first candidate (three shapes today;
 (anfs-c3tc, agent credentials by proxy), sailor (anfs-qopfp, agents' own ssh keys), orbit
 (anfs-uue6h, the push keys).
 
+From silver (anfs-t11yo), the person's amendments of 2026-12-28: silver's Q14 third (one secrets
+contract for every core tool: a command with `get NAME` and `exec -- CMD`, exit codes for not found
+and locked) and Q16's choice (a: a discovered adapter, `ANFS_SECRETS_CMD` the machine's override;
+b: `ANFS_SECRETS_CMD` alone for every tool; the review's Rec a, core discovers, never names) are
+now this item's own, kept in view here.
+
 To do: the review and its questions, when the fleet epic is laid out.
