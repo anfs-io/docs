@@ -91,7 +91,10 @@ rounds:
       - id: Q13
         prompt: 'Q13. Each package declares its scope in package.yml (space, organisation or machine, with a why for machine), every space-scoped command takes --space through one cli.sh option, and anfs tool validate gains a row for it. Rec: yes.'
         type: bool
-        state: open
+        state: answered
+        answered_by: human:robertroach
+        answered_at: "2026-12-28T11:48:45+08:00"
+        value: true
       - id: Q14
         prompt: 'Q14. A domain-modeling session with the person on the words: space-aware (a tool or command taking the active space by this rule) and the word for one rightly not; and the word for anfs/technical, which the code calls a space path, dsm''s and wim''s help an id, while the glossary''s space id is the ten-character one. Rec: yes.'
         type: bool
