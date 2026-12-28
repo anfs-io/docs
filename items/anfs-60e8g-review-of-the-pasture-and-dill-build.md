@@ -237,6 +237,8 @@ which is said plainly.
 
 **Decided:** (the person, 2026-12-28) Q8 yes (walnut right after hearth; bluebell and egret one job); Q9 yes (active when its state's category is active or git shows work on it; merged git's alone; the word to the domain-modeling session); Q10 yes (egret fresh on main: states, categories, moves and their checks; no guards or hooks; the venture-workflow job removed after).
 
+**Decided:** (the person, 2026-12-28) Q11 yes (resin lands first, its allow-list today's debts each with the item removing it, optic or sagebrush, pendant's id copies included); Q12 yes (each job's agent writes and logs its item's Plan before code; sagebrush split in three: the feature catalog parsed once, the units' decisions and the glossary's items through wim, what optic left); Q13 yes (turnip right after hearth; bluebell's own item kind left out until a store asks).
+
 ## Verdict
 
 Start with changes. hearth (with 6 and 7), resin (11) and walnut (2, 8) can start now; optic waits
