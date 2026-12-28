@@ -114,7 +114,10 @@ rounds:
       - id: Q15
         prompt: 'Q15. The environment is the top layer of every setting (venture Q38''s levels below it), and `anfs config list --all` lists every public variable: NAME, CLASS, VALUE, FROM, DEFAULT; `anfs path list` shows each row''s variable. Rec: yes.'
         type: bool
-        state: open
+        state: answered
+        answered_by: human:robertroach
+        answered_at: "2026-12-28T16:23:25+08:00"
+        value: true
       - id: Q16
         prompt: 'Q16. The check: a `# --- Context ---` heading in each `<tool>.env`, paths derived from the register; validate.sh''s runtime list and suffix exemptions go; `anfs tool validate` fails an undeclared `ANFS_` name, a name breaking the grammar or an internal read from the environment, and `anfs validate` warns on an old or undeclared name in the environment. Rec: yes.'
         type: bool
