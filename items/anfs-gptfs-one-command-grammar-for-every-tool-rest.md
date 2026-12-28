@@ -265,7 +265,23 @@ kernel, extensions and anfs; `git push origin main v0.52.0-dev.2 v0.52.0-dev.3` 
 origin main` in runtime); the gems stay unpublished until vrm's plugin.
 - [ ] 9. The remaining tools' jobs of "The renames" (extensions: pim, cim, ovm, vsm, opm and the
   small ones), the events' renames, and core's last job (refuse `--alias`/`--grant read`,
-  `CLI_NOUN` default, the grammar row's event, `-n` fixture and one-noun checks). L.
+  `CLI_NOUN` default, the grammar row's event, `-n` fixture and one-noun checks). L. So far
+  (2026-12-28): the events' renames (events 294af8f, runtime 72cfc02, kernel to 409b27fd, anfsd
+  restarted); the grammar row's one-noun and event checks (kernel 8b5d4e35); the extensions
+  tools' jobs, each logged below as it lands. Left: cim's job (its suites never run on macOS: a
+  Linux host's), Q13's `-n` fixture run (no fixture format yet), and the refusals below.
+**Needs the person:** (1) cli.sh refusing `--alias` and `--grant read` at load, and `CLI_NOUN`
+defaulting to the first kind's noun, would break what is live: cnfs's `cnfs` (5 `--alias`),
+rjayroach's `pjm`, cim (not done), and agm, fleet and anfs ui, whose `cmd_` functions are named
+without an implicit noun. Rec: hold both until those tools' jobs land (cnfs and rjayroach by
+their spaces), then land them in one core commit. (2) Three event types are no verb's past tense,
+so the grammar row's event check fails their tools: `session.input` (decided 2026-12-24),
+`message.delivered` (no `deliver` verb), `space.completed` (wsm exec's). Rec: add `deliver`
+(past `delivered`) to lib/anfs/verbs; rename `space.completed` to `space.installed` (entering
+does what wsm install does); `session.input` to `session.sent` (agm session send's verb) or keep
+it and the row names it. (3) Q13's fixture run: where a package says what to run each `-n`
+with. Rec: `tests/dry-run.tsv` in the package (a command and its arguments a line), run by the
+dry-run row in its temp HOME.
 
 ## The renames
 
