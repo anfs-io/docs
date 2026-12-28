@@ -5,7 +5,6 @@ title: "Quire: anfs's document types, their package and overrides, and the docum
 kind: plan
 state: draft
 unit: dsm
-needs: person
 alias: [pasture]
 created: 2026-12-28
 generated: {by: claude-code, at: "2026-12-28T16:48:00+08:00"}
@@ -358,14 +357,17 @@ document type, built in this round.
 
 1. The person answers Q1-Q27 (Q3 already decided; Q20-Q26 in a domain-modeling session, the
    grilling skill for the round).
-2. Then filed, each its own item (none filed yet): the quire package, its specification and JSON
-   Schema the one source, the standard document types, FORMAT.md 2.3-2.5 and 2.10 its encoding
-   (Q3-Q5; trowel Q4, river Q1-Q3); the overrides' file and its check (Q6); categories and
-   workflow (Q7, from the venture-workflow spike: kernel branch 0e57b93e, never merged); the store
-   engine's write boundary (river Q17, trowel Q8: its own small task); the id grammar given out by
-   the store engine and its copies removed (Q13); the ui's constants from wim's commands (Q14); the
-   store-side ratchet (Q16); the AGENTS.md block (Q17), with the settled words; the store engine
-   writing front matter from values (Q18).
+2. Done (2026-12-28): filed, each its own item, in this order (`after:` chains them):
+   hearth (anfs-vpwr0), the quire package (Q1-Q5, Q7, Q20); bluebell (anfs-cjpp8), the overrides
+   in `quire.yml` (Q6 a); egret (anfs-ucbxp), tools bind to a state's category (Q7, the
+   venture-workflow spike); zinc (anfs-o3ny7), the store engine's write boundary, values not text
+   (Q12, Q18); pendant (anfs-9dfza), configurable ids (Q13); walnut (anfs-wzp7s), aliases never
+   reused (Q13's note; the store's three duplicates fixed); turnip (anfs-s8q3a), the ui holds no
+   part of Quire (Q14, in dill's phase 1); sagebrush (anfs-89xei), the debts refactor (Q15,
+   between dill's phase 1 and phase 2); resin (anfs-tzel4), the ratchet (Q16). The words (Q8,
+   Q20-Q26) in both glossaries, the AGENTS.md block and the diagram (Q17,
+   `docs/architecture/document-layers.md`): kernel 96a2c208. Cream's views v1 and v2 marked
+   superseded (Q19).
 3. optic (anfs-akuyt) after this item: dsm's readers moved onto wim's commands, the first break
    closed.
 4. The items round (section 7) after this item and optic, then the other rounds in order.
@@ -374,9 +376,6 @@ document type, built in this round.
    machine, the before and after reported in its log and its merge. The measures: `wim list`, `wim
    show`, `dsm show`, `dsm search` and `dsm validate` on this document store's roughly 1,000 items;
    agm's prompt hook; the ui's item pages (the list and an item's page).
-
-**Needs the person:** Q1-Q27 below, Q3 decided (`y all` takes every Rec; Q20-Q26 go to the session
-as proposed).
 
 **Decided:** (the person, 2026-12-28, in review) Q3: quire is its own package, with no dependencies
 yet; wim its own package, depending on dsm and quire; dsm never on quire; the stack ships both. And
