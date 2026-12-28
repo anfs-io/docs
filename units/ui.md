@@ -59,6 +59,7 @@ reached on localhost and the tailnet only; never outside-facing. Its conventions
 - [anfs-n1et1](../items/anfs-n1et1-the-order-of-epics-seen-in-the-ui-the.md) idea, draft: The order of epics, seen in the ui: the person's roadmap by epic, not by item
 - [anfs-uue6h](../items/anfs-uue6h-web-push-keys-on-this-computer-the-vapid.md) task, draft: Web Push keys on this computer: the VAPID pair in the secrets manager and ANFS_SECRETS_CMD
 - [anfs-54g1f](../items/anfs-54g1f-one-path-helper-in-the-ui-kit-path.md) task, draft: One path helper in the ui-kit: path(record) from ActiveModel's route key, as Rails has
+- [anfs-7dl17](../items/anfs-7dl17-the-ui-on-anfs-model-s-records-not-the.md) task, draft: The ui on anfs-model's records, not the SDK's raw results; path(record) made final on them
 - [anfs-7hf2x](../items/anfs-7hf2x-the-ui-answers-404-for-a-document-s.md) bug, draft: The ui answers 404 for a document's images: elk's screenshots do not show
 - [anfs-l3ntf](../items/anfs-l3ntf-milestone-the-anfs-ui-at-backlog-md-s.md) plan, draft: Milestone: the anfs ui at Backlog.md's quality for the AI tools
 - [anfs-m8uj0](../items/anfs-m8uj0-ui-lifts-from-backlog-md-on-wim-s.md) plan, draft: ui lifts from Backlog.md on wim's commands: flow, peek, stats, board, search, waiting, overlap
