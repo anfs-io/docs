@@ -129,12 +129,14 @@ takes 29 ms a prompt in all, its file read 0.16 ms. The same summary as a key in
 read through kv.sh (`anfs_kv_get`: the nats CLI, a temp file, the port and password read): 36 ms
 (the nats CLI alone 16 ms). Q7 a as written puts that on every prompt: about 65 ms where it is 29.
 
-**Needs the person:** Q7 a with the read where? (a) as decided: the hook reads anfsd's key on
+Asked (answered below): Q7 a with the read where? (a) as decided: the hook reads anfsd's key on
 every prompt (+36 ms a prompt); (b) anfsd's state in its bucket as decided, and agm's session
 watch (its own service, Q8) mirrors the summary key into agm's own state file as it changes, so
 the hook reads agm's file (0.2 ms) and anfsd's library still goes; (c) keep anfsd's summary file
 for the hook alone. Rec: b (Q7 a's rule kept, the hook as fast as today; it needs Q8 landed).
 Q7's build waits for this answer; Q5, Q6 and Q9 are landed, Q8 and Q13's validate go on.
+
+**Decided:** (the person, 2026-12-28) b: agm's watch mirrors anfsd's summary key into agm's own state file; the hook reads agm's file.
 
 ## Q8: the session watch moved, held for the go (2026-12-28)
 
@@ -146,9 +148,11 @@ ok: agm.bats 26, upgrade.bats 8, headless.bats 22, bus.bats 30, anfsd.bats 12, `
 It moves a live service: merged and anfsd rebuilt, nothing runs the watch until `ppm install -r
 anfs/agm` loads the new one (the pid lock, 75, lets the two run side by side in between).
 
-**Needs the person:** the go to land Q8: ff-merge kernel d9cb6c18 and runtime c5172db, `ppm
+Asked (answered below): the go to land Q8: ff-merge kernel d9cb6c18 and runtime c5172db, `ppm
 install -r anfs/agm` (loads `io.anfs.agm-watch`), then rebuild and restart anfsd (its watch ends).
 Rec: go, in that order, so a watch runs throughout.
+
+**Decided:** (the person, 2026-12-28) go (no worry about the gap: dev mode). Landed by the coordinator: kernel d9cb6c18, runtime c5172db ff-merged; `ppm install -r anfs/agm` loaded `io.anfs.agm-watch`; anfsd rebuilt and restarted. `agm validate installed`: session watch ok.
 
 ## Log
 
