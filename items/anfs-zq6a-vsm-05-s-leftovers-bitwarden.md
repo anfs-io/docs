@@ -5,7 +5,7 @@ title: "vsm/05's leftovers (Bitwarden)"
 kind: idea
 state: draft
 unit: vsm
-tags: [toolkit]
+tags: [toolkit, fleet]
 alias: [gong]
 created: 2026-12-15
 ---
