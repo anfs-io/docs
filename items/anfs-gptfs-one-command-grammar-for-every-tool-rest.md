@@ -242,13 +242,20 @@ again. S under a day's agent run, M one job with callers in several repos, L sev
 - [ ] 5. One-noun leftovers: `dsm question list|show` (`dsm.question.*`, Q28), `wim log create`
   (`wim.log.create`, Q36), the dsm and wim ui plugins, then the testbed hand-back. S. Landed
   but the testbed hand-back (kernel a7cd378a, e08c94a6; the hand-back is in the log, cnfs's).
-- [ ] 6. The API's own: `anfs.version.show`, `anfs.call.create|show` (Q29, Q30; kernel
+- [x] 6. The API's own: `anfs.version.show`, `anfs.call.create|show` (Q29, Q30; kernel
   `distro/bin/anfs`; the SDK's client, fake and tests; the ui's About and Restart; the ui-kit;
-  runtime's tests), shipped with the SDK in one release. Restarting the ui is the person's step.
-  M.
-- [ ] 7. `anfs notification send|show` and `anfs subscription list|create|remove` (Q34, in place
+  runtime's tests), shipped with the SDK in one release. M. Landed with step 7 (2026-12-28): kernel
+  ea0506d2, 55cb61dc, dca115cc; sdk bf3eeb2, tagged v0.52.0-dev.2 locally (not pushed); runtime
+  4447bd0; the ui restarted.
+- [x] 7. `anfs notification send|show` and `anfs subscription list|create|remove` (Q34, in place
   of 2026-12-24's sub-nouns), the ui's notifications, anfsd's `anfs notify send` (runtime), the
-  routes' `notify:`. M.
+  routes' `notify:`. M. Landed (2026-12-28): kernel ea0506d2, runtime bfa5dc2, anfs 0be1dfe; anfsd
+  rebuilt and restarted; the routes' `notify: person` key unchanged.
+**Needs the person:** the push of steps 6 and 7 (2026-12-28): sdk `main` (bf3eeb2) and its tag
+`v0.52.0-dev.2`; kernel `main` (dca115cc); runtime `main` (bfa5dc2); anfs/anfs `main` (0be1dfe).
+Rec: push them (`anfs source push` for kernel and anfs; `git push origin main v0.52.0-dev.2` in sdk,
+`git push origin main` in runtime); the gems stay unpublished until vrm's plugin.
+
 - [ ] 8. Q23 b's validate order across the 15 tools (`<tool> <kind> validate`, `config validate`,
   `installation validate`), the git hook runner, `anfs validate`, the release gate, docs and
   skills, and the SDK generator's `validate_`. Done last and alone: it touches every tool's help.
@@ -291,7 +298,7 @@ Core (kernel `distro/lib/anfs`, then `sdk`, `containers/ui`, `events`):
 - done: tool.sh: `anfs tool validate`'s `grammar` row. To do (step 9): its event check, Q13's
   fixture run of each `-n`, and Q28's one noun.
 - done: anfs: the doors' tool-name aliases go (`anfs ppm` ... `anfs wsm`); `anfs ui` (`CLI_TOOL`).
-- the API's own (Q29, Q30; step 6): `anfs.version` → `anfs.version.show`; `anfs.detach` →
+- done (step 6), the API's own (Q29, Q30): `anfs.version` → `anfs.version.show`; `anfs.detach` →
   `anfs.call.create`, `anfs.detached` → `anfs.call.show` (list and remove later); `rpc.` stays for
   `rpc.discover` alone.
 - sdk: `bin/export-schema && bin/generate` after core, then after each tool's job.
@@ -311,9 +318,9 @@ The tools, in the order their users meet them (kernel, then extensions):
   → `organization update`; `source add` → `source create`; `source set` → `source update`; `source
   update` → `source pull`; `catalog kinds` → `kind list`; `log` → `logs`; `anfs bug` and `event
   validate` gone before their renames; the doors' tool-name aliases go (`anfs package` stays).
-  To do: `notify send|show` → `notification send|show` (channels folded into show), `notify
-  subscription list|create|remove` → `subscription list|create|remove` (Q34, step 7); anfsd's
-  `anfs notify send` follows (runtime).
+  Done (step 7): `notify send|show` → `notification send|show` (channels folded into show), `notify
+  subscription list|create|remove` → `subscription list|create|remove` (Q34); anfsd's
+  `anfs notify send` followed (runtime).
 - anfs bus (3), done: `start` → `up`; `stop` → `down`; `test-notify` → `test`
 - anfs inbox (2): gone before its renames
 - anfs tool (1), done: `check` → `validate` (g2buy)
