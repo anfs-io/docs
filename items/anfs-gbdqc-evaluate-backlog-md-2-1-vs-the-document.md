@@ -32,6 +32,50 @@ pluggable task backends", a placeholder brand for our own format ("yes, Quire fo
 trial: RWS's small document store, converted, run in Backlog.md's app by the person, then through
 anfs. The person liked Backlog.md's terminal ui.
 
+## Where it sits (the coordinator's sketch, 2026-12-28, for the person before the questions)
+
+Quire names the whole document store (dsm and wim, all its document types), not only its tasks;
+its native items are one task backend among several. dsm keeps its wide remit and asks wim for
+items; wim alone knows which task backend a store uses.
+
+```mermaid
+flowchart TB
+  subgraph users["Consumers: only commands, never files"]
+    ui["anfs ui<br/>dsm and wim plugins (RPC)"]
+    agm["agm, anfsd"]
+    agents["agents, the person (CLI)"]
+  end
+  subgraph quire["Quire (placeholder): the document store"]
+    dsm["dsm, the document store manager<br/>layout, document types, index and search,<br/>refs, Q&A, glossaries, validate"]
+    docs[("documents: glossaries, ADRs, guides,<br/>marketing, reports, research")]
+    wim["wim, the work items manager<br/>the task contract: list, show, create, update;<br/>units, epics, the board"]
+    dsm --- docs
+  end
+  subgraph backends["Task backends: one package each, meta.wim.backend"]
+    native["Quire items (native)<br/>items/ in the document store"]
+    blmd["Backlog.md<br/>a project's backlog/, its CLI pinned"]
+    linear["Linear (later)<br/>its API, the token in vsm"]
+  end
+  ui --> dsm
+  ui --> wim
+  agm --> wim
+  agents --> dsm
+  agents --> wim
+  dsm -- "items: asks wim" --> wim
+  wim --> native
+  wim --> blmd
+  wim --> linear
+  wim -. "what a backend lacks (Q3):<br/>typed Q&A, aliases, attachments" .-> dsm
+```
+
+- **dsm** stays the document store's manager: every document type, the index across them (items
+  included, read through wim), search, refs, Q&A and validation. It does not pick task backends.
+- **wim** owns items and their contract; the store's `store.yml` names the task backend for its
+  items (Q7), and wim dispatches to it.
+- **Quire against Backlog.md**: Quire's task side (wim over its native items) does what Backlog.md
+  does; Quire as a whole is wider (documents, glossaries, Q&A, a tree of stores). So backend 1 is
+  "Quire's native items", and Q4 and Q13 name it so.
+
 ## Plan
 
 **Headline.** anfs runs any task store through a **backend**: our own format is the first,
