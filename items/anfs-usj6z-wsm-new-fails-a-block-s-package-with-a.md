@@ -5,7 +5,7 @@ title: "wsm new fails: a block's package with a command but no section command i
 kind: bug
 state: done
 repos: [kernel]
-alias: [funnel]
+alias: [cobra]
 created: 2026-12-27
 closed: 2026-12-27
 generated: {by: claude-code, at: "2026-12-27T04:50:33+08:00"}
