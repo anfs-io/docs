@@ -5,7 +5,7 @@ title: "Milestone: the anfs ui at Backlog.md's quality for the AI tools"
 kind: plan
 state: draft
 unit: ui
-after: [anfs-s38n0]
+after: [anfs-0326r, anfs-s38n0, anfs-zdd5z]
 alias: [dill]
 created: 2026-12-28
 generated: {by: claude-code, at: "2026-12-28T16:59:19+08:00"}
