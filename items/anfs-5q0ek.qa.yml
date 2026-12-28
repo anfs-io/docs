@@ -121,7 +121,10 @@ rounds:
       - id: Q16
         prompt: 'Q16. The check: a `# --- Context ---` heading in each `<tool>.env`, paths derived from the register; validate.sh''s runtime list and suffix exemptions go; `anfs tool validate` fails an undeclared `ANFS_` name, a name breaking the grammar or an internal read from the environment, and `anfs validate` warns on an old or undeclared name in the environment. Rec: yes.'
         type: bool
-        state: open
+        state: answered
+        answered_by: human:robertroach
+        answered_at: "2026-12-28T16:23:26+08:00"
+        value: true
       - id: Q17
         prompt: 'Q17. The rename: one pass, no shims, from this inventory''s map, in one job with weasel (whose `ANFS_LIB_HOME`, `ANFS_LIB_TOOLS_HOME` and `ANFS_<TOOL>_LIB_HOME` come from this rule); `anfs migrate` rewrites the person''s `*.local.env` and reports, never edits, old names in the shell, tmux and the person''s own sources. Rec: yes.'
         type: bool
