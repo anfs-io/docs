@@ -23,9 +23,22 @@ ActiveModel model (`ActiveModel::API`, `to_param`), so in a Rails app such as Pa
 - The Roda ui gains the same: one generic `path(record)` in the ui-kit, from the record's
   `model_name.route_key` and `to_param`, placed in the request's space (`place_path`), so no
   plugin declares a path per kind (the Roda apps standard's "URLs: the path plugin" then points to
-  it). It needs the ui on anfs-model's records rather than the SDK's raw results.
+  it).
+- **Over today's results until the anfs-model move** (padlock Q4): the ui does not use anfs-model
+  yet, so `path(record)` is built now over the SDK's results as they are, their `model_name`
+  (route key and param, from the result's kind and id) supplied by the helper; the move onto
+  anfs-model's records is cloud (anfs-7dl17), after piglet and flicker, and makes `path(record)`
+  final on the records' own `model_name` and `to_param`.
 - Check (*unsure*): for a namespaced class (`Anfs::Item`) Rails derives `anfs_items`; anfs-model's
   base sets `model_name` without the namespace if it does not already, so Rails and the ui both
   get `items`.
 - Paths follow the standard: REST, plural, no tool segment (elk, anfs-m8uj0, Q1).
-- Part of the ui milestone, dill (anfs-l3ntf).
+- **Proven** as dill's Plan says (padlock Q5 as amended).
+- Part of the ui milestone, dill (anfs-l3ntf), its phase 1; started now, beside the rename job
+  (padlock Q4).
+
+## Log
+
+### 2026-12-28
+
+- padlock (anfs-60e8g) applied: built over today's results until the anfs-model move, filed as cloud (anfs-7dl17), which makes path(record) final (Q4); now, in dill's phase 1; proven as dill's Plan says (Q5 amended).

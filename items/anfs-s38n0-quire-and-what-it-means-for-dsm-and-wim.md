@@ -357,25 +357,35 @@ document type, built in this round.
 
 1. The person answers Q1-Q27 (Q3 already decided; Q20-Q26 in a domain-modeling session, the
    grilling skill for the round).
-2. Done (2026-12-28): filed, each its own item, in this order (`after:` chains them):
-   hearth (anfs-vpwr0), the quire package (Q1-Q5, Q7, Q20); bluebell (anfs-cjpp8), the overrides
-   in `quire.yml` (Q6 a); egret (anfs-ucbxp), tools bind to a state's category (Q7, the
-   venture-workflow spike); zinc (anfs-o3ny7), the store engine's write boundary, values not text
-   (Q12, Q18); pendant (anfs-9dfza), configurable ids (Q13); walnut (anfs-wzp7s), aliases never
-   reused (Q13's note; the store's four duplicates fixed); turnip (anfs-s8q3a), the ui holds no
-   part of Quire (Q14, in dill's phase 1); sagebrush (anfs-89xei), the debts refactor (Q15,
-   between dill's phase 1 and phase 2); resin (anfs-tzel4), the ratchet (Q16). The words (Q8,
-   Q20-Q26) in both glossaries, the AGENTS.md block and the diagram (Q17,
-   `docs/architecture/document-layers.md`): kernel 96a2c208. Cream's views v1 and v2 marked
-   superseded (Q19).
-3. optic (anfs-akuyt) after this item: dsm's readers moved onto wim's commands, the first break
-   closed.
+2. Done (2026-12-28): filed, each its own item, then reshaped by padlock (anfs-60e8g), the review
+   before the unattended build. The Quire chain, set in its items' `after:`: pigeon, pug and weasel
+   (anfs-0zvi6, anfs-5q0ek, anfs-3bcqh), which hearth waits on; hearth (anfs-vpwr0), the quire
+   package (Q1-Q5, Q7, Q20; items only, padlock Q6; one read command, padlock Q7); resin
+   (anfs-tzel4), the ratchet (Q16), right after hearth with today's debts on its allow-list
+   (padlock Q11); walnut (anfs-wzp7s), aliases never reused (Q13's note), and turnip (anfs-s8q3a),
+   the ui holds no part of Quire (Q14, dill's phase 1), both after hearth (padlock Q2, Q8, Q13);
+   egret (anfs-ucbxp), `quire.yml` and tools bound to a state's category (Q6 a, Q7), with bluebell
+   (anfs-cjpp8) folded in and dropped (padlock Q8-Q10, Q13); zinc (anfs-o3ny7), the store engine's
+   write boundary, values not text (Q12, Q18); optic (anfs-akuyt), dsm's readers on wim's commands
+   by a kind's declared tool (padlock Q1 b); then sagebrush's three (Q15, padlock Q12), between
+   dill's phase 1 and phase 2: bangle (anfs-1vgw0), the feature catalog parsed once; island
+   (anfs-l2a6f), the units' decisions and the glossary's items through wim; sagebrush
+   (anfs-89xei), what optic left, the timings taken again. pendant (anfs-9dfza), configurable ids,
+   is dropped (padlock Q3). Every one of them writes and logs its Plan before code, says its undo
+   and takes its timings (padlock Q12, Q16, Q17). The words (Q8, Q20-Q26) in both glossaries, the
+   AGENTS.md block and the diagram (Q17, `docs/architecture/document-layers.md`): kernel 96a2c208.
+   Cream's views v1 and v2 marked superseded (Q19).
+3. optic (anfs-akuyt) in the chain above, after zinc: dsm's readers moved onto wim's commands, the
+   first break closed.
 4. The items round (section 7) after this item and optic, then the other rounds in order.
 5. **Every refactor that follows from this item measures its cost before and after** (the person,
    2026-12-28; Q27): on main first, then again on its branch, the same measures on the same
    machine, the before and after reported in its log and its merge. The measures: `wim list`, `wim
    show`, `dsm show`, `dsm search` and `dsm validate` on this document store's roughly 1,000 items;
-   agm's prompt hook; the ui's item pages (the list and an item's page).
+   agm's prompt hook; the ui's item pages (the list and an item's page). padlock Q17 widened them: the
+   bench sets (best of 3) and the live set on a pinned docs commit, the writes and the pre-commit
+   check, the branch's tools under `ANFS_JOB`, the ui's pages cold and warm; a regression over
+   25% on a live read stops that merge for the person.
 
 **Decided:** (the person, 2026-12-28, in review) Q3: quire is its own package, with no dependencies
 yet; wim its own package, depending on dsm and quire; dsm never on quire; the stack ships both. And
@@ -500,6 +510,8 @@ Measuring
 
 **Decided:** (the person, 2026-12-28) Q8, Q17, Q19 yes: every question of this item is answered. Q17 is documentation only (no package changes; Q11 keeps dsm one package until a need).
 
+**Decided:** (the person, 2026-12-28, padlock anfs-60e8g Q3) Q13's configurable id scheme is reversed: ids stay as they are, not configurable, and pendant (anfs-9dfza) is dropped; the id grammar still has its one definition, the store engine's, given out by `dsm store show --json` (optic and sagebrush). The rest of Q13 (aliases Quire's, never reused) stands.
+
 **Sources** (read 2026-12-28): river (anfs-wlhl8) and its research; trowel (anfs-l6q2n) and its
 research, parts 1, 2 and 8; lamb (anfs-gbdqc), its log; cream (anfs-d9ylx), its diagrams and log;
 silver (anfs-t11yo); optic (anfs-akuyt); venture (anfs-pfjaa), in full; concert (anfs-860hm), its
@@ -511,6 +523,7 @@ log; kernel f5fbac00: AGENTS.md "Layering" and "One tool keeps each kind",
 
 ### 2026-12-28
 
+- padlock (anfs-60e8g) applied: Plan step 2 names the follow-ups as they now stand, the Quire chain in their `after:` (pendant and bluebell dropped, sagebrush split in three: bangle anfs-1vgw0, island anfs-l2a6f); step 3 optic after zinc; step 5 widened by padlock Q17; a Decided line for padlock Q3 reversing Q13's configurable ids; state ready (Q18).
 - Filed its follow-ups in order (Plan step 2): hearth anfs-vpwr0, bluebell anfs-cjpp8, egret anfs-ucbxp, zinc anfs-o3ny7, pendant anfs-9dfza, walnut anfs-wzp7s, turnip anfs-s8q3a, sagebrush anfs-89xei, resin anfs-tzel4; optic after hearth, zinc its counterpart; dill told of turnip and sagebrush. The words: Quire, workflow, category in the consumers' glossary, store engine and the document layers in the developers'; the AGENTS.md block and docs/architecture/document-layers.md (kernel 96a2c208, job pasture-layers, ff-merged, removed). Cream's views v1 and v2 marked superseded. Alias duplicates funnel, sardine and tailor fixed (walnut's log). needs: person off: every question answered.
 - Made the one item for Quire, the document types and the document layers (the person, 2026-12-28): venture (anfs-pfjaa) dropped and merged in (its decided rules section 6; its Q29, Q36, Q34 as Q7-Q9; its rounds, the items round next, section 7); Q3 decided and Q5 rewritten from the person's review, Q4 (quire data only) and Q6 (the overrides' file) asked, Q20 no new term, Q26 the store words (venture Q33 against the person's 'plain store'), Q27 the timing rule (Plan step 5). Q1-Q27 renumbered; title changed, file name kept. crag and shale now after this item; optic, elk and cream point here.
 - The person (2026-12-28), in review, before answering the rest: Q3: Quire is its own package, with no dependencies (yet); wim is its own package and depends on dsm, also its own; the stack includes both quire and wim. Q5: Quire also defines the front matter and the valid values (tags and the like); the earlier item on it is venture's sub-store design (anfs-pfjaa: Q28, Q29, Q32, Q35, the items round's tag vocabulary), to be read into this item's questions. And: every refactor this item leads to measures its cost first, on main, and again after, so the before and after are compared.

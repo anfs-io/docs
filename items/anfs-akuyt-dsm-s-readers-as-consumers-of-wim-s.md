@@ -5,7 +5,7 @@ title: "dsm's readers as consumers of wim's contract: index, Q&A, refs, attachme
 kind: plan
 state: draft
 unit: dsm
-after: [anfs-s38n0, anfs-vpwr0]
+after: [anfs-o3ny7]
 alias: [optic]
 created: 2026-12-28
 generated: {by: claude-code, at: "2026-12-28T11:25:20+08:00"}
@@ -20,12 +20,47 @@ person 2026-12-28 (y all): step (2) of Q8's order. Retargeted 2026-12-28 to
 reason now is pasture's layers: dsm's commands are a client of the family tools, and the store
 engine keeps the bytes, never the meaning.
 
+**The Quire chain** (padlock, anfs-60e8g, Q8, Q11, Q13), set in its items' `after:`: pigeon, pug
+and weasel (anfs-0zvi6, anfs-5q0ek, anfs-3bcqh); hearth (anfs-vpwr0); resin (anfs-tzel4); walnut
+(anfs-wzp7s) and turnip (anfs-s8q3a); egret (anfs-ucbxp, bluebell folded in); zinc (anfs-o3ny7);
+optic (anfs-akuyt); sagebrush's three: bangle (anfs-1vgw0), island (anfs-l2a6f), sagebrush
+(anfs-89xei).
+
 ## Spec
 
 Every dsm command that answers about items (show, list, search, ask, validate, the index's counts)
 gets them from wim's commands, never from its own parse of the item files; the store engine under
 Quire stops interpreting items' fields. This closes the "readers going to files" and "store engine
 holding the model" rows of pasture's section 3.
+
+- **The route** (padlock Q1 b, the person, 2026-12-28): dsm calling wim directly would be a
+  dependency cycle (wim depends on dsm; `tests/calls.sh` refuses a call to an undeclared tool, and
+  declaring wim in dsm's `depends:` is the loop `dsm -> wim -> dsm` that `ppm validate` fails). So
+  dsm reaches a kind's tool by its declaration, as core's git hook runner reaches a package's checks
+  (`distro/lib/anfs/git.sh:681-708`, from `ppm list --meta`, cached and refreshed as the kinds
+  register is; the kinds register already holds each kind's tool, `ANFS_KIND_TOOL`,
+  `distro/lib/anfs/kinds.sh:65`), declared in wim's `meta:` so the package graph still says the
+  truth; never a bare `"$tool"` call that `tests/calls.sh` cannot see (calls.sh:33). island
+  (anfs-l2a6f), sagebrush's second, uses the same route.
+- **The id grammar** (padlock Q3, from pendant, anfs-9dfza, dropped): ids stay as they are, not
+  configurable (pasture Q13's configurable scheme reversed). The grammar's two definitions
+  (pasture section 3) become one, the store engine's, given out by `dsm store show --json`, and
+  dsm's own copies read it: `dsm/bin/dsm:612`, `dsm/stores.sh:393`, `format/refs.sh:28`, `:61`,
+  `format/migrate.sh:160`. The other tools' copies (wim's, rsm's, the ui's) are sagebrush's third
+  (anfs-89xei); every copy is on resin's allow-list until then.
+
+**Plan, undo and timings** (padlock, anfs-60e8g, Q12, Q16, Q17). Before any code, its agent
+writes this item's Plan (the steps, the bats files by name, done-when) and logs it. Its undo: a
+`git revert` of its merge on kernel main, and a revert of any document-store commit it made; after
+its merge, before the next job starts, a smoke on a scratch clone of the document store (`wim
+create`, `wim update`, `wim log create`, `wim validate`, `dsm validate`, the front matter of twenty
+items diffed before and after). Its timings: the bench sets (`packages/wim/bench/run`,
+`packages/dsm/bench/run`, best of 3) and the live set on a pinned docs commit (`wim validate`, `dsm
+validate`, `wim graph show --json`, `wim show`, `dsm show`, `wim list`, `dsm search`, `dsm store
+show --json`, agm's prompt hook; the writes `wim create`, `wim update`, `wim log create`; the
+pre-commit `wim item validate --staged`), on main first and then the branch's under `ANFS_JOB`,
+and the ui's item pages cold and warm; the before and after in its log and its merge. A regression
+over 25% on a live read stops that merge for the person.
 
 ## Plan
 
@@ -37,17 +72,16 @@ telling an item, its attachments and its Q&A sidecar apart by a hard-coded `item
 backlinks (`format/refs.sh:146-167`, `:284-292`); the Q&A sidecars (`format/qa.sh:478-490`, `dsm
 ask|answer|wait`, `dsm question`); attachments (`dsm doc create --attach`); a notice's state from
 its items (`format/notice.sh:91`); `path` in `--json` (concert Q10 keeps it). Each asks wim for an
-item's meaning (its state, whether it is active, its aliases) and the store engine only for bytes.
-Progress from trailers needs only a resolvable id and stays as it is.
+item's meaning (its state, whether it is active, its aliases), by the route above, and the store
+engine only for bytes. Progress from trailers needs only a resolvable id and stays as it is. What
+optic leaves of these is sagebrush's third: its log says which.
 
-Waits for [hearth (anfs-vpwr0)](anfs-vpwr0-the-quire-package-quire-s-specification.md), the
-quire package: the meaning wim gives (a state's category, what is active, an item's aliases) is
-quire's data, the rules computed in wim (pasture Q4 a). Pasture's answers are in (Q4 a, Q5, Q6 a,
-Q10); the id grammar is [pendant (anfs-9dfza)](anfs-9dfza-configurable-ids-a-store-yml-s-id-scheme.md)'s.
-Its counterpart on the write side is [zinc
-(anfs-o3ny7)](anfs-o3ny7-the-store-engine-s-write-boundary-wim.md), the store engine's write
-boundary: optic stops the engine reading items' meaning, zinc stops wim writing their bytes.
-Then pasture's items round (its section 7, venture's moved there).
+Its place: after zinc (anfs-o3ny7), the store engine's write boundary, in the Quire chain; hearth
+(anfs-vpwr0) before both, since the meaning wim gives (a state's category, what is active, an
+item's aliases) is quire's data, the rules computed in wim (pasture Q4 a). optic stops the engine
+reading items' meaning, zinc stops wim writing their bytes. Then sagebrush's three, and pasture's
+items round (its section 7, venture's moved there). The agent writes the steps, bats files and
+done-when here before code (the paragraph above).
 
 Size (*unsure*, lamb): medium.
 
@@ -55,5 +89,6 @@ Size (*unsure*, lamb): medium.
 
 ### 2026-12-28
 
+- padlock (anfs-60e8g) applied: Q1 b, dsm reaches a kind's tool by its declaration, as core's git hook runner does, written into the spec; the id grammar's one definition and dsm's copies of it (Q3, pendant dropped); after zinc, the concrete item, not pasture (Q18); the standard paragraph (Q12, Q16, Q17).
 - Pointed at pasture's follow-ups (2026-12-28): after hearth (anfs-vpwr0), the quire package, whose data gives the meaning wim answers with; zinc (anfs-o3ny7), the store engine's write boundary, named as its write-side counterpart, not a blocker.
 - Retargeted (2026-12-28) to pasture (anfs-s38n0): after: anfs-wlhl8 (dropped) to anfs-s38n0; the spec and plan rewritten to the layers (dsm's commands a client of wim; the store engine keeps bytes, not meaning), the overlay and other backends gone, the readers cited from pasture's section 3. Title kept (wim update sets no title): its word contract is river's.

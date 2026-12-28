@@ -13,6 +13,10 @@ generated: {by: claude-code, at: "2026-12-28T18:19:49+08:00"}
 
 # quire.yml: a document store's overrides of Quire's defaults, read by wim, never by the store engine
 
+Folded into [egret (anfs-ucbxp)](anfs-ucbxp-tools-bind-to-a-workflow-state-s.md) and dropped
+(padlock, anfs-60e8g, Q8: bluebell and egret one job): its spec is egret's now, without "perhaps an
+item kind of its own" (padlock Q13). The text below is kept as it was filed.
+
 A follow-up of [pasture (anfs-s38n0)](anfs-s38n0-quire-and-what-it-means-for-dsm-and-wim.md), the second of its nine, in order.
 
 ## Spec

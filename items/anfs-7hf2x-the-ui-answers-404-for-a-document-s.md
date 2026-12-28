@@ -24,6 +24,20 @@ person and the coordinator):
       http://127.0.0.1:9292/anfs/technical/docs/items/anfs-m8uj0-ui-lifts-from-backlog-md-on-wim-s.research/bl-01-flow.png
     404
 
-- An image a document links by a relative path inside its store shall be served (its type from
-  its extension, png, jpg, svg, gif, webp), through dsm's commands, never a path outside the store.
-- Part of the ui milestone, dill (anfs-l3ntf).
+- An image a document links by a relative path inside its store shall be served, never a path
+  outside the store.
+- **The command first** (padlock Q15): no dsm command gives a file's bytes today, and the ui reads
+  only JSON over RPC. So dsm gains a read of an attachment's file (its name by the REST grammar,
+  anfs-gptfs): its type from its extension (png, jpg, svg, gif, webp), size-capped, base64 in
+  `--json`; bats first, then the ui's route on it.
+- **Its own fixture** (padlock Q15, Q19): its ui test uses a fixture image of its own, not elk's.
+  elk's screenshots stay in the store until this has that fixture and dill's phase 2a is reviewed.
+- **Proven** as dill's Plan says (padlock Q5 as amended).
+- Part of the ui milestone, dill (anfs-l3ntf), its phase 1; started now, beside the rename job
+  (padlock Q4).
+
+## Log
+
+### 2026-12-28
+
+- padlock (anfs-60e8g) applied: a dsm read of an attachment's file, type by extension, size-capped, base64 in --json, bats first, then the route, with its own fixture image (Q15); now, in dill's phase 1 (Q4); proven as dill's Plan says (Q5 amended); the screenshots stay until its fixture and 2a's review (Q19).
