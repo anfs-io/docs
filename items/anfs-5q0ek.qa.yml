@@ -68,7 +68,10 @@ rounds:
       - id: Q9
         prompt: 'Q9. One actor: `ANFS_ACTOR` (`<harness>[:<session>]`, the developers'' glossary''s actor) replaces `DSM_AGENT`, `AGM_AGENT` and `DSM_SESSION`, set once by the harness''s adapter. Rec: yes.'
         type: bool
-        state: open
+        state: answered
+        answered_by: human:robertroach
+        answered_at: "2026-12-28T16:23:21+08:00"
+        value: true
       - id: Q10
         prompt: 'Q10. A context value a tool sets for what it runs (a compose file, a hook, a provision step) is the tool''s (`ANFS_PCM_VOLUMES_DIR`, `ANFS_PCM_SERVICE`, `ANFS_PMM_IMAGE_USER`), set fresh for each child and never read from the tool''s own environment. Rec: yes.'
         type: bool
