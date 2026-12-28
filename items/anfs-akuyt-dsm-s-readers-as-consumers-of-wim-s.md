@@ -40,8 +40,14 @@ its items (`format/notice.sh:91`); `path` in `--json` (concert Q10 keeps it). Ea
 item's meaning (its state, whether it is active, its aliases) and the store engine only for bytes.
 Progress from trailers needs only a resolvable id and stays as it is.
 
-Waits for pasture's answers (its Q4-Q6 and Q10 shape this; Q8's id grammar is its own follow-up);
-then pasture's items round (its section 7, venture's moved there).
+Waits for [hearth (anfs-vpwr0)](anfs-vpwr0-the-quire-package-quire-s-specification.md), the
+quire package: the meaning wim gives (a state's category, what is active, an item's aliases) is
+quire's data, the rules computed in wim (pasture Q4 a). Pasture's answers are in (Q4 a, Q5, Q6 a,
+Q10); the id grammar is [pendant (anfs-9dfza)](anfs-9dfza-configurable-ids-a-store-yml-s-id.md)'s.
+Its counterpart on the write side is [zinc
+(anfs-o3ny7)](anfs-o3ny7-the-store-engine-s-write-boundary-wim.md), the store engine's write
+boundary: optic stops the engine reading items' meaning, zinc stops wim writing their bytes.
+Then pasture's items round (its section 7, venture's moved there).
 
 Size (*unsure*, lamb): medium.
 
