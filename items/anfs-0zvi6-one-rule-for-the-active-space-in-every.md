@@ -212,6 +212,7 @@ shows the plan; the branches are left unmerged, with what the person must do at 
 
 ### 2026-12-28
 
+- Plan written (job renames: kernel, extensions, anfs/anfs, runtime, sdk): pug's rename, its declarations and check, weasel's move, anfs migrate's steps, then pigeon's resolver; not merged without the person's go
 - Built first (the person, 2026-12-28): pigeon, pug and weasel in one job once cowbell's step-9 helpers finish, before Quire's chain (hearth, anfs-vpwr0, waits on all three); the ui on anfs-model runs beside it.
 - Reviewed again from the start (the person, 2026-12-28): Q1-Q14 answered; Q4 a and Q5 as pug (anfs-5q0ek) Q8 settled them; Q13 b (a command's scope on the command, nothing in package.yml; the rule that package.yml is for operations and configuration in kernel's AGENTS.md, 51e58e13). Build: with pug's rename and weasel, after cowbell's steps 8 and 9.
 - The person (2026-12-28): when pigeon is taken up again, every question is reviewed again, answered ones included.
