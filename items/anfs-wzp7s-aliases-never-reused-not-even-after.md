@@ -38,4 +38,5 @@ idea" to reuse one).
 
 ### 2026-12-28
 
+- A fourth duplicate appeared while filing (wim create still reuses a closed item's word): hammer (anfs-olgam, open, new today; anfs-4ekph, done, now jigsaw). Until this item lands, a new item's word can repeat a closed one's: a check before it lands, the same fix.
 - The store's duplicates fixed at filing (a data change only): funnel (anfs-31njv, open; anfs-usj6z, done, now cobra), sardine (anfs-ftkl4, open; anfs-qqh1n, done, now buzzard), tailor (anfs-f0rz0, open; anfs-71xty, dropped, now myrtle). The closed item renamed, not the later one: each open item's word is in other items' prose, its jobs' names and the person's use, the closed ones' nowhere. No two items now share an alias, open or closed.
