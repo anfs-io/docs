@@ -77,7 +77,10 @@ rounds:
       - id: Q11
         prompt: 'Q11. A job pins its space: agm job create writes space: in .job.yml (the active space, or with --item the item''s store''s space), and agm job env, agm job run, the sandbox and a headless session export ANFS_SPACE. Rec: yes.'
         type: bool
-        state: open
+        state: answered
+        answered_by: human:robertroach
+        answered_at: "2026-12-28T11:48:43+08:00"
+        value: true
       - id: Q12
         prompt: 'Q12. RPC: the runner clears ANFS_SPACE and no method resolves from anfsd''s directory; every method acting on one space takes space as a param, and those lacking it gain it (agm coordinator claim|release, agm session create). Rec: yes.'
         type: bool
