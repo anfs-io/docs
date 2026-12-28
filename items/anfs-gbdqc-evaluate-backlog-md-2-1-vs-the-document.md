@@ -1,126 +1,177 @@
 ---
 type: item
 id: anfs-gbdqc
-title: "Evaluate: Backlog.md 2.1 vs the document store and the ui (incorporate, lift)"
+title: "Pluggable task backends: wim's contract; Quire (native) first, then Backlog.md, then Linear"
 kind: plan
 state: draft
-unit: ui
+unit: dsm
 needs: person
 alias: [lamb]
 created: 2026-12-28
 generated: {by: claude-code, at: "2026-12-28T07:58:12+08:00"}
 ---
 
-# Evaluate: Backlog.md 2.1 vs the document store and the ui (incorporate, lift)
+# Pluggable task backends: wim's contract; Quire (native) first, then Backlog.md, then Linear
+
+Re-scoped by the person (2026-12-28) from the Backlog.md evaluation: its Q1-Q11 are withdrawn,
+unanswered, and replaced by the questions below. The evaluation stays as the research (parts 1-8);
+the survey under this plan is its part 9: [the research](anfs-gbdqc-evaluate-backlog-md-2-1-vs-the-document.research.md).
 
 ## Spec
 
-The person, 2026-12-28: "have an agent eval on if we can use backlog.md with our doc store in its
-present form", from https://github.com/MrLesk/Backlog.md and its own board
-https://mrlesk.github.io/Backlog.md/backlog/#/tasks, with four ideas: (1) the person runs
-Backlog.md pointing it at their space's docs repo; (2) embed Backlog.md in the anfs ui for one
-space's tickets; (3) lift its ui wholesale into ours; (4) rewrite our ui in TypeScript, with
-Backlog as an extension of a core also rewritten in TS. "The UI in the second link is really very
-polished. they have stats. the tickets popover, etc. there is much we can lift from backlog.md even
-if only just the UX." Focus: incorporate (ideas 1-4) and lift. The research, with the numbers and
-sources: [anfs-gbdqc-evaluate-backlog-md-2-1-vs-the-document.research.md](anfs-gbdqc-evaluate-backlog-md-2-1-vs-the-document.research.md).
+The person, 2026-12-28, first: "what would it take from our current store and way we write our
+items/units/etc to be compatible with backlog.md so that if we started their app and pointed it at
+our docs repo that it would 'just work'?" (no: its counter ids and fixed folders, research part 4).
+Then the frame: "If we have a robust adapter type pattern or approach, that would allow a somewhat
+pluggable experience from Markdown or Linear, etc. ... Our way of doing things could be the first
+plugin. Their way of doing things could be the second plugin. If a new great tool comes on the
+market, we could also adapt that. Through marketing we could team up with those projects and say,
+'Hey, ANFS is a place where you can run markdown.md projects, no problem.' ... It just makes our
+implementation more robust when we support an extendable platform." Then: "yes, re-scope lamb as
+pluggable task backends", a placeholder brand for our own format ("yes, Quire for now"), and a
+trial: RWS's small document store, converted, run in Backlog.md's app by the person, then through
+anfs. The person liked Backlog.md's terminal ui.
 
 ## Plan
 
-**Verdict.** None of the four ideas works with the document store as it is. Backlog.md 2.1 reads
-only its own layout: counter ids (`TASK-<digits>`; 5 of our 965 ids would parse), fixed folders
-(`tasks/`, `drafts/`, `completed/`, `archive/`), `<id> - <Title>.md` names, and its first command on
-a repository without its data version rewrites the files and moves done tasks. An adapter can only
-be a one-way copy, which also breaks with its format (JSON schema 2 to 3 in the nine days since
-farmer). Embedding adds an unauthenticated write API behind our tailnet ui. Lifting the React ui
-into Phlex is a rewrite, and a TypeScript rewrite of anfs is months against the person's defaults.
-**Lift the UX instead**, into wim's ui plugin, CLI first: the side peek, a Stats page derived from
-git, a Flow page, a Board with drag, lanes and question marks, a quick search.
+**Headline.** anfs runs any task store through a **backend**: our own format is the first,
+Backlog.md's `backlog/` the second, Linear a sketch. The seam is wim's command contract as it is
+(cowbell's grammar, the SDK's typed results); nothing outside dsm and wim reads the files today, so
+the work is inside them: move today's code behind the contract unchanged as backend 1, make dsm's
+file readers consumers of the contract, then build Backlog.md as a package wrapping its pinned
+CLI, as vsm's bitwarden wraps `bw`. This restores chorus's decision 2 ("nothing ... reads a
+source's files directly: they ask the source"), which decision 17 deferred. We adopt none of
+Backlog.md's ways: each backend keeps its format; anfs's tools see only the contract.
 
-| Area | They | Us (unit, item) | Gap | Verdict | Why |
-|---|---|---|---|---|---|
-| Idea 1: run it on the store | its folders, counter ids, written history | items/, base36 ids, progress from git (dsm, FORMAT 7) | large | ignore (adapter: no) | cannot read our items; its upgrade rewrites them |
-| Idea 2: embed it | Bun server, no auth, absolute paths | anfs/ui over the tailnet (ui) | large | ignore | needs idea 1's copy; an open write API |
-| Idea 3: lift the ui whole | React 19 SPA, ~30k lines .tsx, MIT | Roda, Phlex, Turbo, Stimulus (ui) | large | lift designs; port charts (MIT) | a rewrite, and a second ui stack |
-| Idea 4: TypeScript rewrite | TS on Bun, an app with no plugin API | ~94k lines bash, ~14k Ruby ui | not a goal | ignore | months; a fork that stops taking upstream |
-| Side panel | task panel, shareable `?task=` | item page only (wim ui; xhlj option B unbuilt) | medium | lift | the person's "tickets popover" |
-| Statistics | 5 tabs, heatmap, pace, lead time, unblockers | none | large | lift | ours from git: more honest |
-| Flow | dependency order, ready now | `wim graph show` (CLI only) | small | lift | the CLI is built |
-| Board | drag, lanes, `?` counts, live moves | columns, no drag (wim ui) | medium | lift | lanes by unit, then by epic (crag) |
-| Search, keys | global dialog; `?`, copy menu | Search page; J/K, S, P, ⌘K, ⌘. | small | lift | |
-| Milestones | cross-project, derived progress, lanes | crag's epic (drafted) | none | lift (lanes, pace) | same idea; our word is epic |
-| Statuses | per project, done = the last | venture Q28; Q29 categories | none | keep | ours by category, theirs by position |
-| `--revision` | edit refused if changed since read | none (wim) | small | lift | parallel agents |
-| Format compatibility | 2.0 -> 2.1, JSON 3 | FORMAT 6, no adapter (farmer Q4) | by design | watch | keep FORMAT 6 current only |
+**The seam** (research 9.1). The contract: `wim [item] list|show|create|update|remove`, `wim log
+create`, `wim graph show`, `wim next`, `wim count`, the unit, feature and decision nouns, `--json`;
+RPC `wim.item.*`; events `item.*`. Already on it alone: the ui's wim and dsm plugins (RPC), agm,
+cxm, rsm, vrm. Reading the native files instead, all inside dsm and wim: wim's own library (which
+becomes backend 1); dsm's index (items, attachments and `.qa.yml` by path glob) with search and
+counts over it; the Q&A sidecars (`dsm ask|answer|wait`, `dsm question`); references and
+backlinks; `dsm show|list` of records; attachments (`dsm doc create --attach`); migrate; both
+validates; and `path` in `--json` (concert Q10 keeps it for editors). Progress from trailers reads
+git and needs only a resolvable id: already backend-independent.
 
-**Ideas to lift** (L1-L10, where each lands; details in the research's part 8):
+**The common model**: id, title, kind, state with its Q29 category (open, active, done, dropped),
+after, tags, priority, assignee, unit, epic, body, questions, log, refs, version (`wim update --if`'s
+today), path (optional). Derived by wim for every backend: blocked, depth, unblocks, progress.
+**Capabilities**, declared per backend: files (a path, prose edited by hand), typed questions,
+units, epics, aliases, attachments, a commit per write, offline. The contract is the **union**, not
+the intersection: a command says the capability it needs, the ui shows a facet only where it is
+held, and what a backend lacks is kept by wim in the space's native store keyed `{store, id}`
+(the overlay: typed questions, aliases, attachments), so no backend lowers the others.
 
-- L1. A side peek of an item on Items and Board, `?item=<id>` in the URL (wim's plugin).
-- L2. `wim stats --json` (counts, blocked, waiting, unblockers, pace and lead time from trailers,
-  activity from commits, old drafts), then a Stats page (wim's plugin; charts as Phlex SVG).
-- L3. A store-wide Flow page over `wim graph show` (wim's plugin).
-- L4. Board: drag to change state (`wim update` over RPC), lanes by unit (by epic after crag), the
-  open-questions count on cards, a live update when the index changes.
-- L5. A `/` quick search over `dsm search --json` in the ui's layout (ui core).
-- L6. A `?` key overlay and a copy menu (id, branch, path, link) (ui core's keys, wim's plugin).
-- L7. Waiting on you adds proposed ADRs and old drafts (wim and dsm plugins).
-- L8. File overlap: items whose commits touch the same files, on Stats and as an agm warning.
-- L9. `--revision` on `wim update` (wim).
-- L10. Definition of Done as a transition guard: venture's items round (Q29), not its own item.
+**Backend 1, Quire (placeholder), native.** Today's format and code, in the wim package, moved
+behind the contract with no change to any file. The name is unsettled (domain-modeling) and
+crowded: Quire (quire.io) is a project-management SaaS (research 9.4).
 
-**Our distinct ground**: random ids that never collide across branches; progress, closed and
-history derived from git, never written; states by category (Q29) rather than column position;
-units and epics as two axes; the store tree with read-up and the register; typed Q&A; the guard
-on default branches; the CLI-first rule with RPC under every page. **Behind**: statistics, the
-side panel, the Board's interactions, a store-wide flow, ui polish in general.
+**Backend 2, Backlog.md, a project's own `backlog/`, unchanged.** A package in extensions with
+Backlog.md's CLI pinned to 2.1.x as a declared dependency and the backend in `lib/wim.d/backlog-md/`,
+calling `backlog ... --json` (schema 3); its churn stays in this package. Its counter ids are the
+items' ids; `Dsm-Item: TASK-12` on commits, qualified `<store>:TASK-12` when two stores share a
+prefix (its default is `task`). Status by position maps to categories, `drafts/` to draft,
+`archive/` to dropped, `dependencies` to after, `milestone` to epic (research 9.3). Its file moves,
+`workflow_history` and prose Q&A stay its own. Tested with fixtures recorded from the pinned
+version and a fake `backlog` on PATH, and the conformance suite every backend passes.
 
-**Risks.** Any adapter: their files and JSON changed twice in nine days; one maintainer (1,811 of
-the commits; the next human 5). Embedding: its server's write API has no authentication, and its
-Groma button installs software globally from the web page. Running it on the real repository: the
-startup upgrade rewrites files and moves them. Unsure: whether a draft keeps its number when
-promoted; how the SPA handles a non-numeric id in a snapshot (not run).
+**Backend 3, Linear (sketch, to prove no file is in the contract).** Remote GraphQL; its token in
+vsm, never a file; `TEAM-123` ids; its state types map onto Q29's categories one to one; projects
+to epics, teams to units, comments to the log; no path, no commits, not offline: the capabilities
+say so; webhooks to anfsd for its changes, the index as a cache.
+
+**Where a backend lives.** A package, one per backend, declaring `meta.wim.backend` with its
+capabilities and the version range it wraps (vsm's `meta.vsm.backend`, agm's harness adapters:
+core discovers, never names). A store names its backend in its `store.yml` (true of the documents:
+venture Q32's test); a project kept unchanged has no store.yml of ours, so the space's block names
+it (and the backend may recognise its format). Concert Q9 holds: the package declares the type and
+its place, the store only picks. References across backends stay `{store, id}` (FORMAT 2.11);
+a store with no `.anfs/id` gets its store id from the space's block.
+
+**The conversion's tool**: `wim export` and `wim import` (core's standard actions; anfs-941c's
+`dsm export|import <tool>`, absorbed): `wim export --backend backlog-md <dir>` writes the store's
+items into a new store of that backend, `wim import <dir>` the reverse, both through the contract
+(list on one backend, create on the other), each id kept in the other's `aka`.
+
+**The order.** (1) The contract and its conformance suite, Quire behind it: before venture's items
+round. (2) dsm's readers made consumers. (3) Venture's items round, on the contract. (4) The
+Backlog.md backend and `wim export|import`. (5) The trial (below). (6) The ui lifts, rehomed on the
+contract: L1 peek, L3 flow, L4 board, L5-L7 search, keys and waiting in wim's and the ui's
+plugins over RPC; L2 `wim stats` from the contract and git; L8 file overlap in agm (git only); L9 is
+built (`wim update --if`, the contract's version); L10 into venture's guards. (7) Linear when a
+project or a partnership asks.
+
+**The trial**, after (4): RWS's document store (small) cloned into a job's scratch, never pushed
+(rws-io is the person's beyond `.anfs`), converted with `wim export --backend backlog-md`;
+Backlog.md installed as a declared package, never by hand; the person runs its browser and
+terminal ui, clicks through and adds tickets; then an anfs run-through on the same copy through the
+backend: sample items created, worked in a job, asked, answered and closed through wim, agm and the
+ui, checking that both sides see the same items.
+
+**What it reverses and absorbs.** Chorus's decision 17 and FORMAT 6's rule (farmer: no adapter until
+a project adopts a tool): reversed, the platform is the reason; chorus's decision 2 restored.
+anfs-941c (gulf): absorbed (Backlog.md and Linear become backends, its conversions `wim
+export|import`; Spec Kit dropped: not a tracker; beads a later candidate backend). anfs-9lut
+(sprout): absorbed by backend 3; the beads export dropped (farmer Q5's gateway, superseded).
+
+**The cost, honestly.** Thin today: one implementation over dsm's format library and no backend
+interface; dsm's index, Q&A, refs, attachments and validates assume files; prose is edited by hand
+(concert Q3), which a remote backend cannot offer; aliases are native only; trailers resolve by our
+prefix; every write is a commit. Sizes (*unsure*): the contract with Quire behind it, large (1-2
+weeks); dsm's readers, medium; Backlog.md with its fixtures, about a week; Linear, 1-2 weeks, later.
+Risks: a lowest common denominator (the union, capabilities and the overlay answer it); Backlog.md's
+churn (nine releases in nine days: pinned, fixtures, one package); a CLI call per read (the index
+caches); two writers on one Backlog.md project (its `--revision` and our `--if`).
 
 **Needs the person:**
 
-1. Idea 1, run Backlog.md on a space's document store. Options: a) no, and no adapter (farmer
-   Q4's rule stands); b) a one-way read-only copy, `wim export backlog <dir>`, to browse our items
-  in its ui, ~2-3 days, breaking with each of its format changes; c) a two-way sync, ~1-2 weeks,
-  fragile. Rec: a.
-2. Idea 2, Backlog.md embedded in the anfs ui (iframe or proxy). Rec: no: it needs 1b or 1c, its
-  write API is unauthenticated, and its paths cannot sit under ours.
-3. Idea 3, its ui lifted wholesale. Options: a) no; take the designs, and port its small SVG chart
-  components to Phlex with the MIT notice; b) mount its React ui as an island in anfs/ui. Rec: a.
-4. Idea 4, the ui and the core rewritten in TypeScript with Backlog.md as an extension. Rec: no:
-  it has no extension API (a fork), and the rewrite is months against Ruby, Roda, Phlex and bash.
-5. File one plan in ui for wim's plugin, L1 and L4 (the side peek; Board drag, lanes by unit,
-  open-questions counts, live updates), each write through `wim update` over RPC. Rec: yes.
-6. File one plan in wim for L2 and L3: `wim stats --json` derived from git and the index,
-  tested, then the Stats and Flow pages in wim's plugin. Rec: yes, after 5.
-7. Fold epic lanes and epic progress (theirs: milestone lanes, pace) into crag and shale
-  (anfs-n1et1), nothing new in the format. Rec: yes.
-8. L5-L7 (quick search, the `?` overlay and copy menu, Waiting on you's additions) as one ui
-  task. Rec: yes.
-9. `wim update --revision` (L9) as a wim task. Rec: yes.
-10. L8 (file overlap between items, an agm warning) as an idea in agm, not built yet. Rec: yes.
-11. L10 (Definition of Done as a guard) carried into venture's items round with Q29. Rec: yes.
+1. Task backends behind wim's command contract (cowbell's grammar, the SDK's types), every
+   consumer (the ui over RPC, agm, dsm's questions, anfsd) using only that. Rec: yes.
+2. The common model above, with Q29's categories in it; capabilities declared per backend; the
+   contract the union, not the intersection. Rec: yes.
+3. What a backend lacks (typed questions, aliases, attachments) kept by wim in the space's native
+   store keyed `{store, id}`, rather than turned off. Rec: yes.
+4. Backend 1 is today's format and code moved behind the contract with no file changed, called
+   Quire (placeholder) until domain-modeling settles it (Quire is taken: quire.io). Rec: yes.
+5. Backend 2 Backlog.md: a package in extensions wrapping its CLI pinned to 2.1.x, the project's
+   `backlog/` unchanged, its ids the items' ids, `Dsm-Item:` with its id (qualified when prefixes
+   clash), its moves, history and prose Q&A its own; tested with recorded fixtures. Rec: yes.
+6. Backend 3 Linear sketched only, built when a project or a partnership asks; its token in vsm.
+   Rec: yes.
+7. A backend is a package declaring `meta.wim.backend` and its capabilities (vsm's pattern); a
+   store names its backend in its `store.yml`, or the space's block for a project kept unchanged.
+   Rec: yes.
+8. The order: the contract and Quire first, then dsm's readers, then venture's items round on the
+   contract, then Backlog.md and `wim export|import`, the trial, the ui lifts; Linear last. Rec: yes.
+9. The trial on a scratch clone of RWS's document store, converted, Backlog.md installed as a
+   package, your click-through, then the anfs run-through. Rec: yes.
+10. Chorus's decision 17 and FORMAT 6's no-adapter rule reversed; decision 2 the rule again; anfs-941c
+    and anfs-9lut closed as absorbed, pointing here. Rec: yes.
+11. The ui lifts L1-L8 and L10 rehomed onto the contract as in step (6); L9 recorded as built.
+    Rec: yes.
+12. A terminal ui: a) wim's own over the contract (a board and an item view), for every backend;
+    b) the backend's own (Backlog.md's for its projects; none for Quire); c) b for the trial, then
+    a only if the trial shows you work in the terminal, never one per backend. Rec: c.
+13. "Backend" (task backend) as the word, settled with the brand name through domain-modeling.
+    Rec: yes, with Q4.
 
-**Follow-ups proposed** (not filed):
+**Follow-ups proposed** (not filed until the answers):
 
-- plan, ui: Items and Board, Backlog.md's interactions: the side peek, drag, lanes, `?` counts, live (Q5).
-- plan, wim: `wim stats --json`, then the Stats and Flow pages (Q6).
-- task, ui: `/` quick search, the keys overlay, the copy menu, Waiting on you's additions (Q8).
-- task, wim: `--revision` on `wim update` (Q9).
-- idea, agm: items whose commits touch the same files; warn when two jobs overlap (Q10).
-- task, dsm: FORMAT 6's Backlog.md row for 2.1 (milestones files and links, JSON 3, `--revision`).
+- plan, wim: the contract, its capabilities and conformance suite, Quire behind it (Q1-Q4, Q7).
+- plan, dsm: the index, Q&A, refs and attachments as the contract's consumers (Q8).
+- plan, wim (extensions package): the Backlog.md backend and `wim export|import` (Q5, Q8).
+- task, rws trial: the scratch clone, the conversion, the run-through (Q9).
+- plan, ui: the lifts on the contract (Q11); idea, wim: Linear (Q6); idea, wim: a terminal ui (Q12).
+- the domain-modeling session for Quire and backend (Q4, Q13).
 
-**Follow** (for anfs-pu32, proposed): follow Backlog.md: the closest peer in UX and in model
-(Waiting for you, blocked and ready derived, cross-repo outcomes); watch its stats, board and format churn; one maintainer.
+**Follow** (for anfs-pu32, proposed): follow Backlog.md as backend 2's upstream: its CLI's JSON
+schema and data version on each release, its terminal ui.
 
-**Sources** (read 2026-12-28): the Backlog.md repository at 4c98c50 and its releases through
-the GitHub API, the live board's HTML; listed in the research attachment.
+**Sources**: the research, parts 1-9 (read 2026-12-28).
 
 ## Log
 
 ### 2026-12-28
 
+- Re-scoped by the person to pluggable task backends: rewritten as a plan (wim's contract, Quire (placeholder) native, Backlog.md, a Linear sketch, wim export|import, the RWS trial, a terminal-ui question); the eval's Q1-Q11 withdrawn unanswered, replaced by Q1-Q13; research part 9 added (the seam's survey, the mappings), its revision row corrected (wim update --if exists); unit ui to dsm
 - Evaluated Backlog.md 2.1.1 (clone 4c98c50, GitHub API, the live board's HTML; nothing installed or run): none of the four ideas works with the store as it is; UX lifts L1-L10 proposed; Q1-11 for the person

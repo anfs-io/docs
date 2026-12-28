@@ -1,7 +1,7 @@
 ---
 type: research
 date: 2026-12-28
-description: "Backlog.md cannot read the document store as it is (counter ids, its own folders, a data upgrade that rewrites files on the first command), so none of the four ideas works without a rewrite or a lossy copy; its UX is the thing to take, into wim's ui plugin, CLI first."
+description: "Re-scoped to pluggable task backends (part 9: the seam, the common model, the backends' mappings). Backlog.md cannot read the document store as it is (counter ids, its own folders, a data upgrade that rewrites files on the first command), so none of the four ideas works without a rewrite or a lossy copy; its UX is the thing to take, into wim's ui plugin, CLI first."
 generated: {by: claude-code, at: "2026-12-28T07:58:21+08:00"}
 ---
 
@@ -189,12 +189,99 @@ palette), ⌘. (copy id), ⌘⇧. (copy branch).
 | 6 | **Keys**: `?` for the list of keys, `Shift+Y` copy menu (id, path, full path, URL), `1`-`9` tabs | the ui's keys controller: a `?` overlay; ⌘. grows a copy menu (id, branch, path, link) | none |
 | 7 | **Waiting for you** merges questions, proposed decisions and drafts | Waiting on you: add proposed ADRs and old drafts | `dsm decision list` exists |
 | 8 | **File collisions and hotspots** (tasks touching the same files, from `modified_files`) | Stats and agm: items whose commits touch the same files, a warning when two jobs' items overlap (ours from trailers, nothing written) | `wim stats`, an agm check |
-| 9 | **`--revision`** on edits (refused if changed since read) | wim update and dsm's writes, for agents editing one item at once | wim |
+| 9 | **`--revision`** on edits (refused if changed since read) | already built: `wim update --if VERSION` (the file's blob, show's and list's `version`; 75 when changed); the contract's `version`, which Backlog.md's revision maps onto | exists (corrected 2026-12-28: this row first said none) |
 | 10 | **Definition of Done** checked on finishing (`--force`) | venture's items round: Q29's transitions and guards (the spike's packaged hooks) | wim |
 
 Not lifted: i18n (one language here), the TUI (the person works in the ui and chat), the static
 export (the ui is reachable on the tailnet), Groma's installer (installs software from a web
 button).
+
+## 9. Re-scoped: pluggable task backends (2026-12-28)
+
+The person re-scoped the item to a plan (task backends). What follows is the survey under it.
+
+### 9.1 The contract today, and who keeps to it
+
+wim's commands under cowbell's grammar (anfs-gptfs): `wim [item] list|show|create|update|remove`,
+`wim log create`, `wim graph show`, `wim next`, `wim count`, `wim unit ...`, `wim feature list`,
+`wim decision list`, all with `--json`; RPC `wim.item.*` (the SDK's generated `tools/wim.rb`, so
+the shapes are typed); events `item.created|updated|removed`. Today's `wim show --json` keys:
+after, alias(es), assignee, blocked(_by), blocks, body, sections, kind, state, priority, unit,
+tags, needs(_line), refs, links_to, linked_from, backlinks, documents, files, path, url,
+version, progress, commits, branches, merged, unmerged, tasks_done/total, depth, unblocks,
+closed, created, updated. `wim update --if VERSION` already refuses a stale write (75).
+
+Who uses only the contract (rg over kernel, extensions and anfs/anfs with hidden directories, tests
+and Markdown excluded): the ui's wim and dsm plugins (RPC only: `anfs.wim.item.list|show|update`,
+`anfs.wim.graph.show`, `anfs.wim.feature.list`, `anfs.wim.decision.list`, `anfs.dsm.search`,
+`anfs.dsm.record.question.list`, `anfs.dsm.record.answer`; no file reads in their lib/ or
+views/); agm, cxm, rsm, vrm (the CLI). No package outside dsm and wim reads `items/`, the index or
+dsm's library; concert (anfs-860hm) made that a rule with a ratchet in `tests/ownership.sh`.
+
+What reads the native files directly, all inside dsm and wim:
+
+| Where | What it reads |
+|---|---|
+| `wim/lib/wim/{items,write,graph,lint}.sh` | the item files, through dsm's format library: becomes backend 1 |
+| `dsm/lib/dsm/index/index.sh` | `items/*.md`, attachments (`items/<id>-...<part>.md`, `items/<id>/...`), `items/*.qa.yml` by path glob; search.sh and counts.sh over the index |
+| `dsm/lib/dsm/format/qa.sh` | the Q&A sidecar `items/<id>.qa.yml` beside the item: `dsm ask|answer|wait`, `dsm question list|show` |
+| `dsm/lib/dsm/format/refs.sh` | references and backlinks between records |
+| `dsm/lib/dsm/format/{records,format,docs}.sh` | `dsm show|list` of any record, attachments (`dsm doc create --attach`) |
+| `dsm/lib/dsm/format/migrate.sh` | format migrations |
+| `dsm validate`, `wim validate` | the item rules on the files |
+| `path` in `wim show --json`, `dsm record show --json` | kept for a person's editor (concert Q10) |
+
+Backend-independent already: progress from trailers (`dsm git history`, `trailers.awk`; agm's
+commit-msg check adds `Dsm-Item:`; rsm's claims; vrm's gate), since it reads git and needs only an
+id it can resolve.
+
+### 9.2 Precedents for the pattern
+
+- vsm and its backends: `meta.vsm.backend: bitwarden` in extensions' bitwarden package, sourced from
+  `~/.local/lib/vsm.d/bitwarden/` (`vsm_plugin bitwarden`, functions `_vsm_bitwarden_*`) and
+  wrapping the `bw` CLI; 1password the same.
+- agm's harness adapters: `lib/agm.d/<harness>/` in the claude, opencode, pi, herdr and bosun packages.
+- The developers' glossary: **adapter**, "a stack package's side of a contract, which core
+  discovers and never names".
+- chorus's decision 2 (units/chorus.md, 2026-12-11): "Independent of the document source ... It
+  ships one source, its default format; others are adapters behind the same interface ... Nothing
+  in chorus's checks, briefs or hooks reads a source's files directly: they ask the source."
+  Decision 17 deferred the other sources; FORMAT.md 6 (farmer) deferred the adapters.
+
+### 9.3 The mappings
+
+| Common model | Quire (placeholder), native | Backlog.md 2.1 | Linear (sketch) |
+|---|---|---|---|
+| id | `<prefix>-<base36>` | `TASK-<n>` (its prefix; default `task`) | `TEAM-<n>` |
+| title | `title` | `title` | title |
+| kind | `kind` | `type` (bug, feature, task, chore, docs, spike, ...: a table in the package) | a label |
+| state, category | `state` + Q29's category | status by position (first open, middle active, last done); `drafts/` open (draft); `archive/` dropped | workflow state type: triage and backlog open, unstarted open, started active, completed done, canceled dropped (*unsure*: from memory) |
+| after | `after:` | `dependencies` | blocked-by relations |
+| tags | `tags` | `labels` | labels |
+| priority | 0-4 | high, medium, low (1, 2, 3) | 0-4 (urgent .. none) |
+| unit | `unit` | none (a label `unit:<name>`, or the overlay) | team or a label |
+| epic | crag's `epic:` | `milestone` | project |
+| body | sections | sections, between SECTION markers | description (Markdown) |
+| questions | `.qa.yml`, typed | `## Questions & answers`, text (`task ask/answer`) | comments |
+| log | `## Log` or `.log.md` | Implementation Notes, comments | comments |
+| version | the file's blob | `--revision` | `updatedAt` |
+| path | yes | yes | none |
+| commits per write | yes | none (`autoCommit: false`) | none |
+| progress from trailers | yes | yes (its ids are stable through renames) | yes, and Linear reads its ids in branches |
+
+### 9.4 The name
+
+The coordinator proposed **Quire**, a gathering of pages bound together (quire.md); the person
+said "yes, Quire for now". It is crowded in this very category: **Quire** (quire.io) is a
+project-management SaaS ("The best project management software that actually helps remote teams
+plan, collaborate...", its page read 2026-12-28). A placeholder only; domain-modeling settles it.
+
+### 9.5 Sources for part 9 (read 2026-12-28)
+
+kernel `packages/wim`, `packages/dsm` (lib, ui), `containers/ui`, `distro/lib/anfs/verbs`;
+extensions `packages/bitwarden`, `packages/1password`, the agm.d adapters; units/chorus.md
+(decisions 2 and 17); FORMAT.md 6; anfs-gptfs, anfs-860hm (Q3, Q9, Q10), anfs-pfjaa (Q28-Q32),
+anfs-e1zqi, anfs-941c, anfs-9lut; https://quire.io/.
 
 ## Sources (read 2026-12-28)
 
