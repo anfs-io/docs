@@ -105,6 +105,7 @@ To write after tsm/01. Likely:
 - [anfs-nxnc8](../items/anfs-nxnc8-agents-and-ssh-across-a-fleet-no-hang.md) plan, draft: Agents and SSH across a fleet: no hang, ask the other host, narrow keys, every remote call seen
 - [anfs-74cd8](../items/anfs-74cd8-a-bus-link-across-two-fleets-lgat-s-mac.md) plan, draft: A bus link across two fleets: LGAT's Mac a leaf of Roteoh's hub, scoped to the organisation lgat
 - [anfs-twrei](../items/anfs-twrei-evaluate-how-fleet-runs-work-on-remote.md) plan, draft: Evaluate: how fleet runs work on remote nodes: Ansible, a thin ssh exec of our own, or a split
+- [anfs-3nxei](../items/anfs-3nxei-guide-sharing-a-space-across-machines.md) task, draft: Guide: sharing a space across machines and organisations (on, off, uses, limits, security)
 - [anfs-lm4ae](../items/anfs-lm4ae-glossary-a-section-on-sharing-across-one.md) task, draft: Glossary: a section on sharing, across one person's machines and between organisations
 - [anfs-koe9](../items/anfs-koe9-herdr-laptop.md) plan, done: herdr on the laptop, with the three harnesses
 - [anfs-9i7j](../items/anfs-9i7j-chorus-notify-other-hosts-approval.md) idea, done: chorus-notify: other hosts' approval.requested and run.resolved, without doubling
