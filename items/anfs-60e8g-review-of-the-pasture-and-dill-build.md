@@ -233,6 +233,8 @@ which is said plainly.
 
 **Decided:** (the person, 2026-12-28) Q1 yes (b: dsm reaches a kind's tool by its declaration); Q2 yes (two words once the list is spent, then three); Q3: ids stay as they are, not configurable: pasture Q13's configurable scheme is reversed and pendant (anfs-9dfza) dropped ("not so super important"); the id grammar still gets its one definition, the store engine's, given out by `dsm store show --json`. Q4-Q19 open.
 
+**Decided:** (the person, 2026-12-28) Q6 a (Quire's first version covers items only; questions, references and attachments stay dsm's until a later round); Q7 yes (quire ships one read command, its schema and standard types as JSON; wim and the sdk's generator read it through that, the ui only through wim's commands; `packages/quire` in kernel). Q4, Q5 and Q8-Q19 open, taken a group at a time.
+
 ## Verdict
 
 Start with changes. hearth (with 6 and 7), resin (11) and walnut (2, 8) can start now; optic waits
