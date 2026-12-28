@@ -583,6 +583,7 @@ tested:
 
 ### 2026-12-28
 
+- superseded by pasture (anfs-s38n0), the person, 2026-12-28: dropped, needs unset; the map of each part to its place in pasture is the section Superseded by pasture (Q29 to Q7, Q36 to Q8, Q34 to Q9 to drop, Q19 and Q31's survivors and the items round to section 7, the decided rules, the checks and the glossary job's leftovers to section 6)
 - state: draft → dropped (claude-code)
 - Blocked by line (2026-12-28): river (anfs-wlhl8) dropped with the task backends; the items round now waits for pasture (anfs-s38n0, Quire and the layers) and optic (anfs-akuyt), held on Quire's item model.
 - Name, corrected (the person, 2026-12-28): Quire (placeholder) is our native task backend, the equivalent of Backlog.md, Linear and Jira, not the document store as the earlier line had it; the document store keeps its own name. lamb's and cream's diagrams corrected.
