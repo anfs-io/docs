@@ -100,3 +100,9 @@ not fleet nodes.
 **Decided:** (the person, 2026-12-23) a fleet's owner is an account (a person or an
 organisation), not necessarily an anfs organisation: rjayroach owns a fleet and has no `.anfs`.
 How a person's own extensions repo is found (named by their fleet, or added by hand) is deferred.
+
+## Log
+
+### 2026-12-28
+
+- Roadmap (the person, 2026-12-28): fleet comes after three milestones: Quire settled (pasture, anfs-s38n0), the anfs ui at Backlog.md's quality (dill, anfs-l3ntf), the phone (marsh, anfs-ouae5). Meanwhile Roteoh's Mac and LGAT's Mac get one scoped bus link (the link plan), a step towards fleet with RWS's clusters.
