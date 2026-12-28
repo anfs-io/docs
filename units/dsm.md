@@ -42,7 +42,6 @@ Its open items came here from the units they were filed under before dsm had its
 - [anfs-akuyt](../items/anfs-akuyt-dsm-s-readers-as-consumers-of-wim-s.md) plan, draft: dsm's readers as consumers of wim's contract: index, Q&A, refs, attachments, validate
 - [anfs-d9ylx](../items/anfs-d9ylx-document-families-which-earn-a-tool-of.md) plan, draft: Document families: which earn a tool of their own, as items have wim; the rest stay types under dsm
 - [anfs-hobec](../items/anfs-hobec-wim-s-own-terminal-ui-over-the-contract.md) idea, draft: wim's own terminal ui over the contract, only if lamb's trial shows terminal use
-- [anfs-l6q2n](../items/anfs-l6q2n-evaluate-river-s-quire-contract-against.md) plan, draft: Evaluate: river's Quire contract against Backlog.md 2.1.1 and our code (critical)
 - [anfs-tm7x2](../items/anfs-tm7x2-backlog-md-task-backend-its-cli-pinned.md) plan, draft: Backlog.md task backend (its CLI pinned to 2.1.x) and wim export|import
 - [anfs-z5jx6](../items/anfs-z5jx6-linear-task-backend-remote-its-token-in.md) idea, draft: Linear task backend: remote, its token in vsm, built when a project or partnership asks
 - [anfs-939eo](../items/anfs-939eo-chorus-index-awk-over-every-path-hits.md) bug, done: dsm index: awk over every path hits ARG_MAX past ~8k files (links, tasks, needs lost)
@@ -61,5 +60,6 @@ Its open items came here from the units they were filed under before dsm had its
 - [anfs-9lut](../items/anfs-9lut-export-items-to-beads-and-linear-format.md) idea, dropped: Export items to beads and Linear (FORMAT.md 6's mapping)
 - [anfs-5dab](../items/anfs-5dab-chorus-0-14-fixes-from-cnfs-s-conversion.md) task, dropped: dsm: the fixes from cnfs's conversion to format 2 (appwork's feedback)
 - [anfs-gbdqc](../items/anfs-gbdqc-evaluate-backlog-md-2-1-vs-the-document.md) plan, dropped: Pluggable task backends: wim's contract; Quire (native) first, then Backlog.md, then Linear
+- [anfs-l6q2n](../items/anfs-l6q2n-evaluate-river-s-quire-contract-against.md) plan, dropped: Evaluate: river's Quire contract against Backlog.md 2.1.1 and our code (critical)
 - [anfs-wlhl8](../items/anfs-wlhl8-wim-s-task-contract-capabilities.md) plan, dropped: wim's task contract: capabilities, conformance suite, Quire's native items behind it
 <!-- /dsm:items -->
