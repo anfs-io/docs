@@ -346,3 +346,9 @@ research, parts 1, 2 and 8; lamb (anfs-gbdqc), its log; cream (anfs-d9ylx), its 
 silver (anfs-t11yo); optic (anfs-akuyt); kernel f5fbac00: AGENTS.md "Layering" and "One tool keeps
 each kind", `docs/architecture/own-wrap-plug.md`, `packages/dsm`, `packages/wim`, `packages/rsm`,
 `containers/ui`; both glossaries.
+
+## Log
+
+### 2026-12-28
+
+- Filed for the person (2026-12-28: the task backends closed, the Quire idea kept, the design layered): Quire defined from river's (anfs-wlhl8) definition and trowel's (anfs-l6q2n) point 8; four layers (clients, tools, Quire, the store engine) and where dsm sits, dsmd left open; the rule for code with today's breaks cited from kernel f5fbac00 (dsm's loader parsing items' fields, docs.sh and glossary.sh, optic's readers, the ui's constants, wim's write.sh, the id grammar in 2 definitions and 13 copies of 3 shapes); the layers diagram replacing cream's v1 and v2; the words as questions (product, layer, consumer, format, model taken); Q1-20. optic (anfs-akuyt) retargeted after it; venture's (anfs-pfjaa) Blocked by line names it and optic. Nothing written to a glossary; no code.
