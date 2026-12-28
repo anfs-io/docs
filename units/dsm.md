@@ -26,6 +26,7 @@ Its open items came here from the units they were filed under before dsm had its
 - [anfs-ucbxp](../items/anfs-ucbxp-tools-bind-to-a-workflow-state-s.md) plan, ready: A store's workflow in quire.yml: tools bind to a state's category, never its name
 - [anfs-vpwr0](../items/anfs-vpwr0-the-quire-package-quire-s-specification.md) plan, ready: The quire package: Quire's specification, JSON Schema and standard document types
 - [anfs-wzp7s](../items/anfs-wzp7s-aliases-never-reused-not-even-after.md) task, ready: Aliases never reused, not even after their item closes (FORMAT 2.4 reversed)
+- [anfs-f6vqn](../items/anfs-f6vqn-dsm-bench-scale-search-common-queries.md) bug, ready: dsm bench/scale: search.common queries items_fts, renamed records_fts by mambo; the bench fails
 - [anfs-3u7q](../items/anfs-3u7q-chorus-lint-the-other-contradictions-r1.md) idea, draft: dsm lint: the other contradictions R1 names (commits for a draft item; merged, no log)
 - [anfs-bu4y](../items/anfs-bu4y-install-the-github-issue-forms-chorus.md) task, draft: Install the GitHub issue forms (dsm format github) into the governed repos
 - [anfs-z66h](../items/anfs-z66h-chorus-import-gh-issue-an-issue-filed.md) idea, draft: dsm import gh <issue>: an issue filed with the forms becomes an item (issue:)
