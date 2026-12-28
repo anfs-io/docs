@@ -153,6 +153,61 @@ domain-modeling session, settled there.
     space's path (`wsm path`, events' `spacepath`), dsm's and wim's help an "id" (`--space id`),
     while the developers' glossary's space id is the ten-character one. Rec: yes.
 
+## Plan
+
+pigeon, pug (anfs-5q0ek) and weasel (anfs-3bcqh) in one job, `renames` (kernel, extensions,
+anfs/anfs, runtime, sdk), on the decided answers (pigeon Q13 b; pug Q3 a, Q5 a, Q11 b, Q18 a). No
+shims. Not merged: it changes the person's live shell, settings and links, so the merge waits for
+their go.
+
+1. **pug, the rename.** One map (old, new) from pug's inventory, corrected (its
+   `ANFS_NATS_ANFS_NATS_*` rows stay as they are; Q11 b: every internal and test hook becomes
+   `_<OWNER>_<NAME>`), applied in one substitution per repository, so swaps hold (`ANFS_BIN` to
+   `ANFS_BIN_DIR` while paths.sh's `ANFS_BIN_DIR` becomes `_ANFS_BIN_DIR`). By rule: a tool's
+   directories `ANFS_<TOOL>_<BASE>_HOME` (`anfs_tool_paths`) and its settings' prefix `ANFS_<TOOL>_`
+   (config.sh, validate.sh, the generator's template). By hand: `ANFS_ACTOR` for `DSM_AGENT`,
+   `AGM_AGENT` and `DSM_SESSION` (the claude adapter's start hook sets it once); `ANFS_IMAGE_*`,
+   `ANFS_MACHINE_*`, `ANFS_SHELL`, `ANFS_GRAFANA_RUN` to their owners'; the ISO cache a register
+   root (`cache.isos`); `ANFS_PCM_VOLUMES_DIR` set fresh for each child, never read back; the
+   runtime's `ANFS_ANFSD_*` and the seven `ANFS_NATS_*` declared in `nats.env`; the SDK's
+   `ANFS_BIN_DIR`.
+2. **pug, the declarations and the check.** A `# --- Context ---` heading in each `<tool>.env`
+   (core's in anfs.env); validate.sh's runtime list and suffix exemptions go; `anfs tool validate`
+   gains a `variables` row (an undeclared `ANFS_` name, a name breaking the grammar, an internal
+   read from the environment); `anfs validate` warns on an old or undeclared name in the
+   environment; `anfs config list --all` lists every public variable with its CLASS; `anfs path
+   list` shows each root's variable.
+3. **weasel.** The register gains the base `lib` (`ANFS_LIB_HOME`, `~/.local/lib/anfs`) and the
+   root `lib.tools`; `anfs_lib_dir` and `anfs_lib_ext` read them; every package's
+   `home/.local/lib/<tool>` moves to `home/.local/lib/anfs/tools/<tool>` and an adapter to
+   `<tool>/<contract>/<package>` (`<tool>.d` goes); `ANFS_LIB_ROOT` goes; tests/calls.sh,
+   ownership's drop-in rule, kernel AGENTS.md and `concepts/files-and-settings.md` follow; the
+   `layout` finding reports anything of anfs's left flat in `~/.local/lib`.
+4. **`anfs migrate`.** A step that rewrites the old names in the person's `*.local.env` files and
+   one that relinks the libraries (old links out, new in), each shown with `-n` and reversed by
+   its remove; old names in the shell, tmux and the person's own sources reported, never edited.
+5. **pigeon.** `anfs_active_space` in scope.sh: the command line, then `ANFS_SPACE` (a path or a
+   space id), then the directory (the logical path, then the canonical; a job's worktree is its
+   job's space), then none, with one stderr line when the environment and the directory differ;
+   cli.sh's shared `--space` and `--organization` options, declared on the command; the tools'
+   copies go (wsm, dsm, agm, cxm, vrm, pmm, mx); `wsm space use`; a record id's prefix finds its
+   store from anywhere (dsm, and so wim and `agm job create --item`); a job records `space:` and
+   exports `ANFS_SPACE`; the RPC runner clears it, and agm's `coordinator claim|release` and
+   `session create` take `space`; pmm's `PMM_ORG` goes.
+
+**Tests:** in a temp HOME under the job's scratch, by `/opt/homebrew/bin/bats` under `timeout`:
+core's paths, config, conf, settings, validate, scope, events, job, link, migrate, migrate-host,
+xdg, registry and isolation files; each touched package's own suite (ppm, wsm, dsm, wim, agm, cxm,
+vrm, pmm, pcm, iso, tsm, nats, anfsd, the claude adapter, and the extensions' touched packages);
+the runtime's `go test ./...`; the SDK's own tests; `tests/ownership.sh`, `tests/layering.sh`,
+`tests/calls.sh`; `anfs tool validate` for every changed tool. Never the full kernel suite, pmm's
+e2e or cim on macOS.
+
+**Done when:** no old name of the map is left in the five repositories (an `rg` of them finds
+only history: changelogs, released notes), every touched package's suite passes or fails only as
+on main, the checks pass, and `anfs migrate -n` in a temp HOME that mimics an installed machine
+shows the plan; the branches are left unmerged, with what the person must do at the merge.
+
 ## Log
 
 ### 2026-12-28
