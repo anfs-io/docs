@@ -62,6 +62,7 @@ reached on localhost and the tailnet only; never outside-facing. Its conventions
 - [anfs-7hf2x](../items/anfs-7hf2x-the-ui-answers-404-for-a-document-s.md) bug, draft: The ui answers 404 for a document's images: elk's screenshots do not show
 - [anfs-l3ntf](../items/anfs-l3ntf-milestone-the-anfs-ui-at-backlog-md-s.md) plan, draft: Milestone: the anfs ui at Backlog.md's quality for the AI tools
 - [anfs-m8uj0](../items/anfs-m8uj0-ui-lifts-from-backlog-md-on-wim-s.md) plan, draft: ui lifts from Backlog.md on wim's commands: flow, peek, stats, board, search, waiting, overlap
+- [anfs-olgam](../items/anfs-olgam-a-walk-through-of-the-anfs-ui-with-the.md) task, draft: A walk-through of the anfs ui with the person: each part and its UX name
 - [anfs-ouae5](../items/anfs-ouae5-milestone-pocket-the-anfs-ui-and-its.md) plan, draft: Milestone: pocket, the anfs ui and its notifications on the phone
 - [anfs-zdd5z](../items/anfs-zdd5z-the-ui-s-rail-no-longer-auto-hides-it.md) bug, draft: The ui's rail no longer auto-hides: it should show on hover and slide back
 - [anfs-1kqgu](../items/anfs-1kqgu-core-ui-s-kinds-row-actions-to-the-roda.md) task, done: core ui's kinds' row actions to the Roda conventions: the verb on the resource, the CSRF token
