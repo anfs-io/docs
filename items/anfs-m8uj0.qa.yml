@@ -27,7 +27,10 @@ rounds:
       - id: Q3
         prompt: 'Q3. Flow''s recommended item is the head of `wim list --unblocked` (ready, not blocked, by priority, then unblocks, then oldest), shown with its reason in words. Rec: yes.'
         type: bool
-        state: open
+        state: answered
+        answered_by: human:robertroach
+        answered_at: "2026-12-28T17:44:36+08:00"
+        value: true
       - id: Q4
         prompt: 'Q4. Drafts show in Flow (112 of the 149 open items with an edge are drafts), with our dashed state icon and a Ready-only toggle. Rec: yes.'
         type: bool
