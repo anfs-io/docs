@@ -68,6 +68,8 @@ bridge, not an adapter.
 **Where it sits** (to replace lamb's, Q12): dsm is two things, the one interface over every family
 and the store layer under them; each family with behaviour has its tool between the two.
 
+Superseded by pasture's diagram of the document layers ([anfs-s38n0, section 4](anfs-s38n0-quire-and-what-it-means-for-dsm-and-wim.md#4-the-diagram); kernel `docs/architecture/document-layers.md`), pasture Q19: kept below for the record.
+
 **Layered view, v1** (the person's shape, 2026-12-28, for review; dsm left out on purpose, placed
 next). Three layers, each calling only the one below; a tool's backends are ours (`Quire <family>`,
 placeholders) and an outside offering where one exists.
@@ -122,6 +124,8 @@ flowchart TB
 
 The outside offerings are the ones known today (decisions' from a first look, not evaluated);
 terminology, the register, reports and context have none named yet.
+
+Superseded by pasture's diagram of the document layers ([anfs-s38n0, section 4](anfs-s38n0-quire-and-what-it-means-for-dsm-and-wim.md#4-the-diagram); kernel `docs/architecture/document-layers.md`), pasture Q19: kept below for the record.
 
 **Layered view, v2: dsm placed** (the coordinator's proposal, 2026-12-28, for review). dsm
 becomes three parts: **dsm** across the families (above the family tools), **dsm docs** for the
