@@ -16,7 +16,6 @@ reached on localhost and the tailnet only; never outside-facing. Its conventions
 - [anfs-0ha10](../items/anfs-0ha10-one-ui-anfs-ui-a-common-package-with.md) plan, ready: One ui: anfs/ui a common package with core's pages; anfs, fleet, pcm and pmm add plugins
 - [anfs-k8nhl](../items/anfs-k8nhl-evaluate-anfs-s-ui-as-a-desktop-app.md) idea, ready: Evaluate: anfs's ui as a desktop app (Electron, Tauri, a native shell, a PWA, Herdr mods)
 - [anfs-54g1f](../items/anfs-54g1f-one-path-helper-in-the-ui-kit-path.md) task, ready: One path helper in the ui-kit: path(record) from ActiveModel's route key, as Rails has
-- [anfs-7hf2x](../items/anfs-7hf2x-the-ui-answers-404-for-a-document-s.md) bug, ready: The ui answers 404 for a document's images: elk's screenshots do not show
 - [anfs-m8uj0](../items/anfs-m8uj0-ui-lifts-from-backlog-md-on-wim-s.md) plan, ready: ui lifts from Backlog.md on wim's commands: graph, peek, stats, board, search, waiting, overlap
 - [anfs-s8q3a](../items/anfs-s8q3a-the-ui-holds-no-part-of-quire-its-states.md) task, ready: The ui holds no part of Quire: its states, priorities and file pattern from wim's commands
 - [anfs-7gf9c](../items/anfs-7gf9c-cim-and-ctm-as-anfs-ui-plugins-the.md) plan, draft: cim and ctm as anfs UI plugins: the single operator's console (infrastructure, one tenant)
@@ -98,4 +97,5 @@ reached on localhost and the tailnet only; never outside-facing. Its conventions
 - [anfs-9oniv](../items/anfs-9oniv-ui-items-list-the-title-column-squeezed.md) bug, done: ui items list: the Title column squeezed to a character or a few at desktop widths
 - [anfs-jkutx](../items/anfs-jkutx-docs-the-ui-s-native-way-anfs-ui-restart.md) task, done: Docs: the ui's native way (anfs ui restart), not pcm build, up or down ui
 - [anfs-0326r](../items/anfs-0326r-an-item-s-page-and-its-questions-scroll.md) bug, done: An item's page and its questions scroll together: each pane should scroll on its own
+- [anfs-7hf2x](../items/anfs-7hf2x-the-ui-answers-404-for-a-document-s.md) bug, done: The ui answers 404 for a document's images: elk's screenshots do not show
 - [anfs-zdd5z](../items/anfs-zdd5z-the-ui-s-rail-no-longer-auto-hides-it.md) bug, done: The ui's rail no longer auto-hides: it should show on hover and slide back
