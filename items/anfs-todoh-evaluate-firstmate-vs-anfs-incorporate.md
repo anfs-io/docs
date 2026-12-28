@@ -127,3 +127,9 @@ its hc backend leaving experimental, a release or tag scheme, tasks-axi's backen
 **Sources**: the research's section 6 (read 2026-12-24).
 
 **Decided:** (the person, 2026-12-25) kept in view: deferred, tagged `ecosystem` (outside agent frameworks and AI tooling, evaluated for how they integrate with anfs or not: FirstMate, Paperclip and the like). Its recommendations wait.
+
+## Log
+
+### 2026-12-28
+
+- Glossary (the person, 2026-12-28): agent orchestrator written to the consumers' glossary, kernel 6fc2b07b: the category; anfs, FirstMate, Paperclip and Orca its examples. Whether anfs's orchestrator layer is a contract (FirstMate as a backend) is silver's (anfs-t11yo).
