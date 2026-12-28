@@ -20,3 +20,9 @@ it is always on the page. It shall auto-hide again, as it did. Find the change t
 history of the rail's view, its Stimulus controller and its CSS) and restore the behaviour, with a
 headless browser check (the anfs-ui-page skill) that the rail is hidden, shows on hover, and hides
 after. Before dill's (anfs-l3ntf) work, committed on its own.
+
+## Log
+
+### 2026-12-28
+
+- Broken by sdk d9ca5d1 (anfs-0ha10 styling step 2, vendored into kernel by 029d4501): from 64rem the rail was a labelled sidebar always open (lg:pl-60). Undone in sdk d8fa0c9, vendored by kernel f42a786d (ui and fleet-ui): the icons alone at every desktop width, the labelled menu over the page on hover, closing after the grace; sidebar colour tokens kept. Checked headless (Playwright's chromium-headless-shell, a trial ui of the job beside the live one) at 1440 and 1100, light and dark: 56px idle, 240px and labels on hover, 56px after; no page errors. ui-kit shell_test and rail_test.mjs pass; the ui's suite in its dev image: only main's own 4 failures. Takes effect at the next anfs ui restart.
