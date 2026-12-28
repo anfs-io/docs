@@ -617,6 +617,13 @@ Built (claude-code, 2026-12-27), not landed, on branches `grammar` (`~/.local/sh
 
 ### 2026-12-28
 
+- step 5, dsm's questions: `dsm question list|show` their own noun, dsm.question.* (was dsm.record.question.*; typed as before), kernel e08c94a6; the dsm and wim ui plugins read dsm.question.list by name until anfs-ts6zw makes the SDK again (their fixtures follow). Tests: dsm's 99 bats ok (qa.bats asserts the names); layering, ownership, calls ok; anfs tool validate dsm as on main (its kinds row's questions: no list stays: question list has no --table, its --json typed values); the plugins' RuboCop ok on the host, their Minitest not run (no podman, no host bundle). ui restarted: /anfs/technical/questions and anfs-s6ld2's page answer 200 with the same questions as before. Left: the testbed hand-back below, cnfs's to make
+  Testbed hand-back (cnfs, testbed c6d067c; not edited here: cnfs's write), dsm.record.question.list → dsm.question.list, the params unchanged (space, id, state):
+  - anfs-console/app/models/question.rb:30 `Partitia::Anfs.gateway.call("dsm.record.question.list", ...)` → `"dsm.question.list"`; :3 (comment) the same
+  - anfs-console/app/models/records.rb:16 `ReadCache.fetch([ "dsm.record.question.list", space, state ])` → `"dsm.question.list"`
+  - anfs-console/test/support/fake_anfs.rb:75 `when "dsm.record.question.list"` → `when "dsm.question.list"`
+  - anfs-console/test/system/home_test.rb:53 `method == "dsm.record.question.list"` → `"dsm.question.list"`
+  dsm.record.answer stays (anfs-31njv). Until it lands, the console's questions read fails on this machine's dsm.
 - step 5, wim's log: `wim log create <item> <text>` is the log's own noun, wim.log.create (was wim.item.log.create; typed as before), kernel a7cd378a; with parsley's fix (kernel a642996c) this line is the first written by wim log create on this item. Tests: wim's 68 and dsm's 99 bats ok; layering, ownership, calls ok; anfs tool validate wim as on main. Nothing called the old method; the SDK's schema and stubs come with anfs-ts6zw. Left of step 5: dsm question list|show (dsm.question.*; the dsm and wim ui plugins call dsm.record.question.list), then the testbed hand-back
 
 ### 2026-12-27
