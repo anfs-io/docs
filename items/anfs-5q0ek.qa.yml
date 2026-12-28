@@ -75,7 +75,10 @@ rounds:
       - id: Q10
         prompt: 'Q10. A context value a tool sets for what it runs (a compose file, a hook, a provision step) is the tool''s (`ANFS_PCM_VOLUMES_DIR`, `ANFS_PCM_SERVICE`, `ANFS_PMM_IMAGE_USER`), set fresh for each child and never read from the tool''s own environment. Rec: yes.'
         type: bool
-        state: open
+        state: answered
+        answered_by: human:robertroach
+        answered_at: "2026-12-28T16:23:22+08:00"
+        value: true
       - id: Q11
         prompt: 'Q11. The internal form (a choice): (a) anything of ours not starting `ANFS_`: a tool''s `<TOOL>_` globals stay, core''s move to `_ANFS_`, `CLI_` and `GITSRC_` stay (about 150 renames); (b) every internal `_<OWNER>_<NAME>` (about 375). Either way an internal is assigned before it is read, except a declared test hook. Rec: a.'
         type: select
