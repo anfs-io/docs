@@ -289,7 +289,7 @@ is live at once: the next start of the service (a login, a restart) would run a 
 gone, and no agent would end a session at its timeout. Branch `cowbell-bitwarden` (extensions
 b5798e2, job cowbell-bitwarden: bitwarden.bats 19/19, vsm-plugin.bats 14/14, validate grammar
 ok). Rec: merge it (`git merge --ff-only cowbell-bitwarden` in extensions, after a rebase onto
-main), then at once `ppm install bitwarden` (post_install writes the plist again with
+main), then at once `ppm install -r bitwarden` (its post_install writes the plist again with
 `__agent` and reloads the service; the session it holds is locked when it stops), then `agm job
 remove cowbell-bitwarden -y`.
 
