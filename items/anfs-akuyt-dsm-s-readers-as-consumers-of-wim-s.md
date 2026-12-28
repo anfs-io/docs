@@ -14,22 +14,33 @@ generated: {by: claude-code, at: "2026-12-28T11:25:20+08:00"}
 # dsm's readers as consumers of wim's contract: index, Q&A, refs, attachments, validate
 
 From [lamb (anfs-gbdqc)](anfs-gbdqc-evaluate-backlog-md-2-1-vs-the-document.md), decided by the
-person 2026-12-28 (y all): step (2) of Q8's order.
+person 2026-12-28 (y all): step (2) of Q8's order. Retargeted 2026-12-28 to
+[pasture (anfs-s38n0)](anfs-s38n0-quire-and-what-it-means-for-dsm-and-wim.md) once river
+(anfs-wlhl8) and the task backends were dropped: no other backend, no overlay, no contract. Its
+reason now is pasture's layers: dsm's commands are a client of the family tools, and the store
+engine keeps the bytes, never the meaning.
 
 ## Spec
 
-Every reader of the native item files inside dsm becomes a consumer of wim's contract, so a store
-whose items live in another backend is indexed, searched, asked about and validated as ours is.
+Every dsm command that answers about items (show, list, search, ask, validate, the index's counts)
+gets them from wim's commands, never from its own parse of the item files; the store engine under
+Quire stops interpreting items' fields. This closes the "readers going to files" and "store engine
+holding the model" rows of pasture's section 3.
 
 ## Plan
 
-The readers lamb's research (part 9.1) found, all inside dsm: the index (items, attachments and
-`.qa.yml` by path glob) with search and counts over it; the Q&A sidecars (`dsm ask|answer|wait`,
-`dsm question`); references and backlinks; `dsm show|list` of records; attachments (`dsm doc
-create --attach`); migrate; `dsm validate`; `path` in `--json` (concert Q10 keeps it, optional in
-the model). Each asks wim for items; what a backend lacks comes from wim's overlay (lamb Q3).
+The readers, from pasture's section 3 (kernel f5fbac00): the loader's second parse of every item's
+fields with the alias rule and "active" (`format/format.sh:74-174`), and what runs on it (validate's
+lint, git history, the documents' commands, migrate, the alias lookup `_fmt_find`); the index
+telling an item, its attachments and its Q&A sidecar apart by a hard-coded `items/` path
+(`index/index.sh:491-505`, `:726-771`) rather than the kind's declared place; references and
+backlinks (`format/refs.sh:146-167`, `:284-292`); the Q&A sidecars (`format/qa.sh:478-490`, `dsm
+ask|answer|wait`, `dsm question`); attachments (`dsm doc create --attach`); a notice's state from
+its items (`format/notice.sh:91`); `path` in `--json` (concert Q10 keeps it). Each asks wim for an
+item's meaning (its state, whether it is active, its aliases) and the store engine only for bytes.
 Progress from trailers needs only a resolvable id and stays as it is.
 
-After the contract; then venture's items round (anfs-pfjaa) on the contract.
+Waits for pasture's answers (its Q4-Q6 and Q10 shape this; Q8's id grammar is its own follow-up);
+then venture's items round (anfs-pfjaa).
 
 Size (*unsure*, lamb): medium.
