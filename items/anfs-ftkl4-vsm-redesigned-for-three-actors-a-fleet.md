@@ -39,3 +39,9 @@ b: `ANFS_SECRETS_CMD` alone for every tool; the review's Rec a, core discovers, 
 now this item's own, kept in view here.
 
 To do: the review and its questions, when the fleet epic is laid out.
+
+## Log
+
+### 2026-12-28
+
+- Keeps its alias sardine; the closed anfs-qqh1n, which had it first, is now buzzard (pasture Q13's note, walnut anfs-wzp7s: aliases never reused).
