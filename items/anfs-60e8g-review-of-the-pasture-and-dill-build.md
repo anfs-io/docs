@@ -235,6 +235,8 @@ which is said plainly.
 
 **Decided:** (the person, 2026-12-28) Q6 a (Quire's first version covers items only; questions, references and attachments stay dsm's until a later round); Q7 yes (quire ships one read command, its schema and standard types as JSON; wim and the sdk's generator read it through that, the ui only through wim's commands; `packages/quire` in kernel). Q4, Q5 and Q8-Q19 open, taken a group at a time.
 
+**Decided:** (the person, 2026-12-28) Q8 yes (walnut right after hearth; bluebell and egret one job); Q9 yes (active when its state's category is active or git shows work on it; merged git's alone; the word to the domain-modeling session); Q10 yes (egret fresh on main: states, categories, moves and their checks; no guards or hooks; the venture-workflow job removed after).
+
 ## Verdict
 
 Start with changes. hearth (with 6 and 7), resin (11) and walnut (2, 8) can start now; optic waits
