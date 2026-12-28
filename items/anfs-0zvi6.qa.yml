@@ -12,7 +12,10 @@ rounds:
       - id: Q1
         prompt: 'Q1. One resolver in core (scope.sh''s, grown) gives the active space to every tool that acts on a space; the twelve copies in tools go, and dsm keeps only its mapping of a space or a governed repository to its store. Rec: yes.'
         type: bool
-        state: open
+        state: answered
+        answered_by: human:robertroach
+        answered_at: "2026-12-28T11:44:26+08:00"
+        value: true
       - id: Q2
         prompt: 'Q2. The order: the command line (--space, or the command''s SPACE argument), then ANFS_SPACE, then the directory, then none; no configured default (a person who wants one exports ANFS_SPACE in their shell profile). With none, the command says what it needs. Rec: yes.'
         type: bool
