@@ -34,3 +34,9 @@ How macOS behaves: a launchd service never shows anything by itself, and macOS a
 4. **The update**: `anfs upgrade --now` hands its plan to the updater: dispatch paused, running sessions waited for (up to AGM_SAVE_WAIT, `ANFS_AGM_SAVE_WAIT` after the renames; its default checked, 30 minutes the Rec), then saved and stopped; install; verify; `up --saved`, or rollback on a failed verify. Rec: yes.
 5. **Told when it ends**: one notification when the upgrade ends (done, or rolled back, with the log's path). Rec: yes.
 6. **The updater updating itself**: by `brew upgrade anfs-updater` only, never from inside its own run. Rec: yes.
+
+## Log
+
+### 2026-12-29
+
+- From the rename upgrade (2026-12-29): anfs service up says a service is up as soon as it runs, so a check right after it fails (the ui boots in seconds). service up, or the updater's verify, should wait for each service to be ready: the ui has /up (200 OK); anfsd and nats their own.
