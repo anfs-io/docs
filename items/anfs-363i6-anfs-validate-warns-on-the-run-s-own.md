@@ -3,10 +3,11 @@ type: item
 id: anfs-363i6
 title: "anfs validate warns on the run's own variables (ANFS_SCOPE_RUN, ANFS_ACTOR) as unknown settings"
 kind: bug
-state: draft
+state: done
 unit: cli
 alias: [bean]
 created: 2026-12-29
+closed: 2026-12-29
 generated: {by: claude, at: "2026-12-29T06:24:32+08:00"}
 ---
 
@@ -24,5 +25,6 @@ Fix: `config.declared` and `config.env` skip what `anfs_conf_env_only` names and
 
 ### 2026-12-29
 
+- state: draft → done (claude)
 - fixed: job bean, kernel 520008cf
   Cause: _anfs_validate_config read Context/Internal names from the linked anfs.env only (the person's rjayroach/core copy lacks core's blocks), never asked anfs_conf_env_only, and warned config.env on ANFS_LIB though anfs shell init exports anfs.local.env's own value. Fix: names from every layer's file (_CF_LF), env-only names skipped, config.env only when the environment's value differs from the files' (anfs_conf_value). Test: config.bats 'layers: config validate ... (anfs-363i6)', failed before, passes. config.bats 22/23 (17 fails on main too), validate.bats all ok, ownership/layering/calls ok, anfs tool validate anfs: only 'no tests/*.bats' (also on main). Live anfs validate: no config rows. claude, 2026-12-29.
