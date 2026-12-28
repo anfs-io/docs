@@ -19,3 +19,10 @@ After the renames (pug, anfs-5q0ek), `anfs validate` warns on names that are not
 - `ANFS_LIB config.env warn: set by the environment, over anfs's files`: check who sets it here; if it is the launcher's own, the same.
 
 Fix: `config.declared` and `config.env` skip what `anfs_conf_env_only` names and the run's variables (ANFS_ACTOR, ANFS_SCOPE_RUN, ANFS_JOB*), with a test in core's validate suite (temp HOME). The rows still warn for a real unknown name.
+
+## Log
+
+### 2026-12-29
+
+- fixed: job bean, kernel 520008cf
+  Cause: _anfs_validate_config read Context/Internal names from the linked anfs.env only (the person's rjayroach/core copy lacks core's blocks), never asked anfs_conf_env_only, and warned config.env on ANFS_LIB though anfs shell init exports anfs.local.env's own value. Fix: names from every layer's file (_CF_LF), env-only names skipped, config.env only when the environment's value differs from the files' (anfs_conf_value). Test: config.bats 'layers: config validate ... (anfs-363i6)', failed before, passes. config.bats 22/23 (17 fails on main too), validate.bats all ok, ownership/layering/calls ok, anfs tool validate anfs: only 'no tests/*.bats' (also on main). Live anfs validate: no config rows. claude, 2026-12-29.
