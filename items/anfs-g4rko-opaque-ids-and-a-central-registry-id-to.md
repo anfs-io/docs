@@ -1,0 +1,33 @@
+---
+type: item
+id: anfs-g4rko
+title: "Opaque ids and a central registry: id to store to path, kept in memory by dsmd"
+kind: idea
+state: draft
+unit: dsm
+alias: [quill]
+created: 2026-12-28
+generated: {by: claude-code, at: "2026-12-28T20:14:39+08:00"}
+---
+
+# Opaque ids and a central registry: id to store to path, kept in memory by dsmd
+
+## Spec
+
+The person (2026-12-28), after padlock (anfs-60e8g) Q3 kept today's ids: ids should be purely
+relational, pointing at a record and meaning nothing else. A central registry maps each id to
+where its record lives (a store, and the repository that holds it); if dsmd (pasture, anfs-s38n0,
+Q12) comes, it keeps the registry in memory, so a lookup costs nothing.
+
+- What it fixes: moving a record between stores keeps its id (one registry entry changes); renaming
+  a store's prefix breaks nothing; two stores cannot collide on a prefix.
+- The registry is derived, never the authority: git holds the records, and the registry is rebuilt
+  from the stores (dsm's index already maps ids to files within a store; this joins the stores).
+- What it has to answer: completeness (an id from a store this machine has never seen does not
+  resolve: rws's items pointing at anfs's, LGAT's Mac, fleet's machines), and a lookup with no
+  dsmd (a job's worktree, a fresh clone: the index, or a scan).
+- Repositories and stores get ids of their own, as spaces have (`tkj76y3nfx`), so the registry maps
+  id to store id to path, and a path can change.
+- Ids become opaque (a ULID or today's hash), people keep using aliases; today's prefixed ids stay
+  valid, read as opaque strings.
+- When: with dsmd and fleet (badger, anfs-gu7u9), where cross-machine lookup is needed anyway.
