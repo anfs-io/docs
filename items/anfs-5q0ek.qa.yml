@@ -61,7 +61,11 @@ rounds:
         options:
           - a
           - b
-        state: open
+        state: answered
+        answered_by: human:robertroach
+        answered_at: "2026-12-28T16:19:54+08:00"
+        value: b
+        note: 'every internal is _<OWNER>_<NAME>: clear at a glance, no collision with other programs'' names (CLI_), and the cost argument for a does not hold with one mechanical pass and no shims'
       - id: Q12
         prompt: 'Q12. Secrets kept apart: anfs''s own take the `ANFS_` prefix in the rename, but declaring, fetching and delivering them (`ANFS_SECRETS_CMD`, `TSM_SECRETS_CMD`) stay sardine''s. Rec: yes.'
         type: bool
