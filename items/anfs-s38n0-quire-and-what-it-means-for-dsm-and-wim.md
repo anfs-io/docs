@@ -499,6 +499,8 @@ Measuring
 
 **Decided:** (the person, 2026-12-28, the second pass) Q2 yes (a family: the other document types, reports, releases, decisions and the rest); Q4 a (rules as data in quire, the computed ones in wim, a quire library only when a second Quire tool needs it); Q13 yes, and configurable: the id scheme a document store's setting in its `store.yml` (today's prefix and five of base 36 the default; sequential integers, UUID or ULID the others), the store engine allocating ids and giving out the pattern, Quire's one rule unique, stable, never reused; aliases are Quire's, their word list overridable in `quire.yml`, and an alias is **never reused**, not even after its item closes (this reverses FORMAT 2.4's release of an alias on close: the person, "a bad idea"; the one or two duplicates now in the store are fixed in the same work); Q14 yes; Q15: the debts are refactored in an item of their own after dill's (anfs-l3ntf) phase 1 lands and before its phase 2, the timings taken again; Q16 yes, its allow-list empty once Q15's item lands; Q18 yes. Open: Q8, Q17, Q19.
 
+**Decided:** (the person, 2026-12-28) Q8, Q17, Q19 yes: every question of this item is answered. Q17 is documentation only (no package changes; Q11 keeps dsm one package until a need).
+
 **Sources** (read 2026-12-28): river (anfs-wlhl8) and its research; trowel (anfs-l6q2n) and its
 research, parts 1, 2 and 8; lamb (anfs-gbdqc), its log; cream (anfs-d9ylx), its diagrams and log;
 silver (anfs-t11yo); optic (anfs-akuyt); venture (anfs-pfjaa), in full; concert (anfs-860hm), its
