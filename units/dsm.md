@@ -33,13 +33,12 @@ Its open items came here from the units they were filed under before dsm had its
 - [anfs-z0xaj](../items/anfs-z0xaj-dsm-notice-reads-from-the-index-and-the.md) task, draft: dsm notice reads from the index and the store finder's cached tree, not wsm each read
 - [anfs-2qwi5](../items/anfs-2qwi5-dsm-audit-what-to-delete-merge-or-split.md) task, draft: dsm audit: what to delete, merge or split (ponytail-audit, 2026-12-24)
 - [anfs-860hm](../items/anfs-860hm-dsm-owns-the-docs-store-other-tools-use.md) plan, draft: dsm owns the docs store: other tools use its commands, never its files; anfs tool validate holds it
-- [anfs-pfjaa](../items/anfs-pfjaa-the-docs-store-s-layout-a-section-per.md) plan, draft: The docs store's layout: a section per kind of document, each written by one tool (format 3)
 - [anfs-rp3dk](../items/anfs-rp3dk-wim-extract-the-work-half-of-dsm-items.md) plan, draft: wim: extract the work half of dsm (items, units, the graph) into its own tool, nothing else changed
 - [anfs-31njv](../items/anfs-31njv-the-q-a-on-items-one-question-noun-every.md) plan, draft: The Q&A on items: one question noun, every ask a question, in the ui and onboarding
 - [anfs-e1zqi](../items/anfs-e1zqi-wim-epics-the-record-epic-on-items-sub.md) plan, draft: wim epics: the record, epic: on items, sub-epics, their order, derived progress, the commands
 - [anfs-akuyt](../items/anfs-akuyt-dsm-s-readers-as-consumers-of-wim-s.md) plan, draft: dsm's readers as consumers of wim's contract: index, Q&A, refs, attachments, validate
 - [anfs-d9ylx](../items/anfs-d9ylx-document-families-which-earn-a-tool-of.md) plan, draft: Document families: which earn a tool of their own, as items have wim; the rest stay types under dsm
-- [anfs-s38n0](../items/anfs-s38n0-quire-and-what-it-means-for-dsm-and-wim.md) plan, draft: Quire, and what it means for dsm and wim: the layers from consumer to store
+- [anfs-s38n0](../items/anfs-s38n0-quire-and-what-it-means-for-dsm-and-wim.md) plan, draft: Quire: anfs's document types, their package and overrides, and the document layers
 - [anfs-939eo](../items/anfs-939eo-chorus-index-awk-over-every-path-hits.md) bug, done: dsm index: awk over every path hits ARG_MAX past ~8k files (links, tasks, needs lost)
 - [anfs-yka2u](../items/anfs-yka2u-cnfs-run-wsm-migrate-and-dsm-migrate-on.md) task, done: cnfs: run wsm migrate and dsm migrate on its spaces and docs stores (dsm 0.1.0)
 - [anfs-2nyqr](../items/anfs-2nyqr-dsm-show-3-4-s-notice-list-1-9-s.md) plan, done: dsm show (3.4 s), notice list (1.9 s), questions (0.6 s): read from the index and the store cache
@@ -55,6 +54,7 @@ Its open items came here from the units they were filed under before dsm had its
 - [anfs-941c](../items/anfs-941c-chorus-export-import-tool-adapters-for.md) idea, dropped: dsm export|import <tool>: adapters for beads, spec-kit, Backlog.md, Linear
 - [anfs-9lut](../items/anfs-9lut-export-items-to-beads-and-linear-format.md) idea, dropped: Export items to beads and Linear (FORMAT.md 6's mapping)
 - [anfs-5dab](../items/anfs-5dab-chorus-0-14-fixes-from-cnfs-s-conversion.md) task, dropped: dsm: the fixes from cnfs's conversion to format 2 (appwork's feedback)
+- [anfs-pfjaa](../items/anfs-pfjaa-the-docs-store-s-layout-a-section-per.md) plan, dropped: The docs store's layout: a section per kind of document, each written by one tool (format 3)
 - [anfs-1edxb](../items/anfs-1edxb-jira-asana-and-other-large-installed.md) idea, dropped: Jira, Asana and other large-installed-base ticket systems as task backends, after Linear
 - [anfs-2nzpk](../items/anfs-2nzpk-trial-rws-s-document-store-converted-in.md) task, dropped: Trial: RWS's document store converted, in Backlog.md's app, then through anfs
 - [anfs-gbdqc](../items/anfs-gbdqc-evaluate-backlog-md-2-1-vs-the-document.md) plan, dropped: Pluggable task backends: wim's contract; Quire (native) first, then Backlog.md, then Linear

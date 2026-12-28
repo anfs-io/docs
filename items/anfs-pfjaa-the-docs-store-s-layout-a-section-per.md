@@ -3,12 +3,12 @@ type: item
 id: anfs-pfjaa
 title: "The docs store's layout: a section per kind of document, each written by one tool (format 3)"
 kind: plan
-state: draft
+state: dropped
 unit: dsm
 after: [anfs-rp3dk]
-needs: person
 alias: [venture]
 created: 2026-12-25
+closed: 2026-12-28
 generated: {by: claude-code, at: "2026-12-25T20:31:24+08:00"}
 ---
 
@@ -18,6 +18,25 @@ The standard layout of every document store, decided here in anfs: anfs's, cnfs'
 then every organisation's. It supersedes [fern (anfs-534os)](anfs-534os-dsm-several-builders-glossaries-a-store.md)'s
 glossaries and gives [jungle (anfs-vpn5h)](anfs-vpn5h-dsm-store-path-cd-a-docs-store-s.md)'s
 `dsm store cd|path` its second argument. A design and no code: the work is filed as child items once Q1-Q16 are answered.
+
+## Superseded by pasture
+
+Dropped (the person, 2026-12-28): superseded by
+[pasture (anfs-s38n0)](anfs-s38n0-quire-and-what-it-means-for-dsm-and-wim.md), the one item for
+Quire, the document types and the document layers. Where each part went:
+
+| Here | In pasture |
+|---|---|
+| Q29 (tools bind to a state's category), its workflow spike | Q7 |
+| Q36 (workflow, category) | Q8 |
+| Q34 (overtaken by Q40) | Q9, Rec: drop |
+| Q19 (a store is its own context), open | section 7, the document store's own round |
+| Q1-Q16, retired by Q31: Q7-Q9; Q11; Q12, Q15-Q16 | section 7: the glossary round; reports and releases; the document store's own round |
+| the items round (tag vocabulary, epics) and its Blocked by line | section 7, the next round, after pasture's answers and optic |
+| the rounds' order (the store, items, units, ... attachments) | section 7 |
+| the decided rules (Q21, Q22, Q27, Q28, Q30-Q33, Q35, Q37-Q40) | section 6 |
+| validation and linting (the person's direction) | section 6, the checks |
+| the glossary job's leftovers (the ui's strings, Q38's page) | section 6 |
 
 ## The problem: a kitchen sink
 
@@ -380,7 +399,7 @@ the store supports deterministically: a tag vocabulary the store declares (its v
 sub-store's `store.yml`, so validate catches a misspelt tag), and an epic, either a kind the
 store adds (Q29's store-defined values) or a parent of items; settled with the items sub-store.
 
-**Blocked by:** the items round waits for Quire and the layers from client to store, [pasture (anfs-s38n0)](anfs-s38n0-quire-and-what-it-means-for-dsm-and-wim.md),
+Blocked by (moved to pasture, section 7): the items round waits for Quire and the layers from client to store, [pasture (anfs-s38n0)](anfs-s38n0-quire-and-what-it-means-for-dsm-and-wim.md),
 and dsm's readers on wim's commands, [optic (anfs-akuyt)](anfs-akuyt-dsm-s-readers-as-consumers-of-wim-s.md): river (anfs-wlhl8),
 the task contract it waited for before, was dropped 2026-12-28 with the Backlog.md and Jira task
 backends; the round is then held on Quire's item model.
@@ -409,7 +428,7 @@ it again at the keyboard before anything is implemented or the glossaries change
 **Decided:** (the person, 2026-12-27, at the keyboard) Q30 yes, with one change: the groups inside
 an epic are **sub-epics** (not child epics), as subspace and sub-store are.
 
-**Needs the person:**
+Asked (retired by Q31):
 
 1. The organising rule: a section per kind of document, named by its noun, written by one tool, under that
    tool's key in store.yml; not directories named by tool, audience or lifecycle. Rec: yes.
@@ -564,6 +583,7 @@ tested:
 
 ### 2026-12-28
 
+- state: draft → dropped (claude-code)
 - Blocked by line (2026-12-28): river (anfs-wlhl8) dropped with the task backends; the items round now waits for pasture (anfs-s38n0, Quire and the layers) and optic (anfs-akuyt), held on Quire's item model.
 - Name, corrected (the person, 2026-12-28): Quire (placeholder) is our native task backend, the equivalent of Backlog.md, Linear and Jira, not the document store as the earlier line had it; the document store keeps its own name. lamb's and cream's diagrams corrected.
 - Name (the person, 2026-12-28): Quire is the placeholder brand name of our document store (the native backend in lamb, anfs-gbdqc's pluggable task backends), beside Backlog.md, Beads, Spec Kit, Linear. Unsettled: no trademark or package-name check yet; the final name goes through domain-modeling.
