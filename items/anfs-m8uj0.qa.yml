@@ -48,7 +48,10 @@ rounds:
       - id: Q6
         prompt: 'Q6. Flow''s layout and the chart scales are ported from Backlog.md''s TypeScript to Ruby with its MIT notice, not written afresh. Rec: yes.'
         type: bool
-        state: open
+        state: answered
+        answered_by: human:robertroach
+        answered_at: "2026-12-28T17:53:23+08:00"
+        value: true
       - id: Q7
         prompt: 'Q7. The peek is a native `<dialog>` holding a Turbo frame of the item page''s body, opened by `?item=<id>`; not ruby_ui''s Sheet. Rec: yes.'
         type: bool
