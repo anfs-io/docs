@@ -33,3 +33,9 @@ idea" to reuse one).
   found, each closed item's alias renamed, both items logged (this item's log names them).
 
 **Measured** (pasture Q27, its Plan step 5): on main first, then on its branch, on the same machine: `wim list`, `wim show`, `dsm show`, `dsm search` and `dsm validate` on this document store's items, agm's prompt hook, and the ui's item pages (the list and an item's page); the before and after in its log and its merge.
+
+## Log
+
+### 2026-12-28
+
+- The store's duplicates fixed at filing (a data change only): funnel (anfs-31njv, open; anfs-usj6z, done, now cobra), sardine (anfs-ftkl4, open; anfs-qqh1n, done, now buzzard), tailor (anfs-f0rz0, open; anfs-71xty, dropped, now myrtle). The closed item renamed, not the later one: each open item's word is in other items' prose, its jobs' names and the person's use, the closed ones' nowhere. No two items now share an alias, open or closed.
