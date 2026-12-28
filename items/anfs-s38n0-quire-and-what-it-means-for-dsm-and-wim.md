@@ -495,6 +495,8 @@ Measuring
     `dsm search` and `dsm validate` on this document store's roughly 1,000 items, agm's prompt hook,
     and the ui's item pages. Rec: yes.
 
+**Decided:** (the person, 2026-12-28) Q1 yes; Q3 as decided in review; Q5 yes; Q6 a (`quire.yml` in each document store, read by wim, never by the store engine; it reverses venture Q35's wording, venture Q28 and Q32, and concert Q9); Q7 yes; Q9 dropped; Q10, Q11, Q12 yes; Q20-Q27 yes (Q21 client, Q22 store engine, Q23 tool, Q26 a). Still open: Q2 (what a family is), Q4 (a library in quire), Q8 (workflow, with Q7), Q13 (the person asks for the id scheme to be configurable, today's the default; aliases likewise), Q14-Q19 (to be explained in detail).
+
 **Sources** (read 2026-12-28): river (anfs-wlhl8) and its research; trowel (anfs-l6q2n) and its
 research, parts 1, 2 and 8; lamb (anfs-gbdqc), its log; cream (anfs-d9ylx), its diagrams and log;
 silver (anfs-t11yo); optic (anfs-akuyt); venture (anfs-pfjaa), in full; concert (anfs-860hm), its
