@@ -122,6 +122,89 @@ flowchart TB
 The outside offerings are the ones known today (decisions' from a first look, not evaluated);
 terminology, the register, reports and context have none named yet.
 
+**Layered view, v2: dsm placed** (the coordinator's proposal, 2026-12-28, for review). dsm
+becomes three parts: **dsm** across the families (above the family tools), **dsm docs** for the
+plain document types (a family tool like the others), and the **store layer** under the Quire
+backends. Solid arrows go one layer down; the two dashed ones skip a layer (clients may call a
+family tool directly; dsm keeps its own data, the typed questions and refs on any record, in
+the store layer even when a record lives in Backlog.md, lamb Q3).
+
+```mermaid
+flowchart TB
+  classDef ours fill:#dfe9f7,stroke:#3b6db3,color:#111
+  classDef other fill:#f2f2f2,stroke:#888,color:#111,stroke-dasharray:4 3
+  classDef dsm fill:#fbeccf,stroke:#b07a1c,color:#111
+  subgraph L1["1. Clients"]
+    direction LR
+    c1["agm, anfsd"]
+    c2["agents, the person: the CLI"]
+    c3["anfs ui"]
+  end
+  subgraph L2["2. Across the families"]
+    across["dsm: any record by id, search,<br/>typed questions, refs, validate the whole store"]
+  end
+  subgraph L3["3. Family tools"]
+    direction LR
+    wim["wim: work"]
+    dec["decisions"]
+    term["terminology"]
+    reg["register"]
+    rsm["rsm: reports"]
+    vrm["vrm: releases"]
+    cxm["cxm: context"]
+    docs["dsm docs: guides, standards,<br/>research, reviews, notes"]
+  end
+  subgraph L4["4. Backends: ours, and an outside offering where one exists"]
+    direction LR
+    qw["Quire WIM"]
+    ow["Backlog.md, Linear,<br/>Jira, Asana"]
+    qd["Quire Decisions"]
+    od["log4brains, adr-tools"]
+    qt["Quire Terms"]
+    qr["Quire Register"]
+    qrs["Quire Reports"]
+    qv["Quire Releases"]
+    ov["the forge's releases"]
+    qc["Quire Context"]
+    qdoc["Quire Docs"]
+  end
+  subgraph L5["5. The store layer: dsm store, under the Quire backends"]
+    store["layout, the tree of stores, ids, document types,<br/>attachments, the index, git, migrate"]
+  end
+  files[("git and Markdown")]
+  L1 --> L2
+  L1 -. "or directly" .-> L3
+  L2 -- "each family's records through its tool" --> L3
+  wim --> qw
+  wim --> ow
+  dec --> qd
+  dec --> od
+  term --> qt
+  reg --> qr
+  rsm --> qrs
+  vrm --> qv
+  vrm --> ov
+  cxm --> qc
+  docs --> qdoc
+  qw --> store
+  qd --> store
+  qt --> store
+  qr --> store
+  qrs --> store
+  qv --> store
+  qc --> store
+  qdoc --> store
+  L2 -. "its own data: questions, refs, the index" .-> L5
+  store --> files
+  class qw,qd,qt,qr,qrs,qv,qc,qdoc ours
+  class ow,od,ov other
+  class across,docs,store dsm
+```
+
+Points to settle from it: whether **dsm docs** is part of dsm or a tool of its own name; whether
+the store layer is a tool (`dsm store ...`) or a library the Quire backends share; and whether
+Confluence and Notion, a bridge today (Q8), would become dsm docs' outside offering.
+
 The eval's first diagram, kept for comparison:
 
 ```mermaid
