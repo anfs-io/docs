@@ -40,6 +40,10 @@ validate`), pmm's variables moved, pcm's job instances, gem-local's directory.
 
 ## Log
 
+### 2026-12-28
+
+- Keeps its alias tailor; the closed anfs-71xty, which had it first, is now myrtle (pasture Q13's note, walnut anfs-wzp7s: aliases never reused).
+
 ### 2026-12-27
 
 - anfs-xdfw1: a sandbox refuses the host's services, pointing here for a job's own instances (kernel dea77021)
