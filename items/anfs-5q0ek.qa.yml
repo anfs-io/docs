@@ -33,7 +33,10 @@ rounds:
       - id: Q4
         prompt: 'Q4. `ANFS_<NAME>` is core''s alone: a tool''s name is reserved against core''s first words and the bases, and an extension or a resource never uses core''s form for its own (`ANFS_SHELL`, `ANFS_GRAFANA_RUN`, `ANFS_IMAGE_*` move to their owners''). Rec: yes.'
         type: bool
-        state: open
+        state: answered
+        answered_by: human:robertroach
+        answered_at: "2026-12-28T16:23:18+08:00"
+        value: true
       - id: Q5
         prompt: 'Q5. The middle (a choice): (a) free words ending in a type word from a short list (`_HOME` `_DIR` `_FILE` `_URL` `_CMD` `_PATH` as a search list, `_HOST` `_PORT` `_TIMEOUT` `_MAX` `_KEEP`), existing middles kept; (b) strict `<NOUN>_<FIELD>`, the noun a command noun of the tool''s, every middle renamed. Rec: a.'
         type: select
