@@ -83,7 +83,10 @@ rounds:
       - id: Q11
         prompt: 'Q11. Charts are Phlex SVG components in the ui-kit, rendered on the server with a table view each; not ruby_ui''s Chart (Chart.js); no donut or gauge charts. Rec: yes.'
         type: bool
-        state: open
+        state: answered
+        answered_by: human:robertroach
+        answered_at: "2026-12-28T17:56:07+08:00"
+        value: true
       - id: Q12
         prompt: 'Q12. ⌘K becomes the ui''s "Search or jump to" dialog everywhere, with wim''s commands as its first group when a row is selected; `/` stays the page''s filter. Rec: yes.'
         type: bool
