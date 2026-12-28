@@ -20,6 +20,7 @@ Its open items came here from the units they were filed under before dsm had its
 - [anfs-9dfza](../items/anfs-9dfza-configurable-ids-a-store-yml-s-id-scheme.md) plan, ready: Configurable ids: a store.yml's id scheme, allocated by the store engine, its 13 copies gone
 - [anfs-cjpp8](../items/anfs-cjpp8-quire-yml-a-document-store-s-overrides.md) plan, ready: quire.yml: a document store's overrides of Quire's defaults, read by wim, never by the store engine
 - [anfs-o3ny7](../items/anfs-o3ny7-the-store-engine-s-write-boundary-wim.md) task, ready: The store engine's write boundary: wim hands it values, not text (write.sh's writer goes)
+- [anfs-tzel4](../items/anfs-tzel4-the-store-side-ratchet-dsm-s-store.md) task, ready: The store-side ratchet: dsm's store engine naming another kind's field or place fails
 - [anfs-ucbxp](../items/anfs-ucbxp-tools-bind-to-a-workflow-state-s.md) plan, ready: Tools bind to a workflow state's category, never its name (the venture-workflow spike)
 - [anfs-vpwr0](../items/anfs-vpwr0-the-quire-package-quire-s-specification.md) plan, ready: The quire package: Quire's specification, JSON Schema and standard document types
 - [anfs-wzp7s](../items/anfs-wzp7s-aliases-never-reused-not-even-after.md) task, ready: Aliases never reused, not even after their item closes (FORMAT 2.4 reversed)
