@@ -12,7 +12,11 @@ rounds:
       - id: Q1
         prompt: 'Q1. Flow''s home is a tab of Items (`/items/flow`, beside List, Board and Waiting on you), with a unit''s page linking to it filtered. Rec: yes.'
         type: bool
-        state: open
+        state: answered
+        answered_by: human:robertroach
+        answered_at: "2026-12-28T17:44:34+08:00"
+        value: true
+        note: 'amended: the page is the item graph, our word (wim graph show), not Backlog.md''s ''flow''; its path is /<org>/<space>/items/graph, a view of the items collection beside /items/board, by the Roda apps standard (REST, plural, no tool segment); statistics likewise /items/stats'
       - id: Q2
         prompt: 'Q2. Flow''s extra data comes from the command: `wim graph show --json` gains `--all`, `ready_next` and `in_scope`; the page computes only the layout. Rec: yes.'
         type: bool
