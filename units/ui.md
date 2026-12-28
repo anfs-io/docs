@@ -17,6 +17,7 @@ reached on localhost and the tailnet only; never outside-facing. Its conventions
 - [anfs-k8nhl](../items/anfs-k8nhl-evaluate-anfs-s-ui-as-a-desktop-app.md) idea, ready: Evaluate: anfs's ui as a desktop app (Electron, Tauri, a native shell, a PWA, Herdr mods)
 - [anfs-54g1f](../items/anfs-54g1f-one-path-helper-in-the-ui-kit-path.md) task, ready: One path helper in the ui-kit: path(record) from ActiveModel's route key, as Rails has
 - [anfs-7hf2x](../items/anfs-7hf2x-the-ui-answers-404-for-a-document-s.md) bug, ready: The ui answers 404 for a document's images: elk's screenshots do not show
+- [anfs-m8uj0](../items/anfs-m8uj0-ui-lifts-from-backlog-md-on-wim-s.md) plan, ready: ui lifts from Backlog.md on wim's commands: graph, peek, stats, board, search, waiting, overlap
 - [anfs-s8q3a](../items/anfs-s8q3a-the-ui-holds-no-part-of-quire-its-states.md) task, ready: The ui holds no part of Quire: its states, priorities and file pattern from wim's commands
 - [anfs-7gf9c](../items/anfs-7gf9c-cim-and-ctm-as-anfs-ui-plugins-the.md) plan, draft: cim and ctm as anfs UI plugins: the single operator's console (infrastructure, one tenant)
 - [anfs-hcn1g](../items/anfs-hcn1g-ui-dev-reload-an-edit-to-views-events-rb.md) bug, draft: ui dev reload: an edit to views/events.rb breaks pages until a restart (no Views::FilterSidebar)
@@ -62,7 +63,6 @@ reached on localhost and the tailnet only; never outside-facing. Its conventions
 - [anfs-uue6h](../items/anfs-uue6h-web-push-keys-on-this-computer-the-vapid.md) task, draft: Web Push keys on this computer: the VAPID pair in the secrets manager and ANFS_SECRETS_CMD
 - [anfs-7dl17](../items/anfs-7dl17-the-ui-on-anfs-model-s-records-not-the.md) task, draft: The ui on anfs-model's records, not the SDK's raw results; path(record) made final on them
 - [anfs-l3ntf](../items/anfs-l3ntf-milestone-the-anfs-ui-at-backlog-md-s.md) plan, draft: Milestone: the anfs ui at Backlog.md's quality for the AI tools
-- [anfs-m8uj0](../items/anfs-m8uj0-ui-lifts-from-backlog-md-on-wim-s.md) plan, draft: ui lifts from Backlog.md on wim's commands: graph, peek, stats, board, search, waiting, overlap
 - [anfs-mi44z](../items/anfs-mi44z-a-space-s-page-does-not-scroll-while-the.md) bug, draft: A space's page does not scroll while the pointer is over its repositories' box
 - [anfs-olgam](../items/anfs-olgam-a-walk-through-of-the-anfs-ui-with-the.md) task, draft: A walk-through of the anfs ui with the person: each part and its UX name
 - [anfs-ouae5](../items/anfs-ouae5-milestone-pocket-the-anfs-ui-and-its.md) plan, draft: Milestone: pocket, the anfs ui and its notifications on the phone

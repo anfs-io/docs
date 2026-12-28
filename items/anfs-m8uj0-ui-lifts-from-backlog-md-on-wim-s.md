@@ -3,7 +3,7 @@ type: item
 id: anfs-m8uj0
 title: "ui lifts from Backlog.md on wim's commands: graph, peek, stats, board, search, waiting, overlap"
 kind: plan
-state: draft
+state: ready
 unit: ui
 after: [anfs-2nzpk]
 alias: [elk]
@@ -148,5 +148,6 @@ padlock Q19: the screenshots stay in the store for now, 2a's brief pointing at `
 
 ### 2026-12-28
 
+- state: draft → ready (claude-code): padlock (anfs-60e8g) Q18: every question answered, needs off, its steps placed in dill's phases
 - padlock (anfs-60e8g) applied: a Decided line from the answers in its questions file; the Plan rewritten to Q1 (the item graph at /items/graph, no flow names: Anfs::GraphLayout, Views::GraphMap, a graph controller; /items/stats) and Q14 (no drag and drop: state changes from the peek's buttons or the item page); wim stats owns the counting, rsm reads wim stats --json (padlock Q14); each step placed in dill's phases (1, 2a, 2b), the chart scales in 2b with the charts (padlock Q18); the screenshots stay, 2a reads ~/elk (padlock Q19); needs: person off. Title's "flow" now "graph"; file name kept.
 - Design write-up of Backlog.md 2.1.1's web ui attached (research): Flow first (computed and drawn, against wim graph show: depth and unblocks are the same maths; missing ready_next, in_scope, --all), the other screens, Statistics (charts read against the dataviz skill; their stage palette fails the validator), tokens, motion, states, the mapping onto ruby_ui and the ui-kit, what not to lift, the licence. 43 screens of the live demo (headless shell, GETs only) and 10 of ours. Plan rewritten on wim's commands, Flow first; Q1-Q14 asked beside the item.
