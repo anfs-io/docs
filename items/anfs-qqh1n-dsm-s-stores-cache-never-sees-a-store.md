@@ -5,7 +5,7 @@ title: "dsm's stores cache never sees a store that appears after it was built (a
 kind: bug
 state: done
 unit: dsm
-alias: [sardine]
+alias: [buzzard]
 created: 2026-12-27
 closed: 2026-12-27
 generated: {by: claude-code, at: "2026-12-27T04:19:56+08:00"}
