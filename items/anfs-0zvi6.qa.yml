@@ -63,7 +63,10 @@ rounds:
       - id: Q9
         prompt: 'Q9. A record id with a store''s prefix is read from that store from anywhere (dsm show anfs-pdmzq, wim show, agm job create --item from ~), before an active space is needed; an alias still needs one. Rec: yes.'
         type: bool
-        state: open
+        state: answered
+        answered_by: human:robertroach
+        answered_at: "2026-12-28T11:48:41+08:00"
+        value: true
       - id: Q10
         prompt: 'Q10. Organisation-level commands (jobs, machines, containers, ppm''s, psm''s and pcm''s lists, fleet''s nodes) take the active space''s organisation by the same resolver, and --organization ORG where one must be named; pmm''s PMM_ORG goes. Rec: yes.'
         type: bool
