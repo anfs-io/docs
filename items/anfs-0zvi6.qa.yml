@@ -26,7 +26,10 @@ rounds:
       - id: Q3
         prompt: 'Q3. The environment wins over the directory (an agent pinned to its space stays there whatever directory it reads), and when the two differ the command says so in one stderr line. No: the directory wins, the environment applies only outside every space. Rec: yes.'
         type: bool
-        state: open
+        state: answered
+        answered_by: human:robertroach
+        answered_at: "2026-12-28T11:48:39+08:00"
+        value: true
       - id: Q4
         prompt: 'Q4. The variables: (a) one, ANFS_SPACE, a space path (anfs or anfs/technical), the organisation its first segment, so ANFS_SPACE=anfs sets the organisation alone; (b) three: ANFS_ORGANIZATION, ANFS_SPACE within it (technical), and the full path derived; (c) two: ANFS_ORGANIZATION and ANFS_SPACE (the full path), a mismatch refused. Rec: a (one value cannot disagree with itself; the variable wsm exec and the event log already use).'
         type: select
