@@ -6,7 +6,7 @@ kind: plan
 state: draft
 unit: remote-agents
 needs: person
-tags: [fleet, eval]
+tags: [eval, fleet, kiv]
 refs: [anfs-3x0ts, anfs-nxnc8, anfs-gu7u9]
 alias: [sketch]
 created: 2026-12-28
