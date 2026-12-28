@@ -19,6 +19,7 @@ Its open items came here from the units they were filed under before dsm had its
 - [anfs-1vgw0](../items/anfs-1vgw0-the-feature-catalog-parsed-once-by-wim.md) task, ready: The feature catalog parsed once, by wim; the store engine's copy goes (sagebrush's first)
 - [anfs-89xei](../items/anfs-89xei-the-document-layers-debts-refactored.md) plan, ready: The document layers' debts refactored, between dill's phase 1 and phase 2, timings taken again
 - [anfs-cjpp8](../items/anfs-cjpp8-quire-yml-a-document-store-s-overrides.md) plan, ready: quire.yml: a document store's overrides of Quire's defaults, read by wim, never by the store engine
+- [anfs-l2a6f](../items/anfs-l2a6f-the-units-decisions-and-the-glossary-s.md) task, ready: The units' decisions and the glossary's items read through wim, by dsm's declared route
 - [anfs-o3ny7](../items/anfs-o3ny7-the-store-engine-s-write-boundary-wim.md) task, ready: The store engine's write boundary: wim hands it values, not text (write.sh's writer goes)
 - [anfs-tzel4](../items/anfs-tzel4-the-store-side-ratchet-dsm-s-store.md) task, ready: The store-side ratchet: dsm's store engine naming another kind's field or place fails
 - [anfs-ucbxp](../items/anfs-ucbxp-tools-bind-to-a-workflow-state-s.md) plan, ready: Tools bind to a workflow state's category, never its name (the venture-workflow spike)
