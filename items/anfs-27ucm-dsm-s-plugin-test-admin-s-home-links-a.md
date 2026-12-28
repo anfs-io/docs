@@ -12,8 +12,6 @@ generated: {by: claude-code, at: "2026-12-28T19:50:11+08:00"}
 
 # dsm's plugin test: Admin's Home links a question at /items/<id>, not /admin/items/<id>
 
-# dsm's plugin test: Home's question lines link /items/<id>, not /admin/items/<id>, on Admin's Home
-
 ## Spec
 
 Found by peacock (anfs-7hf2x), 2026-12-28. dsm's plugin tests could not load the plugin at all on
