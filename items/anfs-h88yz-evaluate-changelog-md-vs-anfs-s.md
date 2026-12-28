@@ -6,6 +6,7 @@ kind: plan
 state: draft
 unit: report
 needs: person
+tags: [kiv]
 alias: [gazette]
 created: 2026-12-28
 generated: {by: claude-code, at: "2026-12-28T11:28:17+08:00"}
