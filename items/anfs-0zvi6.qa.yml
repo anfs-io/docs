@@ -84,7 +84,10 @@ rounds:
       - id: Q12
         prompt: 'Q12. RPC: the runner clears ANFS_SPACE and no method resolves from anfsd''s directory; every method acting on one space takes space as a param, and those lacking it gain it (agm coordinator claim|release, agm session create). Rec: yes.'
         type: bool
-        state: open
+        state: answered
+        answered_by: human:robertroach
+        answered_at: "2026-12-28T11:48:44+08:00"
+        value: true
       - id: Q13
         prompt: 'Q13. Each package declares its scope in package.yml (space, organisation or machine, with a why for machine), every space-scoped command takes --space through one cli.sh option, and anfs tool validate gains a row for it. Rec: yes.'
         type: bool
