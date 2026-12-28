@@ -27,3 +27,9 @@ describe and ask for changes precisely.
 - The coordinator runs it live in the ui, a section at a time, and keeps a short list of the terms
   as they come (the part, its UX name, our name where it differs), saved as a note in the docs
   store for later.
+
+## Log
+
+### 2026-12-28
+
+- Keeps its alias hammer; the closed anfs-4ekph, which had it first, is now jigsaw (pasture Q13's note, walnut anfs-wzp7s: aliases never reused, until walnut lands wim create may still give a closed item's word).
