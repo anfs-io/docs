@@ -61,6 +61,7 @@ reached on localhost and the tailnet only; never outside-facing. Its conventions
 - [anfs-mhofg](../items/anfs-mhofg-evaluate-the-phone-with-anfs-shortcuts.md) idea, draft: Evaluate: the phone with anfs (Shortcuts, Siri, push, the PWA, Remote Control; AppleScript)
 - [anfs-n1et1](../items/anfs-n1et1-the-order-of-epics-seen-in-the-ui-the.md) idea, draft: The order of epics, seen in the ui: the person's roadmap by epic, not by item
 - [anfs-uue6h](../items/anfs-uue6h-web-push-keys-on-this-computer-the-vapid.md) task, draft: Web Push keys on this computer: the VAPID pair in the secrets manager and ANFS_SECRETS_CMD
+- [anfs-27ucm](../items/anfs-27ucm-dsm-s-plugin-test-admin-s-home-links-a.md) bug, draft: dsm's plugin test: Admin's Home links a question at /items/<id>, not /admin/items/<id>
 - [anfs-7dl17](../items/anfs-7dl17-the-ui-on-anfs-model-s-records-not-the.md) task, draft: The ui on anfs-model's records, not the SDK's raw results; path(record) made final on them
 - [anfs-l3ntf](../items/anfs-l3ntf-milestone-the-anfs-ui-at-backlog-md-s.md) plan, draft: Milestone: the anfs ui at Backlog.md's quality for the AI tools
 - [anfs-mi44z](../items/anfs-mi44z-a-space-s-page-does-not-scroll-while-the.md) bug, draft: A space's page does not scroll while the pointer is over its repositories' box
