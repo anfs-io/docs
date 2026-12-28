@@ -346,6 +346,23 @@ graph and their progress, read from the commits whose trailer names them; dsm ke
 
 - Decided: anfs-rp3dk
 
+### the document layers
+
+The four layers a document store's records pass through at run time, client, tool, Quire and the
+store engine, each calling only the one below; a call rule inside one layer mark, not the package
+layering.
+
+- Decided: anfs-s38n0 Q10, Q17, Q24
+- See: [The document layers](https://github.com/anfs-io/system/blob/main/docs/architecture/document-layers.md)
+
+### store engine
+
+dsm's record layer under Quire (`dsm record`, the index, the commits, over git and Markdown): it
+allocates and resolves ids and keeps a record's encoding, never what a field means.
+
+- Avoid: store layer
+- Decided: anfs-s38n0 Q11, Q22
+
 ### format
 
 The rules a document store follows, FORMAT.md in anfs/dsm, its version declared in the store's
