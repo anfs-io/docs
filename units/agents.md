@@ -113,6 +113,7 @@ and 04. 01 only writes the log and reads it, in the format 02 ships as is.
 - [anfs-y4jla](../items/anfs-y4jla-evaluate-paperclip-vs-anfs-changelog.md) idea, draft: Evaluate: Paperclip vs anfs (changelog, approach, audience, extensions): a peer, lift its mechanisms
 - [anfs-7qwxj](../items/anfs-7qwxj-security-documents-the-tiers-grants-and.md) plan, draft: Security documents: the tiers, grants and trust, a consumers' page and a developers' standard
 - [anfs-gdrxe](../items/anfs-gdrxe-review-the-four-open-security-designs.md) task, draft: Review the four open security designs with eclipse, at the keyboard
+- [anfs-knykc](../items/anfs-knykc-coordinate-written-down-and-versioned.md) task, draft: coordinate written down and versioned: what holding a space's coordinator means
 - [anfs-0xhf](../items/anfs-0xhf-stack-go.md) plan, done: Log: agents/00-stack-go
 - [anfs-fg1v](../items/anfs-fg1v-events.md) plan, done: events: space ids, the log, `events ls`, and the report's events
 - [anfs-6gjf](../items/anfs-6gjf-daemon.md) plan, done: the daemon: NATS, the shipper, dispatch, supervision (index)
