@@ -195,6 +195,11 @@ their go.
    exports `ANFS_SPACE`; the RPC runner clears it, and agm's `coordinator claim|release` and
    `session create` take `space`; pmm's `PMM_ORG` goes.
 
+**Needs the person:** a job's sandbox (agm.sh's, the person's interactive shell in a job) unsets
+`ANFS_SPACE` instead of exporting the job's space: its data home is the sandbox's, which holds no
+spaces, so the job's space would name none there and every tool would refuse it. `agm job env`
+and `agm job run` (and so anfsd's headless sessions) export it. Rec: keep it so.
+
 **Tests:** in a temp HOME under the job's scratch, by `/opt/homebrew/bin/bats` under `timeout`:
 core's paths, config, conf, settings, validate, scope, events, job, link, migrate, migrate-host,
 xdg, registry and isolation files; each touched package's own suite (ppm, wsm, dsm, wim, agm, cxm,
