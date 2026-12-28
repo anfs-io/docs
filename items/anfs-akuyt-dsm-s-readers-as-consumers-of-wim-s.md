@@ -41,7 +41,7 @@ item's meaning (its state, whether it is active, its aliases) and the store engi
 Progress from trailers needs only a resolvable id and stays as it is.
 
 Waits for pasture's answers (its Q4-Q6 and Q10 shape this; Q8's id grammar is its own follow-up);
-then venture's items round (anfs-pfjaa).
+then pasture's items round (its section 7, venture's moved there).
 
 Size (*unsure*, lamb): medium.
 

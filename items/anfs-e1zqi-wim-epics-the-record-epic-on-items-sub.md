@@ -5,7 +5,7 @@ title: "wim epics: the record, epic: on items, sub-epics, their order, derived p
 kind: plan
 state: draft
 unit: dsm
-after: [anfs-pfjaa]
+after: [anfs-s38n0]
 needs: person
 alias: [crag]
 created: 2026-12-27
@@ -20,10 +20,10 @@ outcome that crosses units, ordered against other epics, done when its items are
 item has one unit and at most one epic; an epic's groups are **child epics**. The words are in the
 glossaries and FORMAT.md 2.2 states the two axes; nothing of the record is built.
 
-**Blocked by:** venture's items round: how an epic is stored is one of its open choices for the
-items child document store ("For the items round": a kind the store adds, or a record kind of its own), and
-it waits on Q29 (tools bind to a state's category) and its workflow spike (job venture-workflow,
-kernel 0e57b93e, never merged).
+**Blocked by:** the items round of pasture (anfs-s38n0) (its section 7, venture's moved there): how an epic is
+stored is one of its open choices (an item kind the document store adds, or a record kind of its
+own), and it waits on pasture Q7 (tools bind to a state's category, venture's Q29) and its
+workflow spike (job venture-workflow, kernel 0e57b93e, never merged).
 
 ## What it covers
 

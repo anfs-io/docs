@@ -5,7 +5,7 @@ title: "The order of epics, seen in the ui: the person's roadmap by epic, not by
 kind: idea
 state: draft
 unit: ui
-after: [anfs-pfjaa]
+after: [anfs-s38n0]
 alias: [shale]
 created: 2026-12-27
 generated: {by: claude-code, at: "2026-12-27T11:35:48+08:00"}
@@ -20,7 +20,7 @@ ui, not only in a private note.
 
 ## What it needs (to design, not now)
 
-- **The epic as something the store knows**: settled with venture's items child document store (anfs-pfjaa:
+- **The epic as something the store knows**: settled in the items round of pasture (anfs-s38n0, section 7; venture's, moved there:
   a kind the store adds, or a parent of items; tags from a declared vocabulary).
 - **The order between epics**: which comes before which, and what of an epic's work may start
   early (pocket is built before fleet, tested after it), as `after:` does between items today.

@@ -71,7 +71,7 @@ never reads the store's files). It is the work of dill's milestone (anfs-l3ntf).
    jobs' open items touch the same files; Stats' hotspots read it.
 
 Not here: lamb's L6 (keys: ours already go further than Backlog.md's web ui, research 3.6),
-L9 (built: `wim update --if`), L10 (venture's guards, anfs-pfjaa). A capability a backend lacks
+L9 (built: `wim update --if`), L10 (the workflow's guards: pasture Q7, anfs-s38n0, venture's Q29 moved there). A capability a backend lacks
 hides its facet.
 
 ## Questions

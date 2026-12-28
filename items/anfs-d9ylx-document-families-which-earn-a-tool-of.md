@@ -300,8 +300,8 @@ The families
    Rec: a.
 5. Terminology earns a tool: both glossaries (the store's developers', the product's consumers'),
    terms written by its actions (add; a rename carrying the old word into Old names and Avoid), the
-   vocabulary check reading other documents through dsm's search, the domains when venture's
-   glossary round settles them; dsm's glossary code moves to it and domain-modeling writes through
+   vocabulary check reading other documents through dsm's search, the domains when pasture's
+   (anfs-s38n0) glossary round settles them; dsm's glossary code moves to it and domain-modeling writes through
    it; its name to domain-modeling. Rec: yes.
 6. The register passes the test and leaves dsm for a tool of its own at its next change (silver
    rule 9's "at the next touch"), not as a job of its own; venture Q27's "for now" ends then.
