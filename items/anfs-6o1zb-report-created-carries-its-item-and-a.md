@@ -25,7 +25,7 @@ Why: the coordinator is woken by the report and needs its item to work on it.
 
 Asked (answered below): this Mac's `ANFS_REPORT_TO` is `~/.local/state/anfs/reports/reports.md`, in no
 space, so a report filed here wakes no coordinator and is no item. The decided stopgap
-(anfs-3x19l's recommendation 10) is the machine's value pointing at the anfs docs store until
+(anfs-3x19l's recommendation 10) is the machine's value pointing at the anfs document store until
 messages (anfs-tu6kr) route reports by package. Recommended, once, at your terminal:
 `anfs config set ANFS_REPORT_TO=~/.local/share/anfs/spaces/anfs/docs/BACKLOG.md` (`anfs bug
 check` with it: report-to, file and skill ok). Not done by the agent: it changes where every
@@ -39,7 +39,7 @@ store's items.
 
 - Reversed (anfs-860hm Q4, kernel 398dd63b): new makes no item and report.created carries no item; until agm message lands (anfs-iwpr3) a report makes no item. The question above is moot: do not point ANFS_REPORT_TO at the store's BACKLOG.md (it would be written as a plain file)
 
-- Built (claude-code, 2026-12-24), merged to main, not pushed: kernel c70167c8 (in a docs store
+- Built (claude-code, 2026-12-24), merged to main, not pushed: kernel c70167c8 (in a document store
   `anfs bug new` writes the report's item itself, anfsd up or not, on a host that writes the store,
   then logs `report.created` with `item=<dsm id>`; a leaf's event has none, the hub's sink makes
   its item), events 07d3750 (REGISTRY.md: `item` on `report.created`, since 0.52.0). The

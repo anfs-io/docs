@@ -102,7 +102,7 @@ anfs-3fgrt (a cim site's own README, generated: a different document).
 entry is "a value a space inherits and may change freely", but every tool's `config list` and the
 new `docs/concepts/files-and-settings.md` call a `<tool>.env` value a setting too. Rec: (a) widen
 the entry to one concept in two places, "a value that changes how something behaves: a tool's
-(`<tool>.env`, this machine's `<tool>.local.env`) or a space's, which a subspace inherits and may
+(`<tool>.env`, this machine's `<tool>.local.env`) or a space's, which a child space inherits and may
 change by stating its own"; (b) a new word for the tool's kind. Through the `domain-modeling`
 skill once you choose.
 
@@ -134,7 +134,7 @@ T009's pmm README is cluster 1's; T010 waits for docs-cleanup's last plan.
 
 - core@457ce44: each guide opens with the reader's situation, what they will have and what they
   need, then the tools in plain words (the person, reading the Resource hub); the `chorus.md` guide
-  (now `dsm.md`) rewritten for docs stores through spaces, next, search and the register;
+  (now `dsm.md`) rewritten for document stores through spaces, next, search and the register;
   architecture and concepts openings in plain words; the voice recorded in core AGENTS.md's
   Documentation section.
 

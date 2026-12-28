@@ -42,9 +42,9 @@ named for what it does (no "anfs"): reproduce minimally in a temp HOME, fix with
 commit on the job's branch, the four verdicts; an organisation's specifics (its suites, its docs)
 stay in its own AGENTS.md, which the skill points to. It ships in the extensions catalog (layer
 agents-extensions) beside the other workflow skills (the audits), installed into a space by
-`space.yml`'s `skills:`. Skills cascade down as a setting (a subspace inherits its parent's, up to
-the root space); how skills are best placed in subspaces is a review of its own (e.g. `bug-fix`
-belongs in LGAT's technical subspace, not its root space).
+`space.yml`'s `skills:`. Skills cascade down as a setting (a child space inherits its parent's, up to
+the root space); how skills are best placed in child spaces is a review of its own (e.g. `bug-fix`
+belongs in LGAT's technical child space, not its root space).
 
 ## Log
 

@@ -60,7 +60,7 @@ Each: where, the contract core should define, where the adapter goes.
    `claude` as a package), anfs's work.bats (stack's executables), gum.bats, stacks.bats,
    callbacks.bats, conf.bats, wsm's install/manage, pmm's solana. Contract: none; neutral names
    (`acme/widget`).
-3. **report.sh writes into a docs store** (and report.bats): already folded into anfs-hgiui
+3. **report.sh writes into a document store** (and report.bats): already folded into anfs-hgiui
    as anfs-0l2b and anfs-2erw. Contract: the report sink writes a dsm item (core); dsm reads
    it. Runtime's `internal/sink` and `notify.go` (the `Chorus-Item` trailer, "a chorus project",
    `chorus-notify`) go with it: allowlisted under anfs-hgiui.

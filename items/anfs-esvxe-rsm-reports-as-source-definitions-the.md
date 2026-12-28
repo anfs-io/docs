@@ -25,7 +25,7 @@ decisions stand and are not repeated here. The resource standard rsm follows is 
 - rsm is core. It depends on core only: dsm's formats and conventions (the store, the
   `Dsm-Item:` trailer, the store tree), git, and bus events (the core event spec). It never reads
   agm. A fact a workflow wants reported, the workflow publishes as a dsm record or an event.
-- rsm knows nothing of wsm's layout. It asks dsm for a space's subspaces and their reports
+- rsm knows nothing of wsm's layout. It asks dsm for a space's child spaces and their reports
   (`depends: [dsm]`); dsm finds the stores from `space.yml`, as it already does.
 
 ## Resources: `reports/` in a source
@@ -36,13 +36,13 @@ decisions stand and are not repeated here. The resource standard rsm follows is 
    facts it reads, its audience, its checks, its rubric, its prompt), one folder per resource,
    flat. The folder can hold companions: a rubric, examples, the grades that calibrate the judge.
 2. core ships `reports/` with rsm's standard resources, all generic: none declares or implies a
-   role. Expected: `weekly-summary`, `rollup` (a parent space's report over its subspaces'
+   role. Expected: `weekly-summary`, `rollup` (a parent space's report over its child spaces'
    reports), `release-notes`, `digest` (for an agent starting work, from anfs-2h75h).
 3. Opinionated or domain resources (a finance report with cash runway) come from other sources:
    stack's `reports/`, a library repo, a space's own source. agm distributes none; it may ship
    a workflow report (the guard report) that reads only what agm publishes.
 4. Same name in several sources: source priority decides. `from: <name>` extends a resource
-   without forking it (pmm's convention). Small differences (schedule, audience, subspaces, extra
+   without forking it (pmm's convention). Small differences (schedule, audience, child spaces, extra
    sections) are parameters of the `reports:` entry, with no resource.
 5. `rsm add <address>` installs one resource from a repo that is not a source, recorded with
    who asked, as psm does for skills (the shared engine, anfs-tq2dn).
@@ -68,16 +68,16 @@ decisions stand and are not repeated here. The resource standard rsm follows is 
 
   A report's audience is a seat's role (`audience: EA`), the owner's when none is given; the
   report shows the role and the person's display name. The same `rollup` reads "for the CEO" in
-  lgat and "for the lead" in cnfs. A space with no `people:` is addressed to its owner. A subspace
+  lgat and "for the lead" in cnfs. A space with no `people:` is addressed to its owner. A child space
   is separate work (its own store, reports, guard); a member is another seat at the same work: an
-  EA is a seat in the CEO's space, not a subspace. The owner is RACI's Accountable, as the
+  EA is a seat in the CEO's space, not a child space. The owner is RACI's Accountable, as the
   register's notices use it. Agents are not seats: the coordinator acts for the owner seat
   (anfs-b5z1z), its run settings in `coordinator:`.
 - **The people records** are hrm's (anfs-ox8dn): `people/<handle>/person.yml` in the organisation's root
   source, seen by its spaces: a person's handle, display name, identities, level and, later,
   contact. Real names live only in the organisation's private repo; core's docs and fixtures use
   made-up people. Tying it to the identity provider (authentik) comes later (anfs-zzmqe).
-- Output: an ordinary document in the space's own docs store (Markdown with front matter: the
+- Output: an ordinary document in the space's own document store (Markdown with front matter: the
   front matter for agents, the body for people). The reports form the same tree as the spaces
   because each is filed where it was made.
 - The window starts where the last report ended (its front matter records the end).
@@ -142,7 +142,7 @@ core e7650d6, stack 29e7948.
 - The facts, the reconcile (claim, untrailered, unknown-item, undocumented, silent, and the
   narrative's own check findings), the counted scores and the report in the store's `reports/` with
   its front matter. The window chains from `window.to` (the time and each repo's commit). `rollup`
-  reads the subspaces' reports' front matter and bodies.
+  reads the child spaces' reports' front matter and bodies.
 - dsm's `[lint: field]` leaves a report's keys alone (FORMAT.md 2.9.2).
 - `chorus`: `report`, `timer`, their library, settings and tests are gone; both commands exit 64 and
   point at rsm. `report.repos` is a `chorus lint` warning. post_install and post_remove remove the

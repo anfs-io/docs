@@ -241,7 +241,7 @@ their text.
    become this decision. Still open since 2026-12-24.
 3. The bash fault (Homebrew's bash 5.3 on macOS segfaults now and then in a subshell unwinding a
    `local LC_ALL=C` when no locale is set: every launchd agent's and systemd unit's environment,
-   every `env -i` test): a bug item in this docs store, fixed in core, service.sh writing `LANG`
+   every `env -i` test): a bug item in this document store, fixed in core, service.sh writing `LANG`
    into the units' environment and the test helpers setting it, and upgrade.sh's own `export
    LANG=C` deleted? Recommended: yes. A yes: one bug item and its fix in kernel (service.sh, the
    bats helpers, upgrade.sh); anfs-flywa's fail-closed version compare stays. Reworded: `anfs bug`

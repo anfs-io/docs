@@ -22,7 +22,7 @@ apps are under `tools/<tool>/`, named by who keeps them. "spaces" reads well, as
 "containers" would: the two rules are out of step. (`work/`, empty, the old `agm work`'s, made by
 no code on main: removed.)
 
-The same rule venture decided for the docs store (anfs-pfjaa Q1: a part per kind of document,
+The same rule venture decided for the document store (anfs-pfjaa Q1: a part per kind of document,
 named by its noun, not directories named by tool) and the grammar's (anfs-gptfs Q28: a command is
 a noun), applied to the host's data.
 

@@ -148,7 +148,7 @@ The person: when they work through the Claude app the flow is good, but a user w
 Claude has no Claude endpoint on the phone; harness apps (Codex, Gemini) will have their own, so
 the angle is anfs's own facilities, usable from the phone whatever the harness. The coordinator's
 view: anfs's channel is already harness-neutral (asks recorded on items, answers by alias, agm
-messages, approvals, the docs store, events), so the phone talks to anfs, and any harness's
+messages, approvals, the document store, events), so the phone talks to anfs, and any harness's
 coordinator reads the answer when it wakes; a harness's own app is an extra, never the path.
 Shortcuts by what the person does: glance (what's open, by voice; status; a morning brief), answer
 (an ask by voice, "venture Q29 yes"; an approval from its push), capture (share sheet, a dictated

@@ -10,7 +10,7 @@ created: 2026-12-24
 generated: {by: claude-code, at: "2026-12-24T04:31:09+08:00"}
 ---
 
-# dsm owns the docs store: other tools use its commands, never its files; anfs tool validate holds it
+# dsm owns the document store: other tools use its commands, never its files; anfs tool validate holds it
 
 The person's principle (2026-12-24): one tool keeps each kind of thing, and every other tool goes
 through its commands, its library's public functions or the toolkit API, never its files. For
@@ -20,7 +20,7 @@ The evaluation, every place, the prototype check's counts:
 
 ## Spec
 
-Today 6 tools and 3 skills touch the docs store's files directly, 24 places: anfs bug 8 (core's
+Today 6 tools and 3 skills touch the document store's files directly, 24 places: anfs bug 8 (core's
 report.sh writes and edits items with its own copy of dsm's id, slug, prefix and front matter
 rules), rsm 5 (dsm's private functions, the store as of a past commit, trailers from git log, its
 report written by hand), wsm 3 (role list, migrate and validate of `stores:`), vrm 2 and cxm 2
@@ -38,7 +38,7 @@ When this is done:
 
 - When a tool's code reads or writes another tool's declared files, state or formats, `anfs tool
   check` and `tests/ownership.sh` shall fail unless `.ownership-allow` lists it with an item.
-- When a report is filed into a docs store, its item shall be made, noted and closed by dsm's
+- When a report is filed into a document store, its item shall be made, noted and closed by dsm's
   commands only; report.sh shall hold no knowledge of `items/`, `.anfs/store.yml` or front matter.
 - When rsm, vrm or cxm write a document, they shall write it with `dsm new doc --from -`.
 - When dsm needs a space's stores, parent or tree, it shall filter `wsm ls --json` or `wsm repo
@@ -172,7 +172,7 @@ Asked (answered below):
       its alias (aka, report: folded in; index schema 9), `dsm store show --path`, `dsm new doc --from
       - --name --replace --commit` (types report, release, context), `dsm list --at <rev>` and `dsm
       unit list --at`, `dsm commits [--since --until --item]`, `dsm show --front-matter`.
-    - anfs bug: a docs store's report is dsm's item through those commands; report.sh's copy of dsm's
+    - anfs bug: a document store's report is dsm's item through those commands; report.sh's copy of dsm's
       format (about 235 lines) gone, the sink's store half commits nothing (dsm does); the runtime's
       sink is unchanged. dsm is optional (`command -v dsm`; none: the plain file or GitHub, as
       before). Layering: dsm is not a term of tests/layering.sh (kernel, layer agents), so
@@ -203,7 +203,7 @@ Asked (answered below):
   cascade, `agm guard show`'s layers, the declared agents and an agent's entry all filter `wsm ls
   --json`'s `sections`; its `.ownership-allow` line (guard.sh's `dsm:section`) removed. The SDK's
   schema and stubs regenerated (`bundle exec rake`: 81 runs, RuboCop clean). Tests: list.bats 21
-  (4 new: parent at a root and a subspace, sections with stores and two documents, the stamp
+  (4 new: parent at a root and a child space, sections with stores and two documents, the stamp
   changing with the file, show's three), manage.bats 39, agm's suites 120 (one new: the guard from
   `sections`, the file empty), claude's guard.bats 5; the whole wsm suite 283 of 286 before the
   key lists were updated, its one other failure (coordinator.bats 1, `WSM_SPACES_HOME` from wsm.sh)
@@ -225,7 +225,7 @@ Asked (answered below):
   `anfs tool check`'s `keeps` row (the same scan on one package; a warn when a kind's tool hands
   out `file` in a list's or detail's --json: dsm, wsm, rsm, hrm, dvm today). `.ownership-allow`
   seeded with every hit: kernel 65, extensions 5; by tool ppm 23, dsm 17, psm 8, anfsd 6, pmm 3,
-  nats 3, anfs (the event log) 3, wsm 2, vrm 2, agm 2, stm 1. The docs store's are this item's
+  nats 3, anfs (the event log) 3, wsm 2, vrm 2, agm 2, stm 1. The document store's are this item's
   (20, each naming its step); the rest are anfs-y7xwg (ppm, 20), anfs-72pd1 (anfsd, nats and the
   event log, 11) and anfs-3l4nz (psm, pmm, vrm, stm, agm, 19). One is not a store's:
   `upgrade.sh`'s read of the kernel's `docs/releases/*.md`, which the docs glob cannot tell apart.

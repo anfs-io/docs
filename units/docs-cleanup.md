@@ -29,7 +29,7 @@ Asked by the person 2026-12-11, after shell-frameworks. The review (`dev-process
 
 ## Decisions
 
-1. The shape follows from the docs store's format (dsm's FORMAT.md).
+1. The shape follows from the document store's format (dsm's FORMAT.md).
 2. **The big idea is stated last** (with the person, 2026-12-12). It is the final plan, after the
    code, the tests and the docs have been streamlined and refactored, so it describes what is
    there and not what was meant. The draft below is the starting text.

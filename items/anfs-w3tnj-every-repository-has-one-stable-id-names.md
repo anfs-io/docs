@@ -14,7 +14,7 @@ generated: {by: claude-code, at: "2026-12-19T16:36:05+08:00"}
 
 From the organisation design (anfs-ici0c), the person (2026-12-19): repositories are named three
 ways today and the weakest, source aliases (`core`, `stack`), has caused real problems (e.g.
-anfs-xyil, the magic `user` alias). wsm's ids (`anfs-dev/runtime`) are better; docs stores need a
+anfs-xyil, the magic `user` alias). wsm's ids (`anfs-dev/runtime`) are better; document stores need a
 stable id (their SQLite index is named by it); items already have stable ids (`anfs-7k3q`). So:
 every repository gets one stable id, and every name becomes a label.
 
@@ -46,7 +46,7 @@ it, a history rewrite from the root changes it). Recommendation: the root commit
 optional `.anfs/id` to override, and the machine's registry recording id, remote and label to
 catch duplicates and identify shallow clones.
 
-Deferred by the person (2026-12-19) until the id strategy is decided; not urgent. Org step 1 (anfs-49apq) uses `.anfs/id` in docs stores only, behind one function, so nothing else depends on it yet.
+Deferred by the person (2026-12-19) until the id strategy is decided; not urgent. Org step 1 (anfs-49apq) uses `.anfs/id` in document stores only, behind one function, so nothing else depends on it yet.
 
 ## The same weakness, seen again (the person and Claude, 2026-12-22)
 

@@ -85,7 +85,7 @@ Q1 to Q5, replaced by the design below.
    `wsm ls --json`, not a wsm or agm command writing a file: core cannot name tmuxinator, and a
    file written once goes stale as spaces come and go. Rec: yes.
 2. **Which spaces (Q2).** `spaces=` takes wsm's `--space` grammar unchanged (a list, an
-   organisation's, `all`); none given, wsm's own default (the active space and its subspaces;
+   organisation's, `all`); none given, wsm's own default (the active space and its child spaces;
    outside an organisation, all). Only installed spaces get a window. Rec: yes.
 3. **A space whose coordinator is live (Q3).** (a) no window; (b) a window with a shell in its
    directory and no agent, so the layout is the same each time. Rec: b.

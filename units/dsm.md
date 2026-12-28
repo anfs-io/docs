@@ -7,7 +7,7 @@ state: active
 
 # dsm
 
-The docs store manager in core (anfs/dsm; `dsm help`, FORMAT.md): the format, the commands that
+The document store manager in core (anfs/dsm; `dsm help`, FORMAT.md): the format, the commands that
 read and write a store, the index and search, the register, and the ui's Items and Documents.
 Its open items came here from the units they were filed under before dsm had its own
 (anfs-hgiui, anfs-ov2uo).

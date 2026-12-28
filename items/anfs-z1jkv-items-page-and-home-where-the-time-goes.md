@@ -13,7 +13,7 @@ generated: {by: claude-code, at: "2026-12-23T06:51:34+08:00"}
 # Items page and Home: where the time goes (RPC spawns, uncached wsm show, not facet counts)
 
 Found 2026-12-23 (the person's two questions: the items page's facet counts, and Home's 21.2 s and
-8.6 s in Tempo). Measured on this Mac against the anfs docs store (787 items: 324 draft, 124
+8.6 s in Tempo). Measured on this Mac against the anfs document store (787 items: 324 draft, 124
 ready, 325 done, 14 dropped); bench rows in this machine's `~/.local/state/dsm/profile.tsv`,
 labels `perf-1223-warm`, `perf-1223-warm-norpc`, `perf-1223-cold` (packages/dsm/bench/profile,
 anfs-lpqdz; dsm f155b0c). Related: anfs-adru2 (the index), anfs-lpqdz (the profile), anfs-d0ple

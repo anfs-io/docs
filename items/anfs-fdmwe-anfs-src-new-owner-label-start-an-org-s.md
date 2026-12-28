@@ -57,8 +57,8 @@ Proposed by Claude (the person agreed with the shape; the layering below is Clau
    announces `organization.created` (name, origin, path) through kernel's callbacks, the mechanism
    ppm's `package.installed` uses.
 2. Each tool reacts with its own part: wsm creates the organisation's root space; dsm creates its docs
-   store (a `docs` repo, `.anfs/store.yml`, its id, a first unit), named as the space's docs store
-   (anfs-vib02 folds in here). A docs store is dsm's and exists without agm.
+   store (a `docs` repo, `.anfs/store.yml`, its id, a first unit), named as the space's document store
+   (anfs-vib02 folds in here). A document store is dsm's and exists without agm.
 3. agm reacts too: it puts the new space under its guard, from
    what wsm and dsm made. It orchestrates agents' work; it does not own the store. Kernel names
    neither.
@@ -69,7 +69,7 @@ Proposed by Claude (the person agreed with the shape; the layering below is Clau
    each tool's output, ending with the summary and the links: the end-to-end test.
 
 **Decided:** the GitHub repos are the person's step for now, shown as links; the GitHub App
-(anfs-bjxsp, on the person's list) automates them later. The space and docs store are always
+(anfs-bjxsp, on the person's list) automates them later. The space and document store are always
 created, the standard (the person, 2026-12-22).
 
 The person's test, 2026-12-22: throwaway organisations made from the ui, to test the workflow: a new

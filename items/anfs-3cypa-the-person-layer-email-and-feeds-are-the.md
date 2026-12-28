@@ -29,13 +29,13 @@ keeping where it belongs.
 - The person's feed is the union of the organisations' and spaces' feeds they belong to, plus what
   only they follow.
 
-A feed is driven by a context kept with its organisation or space; a subspace's is its own plus
+A feed is driven by a context kept with its organisation or space; a child space's is its own plus
 its organisation's. Examples: LGAT (personal development and training) and LGAT's marketing space
 (marketing in general and as it applies to training); Roteoh (AI and IT consulting) and its
 marketing space (marketing in general and as it applies to consulting).
 
 Contexts improve themselves: the reports tool runs periodically with an organisation or space as
-its target, reads what the team has been doing (its docs store), and updates that scope's
+its target, reads what the team has been doing (its document store), and updates that scope's
 context, so its feed gets more relevant as the work moves on.
 
 Open: where the person's data lives (on the person's own node, never in an organisation's sources);

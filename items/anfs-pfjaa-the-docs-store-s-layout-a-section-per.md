@@ -12,9 +12,9 @@ created: 2026-12-25
 generated: {by: claude-code, at: "2026-12-25T20:31:24+08:00"}
 ---
 
-# The docs store's layout: a section per kind of document, each written by one tool (format 3)
+# The document store's layout: a section per kind of document, each written by one tool (format 3)
 
-The standard layout of every docs store, decided here in anfs: anfs's, cnfs's and rws's stores follow it,
+The standard layout of every document store, decided here in anfs: anfs's, cnfs's and rws's stores follow it,
 then every organisation's. It supersedes [fern (anfs-534os)](anfs-534os-dsm-several-builders-glossaries-a-store.md)'s
 glossaries and gives [jungle (anfs-vpn5h)](anfs-vpn5h-dsm-store-path-cd-a-docs-store-s.md)'s
 `dsm store cd|path` its second argument. A design and no code: the work is filed as child items once Q1-Q16 are answered.
@@ -57,7 +57,7 @@ Counted 2026-12-25 (`find`, files by kind):
    the agent names a document's type, never its path.
 5. **One copy, linked** (a source linked into a space): users' docs stay in the product they describe;
    the store names them as a linked section and reads them.
-6. **The tree reads up** (a subspace's store holds what differs): unchanged.
+6. **The tree reads up** (a child space's store holds what differs): unchanged.
 7. **Checked against a schema** (`wsm validate`): `dsm validate` fails a file outside its section.
 
 **The organising rule: a section per kind of document, named by its noun, written by one tool, under
@@ -552,7 +552,7 @@ tested:
 - **A space's block** against its package's schema (wsm validate, as today), and **the person's
   settings** against the tool's settings schema (the tool's `config validate`).
 - **The words:** `dsm lint`'s glossary and vocabulary rules over every store, an avoided word in
-  open work reported (Q33-39's old names: docs store, sub-store, section).
+  open work reported (Q33-40's old names: `docs store`, `sub-store`, `subspace`, `sub-epic`, `section`).
 - **The migration:** `dsm migrate` ends with validate and lint at zero fails, the end-to-end test.
 
 ## Log

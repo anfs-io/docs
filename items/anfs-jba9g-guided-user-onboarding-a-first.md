@@ -22,7 +22,7 @@ hand-holding: meet them where they are.
 - **A guided walkthrough as a conversation**, asked the way the coordinator asks the person: one
   question at a time, a recommendation each, plain words. "What is your business called? Tell me a
   little about it. Who are your customers?" Each answer is written as it is settled: the
-  organisation and its first space, its docs store, the first words of its glossary (the
+  organisation and its first space, its document store, the first words of its glossary (the
   domain-modeling skill's "Seeding an organisation's glossaries"), its first items.
 - **At least two ways in**: the conversation, for a home user starting from nothing; and a trove
   of documents uploaded and read (an organisation like LGAT, with its plans, decks and notes), the

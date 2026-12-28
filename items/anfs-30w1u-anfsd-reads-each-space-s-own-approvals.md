@@ -14,17 +14,17 @@ generated: {by: claude-code, at: "2026-12-24T01:10:44+08:00"}
 # anfsd reads each space's own approvals only: inherit them, tightening only, as the policy rule says
 
 From anfs-r43pk (2026-12-24): approvals (`merge`, `install`, `push`: `auto < person`) are policies
-(kernel `distro/lib/anfs/policies`): a subspace inherits them and may only tighten them. wsm
+(kernel `distro/lib/anfs/policies`): a child space inherits them and may only tighten them. wsm
 validate makes a looser one an error, but anfsd reads only each space's own `approvals:`, with no
-cascade, so a subspace that states none gets anfsd's default rather than its parent's, and a
+cascade, so a child space that states none gets anfsd's default rather than its parent's, and a
 looser one is not held to the stricter. Runtime: read approvals through the cascade (the layers
-wsm and agm read), tighten-only by the policies file, with a test of a subspace under a root's
+wsm and agm read), tighten-only by the policies file, with a test of a child space under a root's
 `person`.
 
 Asked (answered below):
 
 1. An inherited tightening still asks: when a parent space's step goes from auto to person, each
-   subspace that inherits it now reads person, and the existing policy code (internal/land) asks
+   child space that inherits it now reads person, and the existing policy code (internal/land) asks
    the person to accept that change for each one, as for any change to a space's approvals:.
    Accept a tightening (and an inherited one) without asking, keeping the terminal's approval for
    a loosening only (Claude's recommendation: yes, a policy that only tightens needs no consent)?
@@ -38,14 +38,14 @@ Asked (answered below):
   layers.sh's tighten; `wsm validate` shares it (`_policies_merged`, each space's layer read once).
   ~0.6 s for 13 spaces here.
 - anfsd: Discover reads `wsm policy ls --json` once per rule load (internal/space/policies.go): a
-  step a subspace leaves out is its parent's, a looser one is not applied (the stricter stands, a
+  step a child space leaves out is its parent's, a looser one is not applied (the stricter stands, a
   warning in `anfsd rules`); an invalid own approvals: stays all person; wsm failing (an old wsm)
   leaves each space's own, with a warning. The policy in force is still the one the person
   accepted (internal/land, unchanged).
 - lib/anfs/policies: approvals' steps are by anfsd, so `wsm validate` says a looser step as a
   warning (not applied), as the guard's level, no longer an error. The overview, wsm's README,
   help and schema, the runtime's README and AGENTS.md say it.
-- Tests: wsm roles.bats (policy ls: a subspace under a root's person, inherited, own, declared;
+- Tests: wsm roles.bats (policy ls: a child space under a root's person, inherited, own, declared;
   validate's warning) and validate.bats, core layers.bats: 37 ok after the rebase; runtime
   internal/space (TestApplyPolicies, TestDiscoverPolicies) and cmd/anfsd's dispatch and inbox
   tests ok; `anfs tool check wsm`: no fail.

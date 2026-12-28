@@ -192,7 +192,7 @@ list-units 'herdr*'` shows none left.
 
 The person: torn on whether a space automatically gets a coordinator: each costs money, and a
 small organisation may use spaces only to organise its documents. Leave it to the organisation's
-policy; a sub-space with no coordinator gets its parent space's coordinator (the nearest
+policy; a child space with no coordinator gets its parent space's coordinator (the nearest
 ancestor's, since spaces nest), not the default one. Found in the e2e run: `wsm new marketing`
 gave anfs/marketing its own coordinator role by wsm's default (coordinator: absent = claude hooks,
 a lease keyed by its own id), which nobody chose.

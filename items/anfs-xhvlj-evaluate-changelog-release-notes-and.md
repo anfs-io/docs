@@ -85,7 +85,7 @@ snapshot, and docs whose commands run as tests. Research, sources and the per-to
 8. **"Done but not merged"** (Jira): an item `done` whose progress is `active`. Lands: dsm lint.
 
 **Our distinct ground**: one process for release notes and a department's weekly report; the
-record store and the evidence in git, read by the same tool; a roll-up through subspaces. No
+record store and the evidence in git, read by the same tool; a roll-up through child spaces. No
 project surveyed does the docs-against-code direction ("documented but not built") as a filed
 finding. **Behind**: no authored user-facing text per change; findings only at release time; no
 planned set, so no "slipped".

@@ -18,7 +18,7 @@ to points 2 to 6, and on 2026-12-23: "have it written up and built"):
    harness's adapter); agm: agents: (hooks, coordinator); cxm: context:).
 2. `wsm new <space>` creates the space (space.yml in the source, linked in), then calls each
    registered contributor in turn.
-3. Each contributor asks its own questions under `-i` (dsm: its own docs store or the parent's;
+3. Each contributor asks its own questions under `-i` (dsm: its own document store or the parent's;
    psm: which skills, offering its search; ...) and returns its section.
 4. Without `-i`, each uses its defaults, from the cascade (machine defaults, organisation,
    ancestors; lib/anfs/layers.sh, anfs-5pzvj), so `wsm new marketing` just works with no questions.

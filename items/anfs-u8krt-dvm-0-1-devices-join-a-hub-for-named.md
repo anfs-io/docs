@@ -231,7 +231,7 @@ skill, runtime's README and CHANGELOG).
     every local consumer's ack subjects there (the ui's nats-pure, the reader's permissions).
 16. Versions: nats, anfsd and dvm at 0.51.0-dev.1, the form vrm bump gives; anfsd needs the
     next lockstep release with runtime 89bff5c (both ends) before any leaf joins.
-17. This item is written on the docs store's main with `git commit --only`; `dsm lint` is clean
+17. This item is written on the document store's main with `git commit --only`; `dsm lint` is clean
     apart from the known anfs-l9vlw warning.
 
 ## Proposal 12 closed: each leaf its own NATS account on the hub (dvm 0.2, 2026-12-21)
@@ -314,7 +314,7 @@ restarted (no real leaf was joined).
 24. Versions stay 0.51.0-dev.1 (nats, dvm, anfsd): the form `vrm bump` gives a change not yet
     pushed. anfsd needs no new code for this; the next lockstep release still carries runtime
     89bff5c and 4550fab.
-25. This record is written on the docs store's main with `git commit --only`; `dsm lint` is clean
+25. This record is written on the document store's main with `git commit --only`; `dsm lint` is clean
     apart from the known anfs-l9vlw warning.
 
 ## Runbook: Sapphire, node2, bp1 (not run: the person's)

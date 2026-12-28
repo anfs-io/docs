@@ -23,7 +23,7 @@ technical person switches to an admin mode for what belongs to no organisation.
    `ui: true`, and All; "Organizations → New organization" there (anfs-fdmwe's form).
 2. Inside an organisation, everything is scoped to it: its Home (what waits on the person, its
    running containers as tiles with links into them, its spaces, recent activity), then
-   Containers, Items, Docs, Spaces, Machines, Skills. An organisation with several docs stores keeps
+   Containers, Items, Docs, Spaces, Machines, Skills. An organisation with several document stores keeps
    a store picker on its Items pages.
 3. All: the summary across the `ui: true` organisations (anfs-tfja3's `dsm counts`).
 4. An admin mode for the technical person: System, what belongs to no organisation (the host's
@@ -133,7 +133,7 @@ read over RPC (a kernel anfs command exposed as an RPC method; the kernel names 
 the files; no sources mount.
 
 **Decided:** (the person, 2026-12-22) open question 3: an organisation's Home is its root space:
-`/<org>` shows the root space's repositories, items, events and resources; sub-spaces at
+`/<org>` shows the root space's repositories, items, events and resources; child spaces at
 `/<org>/spaces/<path>`; no `/<org>/spaces/<org>`.
 
 **Decided:** (the person, 2026-12-22) open question 6: the reserved words live in one kernel data

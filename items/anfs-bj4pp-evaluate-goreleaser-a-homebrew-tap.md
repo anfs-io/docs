@@ -76,7 +76,7 @@ Agree with the hunch, with one condition: both paths must end in the same per-us
 ### Our distinct ground, and where we are behind
 
 Ours: a release across separate repos in order, waiting for one part's artifacts and pinning their
-sums into the next; a gate that reconciles items against commits; the record in the docs store;
+sums into the next; a gate that reconciles items against commits; the record in the document store;
 one install model (brew, casks, mise, apt, links) with a record per package. Behind: unsigned
 artifacts with no provenance; an install that must be curl | bash; darwin-amd64 still built though
 unsupported; no .deb for servers that will not run Homebrew.
@@ -172,7 +172,7 @@ removed.
   releases/anfs/release.yml: `{repo: anfs-io/homebrew-tap, file: Formula/anfs.rb, url:
   "{web}/archive/refs/tags/{tag}.tar.gz"}` (`{web}` from core's `origin`,
   git@github.com:anfs-io/system.git). The tap's checkout is found as a part's (it is a repo of the
-  anfs docs store). The freeze's last step for the part, `formula`, runs after the part's push:
+  anfs document store). The freeze's last step for the part, `formula`, runs after the part's push:
   - it fetches the tarball until two fetches in a row give the same sha256, retried as the sums
     wait (`VRM_WAIT_INTERVAL`, `VRM_WAIT_TIMEOUT`); a stop says the URL and why (an HTTP error,
     no gzipped tar, a changed sum), and `vrm freeze` again tries again;

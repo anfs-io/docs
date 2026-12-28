@@ -38,7 +38,7 @@ every axis; any axis can be raised alone, explicitly, and is recorded.
 | Identity | own git author, own `human:<handle>`, own harness; a people record (anfs-vbp1v) | same | same |
 | Code | outside collaborator, Write on the named repos only; main by reviewed PR | org member, team Write on the space's repos; main by PR, may merge after CI and a review | may push main where the person does; may review the person's PRs |
 | Space source (`cnfs-io/anfs`: space.yml, skills, rules) | none, or Read | Read; changes by PR, reviewed | Write by PR |
-| Docs store | commits by PR to the space's store only; answers Q&A addressed to them | commits to main; answers Q&A in the space | as the person, in the spaces granted |
+| Document store | commits by PR to the space's store only; answers Q&A addressed to them | commits to main; answers Q&A in the space | as the person, in the spaces granted |
 | Bus | none | own NATS account; reads only the shared spaces' events; publishes only as itself into them; never wakes the person's agents | as employee, plus messages to the person's leads |
 | ui | none; their own ui on their own host | read-only on the person's, as a tailnet user (Tailscale identity) | operator (`ANFS_UI_OPERATORS`), actions recorded as them |
 | Tailnet | none | their user, or a share of the hub's leaf port only | a user with the person's dev hosts |
@@ -81,7 +81,7 @@ admin console. Raising a level never grants a secret; it grants a narrower copy 
    is paths for dispatched agents; `approvals:` is `person|auto` with no person named.
 8. **cnfs is a one-human workflow.** partitia's AGENTS.md: "Commit to main; the person reviews and
    pushes". All 135 recent partitia commits are authored as the person (agents included; only
-   trailers tell them apart). cnfs's docs store (`cnfs-io/docs`, `doc/`) is not a dsm store
+   trailers tell them apart). cnfs's document store (`cnfs-io/docs`, `doc/`) is not a dsm store
    (agm's session start prints nothing for it), and partitia's space.yml does not declare it.
 9. **GitHub is unverified.** `gh` is not signed in on this Mac: branch protection, rulesets,
    org members and outside collaborators on cnfs-io are unknown.
@@ -104,7 +104,7 @@ admin console. Raising a level never grants a secret; it grants a narrower copy 
    main for the co-creator; the person's own flow unchanged or also by PR (question 5).
 4. **Their identity, by convention until anfs-vbp1v**: their own git author; their agents'
    commits carry `Co-Authored-By` and a session trailer; dsm with `--by human:<handle>`; a
-   short `people.md` in cnfs's docs store naming the handle, level and repos.
+   short `people.md` in cnfs's document store naming the handle, level and repos.
 5. **The person's side**: read a co-creator's PR before any agent of the person's runs it; run
    it, if needed before review, in a VM (pmm) or a dispatched, boxed run, never an interactive
    session with the person's HOME.
@@ -140,7 +140,7 @@ vault.
 3. Who merges their PRs: only you, or cnfs's agents after your approval?
 4. Do they run anfs (and agm) on their machine, or plain git and their own harness?
 5. Does cnfs move to PRs for everyone, or only for the co-creator?
-6. Should cnfs's docs store become a dsm store now, so their items and Q&A follow FORMAT.md?
+6. Should cnfs's document store become a dsm store now, so their items and Q&A follow FORMAT.md?
 7. People and accounts per person, not only per owner (extend anfs-ceeb): agreed?
 8. Where do people records live: the org's root store, or each owner's source?
 9. Is the cnfs code itself confidential (an NDA, or Read for consultants only by PR review)?

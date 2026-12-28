@@ -57,7 +57,7 @@ people:
 ```
 
 `role` is organisational and the space's own vocabulary (CEO, EA, CMO); a person's access is their
-`level`, never a role. A subspace is separate work; a seat is another person at the same work. The
+`level`, never a role. A child space is separate work; a seat is another person at the same work. The
 owner seat is a report's default audience (anfs-esvxe) and the seat the coordinator acts for
 (anfs-b5z1z). Agents are not people: an agent acts for a seat, its settings in `coordinator:`; a
 standing agent identity would be a separate type later.

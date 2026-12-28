@@ -37,7 +37,7 @@ Research only; nothing built.
 
 ## Recommendation
 
-**1. The file.** A configured path, defaulting to `notes/inbox.md` in this docs store (anfs-dev
+**1. The file.** A configured path, defaulting to `notes/inbox.md` in this document store (anfs-dev
 docs), `type: note`, `title: Inbox`. Plain markdown below the front matter, which the editor
 never shows. The gain: agents see it with `dsm search` and `dsm show`, so "turn my walk notes
 into items" is one ask, and it renders in Documents for free. If it should be private, point the
@@ -116,7 +116,7 @@ First slice (steps 1 to 4): about two days of agent work.
 
 ## Questions
 
-1. The file: `notes/inbox.md` in this docs store (agents can read it; it is pushed with the docs),
+1. The file: `notes/inbox.md` in this document store (agents can read it; it is pushed with the docs),
    or a private path (a personal repo, your Obsidian vault on the Mac)? Which?
 2. A `notes` package with its own plugin, or a verb of `anfs` and a core page?
 3. Writes from the phone: `ANFS_UI_REMOTE_ACTIONS=1` now (all writes, no login, tailnet only), a
@@ -130,7 +130,7 @@ First slice (steps 1 to 4): about two days of agent work.
 Deferred by the person (2026-12-19), until he decides how he wants to write docs and keep track
 of ideas inside the app; this is that question more than a notes page. What he said so far:
 
-- Pick the space to take notes in, then its docs store's `inbox.md` (in any of the docs stores,
+- Pick the space to take notes in, then its document store's `inbox.md` (in any of the document stores,
   not only anfs-dev's): one inbox per store, the space selector first.
 - Voice is a nice-to-have, not part of the work: the phone's keyboard (the iOS mic, Wispr Flow)
   already dictates into a plain text field, which costs nothing. The "about two days" above was

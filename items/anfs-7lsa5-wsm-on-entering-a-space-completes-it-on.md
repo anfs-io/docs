@@ -25,7 +25,7 @@ that space. A setting (it inherits; any space may change it): `wsm: {on_enter: a
   agent's start) does the links and names the rest in its brief.
 - `off`: nothing (today's behaviour); `wsm ls` shows it.
 - Each completion logs an event with what it did; the cascade as every setting (the machine's
-  default, the root space, a subspace, the machine's override). Never touches the person's data:
+  default, the root space, a child space, the machine's override). Never touches the person's data:
   it only adds what is missing or re-applies what changed.
 
 **Decided:** (the person, 2026-12-24) the default is `ask`.
@@ -65,7 +65,7 @@ raise it only if a space using `auto` hits it.
 - The event: `space.completed` (data `on_enter`, `did`, `left`), in the events registry's new
   "Spaces" section.
 - Tests: wsm enter.bats (10: auto, ask without and with a terminal, stale, off, in the way and -n,
-  the cascade root to subspace and a subspace's own, the machine's default and override, validate,
+  the cascade root to child space and a child space's own, the machine's default and override, validate,
   wsm cd), install.bats, list.bats, validate.bats; anfs/claude guard.bats (a start test) and
   failsafe.bats: all pass. core's cd.bats fails on main before and after (anfs-p1yzv). `anfs tool
   check packages/wsm`: no new fail; help-time unchanged (91 ms before and after, the same run).

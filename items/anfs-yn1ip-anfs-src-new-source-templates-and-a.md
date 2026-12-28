@@ -26,7 +26,7 @@ A source with blanks:
 - `template.yml`: the questions (organisation name, item prefix, GitHub owner, which departments)
   and their defaults.
 - A skeleton source: `spaces/<org>/space.yml` and `spaces/<org>/<dept>/space.yml` per
-  department, each with `repositories`, `stores` (a docs store each; the register at the top),
+  department, each with `repositories`, `stores` (a document store each; the register at the top),
   `skills`, `guard` and `reports` (the CEO's weekly roll-up at the top, dailies in the
   departments: anfs-2h75h's formats); plus the `stacks/` and `packages/` the organisation needs.
 

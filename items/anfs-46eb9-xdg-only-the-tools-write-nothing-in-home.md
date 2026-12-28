@@ -71,7 +71,7 @@ every machine runs the same way. The move is the person's `wsm` commands.
 **Decided:** (the person, 2026-12-23: "Option 1, I totally agree. That's the right way") both
 folders are named for their kind, the organisation first, and mirror each other:
 `$XDG_DATA_HOME/anfs/sources/<org>/<label>` (as now) and `$XDG_DATA_HOME/anfs/spaces/<org>/<space>`
-(the organisation's root space at `spaces/<org>`, its sub-spaces below). One word for the
+(the organisation's root space at `spaces/<org>`, its child spaces below). One word for the
 namespace a person or a group holds, organisation; "owner" goes into the glossary's Avoid, and
 fleet's design moves to it with anfs-e1qgw. `.anfs` is the organisation's default source and a
 private repo one more source: no "control repository". `organizations/`, `owners/` and one folder

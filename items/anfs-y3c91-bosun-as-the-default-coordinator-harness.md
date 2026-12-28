@@ -104,7 +104,7 @@ one large (14), which is also the one that matters most for safety.
    host (herdr's `--on`), its report coming back as a message while the coordinator goes on.
    Others' subagents are in-process, one vendor, one machine, blocking; builds on `agm job`, `agm
    session create`, anfs-t1eky, anfs-qddyy, anfsd's run limits (`concurrency`). L.
-7. The docs store as its memory. What it knows between turns is the store, not a transcript: it
+7. The document store as its memory. What it knows between turns is the store, not a transcript: it
    finds the items an event touches (`dsm search`, aliases), logs to them, records the person's
    decisions as decided only when answered, and compaction writes what it drops to the item's
    log instead of losing it. Others keep memory files or nothing; builds on dsm, `Dsm-Item:`
@@ -120,12 +120,12 @@ one large (14), which is also the one that matters most for safety.
    regression. Others keep a local transcript; builds on the events REGISTRY, anfsd's recorder,
    bosun's `fake_api.rb`. M.
 10. Context by the space's cascade, held to the glossaries. Its system prompt is built from the
-    organisation down to the subspace (each AGENTS.md, the blocks of space.yml it needs, agm's
+    organisation down to the child space (each AGENTS.md, the blocks of space.yml it needs, agm's
     coordinator instructions, the glossaries), and what it writes for the person is checked
     against the glossaries' Avoid lists before it goes out. Others read a CLAUDE.md tree from the
     filesystem; builds on wsm's cascade, dsm validate's vocabulary findings. S–M.
 11. Coordinators as an organisation. A question it cannot settle goes up the space tree, work
-    for a subspace goes to that subspace's coordinator, and each knows the others by space, not by
+    for a child space goes to that child space's coordinator, and each knows the others by space, not by
     terminal. No other harness has a notion of a peer above or below; builds on agm message,
     `agm session send <space>`, the space tree. M.
 12. Chores and reports on the clock. anfsd's clock wakes it for the store's upkeep (anfs-0kplf),

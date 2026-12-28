@@ -27,10 +27,10 @@ resolves the organisation (and space) the directory is in (wsm already finds the
 directory is in), and every tool uses it, as completion and cd now share code (anfs-0bw53).
 
 Open: which commands scope (lists only, or also e.g. `ppm install`'s default organisation); a
-subspace's folder: scope to the space, or to its organisation; the default for the setting.
+child space's folder: scope to the space, or to its organisation; the default for the setting.
 Related: anfs-4s9vo (scoping containers and VMs), anfs-tbur1 (federation per organisation).
 
-**Decided:** (the person, 2026-12-23) the restructure of the anfs space waits for this: inside ~/spaces/anfs, `wsm new marketing` creates anfs/marketing (a bare name resolves against the directory). Claude's addition (proposed): inside a sub-space, a bare name is a child of it; a name with `/` is as today; the same resolution for wsm's commands taking one SPACE. The person runs it as the end-to-end test.
+**Decided:** (the person, 2026-12-23) the restructure of the anfs space waits for this: inside ~/spaces/anfs, `wsm new marketing` creates anfs/marketing (a bare name resolves against the directory). Claude's addition (proposed): inside a child space, a bare name is a child of it; a name with `/` is as today; the same resolution for wsm's commands taking one SPACE. The person runs it as the end-to-end test.
 
 ## Built (2026-12-23, kernel 999c340)
 
@@ -55,7 +55,7 @@ Related: anfs-4s9vo (scoping containers and VMs), anfs-tbur1 (federation per org
   scoped to organisations themselves (anfs-4s9vo).** `ppm list` shows the organisation's
   packages, `--json` too. The existing `--all` of psm, pcm and ppm now also lists every
   organisation. Outside any organisation's folder (`~`, `~/spaces`), lists are as before.
-- **A sub-space's folder** scopes to its organisation, not to the space (the open question,
+- **A child space's folder** scopes to its organisation, not to the space (the open question,
   settled for now). `ANFS_SCOPE_SPACE` is there for a space-level scope later.
 - **Bare names (wsm)**: with `directory`, `wsm new <name>` creates a child of the space you are in
   (`anfs/marketing` in `~/spaces/anfs`, `anfs/technical/frontend` in `~/spaces/anfs/technical`) and

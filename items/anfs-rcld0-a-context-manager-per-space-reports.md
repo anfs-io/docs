@@ -20,7 +20,7 @@ which writes Solana programs), it could recommend skills: "you are doing Solana 
 reports manager becomes a context manager, reporting one of the things it does.
 
 Claude's view (proposed, not decided): context is the asset; a report is one view of it.
-- Inputs: the space's docs store (items, decisions, documents), git activity across its repos,
+- Inputs: the space's document store (items, decisions, documents), git activity across its repos,
   events on the bus, what its repos are made of (languages, dependencies, frameworks: an
   Anchor.toml and Solana crates say LGAT technical writes Solana programs).
 - Outputs: (1) reports, up the chain when configured; (2) the space's context file (anfs-3cypa:
@@ -65,7 +65,7 @@ most developers; the name goes through the glossary's process (anfs-ix0ql).
    rule as an item. It points to CONTEXT.md in one line.
 3. CONTEXT.md is written by cxm: the space's current summary (what it is, what is active, what was
    decided lately), short, replaced each time, not appended. It is a view of cxm's records in the
-   space's docs store; the definition of what cxm gathers is a resource (space.yml).
+   space's document store; the definition of what cxm gathers is a resource (space.yml).
 cxm commits CONTEXT.md with the --commit convention (anfs-cgaui); pushing stays the person's go.
 
 **Decided:** (the person, 2026-12-23, the open questions)
@@ -103,7 +103,7 @@ agent, so its spend is agm's budget and its runs are agm's to show.
 
 ### The inputs (what `cxm gather` reads)
 
-1. The space's docs store, through dsm's library: open items by state, unit and `needs: person`;
+1. The space's document store, through dsm's library: open items by state, unit and `needs: person`;
    items done and dropped in the window; decisions (`dsm decision`, unit `D<n>`, the Decided
    lines' items) in the window; documents by type (standards, guides, ADRs); notices in force.
 2. Git activity across the space's repos (wsm's repositories, its `source:` entries, the store):
@@ -121,7 +121,7 @@ agent, so its spend is agm's budget and its runs are agm's to show.
    its own in `~/.config/cxm/detectors.d/<pkg>.yml` (extensions' solana package ships solana's).
 5. Reports: the latest record of each rsm entry the definition names (front matter only: window,
    counts, findings, scores), through `dsm doc --type report --json`.
-6. Subspaces: their latest context record's front matter (a rollup's input), when the definition
+6. Child spaces: their latest context record's front matter (a rollup's input), when the definition
    says so.
 
 The window: from the last record's `window.to` (its time and each repo's commit, as rsm does) to
@@ -130,7 +130,7 @@ now; the first, `since:` (default 14d).
 ### The record type: `context`
 
 A dsm document type (FORMAT 2.9.1 gains the row, as rsm's `report` and vrm's `release`: dsm owns
-the type, its fields are cxm's and lint leaves them alone). In the space's docs store:
+the type, its fields are cxm's and lint leaves them alone). In the space's document store:
 `context/<YYYY-MM-DD>THHMM.md`, standalone, generated, never edited by hand; `cxm summary set`
 is the one rewrite (its body, by the agent, before the next gather).
 
@@ -286,7 +286,7 @@ and a gather-now button (`cxm.gather`, write). Recommendations get their list wh
 ### Build order (phase B)
 
 1. `anfs tool new cxm` in kernel; the definition, `validate`, `new`, `list`, `show`, `path`.
-2. `gather` (store, activity, events, composition with the detectors, reports, subspaces), the
+2. `gather` (store, activity, events, composition with the detectors, reports, child spaces), the
    record, the digest; `history`.
 3. `render` and commit.sh; the brief's static half.
 4. FORMAT 2.9.1's row in dsm; wsm's schema entry; the events registered.

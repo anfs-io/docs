@@ -336,7 +336,7 @@ The cleanup:
 - **Decided:** (the person, 2026-12-24) "chorus is eliminated from the vocabulary going forward."
   Its jobs moved long ago (records to dsm; the guard, skips and hooks to agm; reports to rsm;
   dispatch and notify to anfsd). The go for this round: merge ov2uo-chorus, run the live runbook
-  on this Mac, delete the package and its code, clear the docs store (`CHORUS.md`, the glossary's
+  on this Mac, delete the package and its code, clear the document store (`CHORUS.md`, the glossary's
   `chorus` section, the unit and its open items) and sweep every current mention, merging kernel's
   and extensions' `no-chorus` branches.
 - `chorus` eliminated (claude-code, 2026-12-24). Each step checked before the next; after every

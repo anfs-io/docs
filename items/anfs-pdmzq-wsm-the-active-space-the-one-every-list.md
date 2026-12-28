@@ -88,7 +88,7 @@ and `show` keep showing source links; `repo install` keeps cloning a missing sou
 - **The function**: wsm's `_active_space [SPEC] [list|action]`, which `_ls_scope` (wsm ls's, the
   space and below) became and `_spec_scope` (repo ls's and skill ls's, the organisation) is gone
   into: a SPEC named wins; none, with `ANFS_SCOPE=directory`, the command typed (scope.sh's
-  `ANFS_SCOPE_RUN`) and no `--all-spaces`, the current directory's space and its subspaces (an
+  `ANFS_SCOPE_RUN`) and no `--all-spaces`, the current directory's space and its child spaces (an
   organisation's root space or folder: the organisation; outside every organisation: every
   space). A list says it on stderr (`cnfs/technical and below (from the current directory);
   --all-spaces for every space`); an action with `-v` or `-n` (scope.sh's `anfs_scope_note`).
@@ -98,8 +98,8 @@ and `show` keep showing source links; `repo install` keeps cloning a missing sou
   Unchanged, already the directory's: `event ls`, `exec`, `install`, `validate`, `migrate` (the
   space at `.`); `show`, `path`, `cd`, `remove`, `create`, `repo move` (a bare name from the
   directory, anfs-xt1ee). Unchanged by meaning: `implode` (the machine), `skill show`, `skill
-  remove`, `id create`, `section list` (an argument required). A subspace's folder now scopes
-  to the subspace, not its organisation (anfs-xt1ee's open question, settled by point 1).
+  remove`, `id create`, `section list` (an argument required). A child space's folder now scopes
+  to the child space, not its organisation (anfs-xt1ee's open question, settled by point 1).
 - **The widening flag**: `--all-spaces` (no short form), on every command that follows the
   active space. By the REST grammar a list's narrowing is its arguments (`[pattern...]`: a SPEC
   names another space) and a flag means one thing in a tool: wsm's lists' `-a`/`--all` ("every
@@ -121,7 +121,7 @@ and `show` keep showing source links; `repo install` keeps cloning a missing sou
   README, AGENTS.md, communication.md, events.md, the dsm guide, wsm's README and help, agm's
   comment. "scope" is not under Avoid: it is the developers' term for an event subject's token.
 - **Tests**: scope.bats (three new: push in a space, `-a`/`--all`/`--all-spaces`, outside every
-  organisation; repo ls|show, policy ls, repo install in a subspace, another tool's run; a source
+  organisation; repo ls|show, policy ls, repo install in a child space, another tool's run; a source
   link pushed and shown), list.bats and sources.bats (the new flag, the source link), agm's
   agm.bats, guard.bats, hooks.bats (their wsm stubs).
 
@@ -138,7 +138,7 @@ and `show` keep showing source links; `repo install` keeps cloning a missing sou
   (`ls`, `repo ls|show|install|ssh|push`, `skill ls|install`, `mcp apply`, `policy ls`). Each is
   a space as wsm names one anywhere (an id; a name from the active space, as `_spec_named` takes
   it; an organisation's name, its spaces; a glob, as a filter takes one), each with its
-  subspaces; `all` (any case) every space. One that names no space exits 1 naming it (`wsm:
+  child spaces; `all` (any case) every space. One that names no space exits 1 naming it (`wsm:
   --space: no space 'beta/nope'`, `next: wsm ls --space all`); with a SPEC (or names to `repo
   push`), given twice, or empty: 64. `repo push --space a,b` still needs `--all` (names or
   `--all`, as before). wsm's `_space_flag`, in `_active_space`; a spec may be a comma list inside

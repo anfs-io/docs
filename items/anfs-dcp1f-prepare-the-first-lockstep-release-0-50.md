@@ -91,7 +91,7 @@ errors.
   off by default; following the release; the What's new and guides rows.
 - packages: anfs (refs; `anfs rpc` and detach), anfsd (`rules:`, v0.50.0), ppm (semver
   outdated), ui (About; the hub's sections). AGENTS.md: the plugin example is dsm's.
-- runtime README (the lockstep version, the sink's docs store, `rules:` notify, the release);
+- runtime README (the lockstep version, the sink's document store, `rules:` notify, the release);
   events README (versions, the `$id`). Found, not fixed: anfs-t7toz (the sink's `Chorus-Item:`).
 
 ## The tag step

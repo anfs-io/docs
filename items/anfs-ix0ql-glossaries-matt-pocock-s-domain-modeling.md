@@ -95,7 +95,7 @@ in communication.md), "consumer" (an audience, a NATS consumer, a pcm bind consu
 Ours: audiences decided and enforced (consumer docs current with the code, developer docs with the
 history); vocabulary decided by the person as unit decisions with a rename carried through every
 repo (anfs-l2q6l); a store whose items, decisions and trailers each term can cite; organisations
-and subspaces as real scopes. Behind: no index per audience, no type, no rule, a stale table in
+and child spaces as real scopes. Behind: no index per audience, no type, no rule, a stale table in
 OVERVIEW, the collisions and drift above.
 
 ### Risks
@@ -115,7 +115,7 @@ attribution).
 2. Three audiences: a glossary serves the consumer (the end user of anfs, in the docs and the ui),
    the developer, and agents, who work as both and read both. (a) one glossary, an audience on each
    term, the consumers' part generated into kernel's docs; (b) one per audience: consumers' terms
-   in kernel `docs/`, developers' in the docs store, agents pointed at both, no third file.
+   in kernel `docs/`, developers' in the document store, agents pointed at both, no third file.
    Recommendation: (b): consumer docs allow no history and no item ids, the developer glossary needs
    both (where a term was decided, its old names), and (b) is the split anfs-6uzof made.
 3. The consumers' glossary: kernel `docs/concepts/glossary.md`, listed in `docs/README.md` so Help
@@ -125,7 +125,7 @@ attribution).
    ui: organisation, space, subspace, source, resource, kind, blueprint, target, deployment,
    harness, agent, the docs store, item, unit, Help. Kept current by kernel AGENTS.md's
    rule (a change that renames updates it in the same commit). Recommendation: yes.
-4. The developers' glossary: `GLOSSARY.md` at the docs store's root, a new dsm document type
+4. The developers' glossary: `GLOSSARY.md` at the document store's root, a new dsm document type
    `glossary` (kernel's FORMAT, one per store): only developers' terms (FORMAT's, internals),
    each `### <term>` with one or two sentences, `Avoid:` and old names, and the decision that
    settled it (`units/catalog.md#d2`, an item); a consumer term is linked to kernel's glossary,
@@ -147,7 +147,7 @@ attribution).
    writes into the store). Recommendation: (b), its description saying it is anfs's.
 8. Where an organisation's glossaries live, the same split: its consumers' (the people who use
    what it makes: LGAT's users, RWS's tenants) in the user docs of its product's source; its
-   developers' in its docs store's root `GLOSSARY.md`; a subspace's store only the terms that
+   developers' in its document store's root `GLOSSARY.md`; a child space's store only the terms that
    differ, read on top of its organisation's (anfs-3cypa's layering, FORMAT 2.11). An organisation
    with no user docs yet keeps one glossary in its store, terms marked consumer, moved out later.
    Recommendation: yes.

@@ -16,10 +16,10 @@ The person's idea (2026-12-23), as Claude summarised it back:
 
 The use case: cnfs's technical space holds two large projects, Partitia and AppWork. Selecting
 cnfs, then technical, the person wants each project's development progress: its repositories,
-its deployments, and the tickets being worked on (a filter on cnfs's docs store). Generic, not
+its deployments, and the tickets being worked on (a filter on cnfs's document store). Generic, not
 cnfs's: any tenant can use it.
 
-"Project": maybe no new concept. A docs store's units already group items; if a unit can name its
+"Project": maybe no new concept. A document store's units already group items; if a unit can name its
 repos and its deployments, a unit is a project (Claude's suggestion, not decided).
 
 The big idea: an organisation's or space's home page is a dashboard of the widgets it picks:

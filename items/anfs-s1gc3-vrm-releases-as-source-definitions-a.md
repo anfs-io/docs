@@ -106,7 +106,7 @@ the work merged since 0.50.0 goes out with vrm's first bump. The other hosts are
 ## Records
 
 Each release's record (its window, findings, scores, every step's outcome) is a document in the
-space's docs store, so rsm's next window starts where the last release ended.
+space's document store, so rsm's next window starts where the last release ended.
 
 ## Layering
 

@@ -198,7 +198,7 @@ and every dsm command that takes a ref (`show`, `ask`, `git history`, `search`) 
 core's word list; the type's `alias.while` tells dsm when a word is held, so dsm never knows "active".
 
 **dsm's implicit noun** becomes `record` (`CLI_NOUN=record`), the developers' glossary's word for "what a
-tool or an agent writes into a docs store": `dsm show`, `dsm list`, `dsm ask` read any record, and their
+tool or an agent writes into a document store": `dsm show`, `dsm list`, `dsm ask` read any record, and their
 methods are `dsm.record.show`, `dsm.record.list`, `dsm.record.ask`. wim's noun is `item`: `wim list`,
 `wim create`, `wim show`, `wim update`/`set`, `wim log create`, `wim promote`, `wim verify`, `wim unit
 list|render`, `wim feature list`, `wim graph show`, `wim decision list`, `wim count`, `wim validate
@@ -221,7 +221,7 @@ methods; the store commands counted apart). Files / occurrences of work calls:
 | extensions | 4 / 10 | project-eval 8 (`create --kind plan --needs person`, `unit list`, `feature list`, `unit render`), bug-fix 2 (`log create`, `set state=done`), domain-modeling 1 (`decision list`), the claude agm hook's comment (`dsm verify`) |
 | anfs/anfs | 3 / 3 | lifecycle tests' and `LIFECYCLE.md`'s comments (`dsm new`); the spaces' AGENTS.md none; `space.yml`'s `dsm:` block stays |
 | runtime | 8 / 14 | `dsm new` as the harness rules' example write: `harness.go`, two tests, three goldens, README, CHANGELOG |
-| the anfs docs store | 3 / 10 | `README.md` 7, `BACKLOG.md` 2, `standards/roda-apps.md` 1 (items' own text unchanged: records) |
+| the anfs document store | 3 / 10 | `README.md` 7, `BACKLOG.md` 2, `standards/roda-apps.md` 1 (items' own text unchanged: records) |
 | `~/.config/agents/AGENTS.md` | 1 / 1 | "the item's alias, dsm's one word" (rjayroach/anfs's `agents-conf`: the person's to change) |
 | events, website | 0 | no `item.*` event types |
 | cnfs/technical (listed only, tier 3) | docs 2 / 5; partitia 10 / 70; testbed 6 / 12 | `docs/AGENTS.md` and `README.md` (`create`, `promote`, `set`, `unit render`, `feature list`); partitia's `anfs` engine's Item, Question and Document models over `dsm.item.list/show/create/update/ask/answer` and `dsm.item.question.list` (37 refs in tests); testbed's anfs-console (`writable!("dsm.item.update")`, `"dsm.item.answer"`, `fake_anfs.rb`). Both load the SDK through `~/.local/share/gems/anfs-sdk` (a link to `sdk/ruby`), so they break at the landing |
@@ -270,7 +270,7 @@ sees dsm without its work half and wim not yet there; push is the person's.
    packages/wim/tests`, its ui tests, `anfs tool validate wim`.
 4. **dsm without the work half**: the code above deleted, `CLI_NOUN=record`, the questions' methods
    renamed, `count` and `decision list` split, its ui keeps Documents, Register, Questions, Search and
-   the space page's Docs store section. Tests: `bats packages/dsm/tests`, its ui tests, `anfs tool validate dsm`,
+   the space page's Document store section. Tests: `bats packages/dsm/tests`, its ui tests, `anfs tool validate dsm`,
    `tests/ownership.sh`, `tests/calls.sh`.
 5. **The SDK, same merge**: `bin/export-schema` with wim's methods, `bin/generate` (`generated/tools/wim.rb`,
    dsm's rewritten), its drift test; then `containers/ui/bin/vendor-sdk` and fleet-ui's vendored copy in
@@ -360,7 +360,7 @@ on branches and fast-forward, no push.
   items); rws clean (20 records, 3 documents; 6 units, 14 items). Left for the person: push.
 - The job built on branch wim in six repos; handed back to the coordinator, not landed
   Branches `wim` (not landed, not pushed): kernel (main..wim), sdk, extensions, anfs/anfs, runtime, and
-  this docs store's. Landing order, each `git rebase main` then `git merge --ff-only`: sdk, kernel,
+  this document store's. Landing order, each `git rebase main` then `git merge --ff-only`: sdk, kernel,
   extensions (its main moved: rebase), anfs/anfs, runtime, docs; nozzle-src (995fcb15) right after.
   3e741e07 (sources from `wsm ls --json`) lands with it.
 

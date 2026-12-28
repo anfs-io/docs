@@ -75,7 +75,7 @@ agree on that renaming").
 too: rjayroach's source and rws-io/.anfs, each on a branch `mku3m`.
 
 **Decided:** (the person, 2026-12-24) merge: each `mku3m` branch rebased on its main, the named
-tests again, `--ff-only`, for kernel, extensions, anfs/anfs, the docs store, rjayroach's source
+tests again, `--ff-only`, for kernel, extensions, anfs/anfs, the document store, rjayroach's source
 and rws's .anfs; not the tap's (it waits for the next release); then this Mac upgraded live.
 
 ## Log
@@ -86,7 +86,7 @@ and rws's .anfs; not the tap's (it waits for the next release); then this Mac up
 
 - Built (claude-code, 2026-12-24) on branch mku3m in each repo, rebased on each main after the
   0.51.0 release, not merged, not pushed: kernel 42552f5e (3 commits), extensions dfb0613, anfs
-  c5d9ad5, homebrew-tap 144767d, docs store d676635 (the developers' glossary). The rename:
+  c5d9ad5, homebrew-tap 144767d, document store d676635 (the developers' glossary). The rename:
   packages/anfs is packages/core, packages/anfs-temp packages/agents; every bare `anfs` in a
   depends: is `core`; the formulas anfs-agents and anfs-fleet (the tap's `formula_renames.json`:
   anfs, fleet); install.sh's doors: anfs-agents by default, `--fleet` anfs-fleet, `--core`

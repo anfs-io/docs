@@ -11,18 +11,18 @@ created: 2026-12-23
 generated: {by: claude-code, at: "2026-12-23T03:58:48+08:00"}
 ---
 
-# A docs store per space by convention, so ui links need no ?repo= (/anfs/items)
+# A document store per space by convention, so ui links need no ?repo= (/anfs/items)
 
 The person's idea (2026-12-23), from the link `/anfs/items?repo=anfs/docs&tags=christmas-2026`:
 
-1. A standard: every space, the default space and each subspace, has its own docs store. E.g.
-   Roteoh: the default space; finance; clients, with a subspace per client: a store each. Many
+1. A standard: every space, the default space and each child space, has its own document store. E.g.
+   Roteoh: the default space; finance; clients, with a child space per client: a store each. Many
    repositories and SQLite indexes (sprawl), but each fast to search and index.
-2. The ui's links follow from it: `/anfs/items` is the default space's store; a subspace's is its
+2. The ui's links follow from it: `/anfs/items` is the default space's store; a child space's is its
    path. `?repo=` is not needed when the convention says which store.
 
 Claude's reply (proposed, not decided):
-- Links: `/<org>/items` is the default space's store, `/<org>/spaces/<path>/items` a subspace's
+- Links: `/<org>/items` is the default space's store, `/<org>/spaces/<path>/items` a child space's
   (the `/spaces/` segment stays: reserved-names keeps a space named "items" from colliding with
   the page). `?repo=` exists because a space could hold more than one store; with the convention
   (a space's store is its `docs` repo) the page knows it from the path, and `?repo=` is an
@@ -31,15 +31,15 @@ Claude's reply (proposed, not decided):
   with that client or its consultant without exposing the other clients or finance. The sprawl
   is cheap (an index is a few MB; dsm already reads up the tree: `--up`, the ui's Store facet).
   The cost is repositories to create (the person's) and clone. So: the default space's store is
-  the minimum spec (anfs-5993); a subspace chooses: its own store (a real team or boundary:
+  the minimum spec (anfs-5993); a child space chooses: its own store (a real team or boundary:
   marketing, finance, a client) or a unit in its parent's store; the wizard asks.
-Open: the default when the wizard creates a subspace; how a subspace using its parent's store is
+Open: the default when the wizard creates a child space; how a child space using its parent's store is
 addressed in the ui; repo naming on GitHub (e.g. `<org>/<space>-docs`).
 Related: anfs-5993 (minimum spec, the wizard), anfs-ky0g6 (the org-first ui), anfs-0km6l
 (epics), anfs-veglg (organising spaces), anfs-3cypa (a space's context file lives in its store).
 
 **Decided:** (the person, 2026-12-23)
-1. Whether a new subspace gets its own docs store or uses its parent's is policy per
+1. Whether a new child space gets its own document store or uses its parent's is policy per
    organisation: configuration, in space.yml, which dsm reads; so dsm (and the ui) know when a
    space's store is the one above it, and the links stay as they are.
 2. The ui's paths are `/<org>/<space>/<resource>`, with a sub-resource after it when needed: e.g.
@@ -63,7 +63,7 @@ plugin has no organisation pages; its 11 tests pass against this ui).
   `/<org>/<kind>[/<name>]`, `/<org>/<plugin page>` (items, units, docs, register), `?repo=` in
   every dsm link. After: `/<org>/<space path>/<resource>[/<sub-resource>]`, read segment by segment
   (a resource's name ends the space path): `/<org>` Home (the root space), `/<org>/<resource>` the
-  root space's (`/anfs/items`, `/anfs/docs`, `/anfs/containers`), `/<org>/<path>` a sub-space's
+  root space's (`/anfs/items`, `/anfs/docs`, `/anfs/containers`), `/<org>/<path>` a child space's
   page (crumbs: its path; the spaces under it), `/<org>/<path>/<resource>` its resources: spaces,
   events, skills/<name>, containers (the ones its space.yml declares), the plugins' pages;
   the catalog's other kinds only at the root. No route for `/<org>/spaces/<path>` (404).
@@ -84,7 +84,7 @@ plugin has no organisation pages; its 11 tests pass against this ui).
   after): 10 pages at 1440x900 and 390x844, light and dark, a facet ticked (count, Clear), a
   header sorted, the phone's sheet, the switcher; no page errors, no link with `?repo=` in an
   organisation. Screenshots in `~/work/r569a-shots/`.
-- Not done: the rail stays the organisation's (its root space's) inside a sub-space; Admin's
+- Not done: the rail stays the organisation's (its root space's) inside a child space; Admin's
   attention lines keep `/admin/items/<id>?repo=`; a space's row actions still post to
   `/admin/spaces/<id>/<verb>`.
 
@@ -100,8 +100,8 @@ plugin has no organisation pages; its 11 tests pass against this ui).
   each record linked to its space's page (`/anfs/items/<id>`) when the ui has its organisation,
   else Admin's; `/admin/items/<id>` and `/admin/register/<id>` redirect there (the store by the
   id's prefix). The Home's attention lines link to the space's page in an organisation.
-- The rail and top bar inside a sub-space: its spaces, events and plugin pages are the
-  sub-space's (`/anfs/orig/items`), the catalog the organisation's. A space's Install and Remove:
+- The rail and top bar inside a child space: its spaces, events and plugin pages are the
+  child space's (`/anfs/orig/items`), the catalog the organisation's. A space's Install and Remove:
   `POST /<org>/<space path>/install`, `DELETE /<org>/<space path>` (Admin's stay `/admin/spaces`).
 - Not built: a space that declares several stores would name its store in the path.
 - Tests: ui 416, dsm plugin 128, `chorus` plugin 11, 0 failures (one ui telemetry test is flaky on

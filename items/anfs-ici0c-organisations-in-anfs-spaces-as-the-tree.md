@@ -10,7 +10,7 @@ created: 2026-12-19
 generated: {by: claude-code, at: "2026-12-19T15:21:23+08:00"}
 ---
 
-# Organisations in anfs: spaces as the tree, docs stores, directives, coordinators and policy
+# Organisations in anfs: spaces as the tree, document stores, directives, coordinators and policy
 
 Design notes from a discussion with the person (2026-12-19), not yet a plan: what a growing
 organisation looks like in anfs, with LGAT as the example. When it settles, the consumer-facing
@@ -27,14 +27,14 @@ lgat/          the business (vision, founding documents)
 └── product/ …
 ```
 
-- **A docs store is a repository with an id.** A file at its root carries a stable id, generated
+- **A document store is a repository with an id.** A file at its root carries a stable id, generated
   once (as space.yml's `id`), so stores survive moves and renames and never clash by name. The
   SQLite index (anfs-adru2) is named by that id. Repository identity is core's (wsm), not
   dsm's; dsm and every other tool read it.
 - **A space has zero, one or several stores.** A store governs code repos of its space; each code
   repo has exactly one governing store. Start simple: one store at the root that every
   department reads.
-- **No `chorus` "project".** It was a second name for (space, docs store); dsm reads spaces and
+- **No `chorus` "project".** It was a second name for (space, document store); dsm reads spaces and
   stores through wsm.
 
 ## Information flows vertically
@@ -191,11 +191,11 @@ or Consulted needs authority over them (an ancestor) or a policy grant.
 Not a view assembled from every store: one canonical register, as the Federal Register is
 published in one place. space.yml declares repositories by role:
 
-- `docs`: the space's docs store.
+- `docs`: the space's document store.
 - `register`: where the space publishes notices and reads them from.
 
 Resolution walks up the tree: a space without a `register` asks its parent, up to the top; the
-top's register, when not declared, is its own docs repo. A subspace never needs to know where it
+top's register, when not declared, is its own docs repo. A child space never needs to know where it
 is, only to ask. The same lookup (a role, up the tree, a default at the top) serves any other
 role later.
 

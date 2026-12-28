@@ -31,7 +31,7 @@ nothing on this Mac depends on events from Sapphire (it is the `cnfs` hub today)
 step once the dust settles: this Mac runs the tap as production, as Sapphire does; development
 moves into a Debian VM on this Mac; test VMs run as siblings on this Mac, started from it (an M1
 Pro: no nested virtualization; the Mac travels and must hold everything needed); node2 is for
-cluster testing. The docs store is shared from the Mac into the dev VM, one copy for both.
+cluster testing. The document store is shared from the Mac into the dev VM, one copy for both.
 Open: signing and pushing from the dev VM without a prompt every few minutes (anfs-5sio4).
 
 ## Log
