@@ -65,7 +65,6 @@ reached on localhost and the tailnet only; never outside-facing. Its conventions
 - [anfs-m8uj0](../items/anfs-m8uj0-ui-lifts-from-backlog-md-on-wim-s.md) plan, draft: ui lifts from Backlog.md on wim's commands: flow, peek, stats, board, search, waiting, overlap
 - [anfs-olgam](../items/anfs-olgam-a-walk-through-of-the-anfs-ui-with-the.md) task, draft: A walk-through of the anfs ui with the person: each part and its UX name
 - [anfs-ouae5](../items/anfs-ouae5-milestone-pocket-the-anfs-ui-and-its.md) plan, draft: Milestone: pocket, the anfs ui and its notifications on the phone
-- [anfs-zdd5z](../items/anfs-zdd5z-the-ui-s-rail-no-longer-auto-hides-it.md) bug, draft: The ui's rail no longer auto-hides: it should show on hover and slide back
 - [anfs-1kqgu](../items/anfs-1kqgu-core-ui-s-kinds-row-actions-to-the-roda.md) task, done: core ui's kinds' row actions to the Roda conventions: the verb on the resource, the CSRF token
 - [anfs-1nui0](../items/anfs-1nui0-chorus-ui-item-pages-404-for-5-character.md) bug, done: chorus UI: item pages 404 for 5-character ids (the id route allows 4 only)
 - [anfs-37q5x](../items/anfs-37q5x-anfs-ui-and-the-tenant-console.md) idea, done: anfs-ui and the tenant console: OpenTelemetry to pcm's telemetry stack (evaluation)
@@ -96,3 +95,4 @@ reached on localhost and the tailnet only; never outside-facing. Its conventions
 - [anfs-ucuop](../items/anfs-ucuop-routing-is-the-path-s-a-ui-s-get-params.md) task, done: Routing is the path's: a ui's GET params only filter, sort, page or search
 - [anfs-9oniv](../items/anfs-9oniv-ui-items-list-the-title-column-squeezed.md) bug, done: ui items list: the Title column squeezed to a character or a few at desktop widths
 - [anfs-jkutx](../items/anfs-jkutx-docs-the-ui-s-native-way-anfs-ui-restart.md) task, done: Docs: the ui's native way (anfs ui restart), not pcm build, up or down ui
+- [anfs-zdd5z](../items/anfs-zdd5z-the-ui-s-rail-no-longer-auto-hides-it.md) bug, done: The ui's rail no longer auto-hides: it should show on hover and slide back
