@@ -34,7 +34,10 @@ rounds:
       - id: Q4
         prompt: 'Q4. Drafts show in Flow (112 of the 149 open items with an edge are drafts), with our dashed state icon and a Ready-only toggle. Rec: yes.'
         type: bool
-        state: open
+        state: answered
+        answered_by: human:robertroach
+        answered_at: "2026-12-28T17:53:21+08:00"
+        value: true
       - id: Q5
         prompt: 'Q5. Selecting a card lights its path in the browser (a Stimulus controller over ancestor and descendant ids written into the cards) and keeps `?at=<id>` in the URL; no round trip. Rec: yes.'
         type: bool
