@@ -39,3 +39,9 @@ anfs/zsh ships `home/.config/zsh/.zshenv`: the environment half of `.base.zsh` t
 first (XDG, `ensure_path`, Homebrew, `~/.local/bin`), or `.base.zsh` split so both source one file.
 Tests in the package's suite: `zsh -c` under `env -i` with a temp HOME finds the floor's bash and
 the temp HOME's bin first; nothing on stdout; a login shell's PATH unchanged.
+
+## Log
+
+### 2026-12-28
+
+- Dropped (the person, 2026-12-28): not needed. Work between machines goes over the bus (mayfly, anfs-nxnc8), ssh's own uses (bootstrap, recovery, configuration) get bash 5 and PATH from fleet's remote-call design (the Ansible eval), interactive logins already read .zshrc, and a hand-typed 'ssh mac pcm list' is to be discouraged anyway: this is automation. The misleading 3.2 message stays its own bug, anfs-v8s0y.
