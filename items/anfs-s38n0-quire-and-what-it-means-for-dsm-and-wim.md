@@ -362,7 +362,7 @@ document type, built in this round.
    in `quire.yml` (Q6 a); egret (anfs-ucbxp), tools bind to a state's category (Q7, the
    venture-workflow spike); zinc (anfs-o3ny7), the store engine's write boundary, values not text
    (Q12, Q18); pendant (anfs-9dfza), configurable ids (Q13); walnut (anfs-wzp7s), aliases never
-   reused (Q13's note; the store's three duplicates fixed); turnip (anfs-s8q3a), the ui holds no
+   reused (Q13's note; the store's four duplicates fixed); turnip (anfs-s8q3a), the ui holds no
    part of Quire (Q14, in dill's phase 1); sagebrush (anfs-89xei), the debts refactor (Q15,
    between dill's phase 1 and phase 2); resin (anfs-tzel4), the ratchet (Q16). The words (Q8,
    Q20-Q26) in both glossaries, the AGENTS.md block and the diagram (Q17,
