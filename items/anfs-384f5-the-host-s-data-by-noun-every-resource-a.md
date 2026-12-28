@@ -109,6 +109,24 @@ coordinator may stop containers, machines and services to make the migration cle
 
 ### 2026-12-28
 
+- planet-2 follow-up: migrate counts Finder's litter as empty; the claude step follows a linked projects folder
+  planet-2's real run moved everything but exited 1 at validate's layout row: ~/.local/share/anfs/spaces held only
+  Finder's .DS_Store. Job planet-followup, merged ff to main (live), job removed:
+  - kernel 5a273416: anfs_migrate_empty (nothing but .DS_Store, and ._ files on macOS) and anfs_migrate_rmdir (such
+    a directory removed with its litter); used by anfs_migrate_move (an empty target, the parent left), validate's
+    layout rows (the old roots, the jobs cache warning) and wsm's, agm's and pcm's steps for their old roots. Tests:
+    core migrate.bats (two new), wsm migrate-step.bats (one new).
+  - extensions 892393d: the claude step follows a projects folder that is a link (before the folders): its directory
+    read from the folder it names by the link's key; that folder renamed to the link's new key (merged into one there
+    already) and the link dropped when its own directory is gone (this host's case); when its own directory is there
+    or moved, the link takes the new key, naming it (by its new name). The by-name fallback (cwds another spelling,
+    or a long session's first 20 lines elsewhere): each moved place read once, six deep (was four), links to
+    directories too (a space's links to the sources), a key two paths share no one's. Tests: claude migrate.bats
+    (five new).
+  Suites: claude migrate.bats 12/12, core migrate.bats 10/10, wsm migrate-step 6/6, agm migrate 5/5, pcm migrate 7/7,
+  pmm migrate 4/4, core migrate-host 3/3; kernel ownership, layering, calls clean. wsm migrate.bats (space.yml blocks)
+  fails 1 and 4, as on main. Clean-up: the 6 orphan job scratch folders under ~/.cache/anfs/jobs and the folder
+  removed; validate's layout row now ok (the tools/* legacy warnings and the cim playbooks left for the person).
 - planet-2.sh run 1 stopped at its plan check (nothing moved; the merges to planet-2 done, services stopped): the claude step skips a projects folder that is a link. This host's anfs/technical folder was a link to the older -spaces-anfs-dev folder, whose sessions' first cwds are ~/spaces/anfs-dev. Fix on this host: the link replaced by the folder it names, then the script again. To do: the claude step follows a projects link (renames its target, drops the link), with a test.
 - phase 1 done live: pcm's volumes moved after the stale PCM_VOLUMES_HOME export was fixed; planet-2 rebased, planet-2.sh hardened
   planet-1.sh's run moved pmm's (images, keys, vm-mac) but not pcm's: pcm's shell integration
