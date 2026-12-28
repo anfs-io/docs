@@ -136,6 +136,20 @@ the hook reads agm's file (0.2 ms) and anfsd's library still goes; (c) keep anfs
 for the hook alone. Rec: b (Q7 a's rule kept, the hook as fast as today; it needs Q8 landed).
 Q7's build waits for this answer; Q5, Q6 and Q9 are landed, Q8 and Q13's validate go on.
 
+## Q8: the session watch moved, held for the go (2026-12-28)
+
+Built on the job cowbell-routes, not merged: kernel d9cb6c18 (anfs/agm's install writes and loads
+`io.anfs.agm-watch` / `anfs-agm-watch.service`, running `agm __watch`, with the backoff anfsd's
+sessionwatch had; `agm validate installed` has its row; `anfs bus status` loses its row and
+anfsd.env `ANFSD_WATCH`), runtime c20a1c5 (`internal/sessionwatch` and `ANFSD_WATCH` gone). Suites
+ok: agm.bats 26, upgrade.bats 8, headless.bats 22, bus.bats 30, anfsd.bats 12, `go test ./...`.
+It moves a live service: merged and anfsd rebuilt, nothing runs the watch until `ppm install -r
+anfs/agm` loads the new one (the pid lock, 75, lets the two run side by side in between).
+
+**Needs the person:** the go to land Q8: ff-merge kernel d9cb6c18 and runtime c20a1c5, `ppm
+install -r anfs/agm` (loads `io.anfs.agm-watch`), then rebuild and restart anfsd (its watch ends).
+Rec: go, in that order, so a watch runs throughout.
+
 ## Log
 
 ### 2026-12-28
