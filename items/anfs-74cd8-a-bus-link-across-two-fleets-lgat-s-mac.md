@@ -351,7 +351,7 @@ between the two fleets).
 
 Each worded so yes takes the Rec.
 
-**Decided:** (the person, 2026-12-28) Q1 yes, Q3 yes, Q4 yes, Q5 yes. Q2 no (the scope of a join across fleets: not one whole organisation as written; what instead is being asked).
+**Decided:** (the person, 2026-12-28) Q1 yes, Q3 yes, Q4 yes, Q5 yes. Q2 no, and instead (the person): a join shares **one space and its child spaces**, any space of the organisation, the root space only when the whole organisation is meant. The scope is rendered as the space ids of that subtree on every render, so a new child under it is shared at the next render and a sibling never is; never the machine scope; the subjects unchanged. The join's scope is a space, not an organisation (`space:`, the word to the session with Q17's).
 
 1. **Direction**: the consultancy's host is the hub and each customer's a leaf of it (one join,
    one account per customer); the reverse when a customer runs its own hub. Rec: yes.
