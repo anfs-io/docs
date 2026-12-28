@@ -43,6 +43,7 @@ Its open items came here from the units they were filed under before dsm had its
 - [anfs-2nzpk](../items/anfs-2nzpk-trial-rws-s-document-store-converted-in.md) task, draft: Trial: RWS's document store converted, in Backlog.md's app, then through anfs
 - [anfs-akuyt](../items/anfs-akuyt-dsm-s-readers-as-consumers-of-wim-s.md) plan, draft: dsm's readers as consumers of wim's contract: index, Q&A, refs, attachments, validate
 - [anfs-gbdqc](../items/anfs-gbdqc-evaluate-backlog-md-2-1-vs-the-document.md) plan, draft: Pluggable task backends: wim's contract; Quire (native) first, then Backlog.md, then Linear
+- [anfs-hobec](../items/anfs-hobec-wim-s-own-terminal-ui-over-the-contract.md) idea, draft: wim's own terminal ui over the contract, only if lamb's trial shows terminal use
 - [anfs-tm7x2](../items/anfs-tm7x2-backlog-md-task-backend-its-cli-pinned.md) plan, draft: Backlog.md task backend (its CLI pinned to 2.1.x) and wim export|import
 - [anfs-wlhl8](../items/anfs-wlhl8-wim-s-task-contract-capabilities.md) plan, draft: wim's task contract: capabilities, conformance suite, Quire's native items behind it
 - [anfs-z5jx6](../items/anfs-z5jx6-linear-task-backend-remote-its-token-in.md) idea, draft: Linear task backend: remote, its token in vsm, built when a project or partnership asks
