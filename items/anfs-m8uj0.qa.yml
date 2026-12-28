@@ -69,7 +69,10 @@ rounds:
       - id: Q9
         prompt: 'Q9. The ui-kit takes Backlog.md''s token roles (paper under the panels, three inks, a soft line, `you`, the caption, the radii, motion), mapped onto our shadcn names; the hue (their teal and blue-grey against our neutral) is decided later from variants side by side. Rec: yes.'
         type: bool
-        state: open
+        state: answered
+        answered_by: human:robertroach
+        answered_at: "2026-12-28T17:53:26+08:00"
+        value: true
       - id: Q10
         prompt: 'Q10. Fonts: Geist and Geist Mono, self-hosted in the ui-kit with their OFL licence, and mono for every id, count and date; not system-ui. Rec: yes.'
         type: bool
