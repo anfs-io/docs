@@ -3,11 +3,12 @@ type: item
 id: anfs-tm7x2
 title: "Backlog.md task backend (its CLI pinned to 2.1.x) and wim export|import"
 kind: plan
-state: draft
+state: dropped
 unit: dsm
 after: [anfs-akuyt, anfs-3bcqh]
 alias: [spectrum]
 created: 2026-12-28
+closed: 2026-12-28
 generated: {by: claude-code, at: "2026-12-28T11:25:35+08:00"}
 ---
 
@@ -40,3 +41,9 @@ After dsm's readers and venture's items round (anfs-pfjaa, no item of its own: t
 on venture), and weasel (anfs-3bcqh), whose path the package uses.
 
 Size (*unsure*, lamb): about a week.
+
+## Log
+
+### 2026-12-28
+
+- state: draft → dropped (claude-code): dropped (the person, 2026-12-28): task backends for Backlog.md and Jira closed after trowel's (anfs-l6q2n) critical eval; the Quire idea goes on in an item of its own
