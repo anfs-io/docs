@@ -5,7 +5,7 @@ title: "An organisation's sources.yml with repositories:, read in place (no link
 kind: plan
 state: dropped
 unit: config
-alias: [tailor]
+alias: [myrtle]
 created: 2026-12-27
 closed: 2026-12-27
 generated: {by: claude-code, at: "2026-12-27T02:31:33+08:00"}
