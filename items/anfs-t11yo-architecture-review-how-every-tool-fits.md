@@ -98,7 +98,7 @@ default to claude; three secrets shapes; four declaration shapes; pmm's two engi
 about 14 files; ansible's provisioner named and absent; Headscale decided and not built; chorus 17
 and FORMAT 6 still in the text; haven's stale Q12 marker.
 
-**Follow-ups proposed** (not filed until the answers):
+**Follow-ups proposed** (filed after the answers: the log of 2026-12-28 names them):
 
 - plan, toolkit-api: the one declaration shape (Q7, Q8): `meta.agm.harness`, `meta.agm.session_host`,
   dvm's tailnet declared, `speaks` replacing `contracts`, vsm's adapter an executable, a
@@ -113,6 +113,11 @@ and FORMAT 6 still in the text; haven's stale Q12 marker.
 - the words to a domain-modeling session, with lamb Q4 and Q13 (Q18).
 
 Existing items carry the rest: lamb, anfs-t1eky, anfs-6g8un, silo, sprinkle's step 3, diner, bosun.
+
+**Needs the person:** the words round beside this item (its questions file's Q1-Q11, asked
+2026-12-28: own, wrap, plug, plug by protocol, bridge, contract and adapter for consumers, the
+scoped backends, and lamb Q4 and Q13's native items and task backend), to domain-modeling. Its
+numbers are the file's; the prose's Q1-Q19 below are answered.
 
 Asked (answered below):
 
