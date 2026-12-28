@@ -3,19 +3,16 @@ type: item
 id: anfs-s6ld2
 title: "Bash 3.2 on macOS: the floor's re-exec keeps PATH, so hooks and children run /bin/bash"
 kind: plan
-state: draft
+state: done
 unit: cross-platform
 after: [anfs-384f5]
-needs: person
 alias: [shebang]
 created: 2026-12-28
+closed: 2026-12-28
 generated: {by: claude-code, at: "2026-12-28T06:40:05+08:00"}
 ---
 
 # Bash 3.2 on macOS: the floor's re-exec keeps PATH, so hooks and children run /bin/bash
-
-**Needs the person:** answer Q1 to Q8 (beside this item); Q1 settles it, the rest are the
-rules and the clean-up that follow from it.
 
 The person (2026-12-28): agents keep rewriting scripts for macOS's `/bin/bash` 3.2 although
 Homebrew's bash is installed; settle it once. Investigated read-only on the person's Mac (macOS
@@ -166,6 +163,8 @@ Asked (answered below): beside this item (`dsm question list anfs-s6ld2`).
 3.2-shaped code is converted in one sweep, with the rest of this item, after planet (anfs-384f5)
 has moved the spaces and the session has restarted.
 
+Q6's `$ZDOTDIR/.zshenv` is its own item, butter (anfs-3x0ts), which waits on the person's go.
+
 - Q1: option 1, `bash.sh` exports the floor bash's directory (Homebrew's `opt/bash/bin`) first on
   PATH. Rec: yes.
 - Q2: option 2's rule; agm's Claude Code hook sources `bash.sh`. Rec: yes.
@@ -184,5 +183,7 @@ has moved the spaces and the session has restarted.
 
 ### 2026-12-28
 
+- state: draft → done (claude-code)
+- Built and merged (2026-12-28): kernel fbda0efe 28453f4e 80b5fa20 328396b9 3472a280, extensions d794ed3 c1a8f9b dba6df9 2aeafdc; ff-merged, not pushed. 48 /bin/bash shebangs and about 1,050 empty-array guards gone from 209 files; rpi-imager and ruby's postinstall on the floor. Left 3.2-safe on purpose: lib/anfs/bootstrap.list's set, the tools' preambles before bash.sh, .bashrc's environment half, claude-import's scripts sent over ssh, a macOS guest's image steps. Q6 filed as butter (anfs-3x0ts).
 - Order (the person, 2026-12-28, later): built now, after planet landed and before fleet's prep items; replaces the earlier 'just before fleet' note.
 - Order (the person, 2026-12-28): after planet and the remaining fleet prep items, just before the fleet epic's first build item; placed when the fleet epic is laid out.
