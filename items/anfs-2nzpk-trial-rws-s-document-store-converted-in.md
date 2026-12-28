@@ -6,7 +6,6 @@ kind: task
 state: draft
 unit: dsm
 after: [anfs-tm7x2]
-needs: person
 alias: [kelp]
 created: 2026-12-28
 generated: {by: claude-code, at: "2026-12-28T11:25:50+08:00"}
