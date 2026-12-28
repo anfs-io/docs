@@ -213,6 +213,18 @@ adapter's path is silver's amended Q8 (`~/.local/lib/anfs/tools/wim/<contract>/<
 - plan, ui: the lifts on the contract (Q11); idea, wim: Linear (Q6); idea, wim: a terminal ui (Q12).
 - the domain-modeling session for Quire and backend (Q4, Q13).
 
+Filed (2026-12-28), each `after:` in Q8's order: [river (anfs-wlhl8)](anfs-wlhl8-wim-s-task-contract-capabilities.md)
+the contract and Quire's native items; [optic (anfs-akuyt)](anfs-akuyt-dsm-s-readers-as-consumers-of-wim-s.md) dsm's
+readers; venture's (anfs-pfjaa) items round after both (a `**Blocked by:**` line there);
+[spectrum (anfs-tm7x2)](anfs-tm7x2-backlog-md-task-backend-its-cli-pinned.md) Backlog.md and `wim export|import`
+(after optic and weasel, anfs-3bcqh); [kelp (anfs-2nzpk)](anfs-2nzpk-trial-rws-s-document-store-converted-in.md) the
+RWS trial; [elk (anfs-m8uj0)](anfs-m8uj0-ui-lifts-from-backlog-md-on-wim-s.md) the ui lifts;
+[jasmine (anfs-z5jx6)](anfs-z5jx6-linear-task-backend-remote-its-token-in.md) Linear; [moon (anfs-1edxb)](anfs-1edxb-jira-asana-and-other-large-installed.md)
+Jira, Asana and the others, after Linear; [emblem (anfs-hobec)](anfs-hobec-wim-s-own-terminal-ui-over-the-contract.md)
+the terminal ui (Q12 c), after the trial. The naming session is silver's (anfs-t11yo). Gulf
+(anfs-941c) and sprout (anfs-9lut) dropped as absorbed (Q10); Backlog.md added to almond's
+(anfs-pu32) follow list.
+
 **Follow** (for anfs-pu32, proposed): follow Backlog.md as backend 2's upstream: its CLI's JSON
 schema and data version on each release, its terminal ui.
 
@@ -222,6 +234,7 @@ schema and data version on each release, its terminal ui.
 
 ### 2026-12-28
 
+- Follow-ups filed (y all, Q12 c), after: in Q8's order: river (anfs-wlhl8, the contract and Quire's native items), optic (anfs-akuyt, dsm's readers), spectrum (anfs-tm7x2, Backlog.md and wim export|import, after optic and weasel), kelp (anfs-2nzpk, the RWS trial), elk (anfs-m8uj0, the ui lifts), jasmine (anfs-z5jx6, Linear), moon (anfs-1edxb, Jira, Asana and others, after Linear), emblem (anfs-hobec, the terminal ui per Q12 c, after the trial); venture's (anfs-pfjaa) items round waits for river and optic (a Blocked by line there); gulf (anfs-941c) and sprout (anfs-9lut) dropped as absorbed (Q10); Backlog.md added to almond's (anfs-pu32) follow list. The naming session stays silver's (anfs-t11yo).
 - The person (2026-12-28): Jira joins the task backends, with Asana and the other ticket systems with a large installed base, for adoption into existing installations (later, after Linear). And the diagram's dsm, drawn as talking to every document type and to wim, is in question: dsm fronts the store for agents and the ui, but items have their own tool (wim), and other document families may too (rsm for reports; ADRs, guides, glossaries, research?). That question is its own item.
 - Re-scoped by the person to pluggable task backends: rewritten as a plan (wim's contract, Quire (placeholder) native, Backlog.md, a Linear sketch, wim export|import, the RWS trial, a terminal-ui question); the eval's Q1-Q11 withdrawn unanswered, replaced by Q1-Q13; research part 9 added (the seam's survey, the mappings), its revision row corrected (wim update --if exists); unit ui to dsm
 - Evaluated Backlog.md 2.1.1 (clone 4c98c50, GitHub API, the live board's HTML; nothing installed or run): none of the four ideas works with the store as it is; UX lifts L1-L10 proposed; Q1-11 for the person
