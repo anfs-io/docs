@@ -268,6 +268,10 @@ account design is wrong.
 
 ## Log
 
+### 2026-12-28
+
+- The person's plan (2026-12-28): the second Mac is imploded and installed by hand as LGAT's machine (the organisation LGAT owns it); this Mac is Roteoh's, running the organisations anfs, cnfs and roteoh (where anfs and cnfs are built). Roteoh, the consultant, has LGAT as its customer: a bus link or account between the two machines, LGAT seeing only LGAT's organisation on Roteoh's machine, not Roteoh's other customers. No remote configuration between them (no Ansible on the Macs). Fleet comes later, when RWS's clusters in Singapore and Rochester are fleeted together.
+
 ### 2026-12-16
 
 - (claude-code) Designed: research in the attachment (Tailscale kb 1225, 1278, 1509, 1084, 1068,
