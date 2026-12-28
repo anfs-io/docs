@@ -128,7 +128,10 @@ rounds:
       - id: Q17
         prompt: 'Q17. The rename: one pass, no shims, from this inventory''s map, in one job with weasel (whose `ANFS_LIB_HOME`, `ANFS_LIB_TOOLS_HOME` and `ANFS_<TOOL>_LIB_HOME` come from this rule); `anfs migrate` rewrites the person''s `*.local.env` and reports, never edits, old names in the shell, tmux and the person''s own sources. Rec: yes.'
         type: bool
-        state: open
+        state: answered
+        answered_by: human:robertroach
+        answered_at: "2026-12-28T16:23:27+08:00"
+        value: true
       - id: Q18
         prompt: 'Q18. Core''s library selector (a choice): (a) `ANFS_LIB` kept, modelled on `RUBYLIB` (147 files); (b) `ANFS_LIB_DIR`, the suffix rule''s form. Rec: a.'
         type: select
