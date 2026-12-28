@@ -104,8 +104,9 @@ rounds:
         type: bool
         state: answered
         answered_by: human:robertroach
-        answered_at: "2026-12-28T11:48:45+08:00"
-        value: true
+        answered_at: "2026-12-28T16:32:25+08:00"
+        value: false
+        note: 'reviewed again (2026-12-28): b, a command''s scope is declared on the command, by the shared --space or --organization option it declares; nothing in package.yml; anfs tool validate checks that a command resolving a space declares it. package.yml is for the package''s operations and configuration (what it is, needs, installs and provides, its settings'' defaults), never runtime behaviour such as a command''s scope'
       - id: Q14
         prompt: 'Q14. A domain-modeling session with the person on the words: space-aware (a tool or command taking the active space by this rule) and the word for one rightly not; and the word for anfs/technical, which the code calls a space path, dsm''s and wim''s help an id, while the glossary''s space id is the ten-character one. Rec: yes.'
         type: bool
