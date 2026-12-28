@@ -90,7 +90,10 @@ rounds:
       - id: Q12
         prompt: 'Q12. ⌘K becomes the ui''s "Search or jump to" dialog everywhere, with wim''s commands as its first group when a row is selected; `/` stays the page''s filter. Rec: yes.'
         type: bool
-        state: open
+        state: answered
+        answered_by: human:robertroach
+        answered_at: "2026-12-28T17:56:08+08:00"
+        value: true
       - id: Q13
         prompt: 'Q13. Lamb''s L6 (keys) leaves this plan: our `?` list, j/k, S, P, ⌘K and ⌘. already go further than Backlog.md''s web ui. Rec: yes.'
         type: bool
