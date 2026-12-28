@@ -47,7 +47,10 @@ rounds:
       - id: Q6
         prompt: 'Q6. `_HOME` only for the paths register (a base, a root, one tool''s directory as `ANFS_<TOOL>_<BASE>_HOME`), `_DIR` for any other directory, and a register row for each anfs directory it lacks (the ISO cache). Rec: yes.'
         type: bool
-        state: open
+        state: answered
+        answered_by: human:robertroach
+        answered_at: "2026-12-28T16:23:18+08:00"
+        value: true
       - id: Q7
         prompt: 'Q7. A global option''s environment form is `ANFS_<OPTION>` (`--json` `ANFS_JSON`, `-q`, `-v`, `-d`, `--trace`, `--time`, `--space`); `-n` has none. Rec: yes.'
         type: bool
