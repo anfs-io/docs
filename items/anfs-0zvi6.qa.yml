@@ -19,7 +19,10 @@ rounds:
       - id: Q2
         prompt: 'Q2. The order: the command line (--space, or the command''s SPACE argument), then ANFS_SPACE, then the directory, then none; no configured default (a person who wants one exports ANFS_SPACE in their shell profile). With none, the command says what it needs. Rec: yes.'
         type: bool
-        state: open
+        state: answered
+        answered_by: human:robertroach
+        answered_at: "2026-12-28T11:48:38+08:00"
+        value: true
       - id: Q3
         prompt: 'Q3. The environment wins over the directory (an agent pinned to its space stays there whatever directory it reads), and when the two differ the command says so in one stderr line. No: the directory wins, the environment applies only outside every space. Rec: yes.'
         type: bool
