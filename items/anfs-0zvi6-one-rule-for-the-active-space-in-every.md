@@ -152,3 +152,9 @@ domain-modeling session, settled there.
     (organisation- or machine-scoped); and the word for `anfs/technical`, which the code calls a
     space's path (`wsm path`, events' `spacepath`), dsm's and wim's help an "id" (`--space id`),
     while the developers' glossary's space id is the ten-character one. Rec: yes.
+
+## Log
+
+### 2026-12-28
+
+- The answers of 2026-12-28 to Q2, Q3, Q7, Q11 and Q12 settle the rule, not the name: where they say ANFS_SPACE, read 'the space variable', whose name and shape the environment-variable audit settles with Q4-Q6 (the person, correcting the coordinator).
