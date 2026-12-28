@@ -217,5 +217,6 @@ schema and data version on each release, its terminal ui.
 
 ### 2026-12-28
 
+- The person (2026-12-28): Jira joins the task backends, with Asana and the other ticket systems with a large installed base, for adoption into existing installations (later, after Linear). And the diagram's dsm, drawn as talking to every document type and to wim, is in question: dsm fronts the store for agents and the ui, but items have their own tool (wim), and other document families may too (rsm for reports; ADRs, guides, glossaries, research?). That question is its own item.
 - Re-scoped by the person to pluggable task backends: rewritten as a plan (wim's contract, Quire (placeholder) native, Backlog.md, a Linear sketch, wim export|import, the RWS trial, a terminal-ui question); the eval's Q1-Q11 withdrawn unanswered, replaced by Q1-Q13; research part 9 added (the seam's survey, the mappings), its revision row corrected (wim update --if exists); unit ui to dsm
 - Evaluated Backlog.md 2.1.1 (clone 4c98c50, GitHub API, the live board's HTML; nothing installed or run): none of the four ideas works with the store as it is; UX lifts L1-L10 proposed; Q1-11 for the person
