@@ -54,7 +54,10 @@ rounds:
       - id: Q7
         prompt: 'Q7. A global option''s environment form is `ANFS_<OPTION>` (`--json` `ANFS_JSON`, `-q`, `-v`, `-d`, `--trace`, `--time`, `--space`); `-n` has none. Rec: yes.'
         type: bool
-        state: open
+        state: answered
+        answered_by: human:robertroach
+        answered_at: "2026-12-28T16:23:19+08:00"
+        value: true
       - id: Q8
         prompt: 'Q8. The active space: one variable, `ANFS_SPACE`, the environment form of `--space`, a space path (`anfs`, `anfs/technical`) or a space id, never a bare name; no `ANFS_ORGANIZATION` (the first segment is the organisation). This answers pigeon''s Q4 (a) and Q5 (yes). Rec: yes.'
         type: bool
