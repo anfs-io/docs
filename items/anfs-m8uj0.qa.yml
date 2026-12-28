@@ -41,7 +41,10 @@ rounds:
       - id: Q5
         prompt: 'Q5. Selecting a card lights its path in the browser (a Stimulus controller over ancestor and descendant ids written into the cards) and keeps `?at=<id>` in the URL; no round trip. Rec: yes.'
         type: bool
-        state: open
+        state: answered
+        answered_by: human:robertroach
+        answered_at: "2026-12-28T17:53:22+08:00"
+        value: true
       - id: Q6
         prompt: 'Q6. Flow''s layout and the chart scales are ported from Backlog.md''s TypeScript to Ruby with its MIT notice, not written afresh. Rec: yes.'
         type: bool
