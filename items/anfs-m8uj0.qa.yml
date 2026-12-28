@@ -1,0 +1,67 @@
+# The questions of anfs-m8uj0 and their answers (FORMAT.md 2.10). Written by dsm ask and
+# dsm answer (the ui's answer panel is dsm answer): not by hand.
+type: qa
+item: anfs-m8uj0
+rounds:
+  - round: 1
+    asked_by:
+      harness: claude-code
+      session: bb8e0cfc-1831-4b46-bed3-4b5fc5cabbe4
+    asked_at: "2026-12-28T17:02:20+08:00"
+    questions:
+      - id: Q1
+        prompt: 'Q1. Flow''s home is a tab of Items (`/items/flow`, beside List, Board and Waiting on you), with a unit''s page linking to it filtered. Rec: yes.'
+        type: bool
+        state: open
+      - id: Q2
+        prompt: 'Q2. Flow''s extra data comes from the command: `wim graph show --json` gains `--all`, `ready_next` and `in_scope`; the page computes only the layout. Rec: yes.'
+        type: bool
+        state: open
+      - id: Q3
+        prompt: 'Q3. Flow''s recommended item is the head of `wim list --unblocked` (ready, not blocked, by priority, then unblocks, then oldest), shown with its reason in words. Rec: yes.'
+        type: bool
+        state: open
+      - id: Q4
+        prompt: 'Q4. Drafts show in Flow (112 of the 149 open items with an edge are drafts), with our dashed state icon and a Ready-only toggle. Rec: yes.'
+        type: bool
+        state: open
+      - id: Q5
+        prompt: 'Q5. Selecting a card lights its path in the browser (a Stimulus controller over ancestor and descendant ids written into the cards) and keeps `?at=<id>` in the URL; no round trip. Rec: yes.'
+        type: bool
+        state: open
+      - id: Q6
+        prompt: 'Q6. Flow''s layout and the chart scales are ported from Backlog.md''s TypeScript to Ruby with its MIT notice, not written afresh. Rec: yes.'
+        type: bool
+        state: open
+      - id: Q7
+        prompt: 'Q7. The peek is a native `<dialog>` holding a Turbo frame of the item page''s body, opened by `?item=<id>`; not ruby_ui''s Sheet. Rec: yes.'
+        type: bool
+        state: open
+      - id: Q8
+        prompt: 'Q8. Stats sits on a new `wim stats --json`, its times from git and the `.qa.yml` answers, its window counting shared with `rsm activity show`, so a report''s numbers are the page''s. Rec: yes.'
+        type: bool
+        state: open
+      - id: Q9
+        prompt: 'Q9. The ui-kit takes Backlog.md''s token roles (paper under the panels, three inks, a soft line, `you`, the caption, the radii, motion), mapped onto our shadcn names; the hue (their teal and blue-grey against our neutral) is decided later from variants side by side. Rec: yes.'
+        type: bool
+        state: open
+      - id: Q10
+        prompt: 'Q10. Fonts: Geist and Geist Mono, self-hosted in the ui-kit with their OFL licence, and mono for every id, count and date; not system-ui. Rec: yes.'
+        type: bool
+        state: open
+      - id: Q11
+        prompt: 'Q11. Charts are Phlex SVG components in the ui-kit, rendered on the server with a table view each; not ruby_ui''s Chart (Chart.js); no donut or gauge charts. Rec: yes.'
+        type: bool
+        state: open
+      - id: Q12
+        prompt: 'Q12. ⌘K becomes the ui''s "Search or jump to" dialog everywhere, with wim''s commands as its first group when a row is selected; `/` stays the page''s filter. Rec: yes.'
+        type: bool
+        state: open
+      - id: Q13
+        prompt: 'Q13. Lamb''s L6 (keys) leaves this plan: our `?` list, j/k, S, P, ⌘K and ⌘. already go further than Backlog.md''s web ui. Rec: yes.'
+        type: bool
+        state: open
+      - id: Q14
+        prompt: 'Q14. The board''s drag (state by `wim update` over RPC) and lanes by unit come after Flow, the peek and Stats (step 5), not first. Rec: yes.'
+        type: bool
+        state: open
