@@ -49,6 +49,10 @@ taken.
 
 ## Log
 
+### 2026-12-28
+
+- Alias tailor renamed myrtle (pasture Q13's note, filed as walnut, anfs-wzp7s: an alias is never reused): tailor had been given again to anfs-f0rz0, which keeps it, this item being closed and named nowhere by it.
+
 ### 2026-12-27
 
 - state: draft → dropped (claude-code)
