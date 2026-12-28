@@ -103,6 +103,7 @@ To write after tsm/01. Likely:
 - [anfs-s8jzv](../items/anfs-s8jzv-rename-anfs-bus-layers-and-the-bus-s.md) task, draft: Rename ANFS_BUS_LAYERS and the bus's other "layer" words in code and the event spec to organisation
 - [anfs-ytxbm](../items/anfs-ytxbm-a-hub-at-default-limits-takes-one-device.md) bug, draft: A hub at default limits takes one device: each staging stream reserves 1 GiB of JetStream's 2 GiB
 - [anfs-nxnc8](../items/anfs-nxnc8-agents-and-ssh-across-a-fleet-no-hang.md) plan, draft: Agents and SSH across a fleet: no hang, ask the other host, narrow keys, every remote call seen
+- [anfs-74cd8](../items/anfs-74cd8-a-bus-link-across-two-fleets-lgat-s-mac.md) plan, draft: A bus link across two fleets: LGAT's Mac a leaf of Roteoh's hub, scoped to the organisation lgat
 - [anfs-twrei](../items/anfs-twrei-evaluate-how-fleet-runs-work-on-remote.md) plan, draft: Evaluate: how fleet runs work on remote nodes: Ansible, a thin ssh exec of our own, or a split
 - [anfs-koe9](../items/anfs-koe9-herdr-laptop.md) plan, done: herdr on the laptop, with the three harnesses
 - [anfs-9i7j](../items/anfs-9i7j-chorus-notify-other-hosts-approval.md) idea, done: chorus-notify: other hosts' approval.requested and run.resolved, without doubling
