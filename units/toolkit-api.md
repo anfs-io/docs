@@ -175,6 +175,7 @@ Plans: `../items/anfs-tz42-rpc.md`, `02-socket`; then anfs-ui's client (plan 04,
 - [anfs-ts6zw](../items/anfs-ts6zw-rebuild-the-sdk-once-the-rest-grammar.md) task, draft: Rebuild the SDK once the REST grammar and validate step 1 have landed
 - [anfs-j46zc](../items/anfs-j46zc-anfs-model-s-gaps-from-anfs-console.md) task, draft: anfs-model's gaps from anfs-console: question and document shows, space create's commit
 - [anfs-1tf4r](../items/anfs-1tf4r-one-declaration-for-every-adapter-meta.md) plan, draft: One declaration for every adapter: meta.<tool>.<contract> with name, wraps, speaks, priority
+- [anfs-2ie2u](../items/anfs-2ie2u-anfs-model-associations-from-quire-s.md) plan, draft: anfs-model associations from Quire's schema, across stores; then an ORM-over-git gem
 - [anfs-l9ep](../items/anfs-l9ep-ui-in-core.md) plan, done: ui-in-core — log
 - [anfs-tz42](../items/anfs-tz42-rpc.md) plan, done: `anfs rpc`: the toolkit's API as a filter
 - [anfs-smnb](../items/anfs-smnb-socket.md) plan, done: The socket: `anfs rpc` reachable from containers, and pcm's grant
