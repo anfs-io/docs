@@ -18,6 +18,7 @@ Its open items came here from the units they were filed under before dsm had its
 - [anfs-wfuad](../items/anfs-wfuad-supersedes-items-and-docs-say-what-they.md) plan, ready: supersedes: items and docs say what they replace, lint holds both ends, the ui links them
 - [anfs-1vgw0](../items/anfs-1vgw0-the-feature-catalog-parsed-once-by-wim.md) task, ready: The feature catalog parsed once, by wim; the store engine's copy goes (sagebrush's first)
 - [anfs-89xei](../items/anfs-89xei-the-document-layers-debts-refactored.md) plan, ready: The document layers' debts optic left, refactored, the timings taken again (sagebrush's third)
+- [anfs-akuyt](../items/anfs-akuyt-dsm-s-readers-as-consumers-of-wim-s.md) plan, ready: dsm's readers as consumers of wim's contract: index, Q&A, refs, attachments, validate
 - [anfs-l2a6f](../items/anfs-l2a6f-the-units-decisions-and-the-glossary-s.md) task, ready: The units' decisions and the glossary's items read through wim, by dsm's declared route
 - [anfs-o3ny7](../items/anfs-o3ny7-the-store-engine-s-write-boundary-wim.md) task, ready: The store engine's write boundary: wim hands it values, not text (write.sh's writer goes)
 - [anfs-s38n0](../items/anfs-s38n0-quire-and-what-it-means-for-dsm-and-wim.md) plan, ready: Quire: anfs's document types, their package and overrides, and the document layers
@@ -45,7 +46,6 @@ Its open items came here from the units they were filed under before dsm had its
 - [anfs-rp3dk](../items/anfs-rp3dk-wim-extract-the-work-half-of-dsm-items.md) plan, draft: wim: extract the work half of dsm (items, units, the graph) into its own tool, nothing else changed
 - [anfs-31njv](../items/anfs-31njv-the-q-a-on-items-one-question-noun-every.md) plan, draft: The Q&A on items: one question noun, every ask a question, in the ui and onboarding
 - [anfs-e1zqi](../items/anfs-e1zqi-wim-epics-the-record-epic-on-items-sub.md) plan, draft: wim epics: the record, epic: on items, sub-epics, their order, derived progress, the commands
-- [anfs-akuyt](../items/anfs-akuyt-dsm-s-readers-as-consumers-of-wim-s.md) plan, draft: dsm's readers as consumers of wim's contract: index, Q&A, refs, attachments, validate
 - [anfs-d9ylx](../items/anfs-d9ylx-document-families-which-earn-a-tool-of.md) plan, draft: Document families: which earn a tool of their own, as items have wim; the rest stay types under dsm
 - [anfs-fpf99](../items/anfs-fpf99-dsm-s-blocked-lint-reads-words-in-a.md) bug, draft: dsm's blocked lint reads words in a linked item's slug as ids
 - [anfs-939eo](../items/anfs-939eo-chorus-index-awk-over-every-path-hits.md) bug, done: dsm index: awk over every path hits ARG_MAX past ~8k files (links, tasks, needs lost)

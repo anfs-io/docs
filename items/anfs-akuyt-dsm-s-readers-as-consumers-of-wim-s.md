@@ -3,7 +3,7 @@ type: item
 id: anfs-akuyt
 title: "dsm's readers as consumers of wim's contract: index, Q&A, refs, attachments, validate"
 kind: plan
-state: draft
+state: ready
 unit: dsm
 after: [anfs-o3ny7]
 alias: [optic]
@@ -89,6 +89,7 @@ Size (*unsure*, lamb): medium.
 
 ### 2026-12-28
 
+- state: draft → ready (claude-code): padlock (anfs-60e8g) Q1 b decided and written in; after zinc in the Quire chain
 - padlock (anfs-60e8g) applied: Q1 b, dsm reaches a kind's tool by its declaration, as core's git hook runner does, written into the spec; the id grammar's one definition and dsm's copies of it (Q3, pendant dropped); after zinc, the concrete item, not pasture (Q18); the standard paragraph (Q12, Q16, Q17).
 - Pointed at pasture's follow-ups (2026-12-28): after hearth (anfs-vpwr0), the quire package, whose data gives the meaning wim answers with; zinc (anfs-o3ny7), the store engine's write boundary, named as its write-side counterpart, not a blocker.
 - Retargeted (2026-12-28) to pasture (anfs-s38n0): after: anfs-wlhl8 (dropped) to anfs-s38n0; the spec and plan rewritten to the layers (dsm's commands a client of wim; the store engine keeps bytes, not meaning), the overlay and other backends gone, the readers cited from pasture's section 3. Title kept (wim update sets no title): its word contract is river's.
