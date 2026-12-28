@@ -6,6 +6,7 @@ kind: task
 state: draft
 unit: config
 alias: [weasel]
+needs: person
 created: 2026-12-28
 generated: {by: claude-code, at: "2026-12-28T11:06:28+08:00"}
 ---
@@ -32,3 +33,18 @@ by the person (2026-12-28): what anfs puts in `~/.local/lib` is scoped under anf
   `concepts/files-and-settings.md` too.
 
 No shims: nothing is in production.
+
+## The adapters' path
+
+**Needs the person:** where the adapters go. The spec puts an adapter at
+`~/.local/lib/anfs/tools/<tool>/<contract>/<package>`, inside the tool's library; but that library
+is one directory link into the tool's package (core AGENTS.md: "`~/.local/lib/anfs/tools/<tool>/`
+is always one directory link"), so a link made inside it is written into the tool's source
+checkout, beside its code. And no tool names a `<contract>` today: the adapters are
+`<tool>.d/<package>` (agm.d/claude, vsm.d/1password, ppm.d/ruby, anfs.d/nats, dvm.d/tsm, wsm.d,
+pmm.d). Rec: a root of their own beside `lib.tools`, `lib.adapters`:
+`~/.local/lib/anfs/adapters/<tool>/<package>` (`ANFS_LIB_ADAPTERS_HOME`), a real directory per tool
+of one link per package, as `<tool>.d` is now; `<tool>.d` goes, `anfs_lib_ext` reads it. The job
+`renames` moved the tools' own libraries (the rest of the spec) and left the adapters and core's
+git hook runner (`anfs-git-hooks`, named by every repo's `core.hooksPath`) in `~/.local/lib`
+(paths.sh's `_ANFS_LIB_LOCAL`) until this is answered.
