@@ -76,7 +76,10 @@ rounds:
       - id: Q10
         prompt: 'Q10. Fonts: Geist and Geist Mono, self-hosted in the ui-kit with their OFL licence, and mono for every id, count and date; not system-ui. Rec: yes.'
         type: bool
-        state: open
+        state: answered
+        answered_by: human:robertroach
+        answered_at: "2026-12-28T17:56:06+08:00"
+        value: true
       - id: Q11
         prompt: 'Q11. Charts are Phlex SVG components in the ui-kit, rendered on the server with a table view each; not ruby_ui''s Chart (Chart.js); no donut or gauge charts. Rec: yes.'
         type: bool
