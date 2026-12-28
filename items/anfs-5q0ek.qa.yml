@@ -107,7 +107,10 @@ rounds:
       - id: Q14
         prompt: 'Q14. The runtime and the SDK read the same names from the same declarations: anfsd''s `ANFSD_*` become `ANFS_ANFSD_*`, the seven `ANFS_NATS_*` the runtime reads go into `nats.env`, the SDK''s `ANFS_BIN` becomes `ANFS_BIN_DIR`. Rec: yes.'
         type: bool
-        state: open
+        state: answered
+        answered_by: human:robertroach
+        answered_at: "2026-12-28T16:23:24+08:00"
+        value: true
       - id: Q15
         prompt: 'Q15. The environment is the top layer of every setting (venture Q38''s levels below it), and `anfs config list --all` lists every public variable: NAME, CLASS, VALUE, FROM, DEFAULT; `anfs path list` shows each row''s variable. Rec: yes.'
         type: bool
