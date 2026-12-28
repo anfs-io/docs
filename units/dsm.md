@@ -39,6 +39,7 @@ Its open items came here from the units they were filed under before dsm had its
 - [anfs-rp3dk](../items/anfs-rp3dk-wim-extract-the-work-half-of-dsm-items.md) plan, draft: wim: extract the work half of dsm (items, units, the graph) into its own tool, nothing else changed
 - [anfs-31njv](../items/anfs-31njv-the-q-a-on-items-one-question-noun-every.md) plan, draft: The Q&A on items: one question noun, every ask a question, in the ui and onboarding
 - [anfs-e1zqi](../items/anfs-e1zqi-wim-epics-the-record-epic-on-items-sub.md) plan, draft: wim epics: the record, epic: on items, sub-epics, their order, derived progress, the commands
+- [anfs-1edxb](../items/anfs-1edxb-jira-asana-and-other-large-installed.md) idea, draft: Jira, Asana and other large-installed-base ticket systems as task backends, after Linear
 - [anfs-2nzpk](../items/anfs-2nzpk-trial-rws-s-document-store-converted-in.md) task, draft: Trial: RWS's document store converted, in Backlog.md's app, then through anfs
 - [anfs-akuyt](../items/anfs-akuyt-dsm-s-readers-as-consumers-of-wim-s.md) plan, draft: dsm's readers as consumers of wim's contract: index, Q&A, refs, attachments, validate
 - [anfs-gbdqc](../items/anfs-gbdqc-evaluate-backlog-md-2-1-vs-the-document.md) plan, draft: Pluggable task backends: wim's contract; Quire (native) first, then Backlog.md, then Linear
