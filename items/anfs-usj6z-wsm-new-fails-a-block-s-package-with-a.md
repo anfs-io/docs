@@ -31,6 +31,10 @@ the cascade, else out.
 
 ## Log
 
+### 2026-12-28
+
+- Alias funnel renamed cobra (pasture Q13's note, filed as walnut, anfs-wzp7s: an alias is never reused): funnel had been given again to anfs-31njv, which keeps it, this item being closed and named nowhere by it.
+
 ### 2026-12-27
 
 - state: ready → done (claude-code): fixed in kernel c4c809d2
