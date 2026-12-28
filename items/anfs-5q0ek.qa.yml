@@ -100,7 +100,10 @@ rounds:
       - id: Q13
         prompt: 'Q13. Other programs'' variables (`CLAUDE_*`, `XDG_*`, `HOMEBREW_*`, `LISTEN_*`, a container''s own) are left alone; anfs sets one only to configure that program. Rec: yes.'
         type: bool
-        state: open
+        state: answered
+        answered_by: human:robertroach
+        answered_at: "2026-12-28T16:23:23+08:00"
+        value: true
       - id: Q14
         prompt: 'Q14. The runtime and the SDK read the same names from the same declarations: anfsd''s `ANFSD_*` become `ANFS_ANFSD_*`, the seven `ANFS_NATS_*` the runtime reads go into `nats.env`, the SDK''s `ANFS_BIN` becomes `ANFS_BIN_DIR`. Rec: yes.'
         type: bool
