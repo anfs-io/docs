@@ -37,7 +37,10 @@ rounds:
           - a
           - b
           - c
-        state: open
+        state: discuss
+        answered_by: human:robertroach
+        answered_at: "2026-12-28T11:48:46+08:00"
+        note: held by the person (2026-12-28) for the environment-variable audit, which settles the space variable's name and shape
       - id: Q5
         prompt: 'Q5. ANFS_SPACE holds a space path, never a bare name (a bare name is the flag''s, resolved from the directory once); a space id (the ten characters) is accepted and resolved to its path. Rec: yes.'
         type: bool
