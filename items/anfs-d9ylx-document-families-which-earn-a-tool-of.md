@@ -67,6 +67,63 @@ bridge, not an adapter.
 **Where it sits** (to replace lamb's, Q12): dsm is two things, the one interface over every family
 and the store layer under them; each family with behaviour has its tool between the two.
 
+**Layered view, v1** (the person's shape, 2026-12-28, for review; dsm left out on purpose, placed
+next). Three layers, each calling only the one below; a tool's backends are ours (Quire
+<family>, placeholders) and an outside offering where one exists.
+
+```mermaid
+flowchart TB
+  classDef ours fill:#dfe9f7,stroke:#3b6db3,color:#111
+  classDef other fill:#f2f2f2,stroke:#888,color:#111,stroke-dasharray:4 3
+  subgraph L1["Clients"]
+    direction LR
+    c1["agm, anfsd"]
+    c2["agents, the person: the CLI"]
+    c3["anfs ui"]
+  end
+  subgraph L2["Family tools"]
+    direction LR
+    wim["wim: work"]
+    dec["decisions"]
+    term["terminology"]
+    reg["register"]
+    rsm["rsm: reports"]
+    vrm["vrm: releases"]
+    cxm["cxm: context"]
+  end
+  subgraph L3["Backends: ours, and an outside offering where one exists"]
+    direction LR
+    qw["Quire WIM"]
+    ow["Backlog.md, Linear,<br/>Jira, Asana"]
+    qd["Quire Decisions"]
+    od["log4brains, adr-tools"]
+    qt["Quire Terms"]
+    qr["Quire Register"]
+    qrs["Quire Reports"]
+    qv["Quire Releases"]
+    ov["the forge's releases:<br/>GitHub, GitLab"]
+    qc["Quire Context"]
+  end
+  L1 --> L2
+  wim --> qw
+  wim --> ow
+  dec --> qd
+  dec --> od
+  term --> qt
+  reg --> qr
+  rsm --> qrs
+  vrm --> qv
+  vrm --> ov
+  cxm --> qc
+  class qw,qd,qt,qr,qrs,qv,qc ours
+  class ow,od,ov other
+```
+
+The outside offerings are the ones known today (decisions' from a first look, not evaluated);
+terminology, the register, reports and context have none named yet.
+
+The eval's first diagram, kept for comparison:
+
 ```mermaid
 flowchart TB
   classDef own fill:#dfe9f7,stroke:#3b6db3,color:#111
