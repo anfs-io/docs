@@ -1,0 +1,99 @@
+# The questions of anfs-5q0ek and their answers (FORMAT.md 2.10). Written by dsm ask and
+# dsm answer (the ui's answer panel is dsm answer): not by hand.
+type: qa
+item: anfs-5q0ek
+rounds:
+  - round: 1
+    asked_by:
+      harness: claude-code
+      session: bb8e0cfc-1831-4b46-bed3-4b5fc5cabbe4
+    asked_at: "2026-12-28T12:02:40+08:00"
+    questions:
+      - id: Q1
+        prompt: 'Q1. Three public classes (setting, path, context value), everything else internal. Rec: yes.'
+        type: bool
+        state: open
+      - id: Q2
+        prompt: 'Q2. `ANFS_` on every public name, a tool''s settings included (`PCM_HEALTH_TIMEOUT` to `ANFS_PCM_HEALTH_TIMEOUT`); no internal name starts `ANFS_`. Rec: yes.'
+        type: bool
+        state: open
+      - id: Q3
+        prompt: 'Q3. The tool part (a choice): (a) the tool''s settings name (`tools/<tool>`), upper-cased, a leading `anfs-` dropped (`ANFS_CIM_`, `ANFS_UI_`, `ANFS_NATS_`, `ANFS_ANFSD_`); (b) the package''s name (`CLOUD_INFRASTRUCTURE_MANAGER`). Rec: a.'
+        type: select
+        options:
+          - a
+          - b
+        state: open
+      - id: Q4
+        prompt: 'Q4. `ANFS_<NAME>` is core''s alone: a tool''s name is reserved against core''s first words and the bases, and an extension or a resource never uses core''s form for its own (`ANFS_SHELL`, `ANFS_GRAFANA_RUN`, `ANFS_IMAGE_*` move to their owners''). Rec: yes.'
+        type: bool
+        state: open
+      - id: Q5
+        prompt: 'Q5. The middle (a choice): (a) free words ending in a type word from a short list (`_HOME` `_DIR` `_FILE` `_URL` `_CMD` `_PATH` as a search list, `_HOST` `_PORT` `_TIMEOUT` `_MAX` `_KEEP`), existing middles kept; (b) strict `<NOUN>_<FIELD>`, the noun a command noun of the tool''s, every middle renamed. Rec: a.'
+        type: select
+        options:
+          - a
+          - b
+        state: open
+      - id: Q6
+        prompt: 'Q6. `_HOME` only for the paths register (a base, a root, one tool''s directory as `ANFS_<TOOL>_<BASE>_HOME`), `_DIR` for any other directory, and a register row for each anfs directory it lacks (the ISO cache). Rec: yes.'
+        type: bool
+        state: open
+      - id: Q7
+        prompt: 'Q7. A global option''s environment form is `ANFS_<OPTION>` (`--json` `ANFS_JSON`, `-q`, `-v`, `-d`, `--trace`, `--time`, `--space`); `-n` has none. Rec: yes.'
+        type: bool
+        state: open
+      - id: Q8
+        prompt: 'Q8. The active space: one variable, `ANFS_SPACE`, the environment form of `--space`, a space path (`anfs`, `anfs/technical`) or a space id, never a bare name; no `ANFS_ORGANIZATION` (the first segment is the organisation). This answers pigeon''s Q4 (a) and Q5 (yes). Rec: yes.'
+        type: bool
+        state: open
+      - id: Q9
+        prompt: 'Q9. One actor: `ANFS_ACTOR` (`<harness>[:<session>]`, the developers'' glossary''s actor) replaces `DSM_AGENT`, `AGM_AGENT` and `DSM_SESSION`, set once by the harness''s adapter. Rec: yes.'
+        type: bool
+        state: open
+      - id: Q10
+        prompt: 'Q10. A context value a tool sets for what it runs (a compose file, a hook, a provision step) is the tool''s (`ANFS_PCM_VOLUMES_DIR`, `ANFS_PCM_SERVICE`, `ANFS_PMM_IMAGE_USER`), set fresh for each child and never read from the tool''s own environment. Rec: yes.'
+        type: bool
+        state: open
+      - id: Q11
+        prompt: 'Q11. The internal form (a choice): (a) anything of ours not starting `ANFS_`: a tool''s `<TOOL>_` globals stay, core''s move to `_ANFS_`, `CLI_` and `GITSRC_` stay (about 150 renames); (b) every internal `_<OWNER>_<NAME>` (about 375). Either way an internal is assigned before it is read, except a declared test hook. Rec: a.'
+        type: select
+        options:
+          - a
+          - b
+        state: open
+      - id: Q12
+        prompt: 'Q12. Secrets kept apart: anfs''s own take the `ANFS_` prefix in the rename, but declaring, fetching and delivering them (`ANFS_SECRETS_CMD`, `TSM_SECRETS_CMD`) stay sardine''s. Rec: yes.'
+        type: bool
+        state: open
+      - id: Q13
+        prompt: 'Q13. Other programs'' variables (`CLAUDE_*`, `XDG_*`, `HOMEBREW_*`, `LISTEN_*`, a container''s own) are left alone; anfs sets one only to configure that program. Rec: yes.'
+        type: bool
+        state: open
+      - id: Q14
+        prompt: 'Q14. The runtime and the SDK read the same names from the same declarations: anfsd''s `ANFSD_*` become `ANFS_ANFSD_*`, the seven `ANFS_NATS_*` the runtime reads go into `nats.env`, the SDK''s `ANFS_BIN` becomes `ANFS_BIN_DIR`. Rec: yes.'
+        type: bool
+        state: open
+      - id: Q15
+        prompt: 'Q15. The environment is the top layer of every setting (venture Q38''s levels below it), and `anfs config list --all` lists every public variable: NAME, CLASS, VALUE, FROM, DEFAULT; `anfs path list` shows each row''s variable. Rec: yes.'
+        type: bool
+        state: open
+      - id: Q16
+        prompt: 'Q16. The check: a `# --- Context ---` heading in each `<tool>.env`, paths derived from the register; validate.sh''s runtime list and suffix exemptions go; `anfs tool validate` fails an undeclared `ANFS_` name, a name breaking the grammar or an internal read from the environment, and `anfs validate` warns on an old or undeclared name in the environment. Rec: yes.'
+        type: bool
+        state: open
+      - id: Q17
+        prompt: 'Q17. The rename: one pass, no shims, from this inventory''s map, in one job with weasel (whose `ANFS_LIB_HOME`, `ANFS_LIB_TOOLS_HOME` and `ANFS_<TOOL>_LIB_HOME` come from this rule); `anfs migrate` rewrites the person''s `*.local.env` and reports, never edits, old names in the shell, tmux and the person''s own sources. Rec: yes.'
+        type: bool
+        state: open
+      - id: Q18
+        prompt: 'Q18. Core''s library selector (a choice): (a) `ANFS_LIB` kept, modelled on `RUBYLIB` (147 files); (b) `ANFS_LIB_DIR`, the suffix rule''s form. Rec: a.'
+        type: select
+        options:
+          - a
+          - b
+        state: open
+      - id: Q19
+        prompt: 'Q19. A domain-modeling session on the words: "context value" (or another) and "internal variable" for the classes, beside **setting**; and whether "paths register" and "root" become developers'' terms. Rec: yes.'
+        type: bool
+        state: open
