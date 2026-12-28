@@ -3,9 +3,8 @@ type: item
 id: anfs-74cd8
 title: "A bus link across two fleets: LGAT's Mac a leaf of Roteoh's hub, scoped to the organisation lgat"
 kind: plan
-state: draft
+state: ready
 unit: remote-agents
-needs: person
 tags: [fleet]
 refs: [anfs-rrwzu, anfs-ceeb, anfs-tbur1, anfs-u8krt, anfs-c0gi, anfs-gu7u9, anfs-5g2cf]
 alias: [dresser]
@@ -351,7 +350,7 @@ between the two fleets).
 
 Each worded so yes takes the Rec.
 
-**Decided:** (the person, 2026-12-28) Q1 yes, Q3 yes, Q4 yes, Q5 yes. Q2 no, and instead (the person): a join shares **one space and its child spaces**, any space of the organisation, the root space only when the whole organisation is meant. The scope is rendered as the space ids of that subtree on every render, so a new child under it is shared at the next render and a sibling never is; never the machine scope; the subjects unchanged. The join's scope is a space, not an organisation (`space:`, the word to the session with Q17's). Q6-Q9 yes (acting on another host's events only when the space opts in and the hub stamped the writer's host; either end ends it alone, what crossed stays; one tailnet, `tag:lgat` granted the leaf port only, the default policy replaced first; the Personal plan while it is test data). Q10-Q13 yes (the person, 2026-12-29): the join's record in lgat-io/.anfs, Roteoh's push access accepted; each Mac held by the organisation it serves, reversing badger's rule for this Mac; lgat stays here as Roteoh's working copy, rws until its fleet; no new record, `federations:` at fleet. And (the person): the link ships as the CLI first; the person sets it up and tears it down from both Macs by the commands; the ui plugin is built only after that and a review of the use cases and the security, with a glossary section on sharing and a user guide.
+**Decided:** (the person, 2026-12-28) Q1 yes, Q3 yes, Q4 yes, Q5 yes. Q2 no, and instead (the person): a join shares **one space and its child spaces**, any space of the organisation, the root space only when the whole organisation is meant. The scope is rendered as the space ids of that subtree on every render, so a new child under it is shared at the next render and a sibling never is; never the machine scope; the subjects unchanged. The join's scope is a space, not an organisation (`space:`, the word to the session with Q17's). Q6-Q9 yes (acting on another host's events only when the space opts in and the hub stamped the writer's host; either end ends it alone, what crossed stays; one tailnet, `tag:lgat` granted the leaf port only, the default policy replaced first; the Personal plan while it is test data). Q10-Q13 yes (the person, 2026-12-29): the join's record in lgat-io/.anfs, Roteoh's push access accepted; each Mac held by the organisation it serves, reversing badger's rule for this Mac; lgat stays here as Roteoh's working copy, rws until its fleet; no new record, `federations:` at fleet. And (the person): the link ships as the CLI first; the person sets it up and tears it down from both Macs by the commands; the ui plugin is built only after that and a review of the use cases and the security, with a glossary section on sharing and a user guide. Q14-Q17 yes (the person, 2026-12-29): LGAT's Mac on released formulas only, the link waiting for that release; no TLS while on the tailnet, TLS when a link leaves it (reverses tango's Q6 Rec); the five items as the table says; the words (federation, customer, the join's `space:` scope, leave, the hub's account) to silver's session. All seventeen answered.
 
 1. **Direction**: the consultancy's host is the hub and each customer's a leaf of it (one join,
    one account per customer); the reverse when a customer runs its own hub. Rec: yes.
@@ -400,3 +399,9 @@ Each worded so yes takes the Rec.
     link between two fleets; ginger's word), customer (an organisation a consultancy works for;
     tenant stays a product's), a join's `organization:` scope, leave (the leaf's end of a join),
     and the leaf's account for a hub (`HUB_HUBNAME`). Rec: yes.
+
+## Log
+
+### 2026-12-29
+
+- state: draft → ready (claude-code)
