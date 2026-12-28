@@ -116,3 +116,9 @@ signing is gitlab.com only. The CI share figures are secondary (*unsure*).
 **Follow**: none new (cork's goreleaser line stands).
 
 **Sources**: in [the research](anfs-sbtb7-evaluate-vrm-against-github-gitlab-and.research.md), read 2026-12-28.
+
+## Log
+
+### 2026-12-28
+
+- Kept in view (the person, 2026-12-28): the horizontal spread across document families waits; work goes down one vertical first, the ticketing system with several task backends (lamb, anfs-gbdqc). Its questions wait.
