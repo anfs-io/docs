@@ -157,6 +157,7 @@ domain-modeling session, settled there.
 
 ### 2026-12-28
 
+- Built first (the person, 2026-12-28): pigeon, pug and weasel in one job once cowbell's step-9 helpers finish, before Quire's chain (hearth, anfs-vpwr0, waits on all three); the ui on anfs-model runs beside it.
 - Reviewed again from the start (the person, 2026-12-28): Q1-Q14 answered; Q4 a and Q5 as pug (anfs-5q0ek) Q8 settled them; Q13 b (a command's scope on the command, nothing in package.yml; the rule that package.yml is for operations and configuration in kernel's AGENTS.md, 51e58e13). Build: with pug's rename and weasel, after cowbell's steps 8 and 9.
 - The person (2026-12-28): when pigeon is taken up again, every question is reviewed again, answered ones included.
 - The answers of 2026-12-28 to Q2, Q3, Q7, Q11 and Q12 settle the rule, not the name: where they say ANFS_SPACE, read 'the space variable', whose name and shape the environment-variable audit settles with Q4-Q6 (the person, correcting the coordinator).
