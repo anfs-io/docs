@@ -1,0 +1,34 @@
+---
+type: item
+id: anfs-3bcqh
+title: "Tools' libraries under ~/.local/lib/anfs/tools/<tool>: ANFS_LIB_HOME, lib.tools, adapters' new path"
+kind: task
+state: draft
+unit: config
+alias: [weasel]
+created: 2026-12-28
+generated: {by: claude-code, at: "2026-12-28T11:06:28+08:00"}
+---
+
+# Tools' libraries under ~/.local/lib/anfs/tools/<tool>: ANFS_LIB_HOME, lib.tools, adapters' new path
+
+From [silver (anfs-t11yo)](anfs-t11yo-architecture-review-how-every-tool-fits.md) Q8 as amended
+by the person (2026-12-28): what anfs puts in `~/.local/lib` is scoped under anfs, as its data is.
+
+## Spec
+
+- `~/.local/lib/<tool>` (agm, dsm, pcm, pmm, vsm, wim, ...) moves to `~/.local/lib/anfs/tools/<tool>`;
+  `<tool>.d` goes.
+- A root of its own: `ANFS_LIB_HOME` (default `~/.local/lib/anfs`), and a `lib.tools` row in the
+  paths register (`distro/lib/anfs/paths`; `anfs path list`), so a machine may move it as any root.
+  Today `ANFS_LIB_ROOT="$HOME/.local/lib"` (paths.sh) and the register has no `lib` base.
+- An adapter's path: `~/.local/lib/anfs/tools/<tool>/<contract>/<package>`; `anfs_lib_ext` and
+  `anfs_lib_dir` find them there; every package's `home/.local/lib/...` links move with it.
+- `anfs migrate`: one step that relinks an installed machine (old links out, new in), shown with `-n`
+  and reversed by remove and implode.
+- The `layout` finding (`lib/anfs/migrate.sh`): nothing of anfs's left flat in `~/.local/lib`.
+- tests/calls.sh's `.local/lib/<name>` pattern, ownership's drop-in rule and kernel AGENTS.md
+  (XDG rule, Package Structure, "Not a violation") follow the new path; core's docs
+  `concepts/files-and-settings.md` too.
+
+No shims: nothing is in production.

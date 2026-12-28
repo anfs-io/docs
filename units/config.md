@@ -302,6 +302,7 @@ None left: the draft's seven were answered on 2026-10-21 (decisions 8–14).
 - [anfs-6622](../items/anfs-6622-pcm-local-env-bats-varlock-test-fails-on.md) bug, draft: pcm-local-env.bats varlock test fails on main: varlock now prints X='local'
 - [anfs-tb0df](../items/anfs-tb0df-deferred-from-the-addressing-review.md) idea, draft: Deferred: from the addressing review: trust, organisations off GitHub, cross-org delegation, knobs
 - [anfs-384f5](../items/anfs-384f5-the-host-s-data-by-noun-every-resource-a.md) plan, draft: The host's data by noun: every resource a person names a root of its own, tools/ for internals
+- [anfs-3bcqh](../items/anfs-3bcqh-tools-libraries-under-local-lib-anfs.md) task, draft: Tools' libraries under ~/.local/lib/anfs/tools/<tool>: ANFS_LIB_HOME, lib.tools, adapters' new path
 - [anfs-obvd](../items/anfs-obvd-tool-env.md) plan, done: Each tool's `<tool>.env`, one loader, `anfs.conf` gone
 - [anfs-9tgz](../items/anfs-9tgz-config-command.md) plan, done: `<tool> config`: one command group from `lib/anfs/config.sh`, in every tool with settings
 - [anfs-ca1h](../items/anfs-ca1h-work-switch.md) plan, done: `ANFS_WORK=<job>`: a job's code on live data
