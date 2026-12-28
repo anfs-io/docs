@@ -241,6 +241,8 @@ which is said plainly.
 
 **Decided:** (the person, 2026-12-28) Q4 yes (1b is 7hf2x and 54g1f only, now, beside the rename job; the move onto anfs-model an item of its own after piglet and flicker; 54g1f's path(record) over today's results until then); Q5 yes, as amended (the ui's suite in the dev image, the person's podman exception; a job's own ui on its own port, its state in the job's scratch, never on the live bus; no test gems on the host); Q14 yes (wim stats owns the counting, rsm reads `wim stats --json`); Q15 yes (a dsm read of an attachment's file, type by extension, size-capped, base64 in --json, bats first, then the route; its own fixture image).
 
+**Decided:** (the person, 2026-12-28) Q16-Q19 yes (each step its undo and a smoke on a scratch copy of the store before the next; the bench sets plus the live set on a pinned commit, the branch under ANFS_JOB, the ui's pages cold and warm, over 25% on a live read stops that merge for the person; the records reconciled before the build; the screenshots stay until 7hf2x has its own fixture and 2a is reviewed, the history rewrite waiting with them). Every question of padlock is answered.
+
 ## Verdict
 
 Start with changes. hearth (with 6 and 7), resin (11) and walnut (2, 8) can start now; optic waits
