@@ -615,6 +615,10 @@ Built (claude-code, 2026-12-27), not landed, on branches `grammar` (`~/.local/sh
 
 ## Log
 
+### 2026-12-28
+
+- step 5, wim's log: `wim log create <item> <text>` is the log's own noun, wim.log.create (was wim.item.log.create; typed as before), kernel a7cd378a; with parsley's fix (kernel a642996c) this line is the first written by wim log create on this item. Tests: wim's 68 and dsm's 99 bats ok; layering, ownership, calls ok; anfs tool validate wim as on main. Nothing called the old method; the SDK's schema and stubs come with anfs-ts6zw. Left of step 5: dsm question list|show (dsm.question.*; the dsm and wim ui plugins call dsm.record.question.list), then the testbed hand-back
+
 ### 2026-12-27
 
 - step 3 merged but the sandbox: kernel afd55f2e (`agm job create`, `new` its short form; `agm worktree create|list|remove [--job]` in place of `job add`; `agm coordinator claim|release|show` in place of session's, `session show` a session's alone; `agm route list|check` in place of `dispatch route list` and `dispatch -n`, check a read; the help topic `coordinators`, the group taking `help coordinator`), extensions 088b38f (bosun, claude's hook and brief, mx, herdr, bug-fix), anfs 5ae7076 (space.yml); no aliases, every caller updated. Held on the job cowbell-agm for the person's go: kernel aabf3fc2 and extensions 33dafcf, `agm sandbox show|remove [--job]` and its plumbing `agm sandbox __env|__roots` (Q31), since agm.sh's hook calls them and a shell that sourced the old agm.sh loses its sandbox until a new shell. Tests: agm's 13 bats files in full, rpc, bus, mx, bosun's coordinator.bats, ok; claude hook.bats 22 and rpc-declared.bats 13 fail on main too; bosun's Minitest not run (no test bundle); ownership, layering, calls ok; `anfs tool validate` agm ok. runtime's comments still name `agm dispatch route list` and `-n` (step 4)
