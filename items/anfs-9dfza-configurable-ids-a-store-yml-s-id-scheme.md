@@ -3,11 +3,12 @@ type: item
 id: anfs-9dfza
 title: "Configurable ids: a store.yml's id scheme, allocated by the store engine, its 13 copies gone"
 kind: plan
-state: ready
+state: dropped
 unit: dsm
 after: [anfs-o3ny7]
 alias: [pendant]
 created: 2026-12-28
+closed: 2026-12-28
 generated: {by: claude-code, at: "2026-12-28T18:20:40+08:00"}
 ---
 
@@ -33,3 +34,9 @@ Q13).
 - **Never reused**: Quire's one rule for an id, unique in its document store, stable, never reused.
 
 **Measured** (pasture Q27, its Plan step 5): on main first, then on its branch, on the same machine: `wim list`, `wim show`, `dsm show`, `dsm search` and `dsm validate` on this document store's items, agm's prompt hook, and the ui's item pages (the list and an item's page); the before and after in its log and its merge.
+
+## Log
+
+### 2026-12-28
+
+- state: ready → dropped (claude-code): the person, 2026-12-28 (padlock Q3): ids stay as they are, not configurable; the one definition of the id grammar stays with the store engine, taken by whichever item touches it (optic or sagebrush)
