@@ -55,4 +55,5 @@ Size (*unsure*, lamb): medium.
 
 ### 2026-12-28
 
+- Pointed at pasture's follow-ups (2026-12-28): after hearth (anfs-vpwr0), the quire package, whose data gives the meaning wim answers with; zinc (anfs-o3ny7), the store engine's write boundary, named as its write-side counterpart, not a blocker.
 - Retargeted (2026-12-28) to pasture (anfs-s38n0): after: anfs-wlhl8 (dropped) to anfs-s38n0; the spec and plan rewritten to the layers (dsm's commands a client of wim; the store engine keeps bytes, not meaning), the overlay and other backends gone, the readers cited from pasture's section 3. Title kept (wim update sets no title): its word contract is river's.
