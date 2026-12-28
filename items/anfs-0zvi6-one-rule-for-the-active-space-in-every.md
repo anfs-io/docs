@@ -217,6 +217,16 @@ shows the plan; the branches are left unmerged, with what the person must do at 
 
 ### 2026-12-28
 
+- renames job built (pigeon, pug, weasel), suites pass or fail as on main; not merged: needs the person's go
+  Job `renames` (pigeon, pug, weasel), on its branches, not merged, not pushed.
+
+  - Commits: kernel 17 (pug 126f3f0e c4b56617 152b44e9 6e8afb74 5144307c f3d6f72d; weasel 1e795847 d6f22365 bb3d4a70; pigeon 9c8cff77 f9a3f1aa 9de81a2a 357790df 139c0d96 8ad4bce6 5c51dc04), extensions 5 (eedd04d ec3b119 6fd1882 d1f35dd; pigeon a8daeb9), anfs 619449f, runtime 6b54c97, sdk a58dad6 75c5feb.
+  - Suites (temp HOME, fakes first, bats by file): every kernel package's file and every extensions package's but cim's e2e: pass, or fail only as on main (registry 41-43/52/77/78, job 13, config 17, resolve 31, cd 1-2, xdg 2, isolation 9-10, socket 11-12, sources 22, pcm-local-env 2, system 6, setup-repo-layer, upgrade-leftovers, affected, runner 7/17, rpc-declared 13, callback 2, fleet, pcm and psm scope, ppm move, dvm 12, stm 49, skills 36; extensions fnox wraps, git gh-token, rpi-imager, ruby default-gems, tmux conf-d, claude hook 22). runtime go test ok; sdk 1 fail (drift against the installed anfs, until the merge). ownership, layering, calls pass (layering on extensions fails as on main). anfs tool validate: no row worse than main but psm's stack-blind (scope.sh:309).
+  - Not run: the full kernel suite, pmm e2e, cim on macOS, ui-kit (its runner uses podman), the live ui/anfsd/nats.
+  - migrate -n in a temp HOME mimicking this machine: 16 library links move (~/.local/lib/<tool> -> ~/.local/lib/anfs/tools/<tool>, then `ppm install -r -c -s -y` of 16 packages); 3 local.env files rewritten (anfsd, dsm, vsm); 11 old names set in the environment said.
+  - At merge (the person's): stop anfsd, nats and the ui; merge; `anfs migrate` (it runs the ppm install -r); a new shell (zsrc); start them again.
+  - Outside callers (names only): cnfs ANFS_TABLE, ANFS_LIB_DIR, PCM_VOLUMES_HOME, PCM_CONTAINERS_HOME, PCM_CONFIG_HOME, ANFS_TABLE_TONES; lgat PCM_VOLUMES_HOME, PCM_VALKEY_URL, PCM_POSTGRES_URL, PCM_INGRESS_DOMAIN, ANFS_SOURCES_HOME, ANFS_IMAGE_USER; rws CIM_*, VENTOY_DISK, PIKVM_MSD_IMAGE, ANFS_MACHINE_NAME; rjayroach: none.
+  - Open: weasel's adapters' path (Needs the person), pug Q19 and pigeon Q14 (domain sessions), the sandbox's ANFS_SPACE (Needs the person), anfsd's `agm job new` without --space, RSM_REPORT/RSM_ENTRY/RSM_AUDIENCE not renamed.
 - Plan written (job renames: kernel, extensions, anfs/anfs, runtime, sdk): pug's rename, its declarations and check, weasel's move, anfs migrate's steps, then pigeon's resolver; not merged without the person's go
 - Built first (the person, 2026-12-28): pigeon, pug and weasel in one job once cowbell's step-9 helpers finish, before Quire's chain (hearth, anfs-vpwr0, waits on all three); the ui on anfs-model runs beside it.
 - Reviewed again from the start (the person, 2026-12-28): Q1-Q14 answered; Q4 a and Q5 as pug (anfs-5q0ek) Q8 settled them; Q13 b (a command's scope on the command, nothing in package.yml; the rule that package.yml is for operations and configuration in kernel's AGENTS.md, 51e58e13). Build: with pug's rename and weasel, after cowbell's steps 8 and 9.
