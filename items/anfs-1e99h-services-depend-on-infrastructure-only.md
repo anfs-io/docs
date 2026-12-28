@@ -119,3 +119,9 @@ The REST grammar was decided 2026-12-25 (its names are all this item needs, Q4),
 The person (2026-12-25): `anfsd inbox` (agm message answer and send --ask's transport today) is removed by this work, not kept: the bus delivers answers, then the command and answer.json go (anfs-5biq8).
 
 **Answered** (Q12, the person, 2026-12-28: yes; it was numbered 2026-12-27): agm and the bus. The item says agm depends on nats; the person said the base has no bus (2026-12-15), and agm is in the base. As built, agm uses anfs/nats's `kv.sh` when it is installed and says so (exit 69, "the bus (anfs/nats) is not installed here") for `pause`, `resume` and `paused` without it; `agm message answer` and `send --ask` need only the event log; agm's package.yml does not depend on anfs/nats. Recommendation: keep it so (the bus optional for agm, needed only by what talks to anfsd).
+
+## Log
+
+### 2026-12-28
+
+- Q10 built: anfs/anfs 41b460c narrows pocket's message.sent notify route to kinds note and report (two routes: on: data: is one glob each), approval.requested unchanged; kernel 295f6634 the dashboard-app guide's example likewise. Checked with anfsd's own matcher (space.Load + NotifyRule.Matches, a scratch overlay test): before, an ask matched 2 rules (message.sent kind approval, approval.requested), after 1; note and report 1 each. anfs bus reload: notify.json rules 2 -> 3, no warnings. No notification sent. agm route check / anfsd match show dispatch rules only, not notify rules: no CLI lists them.
