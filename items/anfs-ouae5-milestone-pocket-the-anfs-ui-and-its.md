@@ -1,0 +1,25 @@
+---
+type: item
+id: anfs-ouae5
+title: "Milestone: pocket, the anfs ui and its notifications on the phone"
+kind: plan
+state: draft
+unit: ui
+after: [anfs-l3ntf]
+alias: [marsh]
+created: 2026-12-28
+generated: {by: claude-code, at: "2026-12-28T16:59:36+08:00"}
+---
+
+# Milestone: pocket, the anfs ui and its notifications on the phone
+
+## Spec
+
+The person's roadmap (2026-12-28), its third milestone, after the ui milestone (anfs-l3ntf): the phone.
+The anfs ui on the phone and every discussion around it, gathered from pocket's evaluation
+(anfs-mhofg: Shortcuts, Siri, push, the PWA, Remote Control) and its open questions (Q9, the
+fleet borderline list), into a plan with the person's answers.
+
+## Plan
+
+Filled in when the ui milestone lands. Fleet follows this milestone.
