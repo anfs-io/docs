@@ -40,6 +40,7 @@ Its open items came here from the units they were filed under before dsm had its
 - [anfs-31njv](../items/anfs-31njv-the-q-a-on-items-one-question-noun-every.md) plan, draft: The Q&A on items: one question noun, every ask a question, in the ui and onboarding
 - [anfs-e1zqi](../items/anfs-e1zqi-wim-epics-the-record-epic-on-items-sub.md) plan, draft: wim epics: the record, epic: on items, sub-epics, their order, derived progress, the commands
 - [anfs-gbdqc](../items/anfs-gbdqc-evaluate-backlog-md-2-1-vs-the-document.md) plan, draft: Pluggable task backends: wim's contract; Quire (native) first, then Backlog.md, then Linear
+- [anfs-wlhl8](../items/anfs-wlhl8-wim-s-task-contract-capabilities.md) plan, draft: wim's task contract: capabilities, conformance suite, Quire's native items behind it
 - [anfs-939eo](../items/anfs-939eo-chorus-index-awk-over-every-path-hits.md) bug, done: dsm index: awk over every path hits ARG_MAX past ~8k files (links, tasks, needs lost)
 - [anfs-yka2u](../items/anfs-yka2u-cnfs-run-wsm-migrate-and-dsm-migrate-on.md) task, done: cnfs: run wsm migrate and dsm migrate on its spaces and docs stores (dsm 0.1.0)
 - [anfs-2nyqr](../items/anfs-2nyqr-dsm-show-3-4-s-notice-list-1-9-s.md) plan, done: dsm show (3.4 s), notice list (1.9 s), questions (0.6 s): read from the index and the store cache
