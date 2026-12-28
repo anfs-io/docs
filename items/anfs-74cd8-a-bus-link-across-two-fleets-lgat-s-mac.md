@@ -351,6 +351,8 @@ between the two fleets).
 
 Each worded so yes takes the Rec.
 
+**Decided:** (the person, 2026-12-28) Q1 yes, Q3 yes, Q4 yes, Q5 yes. Q2 no (the scope of a join across fleets: not one whole organisation as written; what instead is being asked).
+
 1. **Direction**: the consultancy's host is the hub and each customer's a leaf of it (one join,
    one account per customer); the reverse when a customer runs its own hub. Rec: yes.
 2. **Scope**: a join across fleets shares an organisation (every space of it with an id,
