@@ -360,5 +360,6 @@ The words (to domain-modeling; nothing settled here)
 
 ### 2026-12-28
 
+- The person's idea (2026-12-28), not settled: dsm becomes the generic API for consumers (the ui, other tools: search across every child store of a store and the like), and dsmd a daemon that manages access to the underlying stores, whichever tool's they are (wim, rsm, ...). Kept with this item's kiv; to test against the ticketing vertical first (river, anfs-wlhl8).
 - Kept in view (the person, 2026-12-28): the horizontal spread across document families waits; work goes down one vertical first, the ticketing system with several task backends (lamb, anfs-gbdqc). Its questions wait.
 - Evaluated the document families (read only, nothing changed in code): an inventory of every document type in anfs's store (the only one in its tree) with cnfs's and rws's beside it, each family's conventions verified, the test adjusted (states alone are data), decisions and terminology earning tools, the register at its next change, a corrected diagram of dsm, the family tools and their backends; Q1-14 for the person
