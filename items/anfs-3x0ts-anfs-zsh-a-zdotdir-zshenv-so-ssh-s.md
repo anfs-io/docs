@@ -3,11 +3,12 @@ type: item
 id: anfs-3x0ts
 title: "anfs/zsh: a $ZDOTDIR/.zshenv, so ssh's remote commands find Homebrew and ~/.local/bin"
 kind: task
-state: ready
+state: dropped
 unit: cross-platform
 needs: person
 alias: [butter]
 created: 2026-12-28
+closed: 2026-12-28
 generated: {by: claude-code, at: "2026-12-28T10:18:11+08:00"}
 ---
 
@@ -44,4 +45,5 @@ the temp HOME's bin first; nothing on stdout; a login shell's PATH unchanged.
 
 ### 2026-12-28
 
+- state: ready → dropped (claude-code)
 - Dropped (the person, 2026-12-28): not needed. Work between machines goes over the bus (mayfly, anfs-nxnc8), ssh's own uses (bootstrap, recovery, configuration) get bash 5 and PATH from fleet's remote-call design (the Ansible eval), interactive logins already read .zshrc, and a hand-typed 'ssh mac pcm list' is to be discouraged anyway: this is automation. The misleading 3.2 message stays its own bug, anfs-v8s0y.
