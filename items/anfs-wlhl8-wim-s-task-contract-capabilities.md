@@ -3,10 +3,11 @@ type: item
 id: anfs-wlhl8
 title: "wim's task contract: capabilities, conformance suite, Quire's native items behind it"
 kind: plan
-state: draft
+state: dropped
 unit: dsm
 alias: [river]
 created: 2026-12-28
+closed: 2026-12-28
 generated: {by: claude-code, at: "2026-12-28T13:30:00+08:00"}
 ---
 
@@ -482,6 +483,7 @@ Asked:
 
 ### 2026-12-28
 
+- state: draft → dropped (claude-code): dropped (the person, 2026-12-28): task backends for Backlog.md and Jira closed after trowel's (anfs-l6q2n) critical eval; the Quire idea goes on in an item of its own
 - Full plan written to the person's newest shape (lamb's log): Quire's definition, wim's contract
   (verbs, capabilities, errors), the Quire extension, formats in the repository (dsm) and remote,
   the Backlog.md 2.1.1 and Jira mappings field by field (the research), the conformance suite, the
