@@ -195,4 +195,5 @@ The words and the record
 
 ### 2026-12-28
 
+- The person on Q8, Q14 and Q18 (2026-12-28, before answering): Q8's adapter path is scoped under anfs, as data is: ~/.local/lib/anfs/tools/<tool>/..., with an ANFS_ variable for its root and a row in the paths register (today ~/.local/lib is flat, <tool> and <tool>.d beside other software's, and outside the register); <tool>.d goes. Q14's third (core's secrets contract) moves to sardine (anfs-ftkl4) in fleet; Q16 with it. Q18: backend is always scoped in the glossaries (task backend, secrets backend), never bare, as store, kind and state are.
 - Reviewed (read only, nothing changed in code): the layers and each tool's place with a diagram, the own/wrap/plug rule and its tests, one declaration shape for backends, the bus (NATS inside, bridges at the edge), the orchestrator layer (owned; FirstMate beside), 34 candidates tabled; Q1-19 for the person
