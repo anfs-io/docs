@@ -141,6 +141,16 @@ builds outside a request (Home's lines) uses the same blocks as `paths.item_path
 A path that takes a query takes it as keywords: `path(:items) { |**query| ... }`,
 `items_path(unit: "ui")`.
 
+A record's path is the kinds register's, not a declaration of its own (anfs-54g1f): anfs-ui runs
+one loop over the register at boot (`App.record_paths!`, the toolkit's `Anfs::RecordPaths`), which
+gives every kind `<noun>_path(id, **query)` and Roda's `path(record)` for the SDK's typed results
+of its noun, both `/<kind>/<id>` (the kind's name, plural: `/items/x`, `/register/x`,
+`/harnesses/x`; no tool segment) placed where the request is (`place_path`). A record's id in the
+path is its `to_param` (anfs-model's), else `id`, else the field named for its noun (`job`,
+`harness`), else `name` or `path`. A plugin declares a path under a kind's name only when it does
+more than place it: wim's `item` and `unit` and dsm's `doc` and `notice` carry a record to its
+store's space (`repo:`), and the loop leaves a name the app already has.
+
 ## Views: Phlex components as partials
 
 A page is a Phlex component; a part shared by pages is a component too, and a page embeds it.
