@@ -3,11 +3,12 @@ type: item
 id: anfs-z5jx6
 title: "Linear task backend: remote, its token in vsm, built when a project or partnership asks"
 kind: idea
-state: draft
+state: dropped
 unit: dsm
 after: [anfs-m8uj0]
 alias: [jasmine]
 created: 2026-12-28
+closed: 2026-12-28
 generated: {by: claude-code, at: "2026-12-28T11:26:22+08:00"}
 ---
 
@@ -22,3 +23,9 @@ never a file; `TEAM-123` ids; its state types onto Q29's categories one to one; 
 teams to units, comments to the log; no path, no commits, not offline (its capabilities say so);
 webhooks to anfsd for its changes, the index as a cache. Absorbs sprout (anfs-9lut). Size
 (*unsure*, lamb): 1-2 weeks.
+
+## Log
+
+### 2026-12-28
+
+- state: draft → dropped (claude-code): dropped (the person, 2026-12-28): task backends for Backlog.md and Jira closed after trowel's (anfs-l6q2n) critical eval; the Quire idea goes on in an item of its own

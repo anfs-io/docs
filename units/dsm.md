@@ -41,7 +41,6 @@ Its open items came here from the units they were filed under before dsm had its
 - [anfs-akuyt](../items/anfs-akuyt-dsm-s-readers-as-consumers-of-wim-s.md) plan, draft: dsm's readers as consumers of wim's contract: index, Q&A, refs, attachments, validate
 - [anfs-d9ylx](../items/anfs-d9ylx-document-families-which-earn-a-tool-of.md) plan, draft: Document families: which earn a tool of their own, as items have wim; the rest stay types under dsm
 - [anfs-hobec](../items/anfs-hobec-wim-s-own-terminal-ui-over-the-contract.md) idea, draft: wim's own terminal ui over the contract, only if lamb's trial shows terminal use
-- [anfs-z5jx6](../items/anfs-z5jx6-linear-task-backend-remote-its-token-in.md) idea, draft: Linear task backend: remote, its token in vsm, built when a project or partnership asks
 - [anfs-939eo](../items/anfs-939eo-chorus-index-awk-over-every-path-hits.md) bug, done: dsm index: awk over every path hits ARG_MAX past ~8k files (links, tasks, needs lost)
 - [anfs-yka2u](../items/anfs-yka2u-cnfs-run-wsm-migrate-and-dsm-migrate-on.md) task, done: cnfs: run wsm migrate and dsm migrate on its spaces and docs stores (dsm 0.1.0)
 - [anfs-2nyqr](../items/anfs-2nyqr-dsm-show-3-4-s-notice-list-1-9-s.md) plan, done: dsm show (3.4 s), notice list (1.9 s), questions (0.6 s): read from the index and the store cache
@@ -62,4 +61,5 @@ Its open items came here from the units they were filed under before dsm had its
 - [anfs-l6q2n](../items/anfs-l6q2n-evaluate-river-s-quire-contract-against.md) plan, dropped: Evaluate: river's Quire contract against Backlog.md 2.1.1 and our code (critical)
 - [anfs-tm7x2](../items/anfs-tm7x2-backlog-md-task-backend-its-cli-pinned.md) plan, dropped: Backlog.md task backend (its CLI pinned to 2.1.x) and wim export|import
 - [anfs-wlhl8](../items/anfs-wlhl8-wim-s-task-contract-capabilities.md) plan, dropped: wim's task contract: capabilities, conformance suite, Quire's native items behind it
+- [anfs-z5jx6](../items/anfs-z5jx6-linear-task-backend-remote-its-token-in.md) idea, dropped: Linear task backend: remote, its token in vsm, built when a project or partnership asks
 <!-- /dsm:items -->
