@@ -66,8 +66,8 @@ blueprints/
 - Credentials are the target's: `credentials: {NAME: <vault reference>}` in the target
   (references are safe in git); pim has fnox resolve exactly that target's references into the
   one tofu process's environment. Nothing machine-wide, never another organisation's run.
-- Plan, then apply that plan: `pim plan` saves a plan, `pim apply` applies it as saved,
-  refused when the blueprint's commit moved since. State and run logs per deployment, a run lock.
+- Plan, then apply that plan: `pim deployment apply -n` saves a plan, `pim deployment apply`
+  applies it as saved, refused when the blueprint's commit moved since. State and run logs per deployment, a run lock.
 - The folder rule: what belongs to an organisation is `<tool>/<org>/<name>`: pim's state is
   `~/.local/state/anfs/tools/pim/<org>/<space path>/<name>/`.
 - Blueprints are our own thin compositions of the official providers; a published module only
@@ -84,11 +84,11 @@ deployment's own `main.tf`, and `.env.schema` for targets and blueprints.
 
 | Command | Does |
 | --- | --- |
-| `pim blueprint list\|show\|check` | the blueprints in the catalog, each row its implementations; one's contract; the contract checked against each implementation |
+| `pim list\|show\|validate` | the blueprints (pim's first kind: `pim blueprint list` is the same) in the catalog, each row its implementations; one's contract; the contract checked against each implementation |
 | `pim target list\|show` | the targets: provider, account, the credential names (never a value) |
 | `pim deployment list\|show` | the deployments in the spaces' repositories |
-| `pim plan [<deployment>...]` | in dependency order: the root module and tfvars generated, `tofu init`, `validate`, and `plan -out` when the target's credentials resolve; one whose reference has no outputs yet waits |
-| `pim apply [<deployment>...]` | the saved plan, as saved |
+| `pim deployment apply -n [<deployment>...]` | the plan, in dependency order: the root module and tfvars generated, `tofu init`, `validate`, and `plan -out` when the target's credentials resolve; one whose reference has no outputs yet waits (refused) |
+| `pim deployment apply [<deployment>...]` | the saved plan, as saved |
 
 ## Open Questions
 
