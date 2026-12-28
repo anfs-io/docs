@@ -3,11 +3,12 @@ type: item
 id: anfs-2nzpk
 title: "Trial: RWS's document store converted, in Backlog.md's app, then through anfs"
 kind: task
-state: draft
+state: dropped
 unit: dsm
 after: [anfs-tm7x2]
 alias: [kelp]
 created: 2026-12-28
+closed: 2026-12-28
 generated: {by: claude-code, at: "2026-12-28T11:25:50+08:00"}
 ---
 
@@ -35,3 +36,9 @@ so the person sees both sides working on the same items.
 
 **Needs the person:** the click-through, once the copy is converted: Backlog.md's browser and
 terminal ui (Q12 c: its own terminal ui for the trial), clicking through and adding tickets.
+
+## Log
+
+### 2026-12-28
+
+- state: draft → dropped (claude-code): dropped (the person, 2026-12-28): task backends for Backlog.md and Jira closed after trowel's (anfs-l6q2n) critical eval; the Quire idea goes on in an item of its own
