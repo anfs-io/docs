@@ -1,0 +1,869 @@
+name,owner,where,class,public,documented,proposed,note
+AGM_COORDINATOR_HARNESS,agm,kernel:packages/agm,setting,yes,env+help+readme,ANFS_AGM_COORDINATOR_HARNESS,
+AGM_DRAIN_TIMEOUT,agm,kernel:packages/agm,setting,yes,env+readme,ANFS_AGM_DRAIN_TIMEOUT,
+AGM_GUARD_LEVEL,agm,kernel:packages/agm,setting,yes,env+help+readme,ANFS_AGM_GUARD_LEVEL,
+AGM_HOOKS,agm,kernel:packages/agm,setting,yes,env+help+readme,ANFS_AGM_HOOKS,
+AGM_HOOKS_OFF,agm,kernel:packages/agm,setting,yes,env+help+readme,ANFS_AGM_HOOKS_OFF,
+AGM_HOOK_LIMIT,agm,kernel:packages/agm,setting,yes,env+help+readme,ANFS_AGM_HOOK_LIMIT,
+AGM_HOOK_TIMEOUT,agm,kernel:packages/agm,setting,yes,env+help+readme,ANFS_AGM_HOOK_TIMEOUT,
+AGM_INSTRUCTIONS,agm,kernel:packages/agm,setting,yes,env+help+readme,ANFS_AGM_INSTRUCTIONS,
+AGM_JOB_AGENT_IDLE,agm,kernel:packages/agm,setting,yes,env+readme,ANFS_AGM_JOB_AGENT_IDLE,
+AGM_SESSION_HOST,agm,kernel:packages/agm,setting,yes,env+help+readme,ANFS_AGM_SESSION_HOST,
+ANFS_COMMIT,anfs,kernel:distro/lib/anfs;kernel:packages/core,setting,yes,env+readme,ANFS_COMMIT,
+ANFS_COMMIT_TRAILERS,anfs,kernel:distro/lib/anfs;kernel:packages/core,setting,yes,env+readme,ANFS_COMMIT_TRAILERS,
+ANFS_EVENT_LOG,anfs,kernel:distro/lib/anfs;kernel:distro/lib/ppm;kernel:packages/anfsd;+5,setting,yes,env+readme,ANFS_EVENT_LOG,
+ANFS_GITHUB,anfs,kernel:distro/lib/anfs;kernel:packages/core;kernel:packages/fleet,setting,yes,env+readme,ANFS_GITHUB,
+ANFS_GITHUB_SSH,anfs,kernel:distro/lib/anfs;kernel:packages/core,setting,yes,env+readme,ANFS_GITHUB_SSH,
+ANFS_HOST,anfs,extensions:containers/telemetry;kernel:distro/lib/anfs;kernel:packages/core;+1,setting,yes,env+help+readme,ANFS_HOST,
+ANFS_INSTALL_AS,anfs,kernel:install.sh,setting,yes,none,ANFS_INSTALL_AS,"install.sh's: before any tool, environment only"
+ANFS_KV_TIMEOUT,anfs,kernel:packages/nats,setting,yes,none,ANFS_NATS_KV_TIMEOUT,undeclared
+ANFS_LIB,anfs,extensions:packages/1password;extensions:packages/bitwarden;extensions:packages/claude;+39,setting,yes,env+help+readme,ANFS_LIB,"core's library, chosen before any setting (as RUBYLIB); Q option: ANFS_LIB_DIR"
+ANFS_LINGER,anfs,kernel:distro/lib/anfs;kernel:packages/anfsd;kernel:packages/core;+1,setting,yes,env+help+readme,ANFS_LINGER,
+ANFS_LOG_MAX,anfs,kernel:distro/lib/anfs;kernel:packages/core,setting,yes,env,ANFS_LOG_MAX,
+ANFS_NOTIFY,anfs,kernel:distro/lib/anfs;kernel:packages/core,setting,yes,env+help+readme,ANFS_NOTIFY,
+ANFS_NOTIFY_CMD,anfs,kernel:distro/lib/anfs;kernel:packages/core,setting,yes,env+readme,ANFS_NOTIFY_CMD,
+ANFS_NOTIFY_PUSH_HOSTS,anfs,kernel:distro/lib/anfs;kernel:packages/core,setting,yes,env+readme,ANFS_NOTIFY_PUSH_HOSTS,
+ANFS_NOTIFY_VAPID_SUBJECT,anfs,kernel:distro/lib/anfs;kernel:packages/core,setting,yes,env+readme,ANFS_NOTIFY_VAPID_SUBJECT,
+ANFS_PACKAGE_ROOT,anfs,kernel:distro/bin;kernel:distro/lib/anfs;kernel:distro/lib/ppm;+1,setting,yes,env+readme,ANFS_PACKAGE_ROOT,
+ANFS_QUIET_SKIPPED_REPOS,anfs,kernel:distro/lib/anfs;kernel:packages/core,setting,yes,env+readme,ANFS_QUIET_SKIPPED_REPOS,
+ANFS_RPC_PORT,anfs,kernel:distro/lib/anfs;kernel:packages/core;kernel:packages/pcm,setting,yes,env+readme,ANFS_RPC_PORT,
+ANFS_RPC_TIMEOUT,anfs,kernel:distro/bin;kernel:packages/core;runtime:go/cmd/anfsd,setting,yes,env+help+readme,ANFS_RPC_TIMEOUT,
+ANFS_RUNS_KEEP,anfs,kernel:distro/lib/anfs;kernel:packages/core,setting,yes,env+readme,ANFS_RUNS_KEEP,
+ANFS_SCOPE,anfs,kernel:distro/lib/anfs;kernel:packages/core,setting,yes,env+help+readme,ANFS_SCOPE,
+ANFS_SECRETS_CMD,anfs,kernel:distro/lib/anfs;kernel:packages/core,setting,yes,env+readme,ANFS_SECRETS_CMD,sardine's (anfs-ftkl4): not renamed here
+ANFS_SERVICE_PATH,anfs,kernel:packages/core,setting,yes,env+readme,ANFS_SERVICE_PATH,
+ANFS_SETUP_CORE_URL,anfs,kernel:distro/lib/anfs;kernel:packages/core,setting,yes,env,ANFS_SETUP_CORE_URL,
+ANFS_SRC_OLD_QUIET,anfs,kernel:distro/lib/anfs;kernel:packages/core;kernel:packages/pmm,setting,yes,env,ANFS_SRC_OLD_QUIET,
+ANFS_UPDATE_CACHE_DURATION,anfs,kernel:distro/lib/anfs;kernel:packages/core,setting,yes,env+readme,ANFS_UPDATE_CACHE_DURATION,
+ANFS_BUS_LAYERS,anfs-bus,kernel:packages/nats,setting,yes,env+readme,ANFS_NATS_ORGANIZATIONS,nats.env's; 'layers' is the old word; the tool part is the file's (nats)
+ANFS_UI_BIND,anfs-ui,kernel:containers/ui;kernel:packages/ui,setting,yes,env+help+readme,ANFS_UI_BIND,"read by resources (compose, steps)"
+ANFS_UI_ENVIRONMENT,anfs-ui,kernel:containers/ui;kernel:packages/ui,setting,yes,env+readme,ANFS_UI_ENVIRONMENT,"read by resources (compose, steps)"
+ANFS_UI_GLITCHTIP_URL,anfs-ui,kernel:containers/ui;kernel:packages/ui,setting,yes,env+readme,ANFS_UI_GLITCHTIP_URL,"read by resources (compose, steps)"
+ANFS_UI_GRAFANA_URL,anfs-ui,kernel:containers/ui;kernel:packages/ui,setting,yes,env+readme,ANFS_UI_GRAFANA_URL,"read by resources (compose, steps)"
+ANFS_UI_HOSTS,anfs-ui,kernel:containers/ui;kernel:packages/ui,setting,yes,env+readme,ANFS_UI_HOSTS,"read by resources (compose, steps)"
+ANFS_UI_OTLP_ENDPOINT,anfs-ui,kernel:containers/ui;kernel:packages/ui,setting,yes,env+readme,ANFS_UI_OTLP_ENDPOINT,"read by resources (compose, steps)"
+ANFS_UI_PORT,anfs-ui,kernel:containers/fleet-ui;kernel:containers/ui;kernel:packages/fleet;+1,setting,yes,env+help+readme,ANFS_UI_PORT,"read by resources (compose, steps)"
+ANFS_UI_REMOTE_ACTIONS,anfs-ui,kernel:containers/ui;kernel:packages/ui,setting,yes,env+readme,ANFS_UI_REMOTE_ACTIONS,"read by resources (compose, steps)"
+ANFS_UI_RUBY,anfs-ui,kernel:packages/ui,setting,yes,env+help,ANFS_UI_RUBY,
+ANFS_UI_SENTRY_DSN,anfs-ui,kernel:containers/ui;kernel:packages/ui,setting,yes,env+readme,ANFS_UI_SENTRY_DSN,"read by resources (compose, steps)"
+ANFS_UI_WRITERS,anfs-ui,kernel:packages/ui,setting,yes,env+readme,ANFS_UI_WRITERS,
+ANFSD_AGM,anfsd,kernel:packages/anfsd,setting,yes,env+readme,ANFS_ANFSD_AGM,
+ANFSD_BIN,anfsd,kernel:distro/lib/anfs;kernel:packages/agm;kernel:packages/anfsd;+1,setting,yes,env+help+readme,ANFS_ANFSD_BIN,
+ANFSD_BREAKER,anfsd,kernel:packages/anfsd;runtime:go/internal/config,setting,yes,env+readme,ANFS_ANFSD_BREAKER,
+ANFSD_CLAUDE_BARE,anfsd,kernel:packages/anfsd;runtime:go/internal/config,setting,yes,env+readme,ANFS_ANFSD_CLAUDE_BARE,
+ANFSD_DAILY_USD,anfsd,kernel:packages/anfsd;runtime:go/internal/config,setting,yes,env+readme,ANFS_ANFSD_DAILY_USD,
+ANFSD_DUP_WINDOW,anfsd,kernel:packages/anfsd;runtime:go/internal/config,setting,yes,env+readme,ANFS_ANFSD_DUP_WINDOW,
+ANFSD_HOOKS_PORT,anfsd,kernel:packages/anfsd;runtime:go/internal/config,setting,yes,env+readme,ANFS_ANFSD_HOOKS_PORT,
+ANFSD_MAX_RUNS,anfsd,kernel:packages/anfsd;runtime:go/internal/config,setting,yes,env+readme,ANFS_ANFSD_MAX_RUNS,
+ANFSD_PODMAN,anfsd,kernel:packages/anfsd;runtime:go/internal/config,setting,yes,env+help+readme,ANFS_ANFSD_PODMAN,
+ANFSD_RPC,anfsd,kernel:packages/anfsd;runtime:go/internal/config,setting,yes,env+readme,ANFS_ANFSD_RPC,
+ANFSD_RPC_MAX,anfsd,kernel:packages/anfsd;runtime:go/internal/config,setting,yes,env+readme,ANFS_ANFSD_RPC_MAX,
+ANFSD_RPC_PORT,anfsd,kernel:packages/anfsd;runtime:go/internal/config,setting,yes,env+readme,ANFS_ANFSD_RPC_PORT,
+ANFSD_RUN_EVENTS_MAX,anfsd,kernel:packages/anfsd;runtime:go/internal/config,setting,yes,env+readme,ANFS_ANFSD_RUN_EVENTS_MAX,
+ANFSD_RUN_UNITS,anfsd,kernel:packages/anfsd;runtime:go/internal/config,setting,yes,env+readme,ANFS_ANFSD_RUN_UNITS,
+ANFSD_SCHEDULE,anfsd,kernel:packages/anfsd;runtime:go/cmd/anfsd;runtime:go/internal/config,setting,yes,env+readme,ANFS_ANFSD_SCHEDULE,
+ANFSD_SHIP_BURST,anfsd,kernel:packages/anfsd;runtime:go/internal/config,setting,yes,env+readme,ANFS_ANFSD_SHIP_BURST,
+ANFSD_SHIP_RATE,anfsd,kernel:packages/anfsd;runtime:go/internal/config,setting,yes,env+readme,ANFS_ANFSD_SHIP_RATE,
+ANFSD_STAGING_MAX_BYTES,anfsd,kernel:packages/anfsd;runtime:go/internal/config,setting,yes,env+help+readme,ANFS_ANFSD_STAGING_MAX_BYTES,
+ANFSD_STREAM_MAX_AGE,anfsd,kernel:packages/anfsd;runtime:go/internal/config,setting,yes,env+readme,ANFS_ANFSD_STREAM_MAX_AGE,
+ANFSD_STREAM_MAX_BYTES,anfsd,kernel:packages/anfsd;runtime:go/internal/config,setting,yes,env+help+readme,ANFS_ANFSD_STREAM_MAX_BYTES,
+ANFSD_WATCH,anfsd,kernel:packages/anfsd;runtime:go/cmd/anfsd;runtime:go/internal/config,setting,yes,env+help+readme,ANFS_ANFSD_WATCH,
+BITWARDEN_PROFILE,bitwarden,extensions:packages/bitwarden,setting,yes,env+help+readme,ANFS_BITWARDEN_PROFILE,
+BITWARDEN_SERVER,bitwarden,extensions:packages/bitwarden,setting,yes,env+readme,ANFS_BITWARDEN_SERVER,
+BITWARDEN_SESSION_TTL,bitwarden,extensions:packages/bitwarden,setting,yes,env+help+readme,ANFS_BITWARDEN_SESSION_TTL,
+BOSUN_COMPACT_AT,bosun,extensions:packages/bosun,setting,yes,env+readme,ANFS_BOSUN_COMPACT_AT,
+BOSUN_LOG,bosun,extensions:packages/bosun,setting,yes,env+readme,ANFS_BOSUN_LOG,
+BOSUN_MAX_OUTPUT,bosun,extensions:packages/bosun,setting,yes,env+readme,ANFS_BOSUN_MAX_OUTPUT,
+BOSUN_MAX_RESULT,bosun,extensions:packages/bosun,setting,yes,env+readme,ANFS_BOSUN_MAX_RESULT,
+BOSUN_MAX_STEPS,bosun,extensions:packages/bosun,setting,yes,env+readme,ANFS_BOSUN_MAX_STEPS,
+BOSUN_MAX_TOKENS,bosun,extensions:packages/bosun,setting,yes,env+readme,ANFS_BOSUN_MAX_TOKENS,
+BOSUN_MODEL,bosun,extensions:packages/bosun,setting,yes,env+readme,ANFS_BOSUN_MODEL,
+BOSUN_PHASE_MAX_STEPS,bosun,extensions:packages/bosun,setting,yes,env+readme,ANFS_BOSUN_PHASE_MAX_STEPS,
+CIM_AGENT_LIFETIME,cim,extensions:packages/cloud-infrastructure-manager,setting,yes,env+help+readme,ANFS_CIM_AGENT_LIFETIME,
+CIM_PYTHON,cim,extensions:packages/cloud-infrastructure-manager,setting,yes,env+readme,ANFS_CIM_PYTHON,
+CIM_SITE,cim,extensions:packages/cloud-infrastructure-manager,setting,yes,env+help+readme,ANFS_CIM_SITE,
+CIM_SITES_DIR,cim,extensions:packages/cloud-infrastructure-manager,setting,yes,env+help+readme,ANFS_CIM_SITES_DIR,
+CIM_UV_VERSION,cim,extensions:packages/cloud-infrastructure-manager,setting,yes,env+readme,ANFS_CIM_UV_VERSION,
+CLAUDE_IMPORT_PATH,claude-import,extensions:packages/claude,setting,yes,env+help+readme,ANFS_CLAUDE_IMPORT_DIR,a directory: _DIR (_PATH is a search list)
+DSM_UI_URL,dsm,kernel:packages/dsm,setting,yes,env+help+readme,ANFS_DSM_UI_URL,"the ui's link, a dsm setting: the ui's own address may be one setting of anfs-ui's"
+DVM_BUS_RELOAD,dvm,kernel:packages/dvm,setting,yes,env+help+readme,ANFS_DVM_BUS_RELOAD,
+DVM_NODE_REMOVE,dvm,kernel:packages/dvm,setting,yes,env+help+readme,ANFS_DVM_NODE_REMOVE,
+DVM_POSTURE,dvm,kernel:packages/dvm,setting,yes,env+readme,ANFS_DVM_POSTURE,
+DVM_PUSH,dvm,kernel:packages/dvm,setting,yes,env+readme,ANFS_DVM_PUSH,
+DVM_SSH_HOST_KEY,dvm,kernel:packages/dvm,setting,yes,env+readme,ANFS_DVM_SSH_HOST_KEY,
+DVM_TAILNET,dvm,kernel:packages/dvm,setting,yes,env+help+readme,ANFS_DVM_TAILNET,
+FLEET_GITHUB_API,fleet,kernel:packages/fleet,setting,yes,env+readme,ANFS_FLEET_GITHUB_API,
+FLEET_GITHUB_TIMEOUT,fleet,kernel:packages/fleet,setting,yes,env+readme,ANFS_FLEET_GITHUB_TIMEOUT,
+FLEET_SOURCE,fleet,kernel:packages/fleet,setting,yes,env+help+readme,ANFS_FLEET_SOURCE,
+HRM_LEVELS,hrm,kernel:packages/hrm,setting,yes,env+help+readme,ANFS_HRM_LEVELS,
+HRM_ME,hrm,kernel:packages/hrm,setting,yes,env+help+readme,ANFS_HRM_ME,
+ISO_ARCH,iso,kernel:packages/iso,setting,yes,env+help+readme,ANFS_ISO_ARCH,
+MX_HARNESS_ARGS,mx,extensions:packages/mx,setting,yes,env+help+readme,ANFS_MX_HARNESS_ARGS,
+ANFS_NATS_DOMAIN,nats,runtime:go/internal/config,setting,yes,readme,ANFS_NATS_DOMAIN,read by runtime; undeclared
+ANFS_NATS_HOST,nats,runtime:go/internal/config,setting,yes,readme,ANFS_NATS_HOST,read by runtime; undeclared
+ANFS_NATS_HTTP_PORT,nats,kernel:packages/nats,setting,yes,env+readme,ANFS_NATS_ANFS_NATS_HTTP_PORT,
+ANFS_NATS_HUB,nats,kernel:packages/nats,setting,yes,env+readme,ANFS_NATS_ANFS_NATS_HUB,
+ANFS_NATS_HUBS,nats,runtime:go/internal/config,setting,yes,help+readme,ANFS_NATS_HUBS,read by runtime; undeclared
+ANFS_NATS_HUB_DOMAIN,nats,runtime:go/internal/config,setting,yes,help+readme,ANFS_NATS_HUB_DOMAIN,read by runtime; undeclared
+ANFS_NATS_JOIN_URLS,nats,kernel:packages/nats,setting,yes,env+readme,ANFS_NATS_ANFS_NATS_JOIN_URLS,
+ANFS_NATS_LEAF_LISTEN,nats,kernel:packages/nats,setting,yes,env+readme,ANFS_NATS_ANFS_NATS_LEAF_LISTEN,
+ANFS_NATS_LEAF_PORT,nats,kernel:packages/nats,setting,yes,env,ANFS_NATS_ANFS_NATS_LEAF_PORT,
+ANFS_NATS_MAX_FILE,nats,kernel:packages/nats,setting,yes,env+help+readme,ANFS_NATS_ANFS_NATS_MAX_FILE,
+ANFS_NATS_MAX_MEM,nats,kernel:packages/nats,setting,yes,env+readme,ANFS_NATS_ANFS_NATS_MAX_MEM,
+ANFS_NATS_PORT,nats,kernel:packages/nats,setting,yes,env+readme,ANFS_NATS_ANFS_NATS_PORT,
+ANFS_NATS_ROLE,nats,runtime:go/internal/config,setting,yes,help+readme,ANFS_NATS_ROLE,read by runtime from the settings files; undeclared in nats.env
+ANFS_NATS_SOURCES,nats,runtime:go/internal/config,setting,yes,help+readme,ANFS_NATS_SOURCES,read by runtime; undeclared
+ANFS_NATS_SOURCE_SPACES,nats,runtime:go/internal/config,setting,yes,readme,ANFS_NATS_SOURCE_SPACES,read by runtime; undeclared
+OPM_SA_CREDENTIALS_VAULT,opm,extensions:packages/1password,setting,yes,env+help+readme,ANFS_OPM_SA_CREDENTIALS_VAULT,
+OPM_SHARED_VAULT,opm,extensions:packages/1password,setting,yes,env+help+readme,ANFS_OPM_SHARED_VAULT,
+OPM_TAG,opm,extensions:packages/1password,setting,yes,env+help+readme,ANFS_OPM_TAG,
+OVM_PROBE_SECONDS,ovm,extensions:packages/obsidian,setting,yes,env+readme,ANFS_OVM_PROBE_SECONDS,
+OVM_VAULTS_HOME,ovm,extensions:packages/obsidian,setting,yes,env+help+readme,ANFS_OVM_VAULTS_DIR,not a register directory: _DIR
+PCM_ATTACHED_SERVICES,pcm,kernel:packages/pcm,setting,yes,env+readme,ANFS_PCM_ATTACHED_SERVICES,
+PCM_COMPOSE,pcm,kernel:packages/pcm,setting,yes,env,ANFS_PCM_COMPOSE,
+PCM_EOL_API,pcm,kernel:packages/pcm,setting,yes,env+readme,ANFS_PCM_EOL_API,
+PCM_HEALTH_TIMEOUT,pcm,kernel:packages/pcm,setting,yes,env+readme,ANFS_PCM_HEALTH_TIMEOUT,
+PCM_INGRESS_DOMAIN,pcm,kernel:packages/pcm,setting,yes,env,ANFS_PCM_INGRESS_DOMAIN,
+PCM_MACHINE_HEADROOM,pcm,kernel:packages/pcm,setting,yes,env+readme,ANFS_PCM_MACHINE_HEADROOM,
+PCM_MACHINE_MEMORY,pcm,kernel:packages/pcm,setting,yes,env,ANFS_PCM_MACHINE_MEMORY,
+PCM_OUTDATED_MAX_AGE,pcm,kernel:packages/pcm,setting,yes,env+readme,ANFS_PCM_OUTDATED_MAX_AGE,
+PCM_PROXY,pcm,kernel:packages/pcm,setting,yes,env,ANFS_PCM_PROXY,
+PCM_SHARED_NETWORK,pcm,kernel:packages/pcm,setting,yes,env+readme,ANFS_PCM_SHARED_NETWORK,
+PCM_TUNNEL_NAME,pcm,kernel:packages/pcm,setting,yes,env,ANFS_PCM_TUNNEL_NAME,
+PIKVM_HOST,pikvm,extensions:packages/pikvm,setting,yes,env+help,ANFS_PIKVM_HOST,
+PIKVM_MSD_IMAGE,pikvm,extensions:packages/pikvm,setting,yes,env+help,ANFS_PIKVM_MSD_IMAGE,
+PIKVM_POLL_SECONDS,pikvm,extensions:packages/pikvm,setting,yes,env+help,ANFS_PIKVM_POLL_SECONDS,
+PIKVM_REBOOT_TIMEOUT,pikvm,extensions:packages/pikvm,setting,yes,env+help,ANFS_PIKVM_REBOOT_TIMEOUT,
+PIKVM_SSH_OPTS,pikvm,extensions:packages/cloud-infrastructure-manager;extensions:packages/pikvm,setting,yes,env+help,ANFS_PIKVM_SSH_OPTS,
+PIM_RESOLVER,pim,extensions:packages/pim,setting,yes,env+readme,ANFS_PIM_RESOLVER,
+PMM_DISPLAY,pmm,kernel:packages/pmm,setting,yes,env+readme,ANFS_PMM_DISPLAY,
+PMM_IMAGE_INSTALL_TIMEOUT,pmm,kernel:packages/pmm,setting,yes,env+readme,ANFS_PMM_IMAGE_INSTALL_TIMEOUT,
+PMM_IMAGE_SSH_TIMEOUT,pmm,kernel:packages/pmm,setting,yes,env+readme,ANFS_PMM_IMAGE_SSH_TIMEOUT,
+PMM_IMAGE_VERBOSE,pmm,kernel:packages/pmm,setting,yes,env,ANFS_PMM_IMAGE_VERBOSE,
+PMM_INSTALL,pmm,kernel:packages/pmm,setting,yes,env+readme,ANFS_PMM_INSTALL,
+PMM_LIBVIRT_URI,pmm,kernel:packages/pmm,setting,yes,env,ANFS_PMM_LIBVIRT_URI,
+PMM_PROXMOX_CONTAINER_IMAGE,pmm,kernel:packages/pmm,setting,yes,env,ANFS_PMM_PROXMOX_CONTAINER_IMAGE,
+PMM_REMOTE_PATH,pmm,kernel:packages/pmm,setting,yes,env+readme,ANFS_PMM_REMOTE_PATH,
+PMM_REMOTE_PMM,pmm,kernel:packages/pmm,setting,yes,env+readme,ANFS_PMM_REMOTE_PMM,
+PMM_RSYNC,pmm,kernel:packages/pmm,setting,yes,env,ANFS_PMM_RSYNC,
+PMM_SNAPSHOT_LIVE,pmm,kernel:packages/pmm,setting,yes,env+readme,ANFS_PMM_SNAPSHOT_LIVE,
+PMM_SSH,pmm,kernel:packages/pmm,setting,yes,env+readme,ANFS_PMM_SSH,
+PMM_SSH_PORT_BASE,pmm,kernel:packages/pmm,setting,yes,env+readme,ANFS_PMM_SSH_PORT_BASE,
+PMM_SSH_TIMEOUT,pmm,kernel:packages/pmm,setting,yes,env,ANFS_PMM_SSH_TIMEOUT,
+PPM_APT_LOCK_WAIT,ppm,kernel:distro/lib/ppm;kernel:packages/ppm,setting,yes,env,ANFS_PPM_APT_LOCK_WAIT,
+PPM_BREW_AUTOREMOVE,ppm,kernel:distro/lib/ppm;kernel:packages/ppm,setting,yes,env+help+readme,ANFS_PPM_BREW_AUTOREMOVE,
+PPM_BREW_UPDATE_CACHE_DURATION,ppm,kernel:distro/lib/ppm;kernel:packages/ppm,setting,yes,env+readme,ANFS_PPM_BREW_UPDATE_CACHE_DURATION,
+PPM_DEFAULT_REPO,ppm,kernel:distro/lib/ppm;kernel:packages/ppm,setting,yes,env+readme,ANFS_PPM_DEFAULT_REPO,
+PPM_HOME_PLACES,ppm,kernel:distro/lib/ppm;kernel:packages/ppm,setting,yes,env+readme,ANFS_PPM_HOME_PLACES,
+PPM_LOGIN_SHELL,ppm,kernel:distro/lib/ppm;kernel:packages/ppm,setting,yes,env+readme,ANFS_PPM_LOGIN_SHELL,
+REMOTEFS_CONNECT_TIMEOUT,remotefs,extensions:packages/remotefs,setting,yes,env,ANFS_REMOTEFS_CONNECT_TIMEOUT,
+REMOTEFS_DEFAULT_OPTIONS,remotefs,extensions:packages/remotefs,setting,yes,env+help,ANFS_REMOTEFS_DEFAULT_OPTIONS,
+REMOTEFS_MOUNT_HOME,remotefs,extensions:packages/remotefs,setting,yes,env+help+readme,ANFS_REMOTEFS_MOUNT_DIR,not a register directory: _DIR
+REMOTEFS_MOUNT_TIMEOUT,remotefs,extensions:packages/remotefs,setting,yes,env+help,ANFS_REMOTEFS_MOUNT_TIMEOUT,
+REMOTEFS_SSHFS,remotefs,extensions:packages/remotefs,setting,yes,env+help+readme,ANFS_REMOTEFS_SSHFS,
+REMOTEFS_STAT_TIMEOUT,remotefs,extensions:packages/remotefs,setting,yes,env+help,ANFS_REMOTEFS_STAT_TIMEOUT,
+RSM_NARRATIVE,rsm,kernel:packages/rsm,setting,yes,env+help+readme,ANFS_RSM_NARRATIVE,
+RSM_NARRATIVE_TIMEOUT,rsm,kernel:packages/rsm,setting,yes,env+help+readme,ANFS_RSM_NARRATIVE_TIMEOUT,
+RSM_PLAIN_WORDS,rsm,kernel:packages/rsm,setting,yes,env+readme,ANFS_RSM_PLAIN_WORDS,
+RSM_RETRIES,rsm,kernel:packages/rsm,setting,yes,env+help+readme,ANFS_RSM_RETRIES,
+TSM_AUTHKEY_MODE,tsm,kernel:packages/tsm,setting,yes,env+help+readme,ANFS_TSM_AUTHKEY_MODE,
+TSM_AUTOJOIN,tsm,kernel:packages/tsm,setting,yes,env+help+readme,ANFS_TSM_AUTOJOIN,
+TSM_SECRETS_CMD,tsm,kernel:packages/tsm,setting,yes,env+help+readme,ANFS_TSM_SECRETS_CMD,sardine's: one secrets command for every tool may retire it
+TSM_SECRETS_FILES,tsm,kernel:packages/tsm,setting,yes,env+help+readme,ANFS_TSM_SECRETS_FILES,sardine's
+TSM_TAILSCALE_HOME,tsm,kernel:packages/tsm,setting,yes,help,ANFS_TSM_TAILSCALE_DIR,"tailscale's own config directory: not anfs's, not the register's: _DIR"
+VENTOY_ARCH,ventoy,extensions:packages/ventoy,setting,yes,env+help+readme,ANFS_VENTOY_ARCH,
+VENTOY_DISK,ventoy,extensions:packages/ventoy,setting,yes,env+help+readme,ANFS_VENTOY_DISK,
+VENTOY_HOME,ventoy,extensions:packages/ventoy,setting,yes,env+help+readme,ANFS_VENTOY_DIR,not a register directory: _DIR
+VENTOY_IMAGE_SIZE,ventoy,extensions:packages/ventoy,setting,yes,env+help+readme,ANFS_VENTOY_IMAGE_SIZE,
+VENTOY_REMOUNT_WAIT,ventoy,extensions:packages/ventoy,setting,yes,env+readme,ANFS_VENTOY_REMOUNT_WAIT,
+VRM_CHECKOUTS,vrm,kernel:packages/vrm,setting,yes,env+help+readme,ANFS_VRM_CHECKOUTS,
+VRM_GITHUB_API,vrm,kernel:packages/vrm,setting,yes,env+readme,ANFS_VRM_GITHUB_API,
+VRM_GITHUB_HOST,vrm,kernel:packages/vrm,setting,yes,env+readme,ANFS_VRM_GITHUB_HOST,
+VRM_RUN_APPEAR,vrm,kernel:packages/vrm,setting,yes,env+help+readme,ANFS_VRM_RUN_APPEAR,
+VRM_WAIT_INTERVAL,vrm,kernel:packages/vrm,setting,yes,env+help+readme,ANFS_VRM_WAIT_INTERVAL,
+VRM_WAIT_TIMEOUT,vrm,kernel:packages/vrm,setting,yes,env+help+readme,ANFS_VRM_WAIT_TIMEOUT,
+VSM_ACCOUNT,vsm,extensions:packages/vsm,setting,yes,env+help+readme,ANFS_VSM_ACCOUNT,
+VSM_CACHE_TTL,vsm,extensions:packages/vsm,setting,yes,env+help+readme,ANFS_VSM_CACHE_TTL,
+VSM_MAX_CACHE_TTL,vsm,extensions:packages/vsm,setting,yes,env+help+readme,ANFS_VSM_MAX_CACHE_TTL,
+VSM_SOURCE,vsm,extensions:packages/vsm,setting,yes,env+help+readme,ANFS_VSM_SOURCE,
+WSM_ANFS,wsm,kernel:packages/wsm,setting,yes,env+help+readme,ANFS_WSM_ANFS,
+WSM_ON_ENTER,wsm,kernel:packages/wsm,setting,yes,env+help+readme,ANFS_WSM_ON_ENTER,
+WSM_ON_ENTER_OVERRIDE,wsm,kernel:packages/wsm,setting,yes,env+help+readme,ANFS_WSM_ON_ENTER_OVERRIDE,
+AGM_CACHE_HOME,agm,extensions:packages/claude,path,yes,readme,ANFS_AGM_CACHE_HOME,a tool's directory (anfs_tool_paths)
+AGM_STATE_HOME,agm,kernel:packages/agm,path,yes,readme,ANFS_AGM_STATE_HOME,a tool's directory (anfs_tool_paths)
+(new) ANFS_CACHE_ISOS_HOME,anfs,-,path,yes,-,ANFS_CACHE_ISOS_HOME,"the root cache.isos, for ANFS_ISO_HOME"
+(new) ANFS_LIB_HOME,anfs,-,path,yes,-,ANFS_LIB_HOME,weasel (anfs-3bcqh): the base lib (~/.local/lib/anfs)
+(new) ANFS_LIB_TOOLS_HOME,anfs,-,path,yes,-,ANFS_LIB_TOOLS_HOME,weasel: the root lib.tools
+ANFS_CACHE_HOME,anfs,kernel:distro/lib/anfs,path,yes,readme,ANFS_CACHE_HOME,a base
+ANFS_CONFIG_HOME,anfs,kernel:distro/lib/anfs;runtime:go/internal/config,path,yes,readme,ANFS_CONFIG_HOME,a base
+ANFS_DATA_HOME,anfs,extensions:packages/claude;kernel:distro/lib/anfs;kernel:packages/dsm;+1,path,yes,readme,ANFS_DATA_HOME,a base
+ANFS_ISO_HOME,anfs,kernel:distro/lib/anfs;kernel:packages/core,path,yes,env-internal+readme,ANFS_CACHE_ISOS_HOME,"a register row (iso cache isos/...); today an override outside the register, declared Internal"
+ANFS_STATE_HOME,anfs,kernel:containers/ui;kernel:distro/bin;kernel:distro/lib/anfs;+3,path,yes,readme,ANFS_STATE_HOME,a base
+ANFSD_CONFIG_HOME,anfsd,runtime:go/internal/config,path,yes,none,ANFS_ANFSD_CONFIG_HOME,
+ANFSD_STATE_HOME,anfsd,runtime:go/internal/config,path,yes,readme,ANFS_ANFSD_STATE_HOME,
+CIM_CACHE_HOME,cim,extensions:packages/cloud-infrastructure-manager,path,yes,readme,ANFS_CIM_CACHE_HOME,a tool's directory (anfs_tool_paths)
+CIM_CONFIG_HOME,cim,extensions:packages/cloud-infrastructure-manager,path,yes,none,ANFS_CIM_CONFIG_HOME,a tool's directory (anfs_tool_paths)
+CIM_DATA_HOME,cim,extensions:packages/cloud-infrastructure-manager,path,yes,none,ANFS_CIM_DATA_HOME,a tool's directory (anfs_tool_paths)
+CIM_STATE_HOME,cim,extensions:packages/cloud-infrastructure-manager,path,yes,none,ANFS_CIM_STATE_HOME,a tool's directory (anfs_tool_paths)
+DSM_CACHE_HOME,dsm,kernel:packages/dsm,path,yes,none,ANFS_DSM_CACHE_HOME,a tool's directory (anfs_tool_paths)
+NATS_STATE_HOME,nats,kernel:packages/nats,path,yes,none,ANFS_NATS_STATE_HOME,a tool's directory (anfs_tool_paths)
+PCM_CACHE_HOME,pcm,kernel:packages/pcm,path,yes,none,ANFS_PCM_CACHE_HOME,a tool's directory (anfs_tool_paths)
+PCM_CONFIG_HOME,pcm,kernel:packages/pcm,path,yes,help+readme,ANFS_PCM_CONFIG_HOME,a tool's directory (anfs_tool_paths)
+PCM_DATA_HOME,pcm,kernel:packages/pcm,path,yes,help+readme,ANFS_PCM_DATA_HOME,a tool's directory (anfs_tool_paths)
+PCM_STATE_HOME,pcm,extensions:containers/authentik;extensions:containers/glitchtip;extensions:containers/openbao;+3,path,yes,help+readme,ANFS_PCM_STATE_HOME,"a tool's directory (anfs_tool_paths); read by resources (compose, steps)"
+PMM_CACHE_HOME,pmm,kernel:packages/pmm,path,yes,help+readme,ANFS_PMM_CACHE_HOME,a tool's directory (anfs_tool_paths)
+PMM_CONFIG_HOME,pmm,kernel:packages/pmm,path,yes,help+readme,ANFS_PMM_CONFIG_HOME,a tool's directory (anfs_tool_paths)
+PMM_DATA_HOME,pmm,kernel:packages/pmm,path,yes,help+readme,ANFS_PMM_DATA_HOME,a tool's directory (anfs_tool_paths)
+PMM_STATE_HOME,pmm,kernel:packages/pmm,path,yes,help+readme,ANFS_PMM_STATE_HOME,a tool's directory (anfs_tool_paths)
+PPM_CACHE_HOME,ppm,kernel:distro/lib/ppm,path,yes,none,ANFS_PPM_CACHE_HOME,a tool's directory (anfs_tool_paths)
+PPM_STATE_HOME,ppm,kernel:distro/lib/ppm,path,yes,readme,ANFS_PPM_STATE_HOME,a tool's directory (anfs_tool_paths)
+PSM_CONFIG_HOME,psm,kernel:packages/psm,path,yes,help,ANFS_PSM_CONFIG_HOME,a tool's directory (anfs_tool_paths)
+PSM_STATE_HOME,psm,kernel:packages/psm,path,yes,readme,ANFS_PSM_STATE_HOME,a tool's directory (anfs_tool_paths)
+RPI_IMAGER_CONFIG_HOME,rpi-imager,extensions:packages/rpi-imager,path,yes,help,ANFS_RPI_IMAGER_CONFIG_HOME,a tool's directory (anfs_tool_paths)
+WIM_CACHE_HOME,wim,kernel:packages/wim,path,yes,readme,ANFS_WIM_CACHE_HOME,a tool's directory (anfs_tool_paths)
+WSM_STATE_HOME,wsm,kernel:packages/wsm,path,yes,readme,ANFS_WSM_STATE_HOME,a tool's directory (anfs_tool_paths)
+AGM_AGENT,agm,extensions:packages/bosun;extensions:packages/claude;kernel:packages/agm,context,yes,env-internal+help+readme,ANFS_ACTOR,one actor: <harness>[:<session>] (Q)
+AGM_HOOK,agm,kernel:packages/agm,context,yes,env-internal,ANFS_AGM_HOOK,
+AGM_SESSION_NAME,agm,extensions:packages/claude;kernel:packages/agm,context,yes,env-internal+help+readme,ANFS_AGM_SESSION_NAME,
+(new) ANFS_ORGANIZATION,anfs,-,context,yes,-,(none),not added: pigeon Q4 a (the organisation is ANFS_SPACE's first segment)
+ANFS_ACTOR,anfs,extensions:packages/claude;kernel:distro/lib/anfs;kernel:packages/agm;+6,context,yes,env-internal+readme,ANFS_ACTOR,
+ANFS_COORDINATOR,anfs,extensions:packages/claude,context,yes,readme,ANFS_AGM_COORDINATOR,
+ANFS_DEBUG,anfs,kernel:distro/bin;kernel:distro/lib/anfs;kernel:packages/core,context,yes,env-internal+readme,ANFS_DEBUG,
+ANFS_EVENT,anfs,runtime:go/cmd/anfsd;runtime:go/internal/land;runtime:go/internal/postmerge;+1,context,yes,readme,ANFS_EVENT_FILE,
+ANFS_EVENT_SPOOL,anfs,kernel:distro/lib/anfs;kernel:packages/core;runtime:go/cmd/anfsd;+3,context,yes,env-internal+readme,ANFS_EVENT_SPOOL_DIR,
+ANFS_IMAGE_ARCH,anfs,kernel:packages/pmm,context,yes,readme,ANFS_PMM_IMAGE_ARCH,
+ANFS_IMAGE_GUEST_EXEC,anfs,kernel:packages/pmm,context,yes,readme,ANFS_PMM_IMAGE_GUEST_EXEC,
+ANFS_IMAGE_GUEST_PUSH,anfs,kernel:packages/pmm,context,yes,readme,ANFS_PMM_IMAGE_GUEST_PUSH,
+ANFS_IMAGE_NAME,anfs,kernel:packages/pmm,context,yes,readme,ANFS_PMM_IMAGE_NAME,
+ANFS_IMAGE_USER,anfs,extensions:images/app-host;extensions:images/proxmox;extensions:images/rails-dev;+6,context,yes,readme,ANFS_PMM_IMAGE_USER,
+ANFS_IMAGE_WORK,anfs,kernel:packages/pmm,context,yes,readme,ANFS_PMM_IMAGE_WORK_DIR,
+ANFS_JOB,anfs,extensions:packages/1password;extensions:packages/bitwarden;extensions:packages/claude;+36,context,yes,env-internal+readme,ANFS_JOB,
+ANFS_JOB_TMP,anfs,kernel:packages/agm;kernel:packages/core,context,yes,env-internal+readme,ANFS_JOB_TMP_DIR,
+ANFS_JSON,anfs,kernel:distro/bin;kernel:distro/lib/anfs;kernel:packages/core,context,yes,env-internal+help,ANFS_JSON,
+ANFS_LOG,anfs,kernel:distro/bin;kernel:distro/lib/anfs;kernel:packages/core;+3,context,yes,env-internal+help+readme,ANFS_LOG,
+ANFS_MACHINE_ENV,anfs,kernel:packages/pmm,context,yes,none,ANFS_PMM_MACHINE_ENV,
+ANFS_MACHINE_NAME,anfs,extensions:images/proxmox;kernel:packages/pmm,context,yes,readme,ANFS_PMM_MACHINE_NAME,"read by resources (compose, steps)"
+ANFS_MACHINE_SOURCE,anfs,kernel:packages/pmm,context,yes,none,ANFS_PMM_MACHINE_SOURCE,
+ANFS_MESSAGE_HINT,anfs,extensions:packages/claude,context,yes,readme,ANFS_AGM_MESSAGE_HINT,
+ANFS_NOTIFY_MESSAGE,anfs,kernel:packages/core,context,yes,env-internal+readme,ANFS_NOTIFY_MESSAGE,
+ANFS_NOTIFY_TITLE,anfs,kernel:packages/core,context,yes,env-internal+readme,ANFS_NOTIFY_TITLE,
+ANFS_QUIET,anfs,kernel:distro/lib/anfs;kernel:packages/core;kernel:packages/wsm,context,yes,env-internal+readme,ANFS_QUIET,
+ANFS_RPC,anfs,kernel:distro/bin;kernel:distro/lib/anfs;kernel:distro/lib/ppm;+3,context,yes,env-internal+help+readme,ANFS_RPC,
+ANFS_RUN,anfs,extensions:packages/claude;kernel:packages/agm;kernel:packages/core;+4,context,yes,env-internal+help+readme,ANFS_RUN,
+ANFS_SANDBOX,anfs,kernel:distro/lib/anfs;kernel:packages/agm;kernel:packages/pmm,context,yes,readme,ANFS_AGM_SANDBOX,
+ANFS_SANDBOX_CHANGED,anfs,kernel:packages/agm,context,yes,readme,ANFS_AGM_SANDBOX_CHANGED,
+ANFS_SANDBOX_PATH,anfs,kernel:packages/agm,context,yes,readme,ANFS_AGM_SANDBOX_DIR,
+ANFS_SCOPE_RUN,anfs,kernel:distro/lib/anfs;kernel:packages/core;runtime:go/internal/rpc,context,yes,env-internal+readme,ANFS_SCOPE_RUN,
+ANFS_SHELL,anfs,extensions:packages/cli;extensions:packages/fnox;extensions:packages/herdr;+8,context,yes,help+readme,ANFS_CLI_SHELL,extensions' shell packages: core's prefix used by an extension
+ANFS_SPACE,anfs,kernel:distro/lib/anfs;kernel:packages/agm;kernel:packages/core;+1,context,yes,env-internal+help+readme,ANFS_SPACE,
+ANFS_TIME,anfs,kernel:distro/lib/anfs;kernel:packages/core,context,yes,env+readme,ANFS_TIME,--time's form; also a setting in anfs.env (both today)
+ANFS_TRACE,anfs,kernel:distro/lib/anfs;kernel:packages/core,context,yes,env-internal+readme,ANFS_TRACE,
+ANFS_VERBOSE,anfs,kernel:distro/lib/anfs;kernel:packages/core,context,yes,env-internal+readme,ANFS_VERBOSE,
+ANFSD_NOTIFY,anfsd,runtime:go/cmd/anfsd;runtime:go/internal/config,context,yes,readme,ANFS_ANFSD_NOTIFY,
+DSM_AGENT,dsm,extensions:packages/bosun;extensions:packages/claude;kernel:packages/agm;+2,context,yes,env-internal+help+readme,ANFS_ACTOR,one actor: <harness>[:<session>] (Q)
+DSM_SESSION,dsm,extensions:packages/claude;kernel:packages/dsm,context,yes,env-internal+readme,ANFS_ACTOR,one actor: <harness>[:<session>] (Q)
+PCM_DEPENDENT,pcm,extensions:containers/authentik;extensions:containers/glitchtip;extensions:containers/postgres;+2,context,yes,readme,ANFS_PCM_DEPENDENT,
+PCM_PODMAN_SOCKET,pcm,extensions:containers/authentik;extensions:containers/dockge;extensions:containers/traefik;+1,context,yes,env-internal+readme,ANFS_PCM_PODMAN_SOCKET,"read by resources (compose, steps)"
+PCM_POSTGRES_DATABASE,pcm,extensions:containers/authentik;extensions:containers/gitlab;extensions:containers/n8n;+1,context,yes,none,ANFS_PCM_POSTGRES_DATABASE,"read by resources (compose, steps)"
+PCM_POSTGRES_HOST,pcm,extensions:containers/authentik;extensions:containers/gitlab;extensions:containers/n8n;+1,context,yes,readme,ANFS_PCM_POSTGRES_HOST,"read by resources (compose, steps)"
+PCM_POSTGRES_PORT,pcm,extensions:containers/authentik;extensions:containers/gitlab;extensions:containers/n8n;+1,context,yes,none,ANFS_PCM_POSTGRES_PORT,"read by resources (compose, steps)"
+PCM_POSTGRES_USER,pcm,extensions:containers/authentik;extensions:containers/gitlab;extensions:containers/n8n;+1,context,yes,none,ANFS_PCM_POSTGRES_USER,"read by resources (compose, steps)"
+PCM_PROJECT,pcm,extensions:containers/authentik;extensions:containers/glitchtip;extensions:containers/postgres;+2,context,yes,readme,ANFS_PCM_PROJECT,
+PCM_SERVICE,pcm,extensions:containers/postgres;kernel:packages/pcm,context,yes,env-internal+readme,ANFS_PCM_SERVICE,
+PCM_UPGRADE_BACKUP,pcm,extensions:containers/postgres;kernel:packages/pcm,context,yes,readme,ANFS_PCM_UPGRADE_BACKUP,
+PCM_UPGRADE_DATA,pcm,extensions:containers/postgres;kernel:packages/pcm,context,yes,readme,ANFS_PCM_UPGRADE_DATA,
+PCM_UPGRADE_FROM_IMAGE,pcm,extensions:containers/postgres;kernel:packages/pcm,context,yes,readme,ANFS_PCM_UPGRADE_FROM_IMAGE,
+PCM_UPGRADE_SOURCE,pcm,extensions:containers/postgres;kernel:packages/pcm,context,yes,readme,ANFS_PCM_UPGRADE_SOURCE,
+PCM_UPGRADE_TO_IMAGE,pcm,extensions:containers/postgres;kernel:packages/pcm,context,yes,readme,ANFS_PCM_UPGRADE_TO_IMAGE,
+PCM_VALKEY_URL,pcm,extensions:containers/glitchtip;extensions:containers/penpot;extensions:containers/valkey,context,yes,readme,ANFS_PCM_VALKEY_URL,"read by resources (compose, steps)"
+PCM_VOLUMES_HOME,pcm,extensions:containers/authentik;extensions:containers/dnsmasq;extensions:containers/dockge;+11,context,yes,env-internal+help+readme,ANFS_PCM_VOLUMES_DIR,"read by resources (compose, steps)"
+ANFS_NOTIFY_VAPID_PRIVATE_KEY,anfs,kernel:packages/core,secret,secret,env-internal+readme,ANFS_NOTIFY_VAPID_PRIVATE_KEY,"sardine, orbit"
+ANFS_NOTIFY_VAPID_PUBLIC_KEY,anfs,kernel:packages/core,secret,secret,env-internal+readme,ANFS_NOTIFY_VAPID_PUBLIC_KEY,"sardine, orbit"
+ANFS_RPC_TOKEN,anfs,kernel:packages/pcm,secret,secret,readme,ANFS_RPC_TOKEN,the API's token given to a container: sardine
+CIM_PROXMOX_API_TOKEN,cim,extensions:packages/cloud-infrastructure-manager,secret,secret,env-internal+help+readme,CIM_PROXMOX_API_TOKEN,sardine
+CIM_SSH_PRIVATE_KEY,cim,extensions:packages/cloud-infrastructure-manager,secret,secret,env-internal+help+readme,CIM_SSH_PRIVATE_KEY,sardine
+PCM_POSTGRES_PASSWORD,pcm,extensions:containers/authentik;extensions:containers/gitlab;extensions:containers/n8n;+1,secret,secret,readme,ANFS_PCM_POSTGRES_PASSWORD,"a dependency's credential given to a container: sardine; read by resources (compose, steps)"
+AGM_DRAIN_POLL,agm,kernel:packages/agm,test,no,env-internal,AGM_DRAIN_POLL,
+AGM_NOW,agm,kernel:packages/agm,test,no,env-internal,AGM_NOW,
+AGM_STOP_GRACE,agm,kernel:packages/agm,test,no,env-internal,AGM_STOP_GRACE,
+AGM_SWEEP_GRACE,agm,kernel:packages/agm,test,no,env-internal,AGM_SWEEP_GRACE,
+ANFS_EVENT_TEST_MS,anfs,kernel:distro/lib/anfs;kernel:packages/agm;kernel:packages/core,test,no,env-internal,_ANFS_EVENT_TEST_MS,
+ANFS_EVENT_TICK,anfs,kernel:distro/lib/anfs;kernel:packages/core,test,no,env-internal+readme,_ANFS_EVENT_TICK,
+ANFS_EVENT_TICKS,anfs,kernel:distro/lib/anfs;kernel:packages/core,test,no,env-internal+readme,_ANFS_EVENT_TICKS,
+ANFS_HOOKS_PIECES,anfs,kernel:distro/lib/anfs;kernel:packages/core,test,no,env-internal+readme,_ANFS_HOOKS_PIECES,
+ANFS_LEASE_NOW,anfs,kernel:distro/lib/anfs;kernel:packages/core,test,no,env-internal+readme,_ANFS_LEASE_NOW,
+ANFS_NOTIFY_OS,anfs,kernel:distro/lib/anfs;kernel:packages/core,test,no,env-internal,_ANFS_NOTIFY_OS,
+ANFS_PIN_PLATFORM,anfs,extensions:packages/ventoy;kernel:distro/lib/anfs;kernel:packages/core,test,no,env-internal+readme,_ANFS_PIN_PLATFORM,
+ANFS_RPC_END_WAIT,anfs,kernel:distro/lib/anfs;kernel:packages/core,test,no,env-internal+readme,_ANFS_RPC_END_WAIT,
+ANFS_RPC_OS,anfs,kernel:distro/lib/anfs;kernel:packages/core,test,no,env-internal+readme,_ANFS_RPC_OS,
+ANFS_RPC_PS,anfs,kernel:distro/lib/anfs;kernel:packages/core,test,no,env-internal+readme,_ANFS_RPC_PS,
+ANFS_SERVICE_OS,anfs,kernel:distro/lib/anfs;kernel:packages/core,test,no,env-internal+readme,_ANFS_SERVICE_OS,
+ANFS_TEST,anfs,kernel:distro/lib/anfs;kernel:packages/core,test,no,env-internal+readme,_ANFS_TEST,
+ANFS_TEST_FORWARD,anfs,extensions:images/truenas,test,no,readme,_ANFS_TEST_FORWARD,"undeclared; read by resources (compose, steps)"
+ANFS_TEST_GUM,anfs,kernel:distro/lib/anfs;kernel:packages/core,test,no,env-internal+readme,_ANFS_TEST_GUM,
+ANFS_TEST_SERIAL_LOG,anfs,extensions:images/truenas,test,no,readme,_ANFS_TEST_SERIAL_LOG,undeclared
+ANFS_TEST_TERMINAL,anfs,extensions:packages/bitwarden;extensions:packages/vsm;kernel:distro/lib/anfs;+1,test,no,env-internal+readme,_ANFS_TEST_TERMINAL,
+ANFS_TEST_TIMEOUT,anfs,extensions:images/truenas,test,no,readme,_ANFS_TEST_TIMEOUT,undeclared
+ANFS_TEST_UNSET,anfs,extensions:packages/claude,test,no,readme,_ANFS_TEST_UNSET,the bats helpers' isolation list
+ANFS_UPGRADE_NOW,anfs,kernel:distro/lib/anfs;kernel:packages/core,test,no,env-internal,_ANFS_UPGRADE_NOW,
+ANFS_UPGRADE_TICK,anfs,kernel:packages/core,test,no,env-internal,_ANFS_UPGRADE_TICK,
+ANFS_WEBPUSH_OPENSSL,anfs,kernel:distro/lib/anfs;kernel:packages/core,test,no,env-internal,_ANFS_WEBPUSH_OPENSSL,
+BITWARDEN_AGENT_TICK,bitwarden,extensions:packages/bitwarden,test,no,env-internal,BITWARDEN_AGENT_TICK,
+BITWARDEN_TEST_BOOT_ID,bitwarden,extensions:packages/bitwarden,test,no,env-internal+readme,BITWARDEN_TEST_BOOT_ID,
+BITWARDEN_TEST_KEYCHAIN,bitwarden,extensions:packages/bitwarden,test,no,env-internal+readme,BITWARDEN_TEST_KEYCHAIN,
+BITWARDEN_TEST_OS,bitwarden,extensions:packages/bitwarden,test,no,env-internal,BITWARDEN_TEST_OS,
+CLAUDE_IMPORT_NAME_TRY,claude-import,extensions:packages/claude,test,no,env-internal,CLAUDE_IMPORT_NAME_TRY,
+CXM_NOW,cxm,kernel:packages/cxm,test,no,env-internal,CXM_NOW,
+DSM_ALIAS_TRY,dsm,kernel:packages/dsm,test,no,env-internal,DSM_ALIAS_TRY,
+DSM_ID_TRY,dsm,kernel:packages/dsm,test,no,env-internal,DSM_ID_TRY,
+DSM_NOW,dsm,kernel:packages/dsm;kernel:packages/rsm;kernel:packages/wim,test,no,env-internal+help,DSM_NOW,
+DVM_OS_RELEASE,dvm,kernel:packages/dvm,test,no,env-internal,DVM_OS_RELEASE,
+DVM_UNAME,dvm,kernel:packages/dvm,test,no,env-internal,DVM_UNAME,
+PCM_ORG,pcm,kernel:packages/pcm,test,no,env-internal,PCM_TEST_ORG,a test's organisation
+PCM_TOOLKIT_OS,pcm,kernel:packages/pcm,test,no,env-internal,PCM_TOOLKIT_OS,
+PMM_HOST_ARCH,pmm,kernel:packages/pmm,test,no,env-internal,PMM_HOST_ARCH,
+PMM_HOST_CPU,pmm,kernel:packages/pmm,test,no,env-internal+readme,PMM_HOST_CPU,
+PMM_HOST_OS,pmm,kernel:packages/pmm,test,no,env-internal,PMM_HOST_OS,
+PMM_KVM_DEV,pmm,kernel:packages/pmm,test,no,env-internal,PMM_KVM_DEV,
+PMM_PROC_CMDLINE,pmm,kernel:packages/pmm,test,no,env-internal+readme,PMM_PROC_CMDLINE,
+PMM_SYS_MODULE,pmm,kernel:packages/pmm,test,no,env-internal+readme,PMM_SYS_MODULE,
+PMM_SYS_NET,pmm,kernel:packages/pmm,test,no,env-internal+readme,PMM_SYS_NET,
+PPM_OS_RELEASE,ppm,kernel:distro/lib/anfs,test,no,none,PPM_OS_RELEASE,undeclared
+RSM_NOW,rsm,kernel:packages/rsm,test,no,env-internal,RSM_NOW,
+VRM_NOW,vrm,kernel:packages/vrm,test,no,env-internal,VRM_NOW,
+AG_PAUSE_REASON,-,kernel:packages/agm,internal,no,none,AG_PAUSE_REASON,"a file's or a library's global, read with a default"
+AG_PAUSE_WHY,-,kernel:packages/agm,internal,no,none,AG_PAUSE_WHY,"a file's or a library's global, read with a default"
+AH_WHY,-,kernel:packages/agm,internal,no,none,AH_WHY,"a file's or a library's global, read with a default"
+AJ_ALIAS,-,kernel:packages/agm,internal,no,none,AJ_ALIAS,"a file's or a library's global, read with a default"
+BENCH_FAIL,-,kernel:distro/lib/anfs,internal,no,help,BENCH_FAIL,"a file's or a library's global, read with a default"
+BENCH_FIXTURES,-,kernel:distro/lib/anfs,internal,no,none,BENCH_FIXTURES,"a file's or a library's global, read with a default"
+BENCH_FLOOR,-,kernel:distro/lib/anfs,internal,no,help,BENCH_FLOOR,"a file's or a library's global, read with a default"
+BENCH_SIZES,-,kernel:distro/lib/anfs;kernel:packages/vrm,internal,no,none,BENCH_SIZES,"a file's or a library's global, read with a default"
+BENCH_TIMEOUT,-,kernel:distro/lib/anfs,internal,no,none,BENCH_TIMEOUT,"a file's or a library's global, read with a default"
+BIN_DIR,-,extensions:packages/zsh,internal,no,help+readme,BIN_DIR,"a file's or a library's global, read with a default"
+BOSUN,-,extensions:packages/bosun,internal,no,env-internal+readme,BOSUN,"a file's or a library's global, read with a default"
+CFG_ADR_DIR,-,kernel:packages/dsm,internal,no,none,CFG_ADR_DIR,"a file's or a library's global, read with a default"
+CFG_ADR_PATTERN,-,kernel:packages/dsm,internal,no,none,CFG_ADR_PATTERN,"a file's or a library's global, read with a default"
+CFG_ERR,-,kernel:packages/dsm,internal,no,none,CFG_ERR,"a file's or a library's global, read with a default"
+CFG_GLOSS_CONSUMERS,-,kernel:packages/dsm,internal,no,none,CFG_GLOSS_CONSUMERS,"a file's or a library's global, read with a default"
+CFG_STD_DIR,-,kernel:packages/dsm,internal,no,none,CFG_STD_DIR,"a file's or a library's global, read with a default"
+CFG_TYPES,-,kernel:packages/dsm,internal,no,none,CFG_TYPES,"a file's or a library's global, read with a default"
+CO_WINDOW,-,kernel:packages/agm,internal,no,help,CO_WINDOW,"a file's or a library's global, read with a default"
+CS_AN_CUR,-,kernel:packages/wsm,internal,no,help,CS_AN_CUR,"a file's or a library's global, read with a default"
+CS_AN_WANT,-,kernel:packages/wsm,internal,no,help,CS_AN_WANT,"a file's or a library's global, read with a default"
+CS_CUR,-,kernel:packages/wsm,internal,no,help,CS_CUR,"a file's or a library's global, read with a default"
+DISCOVERED_LOCAL,-,extensions:packages/cloud-infrastructure-manager,internal,no,none,DISCOVERED_LOCAL,"a file's or a library's global, read with a default"
+FAKE_CTL,-,runtime:go/internal/testfake,internal,no,none,FAKE_CTL,"a file's or a library's global, read with a default"
+FAKE_JOBS,-,runtime:go/internal/testfake,internal,no,none,FAKE_JOBS,"a file's or a library's global, read with a default"
+FAKE_LOG,-,runtime:go/internal/testfake,internal,no,none,FAKE_LOG,"a file's or a library's global, read with a default"
+FM_HOME,-,extensions:packages/firstmate,internal,no,help+readme,FM_HOME,"a file's or a library's global, read with a default"
+HCA_SHELL,-,extensions:packages/herdr,internal,no,readme,HCA_SHELL,"a file's or a library's global, read with a default"
+HC_SCOPE,-,extensions:packages/herdr,internal,no,none,HC_SCOPE,"a file's or a library's global, read with a default"
+HC_SESSION,-,extensions:packages/herdr,internal,no,help+readme,HC_SESSION,"a file's or a library's global, read with a default"
+HC_SOCKET,-,extensions:packages/herdr,internal,no,readme,HC_SOCKET,"a file's or a library's global, read with a default"
+HC_TERMINAL_ID,-,extensions:packages/herdr,internal,no,none,HC_TERMINAL_ID,"a file's or a library's global, read with a default"
+HC_TERMINAL_SOCKET,-,extensions:packages/herdr,internal,no,readme,HC_TERMINAL_SOCKET,"a file's or a library's global, read with a default"
+HOOK_PREV,-,extensions:packages/claude,internal,no,none,HOOK_PREV,"a file's or a library's global, read with a default"
+IDX_SHOW_DB,-,kernel:packages/dsm,internal,no,none,IDX_SHOW_DB,"a file's or a library's global, read with a default"
+LIB_DIR,-,extensions:packages/zsh,internal,no,none,LIB_DIR,"a file's or a library's global, read with a default"
+LS_WHY,-,kernel:packages/wsm,internal,no,help,LS_WHY,"a file's or a library's global, read with a default"
+REC_PREFIX,-,kernel:distro/bin,internal,no,help,REC_PREFIX,"a file's or a library's global, read with a default"
+REC_SQL_ONE,-,kernel:packages/dsm,internal,no,none,REC_SQL_ONE,"a file's or a library's global, read with a default"
+REF_SCAN_NOLINKS,-,kernel:packages/dsm,internal,no,none,REF_SCAN_NOLINKS,"a file's or a library's global, read with a default"
+RM_E,-,kernel:packages/wsm,internal,no,help,RM_E,"a file's or a library's global, read with a default"
+RN_KNEW,-,kernel:distro/lib/anfs,internal,no,none,RN_KNEW,"a file's or a library's global, read with a default"
+RN_KOLD,-,kernel:distro/lib/anfs,internal,no,none,RN_KOLD,"a file's or a library's global, read with a default"
+RN_NEW,-,kernel:distro/lib/anfs,internal,no,none,RN_NEW,"a file's or a library's global, read with a default"
+RN_OLD,-,kernel:distro/lib/anfs,internal,no,none,RN_OLD,"a file's or a library's global, read with a default"
+RN_ORE,-,kernel:distro/lib/anfs,internal,no,none,RN_ORE,"a file's or a library's global, read with a default"
+RN_P1,-,kernel:distro/lib/anfs,internal,no,none,RN_P1,"a file's or a library's global, read with a default"
+RN_P2,-,kernel:distro/lib/anfs,internal,no,none,RN_P2,"a file's or a library's global, read with a default"
+RN_Q1,-,kernel:distro/lib/anfs,internal,no,none,RN_Q1,"a file's or a library's global, read with a default"
+RN_Q2,-,kernel:distro/lib/anfs,internal,no,none,RN_Q2,"a file's or a library's global, read with a default"
+RS_NAME,-,kernel:packages/rsm,internal,no,none,RS_NAME,"a file's or a library's global, read with a default"
+RS_SPACE,-,kernel:packages/rsm,internal,no,none,RS_SPACE,"a file's or a library's global, read with a default"
+SH_CONFIG,-,extensions:packages/zsh,internal,no,none,SH_CONFIG,"a file's or a library's global, read with a default"
+SP_PATH,-,kernel:packages/wsm,internal,no,help,SP_PATH,"a file's or a library's global, read with a default"
+STACK_RN_NEW,-,kernel:distro/lib/anfs,internal,no,none,STACK_RN_NEW,"a file's or a library's global, read with a default"
+STACK_RN_OLD,-,kernel:distro/lib/anfs,internal,no,none,STACK_RN_OLD,"a file's or a library's global, read with a default"
+S_BLOCK,-,extensions:packages/cloud-infrastructure-manager,internal,no,none,S_BLOCK,"a file's or a library's global, read with a default"
+S_STORAGE,-,extensions:packages/cloud-infrastructure-manager,internal,no,none,S_STORAGE,"a file's or a library's global, read with a default"
+UD_BREWS,-,kernel:packages/pmm,internal,no,none,UD_BREWS,"a file's or a library's global, read with a default"
+UP_EOL,-,kernel:packages/pcm,internal,no,none,UP_EOL,"a file's or a library's global, read with a default"
+UP_FROM_DIR,-,kernel:packages/pcm,internal,no,none,UP_FROM_DIR,"a file's or a library's global, read with a default"
+UP_GUI,-,kernel:packages/pmm,internal,no,none,UP_GUI,"a file's or a library's global, read with a default"
+UP_NEXT,-,kernel:packages/pcm,internal,no,none,UP_NEXT,"a file's or a library's global, read with a default"
+VC_FROM_V,-,kernel:packages/vrm,internal,no,help,VC_FROM_V,"a file's or a library's global, read with a default"
+WM_PREFIX,-,kernel:packages/wim,internal,no,none,WM_PREFIX,"a file's or a library's global, read with a default"
+WM_RSTORE,-,kernel:packages/wim,internal,no,none,WM_RSTORE,"a file's or a library's global, read with a default"
+WM_SID,-,kernel:packages/wim,internal,no,none,WM_SID,"a file's or a library's global, read with a default"
+W_BLOB,-,kernel:packages/wim,internal,no,none,W_BLOB,"a file's or a library's global, read with a default"
+AGM_ADAPTERS,agm,kernel:packages/agm,internal,no,env-internal,AGM_ADAPTERS,
+AGM_HC_POLL,agm,extensions:packages/herdr,internal,no,readme,AGM_HC_POLL,undeclared
+AGM_HC_SESSION,agm,extensions:packages/herdr,internal,no,readme,AGM_HC_SESSION,undeclared
+AGM_HC_SOCKET,agm,extensions:packages/herdr,internal,no,readme,AGM_HC_SOCKET,undeclared
+ANFS_ALERT_WEBHOOK,anfs,extensions:containers/telemetry,internal,no,none,_ANFS_ALERT_WEBHOOK,"undeclared; read by resources (compose, steps)"
+ANFS_AUTH_PROXY,anfs,extensions:containers/telemetry,internal,no,none,TELEMETRY_AUTH_PROXY,a container's own
+ANFS_BASH_CANDIDATES,anfs,kernel:distro/lib/anfs;kernel:packages/core,internal,no,env-internal,_ANFS_BASH_CANDIDATES,
+ANFS_BASH_REEXEC,anfs,kernel:distro/lib/anfs;kernel:packages/core,internal,no,env-internal,_ANFS_BASH_REEXEC,
+ANFS_BIN_DIR,anfs,kernel:packages/nats,internal,no,readme,_ANFS_BIN_DIR,"~/.local/bin, assigned; the SDK's ANFS_BIN is its public form"
+ANFS_CLT_LOG,anfs,kernel:install.sh,internal,no,none,_ANFS_CLT_LOG,undeclared
+ANFS_CONF_LOADED,anfs,extensions:packages/cloud-infrastructure-manager,internal,no,readme,_ANFS_CONF_LOADED,undeclared
+ANFS_CORE_DIR,anfs,kernel:distro/lib/anfs;kernel:distro/lib/ppm,internal,no,readme,_ANFS_CORE_DIR,undeclared
+ANFS_DISTRO_BIN,anfs,kernel:distro/lib/anfs,internal,no,none,_ANFS_DISTRO_BIN,undeclared
+ANFS_DRY_RUN,anfs,kernel:distro/lib/anfs;kernel:packages/core,internal,no,env-internal+readme,_ANFS_DRY_RUN,
+ANFS_EVENT_SEVERITIES,anfs,kernel:packages/dsm,internal,no,none,_ANFS_EVENT_SEVERITIES,undeclared
+ANFS_EV_SID,anfs,kernel:packages/dsm,internal,no,none,_ANFS_EV_SID,undeclared
+ANFS_EV_SPATH,anfs,kernel:packages/agm;kernel:packages/wsm,internal,no,none,_ANFS_EV_SPATH,undeclared
+ANFS_FLEET_UI_BIND,anfs,kernel:containers/fleet-ui,internal,no,readme,_ANFS_FLEET_UI_BIND,"undeclared; read by resources (compose, steps)"
+ANFS_FLEET_UI_ENVIRONMENT,anfs,kernel:containers/fleet-ui,internal,no,none,_ANFS_FLEET_UI_ENVIRONMENT,"undeclared; read by resources (compose, steps)"
+ANFS_FLEET_UI_GLITCHTIP_URL,anfs,kernel:containers/fleet-ui,internal,no,none,_ANFS_FLEET_UI_GLITCHTIP_URL,"undeclared; read by resources (compose, steps)"
+ANFS_FLEET_UI_GRAFANA_URL,anfs,kernel:containers/fleet-ui,internal,no,none,_ANFS_FLEET_UI_GRAFANA_URL,"undeclared; read by resources (compose, steps)"
+ANFS_FLEET_UI_HOSTS,anfs,kernel:containers/fleet-ui,internal,no,none,_ANFS_FLEET_UI_HOSTS,"undeclared; read by resources (compose, steps)"
+ANFS_FLEET_UI_OTLP_ENDPOINT,anfs,kernel:containers/fleet-ui,internal,no,none,_ANFS_FLEET_UI_OTLP_ENDPOINT,"undeclared; read by resources (compose, steps)"
+ANFS_FLEET_UI_PORT,anfs,kernel:containers/fleet-ui,internal,no,none,_ANFS_FLEET_UI_PORT,"undeclared; read by resources (compose, steps)"
+ANFS_FLEET_UI_REMOTE_ACTIONS,anfs,kernel:containers/fleet-ui,internal,no,none,_ANFS_FLEET_UI_REMOTE_ACTIONS,"undeclared; read by resources (compose, steps)"
+ANFS_FLEET_UI_SENTRY_DSN,anfs,kernel:containers/fleet-ui,internal,no,none,_ANFS_FLEET_UI_SENTRY_DSN,"undeclared; read by resources (compose, steps)"
+ANFS_GIT_CHECKERS,anfs,kernel:distro/lib/anfs,internal,no,readme,_ANFS_GIT_CHECKERS,undeclared
+ANFS_GIT_HOOKS,anfs,kernel:distro/lib/anfs;kernel:packages/agm;kernel:packages/core,internal,no,env-internal+readme,_ANFS_GIT_HOOKS,
+ANFS_GIT_NONE,anfs,kernel:distro/lib/anfs;kernel:packages/core,internal,no,env-internal,_ANFS_GIT_NONE,
+ANFS_GIT_PREFIX,anfs,kernel:distro/lib/anfs;kernel:packages/core,internal,no,env-internal,_ANFS_GIT_PREFIX,
+ANFS_GIT_SOURCE,anfs,kernel:distro/lib/ppm,internal,no,none,_ANFS_GIT_SOURCE,undeclared
+ANFS_GRAFANA_RUN,anfs,extensions:containers/telemetry,internal,no,none,TELEMETRY_GRAFANA_RUN,a container's own: core's prefix used by a resource
+ANFS_HOME_REAL,anfs,kernel:distro/lib/ppm,internal,no,none,_ANFS_HOME_REAL,undeclared
+ANFS_INSTALL_CORE,anfs,kernel:install.sh,internal,no,none,_ANFS_INSTALL_CORE,undeclared
+ANFS_INSTALL_FLEET,anfs,kernel:install.sh,internal,no,none,_ANFS_INSTALL_FLEET,undeclared
+ANFS_INSTALL_PACKAGES,anfs,kernel:install.sh,internal,no,readme,_ANFS_INSTALL_PACKAGES,undeclared
+ANFS_INSTALL_REPO,anfs,kernel:install.sh,internal,no,readme,_ANFS_INSTALL_REPO,undeclared
+ANFS_INSTALL_SOURCES,anfs,kernel:install.sh,internal,no,readme,_ANFS_INSTALL_SOURCES,undeclared
+ANFS_INSTALL_TAP,anfs,kernel:install.sh,internal,no,readme,_ANFS_INSTALL_TAP,undeclared
+ANFS_ISO_ARCH,anfs,extensions:packages/ventoy;kernel:distro/lib/anfs;kernel:packages/core;+1,internal,no,env-internal+help+readme,_ANFS_ISO_ARCH,a library parameter a tool sets for iso.sh
+ANFS_ISO_OFFLINE,anfs,kernel:distro/lib/anfs;kernel:packages/core,internal,no,env-internal,_ANFS_ISO_OFFLINE,a library parameter a tool sets for iso.sh
+ANFS_ISO_RELEASES,anfs,kernel:distro/lib/anfs;kernel:packages/core,internal,no,env-internal,_ANFS_ISO_RELEASES,a library parameter (iso.sh): core's noun ISO clashes with the tool iso
+ANFS_ISO_TONES,anfs,kernel:packages/core,internal,no,env-internal,_ANFS_ISO_TONES,a library parameter
+ANFS_JOB_DIR,anfs,kernel:distro/lib/anfs,internal,no,none,_ANFS_JOB_DIR,undeclared
+ANFS_JOB_SAID,anfs,kernel:distro/lib/anfs;kernel:packages/core;runtime:go/internal/land;+2,internal,no,env-internal+readme,_ANFS_JOB_SAID,
+ANFS_KINDS_FILE,anfs,kernel:distro/lib/anfs;kernel:packages/core,internal,no,env-internal,_ANFS_KINDS_FILE,
+ANFS_KV_NATS,anfs,kernel:packages/nats,internal,no,none,_ANFS_NATS_KV,bus.sh
+ANFS_LAYERS_FROM,anfs,kernel:distro/lib/anfs;kernel:packages/core,internal,no,env-internal,_ANFS_LAYERS_FROM,
+ANFS_LIB_DIR,anfs,kernel:distro/lib/anfs;kernel:distro/lib/ppm;kernel:packages/ui,internal,no,readme,_ANFS_LIB_DIR,the lib/anfs this run uses
+ANFS_LIB_INSTALLED,anfs,kernel:distro/lib/anfs,internal,no,readme,_ANFS_LIB_INSTALLED,undeclared
+ANFS_LINK_ABSOLUTE,anfs,kernel:distro/lib/anfs,internal,no,help+readme,_ANFS_LINK_ABSOLUTE,undeclared
+ANFS_LIST_COMPLETING,anfs,kernel:distro/lib/anfs;kernel:packages/core,internal,no,env-internal+readme,_ANFS_LIST_COMPLETING,
+ANFS_LIST_ORDER,anfs,kernel:distro/lib/anfs;kernel:packages/core,internal,no,env-internal+readme,_ANFS_LIST_ORDER,
+ANFS_LOCK_WHY,anfs,extensions:packages/claude;extensions:packages/pim;kernel:distro/lib/anfs;+3,internal,no,env-internal,_ANFS_LOCK_WHY,
+ANFS_LOG_ID,anfs,kernel:distro/lib/anfs;kernel:packages/core,internal,no,env-internal,_ANFS_LOG_ID,
+ANFS_MACHINE_DEFAULT,anfs,kernel:distro/lib/anfs;kernel:packages/core;kernel:packages/dsm;+1,internal,no,env-internal+readme,_ANFS_MACHINE_DEFAULT,
+ANFS_MACHINE_FILE,anfs,kernel:distro/lib/anfs;kernel:packages/core,internal,no,env-internal,_ANFS_MACHINE_FILE,
+ANFS_MF_KINDS,anfs,kernel:distro/lib/anfs;kernel:packages/core,internal,no,env-internal+readme,_ANFS_MF_KINDS,
+ANFS_MF_SRC_BASE,anfs,kernel:distro/lib/anfs;kernel:packages/core,internal,no,env-internal+help,_ANFS_MF_SRC_BASE,
+ANFS_MF_YQ_EXTRA,anfs,kernel:distro/lib/anfs;kernel:packages/core,internal,no,env-internal+help,_ANFS_MF_YQ_EXTRA,
+ANFS_MIGRATE_DECLARED,anfs,kernel:distro/lib/anfs;kernel:packages/core,internal,no,env-internal,_ANFS_MIGRATE_DECLARED,
+ANFS_MIGRATE_DRY,anfs,extensions:packages/claude;extensions:packages/mise;extensions:packages/opencode;+8,internal,no,env-internal+help,_ANFS_MIGRATE_DRY,
+ANFS_MIGRATE_MAP,anfs,extensions:packages/claude;extensions:packages/mise;extensions:packages/opencode;+6,internal,no,env-internal,_ANFS_MIGRATE_MAP,
+ANFS_MIGRATE_SERVICES,anfs,kernel:distro/lib/anfs;kernel:packages/core,internal,no,env-internal,_ANFS_MIGRATE_SERVICES,
+ANFS_MOVE_MANIFEST,anfs,kernel:distro/lib/anfs;kernel:packages/core,internal,no,env-internal,_ANFS_MOVE_MANIFEST,
+ANFS_NAME_NEST,anfs,kernel:distro/lib/anfs;kernel:packages/core,internal,no,env-internal+help+readme,_ANFS_NAME_NEST,
+ANFS_ONBOARD_FACTS,anfs,kernel:distro/lib/ppm,internal,no,none,_ANFS_ONBOARD_FACTS,undeclared
+ANFS_ONBOARD_YES,anfs,kernel:distro/lib/ppm,internal,no,none,_ANFS_ONBOARD_YES,undeclared
+ANFS_OPERATORS,anfs,extensions:containers/telemetry,internal,no,none,TELEMETRY_OPERATORS,a container's own
+ANFS_PACKAGE_BIN,anfs,kernel:distro/lib/anfs;kernel:packages/nats,internal,no,none,_ANFS_PACKAGE_BIN,undeclared
+ANFS_PACKAGE_ROOT_GIVEN,anfs,kernel:distro/lib/anfs;kernel:packages/core,internal,no,env-internal,_ANFS_PACKAGE_ROOT_GIVEN,
+ANFS_PATHS_FILE,anfs,kernel:distro/lib/anfs,internal,no,none,_ANFS_PATHS_FILE,undeclared
+ANFS_RECORD_HELD,anfs,kernel:distro/lib/anfs;kernel:packages/core,internal,no,env-internal+readme,_ANFS_RECORD_HELD,
+ANFS_REPO_AHEAD,anfs,kernel:distro/lib/anfs;kernel:packages/core,internal,no,env-internal,_ANFS_REPO_AHEAD,
+ANFS_RESOLVE_LAYERS,anfs,kernel:distro/lib/anfs;kernel:packages/core,internal,no,env-internal+readme,_ANFS_RESOLVE_LAYERS,
+ANFS_RESOLVE_MARKER,anfs,kernel:distro/lib/anfs;kernel:packages/core,internal,no,env-internal+help+readme,_ANFS_RESOLVE_MARKER,
+ANFS_RES_DRY,anfs,kernel:distro/lib/anfs;kernel:packages/core,internal,no,env-internal+help,_ANFS_RES_DRY,
+ANFS_RES_ERR,anfs,kernel:packages/vrm,internal,no,readme,_ANFS_RES_ERR,undeclared
+ANFS_RES_SHADOWED,anfs,kernel:distro/lib/anfs,internal,no,none,_ANFS_RES_SHADOWED,undeclared
+ANFS_RPC_HOME,anfs,kernel:distro/bin,internal,no,none,_ANFS_RPC_DIR,"state/rpc, assigned (rpc.sh), never moved: _HOME misleads"
+ANFS_RUN_DEFER,anfs,kernel:distro/lib/anfs;kernel:packages/core,internal,no,env-internal+readme,_ANFS_RUN_DEFER,
+ANFS_RUN_LOG,anfs,kernel:distro/lib/anfs;kernel:packages/core,internal,no,env-internal,_ANFS_RUN_LOG,
+ANFS_RUN_TAIL,anfs,kernel:distro/lib/anfs;kernel:packages/core,internal,no,env-internal,_ANFS_RUN_TAIL,
+ANFS_SANDBOX_IS_ANFS_SANDBOX,anfs,kernel:packages/agm,internal,no,none,_ANFS_SANDBOX_IS_ANFS_SANDBOX,undeclared
+ANFS_SCOPE_SPACE,anfs,kernel:distro/lib/anfs;kernel:packages/core;kernel:packages/wsm,internal,no,env-internal,_ANFS_SCOPE_SPACE,
+ANFS_SCOPE_TRIED,anfs,kernel:distro/lib/anfs;kernel:packages/wsm,internal,no,none,_ANFS_SCOPE_TRIED,undeclared
+ANFS_SECTION_DECLARED,anfs,kernel:packages/core,internal,no,env-internal,_ANFS_SECTION_DECLARED,
+ANFS_SECTION_DEFAULT,anfs,kernel:packages/agm;kernel:packages/dsm;kernel:packages/psm,internal,no,readme,_ANFS_SECTION_DEFAULT,undeclared
+ANFS_SERVICE_PATH_DECLARED,anfs,kernel:distro/lib/anfs,internal,no,none,_ANFS_SERVICE_PATH_DECLARED,undeclared
+ANFS_SETUP_AS,anfs,kernel:distro/lib/anfs;kernel:packages/core,internal,no,env-internal+help,_ANFS_SETUP_AS,
+ANFS_SETUP_BASE,anfs,kernel:distro/lib/anfs;kernel:packages/core,internal,no,env-internal+help,_ANFS_SETUP_BASE,
+ANFS_SETUP_DEV,anfs,kernel:distro/lib/anfs;kernel:packages/core,internal,no,env-internal+help,_ANFS_SETUP_DEV,
+ANFS_SETUP_LAYERS,anfs,kernel:distro/lib/anfs;kernel:packages/core,internal,no,env-internal,_ANFS_SETUP_LAYERS,
+ANFS_SETUP_REPO,anfs,kernel:distro/lib/anfs;kernel:packages/core,internal,no,env-internal+help,_ANFS_SETUP_REPO,
+ANFS_SETUP_SOURCES,anfs,kernel:distro/bin;kernel:distro/lib/anfs;kernel:packages/core,internal,no,env-internal,_ANFS_SETUP_SOURCES,
+ANFS_SKILL_DRY,anfs,kernel:distro/lib/anfs;kernel:packages/core,internal,no,env-internal+help,_ANFS_SKILL_DRY,
+ANFS_SKILL_HELD,anfs,kernel:distro/lib/anfs,internal,no,none,_ANFS_SKILL_HELD,undeclared
+ANFS_SOURCES_HOME,anfs,kernel:distro/lib/anfs;kernel:distro/lib/ppm;kernel:packages/core,internal,no,env-internal+readme,_ANFS_SOURCES_DIR,"derived from the root data.sources, whose override is ANFS_DATA_SOURCES_HOME; exporting this one is silently ignored"
+ANFS_SRC_KIND,anfs,kernel:distro/lib/ppm;kernel:packages/pmm,internal,no,none,_ANFS_SRC_KIND,undeclared
+ANFS_SVC_UNLOAD_WAIT,anfs,kernel:distro/lib/anfs,internal,no,readme,_ANFS_SVC_UNLOAD_WAIT,undeclared
+ANFS_TABLE,anfs,kernel:distro/bin;kernel:distro/lib/anfs;kernel:distro/lib/ppm;+6,internal,no,env-internal+help+readme,_ANFS_TABLE,
+ANFS_TABLE_EMPTY,anfs,kernel:distro/lib/anfs;kernel:distro/lib/ppm;kernel:packages/core,internal,no,env-internal+help+readme,_ANFS_TABLE_EMPTY,
+ANFS_TABLE_EMPTY_NEXT,anfs,kernel:distro/lib/anfs;kernel:distro/lib/ppm;kernel:packages/core,internal,no,env-internal+help+readme,_ANFS_TABLE_EMPTY_NEXT,
+ANFS_TABLE_FLEX,anfs,kernel:distro/lib/anfs;kernel:packages/core,internal,no,env-internal+help+readme,_ANFS_TABLE_FLEX,
+ANFS_TABLE_NOCACHE,anfs,kernel:distro/lib/anfs;kernel:packages/core,internal,no,env-internal,_ANFS_TABLE_NOCACHE,
+ANFS_TABLE_TONES,anfs,kernel:distro/lib/anfs;kernel:packages/core,internal,no,env-internal+help,_ANFS_TABLE_TONES,
+ANFS_TABLE_WIDTH,anfs,kernel:distro/lib/anfs;kernel:packages/core,internal,no,env-internal,_ANFS_TABLE_WIDTH,
+ANFS_UPGRADE_TIMER,anfs,kernel:packages/core,internal,no,env-internal+readme,_ANFS_UPGRADE_TIMER,
+ANFS_VALIDATE_TREE,anfs,extensions:packages/pim;kernel:packages/dvm;kernel:packages/hrm;+2,internal,no,none,_ANFS_VALIDATE_TREE,undeclared
+ANFS_VERBS_FILE,anfs,kernel:distro/lib/anfs,internal,no,none,_ANFS_VERBS_FILE,undeclared
+ANFS_BUS_ACK_V2,anfs-bus,kernel:packages/nats,internal,no,none,_ANFS_NATS_ACK_V2,bus.sh
+ANFS_BUS_ANFSD_FROM,anfs-bus,kernel:packages/anfsd,internal,no,none,_ANFS_NATS_ANFSD_FROM,bus.sh
+ANFS_BUS_DVM,anfs-bus,kernel:packages/nats,internal,no,none,_ANFS_NATS_DVM,bus.sh
+ANFS_CALLBACK_FAILED,anfs-callback,kernel:packages/core,internal,no,env-internal+readme,ANFS_CALLBACK_FAILED,
+ANFS_UI_APP,anfs-ui,kernel:packages/ui,internal,no,env-internal+help+readme,_ANFS_UI_APP,
+ANFS_UI_BREW_PREFIXES,anfs-ui,kernel:packages/ui,internal,no,env-internal,_ANFS_UI_BREW_PREFIXES,
+ANFS_UI_BUS_URL,anfs-ui,kernel:containers/ui,internal,no,readme,_ANFS_UI_BUS_URL,"undeclared; read by resources (compose, steps)"
+ANFS_UI_COLLECTIONS,anfs-ui,kernel:packages/ui,internal,no,help+readme,_ANFS_UI_COLLECTIONS,exported by the ui's launcher to its own app
+ANFS_UI_DOCS_DIR,anfs-ui,kernel:containers/ui,internal,no,readme,_ANFS_UI_DOCS_DIR,
+ANFS_UI_EVENTS_DIR,anfs-ui,kernel:containers/ui,internal,no,readme,_ANFS_UI_EVENTS_DIR,
+ANFS_UI_FLEET_URL,anfs-ui,kernel:containers/ui,internal,no,readme,_ANFS_UI_FLEET_URL,"undeclared; read by resources (compose, steps)"
+ANFS_UI_IMAGE,anfs-ui,kernel:containers/fleet-ui;kernel:containers/ui,internal,no,none,_ANFS_UI_IMAGE,undeclared
+ANFS_UI_MEMBERS,anfs-ui,kernel:packages/ui,internal,no,help+readme,_ANFS_UI_MEMBERS,exported to its own app
+ANFS_UI_NATIVE,anfs-ui,kernel:containers/ui;kernel:packages/ui,internal,no,help,_ANFS_UI_NATIVE,exported to its own app
+ANFS_UI_OPERATORS,anfs-ui,extensions:containers/telemetry,internal,no,readme,_ANFS_UI_OPERATORS,"undeclared; read by resources (compose, steps)"
+ANFS_UI_PLUGINS,anfs-ui,kernel:packages/ui,internal,no,help+readme,_ANFS_UI_PLUGINS,exported to its own app
+ANFS_UI_PLUGIN_ROWS,anfs-ui,kernel:packages/ui,internal,no,help+readme,_ANFS_UI_PLUGIN_ROWS,exported to its own app
+ANFS_UI_RACK_ENV,anfs-ui,kernel:packages/ui,internal,no,env-internal,_ANFS_UI_RACK_ENV,
+ANFS_UI_UP_TIMEOUT,anfs-ui,kernel:packages/ui,internal,no,env-internal,_ANFS_UI_UP_TIMEOUT,
+ANFSD_NOTIFY_CMD,anfsd,runtime:go/internal/config,internal,no,readme,ANFSD_NOTIFY_CMD,undeclared
+BITWARDEN_AGENT_ONCE,bitwarden,extensions:packages/bitwarden,internal,no,env-internal,BITWARDEN_AGENT_ONCE,
+BOSUN_AGM,bosun,extensions:packages/bosun,internal,no,env-internal+readme,BOSUN_AGM,
+BOSUN_BREW_PREFIXES,bosun,extensions:packages/bosun,internal,no,env-internal,BOSUN_BREW_PREFIXES,
+BOSUN_BUNDLE_PATH,bosun,extensions:packages/bosun,internal,no,env-internal,BOSUN_BUNDLE_PATH,
+BOSUN_INPUT_QUIET,bosun,extensions:packages/bosun,internal,no,env-internal+readme,BOSUN_INPUT_QUIET,
+BOSUN_RUBY,bosun,extensions:packages/bosun,internal,no,env-internal+help+readme,BOSUN_RUBY,
+BOSUN_SESSION_ID,bosun,extensions:packages/bosun,internal,no,env-internal+readme,BOSUN_SESSION_ID,
+BOSUN_WSM,bosun,extensions:packages/bosun,internal,no,env-internal+readme,BOSUN_WSM,
+CIM_BECOME,cim,extensions:packages/cloud-infrastructure-manager,internal,no,env-internal,CIM_BECOME,
+CIM_CHECK,cim,extensions:packages/cloud-infrastructure-manager,internal,no,env-internal,CIM_CHECK,
+CIM_COMMAND_LINE,cim,extensions:packages/cloud-infrastructure-manager,internal,no,env-internal+help,CIM_COMMAND_LINE,
+CIM_CONF_FILLED,cim,extensions:packages/cloud-infrastructure-manager,internal,no,env-internal,CIM_CONF_FILLED,
+CIM_DISCOVER_SAID,cim,extensions:packages/cloud-infrastructure-manager,internal,no,env-internal,CIM_DISCOVER_SAID,
+CIM_FOUND,cim,extensions:packages/cloud-infrastructure-manager,internal,no,env-internal,CIM_FOUND,
+CIM_LIB_DIR,cim,extensions:packages/cloud-infrastructure-manager,internal,no,help+readme,CIM_LIB_DIR,undeclared
+CIM_LOCAL,cim,extensions:packages/cloud-infrastructure-manager,internal,no,env-internal,CIM_LOCAL,
+CIM_LOCKED,cim,extensions:packages/cloud-infrastructure-manager,internal,no,env-internal,CIM_LOCKED,
+CIM_LOG,cim,extensions:packages/cloud-infrastructure-manager,internal,no,env-internal,CIM_LOG,
+CIM_MASK,cim,extensions:packages/cloud-infrastructure-manager,internal,no,env-internal,CIM_MASK,
+CIM_NEW_SLUG,cim,extensions:packages/cloud-infrastructure-manager,internal,no,env-internal,CIM_NEW_SLUG,
+CIM_PATHS_DONE,cim,extensions:packages/cloud-infrastructure-manager,internal,no,env-internal,CIM_PATHS_DONE,
+CIM_PLANNING,cim,extensions:packages/cloud-infrastructure-manager,internal,no,env-internal,CIM_PLANNING,
+CIM_PLAN_RUN,cim,extensions:packages/cloud-infrastructure-manager,internal,no,env-internal,CIM_PLAN_RUN,
+CIM_PLAYS_FP,cim,extensions:packages/cloud-infrastructure-manager,internal,no,env-internal,CIM_PLAYS_FP,
+CIM_QUIET,cim,extensions:packages/cloud-infrastructure-manager,internal,no,env-internal,CIM_QUIET,
+CIM_RECORD,cim,extensions:packages/cloud-infrastructure-manager,internal,no,env-internal,CIM_RECORD,
+CIM_ROUTER_CLOUDINIT_WAIT,cim,extensions:packages/cloud-infrastructure-manager,internal,no,env-internal,CIM_ROUTER_CLOUDINIT_WAIT,
+CIM_RUNTIME,cim,extensions:packages/cloud-infrastructure-manager,internal,no,env-internal,CIM_RUNTIME,
+CIM_RUNTIME_DIR,cim,extensions:packages/cloud-infrastructure-manager,internal,no,env-internal+readme,CIM_RUNTIME_DIR,
+CIM_RUN_WHAT,cim,extensions:packages/cloud-infrastructure-manager,internal,no,env-internal,CIM_RUN_WHAT,
+CIM_SITES_DEFAULT,cim,extensions:packages/cloud-infrastructure-manager,internal,no,env-internal,CIM_SITES_DEFAULT,
+CIM_SSH_OPTS,cim,extensions:packages/cloud-infrastructure-manager,internal,no,env-internal,CIM_SSH_OPTS,
+CIM_STATE,cim,extensions:packages/cloud-infrastructure-manager,internal,no,none,CIM_STATE,undeclared
+CIM_VENV,cim,extensions:packages/cloud-infrastructure-manager,internal,no,none,CIM_VENV,undeclared
+CIM_VERSION,cim,extensions:packages/cloud-infrastructure-manager,internal,no,env-internal+help,CIM_VERSION,
+CIM_WAIT,cim,extensions:packages/cloud-infrastructure-manager,internal,no,env-internal,CIM_WAIT,
+CIM_WARNED_LOCAL,cim,extensions:packages/cloud-infrastructure-manager,internal,no,env-internal,CIM_WARNED_LOCAL,
+CLI_GIT_SHOW_DETAIL,core,kernel:distro/lib/anfs,internal,no,none,CLI_GIT_SHOW_DETAIL,"a library's parameter (cli.sh, sources.sh)"
+CLI_SETTINGS,core,kernel:distro/lib/anfs,internal,no,help,CLI_SETTINGS,"a library's parameter (cli.sh, sources.sh)"
+CXM_LIB,cxm,kernel:packages/cxm,internal,no,env-internal+help,CXM_LIB,
+DSM_LIB,dsm,kernel:packages/dsm,internal,no,env-internal+help,DSM_LIB,
+DSM_PROFILE_RESULTS,dsm,kernel:packages/dsm,internal,no,none,DSM_PROFILE_RESULTS,undeclared
+DVM_LIB_D,dvm,kernel:packages/dvm,internal,no,env-internal,DVM_LIB_D,
+DVM_NATS,dvm,kernel:packages/dvm,internal,no,env-internal,DVM_NATS,
+DVM_W_NAME,dvm,kernel:packages/dvm,internal,no,env-internal+help,DVM_W_NAME,
+FLEET_LABEL,fleet,kernel:packages/fleet,internal,no,help,FLEET_LABEL,undeclared
+OPM_ACCOUNT_ID,opm,extensions:packages/1password,internal,no,help,OPM_ACCOUNT_ID,undeclared
+PCM_AUTHENTIK_WAIT,pcm,extensions:containers/authentik,internal,no,none,PCM_AUTHENTIK_WAIT,undeclared
+PCM_CONTAINERS_HOME,pcm,kernel:packages/pcm,internal,no,env-internal+help+readme,PCM_CONTAINERS_DIR,"the resources' tree, assigned"
+PCM_FILE,pcm,kernel:packages/pcm,internal,no,env-internal+help+readme,PCM_FILE,
+PCM_ITEMS,pcm,kernel:packages/pcm,internal,no,env-internal,PCM_ITEMS,
+PCM_LIB_DIR,pcm,kernel:packages/pcm,internal,no,none,PCM_LIB_DIR,undeclared
+PCM_ORGS_HOME,pcm,kernel:packages/pcm,internal,no,env-internal+help,PCM_ORGS_DIR,"anfs_root data.organizations, assigned"
+PCM_POSTGRES_CONTAINER,pcm,extensions:containers/postgres,internal,no,none,PCM_POSTGRES_CONTAINER,undeclared
+PCM_POSTGRES_URL,pcm,extensions:containers/glitchtip,internal,no,readme,PCM_POSTGRES_URL,"undeclared; read by resources (compose, steps)"
+PCM_VALKEY_DATABASE,pcm,extensions:containers/gitlab,internal,no,readme,PCM_VALKEY_DATABASE,"undeclared; read by resources (compose, steps)"
+PCM_VALKEY_HOST,pcm,extensions:containers/gitlab,internal,no,readme,PCM_VALKEY_HOST,"undeclared; read by resources (compose, steps)"
+PCM_VALKEY_PORT,pcm,extensions:containers/gitlab,internal,no,none,PCM_VALKEY_PORT,"undeclared; read by resources (compose, steps)"
+PCM_VOLUMES_OF,pcm,kernel:packages/pcm,internal,no,env-internal,PCM_VOLUMES_OF,goes with ANFS_PCM_VOLUMES_DIR: a context variable is never read back
+PIM_LIB_DIR,pim,extensions:packages/pim,internal,no,env-internal,PIM_LIB_DIR,
+PIM_TOFU,pim,extensions:packages/pim,internal,no,env-internal,PIM_TOFU,
+PMM_BRIDGE_CONF,pmm,kernel:packages/pmm,internal,no,env-internal+readme,PMM_BRIDGE_CONF,
+PMM_BRIDGE_HELPER,pmm,kernel:packages/pmm,internal,no,env-internal+help+readme,PMM_BRIDGE_HELPER,
+PMM_FILE,pmm,kernel:packages/pmm,internal,no,env-internal+help+readme,PMM_FILE,
+PMM_FW_CODE,pmm,kernel:packages/pmm,internal,no,env-internal,PMM_FW_CODE,
+PMM_FW_VARS,pmm,kernel:packages/pmm,internal,no,env-internal,PMM_FW_VARS,
+PMM_IMAGES_HOME,pmm,kernel:packages/pmm,internal,no,env-internal+help+readme,PMM_IMAGES_DIR,assigned from the register
+PMM_IMAGE_BUILDS,pmm,kernel:packages/pmm,internal,no,env-internal+help,PMM_IMAGE_BUILDS,
+PMM_LIB_DIR,pmm,kernel:packages/pmm,internal,no,none,PMM_LIB_DIR,undeclared
+PMM_MACHINES_HOME,pmm,kernel:packages/pmm,internal,no,env-internal+help+readme,PMM_MACHINES_DIR,assigned from the register
+PMM_MACOS_LIMIT,pmm,kernel:packages/pmm,internal,no,env-internal,PMM_MACOS_LIMIT,
+PMM_MACOS_VERSION,pmm,kernel:packages/pmm,internal,no,env-internal,PMM_MACOS_VERSION,
+PMM_NETWORKS_FILE,pmm,kernel:packages/pmm,internal,no,env-internal+help+readme,PMM_NETWORKS_FILE,
+PMM_NET_BACKEND,pmm,kernel:packages/pmm,internal,no,env-internal+help+readme,PMM_NET_BACKEND,
+PMM_NET_CHECK,pmm,kernel:packages/pmm,internal,no,env-internal,PMM_NET_CHECK,
+PMM_ORG,pmm,kernel:packages/pmm,internal,no,env-internal,(goes),pigeon Q10: the active space's organisation
+PMM_ORGS_HOME,pmm,kernel:packages/pmm,internal,no,env-internal+help,PMM_ORGS_DIR,"anfs_root data.organizations, assigned"
+PMM_PROJECT_DIR,pmm,kernel:packages/pmm,internal,no,none,PMM_PROJECT_DIR,undeclared
+PMM_SOCK_DIR,pmm,kernel:packages/pmm,internal,no,readme,PMM_SOCK_DIR,undeclared
+PMM_SSH_CONFIG,pmm,kernel:packages/pmm,internal,no,env-internal+readme,PMM_SSH_CONFIG,
+PMM_SSH_HOST,pmm,kernel:packages/pmm,internal,no,env-internal+readme,PMM_SSH_HOST,
+PMM_VIRSH,pmm,kernel:packages/pmm,internal,no,env-internal,PMM_VIRSH,
+PPM_ANFS_HOW,ppm,kernel:distro/lib/ppm;kernel:packages/ppm,internal,no,env-internal,PPM_ANFS_HOW,
+PPM_ANFS_SOURCE,ppm,kernel:distro/lib/anfs,internal,no,none,PPM_ANFS_SOURCE,undeclared
+PPM_ANFS_UPGRADED,ppm,kernel:distro/bin;kernel:distro/lib/ppm;kernel:packages/ppm,internal,no,env-internal+help+readme,PPM_ANFS_UPGRADED,
+PPM_BREW_AUTOREMOVABLE,ppm,kernel:packages/ppm,internal,no,env-internal,PPM_BREW_AUTOREMOVABLE,
+PPM_BREW_REFUSED,ppm,kernel:packages/ppm,internal,no,env-internal,PPM_BREW_REFUSED,
+PPM_BREW_UNINSTALLED,ppm,kernel:packages/ppm,internal,no,env-internal,PPM_BREW_UNINSTALLED,
+PPM_BY_WRITTEN,ppm,kernel:distro/lib/ppm;kernel:packages/ppm,internal,no,env-internal,PPM_BY_WRITTEN,
+PPM_CLAIM,ppm,kernel:distro/lib/ppm;kernel:packages/ppm,internal,no,env-internal+help+readme,PPM_CLAIM,
+PPM_CURRENT_PACKAGE,ppm,kernel:distro/lib/ppm;kernel:packages/ppm,internal,no,env-internal+readme,PPM_CURRENT_PACKAGE,
+PPM_DEBUG,ppm,kernel:distro/lib/ppm;kernel:packages/ppm,internal,no,env-internal+help,PPM_DEBUG,
+PPM_FPATH,ppm,extensions:packages/surfpool;extensions:packages/zsh;kernel:packages/core;+1,internal,no,env-internal+readme,PPM_FPATH,
+PPM_IGNORE_DIRS,ppm,extensions:packages/reference-cli,internal,no,readme,PPM_IGNORE_DIRS,undeclared
+PPM_INSTALLED_DIR,ppm,kernel:distro/lib/ppm,internal,no,help,PPM_INSTALLED_DIR,undeclared
+PPM_MISSING_BY,ppm,kernel:distro/lib/ppm;kernel:packages/ppm,internal,no,env-internal+readme,PPM_MISSING_BY,
+PPM_MSG_FILE,ppm,kernel:distro/lib/ppm;kernel:packages/ppm,internal,no,env-internal,PPM_MSG_FILE,
+PPM_OP_SKIP_SSHD,ppm,extensions:packages/1password,internal,no,none,PPM_OP_SKIP_SSHD,undeclared
+PPM_PLAN_BREW,ppm,kernel:packages/ppm,internal,no,env-internal,PPM_PLAN_BREW,
+PPM_PLAN_CASK,ppm,kernel:packages/ppm,internal,no,env-internal,PPM_PLAN_CASK,
+PPM_PLAN_GONE,ppm,kernel:distro/lib/ppm;kernel:packages/ppm,internal,no,env-internal,PPM_PLAN_GONE,
+PPM_PULL,ppm,kernel:distro/lib/ppm;kernel:packages/ppm,internal,no,env-internal,PPM_PULL,
+PPM_REMOVE_RC,ppm,kernel:distro/lib/ppm;kernel:packages/ppm,internal,no,env-internal,PPM_REMOVE_RC,
+PPM_ROOT,ppm,kernel:distro/lib/ppm;kernel:packages/ppm,internal,no,env-internal+help,PPM_ROOT,
+PPM_ROOT_DISP,ppm,kernel:distro/lib/ppm;kernel:packages/ppm,internal,no,env-internal+help,PPM_ROOT_DISP,
+PPM_ROOT_REL,ppm,kernel:distro/lib/ppm,internal,no,none,PPM_ROOT_REL,undeclared
+PPM_RUN_LOCK,ppm,kernel:distro/lib/ppm;kernel:packages/ppm,internal,no,env-internal+help,PPM_RUN_LOCK,
+PPM_SKIP_BY,ppm,kernel:distro/lib/ppm;kernel:packages/ppm,internal,no,env-internal,PPM_SKIP_BY,
+PPM_SKIP_FILE,ppm,kernel:distro/lib/ppm;kernel:packages/ppm,internal,no,env-internal+readme,PPM_SKIP_FILE,
+PPM_SSH_AUTHORIZED_KEYS_URL,ppm,extensions:packages/ssh,internal,no,readme,PPM_SSH_AUTHORIZED_KEYS_URL,undeclared
+REMOTEFS_CONFIG,remotefs,extensions:packages/remotefs,internal,no,none,REMOTEFS_CONFIG,undeclared
+RPI_IMAGER_BIN,rpi-imager,extensions:packages/rpi-imager,internal,no,help,RPI_IMAGER_BIN,undeclared
+RPI_IMAGER_CACHE,rpi-imager,extensions:packages/rpi-imager,internal,no,help,RPI_IMAGER_CACHE,undeclared
+RPI_IMAGER_FNOX_DIR,rpi-imager,extensions:packages/rpi-imager,internal,no,help,RPI_IMAGER_FNOX_DIR,undeclared
+RPI_IMAGER_IN_PROFILE,rpi-imager,extensions:packages/rpi-imager,internal,no,help,RPI_IMAGER_IN_PROFILE,undeclared
+RPI_IMAGER_LIB,rpi-imager,extensions:packages/rpi-imager,internal,no,none,RPI_IMAGER_LIB,undeclared
+RPI_IMAGER_MOUNT,rpi-imager,extensions:packages/rpi-imager,internal,no,none,RPI_IMAGER_MOUNT,undeclared
+RPI_IMAGER_MOUNTED_BY_US,rpi-imager,extensions:packages/rpi-imager,internal,no,help,RPI_IMAGER_MOUNTED_BY_US,undeclared
+RPI_IMAGER_PROFILE_DIR,rpi-imager,extensions:packages/rpi-imager,internal,no,help,RPI_IMAGER_PROFILE_DIR,undeclared
+RSM_HOST,rsm,kernel:packages/rsm,internal,no,env-internal,RSM_HOST,
+TSM_API_URL,tsm,kernel:packages/tsm,internal,no,none,TSM_API_URL,undeclared
+TSM_CACHE,tsm,kernel:packages/tsm,internal,no,help,TSM_CACHE,undeclared
+TSM_CONFIG,tsm,kernel:packages/tsm,internal,no,help,TSM_CONFIG,undeclared
+TSM_IN_SECRETS,tsm,kernel:packages/tsm,internal,no,help,TSM_IN_SECRETS,undeclared
+TSM_LIB,tsm,kernel:packages/tsm,internal,no,none,TSM_LIB,undeclared
+TSM_PLATFORM,tsm,kernel:packages/tsm,internal,no,readme,TSM_PLATFORM,undeclared
+TSM_SECRETS_DIR,tsm,kernel:packages/tsm,internal,no,help,TSM_SECRETS_DIR,undeclared
+TSM_SERVE,tsm,kernel:packages/tsm,internal,no,help+readme,TSM_SERVE,undeclared
+VENTOY_REL,ventoy,extensions:packages/ventoy,internal,no,help,VENTOY_REL,undeclared
+WSM_SCHEMA,wsm,kernel:packages/wsm,internal,no,env-internal+readme,WSM_SCHEMA,
+AI_AGENT,-,kernel:distro/lib/anfs,external,-,none,AI_AGENT,
+ANSIBLE_COLLECTIONS_PATH,-,extensions:packages/cloud-infrastructure-manager,external,-,none,ANSIBLE_COLLECTIONS_PATH,
+ANSIBLE_CONFIG,-,extensions:packages/cloud-infrastructure-manager,external,-,none,ANSIBLE_CONFIG,
+ANSIBLE_FORCE_COLOR,-,extensions:packages/cloud-infrastructure-manager,external,-,none,ANSIBLE_FORCE_COLOR,
+ANSIBLE_PRIVATE_KEY_FILE,-,extensions:packages/cloud-infrastructure-manager,external,-,none,ANSIBLE_PRIVATE_KEY_FILE,
+ANSIBLE_SSH_COMMON_ARGS,-,extensions:packages/cloud-infrastructure-manager,external,-,none,ANSIBLE_SSH_COMMON_ARGS,
+ANTHROPIC_API_KEY,-,extensions:packages/firstmate,external,-,none,ANTHROPIC_API_KEY,
+ANTHROPIC_BASE_URL,-,extensions:packages/bosun,external,-,env,ANTHROPIC_BASE_URL,
+ARCH,-,kernel:distro/lib/anfs,external,-,none,ARCH,
+AUTHENTIK_HTTP_PORT,-,extensions:containers/authentik,external,-,none,AUTHENTIK_HTTP_PORT,
+BAO_ADDR,-,extensions:containers/openbao,external,-,none,BAO_ADDR,
+BASH,-,extensions:packages/git,external,-,none,BASH,
+BASHPID,-,kernel:distro/lib/anfs,external,-,none,BASHPID,
+BASH_COMPLETION_USER_DIR,-,extensions:packages/oh-my-bash,external,-,none,BASH_COMPLETION_USER_DIR,
+BASH_COMPLETION_VERSINFO,-,extensions:packages/oh-my-bash,external,-,none,BASH_COMPLETION_VERSINFO,
+BASH_VERSION,-,kernel:packages/agm,external,-,none,BASH_VERSION,
+BATS_RUN_TMPDIR,-,kernel:distro/lib/anfs,external,-,none,BATS_RUN_TMPDIR,
+BATS_TEST_TMPDIR,-,extensions:packages/cloud-infrastructure-manager;kernel:distro/lib/anfs;kernel:packages/pmm,external,-,none,BATS_TEST_TMPDIR,
+BUNDLE_APP_CONFIG,-,extensions:packages/bosun;kernel:packages/ui,external,-,none,BUNDLE_APP_CONFIG,
+BUNDLE_GEMFILE,-,extensions:packages/bosun;kernel:containers/fleet-ui;kernel:containers/ui;+1,external,-,none,BUNDLE_GEMFILE,
+BUNDLE_PATH,-,extensions:packages/bosun;kernel:packages/ui,external,-,none,BUNDLE_PATH,
+BW_SESSION,-,extensions:packages/bitwarden,external,-,none,BW_SESSION,
+BW_ST_EMAIL,-,extensions:packages/bitwarden,external,-,none,BW_ST_EMAIL,
+CC_SESSION_ID,-,extensions:packages/claude,external,-,none,CC_SESSION_ID,
+CLAUDECODE,-,extensions:packages/claude,external,-,none,CLAUDECODE,
+CLAUDE_CODE_OAUTH_TOKEN,-,extensions:packages/firstmate,external,-,none,CLAUDE_CODE_OAUTH_TOKEN,
+CLAUDE_CODE_SESSION_ID,-,extensions:packages/claude;kernel:packages/agm,external,-,none,CLAUDE_CODE_SESSION_ID,
+CLAUDE_CODE_SUBPROCESS_ENV_SCRUB,-,runtime:go/internal/harness,external,-,none,CLAUDE_CODE_SUBPROCESS_ENV_SCRUB,
+CLAUDE_CONFIG_DIR,-,extensions:packages/claude;extensions:packages/firstmate,external,-,none,CLAUDE_CONFIG_DIR,
+CLAUDE_ENV_FILE,-,extensions:packages/claude,external,-,none,CLAUDE_ENV_FILE,
+CLICOLOR,-,kernel:distro/lib/anfs,external,-,none,CLICOLOR,
+CLICOLOR_FORCE,-,kernel:distro/lib/anfs,external,-,none,CLICOLOR_FORCE,
+CLOUDFLARE_API_BASE,-,kernel:packages/pcm,external,-,none,CLOUDFLARE_API_BASE,
+CLOUDFLARE_API_TOKEN,-,kernel:packages/pcm,external,-,none,CLOUDFLARE_API_TOKEN,
+COLUMNS,-,kernel:distro/lib/anfs,external,-,none,COLUMNS,
+DBUS_SESSION_BUS_ADDRESS,-,kernel:distro/lib/anfs;kernel:packages/podman,external,-,none,DBUS_SESSION_BUS_ADDRESS,
+DEBIAN_FRONTEND,-,extensions:images/app-host;extensions:images/proxmox;extensions:images/router;+4,external,-,none,DEBIAN_FRONTEND,
+DISPLAY,-,kernel:packages/pmm,external,-,none,DISPLAY,
+EDITOR,-,extensions:packages/reference-nvim;extensions:packages/remotefs;kernel:packages/core,external,-,none,EDITOR,
+FNAME,-,kernel:distro/lib/anfs,external,-,none,FNAME,
+FNOX_CONFIG_DIR,-,extensions:packages/fnox;extensions:packages/vsm,external,-,none,FNOX_CONFIG_DIR,
+FNOX_DAEMON_SOCKET_DIR,-,extensions:packages/bitwarden;extensions:packages/fnox,external,-,none,FNOX_DAEMON_SOCKET_DIR,
+FORCE_COLOR,-,kernel:distro/lib/anfs,external,-,none,FORCE_COLOR,
+GAMCFGDIR,-,extensions:packages/gam,external,-,none,GAMCFGDIR,
+GF_AUTH_BASIC_ENABLED,-,extensions:containers/telemetry,external,-,none,GF_AUTH_BASIC_ENABLED,
+GF_AUTH_DISABLE_LOGIN_FORM,-,extensions:containers/telemetry,external,-,none,GF_AUTH_DISABLE_LOGIN_FORM,
+GF_AUTH_PROXY_ENABLED,-,extensions:containers/telemetry,external,-,none,GF_AUTH_PROXY_ENABLED,
+GF_AUTH_PROXY_HEADER_NAME,-,extensions:containers/telemetry,external,-,none,GF_AUTH_PROXY_HEADER_NAME,
+GF_AUTH_PROXY_WHITELIST,-,extensions:containers/telemetry,external,-,none,GF_AUTH_PROXY_WHITELIST,
+GF_SECURITY_ADMIN_USER,-,extensions:containers/telemetry,external,-,none,GF_SECURITY_ADMIN_USER,
+GF_SECURITY_CSRF_ALWAYS_CHECK,-,extensions:containers/telemetry,external,-,none,GF_SECURITY_CSRF_ALWAYS_CHECK,
+GF_SECURITY_CSRF_TRUSTED_ORIGINS,-,extensions:containers/telemetry,external,-,none,GF_SECURITY_CSRF_TRUSTED_ORIGINS,
+GF_SERVER_PROTOCOL,-,extensions:containers/telemetry,external,-,none,GF_SERVER_PROTOCOL,
+GF_SERVER_ROOT_URL,-,extensions:containers/telemetry,external,-,none,GF_SERVER_ROOT_URL,
+GF_SERVER_SERVE_FROM_SUB_PATH,-,extensions:containers/telemetry,external,-,none,GF_SERVER_SERVE_FROM_SUB_PATH,
+GF_SERVER_SOCKET,-,extensions:containers/telemetry,external,-,none,GF_SERVER_SOCKET,
+GF_SERVER_SOCKET_MODE,-,extensions:containers/telemetry,external,-,none,GF_SERVER_SOCKET_MODE,
+GHOSTTY_SSHG_PROFILES,-,extensions:packages/reference-ghostty,external,-,none,GHOSTTY_SSHG_PROFILES,
+GH_TOKEN,-,extensions:packages/git;kernel:packages/vrm,external,-,none,GH_TOKEN,
+GITHUB_TOKEN,-,kernel:packages/vrm,external,-,none,GITHUB_TOKEN,
+GIT_CONFIG_COUNT,-,runtime:go/internal/postmerge,external,-,none,GIT_CONFIG_COUNT,
+GIT_CONFIG_GLOBAL,-,extensions:packages/git;runtime:go/internal/testfake,external,-,none,GIT_CONFIG_GLOBAL,
+GIT_CONFIG_KEY_0,-,runtime:go/internal/postmerge,external,-,none,GIT_CONFIG_KEY_0,
+GIT_CONFIG_NOSYSTEM,-,kernel:packages/wsm;runtime:go/internal/testfake,external,-,none,GIT_CONFIG_NOSYSTEM,
+GIT_CONFIG_VALUE_0,-,runtime:go/internal/postmerge,external,-,none,GIT_CONFIG_VALUE_0,
+GIT_OPTIONAL_LOCKS,-,kernel:distro/lib/anfs,external,-,none,GIT_OPTIONAL_LOCKS,
+GIT_TERMINAL_PROMPT,-,runtime:go/cmd/anfsd;runtime:go/internal/land;runtime:go/internal/postmerge,external,-,none,GIT_TERMINAL_PROMPT,
+GLITCHTIP_ADMIN_EMAIL,-,extensions:containers/glitchtip,external,-,none,GLITCHTIP_ADMIN_EMAIL,
+GLITCHTIP_ADMIN_PASSWORD,-,extensions:containers/glitchtip,external,-,none,GLITCHTIP_ADMIN_PASSWORD,
+GLITCHTIP_PORT,-,extensions:containers/glitchtip,external,-,none,GLITCHTIP_PORT,
+GOBIN,-,extensions:packages/go,external,-,none,GOBIN,
+GOPATH,-,extensions:packages/go,external,-,none,GOPATH,
+GRAFANA_PORT,-,extensions:containers/telemetry,external,-,none,GRAFANA_PORT,
+GRAFANA_SERVICE_ACCOUNT_TOKEN,-,extensions:containers/telemetry,external,-,none,GRAFANA_SERVICE_ACCOUNT_TOKEN,
+GRAFANA_SOCKET,-,extensions:containers/telemetry,external,-,none,GRAFANA_SOCKET,
+GRAFANA_URL,-,extensions:containers/telemetry,external,-,none,GRAFANA_URL,
+GT_ADMIN_EMAIL,-,extensions:containers/glitchtip,external,-,none,GT_ADMIN_EMAIL,
+GT_ADMIN_PASSWORD,-,extensions:containers/glitchtip,external,-,none,GT_ADMIN_PASSWORD,
+GT_DEPENDENT,-,extensions:containers/glitchtip,external,-,none,GT_DEPENDENT,
+GT_ORG,-,extensions:containers/glitchtip,external,-,none,GT_ORG,
+GT_PROJECT,-,extensions:containers/glitchtip,external,-,none,GT_PROJECT,
+HAS_MEMORY,-,extensions:packages/claude,external,-,none,HAS_MEMORY,
+HERDR_APP_BUNDLE,-,extensions:packages/herdr-app,external,-,none,HERDR_APP_BUNDLE,
+HERDR_APP_HOME,-,extensions:packages/herdr-app,external,-,none,HERDR_APP_HOME,
+HERDR_APP_INSTALLER,-,extensions:packages/herdr-app,external,-,none,HERDR_APP_INSTALLER,
+HERDR_CORE_INSTALLER,-,extensions:packages/herdr,external,-,none,HERDR_CORE_INSTALLER,
+HERDR_CORE_LATEST,-,extensions:packages/herdr,external,-,none,HERDR_CORE_LATEST,
+HOME,-,kernel:distro/bin;kernel:packages/wsm;runtime:go/cmd/anfsd;+3,external,-,none,HOME,
+HOMEBREW_NO_AUTOREMOVE,-,kernel:distro/lib/ppm,external,-,none,HOMEBREW_NO_AUTOREMOVE,
+HOMEBREW_NO_AUTO_UPDATE,-,kernel:distro/lib/ppm;kernel:packages/core,external,-,env,HOMEBREW_NO_AUTO_UPDATE,
+HOMEBREW_NO_ENV_HINTS,-,kernel:distro/lib/ppm;kernel:packages/core,external,-,env,HOMEBREW_NO_ENV_HINTS,
+HOMEBREW_NO_INSTALL_CLEANUP,-,kernel:distro/lib/anfs,external,-,none,HOMEBREW_NO_INSTALL_CLEANUP,
+HOMEBREW_PREFIX,-,kernel:distro/bin;kernel:distro/lib/anfs,external,-,none,HOMEBREW_PREFIX,
+HOST,-,kernel:containers/fleet-ui;kernel:containers/ui,external,-,none,HOST,
+HOSTNAME,-,kernel:distro/lib/anfs,external,-,none,HOSTNAME,
+ID_LIKE,-,kernel:distro/lib/anfs,external,-,none,ID_LIKE,
+INVOCATION_ID,-,kernel:distro/bin,external,-,none,INVOCATION_ID,
+LANG,-,extensions:packages/bosun;extensions:packages/firstmate;kernel:distro/lib/anfs;+2,external,-,none,LANG,
+LANGUAGE,-,kernel:packages/pmm,external,-,none,LANGUAGE,
+LC_ALL,-,kernel:distro/lib/anfs;kernel:packages/pmm;kernel:packages/ui,external,-,none,LC_ALL,
+LC_CTYPE,-,kernel:packages/pmm,external,-,none,LC_CTYPE,
+LC_MESSAGES,-,kernel:packages/pmm,external,-,none,LC_MESSAGES,
+LC_NUMERIC,-,kernel:packages/pmm,external,-,none,LC_NUMERIC,
+LC_TIME,-,kernel:packages/pmm,external,-,none,LC_TIME,
+LESS,-,extensions:packages/zsh,external,-,none,LESS,
+LESSOPEN,-,extensions:packages/oh-my-bash,external,-,none,LESSOPEN,
+LISTEN_FDNAMES,-,runtime:go/internal/rpc,external,-,none,LISTEN_FDNAMES,
+LISTEN_FDS,-,runtime:go/internal/rpc,external,-,none,LISTEN_FDS,
+LISTEN_PID,-,runtime:go/internal/rpc,external,-,none,LISTEN_PID,
+LOGNAME,-,extensions:packages/firstmate;kernel:distro/lib/anfs;kernel:packages/agm,external,-,none,LOGNAME,
+LSCOLORS,-,extensions:packages/zsh,external,-,none,LSCOLORS,
+MCP_GRAFANA_IMAGE,-,extensions:containers/telemetry,external,-,none,MCP_GRAFANA_IMAGE,
+MISE_CACHE_DIR,-,kernel:packages/agm,external,-,none,MISE_CACHE_DIR,
+MISE_CONFIG_DIR,-,kernel:packages/agm,external,-,none,MISE_CONFIG_DIR,
+MISE_DATA_DIR,-,kernel:packages/agm,external,-,none,MISE_DATA_DIR,
+MISE_STATE_DIR,-,extensions:packages/mise;kernel:packages/agm,external,-,none,MISE_STATE_DIR,
+MISE_TOOL_INSTALL_PATH,-,extensions:packages/ruby,external,-,none,MISE_TOOL_INSTALL_PATH,
+NAME,-,kernel:distro/lib/anfs,external,-,none,NAME,
+NO_COLOR,-,extensions:packages/bosun;kernel:distro/bin;kernel:distro/lib/anfs,external,-,none,NO_COLOR,
+OBSIDIAN_DATA_HOME,-,extensions:packages/obsidian,external,-,none,OBSIDIAN_DATA_HOME,
+OPENBAO_AUDIT_KEEP_DAYS,-,extensions:containers/openbao,external,-,none,OPENBAO_AUDIT_KEEP_DAYS,
+OPENBAO_PCM_ROOT,-,extensions:containers/openbao,external,-,none,OPENBAO_PCM_ROOT,
+OPENBAO_PCM_SOURCED,-,extensions:containers/openbao,external,-,none,OPENBAO_PCM_SOURCED,
+OPENBAO_SNAPSHOT_HOURS,-,extensions:containers/openbao,external,-,none,OPENBAO_SNAPSHOT_HOURS,
+OPENBAO_SNAPSHOT_KEEP,-,extensions:containers/openbao,external,-,none,OPENBAO_SNAPSHOT_KEEP,
+OPENBAO_TLS_SANS,-,extensions:containers/openbao,external,-,none,OPENBAO_TLS_SANS,
+OPENCODE_CONFIG_CONTENT,-,runtime:go/internal/harness,external,-,none,OPENCODE_CONFIG_CONTENT,
+OPENCODE_DB,-,extensions:packages/opencode,external,-,none,OPENCODE_DB,
+OPENCODE_DISABLE_CLAUDE_CODE,-,runtime:go/internal/harness,external,-,none,OPENCODE_DISABLE_CLAUDE_CODE,
+OPENCODE_DISABLE_EXTERNAL_SKILLS,-,runtime:go/internal/harness,external,-,none,OPENCODE_DISABLE_EXTERNAL_SKILLS,
+OPENCODE_DISABLE_PROJECT_CONFIG,-,runtime:go/internal/harness,external,-,none,OPENCODE_DISABLE_PROJECT_CONFIG,
+OPENCODE_PURE,-,runtime:go/internal/harness,external,-,none,OPENCODE_PURE,
+OP_SERVICE_ACCOUNT_TOKEN,-,extensions:packages/1password,external,-,none,OP_SERVICE_ACCOUNT_TOKEN,
+OSH,-,extensions:packages/oh-my-bash,external,-,none,OSH,
+OSH_THEME,-,extensions:packages/oh-my-bash,external,-,none,OSH_THEME,
+OSTYPE,-,kernel:distro/lib/anfs;kernel:packages/tsm,external,-,none,OSTYPE,
+OTEL_EXPORTER_OTLP_ENDPOINT,-,kernel:packages/ui,external,-,none,OTEL_EXPORTER_OTLP_ENDPOINT,
+OTEL_SERVICE_NAME,-,kernel:packages/ui,external,-,none,OTEL_SERVICE_NAME,
+OTLP_GRPC_PORT,-,extensions:containers/telemetry,external,-,none,OTLP_GRPC_PORT,
+OTLP_HTTP_PORT,-,extensions:containers/telemetry,external,-,none,OTLP_HTTP_PORT,
+P9K_AWS_REGION,-,extensions:packages/reference-oh-my-zsh,external,-,none,P9K_AWS_REGION,
+P9K_IP_RX_RATE,-,extensions:packages/reference-oh-my-zsh,external,-,none,P9K_IP_RX_RATE,
+P9K_IP_TX_RATE,-,extensions:packages/reference-oh-my-zsh,external,-,none,P9K_IP_TX_RATE,
+P9K_KUBECONTEXT_CLOUD_CLUSTER,-,extensions:packages/reference-oh-my-zsh,external,-,none,P9K_KUBECONTEXT_CLOUD_CLUSTER,
+PAGER,-,extensions:packages/reference-cli;extensions:packages/zsh,external,-,none,PAGER,
+PATH,-,extensions:packages/cloud-infrastructure-manager;extensions:packages/zsh;kernel:distro/bin;+5,external,-,none,PATH,
+PG_MAJOR,-,extensions:containers/postgres,external,-,none,PG_MAJOR,
+PIN_VERSION,-,extensions:packages/ventoy,external,-,none,PIN_VERSION,
+PI_CODING_AGENT_DIR,-,extensions:packages/pi,external,-,none,PI_CODING_AGENT_DIR,
+PODMAN_COMPOSE_WARNING_LOGS,-,kernel:packages/podman,external,-,none,PODMAN_COMPOSE_WARNING_LOGS,
+PORT,-,kernel:containers/fleet-ui;kernel:containers/ui;kernel:packages/fleet,external,-,none,PORT,
+POSTGRES_DB,-,extensions:containers/postgres,external,-,none,POSTGRES_DB,
+POSTGRES_PASSWORD,-,extensions:containers/postgres,external,-,none,POSTGRES_PASSWORD,
+POSTGRES_USER,-,extensions:containers/postgres,external,-,none,POSTGRES_USER,
+PROXMOX_VE_API_TOKEN,-,extensions:packages/cloud-infrastructure-manager,external,-,none,PROXMOX_VE_API_TOKEN,
+PROXY_HTTP_PORT,-,extensions:containers/traefik,external,-,none,PROXY_HTTP_PORT,
+QEMU_MAC,-,kernel:packages/pmm,external,-,none,QEMU_MAC,
+QEMU_NESTED,-,kernel:packages/pmm,external,-,none,QEMU_NESTED,
+RACK_ENV,-,kernel:containers/fleet-ui;kernel:containers/ui;kernel:packages/ui,external,-,none,RACK_ENV,
+REPLY,-,extensions:packages/claude;extensions:packages/obsidian;extensions:packages/pim;+10,external,-,none,REPLY,
+RUBYLIB,-,extensions:packages/ruby,external,-,none,RUBYLIB,
+RUBY_LOCAL_GEMS_CONFIG,-,extensions:packages/ruby,external,-,none,RUBY_LOCAL_GEMS_CONFIG,
+RUBY_LOCAL_GEMS_HOME,-,extensions:packages/ruby,external,-,none,RUBY_LOCAL_GEMS_HOME,
+SENTRY_DSN,-,kernel:packages/ui,external,-,none,SENTRY_DSN,
+SENTRY_ENVIRONMENT,-,kernel:packages/ui,external,-,none,SENTRY_ENVIRONMENT,
+SHELL,-,extensions:packages/firstmate;extensions:packages/herdr;kernel:distro/lib/anfs;+1,external,-,none,SHELL,
+SITE_DOMAIN,-,extensions:packages/cloud-infrastructure-manager,external,-,none,SITE_DOMAIN,
+SITE_STATE,-,extensions:packages/cloud-infrastructure-manager,external,-,none,SITE_STATE,
+SRANDOM,-,kernel:distro/lib/anfs,external,-,none,SRANDOM,
+SSH_AUTH_SOCK,-,extensions:packages/1password;extensions:packages/cloud-infrastructure-manager,external,-,none,SSH_AUTH_SOCK,
+SSH_CONNECTION,-,extensions:packages/ssh;extensions:packages/zsh;kernel:packages/tsm,external,-,none,SSH_CONNECTION,
+SUDO_ASKPASS,-,kernel:distro/bin;kernel:distro/lib/ppm,external,-,none,SUDO_ASKPASS,
+SUM,-,kernel:distro/lib/anfs,external,-,none,SUM,
+SUM_URL,-,kernel:distro/lib/anfs,external,-,none,SUM_URL,
+SYSLOG_PORT,-,extensions:containers/telemetry,external,-,none,SYSLOG_PORT,
+TART_GUI,-,kernel:packages/pmm,external,-,none,TART_GUI,
+TART_HOME,-,kernel:packages/pmm,external,-,none,TART_HOME,
+TELEMETRY_ALERT_HOST,-,extensions:containers/telemetry,external,-,none,TELEMETRY_ALERT_HOST,
+TELEMETRY_ALERT_WEBHOOK,-,extensions:containers/telemetry,external,-,none,TELEMETRY_ALERT_WEBHOOK,
+TERM,-,extensions:packages/firstmate;extensions:packages/reference-cli;kernel:packages/pcm,external,-,none,TERM,
+TF_INPUT,-,extensions:packages/pim,external,-,none,TF_INPUT,
+TF_IN_AUTOMATION,-,extensions:packages/pim,external,-,none,TF_IN_AUTOMATION,
+TF_PLUGIN_CACHE_DIR,-,extensions:packages/pim,external,-,none,TF_PLUGIN_CACHE_DIR,
+TMPDIR,-,extensions:containers/authentik;extensions:packages/claude;extensions:packages/firstmate;+24,external,-,none,TMPDIR,
+TMUX,-,extensions:packages/mx,external,-,none,TMUX,
+TRACEPARENT,-,runtime:go/internal/supervise,external,-,none,TRACEPARENT,
+TRACESTATE,-,runtime:go/internal/supervise,external,-,none,TRACESTATE,
+TS_API_KEY,-,kernel:packages/tsm,external,-,none,TS_API_KEY,
+TS_AUTHKEY,-,kernel:packages/tsm,external,-,none,TS_AUTHKEY,
+TXTX_VERSION,-,extensions:packages/txtx,external,-,none,TXTX_VERSION,
+URL,-,kernel:distro/lib/anfs,external,-,none,URL,
+USER,-,extensions:packages/firstmate;kernel:distro/lib/anfs;kernel:distro/lib/ppm;+6,external,-,none,USER,
+VALKEY_DATABASES,-,extensions:containers/valkey,external,-,none,VALKEY_DATABASES,
+VARLOCK_TELEMETRY_DISABLED,-,kernel:packages/pcm;kernel:packages/varlock,external,-,none,VARLOCK_TELEMETRY_DISABLED,
+VERSION_ID,-,kernel:packages/dvm,external,-,none,VERSION_ID,
+VL_HTTP_PORT,-,extensions:containers/telemetry,external,-,none,VL_HTTP_PORT,
+VM_HTTP_PORT,-,extensions:containers/telemetry,external,-,none,VM_HTTP_PORT,
+WAYLAND_DISPLAY,-,kernel:packages/pmm,external,-,none,WAYLAND_DISPLAY,
+XDG_CACHE_HOME,-,extensions:packages/claude;extensions:packages/cloud-infrastructure-manager;extensions:packages/oh-my-bash;+11,external,-,none,XDG_CACHE_HOME,
+XDG_CONFIG_HOME,-,extensions:packages/bitwarden;extensions:packages/cloud-infrastructure-manager;extensions:packages/fnox;+17,external,-,none,XDG_CONFIG_HOME,
+XDG_DATA_DIRS,-,extensions:packages/oh-my-bash,external,-,none,XDG_DATA_DIRS,
+XDG_DATA_HOME,-,extensions:packages/bosun;extensions:packages/claude;extensions:packages/cloud-infrastructure-manager;+13,external,-,none,XDG_DATA_HOME,
+XDG_RUNTIME_DIR,-,extensions:packages/cloud-infrastructure-manager;kernel:distro/lib/anfs;kernel:packages/pcm;+4,external,-,none,XDG_RUNTIME_DIR,
+XDG_STATE_HOME,-,extensions:containers/authentik;extensions:containers/glitchtip;extensions:containers/telemetry;+21,external,-,none,XDG_STATE_HOME,
+ZDOTDIR,-,extensions:packages/zsh,external,-,none,ZDOTDIR,
+ZSH,-,extensions:packages/oh-my-zsh,external,-,none,ZSH,
+ZSH_CONFIG,-,extensions:packages/zsh,external,-,none,ZSH_CONFIG,
+ZSH_PROMPT_OWNER,-,extensions:packages/zsh,external,-,none,ZSH_PROMPT_OWNER,
+ZSH_VERSION,-,extensions:packages/fnox;extensions:packages/reference-ghostty;extensions:packages/ruby;+4,external,-,none,ZSH_VERSION,
