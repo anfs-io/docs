@@ -3,7 +3,7 @@ type: item
 id: anfs-54g1f
 title: "One path helper in the ui-kit: path(record) from ActiveModel's route key, as Rails has"
 kind: task
-state: draft
+state: ready
 unit: ui
 alias: [nectar]
 created: 2026-12-28
@@ -41,4 +41,5 @@ ActiveModel model (`ActiveModel::API`, `to_param`), so in a Rails app such as Pa
 
 ### 2026-12-28
 
+- state: draft → ready (claude-code): padlock (anfs-60e8g) Q4: dill's phase 1, now, over today's results
 - padlock (anfs-60e8g) applied: built over today's results until the anfs-model move, filed as cloud (anfs-7dl17), which makes path(record) final (Q4); now, in dill's phase 1; proven as dill's Plan says (Q5 amended).
