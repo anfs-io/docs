@@ -41,6 +41,7 @@ Its open items came here from the units they were filed under before dsm had its
 - [anfs-e1zqi](../items/anfs-e1zqi-wim-epics-the-record-epic-on-items-sub.md) plan, draft: wim epics: the record, epic: on items, sub-epics, their order, derived progress, the commands
 - [anfs-akuyt](../items/anfs-akuyt-dsm-s-readers-as-consumers-of-wim-s.md) plan, draft: dsm's readers as consumers of wim's contract: index, Q&A, refs, attachments, validate
 - [anfs-gbdqc](../items/anfs-gbdqc-evaluate-backlog-md-2-1-vs-the-document.md) plan, draft: Pluggable task backends: wim's contract; Quire (native) first, then Backlog.md, then Linear
+- [anfs-tm7x2](../items/anfs-tm7x2-backlog-md-task-backend-its-cli-pinned.md) plan, draft: Backlog.md task backend (its CLI pinned to 2.1.x) and wim export|import
 - [anfs-wlhl8](../items/anfs-wlhl8-wim-s-task-contract-capabilities.md) plan, draft: wim's task contract: capabilities, conformance suite, Quire's native items behind it
 - [anfs-939eo](../items/anfs-939eo-chorus-index-awk-over-every-path-hits.md) bug, done: dsm index: awk over every path hits ARG_MAX past ~8k files (links, tasks, needs lost)
 - [anfs-yka2u](../items/anfs-yka2u-cnfs-run-wsm-migrate-and-dsm-migrate-on.md) task, done: cnfs: run wsm migrate and dsm migrate on its spaces and docs stores (dsm 0.1.0)
