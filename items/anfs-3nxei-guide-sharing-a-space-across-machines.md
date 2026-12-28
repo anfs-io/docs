@@ -23,4 +23,27 @@ Sections:
 4. **What it enables and what it doesn't**: events and items in the shared subtree; acting on another host's events only where the space opts in and the hub stamped the writer (Q6); never the machine scope, never a sibling space, never secrets.
 5. **Security**: what the other side can read and write; the tailnet and its ACL (`tag:lgat`, the leaf port only); the nkey; no TLS while on the tailnet (Q15) and when that changes; the push access to the customer's source (Q10); test data until a paid plan or Headscale (Q9); how to audit what crossed and how to revoke.
 
+**The diagram** (the person, 2026-12-29): a Mermaid network diagram near the top, of the trust zones and what crosses them: the tailnet as the outer zone (its ACL: `tag:lgat` reaches the leaf port only); each Mac a zone inside it, held by its organisation; on each, the NATS accounts (HOST, the hub's `DEVICE_<leaf>`, the leaf's `HUB_<hub>`); and the shared space's subtree drawn as the one overlap, Venn-like, with what never crosses (the machine scope, sibling spaces, secrets, the KV buckets) shown outside it. A second, smaller one for one person's two machines. dresser's section 1 is the starting point; a sketch:
+
+```mermaid
+flowchart LR
+  subgraph TN["Trust zone: the tailnet (ACL: tag:lgat to tcp 7422 only)"]
+    subgraph R["Roteoh's Mac (held by roteoh): the hub"]
+      subgraph RH["NATS account HOST"]
+        RP["not shared: machine scope, other orgs' spaces, KV, secrets"]
+        RS["shared: lgat's subtree, staged and filtered"]
+      end
+      RD["NATS account DEVICE_lgat-mac: the leaf's nkey only"]
+    end
+    subgraph L["LGAT's Mac (held by lgat): a leaf"]
+      subgraph LH["NATS account HOST"]
+        LP["not shared: machine scope, KV, secrets"]
+        LS["shared: the joined space and its children"]
+      end
+      LG["NATS account HUB_mbp2: the export"]
+    end
+  end
+  LS --> LG ==>|"leaf link, LGAT dials, nkey"| RD --> RS
+```
+
 Written with the CLI, checked by the person's walk-through (its own item) before the ui plugin starts.
