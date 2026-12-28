@@ -69,3 +69,21 @@ From a fresh, empty rws-io/infra:
 
 The person runs the three steps on a clean node3 and gets a discovered site with nothing by hand;
 every gap found is an item on anfs/technical's board or fixed there.
+
+## Request from anfs/technical: the epic, two clean lab machines
+
+Title: Epic: node2 and node3, two clean lab machines reinstallable at any time
+Kind: plan (an epic once wim has them: crag, anfs-e1zqi). Unit: sites. Asked by: the person (2026-12-28).
+
+The outcome: node2 and node3 can each be wiped and reinstalled by an agent at any time, come back
+clean with the ssh key, and join the tailnet; the base for Singapore (node2) and Rochester (node3),
+the next epic, run as remote regions for cross-region migration.
+
+In order:
+1. PXE reinstall on node3 (the first draft above), tested on its own.
+2. The lab verified on node3: rws-sujt (bracelet), rehydrated from its repo.
+3. PXE reinstall on node2, once node3's lab is verified.
+4. Both on the tailnet (the person's `tsm join`).
+5. cim's first run (the second draft above), repeated from clean on either.
+
+Then: the next epic, Singapore and Rochester.
