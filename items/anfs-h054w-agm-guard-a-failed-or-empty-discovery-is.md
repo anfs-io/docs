@@ -30,3 +30,9 @@ a failed `wsm repo ls` the same), `_ag_discover` writes what it found, no spaces
 - A failed or empty discovery is never cached as "no spaces".
 - The guard then uses the last good cache, or refuses with one line when there is none.
 - `agm guard ls` says when it runs on a stale or failed discovery.
+
+## Log
+
+### 2026-12-28
+
+- Cause confirmed: a failed or empty wsm ls (or repo ls) was cached as no spaces (guard.bats reproduced it: check exit 0 on main). Fixed in kernel 0b36b847: never cached; the last good cache stands, said stale by guard ls/show and validate installed; with none, every repository's default branch is refused in one line (machine overrides still the escape); an empty ls is believed only when no organisation has a space on disk. Last-good over refusing: the guard covers what it last knew, the cache's own design (found again when stale). extensions cd8d4b9: claude failsafe's agm-missing step really removes agm; claude guard.bats's stub answers ls --space all (its tests 1-4 failed on main). Suites: agm guard 21/21, hooks 8/8, agm 25/25, claude guard+failsafe 17/17, ownership, layering, calls, anfs tool validate agm: pass.
