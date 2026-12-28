@@ -3,13 +3,20 @@ type: item
 id: anfs-941c
 title: "dsm export|import <tool>: adapters for beads, spec-kit, Backlog.md, Linear"
 kind: idea
-state: draft
+state: dropped
 unit: dsm
 alias: [gulf]
 created: 2026-12-15
+closed: 2026-12-28
 generated: {by: claude-code, at: "2026-12-15T19:36:47+08:00"}
 ---
 
 # dsm export|import <tool>: adapters for beads, spec-kit, Backlog.md, Linear
 
 `dsm export <tool>` and `dsm import <tool>` for beads, spec-kit (`specs/NNN-feature/` ↔ a plan's `## Spec`, `## Plan`, `## Tasks`), Backlog.md (`backlog/tasks/`) and Linear: each one a mapping from FORMAT.md 6. Build one only when a project adopts that tool.
+
+## Log
+
+### 2026-12-28
+
+- state: draft → dropped (claude-code): absorbed into lamb (anfs-gbdqc, Q10, the person 2026-12-28): Backlog.md and Linear are task backends (spectrum anfs-tm7x2, jasmine anfs-z5jx6), the conversions wim export|import (spectrum); Spec Kit dropped (not a tracker); beads a later candidate backend
