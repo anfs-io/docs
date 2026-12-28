@@ -62,7 +62,10 @@ rounds:
       - id: Q8
         prompt: 'Q8. Stats sits on a new `wim stats --json`, its times from git and the `.qa.yml` answers, its window counting shared with `rsm activity show`, so a report''s numbers are the page''s. Rec: yes.'
         type: bool
-        state: open
+        state: answered
+        answered_by: human:robertroach
+        answered_at: "2026-12-28T17:53:25+08:00"
+        value: true
       - id: Q9
         prompt: 'Q9. The ui-kit takes Backlog.md''s token roles (paper under the panels, three inks, a soft line, `you`, the caption, the radii, motion), mapped onto our shadcn names; the hue (their teal and blue-grey against our neutral) is decided later from variants side by side. Rec: yes.'
         type: bool
