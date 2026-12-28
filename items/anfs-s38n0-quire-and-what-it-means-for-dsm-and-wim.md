@@ -81,7 +81,8 @@ Four layers, each calling only the one below it, never around it and never up:
 
 **The line between the model and the store** is meaning against encoding (Q5): Quire says what an
 item's `state` is and which values close it; the store says it is a front-matter key in
-`items/ID-SLUG.md`, that a Q&A sidecar is `ID.qa.yml` beside its record, that an attachment's name
+the item's file under `items/` (named by its id and slug), that a Q&A sidecar sits beside its
+record (named by its id, `.qa.yml`), that an attachment's name
 starts with its record's id and a dot. A field's meaning never sits in the store engine; a path, a
 file name or a front-matter key order never sits above it.
 
@@ -150,7 +151,7 @@ from the engine's parse, not from wim):
 | Where | The reader |
 |---|---|
 | `index/index.sh:491-505`, `:726-771` | the index: an item, its attachments and its Q&A sidecar told apart by the `items/` path, hard-coded rather than read from the kind's declared `place:` |
-| `format/refs.sh:146-167`, `:284-292` | references and backlinks: an item found by `items/ID.md` and `items/ID-*.md` |
+| `format/refs.sh:146-167`, `:284-292` | references and backlinks: an item found by globbing `items/` for its id, with or without a slug |
 | `format/qa.sh:478-490` | the questions: sidecars only under `items/`, each checked against the loader's items |
 | `format.sh:89-97` (through `dsm show`, `list`, `search`, `validate`) | records shown, listed, searched and validated from the loader above |
 | `wim/ui/lib/wim_ui.rb:12-13`, `filters.rb:21`, `views/items.rb:262`, `:292`, `plugin.rb:193` | a client holding the model: the states and priorities as constants, so a store's own workflow (venture Q29) would not reach the ui |
