@@ -5,6 +5,7 @@ title: "vsm setup fails on the Bitwarden backend after the renames"
 kind: bug
 state: draft
 unit: vsm
+tags: [fleet]
 alias: [hunter]
 created: 2026-12-29
 generated: {by: claude, at: "2026-12-29T06:29:42+08:00"}
