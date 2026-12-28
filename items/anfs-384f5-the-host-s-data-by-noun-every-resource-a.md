@@ -109,6 +109,7 @@ coordinator may stop containers, machines and services to make the migration cle
 
 ### 2026-12-28
 
+- planet-2.sh run 1 stopped at its plan check (nothing moved; the merges to planet-2 done, services stopped): the claude step skips a projects folder that is a link. This host's anfs/technical folder was a link to the older -spaces-anfs-dev folder, whose sessions' first cwds are ~/spaces/anfs-dev. Fix on this host: the link replaced by the folder it names, then the script again. To do: the claude step follows a projects link (renames its target, drops the link), with a test.
 - phase 1 done live: pcm's volumes moved after the stale PCM_VOLUMES_HOME export was fixed; planet-2 rebased, planet-2.sh hardened
   planet-1.sh's run moved pmm's (images, keys, vm-mac) but not pcm's: pcm's shell integration
   (20-tools/pcm.sh) exported PCM_VOLUMES_HOME as tools/pcm/volumes, which pcm takes for the person's own
