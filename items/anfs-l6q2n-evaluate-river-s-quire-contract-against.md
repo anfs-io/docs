@@ -6,7 +6,6 @@ kind: plan
 state: draft
 unit: dsm
 after: [anfs-wlhl8]
-needs: person
 alias: [trowel]
 created: 2026-12-28
 generated: {by: claude-code, at: "2026-12-28T16:12:17+08:00"}
