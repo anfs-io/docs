@@ -6,6 +6,7 @@ kind: plan
 state: draft
 unit: dsm
 needs: person
+tags: [kiv]
 alias: [cream]
 created: 2026-12-28
 generated: {by: claude-code, at: "2026-12-28T11:32:54+08:00"}
