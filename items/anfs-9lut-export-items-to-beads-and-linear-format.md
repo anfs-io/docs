@@ -3,13 +3,20 @@ type: item
 id: anfs-9lut
 title: "Export items to beads and Linear (FORMAT.md 6's mapping)"
 kind: idea
-state: draft
+state: dropped
 unit: dsm
 alias: [sprout]
 created: 2026-12-15
+closed: 2026-12-28
 generated: {by: claude-code, at: "2026-12-15T19:36:46+08:00"}
 ---
 
 # Export items to beads and Linear (FORMAT.md 6's mapping)
 
 Export the items to beads (`bd`; the same ids, `<prefix>-<base36>`) and to Linear (unit = Project, item = Issue, log = comments), following FORMAT.md 6's table. Nothing built: decision 17 stands until a tracker is adopted.
+
+## Log
+
+### 2026-12-28
+
+- state: draft → dropped (claude-code): absorbed into lamb (anfs-gbdqc, Q10, the person 2026-12-28): Linear is backend 3 (jasmine anfs-z5jx6); the beads export dropped (farmer Q5's gateway, superseded)
