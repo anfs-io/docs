@@ -252,15 +252,17 @@ again. S under a day's agent run, M one job with callers in several repos, L sev
   of 2026-12-24's sub-nouns), the ui's notifications, anfsd's `anfs notify send` (runtime), the
   routes' `notify:`. M. Landed (2026-12-28): kernel ea0506d2, runtime bfa5dc2, anfs 0be1dfe; anfsd
   rebuilt and restarted; the routes' `notify: person` key unchanged.
-**Needs the person:** the push of steps 6 and 7 (2026-12-28): sdk `main` (bf3eeb2) and its tag
-`v0.52.0-dev.2`; kernel `main` (dca115cc); runtime `main` (bfa5dc2); anfs/anfs `main` (0be1dfe).
-Rec: push them (`anfs source push` for kernel and anfs; `git push origin main v0.52.0-dev.2` in sdk,
-`git push origin main` in runtime); the gems stay unpublished until vrm's plugin.
-
-- [ ] 8. Q23 b's validate order across the 15 tools (`<tool> <kind> validate`, `config validate`,
+- [x] 8. Q23 b's validate order across the 15 tools (`<tool> <kind> validate`, `config validate`,
   `installation validate`), the git hook runner, `anfs validate`, the release gate, docs and
   skills, and the SDK generator's `validate_`. Done last and alone: it touches every tool's help.
-  L.
+  L. Landed (2026-12-28): kernel a1910495, 93995329, 18bc8fa1, the version f033b174 and the
+  vendored SDK 85526755; extensions 6c3592f; anfs bfe8408; sdk f651288, tagged v0.52.0-dev.3
+  locally (not pushed); the ui restarted.
+**Needs the person:** the push of steps 6 to 8 (2026-12-28): sdk `main` (f651288) and its tags
+`v0.52.0-dev.2` and `v0.52.0-dev.3`; kernel `main` (18bc8fa1); extensions `main` (6c3592f);
+runtime `main` (63547c1); anfs/anfs `main` (bfe8408). Rec: push them (`anfs source push` for
+kernel, extensions and anfs; `git push origin main v0.52.0-dev.2 v0.52.0-dev.3` in sdk, `git push
+origin main` in runtime); the gems stay unpublished until vrm's plugin.
 - [ ] 9. The remaining tools' jobs of "The renames" (extensions: pim, cim, ovm, vsm, opm and the
   small ones), the events' renames, and core's last job (refuse `--alias`/`--grant read`,
   `CLI_NOUN` default, the grammar row's event, `-n` fixture and one-noun checks). L.
