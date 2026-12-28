@@ -44,6 +44,7 @@ Its open items came here from the units they were filed under before dsm had its
 - [anfs-gbdqc](../items/anfs-gbdqc-evaluate-backlog-md-2-1-vs-the-document.md) plan, draft: Pluggable task backends: wim's contract; Quire (native) first, then Backlog.md, then Linear
 - [anfs-tm7x2](../items/anfs-tm7x2-backlog-md-task-backend-its-cli-pinned.md) plan, draft: Backlog.md task backend (its CLI pinned to 2.1.x) and wim export|import
 - [anfs-wlhl8](../items/anfs-wlhl8-wim-s-task-contract-capabilities.md) plan, draft: wim's task contract: capabilities, conformance suite, Quire's native items behind it
+- [anfs-z5jx6](../items/anfs-z5jx6-linear-task-backend-remote-its-token-in.md) idea, draft: Linear task backend: remote, its token in vsm, built when a project or partnership asks
 - [anfs-939eo](../items/anfs-939eo-chorus-index-awk-over-every-path-hits.md) bug, done: dsm index: awk over every path hits ARG_MAX past ~8k files (links, tasks, needs lost)
 - [anfs-yka2u](../items/anfs-yka2u-cnfs-run-wsm-migrate-and-dsm-migrate-on.md) task, done: cnfs: run wsm migrate and dsm migrate on its spaces and docs stores (dsm 0.1.0)
 - [anfs-2nyqr](../items/anfs-2nyqr-dsm-show-3-4-s-notice-list-1-9-s.md) plan, done: dsm show (3.4 s), notice list (1.9 s), questions (0.6 s): read from the index and the store cache
