@@ -114,7 +114,13 @@ and FORMAT 6 still in the text; haven's stale Q12 marker.
 
 Existing items carry the rest: lamb, anfs-t1eky, anfs-6g8un, silo, sprinkle's step 3, diner, bosun.
 
-**Needs the person:**
+Asked (answered below):
+
+**Decided** (the person, 2026-12-28): y all, with four amendments made before answering (the log's
+line of the same day): Q8's adapters at `~/.local/lib/anfs/tools/<tool>/<contract>/<package>`, the
+root `ANFS_LIB_HOME` and a `lib.tools` row in the paths register, `<tool>.d` gone (a relink, one
+migrate step); Q14's third, core's secrets contract, moves to sardine (anfs-ftkl4) in fleet;
+Q16 kept in view there; Q18's backend always scoped (task backend, secrets backend), never bare.
 
 The rule
 
