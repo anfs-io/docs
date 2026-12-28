@@ -157,4 +157,5 @@ domain-modeling session, settled there.
 
 ### 2026-12-28
 
+- The person (2026-12-28): when pigeon is taken up again, every question is reviewed again, answered ones included.
 - The answers of 2026-12-28 to Q2, Q3, Q7, Q11 and Q12 settle the rule, not the name: where they say ANFS_SPACE, read 'the space variable', whose name and shape the environment-variable audit settles with Q4-Q6 (the person, correcting the coordinator).
