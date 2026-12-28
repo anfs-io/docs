@@ -57,6 +57,7 @@ reached on localhost and the tailnet only; never outside-facing. Its conventions
 - [anfs-mhofg](../items/anfs-mhofg-evaluate-the-phone-with-anfs-shortcuts.md) idea, draft: Evaluate: the phone with anfs (Shortcuts, Siri, push, the PWA, Remote Control; AppleScript)
 - [anfs-n1et1](../items/anfs-n1et1-the-order-of-epics-seen-in-the-ui-the.md) idea, draft: The order of epics, seen in the ui: the person's roadmap by epic, not by item
 - [anfs-uue6h](../items/anfs-uue6h-web-push-keys-on-this-computer-the-vapid.md) task, draft: Web Push keys on this computer: the VAPID pair in the secrets manager and ANFS_SECRETS_CMD
+- [anfs-l3ntf](../items/anfs-l3ntf-milestone-the-anfs-ui-at-backlog-md-s.md) plan, draft: Milestone: the anfs ui at Backlog.md's quality for the AI tools
 - [anfs-m8uj0](../items/anfs-m8uj0-ui-lifts-from-backlog-md-on-wim-s.md) plan, draft: ui lifts from Backlog.md on wim's contract: peek, stats, flow, board, search, keys, waiting, overlap
 - [anfs-1kqgu](../items/anfs-1kqgu-core-ui-s-kinds-row-actions-to-the-roda.md) task, done: core ui's kinds' row actions to the Roda conventions: the verb on the resource, the CSRF token
 - [anfs-1nui0](../items/anfs-1nui0-chorus-ui-item-pages-404-for-5-character.md) bug, done: chorus UI: item pages 404 for 5-character ids (the id route allows 4 only)
