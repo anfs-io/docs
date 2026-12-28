@@ -5,7 +5,6 @@ title: "wim's task contract: capabilities, conformance suite, Quire's native ite
 kind: plan
 state: draft
 unit: dsm
-needs: person
 alias: [river]
 created: 2026-12-28
 generated: {by: claude-code, at: "2026-12-28T13:30:00+08:00"}
