@@ -33,3 +33,9 @@ Q12) comes, it keeps the registry in memory, so a lookup costs nothing.
 - **A store's id derives from its space** (the person, 2026-12-28): space.yml's `dsm.stores` names each store of the space (`docs: docs`), so a store's id is the space's id and that name (`tkj76y3nfx/docs`): unique, the same on every machine (space.yml is in the organisation's source), there as soon as `wsm install` is, and resolved to a path by the space register wsm already keeps. No registry of stores is needed. A child document store adds its path; a store renamed or moved to another space changes its id.
 - That settles store to path; item to store still needs one of: (a) the per-id index above, each machine's across the stores it has; or (b) references that leave their store carry the store's id (`tkj76y3nfx/docs:l3ntf`, and `Dsm-Item:` trailers), bare inside it, so ids stay opaque and only the space register is needed; a move then breaks the cross-store references alone. (b) with (a) as a cache is the coordinator's lean.
 - When: with dsmd and fleet (badger, anfs-gu7u9), where cross-machine lookup is needed anyway.
+
+## Log
+
+### 2026-12-28
+
+- Settled shape (the person, 2026-12-28): ids opaque, resolved in their own store (the space knows its store; references between Quire types stay in one store); a store writes its own id at its root when created (its store.yml), carried by every clone, found by scanning the stores wsm lists, and surviving a move to another space (better than deriving it from the space id); only a reference that leaves its store (a Dsm-Item: trailer in a code repo, another space's or organisation's item, a link opened elsewhere) carries <store id>:<id>. No per-id registry; dsmd may cache.
