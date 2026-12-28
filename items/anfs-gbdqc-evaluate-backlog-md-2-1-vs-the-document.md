@@ -5,7 +5,6 @@ title: "Pluggable task backends: wim's contract; Quire (native) first, then Back
 kind: plan
 state: draft
 unit: dsm
-needs: person
 alias: [lamb]
 created: 2026-12-28
 generated: {by: claude-code, at: "2026-12-28T07:58:12+08:00"}
