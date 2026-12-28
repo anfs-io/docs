@@ -120,3 +120,9 @@ declares.
 19. A domain-modeling session on the words: "context value" (or another) and "internal variable"
     for the classes, beside **setting**; and whether "paths register" and "root" become
     developers' terms. Rec: yes.
+
+## Log
+
+### 2026-12-29
+
+- Landed 2026-12-29 by ~/anfs-updater (run 20261228T221125Z-95608, done and verified): job renames ff-merged, kernel 40061af3, extensions d1f35dd, anfs 619449f, runtime 6b54c97, sdk e35bfb4; anfsd rebuilt; anfs migrate relinked 16 packages and rewrote 3 local.env files. Two runs before rolled back cleanly: macOS chmod refused -- after the mode (fixed in 40061af3 with a test), then the ui check ran 1 s after its start (the plan now waits 60 s). Open: the person's questions on this item, the old names in cnfs, lgat and rws files (11 said), the SDK schema re-export.
