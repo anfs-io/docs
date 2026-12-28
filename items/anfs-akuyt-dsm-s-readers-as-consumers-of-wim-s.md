@@ -5,7 +5,7 @@ title: "dsm's readers as consumers of wim's contract: index, Q&A, refs, attachme
 kind: plan
 state: draft
 unit: dsm
-after: [anfs-wlhl8]
+after: [anfs-s38n0]
 alias: [optic]
 created: 2026-12-28
 generated: {by: claude-code, at: "2026-12-28T11:25:20+08:00"}
