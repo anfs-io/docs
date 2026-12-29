@@ -6,6 +6,7 @@ kind: plan
 state: ready
 unit_id: secrets
 blocked_by_ids: [anfs-dnae]
+tags: [security]
 name: syrup
 created_at: "2026-12-17T21:21:10+08:00"
 generated: {by: claude-code, at: "2026-12-17T21:21:07+08:00"}
