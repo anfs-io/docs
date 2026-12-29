@@ -20,3 +20,9 @@ volumes, so a router on any other storage cannot be replicated or restarted by H
 
 To decide: the default `local-zfs`, or the site's (a `storage:` fact in group_vars), and the
 cloud-vm module checking that the datastore is ZFS when cluster.yml declares replication.
+
+## Log
+
+### 2026-12-29
+
+- Moved to rws/technical as rws-a8j5 (the person, 2026-12-29: rws/technical owns cim); closed here as moved.
