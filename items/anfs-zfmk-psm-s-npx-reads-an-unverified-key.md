@@ -5,7 +5,7 @@ title: "psm's npx `version` reads an unverified key"
 kind: idea
 state: draft
 unit_id: catalog
-tags: [toolkit]
+tags: [toolkit, security]
 name: empire
 created_at: "2026-12-14T14:00:00+08:00"
 ---
