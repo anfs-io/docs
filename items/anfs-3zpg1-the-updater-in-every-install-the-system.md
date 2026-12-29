@@ -58,3 +58,9 @@ Linux, systemd) has it and `anfs upgrade --now` hands it its plan. Built in the 
 Timings: each step's tests under 2 minutes (named bats files only); the smoke under a minute.
 Only the Pi proves: Homebrew's arm64 Linux bottles for anfs's dependencies, linger through
 loginctl or sudo there, the user manager starting the units at boot, and a real upgrade.
+
+## Log
+
+### 2026-12-29
+
+- Built on the branch updater-prod (kernel dfe6599d, not merged: it changes the live installs): steps 1-4 as planned. Tests: updater.bats 8, migrate.bats 12, path.bats 12, install-brew.bats 10, upgrade.bats, updates.bats, linger.bats; system.bats 'anfs setup: the last step is stm install system' fails on main too. Smoke in a temp HOME with fakes: stm install anfs/system -n lists anfs/linger and anfs/updater; ppm install anfs/updater (Linux) writes anfs-updater.service and .path naming ~/.local/lib/anfs/updater/anfs-updater, the services' PATH, removes the spike's copy. ownership, layering, calls, anfs tool validate: ok.
