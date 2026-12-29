@@ -304,9 +304,9 @@ is never run for a timing: its one read is. The ui's cold pages need a restart (
 padlock Q5), not taken. The writes are slow in the isolated copy (5-10 s: each commits and renders
 its unit's list over 1,259 items); the branch is measured the same way, so the comparison holds.
 
-**Needs the person:** Q1-Q4 below, before any code (a batch; `y all` takes every Rec). Rewritten
-2026-12-29 against seaside (anfs-2ie2u) and today's main; the shelved Q1-Q3 they replace are in
-git (925b0fc).
+Q1-Q4, asked before any code (a batch), were rewritten 2026-12-29 against seaside (anfs-2ie2u)
+and today's main (the shelved Q1-Q3 they replace are in git, 925b0fc); all four are decided
+(below). Q5 came up in the build.
 
 1. **How the SDK gets Quire's schema.** Decides the route for the methods and the models: seaside
    Q2 builds the models from the schema at load, so they need the schema itself, associations
@@ -341,6 +341,18 @@ git (925b0fc).
    unit, a document's path) in any store, so no one `class_name` names its target:
    `x-quire-association: {external: true, polymorphic: true}`, Rails' word for a target whose kind
    comes with the value (the GlobalID's Kind); its entries stay FORMAT 2.11's three forms. Rec: yes.
+5. **The name of wim's read of a store's item type** (Q1 d's "a wim read"; asked 2026-12-29 in
+   the build). The models read a store's item type through wim (Quire's type passed through now,
+   the store's `quire.yml` applied after egret). The grammar (anfs-gptfs) wants a noun that is a
+   kind wim keeps, never quire's `type`, so the name adds a kind to wim's `package.yml` (a word
+   the kinds register reserves) and a method the SDK generates. a) `wim item-type show [--store]`
+   (kind `item-types`, class state; `wim.item_type.show`): the item's document type as this store
+   applies it. b) `wim workflow show`: egret's word, but the read gives the fields and the schema
+   too, more than a workflow (the glossary's: states and moves). c) a sub-noun, `wim item schema
+   show`: "schema" is the consumers' glossary's avoided word. Done: everything else in the Plan;
+   the read is the one step left. Rec: a.
+
+**Needs the person:** Q5 above (the read's name); the rest of hearth is built.
 
 **Decided:** (the person, 2026-12-29) Q1 d: the methods' schema comes from wim (`--detail-schema`), and the models read the item type through a wim read once per store at load, cached (Quire's type passed through now, a store's `quire.yml` applied after egret). Q3 b: `links:` leaves wim's `package.yml` in seaside's Step A (anfs-wh6md), after optic; until then hearth's test holds every `links:` field declared in the schema. Q4: `refs` is `x-quire-association: {external: true, polymorphic: true}`. Q2 (the person, 2026-12-29): wim declares `depends: [anfs/quire]` (every tool that owns a kind reads Quire for it; wim is the first consumer, the store engine never reads it); how it lands on this Mac's linked packages is the agent's choice (one merge then `ppm install anfs/quire` at once, or two merges), and the agent runs that install under this go.
 
