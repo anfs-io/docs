@@ -16,7 +16,7 @@ generated: {by: claude-code, at: "2026-12-28T18:20:23+08:00"}
 A follow-up of [pasture (anfs-s38n0)](anfs-s38n0-quire-and-what-it-means-for-dsm-and-wim.md), after
 egret.
 
-**The Quire chain** (padlock, anfs-60e8g, Q8, Q11, Q13), set in its items' `after:`: pigeon, pug
+**The Quire chain** (padlock, anfs-60e8g, Q8, Q11, Q13), set in its items' `blocked_by_ids`: pigeon, pug
 and weasel (anfs-0zvi6, anfs-5q0ek, anfs-3bcqh); hearth (anfs-vpwr0); resin (anfs-tzel4); walnut
 (anfs-wzp7s) and turnip (anfs-s8q3a); egret (anfs-ucbxp, bluebell folded in); zinc (anfs-o3ny7);
 optic (anfs-akuyt); sagebrush's three: bangle (anfs-1vgw0), island (anfs-l2a6f), sagebrush
@@ -36,6 +36,12 @@ river Q17, trowel Q8).
   it changed.
 - Quire decides the value, the store engine the bytes (Q5); the engine's enum check knows a value
   is declared, never what it means.
+- **A reference is a value** (seaside, anfs-2ie2u, section 7, Q13 and its Decided lines of
+  2026-12-29): an external association's entry (`{store_id, record_id}`, `#/$defs/external_ref`,
+  in `external_blocked_by` and `refs`) crosses the boundary as a map value, never as text, and the
+  engine writes it in FORMAT 2.11's canonical form. The spike found dsm writing such maps as text
+  (sdk branch quire-orm, its README's Q13); this closes it. The models read the value as a
+  GlobalID and hand back the map: the GlobalID is never written.
 - **Its undo and smoke matter most here** (padlock Q16): zinc changes every write, and every merge
   to kernel main is live at once (the tools are links), so a bad one breaks the person's session
   hooks and the build agent's own `wim log create`. The engine places a new key "before
