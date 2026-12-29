@@ -88,4 +88,5 @@ again. A host that relied on `ANFS_TSM_AUTOJOIN` runs `tsm join` once.
 
 ### 2026-12-30
 
+- Plan written (1-5 now, the rest after wombat and badger); job soccer-client on kernel, extensions, sdk
 - state: draft → ready (claude)
