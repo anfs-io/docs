@@ -19,3 +19,9 @@ a narrower way: the container's own capability (`cap_add: NET_BIND_SERVICE` unde
 podman's user namespace does not reach the host's ports), a port map from high ports (nftables
 redirect 53 -> 1053 on the backplane's interface), or socket activation. Revert the sysctl on
 node2 when it lands.
+
+## Log
+
+### 2026-12-29
+
+- Moved to rws/technical as rws-7i6d (the person, 2026-12-29: rws/technical owns cim); closed here as moved.
