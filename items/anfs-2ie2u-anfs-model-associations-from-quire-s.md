@@ -308,6 +308,13 @@ two items and the extraction.
 
 **Decided:** (the person, 2026-12-29) one word for one thing across the data, the schema, the models, the SDK and the commands: no field named one way on disk and another in the model. Q4's association names follow from that (its word: the question below).
 
+**Decided:** (the person, 2026-12-29) Q4 and Q13: the "after" relation's one word is **blocked by / blocks**, everywhere: the field `blocked_by_ids`, the associations `item.blocked_by` and `item.blocks` (the ones not done yet are a filter, `item.blocked_by.open`, never a field of their own), the command's `--blocked-by`, and the external field `external_blocked_by` (its values `{store_id, record_id}`, `#/$defs/external_ref`). The body marker **Blocked by:**, a free-text wait on something outside, becomes **Waiting on:**. The `x-quire-ref` keys: `class_name`, `inverse_of`, `name` (the association's, only when it is not the field without `_id`/`_ids`; Rails' `as:` is polymorphism) and `external`:
+
+```json
+"blocked_by_ids": { "type": "array", "items": { "$ref": "#/$defs/id" }, "uniqueItems": true,
+  "x-quire-ref": { "class_name": "item", "name": "blocked_by", "inverse_of": "blocks" } }
+```
+
 ## Plan
 
 Once the questions are answered:
