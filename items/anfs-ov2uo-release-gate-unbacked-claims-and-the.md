@@ -5,6 +5,7 @@ title: "Release gate: unbacked claims, and the leftovers of chorus"
 kind: plan
 state: draft
 unit_id: report
+tags: [opening-night]
 name: dingo
 created_at: "2026-12-23T21:27:01+08:00"
 generated: {by: claude-code, at: "2026-12-23T21:26:38+08:00"}
