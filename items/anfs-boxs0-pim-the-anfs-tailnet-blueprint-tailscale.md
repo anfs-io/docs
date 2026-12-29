@@ -56,3 +56,9 @@ On the job jar-blueprint (extensions 002742e, branch jar-blueprint, not merged):
 Passed: `pim validate --strict` on it (static); pim.bats offline 18 of 21 (the three that reach the OpenTofu registry fail offline on main too). Not run: `tofu validate` and `tofu test`: the tailscale provider is not in any cache here, and fetching it is the person's step.
 
 **Needs the person:** fetch the providers and run the registry test (it inits every implementation, then runs the tailnet suite on the mock provider; nothing reaches Tailscale, no credential read): `agm job cd jar-blueprint extensions`, then `timeout 900 /opt/homebrew/bin/bats -f 'every implementation' packages/pim/tests/pim.bats </dev/null`. Once it passes, the branch is merged ff-only into extensions main.
+
+## Log
+
+### 2026-12-30
+
+- Built on jar-blueprint (extensions 002742e): pim validate --strict ok, pim.bats offline 18/21 (the 3 registry tests fail offline on main too); tofu validate and tofu test wait on the provider's fetch (the person's).
