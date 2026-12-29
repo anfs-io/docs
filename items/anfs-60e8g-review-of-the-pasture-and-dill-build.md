@@ -253,6 +253,10 @@ starts.
 
 ## Log
 
+### 2026-12-29
+
+- Dropped before 0.52.0 (the person, 2026-12-29: old history, not worth carrying): a review, its answers applied to the plans
+
 ### 2026-12-28
 
 - state: draft → done (claude-code): every question answered; applied by the reconcile pass
