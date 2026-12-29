@@ -51,6 +51,7 @@ Its open items came here from the units they were filed under before dsm had its
 - [anfs-d9ylx](../items/anfs-d9ylx-document-families-which-earn-a-tool-of.md) plan, draft: Document families: which earn a tool of their own, as items have wim; the rest stay types under dsm
 - [anfs-fpf99](../items/anfs-fpf99-dsm-s-blocked-lint-reads-words-in-a.md) bug, draft: dsm's blocked lint reads words in a linked item's slug as ids
 - [anfs-g4rko](../items/anfs-g4rko-opaque-ids-and-a-central-registry-id-to.md) idea, draft: Opaque ids and a central registry: id to store to path, kept in memory by dsmd
+- [anfs-0443o](../items/anfs-0443o-okf-s-generated-at-the-last-meaningful.md) task, draft: OKF's generated.at (the last meaningful change) and actors as <harness>/<version> (acorn recs 3, 6)
 - [anfs-bii30](../items/anfs-bii30-okf-s-trust-levels-generated-verified.md) idea, draft: OKF's trust levels: generated, verified and between, named and shown
 - [anfs-dhrxk](../items/anfs-dhrxk-okf-s-stale-after-a-review-date-on-a.md) idea, draft: OKF's stale_after: a review date on a document, and the stale ones listed
 - [anfs-nv2ja](../items/anfs-nv2ja-okf-s-sources-a-document-s-citations-as.md) idea, draft: OKF's sources: a document's citations as a list, cited by footnotes
