@@ -3,10 +3,11 @@ type: item
 id: anfs-3fgrt
 title: "cim writes a site's README.md: what is deployed, in prose and Mermaid, from the site's assets"
 kind: idea
-state: draft
+state: dropped
 unit: deploy
 alias: [chess]
 created: 2026-12-18
+closed: 2026-12-29
 generated: {by: claude-code, at: "2026-12-18T09:24:24+08:00"}
 ---
 
@@ -38,4 +39,5 @@ where and how it connects, and changing services.yml without regenerating fails 
 
 ### 2026-12-29
 
+- state: draft → dropped (claude)
 - Moved to rws/technical as rws-osr2 (the person, 2026-12-29: rws/technical owns cim); closed here as moved.
