@@ -3,7 +3,7 @@ type: item
 id: anfs-zob9x
 title: "tsm after pim: the host's Tailscale client only; the tailnet's control to pim, its values to fleet"
 kind: plan
-state: draft
+state: ready
 unit_id: tsm
 tags: [fleet]
 name: soccer
@@ -85,3 +85,7 @@ nothing migrated. The record `serves.tsv` is tsm's state: deleting it makes ever
 again. A host that relied on `ANFS_TSM_AUTOJOIN` runs `tsm join` once.
 
 ## Log
+
+### 2026-12-30
+
+- state: draft → ready (claude)
