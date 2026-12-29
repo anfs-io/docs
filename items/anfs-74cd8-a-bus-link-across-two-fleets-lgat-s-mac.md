@@ -5,7 +5,7 @@ title: "A bus link across two fleets: LGAT's Mac a leaf of Roteoh's hub, scoped 
 kind: plan
 state: ready
 unit_id: remote-agents
-tags: [fleet]
+tags: [fleet, security]
 refs: [anfs-rrwzu, anfs-ceeb, anfs-tbur1, anfs-u8krt, anfs-c0gi, anfs-gu7u9, anfs-5g2cf]
 name: dresser
 created_at: "2026-12-28T17:07:16+08:00"
