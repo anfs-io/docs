@@ -337,6 +337,7 @@ any host changes.
 
 ### 2026-12-30
 
+- Q1 (the person, 2026-12-30, oboe anfs-mh1cm): the fleet goes in an operations space's repository, reversing Q1 a (nodes in the owner's .anfs).
 - Q1 reopened (the person, 2026-12-30): the repository scope rule (oboe, anfs-mh1cm): .anfs the organisation, sources definitions, a space's repository instances; nodes, services, fleet devices and the tailnet's values are instances, so the fleet goes in an operations space's repository. Q1 and the device layout are asked again under it.
 - Q1 a (the person, 2026-12-30): a fleet's nodes ship in the owner's .anfs, to keep it simple while in development; the case against (the access boundary, a node hosting several organisations) is reviewed after fleet as a security item of its own, before the first public release.
 - The publisher rule (anfs-xd0jk, decided 2026-12-30): .anfs holds an organisation's operation and may be private; published package repositories are public and stand alone, named after their publisher. Read this item against it.
