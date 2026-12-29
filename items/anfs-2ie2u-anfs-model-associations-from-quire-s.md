@@ -327,6 +327,8 @@ two items and the extraction.
 
 **Decided:** (the person, 2026-12-29) Q8: the ui's page tests run under `strict_loading`, Rails' (6.1, 7.0's `strict_loading_mode :n_plus_one_only`), implemented in the models with its names: `Model.strict_loading`, `record.strict_loading!`, the association option, a default, `StrictLoadingViolationError`, `action_on_strict_loading_violation = :log`; plus a call budget per page counted through `Transport::Fake`. Q9: an association never writes the other end: a save writes only the record's own fields, an inverse is derived, and a record in another store is written through that store's tool.
 
+**Decided:** (the person, 2026-12-29) Q10, Q11, Q12 as recommended: the adapter seam built now inside anfs-model with the RPC adapter alone, the gem extracted with the files adapter after cloud; its own repository in anfs-io, its name domain-modeling's, its own version pinned by anfs-model; the files adapter checks the schema only, anfs never loads it, a test holds that.
+
 ## Plan
 
 Once the questions are answered:
