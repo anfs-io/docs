@@ -59,7 +59,9 @@ Read only: no code changed.
 
 **Decided:** (the person, 2026-12-30) Q4, reversing its Rec: no meaning in the id. A report gets an id allocated by the store, as an item does (the primary key); its name is derived from its fields, as Rails would: `generated.at` and its report definition ("Release notes, 2026-12-29"), never stored as the key.
 
-**Needs the person:** Q4's file name (proposed: as items, `reports/<id>-<slug>.md`), Q10, Q11, Q12 (Q3, Q5-Q9 wait with Q2). The questions as asked:
+**Decided:** (the person, 2026-12-30) Q4's file name: `reports/<id>-<slug>.md`, as items. And a rule for Quire (to write into QUIRE.md): every record a Quire document type keeps in git is `<type's plural>/<id>-<slug>.md`: the type's directory (items, reports, ...), the store-allocated id, then a slug for people browsing; tools go by the front matter's `id`. Q10: cowboy folds into the reports round. Q11: `report definition` a consumers' term, "document type" never "schema" (`recipient` waits with people). Q12: after reports, releases (vrm), then contexts (cxm), then fleet's records; agm's messages stay the events spec's.
+
+Q3, Q5-Q9 wait with Q2 (deferred). (Q3, Q5-Q9 wait with Q2). The questions as asked:
 
 1. Reports next: the space's report first, a person's once hrm's people and seats are filled.
    Rec: yes.
