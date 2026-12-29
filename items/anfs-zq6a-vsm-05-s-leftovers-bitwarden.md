@@ -5,7 +5,7 @@ title: "vsm/05's leftovers (Bitwarden)"
 kind: idea
 state: draft
 unit_id: vsm
-tags: [toolkit, fleet]
+tags: [toolkit, fleet, security]
 name: gong
 created_at: "2026-12-15T19:32:15+08:00"
 ---
