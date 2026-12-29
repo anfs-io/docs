@@ -5,6 +5,7 @@ title: "Security documents: the tiers, grants and trust, a consumers' page and a
 kind: plan
 state: draft
 unit_id: agents
+tags: [security, opening-night]
 name: eclipse
 created_at: "2026-12-27T12:08:05+08:00"
 generated: {by: claude-code, at: "2026-12-27T12:07:57+08:00"}
