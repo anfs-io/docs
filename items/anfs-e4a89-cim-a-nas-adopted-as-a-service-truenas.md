@@ -3,10 +3,11 @@ type: item
 id: anfs-e4a89
 title: "cim: a NAS adopted as a service (truenas) is an unknown device in cim device list"
 kind: task
-state: draft
+state: dropped
 unit: deploy
 alias: [falcon]
 created: 2026-12-17
+closed: 2026-12-29
 generated: {by: claude-code, at: "2026-12-17T22:59:19+08:00"}
 ---
 
@@ -25,4 +26,5 @@ address, the storage port's), and `cim_lan_hosts` can read `runs/*/*/lan_hosts.y
 
 ### 2026-12-29
 
+- state: draft → dropped (claude)
 - Moved to rws/technical as rws-5wh0 (the person, 2026-12-29: rws/technical owns cim); closed here as moved.
