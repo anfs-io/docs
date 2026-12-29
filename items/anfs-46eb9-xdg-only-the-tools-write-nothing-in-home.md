@@ -7,6 +7,7 @@ state: ready
 unit_id: setup
 blocked_by_ids: [anfs-k61py]
 needs: person
+tags: [opening-night]
 name: tractor
 created_at: "2026-12-23T22:13:19+08:00"
 generated: {by: claude-code, at: "2026-12-23T22:13:19+08:00"}
