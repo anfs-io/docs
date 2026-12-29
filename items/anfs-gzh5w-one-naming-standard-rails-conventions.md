@@ -423,7 +423,7 @@ Q14 yes, the split: the shared keys (type, title, description, created_at, gener
     developers' `GLOSSARY.md`, written once you answer (domain-modeling). Rec: a, since it is your
     word and Rails' (`internal_metadata`).
 
-**Needs the person:** Q18, from Merge A's trial on a copy of cnfs/technical's store.
+Q18 answered (the person, 2026-12-29: Q18 a, below); nothing waits on the person.
 
 18. **cnfs's engagement registers named `index.md`.** FORMAT 3 reserves `index.md` for the
     store's root (OKF recommendation 7, decided): any other `index.md` is a `reserved` fail of
