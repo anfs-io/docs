@@ -22,3 +22,12 @@ One flag names a store (seaside anfs-2ie2u Q5, the person 2026-12-29): `--store 
 2. `--space` stays: it names a space, and its store is meant.
 3. The SDK (flicker) passes `store:` the store id on every call; the spike's `Store` model holds only it.
 4. The skills (dsm, wim, agm), the docs and the glossaries on the one flag.
+
+## Left open
+
+**Needs the person:** spring Q1, the outputs' and the ui's own repo. The flags and params are
+done; what still says repo for a store is not a flag: `dsm count` and `wim count` rows' `repo`
+(the `--store` as asked; `store` there is the label), the ui's projects' `repo` (a store's wsm
+repository id) and its pages' `?repo=` form field. No name was decided for them. Rec: a task of
+its own: the count rows say `source_id` (dsm store list's name for a store's repository id,
+resolved), the ui's `Project#repo` becomes `Project#source_id` and its form field `store`.
