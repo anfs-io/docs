@@ -38,6 +38,10 @@ On a host with core and stack pulled, and `ppm install core/dsm` done:
 
 ## Log
 
+### 2026-12-29
+
+- Dropped before 0.52.0 (the person, 2026-12-29: old history, not worth carrying): done in cnfs's repos (see the log), where the reconcile cannot see
+
 ### 2026-12-25
 
 - state: ready → done (claude-code): done in cnfs: its spaces are marketing and technical, their space.yml by today's blocks (cnfs/anfs 09fe102, wsm migrate; e12449f); technical's docs store migrated (cnfs docs 510f9f4 dsm migrate, a870e6b 2.1, dbe232d 2.6), dsm validate clean; marketing has no docs store
