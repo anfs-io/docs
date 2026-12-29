@@ -450,6 +450,7 @@ leave lifeboat and robin open; c) merge it into sdk main. Rec: a.
 
 ### 2026-12-30
 
+- the spike branch quire-orm tagged spike-quire-orm (sdk a7ce88f) and removed with its job (the person, 2026-12-30); its results landed on main in keel.
 - Closed with keel (anfs-klmu0, its Q8): dsmd landed on the models and its budgets pass as keel's Q4 set them for a read-only start (the numbers in keel's log, 2026-12-30): list warm 40-62 ms, item 17-41, the first list after a save 41-97 ms, an outside change visible 609-888, a save within 25% of the tool's (1.14-1.21x). Section 11's 300 ms and 200 ms for a save come with dsmd's writes after zinc.
 - How dsmd works is now the developers' page notes/dsmd-for-developers.md (docs a277ef6), checked against the code on main; the kernel bench's dsmd set (bench/dsmd, best of 3, dsmd from runtime 300529b) appended to perf.tsv as dsmd-bench: 1k load 508, list 12, list.type 13, question.list 7, view.wim 13, view.wim.id 6 ms; 5k 556, 23, 35, 7, 28, 6.
 - The production work this item's Done-when names (dsmd in runtime on modernc.org/sqlite, anfsd's forward and cache, anfs/dsmd) and its open ends (the kernel bench sets' dsmd set, the live set on a pinned docs commit) are planned as one merge in keel (anfs-klmu0), read-only until zinc; its Q8 proposes this item done when keel lands.
