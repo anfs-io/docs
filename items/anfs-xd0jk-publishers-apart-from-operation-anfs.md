@@ -39,3 +39,9 @@ An organisation's `.anfs` does two jobs today, in one `organization.yml`: its op
 - badger (anfs-gu7u9) Q1, where a fleet's nodes are stored: with `.anfs` private, option (a) (the owner's `.anfs`) loses its main objection (public infrastructure facts); a node hosting several organisations still argues for (b).
 - rooster (anfs-e1qgw): "`fleet join` warns before writing into a public repo".
 - Every organisation's `.anfs` going private: anfs-io, rws-io, cnfs-io, lgat-io, roteoh, rjayroach (each the owner's step, on GitHub).
+
+## Log
+
+### 2026-12-30
+
+- Read against the repository scope rule (oboe, anfs-mh1cm, 2026-12-30): .anfs the organisation, sources definitions, a space's repository instances.
