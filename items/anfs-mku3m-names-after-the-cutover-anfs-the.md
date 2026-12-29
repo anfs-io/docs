@@ -6,6 +6,7 @@ kind: plan
 state: ready
 unit_id: setup
 blocked_by_ids: [anfs-k61py]
+tags: [opening-night]
 name: gold
 created_at: "2026-12-23T21:43:40+08:00"
 generated: {by: claude-code, at: "2026-12-23T21:43:40+08:00"}
