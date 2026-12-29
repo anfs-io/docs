@@ -354,6 +354,7 @@ Once the questions are answered:
 
 ### 2026-12-29
 
+- The spike's scope (the person, 2026-12-29): a vertical slice: dsmd (anfs-sujq3), the models over it, and the ui's items list and item page on the models, measured against today's (14-16 s cold); dill's other pages are built on main after it lands, not in the spike.
 - The Rails naming plan filed: acorn (anfs-gzh5w). Front-matter keys become Rails' (unit_id, after_ids, epic_id, created_on, aliases), so the model's attributes keep the keys' names and are Rails' too (Q4's 'saving unit_id writes the field unit' goes); the associations keep item.unit and after_items. The spike's schema, index.rb and sandbox are regenerated and re-seeded in acorn's step 6.
 
 ### 2026-12-28
