@@ -7,6 +7,7 @@ state: draft
 unit_id: platform
 blocked_by_ids: [anfs-lje1i]
 needs: person
+tags: [opening-night]
 name: locust
 created_at: "2026-12-29T14:39:52+08:00"
 generated: {by: claude, at: "2026-12-29T14:39:53+08:00"}
