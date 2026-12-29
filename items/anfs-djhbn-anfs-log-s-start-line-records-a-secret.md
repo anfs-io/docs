@@ -5,6 +5,7 @@ title: "anfs.log's start line records a secret given as an option"
 kind: bug
 state: draft
 unit_id: cli
+tags: [security, opening-night]
 name: spindle
 created_at: "2026-12-19T14:55:56+08:00"
 generated: {by: claude-code, at: "2026-12-19T14:54:59+08:00"}
