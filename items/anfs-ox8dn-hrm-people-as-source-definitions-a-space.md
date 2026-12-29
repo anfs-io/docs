@@ -5,6 +5,7 @@ title: "hrm: people as source resources, a space's seats, identity resolution, t
 kind: plan
 state: draft
 unit_id: catalog
+tags: [security]
 name: singer
 created_at: "2026-12-21T05:57:07+08:00"
 generated: {by: claude-code, at: "2026-12-21T05:56:53+08:00"}
