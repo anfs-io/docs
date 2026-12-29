@@ -5,7 +5,6 @@ title: "What each repository holds: .anfs the organisation, sources definitions,
 kind: plan
 state: draft
 unit_id: catalog
-needs: person
 name: oboe
 created_at: "2026-12-30T04:21:15+08:00"
 generated: {by: claude, at: "2026-12-30T04:21:15+08:00"}
