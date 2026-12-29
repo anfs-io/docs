@@ -5,7 +5,7 @@ title: "Seaside Step B: anfs-model associations on the quire-record seam"
 kind: task
 state: draft
 unit_id: ui
-blocked_by_ids: [anfs-ts6zw]
+blocked_by_ids: [anfs-ts6zw, anfs-wh6md]
 name: robin
 created_at: "2026-12-29T18:57:54+08:00"
 generated: {by: claude, at: "2026-12-29T18:57:55+08:00"}
