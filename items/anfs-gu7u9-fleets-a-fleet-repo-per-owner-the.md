@@ -103,6 +103,10 @@ How a person's own extensions repo is found (named by their fleet, or added by h
 
 ## Log
 
+### 2026-12-29
+
+- The order (the person, 2026-12-29): fleet (badger, anfs-gu7u9) before the phone (marsh, anfs-ouae5); the phone is a client of the fleet (a token's scope on a bus link, stores on other hosts), so it comes after, the cherry on top. Reverses 2026-12-28's marsh-then-fleet.
+
 ### 2026-12-28
 
 - Roadmap (the person, 2026-12-28): fleet comes after three milestones: Quire settled (pasture, anfs-s38n0), the anfs ui at Backlog.md's quality (dill, anfs-l3ntf), the phone (marsh, anfs-ouae5). Meanwhile Roteoh's Mac and LGAT's Mac get one scoped bus link (the link plan), a step towards fleet with RWS's clusters.
