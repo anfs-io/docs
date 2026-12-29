@@ -7,6 +7,7 @@ state: ready
 unit_id: shell-frameworks
 blocked_by_ids: [anfs-k61py]
 needs: person
+tags: [opening-night]
 name: buffet
 created_at: "2026-12-23T22:29:42+08:00"
 generated: {by: claude-code, at: "2026-12-23T22:29:28+08:00"}
