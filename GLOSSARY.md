@@ -111,21 +111,37 @@ with its grant, whether it takes `-n`, its inverse and its past tense (its event
 
 ### fleet
 
-The fleet nodes one organisation holds, each a resource of the kind `nodes` in the organisation's
-sources (its default source unless a setting names another, such as a private one).
+The fleet nodes one organisation holds, written down in its organisation's operations space's
+repository with the services they run and the fleet devices that reach them.
 
 - Avoid: estate, the machine level
-- Old names: the organisation's `.fleet` repository (anfs-k61py's design)
-- Decided: anfs-gu7u9, anfs-e1qgw
+- Old names: the organisation's `.fleet` repository (anfs-k61py); a kind in its sources (anfs-e1qgw)
+- Decided: anfs-gu7u9, anfs-e1qgw, anfs-mh1cm
 
 ### fleet node
 
 A physical computer in a fleet: one organisation, one operator, an id within its fleet, and an
-entry in one of the organisation's sources that says what anfs runs on it; a cluster's physical
-nodes are its fleet's.
+entry in its organisation's operations space's repository that says what anfs runs on it; a
+cluster's physical nodes are its fleet's.
 
 - Avoid: physical machine, fleet machine (a machine is pmm's virtual machine)
 - Decided: anfs-gu7u9, anfs-e1qgw
+
+### fleet service
+
+A container a fleet node runs for the fleet, reached on its tailnet by name and port by the nodes
+and people its access names; apart from core's service, a background program on a host.
+
+- Avoid: app, endpoint
+- Decided: anfs-gu7u9
+
+### fleet device
+
+A person's phone, tablet or computer that reaches a fleet's services over its tailnet without being
+one of its fleet nodes; filed under the person in the operations space's repository.
+
+- Avoid: endpoint, user device (a leaf is a host, never a device)
+- Decided: anfs-gu7u9, anfs-mh1cm
 
 ## The bus
 
