@@ -54,6 +54,10 @@ SDK's raw results. Today it does not use anfs-model at all: no `require "anfs/mo
 
 ## Log
 
+### 2026-12-30
+
+- Its items list and item page on the models fold into keel (anfs-klmu0), with robin and dsmd; this item keeps the rest of the pages and path(record) made final; keel proposes its blocked_by_ids as [anfs-j46zc, anfs-klmu0] (flicker and robin out: keel Q5, Q8), not changed here.
+
 ### 2026-12-29
 
 - Amended to seaside (anfs-2ie2u, section 7 and its Decided lines of 2026-12-29): after Step B (Waiting on: not filed yet, blocked_by_ids gains it when it is); the item page on item.unit, item.blocked_by and item.blocks, preloaded; models built from the schema at load (Q2), preload only (Q3), Store and store: (Q5, spring), GlobalID and StoreNotReachable (Q6); page tests under strict_loading with a call budget (Q8); quire-record extracted after this (Q10, Q11).
