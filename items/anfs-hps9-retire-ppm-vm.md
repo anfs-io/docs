@@ -3,10 +3,10 @@ type: item
 id: anfs-hps9
 title: "Retire ppm vm and ppm container"
 kind: plan
-state: done
+state: dropped
 unit_id: machines
 created_at: "2026-12-15T08:39:29+08:00"
-closed_at: "2026-12-24T09:43:33+08:00"
+closed_at: "2026-12-29T15:40:29+08:00"
 objective: "anfs-dev's `ppm vm` and `ppm container` retired: the round trips run from a `pmm.yml` (macOS) and a `compose.yml` (the Linux boxes) with plain `pmm`/`pcm` commands"
 ---
 
@@ -67,6 +67,7 @@ Draft; the full spec after 09.
 
 ### 2026-12-29
 
+- state: done → dropped (claude)
 - Dropped before 0.52.0 (the person, 2026-12-29: old history, not worth carrying): done in passing by another item's commits (see the log)
 
 ### 2026-12-24

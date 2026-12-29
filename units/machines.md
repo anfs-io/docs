@@ -114,7 +114,6 @@ project networks); cloud-init; agents driving machines; `space.yml` `containers:
 - [anfs-1il8](../items/anfs-1il8-lookup.md) plan, done: One lookup library
 - [anfs-arsm](../items/anfs-arsm-commands.md) plan, done: The commands, and space.yml's stanzas
 - [anfs-ghi1](../items/anfs-ghi1-machine-file.md) plan, done: The machine file in Compose's terms; pcm's project files
-- [anfs-hps9](../items/anfs-hps9-retire-ppm-vm.md) plan, done: Retire ppm vm and ppm container
 - [anfs-fys2](../items/anfs-fys2-is-is-is.md) task, done: `profile:` is `size:`, `pmm run --profile` is `--size`, `machines/profiles.yml` is…
 - [anfs-w4lb](../items/anfs-w4lb-wsm-5-fails-on-main.md) bug, done: wsm `skills.bats` 5 fails on main
 - [anfs-yk9k](../items/anfs-yk9k-partly-done.md) idea, done: Partly done
@@ -136,4 +135,5 @@ project networks); cloud-init; agents driving machines; `space.yml` `containers:
 - [anfs-6do3](../items/anfs-6do3-pmm-an-iso-image-whose-installer-reads.md) task, done: pmm: an ISO image whose installer reads an answer file (Proxmox's auto-install)
 - [anfs-mh3b](../items/anfs-mh3b-pmm-nested-virtualization-as-a-machine.md) task, done: pmm: nested virtualization as a machine setting (QEMU -cpu host, kvm nested)
 - [anfs-dh36x](../items/anfs-dh36x-pmm-a-network-s-dns-off-libvirt-s.md) task, done: pmm: a network's DNS off (libvirt's dnsmasq DHCP only), so the site's DNS can hold the gateway's :53
+- [anfs-hps9](../items/anfs-hps9-retire-ppm-vm.md) plan, dropped: Retire ppm vm and ppm container
 <!-- /dsm:items -->
