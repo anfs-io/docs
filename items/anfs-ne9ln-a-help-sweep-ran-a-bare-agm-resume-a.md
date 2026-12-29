@@ -5,6 +5,7 @@ title: "A help sweep ran a bare agm resume: a command that changes the machine r
 kind: bug
 state: draft
 unit_id: agents
+tags: [security, opening-night]
 name: cobalt
 created_at: "2026-12-24T00:50:06+08:00"
 generated: {by: claude-code, at: "2026-12-24T00:50:06+08:00"}
