@@ -5,7 +5,7 @@ title: "Containers on a Mac can forge tailnet identity headers via host.containe
 kind: bug
 state: draft
 unit_id: operations
-tags: [fleet]
+tags: [fleet, security, opening-night]
 name: crow
 created_at: "2026-12-19T13:23:08+08:00"
 generated: {by: claude-code, at: "2026-12-19T13:18:49+08:00"}
