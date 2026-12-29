@@ -63,6 +63,7 @@ None yet.
 - [anfs-s1gc3](../items/anfs-s1gc3-vrm-releases-as-source-definitions-a.md) plan, draft: vrm: releases as source resources, a reconciled freeze in stages, plugins for the steps after it
 - [anfs-ujktl](../items/anfs-ujktl-public-repos-scanned-before-opening.md) task, draft: Public repos scanned before opening night: history for secrets, personal data, internal hosts, names
 - [anfs-92lxs](../items/anfs-92lxs-licences-anfs-s-licence-chosen-a-license.md) task, draft: Licences: anfs's licence chosen, a LICENSE in every public repo, third parties' notices
+- [anfs-ro9so](../items/anfs-ro9so-internal-only-names-out-of-what-ships.md) task, draft: Internal-only names out of what ships: the person's names, hosts, tailnet, anfs-dev; a gate check
 - [anfs-khyn](../items/anfs-khyn-test-implode-and-onboarding-loops-on-a.md) task, done: Test implode and onboarding loops on a VM: install, implode, reinstall, upgrade from old
 - [anfs-dlnu](../items/anfs-dlnu-stack-ssh-remove-leaves-ssh-config-the.md) bug, done: stack/ssh: remove leaves ~/.ssh/config, the Include line it added
 - [anfs-eobx](../items/anfs-eobx-stack-fnox-remove-leaves-xdg-state-home.md) bug, done: stack/fnox: remove leaves $XDG_STATE_HOME/fnox, the state it wrote
