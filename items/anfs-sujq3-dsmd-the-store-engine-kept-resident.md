@@ -440,9 +440,10 @@ is a `git revert` of its merge on kernel main.
 **Needs the person:** lifeboat closes with keel (Q8), and every budget passes (keel's log,
 2026-12-30), but `wim set state=done` refuses it: 6 of its commits (and 1 of robin's, anfs-8a2g5)
 are on sdk's spike branch `quire-orm` (13 commits, `spikes/quire-orm`), which this plan keeps
-unmerged by design (Done when: "the spike is a branch not merged"). a) tag its tip
-(`spike-quire-orm` at a7ce88f) and delete the branch: the commits stay reachable by the tag, the
-branch is made again from it (`git branch quire-orm spike-quire-orm`); b) keep the branch and
+unmerged by design (Done when: "the spike is a branch not merged"); it is checked out in the job
+`quire-orm`, dirty only in `spikes/quire-orm/Gemfile.lock`. a) tag its tip (`spike-quire-orm` at
+a7ce88f), drop the lock's change and remove the job and the branch: the commits stay reachable by
+the tag, the branch is made again from it (`git branch quire-orm spike-quire-orm`); b) keep the branch and
 leave lifeboat and robin open; c) merge it into sdk main. Rec: a.
 
 ## Log
