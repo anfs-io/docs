@@ -3,10 +3,11 @@ type: item
 id: anfs-pj692
 title: "cim truenas kind: set the NAS's interfaces (static compute and storage addresses)"
 kind: task
-state: ready
+state: dropped
 unit: machine-images
 alias: [lasso]
 created: 2026-12-17
+closed: 2026-12-29
 generated: {by: claude-code, at: "2026-12-17T23:49:36+08:00"}
 ---
 
@@ -31,6 +32,7 @@ do exactly that, keyed on the MAC.
 
 ### 2026-12-29
 
+- state: ready → dropped (claude)
 - Moved to rws/technical as rws-e8rz (the person, 2026-12-29: rws/technical owns cim); closed here as moved.
 
 ### 2026-12-18
