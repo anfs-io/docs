@@ -1,5 +1,5 @@
 # lifeboat (anfs-sujq3): its measurements, a row per run (Q11: vrm perf's row shape, with the commit and a label).
-# host mac-arm64 (this Mac, other agents working); commit: the kernel's; label: before (step 0), views (step 1), after; dsmd (step 6); dsmd-cgo and dsmd-modernc (Q12: the driver, back to back, the sdk's commit).
+# host mac-arm64 (this Mac, other agents working); commit: the kernel's; label: before (step 0), views (step 1), after; dsmd (step 6); dsmd-cgo and dsmd-modernc (Q12: the driver, back to back, the sdk's commit); dsmd-bench (keel: kernel bench/dsmd's dsmd set, best of 3, dsmd built from runtime 300529b; "dsmd <read>" the wall clock of one dsmd call).
 # benchmark: "wim <read>" and "dsm <read>" (bench/run, best of 3, on synthetic stores of size items);
 # "ui <page> <when>" a GET of the ui (127.0.0.1:9292) on anfs/technical/docs (size its items): after-change the first
 # GET after another agent's commit, warm the best of 3 GETs then; "ui <page> calls <when>" the tool calls the ui ran for it (a count).
@@ -143,3 +143,15 @@ date	host	commit	label	benchmark	size	ms
 2026-12-30T03:34	mac-arm64	b48d4d7e	before-base	ui item warm	1082	19
 2026-12-30T03:08	mac-arm64	b48d4d7e	before-base	ui items after-change	1082	34334
 2026-12-30T03:08	mac-arm64	b48d4d7e	before-base	ui item after-change	1082	11076
+2026-12-30T04:55	mac-arm64	4eaca47b	dsmd-bench	dsmd load	1000	508
+2026-12-30T04:55	mac-arm64	4eaca47b	dsmd-bench	dsmd list	1000	12
+2026-12-30T04:55	mac-arm64	4eaca47b	dsmd-bench	dsmd list.type	1000	13
+2026-12-30T04:55	mac-arm64	4eaca47b	dsmd-bench	dsmd question.list	1000	7
+2026-12-30T04:55	mac-arm64	4eaca47b	dsmd-bench	dsmd view.wim	1000	13
+2026-12-30T04:55	mac-arm64	4eaca47b	dsmd-bench	dsmd view.wim.id	1000	6
+2026-12-30T04:55	mac-arm64	4eaca47b	dsmd-bench	dsmd load	5000	556
+2026-12-30T04:55	mac-arm64	4eaca47b	dsmd-bench	dsmd list	5000	23
+2026-12-30T04:55	mac-arm64	4eaca47b	dsmd-bench	dsmd list.type	5000	35
+2026-12-30T04:55	mac-arm64	4eaca47b	dsmd-bench	dsmd question.list	5000	7
+2026-12-30T04:55	mac-arm64	4eaca47b	dsmd-bench	dsmd view.wim	5000	28
+2026-12-30T04:55	mac-arm64	4eaca47b	dsmd-bench	dsmd view.wim.id	5000	6
