@@ -17,7 +17,7 @@ generated: {by: claude, at: "2026-12-30T04:21:15+08:00"}
 
 The person (2026-12-30): define what an organisation's `.anfs` is for, so it is clear what is in it and why, and everything else is outside it. Found discussing where a fleet's nodes and services go: `.anfs` defines containers and images, and a fleet's services refer to them, which felt like information in two places.
 
-## The rule (proposed, the person: "super! yes!" to filing it, 2026-12-30)
+## The rule (decided, 2026-12-30)
 
 A definition says what a thing is; an instance says where one runs and for whom. A reference from an instance to its definition (`container: anfs/glitchtip`) is one fact each, not the same fact twice: as a Gemfile names a gem, a Helm release its chart. pim already splits them (blueprints in sources, deployments in a space's repository); cim too (its kinds in its package, rws's site in rws/technical's `infra`).
 
@@ -38,4 +38,4 @@ The test for anything new: what something is: a source; this one, here: a space'
 5. **The docs**: the rule in `kernel/docs/concepts/sources-and-the-catalog.md` (the consumers'), the terms through the domain-modeling skill (definition, instance, operations space, if they are new words).
 6. **pim's deployments and the fleet's tailnet** (badger's later sections) both in the operations space's repository, fleet writing the tailnet deployment's values there.
 
-**Needs the person:** the rule as written, then 1-6.
+**Decided:** (the person, 2026-12-30, "yes to all") the rule as written; 1: the fleet (nodes, services, fleet devices, the tailnet's values) goes in an operations space's repository, reversing badger Q1 a; 2: a person's record stays in `.anfs`, a fleet device is `fleet/devices/<person>/<name>.yml` in the operations repository, `kind:` inside; 3: rooster's setting names the operations repository, fleet learns a space's repository as its home; 4: an agent audits every organisation's `.anfs` against the rule and proposes what moves, moving nothing; 5: the rule in the consumers' sources page, new words through the glossary; 6: pim's tailnet deployment in the same operations repository, its values written by fleet.
