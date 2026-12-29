@@ -26,6 +26,23 @@ SDK's raw results. Today it does not use anfs-model at all: no `require "anfs/mo
 - **After piglet** (anfs-j46zc): anfs-model has no models yet for questions or documents, the two
   records the ui shows most.
 - **After flicker** (anfs-ts6zw): the SDK rebuilt once after the REST grammar.
+- **After seaside's Step B** (anfs-2ie2u, section 7 and its Decided lines of 2026-12-29): the
+  models built from Quire's schema at load (no generated model files, Q2), their associations
+  lazy with `preload` only (Q3), a `Store` model and `store:` on every call (Q5; spring,
+  anfs-rg1oy), an external value a GlobalID and `StoreNotReachable` when its store is not here
+  (Q6). The ui's item page reads `item.unit`, `item.blocked_by` and `item.blocks` (the open ones a
+  filter, `item.blocked_by.open`), preloaded; it never resolves an id itself.
+- **Its page tests run under `strict_loading`** (seaside Q8): Rails' names
+  (`Model.strict_loading`, `record.strict_loading!`, `StrictLoadingViolationError`,
+  `action_on_strict_loading_violation = :log` outside the tests), plus a call budget per page
+  counted through `Transport::Fake`: a page that reads an association a row without preloading
+  fails. An extension file of the ui's own may add scopes and a form's validations to a built
+  class, never a rule the tool holds.
+- **The gem is anfs-model** here; quire-record (seaside Q10, Q11) is extracted from it after this
+  item proves the associations in the ui.
+
+**Waiting on:** seaside's Step B (anfs-2ie2u, its Plan's step 4), not filed yet: `blocked_by_ids`
+gains it when it is.
 - **path(record) made final**: nectar builds it over today's results with `model_name` supplied by
   the helper (padlock Q4); here it reads the records' own `model_name.route_key` and `to_param`,
   and the stand-in goes.
