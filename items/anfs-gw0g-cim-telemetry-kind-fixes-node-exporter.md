@@ -3,10 +3,10 @@ type: item
 id: anfs-gw0g
 title: "cim telemetry: kind fixes, node_exporter and journal-upload, PVE webhook, TrueNAS"
 kind: plan
-state: done
+state: dropped
 unit_id: deploy
 created_at: "2026-12-17T22:17:29+08:00"
-closed_at: "2026-12-24T17:42:21+08:00"
+closed_at: "2026-12-29T15:38:51+08:00"
 generated: {by: claude-code, at: "2026-12-17T22:17:26+08:00"}
 ---
 
@@ -19,6 +19,7 @@ answers are there.
 
 ### 2026-12-29
 
+- state: done → dropped (claude)
 - Dropped before 0.52.0 (the person, 2026-12-29: old history, not worth carrying): moved to rws/technical (it owns cim)
 
 ### 2026-12-24

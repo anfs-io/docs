@@ -153,7 +153,6 @@ deployment's own `main.tf`, and `.env.schema` for targets and blueprints.
 - [anfs-sq1fu](../items/anfs-sq1fu-pim-contract-tests-for-blueprints-tofu.md) plan, draft: pim: contract tests for blueprints (tofu test, mock providers, a suite per contract)
 - [anfs-edgwk](../items/anfs-edgwk-retire-the-relocation-rename-sh-source.md) idea, draft: Retire the relocation: rename.sh, source update's flat move, the keepers' __relocate
 - [anfs-p6yf](../items/anfs-p6yf-router-a-debian-13-router-kind-in-cim.md) plan, done: Router: a Debian 13 router kind in cim instead of VyOS (alternatives evaluated)
-- [anfs-gw0g](../items/anfs-gw0g-cim-telemetry-kind-fixes-node-exporter.md) plan, done: cim telemetry: kind fixes, node_exporter and journal-upload, PVE webhook, TrueNAS
 - [anfs-ro9hp](../items/anfs-ro9hp-the-debian-router-as-a-network-entry.md) task, done: The Debian router as a network entry gets no node_exporter or journal-upload from cim
 - [anfs-sqx7g](../items/anfs-sqx7g-cim-pcm-telemetry-s-verify-does-not.md) idea, done: cim: pcm-telemetry's verify does not expect node_* from a router's members (lan_agents)
 - [anfs-3n6zd](../items/anfs-3n6zd-snapshots-to-the-nas-from-the-site-host.md) task, done: Snapshots to the NAS from the site host: a truenas share for it, the hosts layer's NFS mount
@@ -179,6 +178,7 @@ deployment's own `main.tf`, and `.env.schema` for targets and blueprints.
 - [anfs-ux9b](../items/anfs-ux9b-cim-remove-kinds-vyos-after-the-router.md) idea, dropped: cim: remove kinds/vyos after the router kind's lab run
 - [anfs-vg36](../items/anfs-vg36-ctm-s-tenant-console-its-own-app-not-an.md) plan, dropped: ctm's tenant console: its own app, not an anfs ui plugin; a shared Roda base (proposal)
 - [anfs-k85i](../items/anfs-k85i-pcm-postgres-in-production-backups-to.md) plan, dropped: pcm postgres in production: backups to the NAS (schedule, restore drill, what cim declares)
+- [anfs-gw0g](../items/anfs-gw0g-cim-telemetry-kind-fixes-node-exporter.md) plan, dropped: cim telemetry: kind fixes, node_exporter and journal-upload, PVE webhook, TrueNAS
 - [anfs-e4a89](../items/anfs-e4a89-cim-a-nas-adopted-as-a-service-truenas.md) task, dropped: cim: a NAS adopted as a service (truenas) is an unknown device in cim device list
 - [anfs-gmomz](../items/anfs-gmomz-cim-s-linux-bench-has-no-pip-or.md) task, dropped: cim's Linux bench has no pip or ensurepip: the tests that need Ansible always skip there
 - [anfs-omde1](../items/anfs-omde1-cim-anfs-tool-check-fails-on-site-new.md) bug, dropped: cim: anfs tool validate fails on site new and device define --help (too long, too wide)
