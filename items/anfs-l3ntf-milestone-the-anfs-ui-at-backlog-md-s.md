@@ -211,6 +211,7 @@ turnip done; dill's phase 1 logged done.
 
 ### 2026-12-30
 
+- gathered by anfs-s6o0e (the person, 2026-12-30): the organisation's and spaces' home pages redesigned for people after dill, with the design tools' integration (toolbox) as the precursor.
 - Phase 1's build planned (job dill-1, rebased on kernel 7fe93523, sdk 2fb9c4d): Merge A (dsm fills record_changes, elk Q16 c; wim graph show --all, ready_next_ids, in_scope, recommended and reason; wim stats show; rsm's items added and closed from it), Merge B (the sdk), Merge C (turnip; the plain /items/graph and /items/stats pages); undo, smoke and timings in the Plan. Baseline on main being taken (timings/main-2026-12-30). Nothing waits on the person: elk Q15-Q18 are answered.
 
 ### 2026-12-29
