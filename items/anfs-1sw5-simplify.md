@@ -5,7 +5,7 @@ title: "simplify, or keep flexible (a review)"
 kind: plan
 state: draft
 unit_id: secrets
-tags: [fleet]
+tags: [fleet, security]
 name: polo
 created_at: "2026-12-12T21:51:08+08:00"
 objective: "A sanity check, with real use behind it, on whether the fnox config chain is simplified (a static config, fewer generated files) or kept flexible as built"
