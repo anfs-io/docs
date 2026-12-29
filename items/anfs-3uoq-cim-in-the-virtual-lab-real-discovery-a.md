@@ -3,12 +3,13 @@ type: item
 id: anfs-3uoq
 title: "cim in the virtual lab: real discovery, a qemu out-of-band adapter, answers by MAC"
 kind: plan
-state: draft
+state: dropped
 unit: machine-images
 after: [anfs-k1ur]
 tags: [deferred, zero-to-hero]
 alias: [landmark]
 created: 2026-12-17
+closed: 2026-12-29
 generated: {by: claude-code, at: "2026-12-17T19:43:27+08:00"}
 ---
 
@@ -74,4 +75,5 @@ interface (pikvm first, no behaviour change), then wol and redfish with the lab'
 
 ### 2026-12-29
 
+- state: draft → dropped (claude)
 - Moved to rws/technical as rws-1d0u (the person, 2026-12-29: rws/technical takes over the PXE, zero-to-hero and lab work); closed here as moved.
