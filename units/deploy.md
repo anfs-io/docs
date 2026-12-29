@@ -144,7 +144,6 @@ deployment's own `main.tf`, and `.env.schema` for targets and blueprints.
 - [anfs-mnbg](../items/anfs-mnbg-catalog-vocabulary-e-the-resources-kind.md) plan, draft: Catalog vocabulary (e): the blueprints/ kind and its tool (design only)
 - [anfs-mwl6](../items/anfs-mwl6-evpn-zones-with-the-router-as-the-nodes.md) idea, draft: EVPN zones with the router as the nodes' BGP peer (ctm's later EVPN)
 - [anfs-sk5k](../items/anfs-sk5k-ctm-tenant-buckets-s3-on-the-nas-many.md) plan, draft: ctm: tenant buckets (S3 on the NAS: many per tenant, keys, within quota)
-- [anfs-trf70](../items/anfs-trf70-cim-the-vyos-kind-s-disks-default-to.md) bug, draft: cim: the vyos kind's disks default to local-lvm; a ZFS node has local-zfs, and replication needs ZFS
 - [anfs-ux9b](../items/anfs-ux9b-cim-remove-kinds-vyos-after-the-router.md) idea, draft: cim: remove kinds/vyos after the router kind's lab run
 - [anfs-vmjje](../items/anfs-vmjje-cim-a-guest-a-network-or-service-apply.md) idea, draft: cim: a guest a network or service apply makes is replicated only at the next cim cluster apply
 - [anfs-m8dwu](../items/anfs-m8dwu-a-site-host-s-reboot-brings-the-lab-back.md) task, draft: A site host's reboot brings the lab back: pmm machines, pcm stacks and OpenBao start in order
@@ -189,6 +188,7 @@ deployment's own `main.tf`, and `.env.schema` for targets and blueprints.
 - [anfs-k85i](../items/anfs-k85i-pcm-postgres-in-production-backups-to.md) plan, dropped: pcm postgres in production: backups to the NAS (schedule, restore drill, what cim declares)
 - [anfs-llj7](../items/anfs-llj7-cim-router-kind-wireguard-and-dnsmasq.md) task, dropped: cim router kind: WireGuard and dnsmasq inputs
 - [anfs-omde1](../items/anfs-omde1-cim-anfs-tool-check-fails-on-site-new.md) bug, dropped: cim: anfs tool validate fails on site new and device define --help (too long, too wide)
+- [anfs-trf70](../items/anfs-trf70-cim-the-vyos-kind-s-disks-default-to.md) bug, dropped: cim: the vyos kind's disks default to local-lvm; a ZFS node has local-zfs, and replication needs ZFS
 - [anfs-vg36](../items/anfs-vg36-ctm-s-tenant-console-its-own-app-not-an.md) plan, dropped: ctm's tenant console: its own app, not an anfs ui plugin; a shared Roda base (proposal)
 - [anfs-3fgrt](../items/anfs-3fgrt-cim-writes-a-site-s-readme-md-what-is.md) idea, dropped: cim writes a site's README.md: what is deployed, in prose and Mermaid, from the site's assets
 - [anfs-c7p4c](../items/anfs-c7p4c-cim-writes-ip-unprivileged-port-start-in.md) bug, dropped: cim writes ip_unprivileged_port_start in two sysctl files: one owner

@@ -3,10 +3,11 @@ type: item
 id: anfs-trf70
 title: "cim: the vyos kind's disks default to local-lvm; a ZFS node has local-zfs, and replication needs ZFS"
 kind: bug
-state: draft
+state: dropped
 unit: deploy
 alias: [sawmill]
 created: 2026-12-17
+closed: 2026-12-29
 generated: {by: claude-code, at: "2026-12-17T22:59:18+08:00"}
 ---
 
@@ -25,4 +26,5 @@ cloud-vm module checking that the datastore is ZFS when cluster.yml declares rep
 
 ### 2026-12-29
 
+- state: draft → dropped (claude)
 - Moved to rws/technical as rws-a8j5 (the person, 2026-12-29: rws/technical owns cim); closed here as moved.
