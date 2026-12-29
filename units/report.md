@@ -34,6 +34,7 @@ nothing else: it never picks the destination and never calls `gh` itself. Plan 0
 - [anfs-6o1zb](../items/anfs-6o1zb-report-created-carries-its-item-and-a.md) task, draft: report.created carries its item, and a report filed in no space reaches the owning space
 - [anfs-zf3vi](../items/anfs-zf3vi-anfs-bug-sink-commits-what-it-renders.md) task, draft: anfs bug __sink commits what it renders (commit.sh), so anfsd's report sink only delivers
 - [anfs-h88yz](../items/anfs-h88yz-evaluate-changelog-md-vs-anfs-s.md) plan, draft: Evaluate: changelog.md vs anfs's changelogs and release notes (incorporate, lift)
+- [anfs-lafvf](../items/anfs-lafvf-cxm-s-own-front-matter-keys-under-the.md) task, draft: cxm's own front-matter keys under the naming standard (acorn Q14)
 - [anfs-stvz8](../items/anfs-stvz8-rsm-s-own-front-matter-keys-under-the.md) task, draft: rsm's own front-matter keys under the naming standard (acorn Q14)
 - [anfs-7ez6](../items/anfs-7ez6-anfs-report.md) plan, done: `anfs report`: an issue with its diagnostics, filed where the machine says
 - [anfs-kkib](../items/anfs-kkib-pcm-show-ps-exited-0-292-years-ago-when.md) bug, done: pcm show/ps: 'Exited (0) 292 years ago' when podman has no FinishedAt
