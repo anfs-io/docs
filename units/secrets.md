@@ -138,12 +138,12 @@ After the merge, the person: a new shell, then `pi` and `opencode` against Anthr
 - [anfs-ftkl4](../items/anfs-ftkl4-vsm-redesigned-for-three-actors-a-fleet.md) plan, draft: vsm redesigned for three actors: a fleet owner, an individual with a laptop and a phone, an end user
 - [anfs-c1lgf](../items/anfs-c1lgf-secrets-out-of-transcripts-harnesses.md) task, draft: Secrets out of transcripts: harnesses' transcripts, the event log and reports never hold a secret
 - [anfs-y6ptp](../items/anfs-y6ptp-vsm-s-accounts-yml-and-vaults-yml-are.md) bug, draft: vsm's accounts.yml and vaults.yml are tracked in rjayroach's .anfs, against their header
-- [anfs-mrzy0](../items/anfs-mrzy0-secrets-by-whose-they-are-an.md) plan, draft: Secrets by whose they are: an organisation's in a store it owns, never the person's vault
 - [anfs-ebue](../items/anfs-ebue-contract.md) plan, done: fnox's precedence, written down, and `fnox_wrap` with a per-command prefix
 - [anfs-rut0](../items/anfs-rut0-declared.md) plan, done: declared wraps
 - [anfs-u8k0](../items/anfs-u8k0-values.md) plan, done: one values file per source
 - [anfs-dzje](../items/anfs-dzje-one-gh-token-helper-that-follows-fnox-s.md) bug, done: One gh-token helper that follows fnox's prefix rule (GH__GH_TOKEN)
 - [anfs-avta](../items/anfs-avta-evaluate-openbao-and-alternatives-as.md) plan, done: Evaluate: OpenBao (and alternatives) as anfs's machine-secrets store (incorporate)
 - [anfs-dnae](../items/anfs-dnae-openbao-on-node2-stack-openbao-the-pcm.md) plan, done: OpenBao on node2: stack/openbao, the pcm container (Raft, static seal, self-init), TLS
+- [anfs-mrzy0](../items/anfs-mrzy0-secrets-by-whose-they-are-an.md) plan, done: Secrets by whose they are: an organisation's in a store it owns, never the person's vault
 - [anfs-92t8](../items/anfs-92t8-cim-the-secrets-contract-site-key-from.md) plan, dropped: cim: the secrets contract (site key from the vault, created credentials recreated and stored) (G7)
 <!-- /dsm:items -->

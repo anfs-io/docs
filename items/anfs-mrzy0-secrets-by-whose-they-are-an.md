@@ -3,11 +3,12 @@ type: item
 id: anfs-mrzy0
 title: "Secrets by whose they are: an organisation's in a store it owns, never the person's vault"
 kind: plan
-state: draft
+state: done
 unit_id: secrets
 tags: [security, fleet, opening-night]
 name: parade
 created_at: "2026-12-30T06:02:09+08:00"
+closed_at: "2026-12-30T07:04:04+08:00"
 generated: {by: claude, at: "2026-12-30T06:02:10+08:00"}
 ---
 
@@ -65,3 +66,9 @@ oboe (anfs-mh1cm), wombat (anfs-imyze), talc (anfs-xd0jk), summit (anfs-kb17o), 
 (anfs-w1k16), silver (anfs-t11yo), starling (anfs-bjxsp), yoga (anfs-0mi2s), sailor (anfs-qopfp),
 crocus (anfs-c3tc), alley (anfs-j9te), trumpet (anfs-qnx7), syrup (anfs-0pj3), pastry
 (anfs-2ee4), sushi (anfs-f1fr3), oven (anfs-uhva), monkey (anfs-qddyy), bittern (anfs-dwzba).
+
+## Log
+
+### 2026-12-30
+
+- state: draft → done (claude): the review decided (Q1-Q11); the build is sardine's (anfs-ftkl4)
