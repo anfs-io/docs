@@ -244,7 +244,6 @@ None left: the draft's four were answered on 2026-10-21 (decisions 13–17).
 - [anfs-7lsa5](../items/anfs-7lsa5-wsm-on-entering-a-space-completes-it-on.md) plan, ready: wsm on entering a space completes it: on_enter auto, ask or off, a setting that cascades
 - [anfs-xakrh](../items/anfs-xakrh-a-space-s-observe-section-errors.md) plan, ready: A space's observe: section: errors, telemetry and alerts for its services, wired by their owners
 - [anfs-un9dt](../items/anfs-un9dt-a-space-provisions-what-its-blocks.md) plan, ready: A space provisions what its blocks declare: owners apply and remove, record who asked, prune orphans
-- [anfs-imyze](../items/anfs-imyze-a-repository-says-what-it-holds-holds-in.md) plan, ready: A repository says what it holds: holds: in space.yml, no space-name convention
 - [anfs-18cb](../items/anfs-18cb-forms-for-the-person-s-config-files.md) plan, draft: Forms for the person's config files: space.yml first, from a schema that validates and asks
 - [anfs-pvkbg](../items/anfs-pvkbg-extension-keys-x-tool-which-anfs-files.md) idea, draft: space.yml's top-level keys are resources, each read by one tool (not x-<tool>, not tool names)
 - [anfs-yn1ip](../items/anfs-yn1ip-anfs-src-new-source-templates-and-a.md) plan, draft: anfs src new: source templates and a wizard that sets up a whole organisation (spaces, repos)
@@ -255,6 +254,7 @@ None left: the draft's four were answered on 2026-10-21 (decisions 13–17).
 - [anfs-1ai3z](../items/anfs-1ai3z-wsm-a-space-move-leaves-the-old-space-s.md) bug, draft: wsm: a space move leaves the old space's source links behind
 - [anfs-kb17o](../items/anfs-kb17o-a-space-works-only-in-repositories-its.md) plan, draft: A space works only in repositories its organisation owns; cim moves to an rws repository
 - [anfs-03wcj](../items/anfs-03wcj-wsm-create-asks-no-repositories-repo.md) bug, draft: wsm: create asks no repositories, repo push sets no upstream, roteoh/technical's doubled paths
+- [anfs-bk7mp](../items/anfs-bk7mp-pim-and-hrm-find-their-instances-through.md) task, draft: pim and hrm find their instances through wsm repo find: flagged repositories only
 - [anfs-g662](../items/anfs-g662-repo-lib.md) plan, done: `lib/anfs/repo.sh`: one clone at one path, for `anfs src` and `wsm repo`
 - [anfs-lkuz](../items/anfs-lkuz-spaces.md) plan, done: Spaces by `space.yml`, path ids, no tracker, one root
 - [anfs-w4gw](../items/anfs-w4gw-skills-and-links.md) plan, done: `lib/anfs/skill.sh`, `wsm skill`, and `skills:` and `links:` in `space.yml`
@@ -266,6 +266,7 @@ None left: the draft's four were answered on 2026-10-21 (decisions 13–17).
 - [anfs-49rxo](../items/anfs-49rxo-skills-cascade-a-skill-installed-in-a.md) task, done: Skills cascade: a skill installed in a space reaches its subspaces, as a setting
 - [anfs-dnde2](../items/anfs-dnde2-wsm-home-move-the-claude-adapter-skips-a.md) bug, done: wsm home move: the claude adapter skips a project folder that is a link, leaving it dangling
 - [anfs-98gdy](../items/anfs-98gdy-space-yml-by-tool-the-space-s-own-keys.md) plan, done: space.yml by tool: the space's own keys at the top, then one block per package that reads it
+- [anfs-imyze](../items/anfs-imyze-a-repository-says-what-it-holds-holds-in.md) plan, done: A repository holds a kind by having its directory: instances: true, no space-name convention
 - [anfs-jj5e3](../items/anfs-jj5e3-cnfs-s-space-yml-files-are-still-two.md) task, dropped: cnfs runs wsm migrate: its space.yml files are two YAML documents and the old shape
 - [anfs-vib02](../items/anfs-vib02-donwunder33-its-space-and-docs-store-wsm.md) task, dropped: donwunder33: its space and docs store (wsm new, a docs repo, dsm), after organization new
 <!-- /dsm:items -->
