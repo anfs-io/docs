@@ -6,6 +6,7 @@ kind: plan
 state: draft
 unit_id: design
 needs: person
+tags: [security]
 name: bonfire
 created_at: "2026-12-22T22:24:23+08:00"
 generated: {by: claude-code, at: "2026-12-22T22:22:31+08:00"}
