@@ -340,7 +340,7 @@ and item page on the models, measured; dill's other pages land on main after. It
   workers (Q9); the registry of ids across stores (quill) stays an idea, though dsmd is where it
   would live; the stale caches' cleanup is chalet (anfs-ose59).
 
-**Needs the person:** Q1-Q11 below (a batch; `y all` takes every Rec).
+Q1-Q11 below (a batch), answered: the **Decided:** line after them.
 
 1. **dsmd's language and home.** a) Go, its own binary in anfs-io/runtime, package `anfs/dsmd`
    in kernel; b) inside anfsd; c) Ruby, the spike's cache design as is; d) a bash service.
@@ -382,6 +382,21 @@ and item page on the models, measured; dill's other pages land on main after. It
 
 **Decided:** (the person, 2026-12-29) Q1 a: Go, its own binary in anfs-io/runtime, package `anfs/dsmd` in kernel. Q2 b (not derive.jq): wim's rules (blocked, progress from the indexed commit_items and commit_trailers, counts) are SQL views that wim ships over dsm's index, run by SQLite wherever the index is (on disk for the tools, in memory in dsmd), emitting JSON itself: no jq, no bash arrays, no git for progress; proven first by timing the SQL against the derive.jq sketch on a copy of the index. Q8 and Q10 read "wim's load on the SQL views" where they say derive.jq. Q3: dsmd's scope is a setting in the host's `machine.yml`, one of `host`, `organisation` or `space` (a space has one store: per store), default `organisation` (an install usually has one organisation, where host and organisation are the same; a consulting host's clients stay apart); this Mac (Roteoh's, several organisations, links across them) sets `host`. Q4-Q11 yes, as written (Q7: dsmd's memory is the same SQLite index loaded in memory, with Q2's views; Q8 and Q10 with Q2's views for derive.jq).
 
+
+**Needs the person:** Q12 below (found building the spike's dsmd, 2026-12-29).
+
+12. **dsmd's SQLite driver in runtime.** dsmd holds each store's index as an SQLite image in
+    memory: it needs `sqlite3_serialize`/`sqlite3_deserialize` (read-only on a shared buffer), an
+    authorizer (safe mode) and FTS5. The spike binds the system's libsqlite3 through cgo (macOS
+    3.54; no Go driver was in the module cache, nothing installed). runtime's release builds with
+    `CGO_ENABLED=0` for every os and arch (`.github/workflows/release.yml`), so cgo does not fit:
+    a) modernc.org/sqlite, pure Go (a C-to-Go translation of SQLite; CGO_ENABLED=0 kept; slower than
+    C, about 1.5-2x on queries); b) ncruces/go-sqlite3, SQLite in WebAssembly on wazero (pure Go,
+    its serdes extension); c) cgo (mattn/go-sqlite3, SQLite bundled) and native release builds per
+    platform, a change to runtime's release. Each is a new dependency in runtime's go.mod. Rec: a,
+    once a probe confirms its serialize, deserialize and authorizer reach Go and the budgets still
+    pass with it (the spike's views run in ~30 ms native; twice that is within section 11's);
+    else b.
 ## Plan
 
 For the spike's slice, once the questions are answered. Job `quire-orm` (the spike's), sdk
