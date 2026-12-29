@@ -5,7 +5,6 @@ title: "The quire package: Quire's specification, JSON Schema and standard docum
 kind: plan
 state: ready
 unit_id: dsm
-needs: person
 name: hearth
 created_at: "2026-12-28T18:19:36+08:00"
 generated: {by: claude-code, at: "2026-12-28T18:19:27+08:00"}
