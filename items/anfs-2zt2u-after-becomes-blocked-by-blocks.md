@@ -27,3 +27,9 @@ One word for the relation between items that wim calls "after" (seaside anfs-2ie
 6. The glossaries: "blocked by" in the consumers' (with the docs change), the builders' marker entry, `after` under Avoid and Old names; the skills (wim, dsm) and the docs.
 
 No alias, no shim: the old names go.
+
+## Log
+
+### 2026-12-29
+
+- Merged: kernel 479b9d93..f24d0920 (dsm FORMAT 3.1 and dsm migrate --to 3.1, wim, wim ui, docs and skills with the consumers' glossary's blocked by, the vendored sdk), sdk beeb48e (0.52.0, schema and stubs). Stores migrated: anfs/technical a62f48e (207 files), cnfs/technical 5846f38 (14 files); GLOSSARY 7b83917. rws/technical waits on the coordinator (it is active): 11 files, blocked_by_ids and 1 marker. Job blocked-by removed. Not pushed; the live ui needs a restart.
