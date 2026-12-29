@@ -222,7 +222,7 @@ start 75, its checks on the cached derived fields ~20, dsmd's write 13 and commi
   `docs-0a247db3` (16, `work/wim/docs`), `docs-dd4b62b9` (16, `jobs/wim-cnfs/docs`),
   `docs-1c4645c9` (16, a workflow-spike sandbox), `docs-clone-8b972588` (17, hearth's scratch
   clone). The live three: vl3fvukzbv 38 MB, ivdxrlls6k (cnfs) 11 MB, j5ftceiysh (rws) 1 MB.
-  Their cleanup is its own item.
+  Their cleanup is chalet (anfs-ose59).
 
 ### 7. Lifecycle and the package
 
@@ -339,7 +339,7 @@ and item page on the models, measured; dill's other pages land on main after. It
 - **Left out**: dsm's other readers (search, validate, history) stay on SQLite; wim's
   `validate` and the unit's list render on dsmd come after; a write across stores; the warm tool
   workers (Q9); the registry of ids across stores (quill) stays an idea, though dsmd is where it
-  would live; the stale caches' cleanup is its own item.
+  would live; the stale caches' cleanup is chalet (anfs-ose59).
 
 **Needs the person:** Q1-Q11 below (a batch; `y all` takes every Rec).
 
