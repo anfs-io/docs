@@ -53,6 +53,10 @@ person's own by default. The admin API is out of this item's scope (a later item
 
 ## Log
 
+### 2026-12-30
+
+- soccer (anfs-zob9x) Q8, built 2026-12-30: tsm's admin API and policy (tsm policy show|apply|revert) dropped, never built; ui-kit's Anfs::Writers no longer asks tsm.policy.show, ANFS_UI_WRITERS only (sdk d04b918). What is left of onyx is the client's checks (funnel off, a serve's target on loopback only).
+
 ### 2026-12-23
 
 - state: draft → ready (claude-code)
