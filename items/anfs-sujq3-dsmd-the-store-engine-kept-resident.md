@@ -381,6 +381,8 @@ and item page on the models, measured; dill's other pages land on main after. It
     appended to a TSV beside this item; the budgets as failing tests in the slice's bench; padlock's
     25% rule for merges. Rec: yes.
 
+**Decided:** (the person, 2026-12-29) Q1 a: Go, its own binary in anfs-io/runtime, package `anfs/dsmd` in kernel. Q2 b (not derive.jq): wim's rules (blocked, progress from the indexed commit_items and commit_trailers, counts) are SQL views that wim ships over dsm's index, run by SQLite wherever the index is (on disk for the tools, in memory in dsmd), emitting JSON itself: no jq, no bash arrays, no git for progress; proven first by timing the SQL against the derive.jq sketch on a copy of the index. Q8 and Q10 read "wim's load on the SQL views" where they say derive.jq.
+
 ## Plan
 
 For the spike's slice, once the questions are answered. Job `quire-orm` (the spike's), sdk
