@@ -80,6 +80,10 @@ over 25% on a live read stops that merge for the person.
 
 ## Log
 
+### 2026-12-29
+
+- Amended to seaside (anfs-2ie2u, section 7 and Q1 decided 2026-12-29): a store's quire.yml may not redeclare or add a field's x-quire-association, checked by wim validate; the moves noted beside leapfrog (anfs-ntfog, x-quire-states in Quire's schema), whether quire.yml overrides that graph left open; the chain line on blocked_by_ids.
+
 ### 2026-12-28
 
 - padlock (anfs-60e8g) applied: bluebell (anfs-cjpp8) folded in and dropped, one job (Q8); written fresh on main, states, categories, moves and their checks, no guards or hooks (Q10); active by category or by git (Q9); no item kind of a store's own (Q13); after walnut and resin (was after bluebell); the standard paragraph (Q12, Q16, Q17). Title changed to say quire.yml; file name kept.
