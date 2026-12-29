@@ -6,6 +6,7 @@ kind: bug
 state: draft
 unit_id: secrets
 needs: person
+tags: [security, opening-night]
 name: hemlock
 created_at: "2026-12-30T04:42:17+08:00"
 generated: {by: claude, at: "2026-12-30T04:42:18+08:00"}
