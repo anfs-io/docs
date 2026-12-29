@@ -21,3 +21,9 @@ syntax checks and an end-to-end run of the truenas playbook and the guests tasks
 
 Fix: the Containerfile installs uv (pinned) or python3-venv, and the bench's `run` makes the
 venv and collections once (cached in a volume) and sets `CIM_TEST_VENV`.
+
+## Log
+
+### 2026-12-29
+
+- Moved to rws/technical as rws-zu8c (merged) (the person, 2026-12-29: rws/technical owns cim); closed here as moved.
