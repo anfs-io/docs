@@ -5,7 +5,7 @@ title: "The runtime README's words: host and leaf for device, organisation for l
 kind: task
 state: draft
 unit_id: remote-agents
-after_ids: [anfs-udzpy]
+blocked_by_ids: [anfs-udzpy]
 name: lambda
 created_at: "2026-12-24T02:03:42+08:00"
 generated: {by: claude-code, at: "2026-12-24T02:02:39+08:00"}

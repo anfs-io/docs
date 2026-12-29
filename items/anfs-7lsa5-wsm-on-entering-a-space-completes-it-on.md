@@ -5,7 +5,7 @@ title: "wsm on entering a space completes it: on_enter auto, ask or off, a setti
 kind: plan
 state: ready
 unit_id: wsm-spaces
-after_ids: [anfs-46eb9]
+blocked_by_ids: [anfs-46eb9]
 name: spiral
 created_at: "2026-12-24T03:45:14+08:00"
 generated: {by: claude-code, at: "2026-12-24T03:45:14+08:00"}

@@ -5,7 +5,7 @@ title: "pim: encrypted remote state, a key per organisation (before the first re
 kind: plan
 state: draft
 unit_id: deploy
-after_ids: [anfs-w6lbp]
+blocked_by_ids: [anfs-w6lbp]
 name: sushi
 created_at: "2026-12-22T17:15:20+08:00"
 generated: {by: claude-code, at: "2026-12-22T17:14:57+08:00"}

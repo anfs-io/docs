@@ -5,7 +5,7 @@ title: "Retire anfs/dev: builder commands to the kernel, bench to vrm, boxes del
 kind: plan
 state: done
 unit_id: toolkit-api
-after_ids: [anfs-0iq1y]
+blocked_by_ids: [anfs-0iq1y]
 created_at: "2026-12-24T08:52:44+08:00"
 closed_at: "2026-12-24T11:15:57+08:00"
 generated: {by: claude-code, at: "2026-12-24T08:50:57+08:00"}
@@ -98,7 +98,7 @@ The questions as they were put:
     each touched package (anfs-tool's `commit` fail is the one it had). The round trips and
     lifecycle were not run (they install on a host). core's isolation.bats has 3 fails, none
     anfs/tool's (cxm, tsm, wsm and others').
-- **Blocked by:** Q2 (`anfs hook` into `anfs source`, hooks.bats to core) waits for anfs-0iq1y's
+- **Waiting on:** Q2 (`anfs hook` into `anfs source`, hooks.bats to core) waits for anfs-0iq1y's
   runner calling `<tool> git check <hook>`, not on kernel main yet (the hooksPath fix is,
   b294cb3f). What is left of anfs/dev is that: `anfs hook` and hooks.bats; once Q2 lands the
   package is deleted.

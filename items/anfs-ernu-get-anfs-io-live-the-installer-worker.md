@@ -5,7 +5,7 @@ title: "get.anfs.io live: the installer Worker deployed, a released version by d
 kind: plan
 state: ready
 unit_id: website
-after_ids: [anfs-yctw]
+blocked_by_ids: [anfs-yctw]
 created_at: "2026-12-16T08:21:48+08:00"
 generated: {by: claude-code, at: "2026-12-16T08:21:48+08:00"}
 needs: person

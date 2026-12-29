@@ -5,7 +5,7 @@ title: "wim's own terminal ui over the contract, only if lamb's trial shows term
 kind: idea
 state: dropped
 unit_id: dsm
-after_ids: [anfs-2nzpk]
+blocked_by_ids: [anfs-2nzpk]
 name: emblem
 created_at: "2026-12-28T11:27:01+08:00"
 closed_at: "2026-12-28T16:39:49+08:00"

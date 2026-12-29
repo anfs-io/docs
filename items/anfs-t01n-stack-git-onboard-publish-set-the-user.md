@@ -5,7 +5,7 @@ title: "stack/git onboard publish: set the user entry's url in user.yml, not awk
 kind: task
 state: done
 unit_id: machines
-after_ids: [anfs-xe2c]
+blocked_by_ids: [anfs-xe2c]
 created_at: "2026-12-16T16:14:48+08:00"
 closed_at: "2026-12-16T17:41:25+08:00"
 generated: {by: claude-code, at: "2026-12-16T16:14:17+08:00"}

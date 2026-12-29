@@ -5,7 +5,7 @@ title: "Owners on the tailnet and the bus: tags and NATS accounts per owner, a s
 kind: plan
 state: draft
 unit_id: remote-agents
-after_ids: [anfs-j9p7]
+blocked_by_ids: [anfs-j9p7]
 needs: person
 tags: [fleet]
 name: tango

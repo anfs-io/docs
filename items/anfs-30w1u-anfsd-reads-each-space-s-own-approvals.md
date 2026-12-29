@@ -5,7 +5,7 @@ title: "anfsd reads each space's own approvals only: inherit them, tightening on
 kind: bug
 state: draft
 unit_id: agents
-after_ids: [anfs-r43pk]
+blocked_by_ids: [anfs-r43pk]
 name: shelf
 created_at: "2026-12-24T01:10:44+08:00"
 generated: {by: claude-code, at: "2026-12-24T01:10:44+08:00"}

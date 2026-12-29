@@ -5,7 +5,7 @@ title: "quire.yml: a document store's overrides of Quire's defaults, read by wim
 kind: plan
 state: dropped
 unit_id: dsm
-after_ids: [anfs-vpwr0]
+blocked_by_ids: [anfs-vpwr0]
 name: bluebell
 created_at: "2026-12-28T18:19:58+08:00"
 closed_at: "2026-12-28T19:19:36+08:00"

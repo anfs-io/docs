@@ -5,7 +5,7 @@ title: "How the parts talk: one word per channel, noun-then-verb code names, a p
 kind: plan
 state: done
 unit_id: docs-cleanup
-after_ids: [anfs-25m4x]
+blocked_by_ids: [anfs-25m4x]
 created_at: "2026-12-22T13:15:01+08:00"
 closed_at: "2026-12-22T18:26:34+08:00"
 generated: {by: claude-code, at: "2026-12-22T13:14:53+08:00"}

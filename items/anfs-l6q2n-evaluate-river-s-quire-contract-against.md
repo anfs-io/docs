@@ -5,7 +5,7 @@ title: "Evaluate: river's Quire contract against Backlog.md 2.1.1 and our code (
 kind: plan
 state: dropped
 unit_id: dsm
-after_ids: [anfs-wlhl8]
+blocked_by_ids: [anfs-wlhl8]
 name: trowel
 created_at: "2026-12-28T16:16:58+08:00"
 closed_at: "2026-12-28T16:38:29+08:00"

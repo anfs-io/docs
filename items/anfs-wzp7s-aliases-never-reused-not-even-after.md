@@ -5,7 +5,7 @@ title: "Aliases never reused, not even after their item closes (FORMAT 2.4 rever
 kind: task
 state: ready
 unit_id: dsm
-after_ids: [anfs-vpwr0]
+blocked_by_ids: [anfs-vpwr0]
 name: walnut
 created_at: "2026-12-28T18:21:04+08:00"
 generated: {by: claude-code, at: "2026-12-28T18:20:56+08:00"}

@@ -5,7 +5,7 @@ title: "runtime: follow anfs-25m4x (org/name keys, sources by label, anfs source
 kind: bug
 state: done
 unit_id: agents
-after_ids: [anfs-25m4x]
+blocked_by_ids: [anfs-25m4x]
 created_at: "2026-12-22T13:35:58+08:00"
 closed_at: "2026-12-22T15:15:04+08:00"
 generated: {by: claude-code, at: "2026-12-22T13:35:50+08:00"}

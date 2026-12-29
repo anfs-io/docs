@@ -5,7 +5,7 @@ title: "Epic: organisations as code: .anfs records, delegation, references, work
 kind: plan
 state: draft
 unit_id: setup
-after_ids: [anfs-c5s5e]
+blocked_by_ids: [anfs-c5s5e]
 name: gibbon
 created_at: "2026-12-22T04:41:34+08:00"
 generated: {by: claude-code, at: "2026-12-22T04:41:17+08:00"}

@@ -5,7 +5,7 @@ title: "Sources in a space and at the machine: the words and space.yml's keys, a
 kind: idea
 state: draft
 unit_id: catalog
-after_ids: [anfs-46eb9, anfs-r43pk]
+blocked_by_ids: [anfs-46eb9, anfs-r43pk]
 name: cascade
 created_at: "2026-12-24T01:03:59+08:00"
 generated: {by: claude-code, at: "2026-12-24T01:03:59+08:00"}

@@ -5,7 +5,7 @@ title: "dvm's device in code: the anfs device command, the devices/ kind, DEVICE
 kind: task
 state: draft
 unit_id: remote-agents
-after_ids: [anfs-udzpy]
+blocked_by_ids: [anfs-udzpy]
 tags: [fleet]
 name: millpond
 created_at: "2026-12-24T02:03:42+08:00"

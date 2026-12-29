@@ -5,7 +5,7 @@ title: "A lock of what a machine resolved: each source's commit, to reproduce or
 kind: plan
 state: ready
 unit_id: config
-after_ids: [anfs-25m4x]
+blocked_by_ids: [anfs-25m4x]
 tags: [fleet]
 name: meatball
 created_at: "2026-12-22T12:00:45+08:00"

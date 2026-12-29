@@ -8,7 +8,7 @@ unit_id: agents
 created_at: "2026-12-18T14:44:56+08:00"
 repo_names: [runtime, kernel]
 name: brownie
-after_ids: [anfs-krb5q]
+blocked_by_ids: [anfs-krb5q]
 generated: {by: claude-code, at: "2026-12-18T14:44:09+08:00"}
 ---
 

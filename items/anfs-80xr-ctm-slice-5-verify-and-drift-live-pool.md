@@ -5,7 +5,7 @@ title: "ctm slice 5: verify and drift (live pool use against quota and declarati
 kind: plan
 state: ready
 unit_id: deploy
-after_ids: [anfs-ty6n]
+blocked_by_ids: [anfs-ty6n]
 name: tansy
 created_at: "2026-12-17T20:43:04+08:00"
 generated: {by: claude-code, at: "2026-12-17T20:43:01+08:00"}

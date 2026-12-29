@@ -5,7 +5,7 @@ title: "The docs store's layout: a section per kind of document, each written by
 kind: plan
 state: dropped
 unit_id: dsm
-after_ids: [anfs-rp3dk]
+blocked_by_ids: [anfs-rp3dk]
 name: venture
 created_at: "2026-12-25T20:31:43+08:00"
 closed_at: "2026-12-28T17:34:35+08:00"

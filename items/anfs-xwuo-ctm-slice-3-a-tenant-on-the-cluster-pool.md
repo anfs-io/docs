@@ -5,7 +5,7 @@ title: "ctm slice 3: a tenant on the cluster (pool, user, token, ACLs, VNet, VMI
 kind: plan
 state: ready
 unit_id: deploy
-after_ids: [anfs-maim, anfs-xd44]
+blocked_by_ids: [anfs-maim, anfs-xd44]
 name: flatbed
 created_at: "2026-12-17T20:43:04+08:00"
 generated: {by: claude-code, at: "2026-12-17T20:43:00+08:00"}

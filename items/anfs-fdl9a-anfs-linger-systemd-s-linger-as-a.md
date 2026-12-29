@@ -5,7 +5,7 @@ title: "anfs/linger: systemd's linger as a package, shown in the plan and undone
 kind: task
 state: draft
 unit_id: ppm
-after_ids: [anfs-k61py]
+blocked_by_ids: [anfs-k61py]
 tags: [fleet]
 name: quail
 created_at: "2026-12-23T20:38:58+08:00"

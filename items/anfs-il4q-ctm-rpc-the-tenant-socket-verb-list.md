@@ -5,7 +5,7 @@ title: "ctm rpc: the tenant socket, verb list, tenant/actor checks, audit events
 kind: plan
 state: ready
 unit_id: deploy
-after_ids: [anfs-ty6n]
+blocked_by_ids: [anfs-ty6n]
 name: honey
 created_at: "2026-12-17T21:26:09+08:00"
 generated: {by: claude-code, at: "2026-12-17T21:26:06+08:00"}

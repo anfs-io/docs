@@ -5,7 +5,7 @@ title: "The ui's Observe: rail links to Grafana, deep links from hosts, events a
 kind: plan
 state: draft
 unit_id: ui
-after_ids: [anfs-wt5vv]
+blocked_by_ids: [anfs-wt5vv]
 name: plow
 created_at: "2026-12-19T12:46:16+08:00"
 generated: {by: claude-code, at: "2026-12-19T12:42:54+08:00"}

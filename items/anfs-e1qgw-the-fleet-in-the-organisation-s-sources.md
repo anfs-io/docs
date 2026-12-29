@@ -5,7 +5,7 @@ title: "The fleet in the organisation's sources: .anfs by default, nodes a kind,
 kind: plan
 state: ready
 unit_id: machines
-after_ids: [anfs-k61py]
+blocked_by_ids: [anfs-k61py]
 tags: [fleet]
 name: rooster
 created_at: "2026-12-23T22:02:27+08:00"

@@ -5,7 +5,7 @@ title: "OKF's trust levels: generated, verified and between, named and shown"
 kind: idea
 state: draft
 unit_id: dsm
-after_ids: [anfs-gzh5w]
+blocked_by_ids: [anfs-gzh5w]
 name: cookie
 created_at: "2026-12-29T10:47:09+08:00"
 generated: {by: claude, at: "2026-12-29T10:47:00+08:00"}

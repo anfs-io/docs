@@ -5,7 +5,7 @@ title: "Deferred: read replicas of dsm's index: one writer per store's host, rea
 kind: idea
 state: draft
 unit_id: ui
-after_ids: [anfs-tfja3]
+blocked_by_ids: [anfs-tfja3]
 name: crater
 created_at: "2026-12-22T08:44:27+08:00"
 generated: {by: claude-code, at: "2026-12-22T08:43:49+08:00"}

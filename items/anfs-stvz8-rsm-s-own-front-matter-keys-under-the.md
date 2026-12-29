@@ -5,7 +5,7 @@ title: "rsm's own front-matter keys under the naming standard (acorn Q14)"
 kind: task
 state: draft
 unit_id: report
-after_ids: [anfs-gzh5w]
+blocked_by_ids: [anfs-gzh5w]
 name: cowboy
 created_at: "2026-12-29T11:14:30+08:00"
 generated: {by: claude, at: "2026-12-29T11:14:20+08:00"}

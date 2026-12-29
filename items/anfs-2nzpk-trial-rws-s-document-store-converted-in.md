@@ -5,7 +5,7 @@ title: "Trial: RWS's document store converted, in Backlog.md's app, then through
 kind: task
 state: dropped
 unit_id: dsm
-after_ids: [anfs-tm7x2]
+blocked_by_ids: [anfs-tm7x2]
 name: kelp
 created_at: "2026-12-28T11:25:58+08:00"
 closed_at: "2026-12-28T16:39:01+08:00"

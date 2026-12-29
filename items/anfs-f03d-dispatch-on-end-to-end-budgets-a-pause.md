@@ -5,7 +5,7 @@ title: "dispatch on, end to end: budgets, a pause flag, a breaker, TRACEPARENT, 
 kind: plan
 state: ready
 unit_id: agents
-after_ids: [anfs-6gjf]
+blocked_by_ids: [anfs-6gjf]
 needs: person
 repo_names: [runtime, kernel]
 name: outback

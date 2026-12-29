@@ -5,7 +5,7 @@ title: "ui: a Hosts entry: the bus's members, each opening to that host's kinds"
 kind: idea
 state: draft
 unit_id: ui
-after_ids: [anfs-nqwgb]
+blocked_by_ids: [anfs-nqwgb]
 name: fennel
 created_at: "2026-12-19T06:51:40+08:00"
 generated: {by: claude-code, at: "2026-12-19T06:51:34+08:00"}

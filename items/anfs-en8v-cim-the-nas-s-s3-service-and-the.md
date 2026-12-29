@@ -5,7 +5,7 @@ title: "cim: the NAS's S3 service and the operator's buckets (cim's and ctm's to
 kind: plan
 state: dropped
 unit_id: deploy
-after_ids: [anfs-xd44]
+blocked_by_ids: [anfs-xd44]
 tags: [deferred]
 name: gateway
 created_at: "2026-12-17T20:43:04+08:00"

@@ -5,7 +5,7 @@ title: "Activity: filter events by domain, level, source and time; events carry 
 kind: task
 state: done
 unit_id: ui
-after_ids: [anfs-n5llj]
+blocked_by_ids: [anfs-n5llj]
 created_at: "2026-12-18T14:15:44+08:00"
 repo_names: [kernel, extensions]
 generated: {by: claude-code, at: "2026-12-18T14:15:38+08:00"}

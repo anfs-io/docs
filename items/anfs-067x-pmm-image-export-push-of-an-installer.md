@@ -5,7 +5,7 @@ title: "pmm image export/push of an installer image: its install state and the s
 kind: idea
 state: draft
 unit_id: machine-images
-after_ids: [anfs-j00a]
+blocked_by_ids: [anfs-j00a]
 name: crimson
 created_at: "2026-12-17T20:29:48+08:00"
 generated: {by: claude-code, at: "2026-12-17T20:29:32+08:00"}

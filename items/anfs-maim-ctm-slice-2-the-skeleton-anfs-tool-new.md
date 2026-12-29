@@ -5,7 +5,7 @@ title: "ctm slice 2: the skeleton (anfs tool new ctm), tenants directory, site r
 kind: plan
 state: ready
 unit_id: deploy
-after_ids: [anfs-4wig]
+blocked_by_ids: [anfs-4wig]
 name: mortar
 created_at: "2026-12-17T20:43:04+08:00"
 generated: {by: claude-code, at: "2026-12-17T20:42:59+08:00"}

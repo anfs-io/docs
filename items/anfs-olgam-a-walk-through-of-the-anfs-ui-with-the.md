@@ -5,7 +5,7 @@ title: "A walk-through of the anfs ui with the person: each part and its UX name
 kind: task
 state: draft
 unit_id: ui
-after_ids: [anfs-l3ntf]
+blocked_by_ids: [anfs-l3ntf]
 needs: person
 name: hammer
 created_at: "2026-12-28T18:19:26+08:00"

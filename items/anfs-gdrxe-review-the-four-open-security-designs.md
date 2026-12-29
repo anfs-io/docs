@@ -5,7 +5,7 @@ title: "Review the four open security designs with eclipse, at the keyboard"
 kind: task
 state: draft
 unit_id: agents
-after_ids: [anfs-7qwxj]
+blocked_by_ids: [anfs-7qwxj]
 needs: person
 name: bowling
 created_at: "2026-12-27T12:08:42+08:00"

@@ -5,7 +5,7 @@ title: "Lab stage 2: Ceph on the three Proxmox nodes (mons, OSDs, a pool, HA tes
 kind: plan
 state: draft
 unit_id: machine-images
-after_ids: [anfs-ug4q, anfs-xd44]
+blocked_by_ids: [anfs-ug4q, anfs-xd44]
 tags: [deferred]
 name: cashmere
 created_at: "2026-12-17T19:55:34+08:00"

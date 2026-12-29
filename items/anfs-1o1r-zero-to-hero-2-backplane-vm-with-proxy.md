@@ -5,7 +5,7 @@ title: "Zero to hero 2: backplane VM with proxy DHCP and netboot.xyz"
 kind: task
 state: dropped
 unit_id: machine-images
-after_ids: [anfs-k4dd]
+blocked_by_ids: [anfs-k4dd]
 tags: [deferred, zero-to-hero]
 name: voyage
 created_at: "2026-12-17T19:55:21+08:00"

@@ -5,7 +5,7 @@ title: "Settings: never checked reads Up to date: say Not checked yet until the 
 kind: bug
 state: draft
 unit_id: ui
-after_ids: [anfs-x3638]
+blocked_by_ids: [anfs-x3638]
 name: encore
 created_at: "2026-12-29T13:31:26+08:00"
 generated: {by: claude, at: "2026-12-29T13:31:17+08:00"}

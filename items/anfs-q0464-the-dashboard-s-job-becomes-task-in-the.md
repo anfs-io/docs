@@ -5,7 +5,7 @@ title: "The dashboard's job becomes task in the ui: Anfs::Jobs, its pages, label
 kind: task
 state: draft
 unit_id: ui
-after_ids: [anfs-udzpy]
+blocked_by_ids: [anfs-udzpy]
 name: muskrat
 created_at: "2026-12-24T02:03:42+08:00"
 generated: {by: claude-code, at: "2026-12-24T02:02:38+08:00"}

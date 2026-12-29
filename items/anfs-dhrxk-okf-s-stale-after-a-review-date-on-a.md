@@ -5,7 +5,7 @@ title: "OKF's stale_after: a review date on a document, and the stale ones liste
 kind: idea
 state: draft
 unit_id: dsm
-after_ids: [anfs-gzh5w]
+blocked_by_ids: [anfs-gzh5w]
 name: guitar
 created_at: "2026-12-29T10:46:36+08:00"
 generated: {by: claude, at: "2026-12-29T10:46:27+08:00"}

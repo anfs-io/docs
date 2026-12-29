@@ -5,7 +5,7 @@ title: "A job's environment by contribution: packages and spaces declare job var
 kind: plan
 state: draft
 unit_id: agm
-after_ids: [anfs-1v8a2]
+blocked_by_ids: [anfs-1v8a2]
 name: tailor
 created_at: "2026-12-27T11:27:35+08:00"
 generated: {by: claude-code, at: "2026-12-27T11:27:28+08:00"}

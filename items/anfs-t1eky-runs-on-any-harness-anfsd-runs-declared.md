@@ -8,7 +8,7 @@ refs: [anfs-6g8un, anfs-1e99h, anfs-umsto, anfs-zx2g6, anfs-1msga]
 created_at: "2026-12-24T12:23:52+08:00"
 generated: {by: claude-code, at: "2026-12-24T12:23:26+08:00"}
 state: ready
-after_ids: [anfs-1e99h]
+blocked_by_ids: [anfs-1e99h]
 name: hockey
 ---
 

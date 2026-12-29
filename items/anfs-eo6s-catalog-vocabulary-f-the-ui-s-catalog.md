@@ -5,7 +5,7 @@ title: "Catalog vocabulary (f): the catalog as a surface: a Catalog page and anf
 kind: plan
 state: draft
 unit_id: cli
-after_ids: [anfs-mnbg]
+blocked_by_ids: [anfs-mnbg]
 name: bagel
 created_at: "2026-12-17T17:44:42+08:00"
 generated: {by: claude-code, at: "2026-12-17T17:41:17+08:00"}

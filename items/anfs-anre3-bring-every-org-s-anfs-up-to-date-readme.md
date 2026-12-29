@@ -5,7 +5,7 @@ title: "Bring every org's .anfs up to date (README, AGENTS.md, sources.yml) afte
 kind: task
 state: done
 unit_id: config
-after_ids: [anfs-25m4x]
+blocked_by_ids: [anfs-25m4x]
 created_at: "2026-12-22T10:10:07+08:00"
 closed_at: "2026-12-22T15:15:02+08:00"
 generated: {by: claude-code, at: "2026-12-22T10:09:59+08:00"}

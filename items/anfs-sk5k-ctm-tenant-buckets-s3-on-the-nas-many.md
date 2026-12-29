@@ -5,7 +5,7 @@ title: "ctm: tenant buckets (S3 on the NAS: many per tenant, keys, within quota)
 kind: plan
 state: draft
 unit_id: deploy
-after_ids: [anfs-xwuo, anfs-en8v]
+blocked_by_ids: [anfs-xwuo, anfs-en8v]
 tags: [deferred]
 name: tram
 created_at: "2026-12-17T20:43:04+08:00"

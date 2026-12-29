@@ -5,7 +5,7 @@ title: "Catalog vocabulary (d): the roles/ kind, pmm's .yml Ansible provisioner,
 kind: plan
 state: draft
 unit_id: machines
-after_ids: [anfs-fxou]
+blocked_by_ids: [anfs-fxou]
 name: cello
 created_at: "2026-12-17T17:44:42+08:00"
 generated: {by: claude-code, at: "2026-12-17T17:41:16+08:00"}

@@ -5,7 +5,7 @@ title: "anfs bug __sink commits what it renders (commit.sh), so anfsd's report s
 kind: task
 state: draft
 unit_id: report
-after_ids: [anfs-k3ehi]
+blocked_by_ids: [anfs-k3ehi]
 name: dodo
 created_at: "2026-12-24T02:38:11+08:00"
 generated: {by: claude-code, at: "2026-12-24T02:37:08+08:00"}

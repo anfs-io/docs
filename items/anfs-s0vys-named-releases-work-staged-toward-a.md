@@ -5,7 +5,7 @@ title: "Named releases: work staged toward a release by name, beside epics"
 kind: idea
 state: draft
 unit_id: workflow
-after_ids: [anfs-lje1i]
+blocked_by_ids: [anfs-lje1i]
 needs: person
 name: zephyr
 created_at: "2026-12-29T15:56:05+08:00"

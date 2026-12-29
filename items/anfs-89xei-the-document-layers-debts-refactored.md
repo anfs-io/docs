@@ -5,7 +5,7 @@ title: "The document layers' debts optic left, refactored, the timings taken aga
 kind: plan
 state: ready
 unit_id: dsm
-after_ids: [anfs-l2a6f]
+blocked_by_ids: [anfs-l2a6f]
 name: sagebrush
 created_at: "2026-12-28T18:21:36+08:00"
 generated: {by: claude-code, at: "2026-12-28T18:21:28+08:00"}

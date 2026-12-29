@@ -5,7 +5,7 @@ title: "Deferred: from the addressing review: trust, organisations off GitHub, c
 kind: idea
 state: draft
 unit_id: config
-after_ids: [anfs-25m4x]
+blocked_by_ids: [anfs-25m4x]
 name: taco
 created_at: "2026-12-22T12:00:45+08:00"
 generated: {by: claude-code, at: "2026-12-22T12:00:20+08:00"}

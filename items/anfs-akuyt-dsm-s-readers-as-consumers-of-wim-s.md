@@ -5,7 +5,7 @@ title: "dsm's readers as consumers of wim's contract: index, Q&A, refs, attachme
 kind: plan
 state: ready
 unit_id: dsm
-after_ids: [anfs-o3ny7]
+blocked_by_ids: [anfs-o3ny7]
 name: optic
 created_at: "2026-12-28T11:25:27+08:00"
 generated: {by: claude-code, at: "2026-12-28T11:25:20+08:00"}

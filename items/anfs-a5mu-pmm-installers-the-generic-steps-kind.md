@@ -5,7 +5,7 @@ title: "pmm installers: the generic steps kind (QMP keys, OCR and serial waits),
 kind: plan
 state: draft
 unit_id: machine-images
-after_ids: [anfs-j00a]
+blocked_by_ids: [anfs-j00a]
 name: sugar
 created_at: "2026-12-17T20:12:44+08:00"
 generated: {by: claude-code, at: "2026-12-17T20:12:43+08:00"}

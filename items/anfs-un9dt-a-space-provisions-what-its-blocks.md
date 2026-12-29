@@ -7,7 +7,7 @@ state: ready
 unit_id: wsm-spaces
 created_at: "2026-12-24T12:43:30+08:00"
 generated: {by: claude-code, at: "2026-12-24T12:43:30+08:00"}
-after_ids: [anfs-98gdy, anfs-gptfs]
+blocked_by_ids: [anfs-98gdy, anfs-gptfs]
 name: igloo
 ---
 

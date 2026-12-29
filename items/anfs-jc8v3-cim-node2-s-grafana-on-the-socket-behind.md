@@ -5,7 +5,7 @@ title: "cim: node2's Grafana on the socket behind serve (anfs-cbis5 slice c)"
 kind: task
 state: done
 unit_id: deploy
-after_ids: [anfs-v7yph, anfs-1gpkt]
+blocked_by_ids: [anfs-v7yph, anfs-1gpkt]
 created_at: "2026-12-19T15:52:44+08:00"
 closed_at: "2026-12-19T17:02:07+08:00"
 generated: {by: claude-code, at: "2026-12-19T15:52:43+08:00"}

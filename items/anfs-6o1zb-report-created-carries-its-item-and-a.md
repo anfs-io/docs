@@ -5,7 +5,7 @@ title: "report.created carries its item, and a report filed in no space reaches 
 kind: task
 state: draft
 unit_id: report
-after_ids: [anfs-k3ehi]
+blocked_by_ids: [anfs-k3ehi]
 name: shutter
 created_at: "2026-12-24T02:38:11+08:00"
 generated: {by: claude-code, at: "2026-12-24T02:37:09+08:00"}

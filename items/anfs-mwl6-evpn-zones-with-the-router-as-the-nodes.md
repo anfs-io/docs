@@ -5,7 +5,7 @@ title: "EVPN zones with the router as the nodes' BGP peer (ctm's later EVPN)"
 kind: idea
 state: draft
 unit_id: deploy
-after_ids: [anfs-ak26]
+blocked_by_ids: [anfs-ak26]
 name: larkspur
 created_at: "2026-12-17T20:45:23+08:00"
 generated: {by: claude-code, at: "2026-12-17T20:45:22+08:00"}

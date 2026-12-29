@@ -5,7 +5,7 @@ title: "The feature catalog parsed once, by wim; the store engine's copy goes (s
 kind: task
 state: ready
 unit_id: dsm
-after_ids: [anfs-akuyt, anfs-s8q3a, anfs-7hf2x, anfs-54g1f]
+blocked_by_ids: [anfs-akuyt, anfs-s8q3a, anfs-7hf2x, anfs-54g1f]
 name: bangle
 created_at: "2026-12-28T19:13:50+08:00"
 generated: {by: claude-code, at: "2026-12-28T19:13:42+08:00"}
@@ -24,7 +24,7 @@ and weasel (anfs-0zvi6, anfs-5q0ek, anfs-3bcqh); hearth (anfs-vpwr0); resin (anf
 optic (anfs-akuyt); sagebrush's three: bangle (anfs-1vgw0), island (anfs-l2a6f), sagebrush
 (anfs-89xei).
 
-**Blocked by:** dill's phase 1 merged. Its items are in `after:` (turnip, nectar, peacock); elk's
+**Waiting on:** dill's phase 1 merged. Its items are in `after:` (turnip, nectar, peacock); elk's
 phase-1 steps (anfs-m8uj0: Q2, Q3, Q8 and the plain `/items/graph` and `/items/stats` pages) are
 part of elk, which `after:` cannot name, so check dill's log before starting.
 

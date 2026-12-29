@@ -5,7 +5,7 @@ title: "core/docs: a skill for consumer docs, then an audit that documents organ
 kind: plan
 state: draft
 unit_id: docs-cleanup
-after_ids: [anfs-2l8z9]
+blocked_by_ids: [anfs-2l8z9]
 name: grapevine
 created_at: "2026-12-22T15:03:57+08:00"
 generated: {by: claude-code, at: "2026-12-22T15:03:47+08:00"}

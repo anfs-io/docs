@@ -5,7 +5,7 @@ title: "Zero to hero 3: answer server, per-node installer answers by MAC"
 kind: task
 state: dropped
 unit_id: machine-images
-after_ids: [anfs-1o1r]
+blocked_by_ids: [anfs-1o1r]
 tags: [deferred, zero-to-hero]
 name: goulash
 created_at: "2026-12-17T19:55:22+08:00"

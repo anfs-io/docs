@@ -5,7 +5,7 @@ title: "Configurable ids: a store.yml's id scheme, allocated by the store engine
 kind: plan
 state: dropped
 unit_id: dsm
-after_ids: [anfs-o3ny7]
+blocked_by_ids: [anfs-o3ny7]
 name: pendant
 created_at: "2026-12-28T18:20:48+08:00"
 closed_at: "2026-12-28T18:47:06+08:00"

@@ -5,7 +5,7 @@ title: "Framework and content: generic packages set up drop-in folders, opinions
 kind: plan
 state: ready
 unit_id: shell-frameworks
-after_ids: [anfs-k61py]
+blocked_by_ids: [anfs-k61py]
 needs: person
 name: buffet
 created_at: "2026-12-23T22:29:42+08:00"

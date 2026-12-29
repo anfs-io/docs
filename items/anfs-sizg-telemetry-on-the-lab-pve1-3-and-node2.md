@@ -5,7 +5,7 @@ title: "telemetry on the lab: pve1-3 and node2 into node2's telemetry, proven"
 kind: task
 state: ready
 unit_id: deploy
-after_ids: [anfs-wesi, anfs-gw0g]
+blocked_by_ids: [anfs-wesi, anfs-gw0g]
 name: gannet
 created_at: "2026-12-17T22:17:29+08:00"
 generated: {by: claude-code, at: "2026-12-17T22:17:27+08:00"}

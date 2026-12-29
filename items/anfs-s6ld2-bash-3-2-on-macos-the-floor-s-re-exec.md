@@ -5,7 +5,7 @@ title: "Bash 3.2 on macOS: the floor's re-exec keeps PATH, so hooks and children
 kind: plan
 state: done
 unit_id: cross-platform
-after_ids: [anfs-384f5]
+blocked_by_ids: [anfs-384f5]
 name: shebang
 created_at: "2026-12-28T06:41:08+08:00"
 closed_at: "2026-12-28T10:39:06+08:00"

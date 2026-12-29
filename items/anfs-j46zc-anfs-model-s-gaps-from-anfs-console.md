@@ -5,7 +5,7 @@ title: "anfs-model's gaps from anfs-console: question and document shows, space 
 kind: task
 state: draft
 unit_id: toolkit-api
-after_ids: [anfs-sbfx0]
+blocked_by_ids: [anfs-sbfx0]
 name: piglet
 created_at: "2026-12-27T05:42:10+08:00"
 generated: {by: claude-code, at: "2026-12-27T05:42:03+08:00"}

@@ -5,7 +5,7 @@ title: "cxm's own front-matter keys under the naming standard (acorn Q14)"
 kind: task
 state: draft
 unit_id: report
-after_ids: [anfs-gzh5w]
+blocked_by_ids: [anfs-gzh5w]
 name: whisk
 created_at: "2026-12-29T11:15:05+08:00"
 generated: {by: claude, at: "2026-12-29T11:14:55+08:00"}

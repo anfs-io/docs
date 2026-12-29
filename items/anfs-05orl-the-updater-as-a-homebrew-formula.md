@@ -5,7 +5,7 @@ title: "The updater as a Homebrew formula: release notifications offered, drain 
 kind: plan
 state: dropped
 unit_id: cli
-after_ids: [anfs-zv09d, anfs-x3638]
+blocked_by_ids: [anfs-zv09d, anfs-x3638]
 name: mammoth
 created_at: "2026-12-29T05:40:01+08:00"
 closed_at: "2026-12-29T11:01:19+08:00"

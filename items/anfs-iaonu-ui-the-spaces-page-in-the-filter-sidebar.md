@@ -5,7 +5,7 @@ title: "ui: the Spaces page in the filter-sidebar layout, a rail icon, a space's
 kind: task
 state: done
 unit_id: ui
-after_ids: [anfs-ewljy]
+blocked_by_ids: [anfs-ewljy]
 created_at: "2026-12-19T06:30:50+08:00"
 closed_at: "2026-12-19T09:21:48+08:00"
 generated: {by: claude-code, at: "2026-12-19T06:30:43+08:00"}

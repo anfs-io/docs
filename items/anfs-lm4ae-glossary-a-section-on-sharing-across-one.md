@@ -5,7 +5,7 @@ title: "Glossary: a section on sharing, across one person's machines and between
 kind: task
 state: draft
 unit_id: remote-agents
-after_ids: [anfs-74cd8]
+blocked_by_ids: [anfs-74cd8]
 needs: person
 name: atoll
 created_at: "2026-12-29T05:37:33+08:00"

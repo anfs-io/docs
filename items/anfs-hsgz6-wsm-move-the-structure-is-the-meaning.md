@@ -5,7 +5,7 @@ title: "wsm move: the structure is the meaning, ids are plumbing (forwarding, re
 kind: idea
 state: draft
 unit_id: wsm-spaces
-after_ids: [anfs-ky0g6]
+blocked_by_ids: [anfs-ky0g6]
 name: hammock
 created_at: "2026-12-22T14:37:49+08:00"
 generated: {by: claude-code, at: "2026-12-22T14:37:41+08:00"}

@@ -5,7 +5,7 @@ title: "fnox on OpenBao: the vault provider with bao, AppRole login, cim's Proxm
 kind: plan
 state: ready
 unit_id: secrets
-after_ids: [anfs-dnae]
+blocked_by_ids: [anfs-dnae]
 name: syrup
 created_at: "2026-12-17T21:21:10+08:00"
 generated: {by: claude-code, at: "2026-12-17T21:21:07+08:00"}

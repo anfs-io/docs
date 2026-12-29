@@ -5,7 +5,7 @@ title: "OpenBao in production: the key from 1Password, recovery keys, restore dr
 kind: plan
 state: draft
 unit_id: secrets
-after_ids: [anfs-2ee4]
+blocked_by_ids: [anfs-2ee4]
 name: alley
 created_at: "2026-12-17T21:21:10+08:00"
 generated: {by: claude-code, at: "2026-12-17T21:21:09+08:00"}

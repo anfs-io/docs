@@ -5,7 +5,7 @@ title: "Agents are told: telemetry alerts and new GlitchTip issues become events
 kind: plan
 state: draft
 unit_id: operations
-after_ids: [anfs-mszto]
+blocked_by_ids: [anfs-mszto]
 name: stagecoach
 created_at: "2026-12-22T19:25:09+08:00"
 generated: {by: claude-code, at: "2026-12-22T19:24:59+08:00"}

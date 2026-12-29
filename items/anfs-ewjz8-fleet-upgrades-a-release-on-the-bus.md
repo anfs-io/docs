@@ -5,7 +5,7 @@ title: "Fleet upgrades: a release on the bus, staggered across nodes, each node'
 kind: plan
 state: ready
 unit_id: machines
-after_ids: [anfs-c1d9b]
+blocked_by_ids: [anfs-c1d9b]
 created_at: "2026-12-23T22:50:32+08:00"
 generated: {by: claude-code, at: "2026-12-23T22:50:32+08:00"}
 needs: person

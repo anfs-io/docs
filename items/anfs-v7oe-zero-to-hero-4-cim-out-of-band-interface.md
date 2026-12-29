@@ -5,7 +5,7 @@ title: "Zero to hero 4: cim out-of-band interface (pikvm first, no behaviour cha
 kind: task
 state: dropped
 unit_id: machine-images
-after_ids: [anfs-k1ur]
+blocked_by_ids: [anfs-k1ur]
 tags: [deferred, zero-to-hero]
 name: badge
 created_at: "2026-12-17T19:55:23+08:00"

@@ -5,7 +5,7 @@ title: "cim in the virtual lab: real discovery, a qemu out-of-band adapter, answ
 kind: plan
 state: dropped
 unit_id: machine-images
-after_ids: [anfs-k1ur]
+blocked_by_ids: [anfs-k1ur]
 tags: [deferred, zero-to-hero]
 name: landmark
 created_at: "2026-12-17T19:43:40+08:00"

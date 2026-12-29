@@ -5,7 +5,7 @@ title: "Jira, Asana and other large-installed-base ticket systems as task backen
 kind: idea
 state: dropped
 unit_id: dsm
-after_ids: [anfs-z5jx6]
+blocked_by_ids: [anfs-z5jx6]
 name: moon
 created_at: "2026-12-28T11:26:45+08:00"
 closed_at: "2026-12-28T16:39:33+08:00"

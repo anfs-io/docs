@@ -5,7 +5,7 @@ title: "anfs src new <owner> [label]: start an org's .anfs (scaffold, origin, th
 kind: plan
 state: ready
 unit_id: config
-after_ids: [anfs-25m4x, anfs-2l8z9, anfs-ky0g6]
+blocked_by_ids: [anfs-25m4x, anfs-2l8z9, anfs-ky0g6]
 name: barber
 created_at: "2026-12-22T09:52:44+08:00"
 generated: {by: claude-code, at: "2026-12-22T09:52:35+08:00"}

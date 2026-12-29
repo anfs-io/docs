@@ -5,7 +5,7 @@ title: "Handlers on the bus: a package declares the events or clock it takes; an
 kind: plan
 state: draft
 unit_id: agents
-after_ids: [anfs-591ku, anfs-cmkek, anfs-iwpr3, anfs-zf3vi, anfs-6o1zb]
+blocked_by_ids: [anfs-591ku, anfs-cmkek, anfs-iwpr3, anfs-zf3vi, anfs-6o1zb]
 name: swallow
 created_at: "2026-12-24T02:38:12+08:00"
 generated: {by: claude-code, at: "2026-12-24T02:37:32+08:00"}

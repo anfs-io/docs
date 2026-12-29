@@ -5,7 +5,7 @@ title: "Lab: VyOS as the lab's router (an automated install, cim's vyos kind)"
 kind: plan
 state: dropped
 unit_id: machine-images
-after_ids: [anfs-xd44]
+blocked_by_ids: [anfs-xd44]
 created_at: "2026-12-17T19:55:35+08:00"
 closed_at: "2026-12-17T20:45:24+08:00"
 generated: {by: claude-code, at: "2026-12-17T19:54:54+08:00"}

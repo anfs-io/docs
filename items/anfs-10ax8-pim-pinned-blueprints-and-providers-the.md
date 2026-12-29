@@ -5,7 +5,7 @@ title: "pim: pinned blueprints and providers; the orchestrator and its Terragrun
 kind: plan
 state: draft
 unit_id: deploy
-after_ids: [anfs-w6lbp]
+blocked_by_ids: [anfs-w6lbp]
 name: teacup
 created_at: "2026-12-22T17:15:20+08:00"
 generated: {by: claude-code, at: "2026-12-22T17:14:57+08:00"}

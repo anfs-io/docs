@@ -5,7 +5,7 @@ title: "pim: release as the repo's task, content by CI, assets out of the static
 kind: plan
 state: draft
 unit_id: deploy
-after_ids: [anfs-w6lbp]
+blocked_by_ids: [anfs-w6lbp]
 name: panda
 created_at: "2026-12-22T17:15:20+08:00"
 generated: {by: claude-code, at: "2026-12-22T17:14:56+08:00"}

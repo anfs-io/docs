@@ -5,7 +5,7 @@ title: "Review where skills belong in an organisation's spaces: the root space o
 kind: idea
 state: draft
 unit_id: wsm-spaces
-after_ids: [anfs-49rxo]
+blocked_by_ids: [anfs-49rxo]
 name: spool
 created_at: "2026-12-24T02:38:12+08:00"
 generated: {by: claude-code, at: "2026-12-24T02:37:37+08:00"}

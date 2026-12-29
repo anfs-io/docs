@@ -5,7 +5,7 @@ title: "pcm validate: optional host checks a container declares (ports, DNS, TLS
 kind: idea
 state: draft
 unit_id: pcm
-after_ids: [anfs-nqfrx]
+blocked_by_ids: [anfs-nqfrx]
 name: lamplight
 created_at: "2026-12-22T02:55:14+08:00"
 generated: {by: claude-code, at: "2026-12-22T02:54:47+08:00"}

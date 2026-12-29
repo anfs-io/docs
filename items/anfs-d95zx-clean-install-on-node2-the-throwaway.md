@@ -5,7 +5,7 @@ title: "Clean install on node2 (the throwaway) through its own agent: implode, i
 kind: plan
 state: draft
 unit_id: setup
-after_ids: [anfs-g3v89]
+blocked_by_ids: [anfs-g3v89]
 tags: [fleet]
 name: sundial
 created_at: "2026-12-22T19:28:35+08:00"

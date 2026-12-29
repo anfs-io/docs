@@ -5,7 +5,7 @@ title: "Epic: pocket, the anfs ui and its notifications on the phone"
 kind: plan
 state: draft
 unit_id: ui
-after_ids: [anfs-l3ntf]
+blocked_by_ids: [anfs-l3ntf]
 name: marsh
 created_at: "2026-12-28T16:59:45+08:00"
 generated: {by: claude-code, at: "2026-12-28T16:59:36+08:00"}

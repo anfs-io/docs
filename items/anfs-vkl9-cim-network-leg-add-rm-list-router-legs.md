@@ -5,7 +5,7 @@ title: "cim network leg add|rm|list: router legs as cim's own interface (ctm cal
 kind: task
 state: dropped
 unit_id: deploy
-after_ids: [anfs-xd44]
+blocked_by_ids: [anfs-xd44]
 name: puma
 created_at: "2026-12-17T20:43:04+08:00"
 closed_at: "2026-12-29T11:29:27+08:00"

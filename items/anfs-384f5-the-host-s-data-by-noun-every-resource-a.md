@@ -5,7 +5,7 @@ title: "The host's data by noun: every resource a person names a root of its own
 kind: plan
 state: draft
 unit_id: config
-after_ids: [anfs-61j5z]
+blocked_by_ids: [anfs-61j5z]
 name: planet
 created_at: "2026-12-27T17:26:37+08:00"
 generated: {by: claude-code, at: "2026-12-27T17:26:29+08:00"}

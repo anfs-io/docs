@@ -5,7 +5,7 @@ title: "Org step 2: the hierarchy: stores up the tree, inherited reads, search a
 kind: plan
 state: done
 unit_id: chorus
-after_ids: [anfs-49apq]
+blocked_by_ids: [anfs-49apq]
 created_at: "2026-12-19T17:13:36+08:00"
 closed_at: "2026-12-19T18:35:20+08:00"
 generated: {by: claude-code, at: "2026-12-19T17:13:33+08:00"}

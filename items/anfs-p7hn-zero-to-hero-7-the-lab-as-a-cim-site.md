@@ -5,7 +5,7 @@ title: "Zero to hero 7: the lab as a cim site, discover to cluster apply (cim's 
 kind: task
 state: dropped
 unit_id: machine-images
-after_ids: [anfs-th2b, anfs-yyys]
+blocked_by_ids: [anfs-th2b, anfs-yyys]
 tags: [deferred, zero-to-hero]
 name: poppy
 created_at: "2026-12-17T19:55:25+08:00"

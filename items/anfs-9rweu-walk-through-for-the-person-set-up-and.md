@@ -5,7 +5,7 @@ title: "Walk-through for the person: set up and tear down the Roteoh-LGAT link f
 kind: task
 state: draft
 unit_id: remote-agents
-after_ids: [anfs-74cd8, anfs-3nxei]
+blocked_by_ids: [anfs-74cd8, anfs-3nxei]
 needs: person
 name: candor
 created_at: "2026-12-29T05:38:13+08:00"

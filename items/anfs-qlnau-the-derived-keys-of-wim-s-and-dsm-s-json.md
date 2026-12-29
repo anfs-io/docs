@@ -5,7 +5,7 @@ title: "The derived keys of wim's and dsm's --json under the naming standard (bl
 kind: task
 state: draft
 unit_id: dsm
-after_ids: [anfs-gzh5w]
+blocked_by_ids: [anfs-gzh5w]
 name: khaki
 created_at: "2026-12-29T13:26:55+08:00"
 generated: {by: claude, at: "2026-12-29T13:26:46+08:00"}

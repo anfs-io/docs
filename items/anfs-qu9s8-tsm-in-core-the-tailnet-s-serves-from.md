@@ -7,7 +7,7 @@ state: ready
 unit_id: tsm
 created_at: "2026-12-23T23:31:42+08:00"
 generated: {by: claude-code, at: "2026-12-23T23:31:42+08:00"}
-after_ids: [anfs-0ha10, anfs-02x3x]
+blocked_by_ids: [anfs-0ha10, anfs-02x3x]
 tags: [fleet]
 name: onyx
 ---

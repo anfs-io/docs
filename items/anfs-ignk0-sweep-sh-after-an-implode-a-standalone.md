@@ -5,7 +5,7 @@ title: "sweep.sh: after an implode, a standalone report of anything anfs left, a
 kind: task
 state: draft
 unit_id: setup
-after_ids: [anfs-g3v89]
+blocked_by_ids: [anfs-g3v89]
 needs: person
 tags: [fleet]
 name: siskin

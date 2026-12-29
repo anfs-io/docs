@@ -5,7 +5,7 @@ title: "XDG only: the tools write nothing in home outside XDG; spaces and work m
 kind: plan
 state: ready
 unit_id: setup
-after_ids: [anfs-k61py]
+blocked_by_ids: [anfs-k61py]
 needs: person
 name: tractor
 created_at: "2026-12-23T22:13:19+08:00"

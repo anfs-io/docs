@@ -5,7 +5,7 @@ title: "ui: organisation-first (switcher, /<org>/<kind>/<name>, an org's Home), 
 kind: plan
 state: draft
 unit_id: ui
-after_ids: [anfs-25m4x, anfs-2l8z9]
+blocked_by_ids: [anfs-25m4x, anfs-2l8z9]
 name: seashell
 created_at: "2026-12-22T13:23:28+08:00"
 generated: {by: claude-code, at: "2026-12-22T13:23:20+08:00"}

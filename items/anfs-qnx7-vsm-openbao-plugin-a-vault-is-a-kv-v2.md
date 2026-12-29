@@ -5,7 +5,7 @@ title: "vsm openbao plugin (a vault is a KV v2 mount)"
 kind: plan
 state: draft
 unit_id: secrets
-after_ids: [anfs-0pj3]
+blocked_by_ids: [anfs-0pj3]
 tags: [fleet]
 name: trumpet
 created_at: "2026-12-17T21:21:10+08:00"

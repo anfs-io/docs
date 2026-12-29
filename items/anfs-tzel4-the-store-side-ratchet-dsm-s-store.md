@@ -5,7 +5,7 @@ title: "The store-side ratchet: dsm's store engine naming another kind's field o
 kind: task
 state: ready
 unit_id: dsm
-after_ids: [anfs-vpwr0]
+blocked_by_ids: [anfs-vpwr0]
 name: resin
 created_at: "2026-12-28T18:21:52+08:00"
 generated: {by: claude-code, at: "2026-12-28T18:21:44+08:00"}

@@ -5,7 +5,7 @@ title: "wsm home move: the claude adapter skips a project folder that is a link,
 kind: bug
 state: done
 unit_id: wsm-spaces
-after_ids: [anfs-46eb9]
+blocked_by_ids: [anfs-46eb9]
 created_at: "2026-12-24T03:18:10+08:00"
 closed_at: "2026-12-24T03:59:14+08:00"
 generated: {by: claude-code, at: "2026-12-24T03:18:09+08:00"}

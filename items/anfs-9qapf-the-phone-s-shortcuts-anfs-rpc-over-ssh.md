@@ -5,7 +5,7 @@ title: "The phone's Shortcuts: anfs rpc over SSH, anfs phone, four Shortcuts, th
 kind: plan
 state: draft
 unit_id: ui
-after_ids: [anfs-mhofg]
+blocked_by_ids: [anfs-mhofg]
 name: eggshell
 created_at: "2026-12-27T11:31:09+08:00"
 generated: {by: claude-code, at: "2026-12-27T11:31:01+08:00"}

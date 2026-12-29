@@ -5,7 +5,7 @@ title: "Shared files name resources in full (<org>/<name>); bare names are for t
 kind: plan
 state: ready
 unit_id: config
-after_ids: [anfs-25m4x]
+blocked_by_ids: [anfs-25m4x]
 name: sheriff
 created_at: "2026-12-22T12:00:45+08:00"
 generated: {by: claude-code, at: "2026-12-22T12:00:19+08:00"}

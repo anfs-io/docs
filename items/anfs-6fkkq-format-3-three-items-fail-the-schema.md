@@ -5,7 +5,7 @@ title: "FORMAT 3: three items fail the schema that wim validate passes (needs a 
 kind: bug
 state: draft
 unit_id: dsm
-after_ids: [anfs-gzh5w]
+blocked_by_ids: [anfs-gzh5w]
 name: bean
 created_at: "2026-12-29T14:59:24+08:00"
 generated: {by: claude, at: "2026-12-29T14:59:24+08:00"}

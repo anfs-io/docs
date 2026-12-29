@@ -5,7 +5,7 @@ title: "Zero to hero 6: Proxmox VE installed over PXE, unattended"
 kind: task
 state: dropped
 unit_id: machine-images
-after_ids: [anfs-8wr6]
+blocked_by_ids: [anfs-8wr6]
 tags: [deferred, zero-to-hero]
 name: sonnet
 created_at: "2026-12-17T19:55:24+08:00"

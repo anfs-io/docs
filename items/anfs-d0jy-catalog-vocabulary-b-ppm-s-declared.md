@@ -5,7 +5,7 @@ title: "Catalog vocabulary (b): ppm's declared resources removed (code, tests, d
 kind: plan
 state: done
 unit_id: ppm
-after_ids: [anfs-r353]
+blocked_by_ids: [anfs-r353]
 created_at: "2026-12-17T17:44:42+08:00"
 closed_at: "2026-12-17T18:18:23+08:00"
 generated: {by: claude-code, at: "2026-12-17T17:41:12+08:00"}

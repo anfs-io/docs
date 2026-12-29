@@ -5,7 +5,7 @@ title: "ctm console writes: plan, confirm, apply, quota shown; two tenants and i
 kind: plan
 state: ready
 unit_id: deploy
-after_ids: [anfs-g0fl]
+blocked_by_ids: [anfs-g0fl]
 name: hill
 created_at: "2026-12-17T21:26:09+08:00"
 generated: {by: claude-code, at: "2026-12-17T21:26:07+08:00"}

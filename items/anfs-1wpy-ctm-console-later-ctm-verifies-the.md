@@ -5,7 +5,7 @@ title: "ctm console later: ctm verifies the forwarded token, other sites over ss
 kind: idea
 state: draft
 unit_id: deploy
-after_ids: [anfs-ru5z]
+blocked_by_ids: [anfs-ru5z]
 name: stockade
 created_at: "2026-12-17T21:26:09+08:00"
 generated: {by: claude-code, at: "2026-12-17T21:26:08+08:00"}

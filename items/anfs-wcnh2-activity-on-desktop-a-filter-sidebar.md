@@ -6,7 +6,7 @@ kind: task
 state: done
 repo_names: [kernel]
 unit_id: ui
-after_ids: [anfs-krb5q]
+blocked_by_ids: [anfs-krb5q]
 created_at: "2026-12-18T14:53:25+08:00"
 generated: {by: claude-code, at: "2026-12-18T14:53:19+08:00"}
 ---

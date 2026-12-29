@@ -5,7 +5,7 @@ title: "cim kinds/router: vyos's schema, templates, firewall, tests; a lab run o
 kind: task
 state: dropped
 unit_id: deploy
-after_ids: [anfs-fv7k, anfs-xd44, anfs-vkl9]
+blocked_by_ids: [anfs-fv7k, anfs-xd44, anfs-vkl9]
 name: wagon
 created_at: "2026-12-17T20:45:23+08:00"
 closed_at: "2026-12-29T11:21:00+08:00"

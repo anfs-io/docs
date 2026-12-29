@@ -5,7 +5,7 @@ title: "Zero to hero 5: power emulators over pmm (Wake-on-LAN listener, Redfish)
 kind: task
 state: dropped
 unit_id: machine-images
-after_ids: [anfs-v7oe, anfs-k4dd]
+blocked_by_ids: [anfs-v7oe, anfs-k4dd]
 tags: [deferred, zero-to-hero]
 name: cosmos
 created_at: "2026-12-17T19:55:23+08:00"

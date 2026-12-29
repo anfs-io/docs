@@ -5,7 +5,7 @@ title: "Glossary: the words of updates (updates, upgrade, the window, a release 
 kind: task
 state: draft
 unit_id: setup
-after_ids: [anfs-x3638]
+blocked_by_ids: [anfs-x3638]
 name: beta
 created_at: "2026-12-29T13:11:31+08:00"
 generated: {by: claude, at: "2026-12-29T13:11:23+08:00"}

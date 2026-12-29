@@ -5,7 +5,7 @@ title: "Clean install on sg-main (the backplane, RPi 500, remote): the same, onc
 kind: plan
 state: draft
 unit_id: setup
-after_ids: [anfs-d95zx]
+blocked_by_ids: [anfs-d95zx]
 tags: [fleet]
 name: whisper
 created_at: "2026-12-22T19:28:35+08:00"

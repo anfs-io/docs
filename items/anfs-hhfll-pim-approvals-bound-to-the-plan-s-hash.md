@@ -5,7 +5,7 @@ title: "pim: approvals bound to the plan's hash, with expiry; destroy and replac
 kind: plan
 state: draft
 unit_id: deploy
-after_ids: [anfs-w6lbp]
+blocked_by_ids: [anfs-w6lbp]
 name: crescent
 created_at: "2026-12-22T17:15:20+08:00"
 generated: {by: claude-code, at: "2026-12-22T17:14:58+08:00"}

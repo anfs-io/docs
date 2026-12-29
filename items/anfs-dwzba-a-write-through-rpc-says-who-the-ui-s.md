@@ -5,7 +5,7 @@ title: "A write through RPC says who: the ui's viewer in each call, and in appro
 kind: task
 state: draft
 unit_id: toolkit-api
-after_ids: [anfs-qu9s8]
+blocked_by_ids: [anfs-qu9s8]
 name: bittern
 created_at: "2026-12-24T01:29:31+08:00"
 generated: {by: claude-code, at: "2026-12-24T01:22:07+08:00"}

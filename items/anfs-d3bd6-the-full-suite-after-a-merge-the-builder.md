@@ -5,7 +5,7 @@ title: "The full suite after a merge: the developer package's handler on source.
 kind: task
 state: draft
 unit_id: dev-source
-after_ids: [anfs-9h15d]
+blocked_by_ids: [anfs-9h15d]
 name: trolley
 created_at: "2026-12-24T02:38:12+08:00"
 generated: {by: claude-code, at: "2026-12-24T02:37:32+08:00"}

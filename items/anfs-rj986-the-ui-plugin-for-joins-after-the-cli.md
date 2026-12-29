@@ -5,7 +5,7 @@ title: "The ui plugin for joins, after the CLI walk-through and a review of the 
 kind: idea
 state: draft
 unit_id: ui
-after_ids: [anfs-9rweu]
+blocked_by_ids: [anfs-9rweu]
 name: trophy
 created_at: "2026-12-29T05:38:34+08:00"
 generated: {by: claude-code, at: "2026-12-29T05:38:26+08:00"}

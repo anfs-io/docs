@@ -5,7 +5,7 @@ title: "after becomes blocked by / blocks everywhere: data, schema, commands, ui
 kind: task
 state: draft
 unit_id: dsm
-after_ids: [anfs-gzh5w]
+blocked_by_ids: [anfs-gzh5w]
 name: hawk
 created_at: "2026-12-29T16:33:42+08:00"
 generated: {by: claude, at: "2026-12-29T16:33:42+08:00"}

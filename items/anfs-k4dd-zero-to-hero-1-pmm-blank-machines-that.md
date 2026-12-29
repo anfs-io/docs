@@ -5,7 +5,7 @@ title: "Zero to hero 1: pmm blank machines that netboot (boot: network)"
 kind: task
 state: dropped
 unit_id: machine-images
-after_ids: [anfs-k1ur]
+blocked_by_ids: [anfs-k1ur]
 tags: [deferred, zero-to-hero]
 name: driftwood
 created_at: "2026-12-17T19:55:20+08:00"

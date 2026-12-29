@@ -5,7 +5,7 @@ title: "Run profiles: a space declares what a run may use; a run starts with one
 kind: plan
 state: draft
 unit_id: agents
-after_ids: [anfs-t1eky]
+blocked_by_ids: [anfs-t1eky]
 name: monkey
 refs: [anfs-wro23, anfs-5biq8]
 created_at: "2026-12-24T15:09:35+08:00"

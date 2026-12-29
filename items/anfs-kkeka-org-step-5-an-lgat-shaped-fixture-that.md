@@ -5,7 +5,7 @@ title: "Org step 5: an LGAT-shaped fixture that proves steps 1-4 end to end"
 kind: task
 state: done
 unit_id: chorus
-after_ids: [anfs-zil8n]
+blocked_by_ids: [anfs-zil8n]
 created_at: "2026-12-19T17:13:36+08:00"
 closed_at: "2026-12-19T20:00:34+08:00"
 generated: {by: claude-code, at: "2026-12-19T17:13:35+08:00"}

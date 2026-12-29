@@ -5,7 +5,7 @@ title: "End users' repositories and releases: keeping their sources and stores u
 kind: idea
 state: draft
 unit_id: platform
-after_ids: [anfs-lje1i]
+blocked_by_ids: [anfs-lje1i]
 needs: person
 name: locust
 created_at: "2026-12-29T14:39:52+08:00"

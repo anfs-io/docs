@@ -5,7 +5,7 @@ title: "anfs src new: source templates and a wizard that sets up a whole organis
 kind: plan
 state: draft
 unit_id: wsm-spaces
-after_ids: [anfs-hgiui]
+blocked_by_ids: [anfs-hgiui]
 name: homestead
 created_at: "2026-12-20T09:00:50+08:00"
 generated: {by: claude-code, at: "2026-12-20T09:00:43+08:00"}

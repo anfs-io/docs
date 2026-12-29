@@ -5,7 +5,7 @@ title: "donwunder33: a Home Assistant container (HomeKit Bridge to Apple Home)"
 kind: task
 state: draft
 unit_id: pcm
-after_ids: [anfs-fdmwe]
+blocked_by_ids: [anfs-fdmwe]
 needs: person
 name: lion
 created_at: "2026-12-22T12:40:02+08:00"

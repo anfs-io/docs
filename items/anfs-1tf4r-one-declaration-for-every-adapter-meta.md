@@ -5,7 +5,7 @@ title: "One declaration for every adapter: meta.<tool>.<contract> with name, wra
 kind: plan
 state: draft
 unit_id: toolkit-api
-after_ids: [anfs-3bcqh]
+blocked_by_ids: [anfs-3bcqh]
 name: roadway
 created_at: "2026-12-28T11:06:58+08:00"
 generated: {by: claude-code, at: "2026-12-28T11:06:50+08:00"}

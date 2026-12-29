@@ -5,7 +5,7 @@ title: "The order of epics, seen in the ui: the person's roadmap by epic, not by
 kind: idea
 state: draft
 unit_id: ui
-after_ids: [anfs-s38n0]
+blocked_by_ids: [anfs-s38n0]
 name: shale
 created_at: "2026-12-27T11:35:56+08:00"
 generated: {by: claude-code, at: "2026-12-27T11:35:48+08:00"}

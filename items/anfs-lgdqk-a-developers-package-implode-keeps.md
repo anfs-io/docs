@@ -6,7 +6,7 @@ kind: plan
 state: draft
 unit_id: toolkit-api
 created_at: "2026-12-24T11:05:12+08:00"
-after_ids: [anfs-g3v89]
+blocked_by_ids: [anfs-g3v89]
 needs: person
 tags: [fleet]
 name: tugboat
@@ -152,7 +152,7 @@ anfs-lgdqk.
   69. Keeping anfs/tool would add nothing after an implode. So the package stays standalone and
   apart from anfs/tool (Q1).
 
-**Blocked by:** anfs-g3v89. `meta.implode: keep` is on the unmerged `implode` branch, and its
+**Waiting on:** anfs-g3v89. `meta.implode: keep` is on the unmerged `implode` branch, and its
 merge waits for the REST grammar's standard switches. sweep's own item, anfs-ignk0, becomes this
 item's first version.
 

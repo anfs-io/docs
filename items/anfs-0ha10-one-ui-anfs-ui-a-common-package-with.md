@@ -5,7 +5,7 @@ title: "One ui: anfs/ui a common package with core's pages; anfs, fleet, pcm and
 kind: plan
 state: ready
 unit_id: ui
-after_ids: [anfs-k61py]
+blocked_by_ids: [anfs-k61py]
 needs: person
 name: dream
 created_at: "2026-12-23T22:53:42+08:00"

@@ -5,7 +5,7 @@ title: "ui lifts from Backlog.md on wim's commands: graph, peek, stats, board, s
 kind: plan
 state: ready
 unit_id: ui
-after_ids: [anfs-2nzpk]
+blocked_by_ids: [anfs-2nzpk]
 name: elk
 created_at: "2026-12-28T11:26:14+08:00"
 generated: {by: claude-code, at: "2026-12-28T11:26:06+08:00"}

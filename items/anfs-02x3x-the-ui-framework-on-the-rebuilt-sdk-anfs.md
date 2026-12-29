@@ -7,7 +7,7 @@ state: draft
 unit_id: ui
 created_at: "2026-12-24T12:27:30+08:00"
 generated: {by: claude-code, at: "2026-12-24T12:27:30+08:00"}
-after_ids: [anfs-ts6zw]
+blocked_by_ids: [anfs-ts6zw]
 name: passage
 ---
 

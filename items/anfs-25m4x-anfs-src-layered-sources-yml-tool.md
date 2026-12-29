@@ -5,7 +5,7 @@ title: "anfs src: layered sources.yml (tool default, orgs' files, machine's) rep
 kind: plan
 state: done
 unit_id: config
-after_ids: [anfs-29jki]
+blocked_by_ids: [anfs-29jki]
 created_at: "2026-12-22T09:33:18+08:00"
 closed_at: "2026-12-22T15:15:00+08:00"
 generated: {by: claude-code, at: "2026-12-22T09:32:42+08:00"}

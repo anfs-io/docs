@@ -4,7 +4,7 @@ id: anfs-xk18t
 title: "cnfs's cnfs and rjayroach's pjm still source ~/.local/lib/anfs, gone with the distro step"
 kind: bug
 state: dropped
-after_ids: [anfs-vlxf0]
+blocked_by_ids: [anfs-vlxf0]
 name: compass
 created_at: "2026-12-21T19:37:59+08:00"
 closed_at: "2026-12-29T15:39:15+08:00"

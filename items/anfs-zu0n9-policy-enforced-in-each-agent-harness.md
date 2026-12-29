@@ -5,7 +5,7 @@ title: "Policy enforced in each harness: anfsd applies the merged policy per har
 kind: plan
 state: draft
 unit_id: agents
-after_ids: [anfs-m1y4f]
+blocked_by_ids: [anfs-m1y4f]
 name: terrier
 created_at: "2026-12-22T18:44:54+08:00"
 generated: {by: claude-code, at: "2026-12-22T18:44:45+08:00"}

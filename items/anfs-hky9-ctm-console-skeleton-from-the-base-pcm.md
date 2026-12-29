@@ -5,7 +5,7 @@ title: "ctm console skeleton: FROM the base, pcm resource, theme, read-only page
 kind: plan
 state: ready
 unit_id: deploy
-after_ids: [anfs-772j, anfs-il4q]
+blocked_by_ids: [anfs-772j, anfs-il4q]
 name: nylon
 created_at: "2026-12-17T21:26:09+08:00"
 generated: {by: claude-code, at: "2026-12-17T21:26:06+08:00"}

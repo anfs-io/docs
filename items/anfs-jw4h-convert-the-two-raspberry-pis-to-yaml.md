@@ -5,7 +5,7 @@ title: "Convert the two Raspberry Pis to YAML source lists, rws the one active u
 kind: task
 state: draft
 unit_id: config
-after_ids: [anfs-3p0x, anfs-d7ro]
+blocked_by_ids: [anfs-3p0x, anfs-d7ro]
 tags: [fleet]
 name: dipper
 created_at: "2026-12-16T16:50:23+08:00"

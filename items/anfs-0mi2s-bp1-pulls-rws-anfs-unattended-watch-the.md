@@ -5,7 +5,7 @@ title: "BP1 pulls rws/anfs unattended: watch the updater with it unpullable, the
 kind: task
 state: draft
 unit_id: setup
-after_ids: [anfs-bjxsp]
+blocked_by_ids: [anfs-bjxsp]
 needs: person
 name: yoga
 created_at: "2026-12-29T18:06:01+08:00"

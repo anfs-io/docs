@@ -5,7 +5,7 @@ title: "anfs-dev anfs-hooks: read the sources via anfs src list --json, not the 
 kind: task
 state: done
 unit_id: machines
-after_ids: [anfs-xe2c]
+blocked_by_ids: [anfs-xe2c]
 created_at: "2026-12-16T16:14:48+08:00"
 closed_at: "2026-12-16T17:41:26+08:00"
 generated: {by: claude-code, at: "2026-12-16T16:14:17+08:00"}

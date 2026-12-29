@@ -5,7 +5,7 @@ title: "chorus reports defined by each space: audience, schedule, prompt, and re
 kind: plan
 state: dropped
 unit_id: chorus
-after_ids: [anfs-hgiui]
+blocked_by_ids: [anfs-hgiui]
 created_at: "2026-12-20T05:22:02+08:00"
 closed_at: "2026-12-24T02:43:10+08:00"
 generated: {by: claude-code, at: "2026-12-20T05:21:37+08:00"}

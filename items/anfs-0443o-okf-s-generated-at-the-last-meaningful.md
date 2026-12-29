@@ -5,7 +5,7 @@ title: "OKF's generated.at (the last meaningful change) and actors as <harness>/
 kind: task
 state: draft
 unit_id: dsm
-after_ids: [anfs-gzh5w]
+blocked_by_ids: [anfs-gzh5w]
 name: chemist
 created_at: "2026-12-29T13:27:12+08:00"
 generated: {by: claude, at: "2026-12-29T13:27:04+08:00"}

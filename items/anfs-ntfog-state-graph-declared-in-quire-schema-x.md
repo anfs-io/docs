@@ -5,7 +5,7 @@ title: "State graph declared in Quire schema (x-quire-states); the SDK builds AA
 kind: task
 state: draft
 unit_id: dsm
-after_ids: [anfs-7dl17, anfs-2ie2u]
+blocked_by_ids: [anfs-7dl17, anfs-2ie2u]
 name: leapfrog
 created_at: "2026-12-29T17:09:01+08:00"
 generated: {by: claude, at: "2026-12-29T17:09:02+08:00"}
