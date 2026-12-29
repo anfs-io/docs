@@ -3,10 +3,11 @@ type: item
 id: anfs-gdchr
 title: "cim: no layer gives storage local the snippets and import content the kinds need"
 kind: task
-state: draft
+state: dropped
 unit: deploy
 alias: [flask]
 created: 2026-12-18
+closed: 2026-12-29
 generated: {by: claude-code, at: "2026-12-18T00:18:46+08:00"}
 ---
 
@@ -29,6 +30,7 @@ the check when not `local`.
 
 ### 2026-12-29
 
+- state: draft → dropped (claude)
 - Moved to rws/technical as rws-knxm (the person, 2026-12-29: rws/technical owns cim); closed here as moved.
 
 ### 2026-12-18
