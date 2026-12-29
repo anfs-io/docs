@@ -61,7 +61,7 @@ allow-list, the telemetry stack.
 - [anfs-rq978](../items/anfs-rq978-glitchtip-bind-and-telemetry-alert.md) bug, draft: glitchtip bind and telemetry alert-webhook call anfsd from PATH, not the build the bus runs
 - [anfs-s9ddq](../items/anfs-s9ddq-telemetry-grafana-s-database-is-not-on-a.md) bug, draft: telemetry: Grafana's database is not on a volume, so a recreate drops tokens and alert state
 - [anfs-yb6ke](../items/anfs-yb6ke-anfs-bus-restart-anfsd-said-restarted.md) bug, draft: anfs bus restart anfsd said restarted, but anfsd stayed stopped until anfs bus start
-- [anfs-djez2](../items/anfs-djez2-milestone-move-to-production-anfsd.md) plan, draft: Milestone: move to production: anfsd running an organisation's hosts
+- [anfs-djez2](../items/anfs-djez2-milestone-move-to-production-anfsd.md) plan, draft: Epic: move to production: anfsd running an organisation's hosts
 - [anfs-fa11x](../items/anfs-fa11x-anfsd-s-health-out-of-band-bus-status-on.md) plan, draft: anfsd's health out of band: bus status on a timer, the person told when a node's bus fails
 - [anfs-9m4r](../items/anfs-9m4r-telemetry-dashboards-the-site-provider.md) task, done: telemetry dashboards: the site provider, vendored and pinned dashboards
 - [anfs-9rxb](../items/anfs-9rxb-telemetry-for-an-rws-site-proxmox.md) plan, done: Telemetry for an RWS site: Proxmox, TrueNAS, router into pcm's telemetry (metrics, logs, alerts)

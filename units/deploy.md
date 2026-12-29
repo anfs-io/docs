@@ -168,7 +168,7 @@ deployment's own `main.tf`, and `.env.schema` for targets and blueprints.
 - [anfs-e2d76](../items/anfs-e2d76-pim-ci-calls-pim-for-infrastructure.md) plan, draft: pim: CI calls pim for infrastructure, later, on a runner of ours in an isolated VM
 - [anfs-f1fr3](../items/anfs-f1fr3-pim-encrypted-remote-state-a-key-per.md) plan, draft: pim: encrypted remote state, a key per organisation (before the first real saved plan)
 - [anfs-hhfll](../items/anfs-hhfll-pim-approvals-bound-to-the-plan-s-hash.md) plan, draft: pim: approvals bound to the plan's hash, with expiry; destroy and replace always the person's
-- [anfs-rdnl3](../items/anfs-rdnl3-milestone-a-newcomer-deploys-a-website.md) plan, draft: Milestone: a newcomer deploys a website from the ui (docs, org pages, pim, one Deploy button)
+- [anfs-rdnl3](../items/anfs-rdnl3-milestone-a-newcomer-deploys-a-website.md) plan, draft: Epic: a newcomer deploys a website from the ui (docs, org pages, pim, one Deploy button)
 - [anfs-sq1fu](../items/anfs-sq1fu-pim-contract-tests-for-blueprints-tofu.md) plan, draft: pim: contract tests for blueprints (tofu test, mock providers, a suite per contract)
 - [anfs-zzez3](../items/anfs-zzez3-reminder-the-home-folder-cleanup-and.md) task, draft: Reminder: the home folder cleanup and ~/apex (from the untracked-projects audit, 2026-12-22)
 - [anfs-edgwk](../items/anfs-edgwk-retire-the-relocation-rename-sh-source.md) idea, draft: Retire the relocation: rename.sh, source update's flat move, the keepers' __relocate

@@ -129,7 +129,7 @@ The install is now a base (`core/system`, no background process) and, for scalin
 - [anfs-5sio4](../items/anfs-5sio4-ssh-signing-and-pushes-without-a-prompt.md) idea, draft: SSH signing and pushes without a prompt every few minutes, for the Mac and the dev VM
 - [anfs-bj4pp](../items/anfs-bj4pp-evaluate-goreleaser-a-homebrew-tap.md) idea, draft: Evaluate: goreleaser, a Homebrew tap, signing and provenance vs vrm and install.sh (incorporate)
 - [anfs-bjxsp](../items/anfs-bjxsp-automation-never-acts-as-the-person-an.md) plan, draft: Automation never acts as the person: an app per organisation, trusted publishing, break-glass
-- [anfs-c5s5e](../items/anfs-c5s5e-milestone-anfs-and-anfs-ui-from-the-tap.md) plan, draft: Milestone: anfs and anfs-ui from the tap, ppm restructured, a stable SDK, then the Partitia engine
+- [anfs-c5s5e](../items/anfs-c5s5e-milestone-anfs-and-anfs-ui-from-the-tap.md) plan, draft: Epic: anfs and anfs-ui from the tap, ppm restructured, a stable SDK, then the Partitia engine
 - [anfs-j7g6q](../items/anfs-j7g6q-preflight-what-a-machine-already-has-for.md) idea, draft: Preflight: what a machine already has, for developers, novices and the installer
 - [anfs-pkhqf](../items/anfs-pkhqf-evaluate-what-anfs-s-install-assumes-and.md) idea, draft: Evaluate: what anfs's install assumes, and how careful installers check first (preflight)
 - [anfs-vlxf0](../items/anfs-vlxf0-evaluate-what-anfs-is-before-it-is.md) idea, draft: Evaluate: what anfs is before it is packaged: the product, machine management, and content
@@ -137,7 +137,7 @@ The install is now a base (`core/system`, no background process) and, for scalin
 - [anfs-51cm0](../items/anfs-51cm0-anfs-tmux-fails-to-install-where-the.md) bug, draft: anfs/tmux fails to install where the package root is not the home: tpm finds no tmux.conf
 - [anfs-d95zx](../items/anfs-d95zx-clean-install-on-node2-the-throwaway.md) plan, draft: Clean install on node2 (the throwaway) through its own agent: implode, install, prove
 - [anfs-g3v89](../items/anfs-g3v89-anfs-implode-and-reinstall-from-a-remote.md) plan, draft: anfs implode and reinstall from a remote agent, without losing the agent doing it
-- [anfs-uay60](../items/anfs-uay60-milestone-organisations-as-code-anfs.md) plan, draft: Milestone: organisations as code: .anfs records, delegation, references, work across organisations
+- [anfs-uay60](../items/anfs-uay60-milestone-organisations-as-code-anfs.md) plan, draft: Epic: organisations as code: .anfs records, delegation, references, work across organisations
 - [anfs-z16l3](../items/anfs-z16l3-clean-install-on-sg-main-the-backplane.md) plan, draft: Clean install on sg-main (the backplane, RPi 500, remote): the same, once node2 is proven
 - [anfs-3djxi](../items/anfs-3djxi-signed-releases-anfs-upgrade-verifies.md) plan, draft: Signed releases: anfs upgrade verifies the tags of core and of the sources a fleet pulls
 - [anfs-ignk0](../items/anfs-ignk0-sweep-sh-after-an-implode-a-standalone.md) task, draft: sweep.sh: after an implode, a standalone report of anything anfs left, and --clean to move it aside
