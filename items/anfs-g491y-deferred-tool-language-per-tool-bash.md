@@ -5,6 +5,7 @@ title: "Deferred: tool language per tool (bash, Ruby, Rust) for an open-source r
 kind: idea
 state: draft
 unit_id: audit
+tags: [opening-night]
 name: vetch
 created_at: "2026-12-19T17:22:41+08:00"
 generated: {by: claude-code, at: "2026-12-19T17:22:40+08:00"}
