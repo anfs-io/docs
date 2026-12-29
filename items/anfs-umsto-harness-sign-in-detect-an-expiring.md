@@ -5,6 +5,7 @@ title: "Harness sign-in: detect an expiring Claude Code login, sign in from the 
 kind: plan
 state: draft
 unit_id: agents
+tags: [security]
 name: cliff
 created_at: "2026-12-20T08:32:23+08:00"
 generated: {by: claude-code, at: "2026-12-20T08:32:17+08:00"}
