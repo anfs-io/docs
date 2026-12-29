@@ -110,6 +110,7 @@ Later: the `stack` source is renamed, so `stack/...` and `stacks/` do not read a
 - [anfs-hoy9](../items/anfs-hoy9-stack-obsidian-sync-test-failed-once-in.md) bug, draft: stack obsidian `init.bats`' sync test failed once in a full ovm-02 run (passed alone and in two…
 - [anfs-zxqi](../items/anfs-zxqi-stack-op-is-stack-1password.md) idea, draft: stack/op is stack/1password
 - [anfs-u7vhm](../items/anfs-u7vhm-telemetry-the-collector-s-spanmetrics.md) task, draft: telemetry: the collector's spanmetrics connector (request rate, errors, latency from traces)
+- [anfs-x5367](../items/anfs-x5367-stm-install-anfs-cim-lab-stack-anfs.md) bug, draft: stm install anfs/cim-lab: stack anfs/system not found from extensions
 - [anfs-cg77](../items/anfs-cg77-container-manifest.md) plan, done: `container.yml`, the hook for every resource, pcm's memory
 - [anfs-ohgz](../items/anfs-ohgz-system.md) plan, done: `system`: the toolkit is a stack
 - [anfs-x74c](../items/anfs-x74c-stacks.md) plan, done: Stacks: the manifest and anfs's commands on the host
