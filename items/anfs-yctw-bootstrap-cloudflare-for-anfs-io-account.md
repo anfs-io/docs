@@ -1,10 +1,11 @@
 ---
 type: item
 id: anfs-yctw
-title: "Bootstrap Cloudflare for anfs.io: account, R2 state, token, DNS under tofu"
+title: "Bootstrap Cloudflare for anfs.io: account, token, the zone under pim"
 kind: plan
 state: ready
 unit_id: website
+blocked_by_ids: [anfs-ilpsg, anfs-cifms, anfs-vnej2, anfs-w1k16]
 created_at: "2026-12-16T08:21:47+08:00"
 generated: {by: claude-code, at: "2026-12-16T08:21:47+08:00"}
 needs: person
@@ -12,17 +13,19 @@ tags: [opening-night]
 name: aspen
 ---
 
-# Bootstrap Cloudflare for anfs.io: account, R2 state, token, DNS under tofu
+# Bootstrap Cloudflare for anfs.io: account, token, the zone under pim
 
 ## Spec
 
-Make anfs-io/infra able to apply, then bring the zone under it (infra/cloudflare/README.md has every step):
+The person (2026-12-30): before the first apply, anfs's Cloudflare is pim's, not hand-run tofu. anfs-io/infra (anfs's operations repository, oboe anfs-mh1cm) holds the target `anfs/cloudflare` (`targets/cloudflare/target.yml`) and the deployments `anfs/technical/anfs-io` (dns-zone) and `anfs/technical/website` (static-site, rhubarb anfs-mu2l); `cloudflare/tofu` is gone (nothing was applied). `get.anfs.io` stays wrangler's, its record too. infra/cloudflare/README.md has every step.
 
-1. **The person, once, in the dashboard**: the R2 bucket for tofu state and its R2 token; the scoped API token (never the Global API Key); the 1Password item fnox.toml names; the account id into `mise.toml` (not a secret).
-2. Agent: `mise trust && mise install`; `fnox exec -- tofu -chdir=tofu init`, `plan` (the zone data source resolves).
-3. Agent: the README's import recipe: the existing records into `dns.tf` (generated, reviewed), `plan` until **No changes**, `apply` (records only enter the state), `imports.tf` deleted. Zone settings likewise into `settings.tf` if any differ from defaults.
-4. Every apply is the person's go until CI applies (a later item).
+## Plan
 
-**Needs the person:** steps 1 and the go for the first `apply`.
+1. **The person, once, in the dashboard** (unchanged): the R2 bucket `anfs-tofu-state` and its R2 token; the scoped API token (never the Global API Key); the 1Password item `cloudflare-anfs-io`; the account id into infra's `targets/cloudflare/target.yml` at `account: &account` (not a secret).
+2. **What pim lacks first** (agents, each an item tagged opening-night): arch (anfs-ilpsg) targets found in the operations repository; waxwing (anfs-cifms) import, so the zone and today's records are adopted, never created; bubble (anfs-vnej2) state in R2 `anfs-tofu-state`; cheese (anfs-w1k16) a resolver for the 1Password reference. Not blocking: donut (anfs-zbxir) zone settings and DNSSEC (none set today).
+3. **The records**: today's, listed from the zone, each written as a dns-record deployment `deployments/anfs-io-<name>-<type>.yml` (zone_id `anfs-io.zone_id`) and imported (waxwing), leaving out `get.anfs.io` (wrangler's) and the apex (the website's custom domain).
+4. **The zone**: `pim deployment apply -n anfs/technical/anfs-io`, reviewed (an import, no create), then `pim deployment apply anfs/technical/anfs-io`: the person's go (tier 3), as every apply until CI applies (kestrel, anfs-e2d76).
 
-Done when `fnox exec -- tofu -chdir=tofu plan` says No changes against the live zone, and a record added in `dns.tf` reaches the zone with one apply.
+**Needs the person:** step 1 (the dashboard, the account id in the target), then, once arch, waxwing, bubble and cheese are in, the go for `pim deployment apply anfs/technical/anfs-io`.
+
+Done when `pim deployment apply -n anfs/technical/anfs-io` and each record deployment's plan say no changes against the live zone, and a record deployment added reaches the zone with one apply.
