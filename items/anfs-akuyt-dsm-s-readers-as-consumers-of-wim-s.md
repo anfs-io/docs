@@ -97,6 +97,10 @@ Size (*unsure*, lamb): medium.
 
 ## Log
 
+### 2026-12-29
+
+- Amended to seaside (anfs-2ie2u, section 7 and Q1 decided 2026-12-29): wim's links: names every non-external reference field the schema declares (unit_id, blocked_by_ids; epic_id with crag), made equal to hearth's test; record_links gains store_id for external entries, read by dsm show's refs and backlinks; links: leaves package.yml in seaside's Step A after optic (hearth Q3 b, open); Step A named in its place; the chain line on blocked_by_ids.
+
 ### 2026-12-28
 
 - state: draft → ready (claude-code): padlock (anfs-60e8g) Q1 b decided and written in; after zinc in the Quire chain
