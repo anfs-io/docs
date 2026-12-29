@@ -32,3 +32,9 @@ anfs-io/website (anfs/marketing's `website`) builds (`npm run build` to `dist/`,
 **Needs the person:** the go for `pim deployment apply anfs/technical/website` once aspen's zone is applied; then the deploy token as the website's repository secret, as blossom decides.
 
 Done when a merge to website's main is live on https://anfs.io within minutes, with no hand step.
+
+## Log
+
+### 2026-12-30
+
+- The website is the pim deployment anfs/technical/website in anfs-io/infra (infra b40395b; the person, 2026-12-30): static-site on anfs/cloudflare, hostname anfs.io, assets the website clone's dist/ beside this space, Worker anfs-io-website. Spec and Plan rewritten for it; blocked by aspen and blossom (anfs-sui8l: content shipped on merge); www.anfs.io is hornet (anfs-8ryaj), HSTS donut (anfs-zbxir). Unverified offline: whether provider 5.x wants zone_id on the custom domain (blossom).
