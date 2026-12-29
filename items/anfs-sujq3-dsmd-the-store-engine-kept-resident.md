@@ -383,7 +383,7 @@ Q1-Q11 below (a batch), answered: the **Decided:** line after them.
 **Decided:** (the person, 2026-12-29) Q1 a: Go, its own binary in anfs-io/runtime, package `anfs/dsmd` in kernel. Q2 b (not derive.jq): wim's rules (blocked, progress from the indexed commit_items and commit_trailers, counts) are SQL views that wim ships over dsm's index, run by SQLite wherever the index is (on disk for the tools, in memory in dsmd), emitting JSON itself: no jq, no bash arrays, no git for progress; proven first by timing the SQL against the derive.jq sketch on a copy of the index. Q8 and Q10 read "wim's load on the SQL views" where they say derive.jq. Q3: dsmd's scope is a setting in the host's `machine.yml`, one of `host`, `organisation` or `space` (a space has one store: per store), default `organisation` (an install usually has one organisation, where host and organisation are the same; a consulting host's clients stay apart); this Mac (Roteoh's, several organisations, links across them) sets `host`. Q4-Q11 yes, as written (Q7: dsmd's memory is the same SQLite index loaded in memory, with Q2's views; Q8 and Q10 with Q2's views for derive.jq).
 
 
-**Needs the person:** Q12 below (found building the spike's dsmd, 2026-12-29).
+**Decided:** (the person, 2026-12-30) Q12 a: modernc.org/sqlite; the probe passed (sdk a7ce88f). Q12 below (found building the spike's dsmd, 2026-12-29).
 
 12. **dsmd's SQLite driver in runtime.** dsmd holds each store's index as an SQLite image in
     memory: it needs `sqlite3_serialize`/`sqlite3_deserialize` (read-only on a shared buffer), an
