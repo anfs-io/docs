@@ -3,9 +3,8 @@ type: item
 id: anfs-gzh5w
 title: "One naming standard, Rails conventions, for front matter and dsm's index: mapping, migration, order"
 kind: plan
-state: draft
+state: ready
 unit: dsm
-needs: person
 alias: [acorn]
 created: 2026-12-29
 generated: {by: claude, at: "2026-12-29T10:04:37+08:00"}
@@ -347,9 +346,7 @@ Written by Merge A's job once A lands, in the document store, with this item's t
 
 **Decided:** (the person, 2026-12-29) Q2 b, revised: `created_at` and `closed_at` (documents' `date` too: `created_at`), exact instants from now on (ISO 8601 with offset); the migration takes past times from git (the commit that added the file; the first that set done or dropped), falling back to 14:00 local on the recorded day where git has none, its log counting the fallbacks. Q5 revised: `alias` becomes `name`, one word (a string), and the old names (`secrets/04`, `factory-e2e/04`, format 1's, catalogs', bug reports' ids) are dropped, kept only in git: no `former_names`; the glossary term "alias" becomes "name" (alias under its Avoid), the CLI's words and `--json`'s `word` follow as `name`; title and name side by side is no confusion (the person). Q1 yes (FORMAT 3). Q4 keep `needs` (`requires` and `waiting_on` weighed: needs says the item waits on the person, requires reads as a prerequisite, which `after_ids` is). Q6 yes. Q7 taken again after the rest. Q8 split into Q8a-Q8h at the person's asking (below); Q8b yes: the events table keeps CloudEvents' names (the spec). The OKF evaluation's recommendations 1-10 yes (y all; the attachment `.research.md`): the standard's first rule is that OKF's fields keep OKF's names and shapes, Rails for the rest; so `type` kept (Q8a: OKF requires it); `generated: {by, at}` and `verified: [{by, at}]` kept as OKF's maps, a named exception like CloudEvents (Q6 reversed for these two; our own maps still flatten); `generated.at` takes OKF's meaning, the last meaningful change, and `created_at` is the creation; OKF's `x-` prefix kept, `x-anfs-<name>` for shared keys (Q10's `x_` reversed); `superseded_by` kept, out of Q9's drops; actors in OKF's form (`<harness>/<version>`, `human:<id>`, `process:<id>`); a root `index.md` per store, `index.md` and `log.md` reserved; FORMAT 3 lists its remaining departures from OKF in one section; `stale_after`, `sources` and OKF's trust levels filed as ideas; OKF's validator run once in the migration's smoke. Q8c yes: `_by` kept with OKF's actor strings; actors as records an idea, revisited at fleet. Q8d yes: `repos` becomes `repo_names`, the migration rewriting old names to today's labels (kernel, extensions). Q8e yes: `tags` kept (OKF's). Q8f yes: `issue` dropped (no file uses it). Q8g yes: `assignee` dropped (no file uses it). Q8h yes: `audience` kept. Q9 yes: `report`, `v1_status` and `milestones` dropped (`superseded_by` kept, above). Q10 yes: `decision_ids`, `superseded_ids` (the newer document's; OKF's `superseded_by` stays on the older), `decision_makers`. Q11 yes. Q12 yes. Q15 yes. Q16 yes: "metadata" a developers' term beside "front matter". Q17 yes (new, the person asked): OKF's validator in the release manager's checks (vrm's release steps), on each store's format and the sdk's schema, a fail blocking the release, once it is confirmed to run offline and safely.
 
-Q14 yes, the split: the shared keys (type, title, description, created_at, generated, item_ids) change in this merge; rsm's, vrm's and cxm's own keys each a follow-up item, filed now, after this item and before hearth (anfs-vpwr0). Q3 yes: `after_ids`. Q13 yes.
-
-**Needs the person:** Q7, taken last.
+Q14 yes, the split: the shared keys (type, title, description, created_at, generated, item_ids) change in this merge; rsm's, vrm's and cxm's own keys each a follow-up item, filed now, after this item and before hearth (anfs-vpwr0). Q3 yes: `after_ids`. Q13 yes. Q7 yes: `refs` (and a notice's `document`) an array of maps `{store_id, record_id}`, the string form `<store id>:<id>` still read; one reference alone would be fields, a list of them is this (the person).
 
 1. **The version.** Renaming fields breaks every reader of 2.x, so FORMAT 3, not 2.7. Quire 1
    (hearth) encodes 3. Rec: yes.
@@ -432,4 +429,5 @@ Q14 yes, the split: the shared keys (type, title, description, created_at, gener
 
 ### 2026-12-29
 
+- state: draft → ready (claude)
 - OKF v0.3 checked against FORMAT 3 (research attachment): a FORMAT 3 store stays a conformant OKF bundle; keeping type, generated/verified as OKF's maps, the x- prefix and superseded_by keeps OKF's meaning; 10 recommendations there.
