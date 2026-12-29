@@ -425,3 +425,9 @@ Written by Merge A's job once A lands, in the document store, with this item's t
     ("derived data", "the index's data"), so "metadata" stays avoided. Each term goes in the
     developers' `GLOSSARY.md`, written once you answer (domain-modeling). Rec: a, since it is your
     word and Rails' (`internal_metadata`).
+
+## Log
+
+### 2026-12-29
+
+- OKF v0.3 checked against FORMAT 3 (research attachment): a FORMAT 3 store stays a conformant OKF bundle; keeping type, generated/verified as OKF's maps, the x- prefix and superseded_by keeps OKF's meaning; 10 recommendations there.
