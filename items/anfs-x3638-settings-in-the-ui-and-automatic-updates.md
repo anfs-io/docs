@@ -215,6 +215,57 @@ Then the ui:
 
 Then the fleet: anfs-ewjz8.
 
+## Plan
+
+Every question answered (2026-12-29); built in the job `updater-prod` (kernel), after linden
+(anfs-3zpg1) on the same branch, not merged until the person's go (it changes the live installs).
+CLI first, then the page; each step its undo (the commit reverted; a setting back to its default
+with `anfs updates set KEY=`), its tests, and the smoke in a temp HOME with fakes (brew, git,
+launchctl, systemctl, terminal-notifier first on PATH).
+
+How a release is seen today, without the manifest (anfs-lje1i, a draft): on a host whose anfs is
+Homebrew's, the tap's formula version after `brew update` (`ppm_anfs_available`), and the source
+anfs/kernel moved to its tag; on a checkout, the upstream's `distro/lib/anfs/VERSION` after a
+fetch, and the newest `v*` tag on the core source's remote for a host off the development branch;
+the notes are `docs/releases/<major>-<minor>.md` at that tag. The manifest later replaces both
+reads behind the same row; `vrm` is the release manager's, never a host's.
+
+1. The command's shape (Q1): `anfs upgrade -n` is what is ready from the last check, rows of
+   THING CHANGE STATUS DETAIL (`--fetch` checks first), the ui's read; `anfs upgrade` upgrades now
+   (the plan, then it asks; `-y`); `--tonight`, `--cancel` kept; `--now`, `--policy` and `--set`
+   deleted, no aliases. The settings a noun of their own: `anfs updates show` (each value's
+   layer) and `anfs updates set KEY=VALUE...` (`KEY=` the default again). The tick runs
+   `-n --fetch`. Tests: core's upgrade.bats.
+2. The settings (Q2, Q6 and the 2026-12-25 defaults): `check: daily`, `download: false`,
+   `install: ask|tonight` (new: with `tonight` the tick schedules a new set for the window
+   itself), `window: "03:00"` (two hours) or `HH:MM-HH:MM`, the host's to set, `notify: false`
+   (was true), `development: true|false` (new, Q7, below). anfs/updates joins the system stack.
+3. Telling the person (mammoth's ideas, Q5): `updates.notify` on sends, through `anfs notify`,
+   a notice when a new set is ready (the version and `anfs upgrade`) and one when any upgrade
+   ends (done, or rolled back, with the log's path); a failed or rolled-back upgrade notifies even
+   with it off. The drain is the updater's (`anfs service down --all --save`: dispatch paused,
+   sessions waited for, saved and stopped); a busy host that is still busy after the wait stops
+   with nothing changed and says what was busy; Tonight is put off to the next night, counted in
+   `scheduled`, the page saying why after three.
+4. The bash fault (Q3): a bug item; service.sh writes `LANG` into every unit's environment, the
+   test helpers set it, upgrade.sh's own `export LANG=C` goes.
+5. The words (Q4): "host" in the prose and messages, `updates:` the host's update settings (never
+   "policy"), AGENTS.md's "Machine care" becomes "Updates"; the guide and help reworded.
+6. The development branch (Q7 b): `development: true` sets anfs/kernel's ref to its default
+   branch (edge); `false` leaves it there until a release's tag is newer than what it runs, then
+   the tick sets the ref to that tag (stable), and `anfs updates show` says "leaves main at the
+   next release" meanwhile; a host off it runs releases only, its checkout at a tag.
+7. The page (anfs-0ha10's core plugin; CLI first, the page only calls RPC): About (the version,
+   stable or edge, the host) and Software Update (Status with Check now and the last run's rows;
+   Automatic updates, Download ahead, Install automatically, Quiet hours, Notify me, Development
+   branch), each row a form that works without JS and a Stimulus toggle; Install now, Tonight,
+   Cancel run detached as Restart does (anfs-zpilh); the logo's dot and a banner when a set is
+   ready, refreshed by the `upgrade.*` events. Its suite in the ui's dev image (the person's
+   podman exception), a headless check at 1440x900 and 390x844.
+
+Only a host proves: a real release seen and installed through the updater, the notice shown by
+the OS, linger's units at boot (BP1, after linden).
+
 ## Questions
 
 Numbered afresh, frontier first; the Decided entries below name the earlier lists' questions by
