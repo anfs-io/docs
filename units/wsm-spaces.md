@@ -254,6 +254,7 @@ None left: the draft's four were answered on 2026-10-21 (decisions 13–17).
 - [anfs-1ai3z](../items/anfs-1ai3z-wsm-a-space-move-leaves-the-old-space-s.md) bug, draft: wsm: a space move leaves the old space's source links behind
 - [anfs-kb17o](../items/anfs-kb17o-a-space-works-only-in-repositories-its.md) plan, draft: A space works only in repositories its organisation owns; cim moves to an rws repository
 - [anfs-03wcj](../items/anfs-03wcj-wsm-create-asks-no-repositories-repo.md) bug, draft: wsm: create asks no repositories, repo push sets no upstream, roteoh/technical's doubled paths
+- [anfs-imyze](../items/anfs-imyze-a-repository-says-what-it-holds-holds-in.md) plan, draft: A repository says what it holds: holds: in space.yml, no space-name convention
 - [anfs-g662](../items/anfs-g662-repo-lib.md) plan, done: `lib/anfs/repo.sh`: one clone at one path, for `anfs src` and `wsm repo`
 - [anfs-lkuz](../items/anfs-lkuz-spaces.md) plan, done: Spaces by `space.yml`, path ids, no tracker, one root
 - [anfs-w4gw](../items/anfs-w4gw-skills-and-links.md) plan, done: `lib/anfs/skill.sh`, `wsm skill`, and `skills:` and `links:` in `space.yml`
