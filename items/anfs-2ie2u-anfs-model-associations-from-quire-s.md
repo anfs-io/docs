@@ -304,6 +304,10 @@ two items and the extraction.
     None exist in this store, so nothing migrates, and the field's name comes from domain-modeling.
     Rec: yes.
 
+**Decided:** (the person, 2026-12-29) Q1: references are declared once, in Quire's schema (`x-quire-ref` on ordinary JSON Schema fields, the `x-` an extension a validator ignores); wim's `package.yml` loses its `links:` (a package is the tool's, Quire describes the data), and the store engine's links are derived from the schema. Its keys are Rails' words wherever Rails has one (the SDK is Ruby on ActiveModel): `class_name`, `inverse_of`, and `external` (not `outside`) for a field that points into other stores.
+
+**Decided:** (the person, 2026-12-29) one word for one thing across the data, the schema, the models, the SDK and the commands: no field named one way on disk and another in the model. Q4's association names follow from that (its word: the question below).
+
 ## Plan
 
 Once the questions are answered:
