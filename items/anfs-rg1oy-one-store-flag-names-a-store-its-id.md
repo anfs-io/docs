@@ -3,10 +3,12 @@ type: item
 id: anfs-rg1oy
 title: "One --store flag names a store (its id, repository id or label); --repo goes"
 kind: task
-state: draft
+state: done
 unit_id: dsm
+needs: person
 name: spring
 created_at: "2026-12-29T16:49:34+08:00"
+closed_at: "2026-12-29T19:18:17+08:00"
 generated: {by: claude, at: "2026-12-29T16:49:34+08:00"}
 ---
 
@@ -36,6 +38,7 @@ resolved), the ui's `Project#repo` becomes `Project#source_id` and its form fiel
 
 ### 2026-12-29
 
+- state: draft → done (claude)
 - Merged kernel 4c1a4e42..79f480f7 and sdk a5369f2: one --store names a store (id, wsm repository id, label); --repo gone where it named one
   Merged: kernel 4c1a4e42..79f480f7 (cli.sh's CLI_OWN_FLAGS and CLI_GIT_REPO_KIND=none; dsm, wim, rsm, vrm, cxm on `--store`; the dsm and wim ui plugins on `store:`, the SDK vendored at sdk@a5369f2; the skills), sdk a5369f2 (the schema and stubs from the job's kernel; the generator reads a list's filters from x-anfs-param). `--store <store>` takes a store's id, its wsm repository id or its label on every command that had `--repo` for a store (dsm's git group too); `dsm store show|path|cd <store>` take any of its names as their argument. On the lists whose rows carry a store (dsm search, list, ref list, store list, git history list; wim list, graph show) `--store` is the store read, not a glob over the rows' store: `dsm search --store X --here` is X's own. `--space` stays; no alias.
 

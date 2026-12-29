@@ -59,7 +59,6 @@ Its open items came here from the units they were filed under before dsm had its
 - [anfs-y2mkd](../items/anfs-y2mkd-wim-list-at-a-revision-before-a-store-s.md) bug, draft: wim list --at a revision before a store's FORMAT 3 commit reads its old names through names3.tsv
 - [anfs-6fkkq](../items/anfs-6fkkq-format-3-three-items-fail-the-schema.md) bug, draft: FORMAT 3: three items fail the schema that wim validate passes (needs a list, no created_at)
 - [anfs-bwt9s](../items/anfs-bwt9s-store-integrity-how-anfs-finds-out-a.md) idea, draft: Store integrity: how anfs finds out a document store is losing integrity, in the wild
-- [anfs-rg1oy](../items/anfs-rg1oy-one-store-flag-names-a-store-its-id.md) task, draft: One --store flag names a store (its id, repository id or label); --repo goes
 - [anfs-ntfog](../items/anfs-ntfog-state-graph-declared-in-quire-schema-x.md) task, draft: State graph declared in Quire schema (x-quire-states); the SDK builds AASM from it
 - [anfs-wh6md](../items/anfs-wh6md-seaside-step-a-wim-associations-from.md) task, draft: Seaside Step A: wim associations from Quire schema (lint, external_blocked_by, filters)
 - [anfs-939eo](../items/anfs-939eo-chorus-index-awk-over-every-path-hits.md) bug, done: dsm index: awk over every path hits ARG_MAX past ~8k files (links, tasks, needs lost)
@@ -74,6 +73,7 @@ Its open items came here from the units they were filed under before dsm had its
 - [anfs-yglr7](../items/anfs-yglr7-dsm-doc-create-attach-ignores-dry-run.md) bug, done: dsm doc create --attach ignores --dry-run, --from and --replace
 - [anfs-livyz](../items/anfs-livyz-wim-log-create-fails-on-a-large-item-the.md) bug, done: wim log create fails on a large item: the front matter read through a pipe gets SIGPIPE
 - [anfs-2zt2u](../items/anfs-2zt2u-after-becomes-blocked-by-blocks.md) task, done: after becomes blocked by / blocks everywhere: data, schema, commands, ui, sdk
+- [anfs-rg1oy](../items/anfs-rg1oy-one-store-flag-names-a-store-its-id.md) task, done: One --store flag names a store (its id, repository id or label); --repo goes
 - [anfs-941c](../items/anfs-941c-chorus-export-import-tool-adapters-for.md) idea, dropped: dsm export|import <tool>: adapters for beads, spec-kit, Backlog.md, Linear
 - [anfs-9lut](../items/anfs-9lut-export-items-to-beads-and-linear-format.md) idea, dropped: Export items to beads and Linear (FORMAT.md 6's mapping)
 - [anfs-5dab](../items/anfs-5dab-chorus-0-14-fixes-from-cnfs-s-conversion.md) task, dropped: dsm: the fixes from cnfs's conversion to format 2 (appwork's feedback)
