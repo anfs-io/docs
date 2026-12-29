@@ -91,6 +91,7 @@ question.
 
 ### 2026-12-30
 
+- Read against the repository scope rule (oboe, anfs-mh1cm, 2026-12-30): .anfs the organisation, sources definitions, a space's repository instances.
 - badger (anfs-gu7u9) rewritten 2026-12-30 (4da7ea0) into one current plan built on this item; its Q4 asks to close rooster as done and confirm the build's choices; its Q1 asks where a fleet's nodes are stored (Rec: a private source of the organisation, fleet).
 
 ### 2026-12-23
