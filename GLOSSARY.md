@@ -269,6 +269,16 @@ such as leases, caches, an index or a run's log.
 - Old names: state (the developers' word)
 - Decided: anfs-x11ls, anfs-pfjaa Q39
 
+### instance directory
+
+The directory a package's instances take at the top of a repository flagged `instances: true`
+(fleet's `fleet/`, pim's `deployments/`), declared in its `package.yml`'s `meta.instances` with a
+default holder where it has one (hrm's `people/`: `.anfs`); its being there is the declaration.
+
+- Avoid: instance kind, holds list
+- Decided: anfs-imyze
+- See: the consumers' instances (kernel docs/concepts/glossary.md)
+
 ### manifest
 
 A resource kind's one YAML file, `<kind>.yml`, or a standard format with an `x-` extension where
