@@ -6,6 +6,7 @@ kind: plan
 state: draft
 unit_id: secrets
 blocked_by_ids: [anfs-2ee4]
+tags: [security]
 name: alley
 created_at: "2026-12-17T21:21:10+08:00"
 generated: {by: claude-code, at: "2026-12-17T21:21:09+08:00"}
