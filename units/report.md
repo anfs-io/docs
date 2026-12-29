@@ -36,6 +36,7 @@ nothing else: it never picks the destination and never calls `gh` itself. Plan 0
 - [anfs-stvz8](../items/anfs-stvz8-rsm-s-own-front-matter-keys-under-the.md) task, draft: rsm's own front-matter keys under the naming standard (acorn Q14)
 - [anfs-lafvf](../items/anfs-lafvf-cxm-s-own-front-matter-keys-under-the.md) task, draft: cxm's own front-matter keys under the naming standard (acorn Q14)
 - [anfs-6n2kp](../items/anfs-6n2kp-vrm-part-update-before-a-part-is-tagged.md) bug, draft: vrm part update before a part is tagged leaves the cut behind: freeze reads CI at the old commit
+- [anfs-z6pyj](../items/anfs-z6pyj-security-md-how-a-stranger-reports-a.md) task, draft: SECURITY.md: how a stranger reports a vulnerability, the versions supported, our answer time
 - [anfs-7ez6](../items/anfs-7ez6-anfs-report.md) plan, done: `anfs report`: an issue with its diagnostics, filed where the machine says
 - [anfs-40k7](../items/anfs-40k7-wsm-repo-push-accept-a-space-spec-cnfs.md) bug, done: wsm repo push: accept a space spec (cnfs/) like repo list; hint for a bare id with no repositories
 - [anfs-hiw7](../items/anfs-hiw7-pcm-provision-deprovision-run-a-service.md) bug, done: pcm provision/deprovision: run a service's provision hooks for a consumer that isn't a pcm…
