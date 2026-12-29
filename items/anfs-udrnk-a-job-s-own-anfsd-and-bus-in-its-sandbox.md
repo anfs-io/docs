@@ -5,6 +5,7 @@ title: "A job's own anfsd and bus in its sandbox, so a trial ui or an RPC test n
 kind: task
 state: draft
 unit_id: agm
+tags: [security]
 name: chestnut
 created_at: "2026-12-28T22:51:07+08:00"
 generated: {by: claude-code, at: "2026-12-28T22:50:58+08:00"}
