@@ -211,6 +211,7 @@ resource) stays as it is.
 - [anfs-3l4nz](../items/anfs-3l4nz-psm-s-pmm-s-vrm-s-stm-s-and-agm-s-files.md) plan, draft: psm's, pmm's, vrm's, stm's and agm's files read around them: core, wsm, fleet, rsm, rpi-imager
 - [anfs-xd0jk](../items/anfs-xd0jk-publishers-apart-from-operation-anfs.md) plan, draft: Publishers apart from operation: .anfs private, published package repos public, subscribed alone
 - [anfs-gglym](../items/anfs-gglym-third-party-software-anfs-installs.md) task, draft: Third-party software anfs installs pinned and checked: curl scripts, npx skills, mise tools, images
+- [anfs-mh1cm](../items/anfs-mh1cm-what-each-repository-holds-anfs-the.md) plan, draft: What each repository holds: .anfs the organisation, sources definitions, spaces instances
 - [anfs-3yf4](../items/anfs-3yf4-inventory.md) plan, done: inventory
 - [anfs-8hpd](../items/anfs-8hpd-cleanup.md) plan, done: Cleanup after the inventory
 - [anfs-6jk9](../items/anfs-6jk9-skills.md) plan, done: Skills: live source skills, npx for the rest
