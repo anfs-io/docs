@@ -35,6 +35,10 @@ agm read its old shape with lint warnings. cnfs's own agents commit it.
 
 ## Log
 
+### 2026-12-29
+
+- Dropped before 0.52.0 (the person, 2026-12-29: old history, not worth carrying): done in cnfs's repos (see the log), where the reconcile cannot see
+
 ### 2026-12-24
 
 - state: draft → done (claude-code)
