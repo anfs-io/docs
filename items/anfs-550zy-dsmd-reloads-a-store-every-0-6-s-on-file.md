@@ -37,3 +37,9 @@ In `watch.go`: drop Chmod-only events (or keep only Write, Create, Remove, Renam
 `watch_test.go` that a read of a store file (and a refresh's own `dsm index`) makes no refresh: the
 store's `Refreshes` stays put for 2 s after a load. Confirm on macOS first by a read of a file
 (`cat`) in a sandbox store while dsmd runs in `dsmdtest`.
+
+## Log
+
+### 2026-12-30
+
+- fixed: runtime 9cfe8a6 (a Chmod alone is no event; a file event reloads only when the fingerprint, blobs, differs; bursts gathered at most 1 s; the fingerprint taken before dsm index) and e5c5ea7 (the kinds register in the fingerprint and watched: with the loop gone, a 0-record load during the 05:20 kinds-cache overwrite, anfs-yctw, was kept until the next change); docs fa4e68f (the developers' note). Tests: TestWhatChangesNothingReloadsNothing (failed before: its own refresh reloaded on .anfs/commits-map.tsv in 548 ms; now quiet 2 s, a real write's refresh begun in ~160 ms, seen ~750 ms, a burst of 20 one refresh), TestKindsRegisterIsSeen; go test ./... green but cmd/anfsd TestRunPostMerge, which fails the same on the base. Live: dsmd rebuilt to its dev path (the old as dsmd.pre-chive), restarted; 60 s of reads and git hash-object of the commits' map: no load; every load after was a real commit or a merge; a real change in a scratch sandbox store: one load, none after.
