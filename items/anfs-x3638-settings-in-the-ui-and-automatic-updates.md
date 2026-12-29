@@ -7,7 +7,6 @@ state: draft
 unit: ui
 created: 2026-12-20
 generated: {by: claude-code, at: "2026-12-20T10:25:48+08:00"}
-needs: person
 tags: [fleet]
 alias: [lizard]
 refs: [anfs-lje1i, anfs-zpilh, anfs-dd5r, anfs-hgiui, anfs-ewjz8, anfs-0ha10, anfs-eg9ko]
@@ -221,9 +220,7 @@ Then the fleet: anfs-ewjz8.
 Numbered afresh, frontier first; the Decided entries below name the earlier lists' questions by
 their text.
 
-**Decided:** (the person, 2026-12-29) Q1 yes; Q2 yes, with the quiet window the user's to set (`anfs updates set window=HH:MM` and its length, a Settings row; 03:00 for two hours only the default); Q3 yes; Q4 yes; Q5 yes; Q6 yes. Q7 open (asked again in plain words).
-
-**Needs the person:** Q7.
+**Decided:** (the person, 2026-12-29) Q1 yes; Q2 yes, with the quiet window the user's to set (`anfs updates set window=HH:MM` and its length, a Settings row; 03:00 for two hours only the default); Q3 yes; Q4 yes; Q5 yes; Q6 yes. Q7 b: a host switched off the development branch stays where it is until the next release's tag is newer, then follows tags (the row: "Leaves main at the next release"); off, a host runs releases only, its checkout at a tag, never main's later commits.
 
 1. The command's shape, by the grammar (anfs-gptfs, proposed; `check` is only a verdict on what is
    about to happen, anfs-g2buy, decided): `anfs upgrade -n` is what is ready, from the last check
