@@ -3,10 +3,11 @@ type: item
 id: anfs-7gf9c
 title: "cim and ctm as anfs UI plugins: the single operator's console (infrastructure, one tenant)"
 kind: plan
-state: draft
+state: dropped
 unit: ui
 alias: [eagle]
 created: 2026-12-18
+closed: 2026-12-29
 generated: {by: claude-code, at: "2026-12-18T12:07:11+08:00"}
 ---
 
@@ -32,4 +33,5 @@ Plan, read for what carries over.
 
 ### 2026-12-29
 
+- state: draft → dropped (claude)
 - Moved to rws/technical as rws-qr5y (the person, 2026-12-29: rws/technical owns cim); closed here as moved.
