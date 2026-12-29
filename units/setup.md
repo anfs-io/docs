@@ -144,6 +144,7 @@ The install is now a base (`core/system`, no background process) and, for scalin
 - [anfs-sbtb7](../items/anfs-sbtb7-evaluate-vrm-against-github-gitlab-and.md) plan, draft: Evaluate: vrm against GitHub, GitLab and the release tools: own the model, plug only the forge
 - [anfs-59uxm](../items/anfs-59uxm-vrm-s-own-front-matter-keys-under-the.md) task, draft: vrm's own front-matter keys under the naming standard (acorn Q14)
 - [anfs-1hip3](../items/anfs-1hip3-glossary-the-words-of-updates-updates.md) task, draft: Glossary: the words of updates (updates, upgrade, the window, a release found)
+- [anfs-2onie](../items/anfs-2onie-anfs-core-formula-rewrites-lib-anfs.md) bug, draft: anfs-core formula rewrites lib/anfs/VERSION that the 0.52.0 tarball carries: installs fail
 - [anfs-dkhj](../items/anfs-dkhj-interactive.md) plan, done: `-i, --interactive` on every command
 - [anfs-1ha4](../items/anfs-1ha4-git-account.md) plan, done: `git account` and `ssh-key`: the first onboarding step as commands
 - [anfs-eysi](../items/anfs-eysi-revisit.md) plan, done: onboarding, revisited
