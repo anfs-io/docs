@@ -3,10 +3,11 @@ type: item
 id: anfs-wbk1o
 title: "pmm finds no installer a package ships in the package root; cim-lab lacks podman and pcm"
 kind: bug
-state: draft
+state: done
 unit_id: stacks
 name: wingspan
 created_at: "2026-12-30T02:14:06+08:00"
+closed_at: "2026-12-30T05:43:28+08:00"
 generated: {by: claude, at: "2026-12-30T02:14:06+08:00"}
 ---
 
@@ -18,4 +19,5 @@ Report 3b5848eb from rws/technical (2026-12-29T18:13Z, node3, fresh Debian 13, 0
 
 ### 2026-12-30
 
+- state: draft → done (claude): fixed by 3b5848eb, kernel 7fe93523
 - fixed: job wingspan-fix, kernel 16adb34f and extensions c14a907, merged ff-only (rebased; cim to 0.16.8 over main's 0.16.7): what a package ships is found under the package root (core's anfs_conf_dirs, anfs_conf_file; pmm, pcm, agm, dvm, wsm, tsm, truenas, pim, ventoy, bitwarden, ovm, cim, vsm), cim-lab 0.1.1 brings podman and pcm. Eight new tests fail before and pass after; no failure that main lacks. Follow-ups left: herdr, txtx, surfpool install into ~/.local/bin; installer kinds' place is anfs-wvhe's.
