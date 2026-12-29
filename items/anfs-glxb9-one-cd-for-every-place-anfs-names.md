@@ -3,9 +3,8 @@ type: item
 id: anfs-glxb9
 title: "One cd for every place anfs names: wrappers generated from the declarations, the gaps filled"
 kind: plan
-state: draft
+state: ready
 unit: cli
-needs: person
 alias: [tycoon]
 created: 2026-12-29
 generated: {by: claude, at: "2026-12-29T08:18:20+08:00"}
@@ -105,9 +104,7 @@ What the person runs today: `agm job cd quire-orm` (the function is in the live 
 hook turns the sandbox on), or anywhere `cd "$(agm job path quire-orm)"`
 (`~/.local/share/anfs/organizations/anfs/jobs/quire-orm`; `agm job cd quire-orm sdk` the worktree).
 
-**Decided:** (the person, 2026-12-29) Q1-Q7 yes (y all), Q7 added at their asking that every cd complete.
-
-**Needs the person:** Q8.
+**Decided:** (the person, 2026-12-29) Q1-Q7 yes (y all), Q7 added at their asking that every cd complete; Q8 yes (y all), the same day.
 
 ## Questions
 
@@ -144,3 +141,9 @@ hook turns the sandbox on), or anywhere `cd "$(agm job path quire-orm)"`
    the kind (`x-anfs-kind`, today missing on every argument), so the generated cd and the ui read
    it; Q6's validate row fails an object argument with none. The gaps fixed with a test each, in
    this item's job. Rec: yes.
+
+## Log
+
+### 2026-12-29
+
+- state: draft → ready (claude)
