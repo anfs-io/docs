@@ -69,3 +69,9 @@ Steps once agreed: 1 pmm blank machines that netboot; 2 the backplane VM with pr
 netboot.xyz booting a blank VM into a Debian netinst by hand; 3 the answer server; 4 the oob
 interface (pikvm first, no behaviour change), then wol and redfish with the lab's emulators;
 5 Proxmox by PXE; 6 the lab site and a scripted run.
+
+## Log
+
+### 2026-12-29
+
+- Moved to rws/technical as rws-1d0u (the person, 2026-12-29: rws/technical takes over the PXE, zero-to-hero and lab work); closed here as moved.
