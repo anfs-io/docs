@@ -27,3 +27,9 @@ Decided by the person (2026-12-18), replacing anfs-vg36's separate tenant consol
 
 *Unsure:* what ctm's single-tenant deploy needs from ctm that it doesn't offer yet; vg36's Spec and
 Plan, read for what carries over.
+
+## Log
+
+### 2026-12-29
+
+- Moved to rws/technical as rws-qr5y (the person, 2026-12-29: rws/technical owns cim); closed here as moved.
