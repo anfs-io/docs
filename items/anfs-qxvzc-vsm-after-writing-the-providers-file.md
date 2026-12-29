@@ -5,7 +5,7 @@ title: "vsm: after writing the providers file, fnox's imports list is stale unti
 kind: bug
 state: ready
 unit_id: vsm
-tags: [fleet]
+tags: [fleet, security]
 name: sorrel
 created_at: "2026-12-22T06:00:43+08:00"
 generated: {by: claude-code, at: "2026-12-22T06:00:08+08:00"}
