@@ -19,7 +19,7 @@ generated: {by: claude, at: "2026-12-30T03:35:25+08:00"}
 
 An organisation's `.anfs` does two jobs today, in one `organization.yml`: its operation (its spaces and their repositories, policies, soon its fleet: private by nature) and its catalogue as a publisher (the package repositories it publishes: `kernel`, `extensions`; rws's cim if published: public, for anyone to install). Because both are in one file, a stranger can only install from a publisher by reading its `.anfs`, so every `.anfs` must be public.
 
-**Decided:** (the person, 2026-12-30) the publisher is separate from the private repositories: an organisation's `.anfs` holds its operation (spaces and their repositories, policies, its fleet) and may be private; a published package repository is public and stands alone, its packages named after their publisher (`rws/cim`), never needing the publisher's `.anfs`.
+**Decided:** (the person, 2026-12-30) the publisher is separate from the private repositories: an organisation's `.anfs` holds its own repositories (its spaces and theirs, its policies) and may be private (where a fleet's nodes are stored is badger's Q1, not decided here); a published package repository is public and stands alone, its packages named after their publisher (`rws/cim`), never needing the publisher's `.anfs`.
 
 ## What is true now
 
