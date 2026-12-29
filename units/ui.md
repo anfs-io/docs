@@ -66,7 +66,6 @@ reached on localhost and the tailnet only; never outside-facing. Its conventions
 - [anfs-eosq3](../items/anfs-eosq3-ui-kit-a-form-posted-without-javascript.md) bug, draft: ui-kit: a form posted without JavaScript gets a 403 (Origin null under no-referrer)
 - [anfs-f8109](../items/anfs-f8109-settings-never-checked-reads-up-to-date.md) bug, draft: Settings: never checked reads Up to date: say Not checked yet until the first check
 - [anfs-8a2g5](../items/anfs-8a2g5-seaside-step-b-anfs-model-associations.md) task, draft: Seaside Step B: anfs-model associations on the quire-record seam
-- [anfs-klmu0](../items/anfs-klmu0-the-ui-s-base-in-one-merge-dsmd-anfs.md) plan, draft: The ui's base in one merge: dsmd, anfs-model's models, the items list and an item's page
 - [anfs-2ugea](../items/anfs-2ugea-remove-containers-fleet-ui-the-fleet-s.md) task, draft: Remove containers/fleet-ui: the fleet's pages are the fleet plugin's in the one ui
 - [anfs-s6o0e](../items/anfs-s6o0e-epic-the-organisation-s-and-spaces-home.md) plan, draft: Epic: the organisation's and spaces' home pages, for people, through the design tools
 - [anfs-jwm19](../items/anfs-jwm19-wim-list-unblocked-sorts-an-item-with-no.md) bug, draft: wim list --unblocked sorts an item with no priority before P0 (the recommended item too)
@@ -107,6 +106,7 @@ reached on localhost and the tailnet only; never outside-facing. Its conventions
 - [anfs-54g1f](../items/anfs-54g1f-one-path-helper-in-the-ui-kit-path.md) task, done: One path helper in the ui-kit: path(record) from ActiveModel's route key, as Rails has
 - [anfs-zdd5z](../items/anfs-zdd5z-the-ui-s-rail-no-longer-auto-hides-it.md) bug, done: The ui's rail no longer auto-hides: it should show on hover and slide back
 - [anfs-0326r](../items/anfs-0326r-an-item-s-page-and-its-questions-scroll.md) bug, done: An item's page and its questions scroll together: each pane should scroll on its own
+- [anfs-klmu0](../items/anfs-klmu0-the-ui-s-base-in-one-merge-dsmd-anfs.md) plan, done: The ui's base in one merge: dsmd, anfs-model's models, the items list and an item's page
 - [anfs-a58qo](../items/anfs-a58qo-the-first-ui-page-after-a-store-commit-3.md) task, done: The first ui page after a store commit: 3.7 s, keel's budget 1 s
 - [anfs-q78qb](../items/anfs-q78qb-the-organisation-s-root-pages-ask-dsm.md) bug, done: The organisation's root pages ask dsm.store.show for a space with no store: 2.7-7.7 s each
 - [anfs-7gf9c](../items/anfs-7gf9c-cim-and-ctm-as-anfs-ui-plugins-the.md) plan, dropped: cim and ctm as anfs UI plugins: the single operator's console (infrastructure, one tenant)

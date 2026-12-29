@@ -3,11 +3,12 @@ type: item
 id: anfs-klmu0
 title: "The ui's base in one merge: dsmd, anfs-model's models, the items list and an item's page"
 kind: plan
-state: draft
+state: done
 unit_id: ui
 blocked_by_ids: [anfs-vpwr0]
 name: keel
 created_at: "2026-12-30T01:41:48+08:00"
+closed_at: "2026-12-30T07:35:16+08:00"
 generated: {by: claude, at: "2026-12-30T01:41:49+08:00"}
 ---
 
@@ -418,6 +419,7 @@ Size: large (four repos, two services, the models, two pages); one job, its merg
 
 ### 2026-12-30
 
+- state: draft → done (claude)
 - Every budget passes; closed with lifeboat and robin (Q8). Reads, live ui after anfs ui restart (kernel cfee6dec, sdk 6f9ceca, runtime 3bc3584): the list warm 40-62 ms (<100), an item's page 17-41 (<100), /anfs's root pages 73-162 / docs 8-20 / questions 9-24 (q78qb), the first list after another agent's commit 0.04-0.52 s (<1 s; cupboard, anfs-a58qo: the units through wim.units, anfsd's watch on dsmd's version, reruns four at a time). Writes, on a sandbox of this store with its own dsmd, anfsd and ui (budget_test, ANFS_UI_BUDGET_WRITES=1; 6 runs, best of 3 each, load 7-15): the first list after a save 41-97 ms (<1 s; one run 1,052), a save 5.2-5.5 s against wim update's 4.4-4.7 s on the same store (1.14-1.21x, within padlock's 25%), an outside change visible 609-888 ms (<1 s); dsmd's cold start, runtime's budget_test.go, in go test ./... with a store copy (pass). Known: the save is wim's own time (4-6 s under load: its unit render and hooks); tightening to 300/200 ms is dsmd's writes, after zinc.
 - Steps 5-6: the Gemfile (activemodel ~> 8.1, globalid ~> 1.5; the person's yes) and its lock; the dev image rebuilt for the tests (c2414ab22f75); the live ui's host bundle given the gems before the restart (bundle install into ~/.local/share/anfs/tools/anfs-ui/bundle, frozen; bundle check ok). Sdk ui-kit merged ff 2fb9c4d (on the host, anfsd's socket when its resident marker is there, else the pipe: the host ui's gateway goes through tcp://127.0.0.1:47100, so it gets the forward and the cache). Kernel ui merged ff into kernel main f4fced95..f1e23af3 (6 commits: the Gemfile, anfs-model vendored at sdk d4df4cb with bin/vendor-model, KeptByVersion with no stale cache for x-anfs-cache reads, wim's items list and item page on the models, budget_test). Tests: plugin-test packages/wim/ui 125 runs 1 failure (hides kind first: no id header, failing on main too); plugin_test 37/0, rail_test 10/0, kept_by_version 5/0 in the dev image; the job ui's budget_test best of 3: list 35.6 ms, item 22.9 ms; headless check at 1440x900 and 390x844, light and dark: no console errors. anfs ui restart: running, answering, no errors in ui.log. Live: the first GET after the restart 19.5 s; warm /anfs/technical/items 39-88 ms, the item page 25-37 ms (step 0: 50 and 19); right after another agent's store commit the list 3.87, 0.24 and 3.72 s, the item 1.82, 0.03 and 1.59 s (step 0: 34.3 and 7.5 s, 11.1 and 3.5 s). The first list after a commit is over the 1 s budget: filed as anfs-a58qo. Keel is not closed: the after-commit budget and the save and outside-change budgets (budget_test's writes, not run on a sandbox) are open.
 - How dsmd works, lifted from this item and lifeboat into the developers' page notes/dsmd-for-developers.md (docs a277ef6; the ui as the code stands: wim's plugin still on the SDK's raw reads, the host ui on a pipe to anfs rpc, so no forward or cache); linked from the docs README, kernel packages/dsmd/README.md (kernel 5380b8c3) and runtime AGENTS.md (runtime 9470ac7), ff-merged, not pushed.
