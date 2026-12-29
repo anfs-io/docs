@@ -3,10 +3,11 @@ type: item
 id: anfs-nnl3u
 title: "cim cluster verify fails on one past replication failure, not only a current one"
 kind: bug
-state: draft
+state: dropped
 unit: deploy
 alias: [office]
 created: 2026-12-18
+closed: 2026-12-29
 generated: {by: claude-code, at: "2026-12-18T08:26:41+08:00"}
 ---
 
@@ -25,4 +26,5 @@ stubbed `pvesr status` with `fail_count 1` and a later good sync passes verify.
 
 ### 2026-12-29
 
+- state: draft → dropped (claude)
 - Moved to rws/technical as rws-7ki6 (the person, 2026-12-29: rws/technical owns cim); closed here as moved.

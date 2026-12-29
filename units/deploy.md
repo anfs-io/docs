@@ -148,7 +148,6 @@ deployment's own `main.tf`, and `.env.schema` for targets and blueprints.
 - [anfs-ux9b](../items/anfs-ux9b-cim-remove-kinds-vyos-after-the-router.md) idea, draft: cim: remove kinds/vyos after the router kind's lab run
 - [anfs-vmjje](../items/anfs-vmjje-cim-a-guest-a-network-or-service-apply.md) idea, draft: cim: a guest a network or service apply makes is replicated only at the next cim cluster apply
 - [anfs-m8dwu](../items/anfs-m8dwu-a-site-host-s-reboot-brings-the-lab-back.md) task, draft: A site host's reboot brings the lab back: pmm machines, pcm stacks and OpenBao start in order
-- [anfs-nnl3u](../items/anfs-nnl3u-cim-cluster-verify-fails-on-one-past.md) bug, draft: cim cluster verify fails on one past replication failure, not only a current one
 - [anfs-10ax8](../items/anfs-10ax8-pim-pinned-blueprints-and-providers-the.md) plan, draft: pim: pinned blueprints and providers; the orchestrator and its Terragrunt tripwire
 - [anfs-2a522](../items/anfs-2a522-pim-each-organisation-s-tofu-runs.md) plan, draft: pim: each organisation's tofu runs isolated (a container or user per organisation)
 - [anfs-3eotf](../items/anfs-3eotf-pim-drift-checks-destroy-orphaned-state.md) plan, draft: pim: drift checks, destroy, orphaned state, import
@@ -195,4 +194,5 @@ deployment's own `main.tf`, and `.env.schema` for targets and blueprints.
 - [anfs-c7p4c](../items/anfs-c7p4c-cim-writes-ip-unprivileged-port-start-in.md) bug, dropped: cim writes ip_unprivileged_port_start in two sysctl files: one owner
 - [anfs-gdchr](../items/anfs-gdchr-cim-no-layer-gives-storage-local-the.md) task, dropped: cim: no layer gives storage local the snippets and import content the kinds need
 - [anfs-hor0l](../items/anfs-hor0l-authentik-as-a-cim-service-pcm-authentik.md) task, dropped: authentik as a cim service (pcm-authentik), so cim manages it and the site's DNS names it
+- [anfs-nnl3u](../items/anfs-nnl3u-cim-cluster-verify-fails-on-one-past.md) bug, dropped: cim cluster verify fails on one past replication failure, not only a current one
 <!-- /dsm:items -->
