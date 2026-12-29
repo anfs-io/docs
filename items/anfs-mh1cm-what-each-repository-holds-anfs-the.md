@@ -43,4 +43,5 @@ The test for anything new: what something is: a source; this one, here: a space'
 
 ### 2026-12-30
 
+- anfs's operations repository (anfs-io/infra) now holds pim's deployments/ (anfs-io: the zone; website) and targets/cloudflare (infra b40395b); cloudflare/tofu removed. pim reads targets from sources only, so the target in the operations repository is not found yet: arch (anfs-ilpsg).
 - Operations repositories (the person, 2026-12-30, badger anfs-gu7u9 Q1 a): roteoh's made, the space roteoh/operations with maxcole/roteoh-operations (private; not on GitHub yet: badger's log); anfs's is anfs/technical's `infra` (anfs-io/infra), standing in, nothing moved or renamed: today `cloudflare/` (the anfs.io zone in OpenTofu, the get.anfs.io Worker), no pim deployment (none on this Mac), the website's deploy not yet in it (anfs-mu2l); fleet finds it by `ANFS_FLEET_REPOSITORY=anfs/technical/infra`. rws's waits on rws/technical.
