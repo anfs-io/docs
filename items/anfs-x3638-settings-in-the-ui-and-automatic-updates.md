@@ -221,7 +221,9 @@ Then the fleet: anfs-ewjz8.
 Numbered afresh, frontier first; the Decided entries below name the earlier lists' questions by
 their text.
 
-**Needs the person:**
+**Decided:** (the person, 2026-12-29) Q1 yes; Q2 yes, with the quiet window the user's to set (`anfs updates set window=HH:MM` and its length, a Settings row; 03:00 for two hours only the default); Q3 yes; Q4 yes; Q5 yes; Q6 yes. Q7 open (asked again in plain words).
+
+**Needs the person:** Q7.
 
 1. The command's shape, by the grammar (anfs-gptfs, proposed; `check` is only a verdict on what is
    about to happen, anfs-g2buy, decided): `anfs upgrade -n` is what is ready, from the last check
