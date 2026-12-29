@@ -21,3 +21,9 @@ cim's own command and records: `cim network leg add <router> <name> <subnet> [--
 plan` for the router kind's legs (anfs-p6yf's router, or vyos). Any caller may use it: ctm at a
 tenant's network create/remove, a person by hand. Tests in cim's bats. Replaces anfs-8om8's
 recommendation 10 (cim reading `ctm tenant list`).
+
+## Log
+
+### 2026-12-29
+
+- Moved to rws/technical as rws-4t7s (the person, 2026-12-29: rws/technical owns cim); closed here as moved.
