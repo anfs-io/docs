@@ -3,10 +3,11 @@ type: item
 id: anfs-rzsxm
 title: "The kinds register written empty when ppm answers [] mid-merge: every dsm and wim command fails"
 kind: bug
-state: draft
+state: done
 unit: platform
 alias: [possum]
 created: 2026-12-29
+closed: 2026-12-29
 generated: {by: claude, at: "2026-12-29T13:11:06+08:00"}
 ---
 
@@ -31,4 +32,5 @@ fake ppm answering `[]` with a manifest that declares kinds leaves the old cache
 
 ### 2026-12-29
 
+- state: draft → done (claude)
 - Fixed (kernel eb099a5a, ff to main): _anfs_kinds_build, with no kind in ppm's answer ([] or nothing), reads the installed manifests (ppm_installed_manifests); one declaring meta.kinds makes it return 1 and keep the old cache. Tests: kinds-cache.bats 11/11 (3 new, the 2 kept-cache ones failed before the fix); a build from this machine's tracker into a scratch cache: 87 kinds.
