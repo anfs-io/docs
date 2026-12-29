@@ -63,6 +63,10 @@ over 25% on a live read stops that merge for the person.
 
 ## Log
 
+### 2026-12-30
+
+- Seen 2026-12-30: wim gave a done item's alias to a new one, twice: arrow (anfs-cqhf5, done) and anfs-c1lgf; hawk (anfs-2zt2u, done) and anfs-k3rmw. A name then means two items in the chat and the store.
+
 ### 2026-12-28
 
 - padlock (anfs-60e8g) applied: after hearth only (Q8; was after pendant, dropped by Q3); two words, then three, once the list is spent (Q2); the engine's `unless:` alias rule goes (Q8); quire.yml's word list is egret's, after this; the standard paragraph (Q12, Q16, Q17).
