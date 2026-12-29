@@ -407,6 +407,10 @@ Q16 before step 3, Q17 before step 6, Q18 before Merge A's timings are judged.
 
 ## Log
 
+### 2026-12-29
+
+- Phase 1's Plan written in full before code (padlock Q12), job dill-1, in this item's Plan block (### Phase 1; no attachment type fits a plan): (1) dsm's --keys git commits carry their time; (2) wim graph show --all, ready_next, in_scope, the recommended item and its reason, the row loop without a subshell per row; (3) wim stats show (Q15), counted by created:/closed: (Q16); (4) rsm's items added and closed from it (padlock Q14); Merge A; (5) the SDK regenerated, Merge B; (6) the plain /items/graph and /items/stats pages, the SDK vendored, Merge C. Undo, smoke, timings and hearth's overlap written. Baseline on main 520008cf: bench 1k/5k graph show 1005/4367 ms, show 525/604, list 265/368; live graph show 1323, show 1090, list 421, list --unblocked 666, rsm activity show 14d 113756; ui /items warm 49. Q15-Q18 asked, needs: person.
+
 ### 2026-12-28
 
 - state: draft → ready (claude-code): padlock (anfs-60e8g) Q18: every question answered, needs off, its steps placed in dill's phases
