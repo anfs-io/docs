@@ -30,6 +30,7 @@ See `docs/adr/001-ppm-as-configurable-engine.md` for the full architectural deci
 - [anfs-gu7u9](../items/anfs-gu7u9-fleets-a-fleet-repo-per-owner-the.md) plan, draft: Fleets: a .fleet repo per owner, the machines an organisation owns and what anfs runs on each
 - [anfs-k61py](../items/anfs-k61py-three-formulas-core-libraries-ppm-stm.md) plan, draft: Three formulas: core (libraries, ppm, stm), anfs and fleet, each with an extensions repo
 - [anfs-2vms6](../items/anfs-2vms6-each-tool-s-readme-says-whether-it-owns.md) task, draft: Each tool's README says whether it owns, wraps or plugs what is under it
+- [anfs-sxirx](../items/anfs-sxirx-end-users-repositories-and-releases.md) idea, draft: End users' repositories and releases: keeping their sources and stores up when a format changes
 - [anfs-wr5y](../items/anfs-wr5y-extract-installer.md) plan, done: Extract Installer and Stow Backend
 - [anfs-xddf](../items/anfs-xddf-psm-package.md) plan, done: PSM Package and Shell Function
 - [anfs-zd9m](../items/anfs-zd9m-env-var-bootstrap.md) plan, done: Environment Variable Bootstrap
