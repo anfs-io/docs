@@ -34,3 +34,41 @@ date	host	commit	label	benchmark	size	ms
 2026-12-29T21:55	mac-arm64	4c9eaba3	before	ui items calls after-change	1074	24
 2026-12-29T21:56	mac-arm64	4c9eaba3	before	ui item after-change	1074	6396
 2026-12-29T21:56	mac-arm64	4c9eaba3	before	ui item calls after-change	1074	15
+2026-12-29T22:00	mac-arm64	4c9eaba3	before	wim show	1000	576
+2026-12-29T22:00	mac-arm64	4c9eaba3	before	wim list	1000	285
+2026-12-29T22:00	mac-arm64	4c9eaba3	before	wim list.page	1000	269
+2026-12-29T22:00	mac-arm64	4c9eaba3	before	wim validate	1000	858
+2026-12-29T22:00	mac-arm64	4c9eaba3	before	wim show	5000	633
+2026-12-29T22:00	mac-arm64	4c9eaba3	before	wim list	5000	403
+2026-12-29T22:00	mac-arm64	4c9eaba3	before	wim list.page	5000	307
+2026-12-29T22:00	mac-arm64	4c9eaba3	before	wim validate	5000	2966
+2026-12-29T22:05	mac-arm64	76502aa8	views	wim show	1000	558
+2026-12-29T22:05	mac-arm64	76502aa8	views	wim list	1000	257
+2026-12-29T22:05	mac-arm64	76502aa8	views	wim list.page	1000	231
+2026-12-29T22:05	mac-arm64	76502aa8	views	wim validate	1000	870
+2026-12-29T22:05	mac-arm64	76502aa8	views	wim show	5000	583
+2026-12-29T22:05	mac-arm64	76502aa8	views	wim list	5000	374
+2026-12-29T22:05	mac-arm64	76502aa8	views	wim list.page	5000	283
+2026-12-29T22:05	mac-arm64	76502aa8	views	wim validate	5000	2969
+2026-12-29T22:20	mac-arm64	4c9eaba3	before	wim list after-change	1000	5610
+2026-12-29T22:20	mac-arm64	4c9eaba3	before	wim show after-change	1000	5803
+2026-12-29T22:20	mac-arm64	4c9eaba3	before	wim graph after-change	1000	6168
+2026-12-29T22:20	mac-arm64	76502aa8	views	wim list after-change	1000	415
+2026-12-29T22:20	mac-arm64	76502aa8	views	wim show after-change	1000	941
+2026-12-29T22:20	mac-arm64	76502aa8	views	wim graph after-change	1000	959
+2026-12-29T20:45	mac-arm64	4c9eaba3	before	live wim list --json	1074	557
+2026-12-29T20:45	mac-arm64	4c9eaba3	before	live wim list --up --json	1074	785
+2026-12-29T20:45	mac-arm64	4c9eaba3	before	live wim show	1074	1221
+2026-12-29T20:45	mac-arm64	4c9eaba3	before	live wim graph show <id>	1074	1013
+2026-12-29T20:45	mac-arm64	4c9eaba3	before	live wim graph show	1074	1377
+2026-12-29T20:45	mac-arm64	4c9eaba3	before	live wim count	1074	870
+2026-12-29T22:35	mac-arm64	76502aa8	views	live wim list --json	1074	427
+2026-12-29T22:35	mac-arm64	76502aa8	views	live wim list --up --json	1074	424
+2026-12-29T22:35	mac-arm64	76502aa8	views	live wim show	1074	1205
+2026-12-29T22:35	mac-arm64	76502aa8	views	live wim graph show <id>	1074	546
+2026-12-29T22:35	mac-arm64	76502aa8	views	live wim graph show	1074	887
+2026-12-29T22:35	mac-arm64	76502aa8	views	live wim count	1074	884
+2026-12-29T22:31	mac-arm64	76502aa8	views	ui items warm	1074	52
+2026-12-29T22:31	mac-arm64	76502aa8	views	ui item warm	1074	18
+2026-12-29T22:31	mac-arm64	76502aa8	views	ui items calls warm	1074	10
+2026-12-29T22:31	mac-arm64	76502aa8	views	ui item calls warm	1074	10
