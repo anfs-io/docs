@@ -6,6 +6,7 @@ kind: plan
 state: draft
 unit_id: agents
 blocked_by_ids: [anfs-t1eky]
+tags: [security]
 name: monkey
 refs: [anfs-wro23, anfs-5biq8]
 created_at: "2026-12-24T15:09:35+08:00"
