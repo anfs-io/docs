@@ -20,3 +20,9 @@ the target always bumps.
 **Fix:** fail only when the job's last run failed (its `last_sync` older than `last_try`, or
 `state` not ok), or when failures repeat; report a single past failure as a warning. A test: a
 stubbed `pvesr status` with `fail_count 1` and a later good sync passes verify.
+
+## Log
+
+### 2026-12-29
+
+- Moved to rws/technical as rws-7ki6 (the person, 2026-12-29: rws/technical owns cim); closed here as moved.
