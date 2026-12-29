@@ -425,4 +425,5 @@ is a `git revert` of its merge on kernel main.
 
 ### 2026-12-29
 
+- Step 0, the baseline (perf.tsv, before; kernel 79f480f7, best of 3): wim show 548/648 ms (1k/5k), list 281/401, list.page 264/312, validate 853/2543; dsm show 365/400, list 377/1276, list.page 347/1183, search 427/2597, validate 1799/10054. The ui on anfs/technical (1,074 items): /items 8.6-16.1 s the first GET after another agent's commit, 49 ms warm; an item's page 2.7-10.0 s, 17 ms; calls 24 and 15 after a change, 10 and 9 warm. dsm's bench/run fails at search.common (items_fts, gone in schema 18): bench/scale run without it.
 - Spec written (sections 1-13), Q1-Q11 asked (needs: person), the spike slice's Plan. Measured here (best of 3, reads only): a call ~300 ms = start 85, freshness 11 gits ~100, SQLite's JSON 9, bash ~110; wim list 503 (a nested dsm index 303), wim show 966, graph 858; /items 7 calls, an item page 8; derive.jq sketch 29 ms, equal to wim list on 1,071 items; rows 1.4 MB Go / 1.9 MB Ruby (7.3 / 13.5 with bodies). Filed chalet (anfs-ose59), the stale caches.
