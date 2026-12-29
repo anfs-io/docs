@@ -5,6 +5,7 @@ title: "The updater in every install: the system stack, linger, a place migrate 
 kind: plan
 state: ready
 unit: cli
+needs: person
 alias: [linden]
 created: 2026-12-29
 generated: {by: claude, at: "2026-12-29T11:08:29+08:00"}
@@ -64,3 +65,18 @@ loginctl or sudo there, the user manager starting the units at boot, and a real 
 ### 2026-12-29
 
 - Built on the branch updater-prod (kernel dfe6599d, not merged: it changes the live installs): steps 1-4 as planned. Tests: updater.bats 8, migrate.bats 12, path.bats 12, install-brew.bats 10, upgrade.bats, updates.bats, linger.bats; system.bats 'anfs setup: the last step is stm install system' fails on main too. Smoke in a temp HOME with fakes: stm install anfs/system -n lists anfs/linger and anfs/updater; ppm install anfs/updater (Linux) writes anfs-updater.service and .path naming ~/.local/lib/anfs/updater/anfs-updater, the services' PATH, removes the spike's copy. ownership, layering, calls, anfs tool validate: ok.
+
+**Needs the person:** two things the plan cannot settle.
+
+1. The doors: the system stack is the agents door's only (`distro/share/anfs/setup.d/agents.yml`);
+   the fleet door (`anfs/fleet`) and core alone (`--core`) install no stack, so they get no updater.
+   "Installed with every anfs" means anfs setup's base (step 3, today anfs/ppm and anfs/core) adds
+   anfs/updater and anfs/linger (and lizard's anfs/updates). Rec: yes, the base; the agents door
+   unchanged for BP1 either way.
+2. BP1 from install.sh: the piped install.sh taps GitHub's anfs-io/tap and installs
+   `anfs-agents`, which is only on the tap's unmerged branch `mku3m` (GitHub's main has
+   `anfs.rb`); and Homebrew's anfs-core is the release's tarball (0.51.0): its library (upgrade.sh,
+   migrate.sh, the paths register) and the source anfs/kernel at v0.51.0 have none of this work. So
+   the Pi gets the updater only from a release cut after this branch lands (0.52.0: the tap's
+   formulas moved by the release). Rec: land this branch and the tap's mku3m, cut 0.52.0, then
+   install BP1.
