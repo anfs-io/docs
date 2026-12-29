@@ -136,6 +136,7 @@ deployment's own `main.tf`, and `.env.schema` for targets and blueprints.
 - [anfs-w1k16](../items/anfs-w1k16-pim-a-resolver-for-anfs-s-1password.md) task, ready: pim: a resolver for anfs's 1Password references, so a plan gets past validated
 - [anfs-zbxir](../items/anfs-zbxir-dns-zone-zone-settings-https-hsts-tls.md) plan, ready: dns-zone: zone settings (HTTPS, HSTS, TLS) and DNSSEC with its DS record
 - [anfs-8ryaj](../items/anfs-8ryaj-a-redirect-blueprint-www-anfs-io-to-the.md) plan, ready: A redirect blueprint: www.anfs.io to the apex
+- [anfs-sui8l](../items/anfs-sui8l-the-website-s-content-shipped-on-merge.md) plan, ready: The website's content shipped on merge, and static-site's assets from another space
 - [anfs-6t7b](../items/anfs-6t7b-a-ctm-plugin-for-the-anfs-ui-a-tenant.md) idea, draft: A ctm plugin for the anfs ui: a tenant operator's pages
 - [anfs-7f58](../items/anfs-7f58-kubernetes-on-rws-s-proxmox-cluster-wrap.md) idea, draft: Kubernetes on RWS's Proxmox cluster: wrap it (as anfs does) or use Helm and kubectl as they are
 - [anfs-mnbg](../items/anfs-mnbg-catalog-vocabulary-e-the-resources-kind.md) plan, draft: Catalog vocabulary (e): the blueprints/ kind and its tool (design only)
