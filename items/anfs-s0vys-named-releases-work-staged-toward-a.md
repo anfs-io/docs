@@ -7,6 +7,7 @@ state: draft
 unit_id: workflow
 blocked_by_ids: [anfs-lje1i]
 needs: person
+tags: [opening-night]
 name: zephyr
 created_at: "2026-12-29T15:56:05+08:00"
 generated: {by: claude, at: "2026-12-29T15:56:06+08:00"}
