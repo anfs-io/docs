@@ -6,7 +6,7 @@ kind: plan
 state: draft
 unit_id: platform
 blocked_by_ids: [anfs-gu7u9]
-tags: [security, fleet]
+tags: [security, fleet, opening-night]
 name: bellows
 created_at: "2026-12-30T03:42:49+08:00"
 generated: {by: claude, at: "2026-12-30T03:42:49+08:00"}
