@@ -1,0 +1,49 @@
+---
+type: item
+id: anfs-boxs0
+title: "pim: the anfs/tailnet blueprint (Tailscale's policy, DNS, device tags)"
+kind: task
+state: draft
+unit_id: deploy
+tags: [fleet, security]
+name: jar
+created_at: "2026-12-30T04:31:04+08:00"
+generated: {by: claude, at: "2026-12-30T04:31:04+08:00"}
+---
+
+# pim: the anfs/tailnet blueprint (Tailscale's policy, DNS, device tags)
+
+## Goal
+
+pim's `anfs/tailnet` blueprint in anfs/extensions: a tailnet's policy, its DNS and its devices' tags as one OpenTofu deployment, so a fleet's tailnet is planned and applied by pim like any other infrastructure (the person, 2026-12-30: fleet's infrastructure work through pim, started now).
+
+## Why
+
+The fleet design (badger, anfs-gu7u9; oboe, anfs-mh1cm): the fleet's facts (nodes, services, fleet devices, the tailnet's values) are instances, in an operations space's repository. fleet renders a tailnet deployment's values from them; pim plans and applies it; the person applies. Today the tailnet's policy is edited by hand in Tailscale's admin console: nothing records it, nothing derives it. This blueprint is the seam: what pim takes (the contract), whatever writes the values (fleet, later; a person's deployment now).
+
+## The contract (blueprints/tailnet/blueprint.yml)
+
+Tailscale's official provider, `tailscale/tailscale` (OpenTofu registry), implementation folder `tailscale/`.
+
+Inputs:
+
+- `policy` (required): the tailnet policy file, HuJSON or JSON text (`tailscale_acl`'s `acl`). fleet renders it; a person may write it.
+- `magic_dns` (optional, default true): MagicDNS on or off (`tailscale_dns_preferences`).
+- `nameservers` (optional, default none): the global nameservers, IPv4 or IPv6 (`tailscale_dns_nameservers`).
+- `device_tags` (optional, default none): a map of device id (a node id, `n...`) to its tags (`tailscale_device_tags`, one per device).
+
+Outputs: `magic_dns`, `nameservers`, `device_tags` (as applied).
+
+The implementation's extras: `overwrite_existing_policy` (default false: a tailnet whose policy is not the default needs an import or this, once), `reset_policy_on_destroy` (default false: destroying the deployment leaves the policy as it is).
+
+The target's shape: `provider: tailscale`, `config: {tailnet: <the tailnet's id>}`, `credentials:` a reference only (`TAILSCALE_OAUTH_CLIENT_ID` and `TAILSCALE_OAUTH_CLIENT_SECRET`, an OAuth client with the policy file, DNS and devices scopes; or `TAILSCALE_API_KEY`), never a value.
+
+Left out on purpose:
+
+- Auth keys (`tailscale_tailnet_key`): the key is a secret in the state; its own later step, with encrypted state (sushi, anfs-f1fr3).
+- Device authorization (`tailscale_device_authorization`): a join's step, fleet's.
+- Tailnet settings (`tailscale_tailnet_settings`): a tailnet-wide change no fleet fact derives yet.
+
+## Tests
+
+`pim validate anfs/tailnet` (static, no network); a `tofu test` suite with a mock provider in the implementation's `tests/` (porthole, anfs-sq1fu), run once the provider is in pim's plugin cache (fetching it is the person's step); pim.bats's own (the target's shape, the blueprint listed and validated). Never against a real tailnet; no credential read.
