@@ -40,6 +40,6 @@ there is none, since `podman run --rm` is the tool for a stock image (the person
 - [anfs-0hny](../items/anfs-0hny-valkey-and-postgres-bind-print-a-host.md) bug, done: valkey and postgres bind print a host with underscores (valkey_valkey_1); JVM clients reject it
 - [anfs-cs1r](../items/anfs-cs1r-pcm-an-allowed-mount-a-dependency-makes.md) bug, done: pcm: an allowed mount a dependency makes fails validate before the dependency is installed
 - [anfs-0e16](../items/anfs-0e16-shared-postgres-a-role-per-database.md) task, done: Shared postgres: a role per database, PostgreSQL 18; shared-service version rule
-- [anfs-hsf3](../items/anfs-hsf3-pcm-upgrade-shared-services-majors.md) plan, done: pcm upgrade: shared services' majors, checked against dependents' ranges, with the data migration
 - [anfs-38x8q](../items/anfs-38x8q-pcm-a-dependency-is-not-on-its.md) task, done: pcm: a dependency is not on its dependents' network (found with telemetry)
+- [anfs-hsf3](../items/anfs-hsf3-pcm-upgrade-shared-services-majors.md) plan, dropped: pcm upgrade: shared services' majors, checked against dependents' ranges, with the data migration
 <!-- /dsm:items -->

@@ -3,10 +3,10 @@ type: item
 id: anfs-hsf3
 title: "pcm upgrade: shared services' majors, checked against dependents' ranges, with the data migration"
 kind: plan
-state: done
+state: dropped
 unit_id: pcm
 created_at: "2026-12-17T16:54:34+08:00"
-closed_at: "2026-12-24T17:42:23+08:00"
+closed_at: "2026-12-29T15:40:53+08:00"
 repo_names: [kernel, extensions]
 generated: {by: claude-code, at: "2026-12-17T16:51:58+08:00"}
 needs: 
@@ -118,6 +118,7 @@ entry. Nothing has touched `~/.local/share/pcm/volumes/postgres` yet.
 
 ### 2026-12-29
 
+- state: done → dropped (claude)
 - Dropped before 0.52.0 (the person, 2026-12-29: old history, not worth carrying): done in passing by another item's commits (see the log)
 
 ### 2026-12-24
