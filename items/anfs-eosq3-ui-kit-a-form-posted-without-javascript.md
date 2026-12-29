@@ -5,6 +5,7 @@ title: "ui-kit: a form posted without JavaScript gets a 403 (Origin null under n
 kind: bug
 state: draft
 unit_id: ui
+tags: [security]
 name: lockbox
 created_at: "2026-12-29T13:10:40+08:00"
 generated: {by: claude, at: "2026-12-29T13:10:31+08:00"}
