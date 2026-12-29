@@ -18,11 +18,56 @@ A space's name carries no meaning to a tool (the person, 2026-12-30: "a space is
 
 ## Spec
 
-1. **The declaration**: a repository entry in a `space.yml` (in the organisation's `.anfs`, said once for every machine) has an optional `holds:` list: `holds: [fleet, deployments]`. A list, since one repository often holds several (anfs's `infra`: Cloudflare's deployments, the fleet, the tailnet's). The key's word goes through the glossary (not "type": dsm's types, wim's item types, the catalog's kinds).
-2. **Packages declare what they keep**, in `package.yml` (fleet: `fleet`, in `fleet/`; pim: `deployments`; hrm: `people`), and its default holder, if any.
-3. **wsm** validates a `holds:` value against the installed packages' declarations; enforces one holder per thing per organisation; answers `wsm repo holder <thing> [--org O]` and `wsm repo list --holds <thing>`.
-4. **No holder**: the package's default (people: `.anfs`, Q3), or none: the tool refuses and says to declare one (fleet). No name is guessed.
-5. **Reverses**: kernel 2d32fb55's `<org>/operations` default and `ANFS_FLEET_REPOSITORY`; oboe (anfs-mh1cm) Q2's "rooster's setting names it"; badger (anfs-gu7u9) Q2's home through wsm now means through wsm's holder. roteoh/operations stays, a name only. Nothing is joined: no data moves.
+1. **The flag**: a repository entry in a `space.yml` may say `instances: true` (wsm's schema): the
+   repository holds instances, and only a flagged one is looked in. A code repository's own
+   `people/` or `deployments/` is never read as the organisation's. The organisation
+   (`organization.yml`) and its spaces (`spaces/`) are `.anfs`'s alone: `wsm validate` refuses
+   either in any other repository of a space.
+2. **Presence is the declaration**: a flagged repository holds a kind of instances when the kind's
+   directory is at its top, laid out as in `.anfs` (`fleet/`, `deployments/`, `people/<handle>/`).
+   Creating the directory is the declaration; nothing lists it.
+3. **Packages declare their directory**, in `package.yml`: `meta.instances: [{directory: <dir>,
+   holder: <default>}]`, `holder` optional (`.anfs`: the organisation's default source). fleet
+   `fleet`, pim `deployments`, hrm `people` with holder `.anfs`. wsm reads the installed packages'
+   declarations (`anfs_declared instances`) and names no package.
+4. **What each flagged repository holds**: `wsm repo list --instances`, the flagged repositories
+   alone, each with the declared directories found in its clone (derived by looking).
+5. **One helper, every tool**: `wsm repo find <dir> [--space S] [--write]` (JSON for tools, a read in
+   the toolkit API). A write: the nearest flagged repository up the space tree from S (the active
+   space when none) that has the directory, else the organisation's only one that has it, else
+   the package's default holder, else none (the tool asks for `--repository`, which names its
+   place once). A read: every flagged repository of S's organisation installed here that has the
+   directory (`--space` narrows to S's subtree), and the default holder when it has it.
+6. **Several holders** (Q4 c): at most one flagged repository with a directory per space, else
+   `wsm validate` warns (and a write there is refused as ambiguous); spaces may each have one, for
+   departments or regions. A read takes the union; the same record in two is the tool's error.
+   Who sees what is git's access to each repository.
+7. **fleet** finds its home through the helper: `fleet join` writes to `wsm repo find fleet
+   --write`, else `--repository` (a flagged repository of the organisation) names the first; its
+   reads take the union (a node in two is an error). `<org>/operations` and
+   `ANFS_FLEET_REPOSITORY` are gone, no alias.
+8. **Flagged now**: roteoh's `roteoh/operations/roteoh-operations` (roteoh's `.anfs`) and anfs's
+   `anfs/technical/infra` (anfs's `.anfs`). roteoh/operations stays, a name only; no data moves.
+9. **Reverses**: kernel 2d32fb55's `<org>/operations` default and `ANFS_FLEET_REPOSITORY`; oboe
+   (anfs-mh1cm) Q3's "rooster's setting names it"; Q1's `holds:` list (Q3). Badger (anfs-gu7u9)
+   Q2's home through wsm is through the helper now; parade (anfs-mrzy0) Q4's secrets map is a
+   directory of a flagged repository when sardine builds it.
+
+## Plan
+
+1. wsm (kernel): `instances` in the schema; `wsm repo list --instances`; `wsm repo find` (a verb
+   `find` of wsm's own in core's verbs); validate's refusal and warning; tests in
+   `packages/wsm/tests/instances.bats`; the README and help.
+2. The declarations: `meta.instances` in fleet's and hrm's package.yml (kernel), pim's
+   (extensions).
+3. fleet (kernel): the helper for its home, the setting and the default removed, tests on a fake
+   wsm, README.
+4. The flags: `instances: true` in roteoh's `.anfs` (spaces/operations/space.yml) and anfs's
+   (spaces/technical/space.yml), a commit each, not pushed.
+5. The words: `instances` (consumers') and `instance directory` (developers').
+
+Undo: `git revert` of the merges in kernel and extensions and of the two flag commits (nothing
+pushed); no data moves, nothing on the machine changes (no fleet is joined).
 
 ## Questions
 
