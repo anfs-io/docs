@@ -30,3 +30,9 @@ Every seaside Decided line of 2026-12-29, as the quire-orm spike (sdk branch qui
 6. Missing today: a `wim unit show` the models can call for `item.unit` (found by seaside step 2's agent): add it, or say which read serves it.
 
 Minitest against `Transport::Fake`.
+
+## Log
+
+### 2026-12-30
+
+- Closed with keel (anfs-klmu0, its Q8): anfs-model's models (sdk 6f9ceca, vendored into the ui at kernel d6446001) carry the ui's items list and item page within keel's budgets (keel's log, 2026-12-30); the generated Unit model now reads its rows through wim.units.
