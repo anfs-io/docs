@@ -5,7 +5,7 @@ title: "Review sudo for organization users on their own machines (passwordless, 
 kind: idea
 state: draft
 unit_id: config
-tags: [fleet]
+tags: [fleet, security]
 name: stool
 created_at: "2026-12-16T17:26:13+08:00"
 generated: {by: claude-code, at: "2026-12-16T17:26:12+08:00"}
