@@ -153,10 +153,10 @@ never opens a file, a socket of dsmd's or the SQLite index (the document layers;
 
 - this item: `[anfs-vpwr0]`.
 - robin: `[anfs-ts6zw, anfs-wh6md]` to `[]`, done when this lands (its commits carry its trailer).
-- cloud: `[anfs-j46zc, anfs-ts6zw, anfs-8a2g5]` to `[anfs-j46zc, <this item>]`.
-- dill: gains `<this item>`.
+- cloud: `[anfs-j46zc, anfs-ts6zw, anfs-8a2g5]` to `[anfs-j46zc, anfs-klmu0]`.
+- dill: gains `anfs-klmu0`.
 - lifeboat: none; done when this lands.
-- The follow-up for dsmd's writes, filed then: `[anfs-o3ny7, <this item>]`.
+- The follow-up for dsmd's writes, filed then: `[anfs-o3ny7, anfs-klmu0]`.
 
 ## Questions
 
@@ -207,8 +207,8 @@ never opens a file, a socket of dsmd's or the SQLite index (the document layers;
 
 ## Plan
 
-Job `<this item's name>`: worktrees by `agm job path <job> runtime|kernel|sdk`; the timings and
-copies in its scratch (`agm job path <job> scratch -p`); a clone of this store and of
+Job `keel`: worktrees by `agm job path keel runtime|kernel|sdk`; the timings and
+copies in its scratch (`agm job path keel scratch -p`); a clone of this store and of
 rws/technical's, their `origin` removed (the spike's sandbox, `bin/sandbox build`), never a real
 store; the page budgets on the job's own ui on its own port, its own anfsd and dsmd in the job's
 sandbox (padlock Q5, dill's Proven), never the live bus.
