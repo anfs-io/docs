@@ -19,3 +19,9 @@ PXE, unattended install, enroll, cluster) waits until the production cluster tra
 is done. The plan, the order and the reasoning are anfs-3uoq; this is one of its steps. Prior
 art: `~/spaces/core/docs/units/metal.md` (netboot artifacts, `boot: network`, backplane
 serving, rehearsal).
+
+## Log
+
+### 2026-12-29
+
+- Moved to rws/technical as rws-1d0u (merged) (the person, 2026-12-29: rws/technical takes over the PXE, zero-to-hero and lab work); closed here as moved.
