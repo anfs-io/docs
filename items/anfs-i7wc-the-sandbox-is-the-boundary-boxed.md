@@ -7,6 +7,7 @@ state: draft
 unit_id: agents
 needs: 
 repo_names: [runtime, kernel, anfs, extensions]
+tags: [security, opening-night]
 name: tuna
 created_at: "2026-12-17T17:02:34+08:00"
 generated: {by: claude-code/2.1.347, at: "2026-12-17T16:58:31+08:00"}
