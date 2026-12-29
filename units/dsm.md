@@ -59,6 +59,7 @@ Its open items came here from the units they were filed under before dsm had its
 - [anfs-y2mkd](../items/anfs-y2mkd-wim-list-at-a-revision-before-a-store-s.md) bug, draft: wim list --at a revision before a store's FORMAT 3 commit reads its old names through names3.tsv
 - [anfs-6fkkq](../items/anfs-6fkkq-format-3-three-items-fail-the-schema.md) bug, draft: FORMAT 3: three items fail the schema that wim validate passes (needs a list, no created_at)
 - [anfs-bwt9s](../items/anfs-bwt9s-store-integrity-how-anfs-finds-out-a.md) idea, draft: Store integrity: how anfs finds out a document store is losing integrity, in the wild
+- [anfs-2zt2u](../items/anfs-2zt2u-after-becomes-blocked-by-blocks.md) task, draft: after becomes blocked by / blocks everywhere: data, schema, commands, ui, sdk
 - [anfs-939eo](../items/anfs-939eo-chorus-index-awk-over-every-path-hits.md) bug, done: dsm index: awk over every path hits ARG_MAX past ~8k files (links, tasks, needs lost)
 - [anfs-2nyqr](../items/anfs-2nyqr-dsm-show-3-4-s-notice-list-1-9-s.md) plan, done: dsm show (3.4 s), notice list (1.9 s), questions (0.6 s): read from the index and the store cache
 - [anfs-9v6kv](../items/anfs-9v6kv-dsm-at-scale-show-answers-from-the-index.md) task, done: dsm at scale: show answers from the index, lint reads it; the curve at 1k, 5k and 20k items
