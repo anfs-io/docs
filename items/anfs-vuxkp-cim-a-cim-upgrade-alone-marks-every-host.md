@@ -3,10 +3,11 @@ type: item
 id: anfs-vuxkp
 title: "cim: a cim upgrade alone marks every host changed, blocking the cluster layer"
 kind: bug
-state: ready
+state: dropped
 unit: deploy
 alias: [toast]
 created: 2026-12-18
+closed: 2026-12-29
 generated: {by: claude-code, at: "2026-12-18T00:31:40+08:00"}
 ---
 
@@ -23,6 +24,7 @@ change it), or let `cim host plan` with no changes re-record the hosts itself.
 
 ### 2026-12-29
 
+- state: ready → dropped (claude)
 - Moved to rws/technical as rws-ky18 (the person, 2026-12-29: rws/technical owns cim); closed here as moved.
 
 ### 2026-12-18

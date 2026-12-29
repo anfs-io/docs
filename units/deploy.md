@@ -130,7 +130,6 @@ deployment's own `main.tf`, and `.env.schema` for targets and blueprints.
 - [anfs-ty6n](../items/anfs-ty6n-ctm-slice-4-vms-behind-the-quota-vm-new.md) plan, ready: ctm slice 4: VMs behind the quota (vm new/list/show/rm, plan/apply, power)
 - [anfs-xd44](../items/anfs-xd44-cim-on-node2-s-lab-the-lab-as-a-cim-site.md) plan, ready: cim on node2's lab: the lab as a cim site, the cluster layer adopting rws-lab
 - [anfs-xwuo](../items/anfs-xwuo-ctm-slice-3-a-tenant-on-the-cluster-pool.md) plan, ready: ctm slice 3: a tenant on the cluster (pool, user, token, ACLs, VNet, VMID block)
-- [anfs-vuxkp](../items/anfs-vuxkp-cim-a-cim-upgrade-alone-marks-every-host.md) bug, ready: cim: a cim upgrade alone marks every host changed, blocking the cluster layer
 - [anfs-xxi1y](../items/anfs-xxi1y-cim-host-apply-counts-a-restart-handler.md) bug, ready: cim host apply counts a restart handler and a retrying journal-upload as changes
 - [anfs-3q9b4](../items/anfs-3q9b4-other-hosts-a-clean-install-on-the-new.md) plan, ready: Other hosts: a clean install on the new layout, then anfs organization migrate goes
 - [anfs-w6lbp](../items/anfs-w6lbp-pim-s-first-build-the-tool-the.md) plan, ready: pim's first build: the tool, the blueprints and targets kinds, dns-zone, dns-record, static-site
@@ -195,4 +194,5 @@ deployment's own `main.tf`, and `.env.schema` for targets and blueprints.
 - [anfs-gdchr](../items/anfs-gdchr-cim-no-layer-gives-storage-local-the.md) task, dropped: cim: no layer gives storage local the snippets and import content the kinds need
 - [anfs-hor0l](../items/anfs-hor0l-authentik-as-a-cim-service-pcm-authentik.md) task, dropped: authentik as a cim service (pcm-authentik), so cim manages it and the site's DNS names it
 - [anfs-nnl3u](../items/anfs-nnl3u-cim-cluster-verify-fails-on-one-past.md) bug, dropped: cim cluster verify fails on one past replication failure, not only a current one
+- [anfs-vuxkp](../items/anfs-vuxkp-cim-a-cim-upgrade-alone-marks-every-host.md) bug, dropped: cim: a cim upgrade alone marks every host changed, blocking the cluster layer
 <!-- /dsm:items -->
