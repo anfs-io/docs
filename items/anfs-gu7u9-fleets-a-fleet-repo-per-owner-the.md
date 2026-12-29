@@ -399,6 +399,7 @@ repository made for Q1 is deleted only by the person (tier 3). Nothing else on a
 
 ### 2026-12-30
 
+- Step 1, the check on main (kernel 4eaca47b, a temp HOME): bats packages/fleet/tests 21 of 21 ok; anfs tool validate packages/fleet exit 1, one fail: grammar, no CLI_NOUN (its first kind's noun: node), the rest ok or skip. The baseline for step 3.
 - Rewritten under oboe (the coordinator, 2026-12-30): the fleet in an operations space's repository (the person's layout: fleet.yml, nodes, services, fleet devices; serve.yml, the tailnet through pim and public DNS derived); Spec, related items, the first piece of work (fleet changed to a space's repository, the operations spaces for roteoh and rws, the four joins), the later parts and the Plan rewritten; a fresh batch Q1-Q9 (old Q2-Q6 restated as Q3-Q6, Q9). Title from "an organisation's fleet nodes in its sources". The text before is 887ac65.
 - Q1 (the person, 2026-12-30, oboe anfs-mh1cm): the fleet goes in an operations space's repository, reversing Q1 a (nodes in the owner's .anfs).
 - Q1 reopened (the person, 2026-12-30): the repository scope rule (oboe, anfs-mh1cm): .anfs the organisation, sources definitions, a space's repository instances; nodes, services, fleet devices and the tailnet's values are instances, so the fleet goes in an operations space's repository. Q1 and the device layout are asked again under it.
