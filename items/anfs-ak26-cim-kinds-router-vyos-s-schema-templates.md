@@ -3,11 +3,12 @@ type: item
 id: anfs-ak26
 title: "cim kinds/router: vyos's schema, templates, firewall, tests; a lab run on rws-lab"
 kind: task
-state: ready
+state: dropped
 unit: deploy
 after: [anfs-fv7k, anfs-xd44, anfs-vkl9]
 alias: [wagon]
 created: 2026-12-17
+closed: 2026-12-29
 generated: {by: claude-code, at: "2026-12-17T20:45:21+08:00"}
 ---
 
@@ -21,6 +22,7 @@ recommendations, 2026-12-17: the design and research are there. Router legs come
 
 ### 2026-12-29
 
+- state: ready → dropped (claude)
 - Moved to rws/technical as rws-p8ci (the person, 2026-12-29: rws/technical owns cim); closed here as moved.
 
 ### 2026-12-18
