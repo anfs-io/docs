@@ -152,7 +152,6 @@ deployment's own `main.tf`, and `.env.schema` for targets and blueprints.
 - [anfs-hhfll](../items/anfs-hhfll-pim-approvals-bound-to-the-plan-s-hash.md) plan, draft: pim: approvals bound to the plan's hash, with expiry; destroy and replace always the person's
 - [anfs-sq1fu](../items/anfs-sq1fu-pim-contract-tests-for-blueprints-tofu.md) plan, draft: pim: contract tests for blueprints (tofu test, mock providers, a suite per contract)
 - [anfs-edgwk](../items/anfs-edgwk-retire-the-relocation-rename-sh-source.md) idea, draft: Retire the relocation: rename.sh, source update's flat move, the keepers' __relocate
-- [anfs-boxs0](../items/anfs-boxs0-pim-the-anfs-tailnet-blueprint-tailscale.md) task, draft: pim: the anfs/tailnet blueprint (Tailscale's policy, DNS, device tags)
 - [anfs-p6yf](../items/anfs-p6yf-router-a-debian-13-router-kind-in-cim.md) plan, done: Router: a Debian 13 router kind in cim instead of VyOS (alternatives evaluated)
 - [anfs-ro9hp](../items/anfs-ro9hp-the-debian-router-as-a-network-entry.md) task, done: The Debian router as a network entry gets no node_exporter or journal-upload from cim
 - [anfs-sqx7g](../items/anfs-sqx7g-cim-pcm-telemetry-s-verify-does-not.md) idea, done: cim: pcm-telemetry's verify does not expect node_* from a router's members (lan_agents)
@@ -165,6 +164,7 @@ deployment's own `main.tf`, and `.env.schema` for targets and blueprints.
 - [anfs-4uh9n](../items/anfs-4uh9n-cim-anfs-tool-check-fails-on-main.md) bug, done: cim: anfs tool check fails on main (undocumented settings, help too long and wide)
 - [anfs-hjbae](../items/anfs-hjbae-cim-list-show-and-status-rewrite-run.md) bug, done: cim list, show and status rewrite run directories without the site lock, racing apply
 - [anfs-s8v6a](../items/anfs-s8v6a-cim-plan-writes-records-applies.md) bug, done: cim plan writes: records applies, discovers, and keeps its logs and run directories in the state
+- [anfs-boxs0](../items/anfs-boxs0-pim-the-anfs-tailnet-blueprint-tailscale.md) task, done: pim: the anfs/tailnet blueprint (Tailscale's policy, DNS, device tags)
 - [anfs-2hxg](../items/anfs-2hxg-deployments.md) plan, dropped: Deployments over OpenTofu
 - [anfs-cajq](../items/anfs-cajq-proxmox-publish.md) plan, dropped: The proxmox provider
 - [anfs-nrjj](../items/anfs-nrjj-targets.md) plan, dropped: Targets, the tool, the provider contract
