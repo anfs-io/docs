@@ -6,6 +6,7 @@ kind: plan
 state: draft
 unit_id: design
 needs: person
+tags: [kiv]
 name: scholar
 created_at: "2026-12-30T06:05:52+08:00"
 generated: {by: claude, at: "2026-12-30T06:05:53+08:00"}
