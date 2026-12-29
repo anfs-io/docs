@@ -60,7 +60,6 @@ Its open items came here from the units they were filed under before dsm had its
 - [anfs-bwt9s](../items/anfs-bwt9s-store-integrity-how-anfs-finds-out-a.md) idea, draft: Store integrity: how anfs finds out a document store is losing integrity, in the wild
 - [anfs-ntfog](../items/anfs-ntfog-state-graph-declared-in-quire-schema-x.md) task, draft: State graph declared in Quire schema (x-quire-states); the SDK builds AASM from it
 - [anfs-wh6md](../items/anfs-wh6md-seaside-step-a-wim-associations-from.md) task, draft: Seaside Step A: wim associations from Quire schema (lint, external_blocked_by, filters)
-- [anfs-sujq3](../items/anfs-sujq3-dsmd-the-store-engine-kept-resident.md) plan, draft: dsmd: the store engine kept resident, reads in milliseconds, with wim's rules, grants and events
 - [anfs-ose59](../items/anfs-ose59-dsm-s-and-wim-s-caches-keep-indexes-of.md) task, draft: dsm's and wim's caches keep indexes of sources gone: ~115 MB of stale SQLite, 250 MB of wim's
 - [anfs-lxe87](../items/anfs-lxe87-dsm-bench-run-fails-at-search-common-it.md) bug, draft: dsm bench/run fails at search.common: it names items_fts, schema 18 has records_fts
 - [anfs-z8pas](../items/anfs-z8pas-dsmd-s-memory-a-budget-as-a-failing-test.md) task, draft: dsmd's memory: a budget as a failing test, and modernc's footprint tuned under it
@@ -78,6 +77,7 @@ Its open items came here from the units they were filed under before dsm had its
 - [anfs-vpwr0](../items/anfs-vpwr0-the-quire-package-quire-s-specification.md) plan, done: The quire package: Quire's specification, JSON Schema and standard document types
 - [anfs-2zt2u](../items/anfs-2zt2u-after-becomes-blocked-by-blocks.md) task, done: after becomes blocked by / blocks everywhere: data, schema, commands, ui, sdk
 - [anfs-rg1oy](../items/anfs-rg1oy-one-store-flag-names-a-store-its-id.md) task, done: One --store flag names a store (its id, repository id or label); --repo goes
+- [anfs-sujq3](../items/anfs-sujq3-dsmd-the-store-engine-kept-resident.md) plan, done: dsmd: the store engine kept resident, reads in milliseconds, with wim's rules, grants and events
 - [anfs-550zy](../items/anfs-550zy-dsmd-reloads-a-store-every-0-6-s-on-file.md) bug, done: dsmd reloads a store every ~0.6 s on file events its own refresh causes (.anfs/commits-map.tsv)
 - [anfs-941c](../items/anfs-941c-chorus-export-import-tool-adapters-for.md) idea, dropped: dsm export|import <tool>: adapters for beads, spec-kit, Backlog.md, Linear
 - [anfs-9lut](../items/anfs-9lut-export-items-to-beads-and-linear-format.md) idea, dropped: Export items to beads and Linear (FORMAT.md 6's mapping)
