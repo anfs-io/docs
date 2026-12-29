@@ -156,7 +156,6 @@ deployment's own `main.tf`, and `.env.schema` for targets and blueprints.
 - [anfs-gw0g](../items/anfs-gw0g-cim-telemetry-kind-fixes-node-exporter.md) plan, done: cim telemetry: kind fixes, node_exporter and journal-upload, PVE webhook, TrueNAS
 - [anfs-ro9hp](../items/anfs-ro9hp-the-debian-router-as-a-network-entry.md) task, done: The Debian router as a network entry gets no node_exporter or journal-upload from cim
 - [anfs-sqx7g](../items/anfs-sqx7g-cim-pcm-telemetry-s-verify-does-not.md) idea, done: cim: pcm-telemetry's verify does not expect node_* from a router's members (lan_agents)
-- [anfs-gibtt](../items/anfs-gibtt-cim-resolvers-pve1-and-pve3-s-dns.md) bug, done: cim resolvers: pve1 and pve3's DNS drifted after a restart; node_exporter not running
 - [anfs-3n6zd](../items/anfs-3n6zd-snapshots-to-the-nas-from-the-site-host.md) task, done: Snapshots to the NAS from the site host: a truenas share for it, the hosts layer's NFS mount
 - [anfs-2bqah](../items/anfs-2bqah-cim-s-local-storage-plan-line-is-in-hash.md) bug, done: cim's local-storage plan line is in hash-seed order (Ansible's difference): its test flakes
 - [anfs-ng4d3](../items/anfs-ng4d3-pcm-dnsmasq-the-site-s-dns-from-stack-s.md) plan, done: pcm-dnsmasq: the site's DNS from stack's dnsmasq container, names from the inventory
@@ -187,6 +186,7 @@ deployment's own `main.tf`, and `.env.schema` for targets and blueprints.
 - [anfs-vmjje](../items/anfs-vmjje-cim-a-guest-a-network-or-service-apply.md) idea, dropped: cim: a guest a network or service apply makes is replicated only at the next cim cluster apply
 - [anfs-gdchr](../items/anfs-gdchr-cim-no-layer-gives-storage-local-the.md) task, dropped: cim: no layer gives storage local the snippets and import content the kinds need
 - [anfs-vuxkp](../items/anfs-vuxkp-cim-a-cim-upgrade-alone-marks-every-host.md) bug, dropped: cim: a cim upgrade alone marks every host changed, blocking the cluster layer
+- [anfs-gibtt](../items/anfs-gibtt-cim-resolvers-pve1-and-pve3-s-dns.md) bug, dropped: cim resolvers: pve1 and pve3's DNS drifted after a restart; node_exporter not running
 - [anfs-fmeta](../items/anfs-fmeta-cim-pcm-service-kinds-a-new-definition.md) bug, dropped: cim pcm service kinds: a new resource version (compose, files) plans no change, never recreated
 - [anfs-g30mt](../items/anfs-g30mt-cim-network-apply-say-the-telemetry.md) task, dropped: cim network apply: say the telemetry needs re-applying when the LAN's node_exporter agents change
 - [anfs-xxi1y](../items/anfs-xxi1y-cim-host-apply-counts-a-restart-handler.md) bug, dropped: cim host apply counts a restart handler and a retrying journal-upload as changes
