@@ -5,6 +5,7 @@ title: "Epic: anfs and anfs-ui from the tap, ppm restructured, a stable SDK, the
 kind: plan
 state: draft
 unit_id: setup
+tags: [opening-night]
 name: atom
 created_at: "2026-12-21T13:14:57+08:00"
 generated: {by: claude-code, at: "2026-12-21T13:14:55+08:00"}
