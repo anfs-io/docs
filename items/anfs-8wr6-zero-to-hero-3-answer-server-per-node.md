@@ -3,12 +3,13 @@ type: item
 id: anfs-8wr6
 title: "Zero to hero 3: answer server, per-node installer answers by MAC"
 kind: task
-state: draft
+state: dropped
 unit: machine-images
 after: [anfs-1o1r]
 tags: [deferred, zero-to-hero]
 alias: [goulash]
 created: 2026-12-17
+closed: 2026-12-29
 generated: {by: claude-code, at: "2026-12-17T19:54:55+08:00"}
 ---
 
@@ -24,4 +25,5 @@ serving, rehearsal).
 
 ### 2026-12-29
 
+- state: draft → dropped (claude)
 - Moved to rws/technical as rws-g3tc (the person, 2026-12-29: RWS manages the PXE work on its own board); closed here as moved.
