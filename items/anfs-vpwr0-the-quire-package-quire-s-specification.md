@@ -7,7 +7,6 @@ state: ready
 unit_id: dsm
 blocked_by_ids: [anfs-0zvi6, anfs-3bcqh, anfs-5q0ek, anfs-gzh5w, anfs-stvz8, anfs-59uxm, anfs-lafvf]
 needs: person
-tags: [kiv]
 name: hearth
 created_at: "2026-12-28T18:19:36+08:00"
 generated: {by: claude-code, at: "2026-12-28T18:19:27+08:00"}
@@ -18,7 +17,7 @@ generated: {by: claude-code, at: "2026-12-28T18:19:27+08:00"}
 A follow-up of [pasture (anfs-s38n0)](anfs-s38n0-quire-and-what-it-means-for-dsm-and-wim.md), the
 first of the Quire chain after pigeon, pug and weasel.
 
-**The Quire chain** (padlock, anfs-60e8g, Q8, Q11, Q13), set in its items' `after:`: pigeon, pug
+**The Quire chain** (padlock, anfs-60e8g, Q8, Q11, Q13), set in its items' `blocked_by_ids`: pigeon, pug
 and weasel (anfs-0zvi6, anfs-5q0ek, anfs-3bcqh); hearth (anfs-vpwr0); resin (anfs-tzel4); walnut
 (anfs-wzp7s) and turnip (anfs-s8q3a); egret (anfs-ucbxp, bluebell folded in); zinc (anfs-o3ny7);
 optic (anfs-akuyt); sagebrush's three: bangle (anfs-1vgw0), island (anfs-l2a6f), sagebrush
@@ -45,18 +44,35 @@ Q20), apart from the tool that serves it and the store engine that keeps it.
 - **Its scope** (Q2): every family's document types, items first; the other families' (reports,
   releases, decisions and the rest) come with their tools, one round at a time.
 - **Rules are data** (Q4 a): quire holds data and its specification, no library; the computed
-  rules (a cycle in `after:`, blocked, depth, progress) stay in wim, the code that reads quire for
-  items; a quire library only when a second Quire tool needs it.
+  rules (a cycle in `blocked_by_ids`, blocked, depth, progress) stay in wim, the code that reads
+  quire for items; a quire library only when a second Quire tool needs it.
+- **The associations** (seaside, anfs-2ie2u, Q1, Q4, Q13 and its Decided lines of 2026-12-29):
+  every field that holds a reference is declared once, in Quire's schema, with the keyword
+  `x-quire-association` on an ordinary JSON Schema field (the `x-` an extension a validator
+  ignores; the `quire` namespace as `x-quire-kind` and `x-quire-store` have it). Its keys are
+  Rails' words: `class_name` (the target's kind), `inverse_of` (the inverse's name), `name` (the
+  association's, only when it is not the field without `_id`/`_ids`) and `external` (its values
+  point into other stores, as `{store_id, record_id}`, `#/$defs/external_ref`). The macro is never
+  declared: it comes from the field's shape (an id: `belongs_to`; an array of ids: has many by
+  ids; their inverses has_many and has many by who lists me). Quire 1 declares `unit_id`,
+  `blocked_by_ids` (`name: blocked_by`, `inverse_of: blocks`), `external_blocked_by` (the
+  external field, seaside Q13; quill's split of the data is seaside's Step A) and `refs` (Q4);
+  `epic_id` comes with crag (anfs-e1zqi). The models read an external value as a GlobalID
+  (`gid://<store_id>/<Kind>/<record_id>`); the store engine never learns a target's kind.
 - **One read command** (padlock Q7): quire ships one command that gives its schema and standard
   types as JSON (a command is not a library, so Q4 a holds; its name by the REST grammar,
-  anfs-gptfs). wim and the sdk's generator read quire through it, never its files: a package loads
-  no library but its own and core's (kernel AGENTS.md), and `tests/calls.sh` fails on another
-  package's library directory. The ui reads Quire only through wim's commands (pasture Q10, Q14),
-  never the schema itself.
-- **Where today's meaning moves from** (pasture section 1): wim's `WM_KINDS` and `WM_STATES`
-  (`wim.sh`), the kinds' declarations in wim's `package.yml`, and the sdk's schema
-  (`sdk/schema/anfs.openrpc.json`'s `wim.item.show`) read quire's, through its command, instead of
-  holding their own.
+  anfs-gptfs). wim reads quire through it, never its files: a package loads no library but its own
+  and core's (kernel AGENTS.md), and `tests/calls.sh` fails on another package's library
+  directory. The SDK has no generated models now: they are built from Quire's schema at load
+  (seaside Q2), and how they reach the schema is Q1. The ui reads Quire only through wim's
+  commands and anfs-model's models (pasture Q10, Q14), never the schema itself.
+- **Where today's meaning moves from** (pasture section 1): wim's `WM_KINDS`, `WM_STATES` and
+  `WM_ITEM_FIELDS` (`wim.sh:28-32`), and the sdk's schema (`sdk/schema/anfs.openrpc.json`'s
+  `wim.item.show`), read quire's, through its command, instead of holding their own. wim's
+  `package.yml` keeps only the store engine's storage declarations (`files`, `place`, `id`, the
+  `fields` it indexes; the alias rule until walnut): data the engine reads, which no command can
+  fill (Q3). Its `links:` is a reference's declaration, so it leaves for the schema's
+  `x-quire-association` (seaside Q1); when is Q3.
 
 **Plan, undo and timings** (padlock, anfs-60e8g, Q12, Q16, Q17). Before any code, its agent
 writes this item's Plan (the steps, the bats files by name, done-when) and logs it. Its undo: a
@@ -74,28 +90,37 @@ over 25% on a live read stops that merge for the person.
 ## Plan
 
 Written 2026-12-29 before any code (padlock Q12), against kernel main 40061af3, sdk e35bfb4 and the
-document store at 3c21598; paths are kernel's unless named. Job `hearth` (`agm job path hearth
-kernel|sdk`); its scratch `agm job path hearth scratch -p`, where `timings/` keeps the scripts, the
-pinned clone and the numbers.
+document store at 3c21598. Checked again 2026-12-29 against kernel main f24d0920 (FORMAT 3.1, the
+renames acorn and hawk landed), sdk beeb48e (0.52.0) and seaside's (anfs-2ie2u) decisions: the
+paths and lines below are today's; the baseline's numbers are the old main's. Paths are kernel's
+unless named. Job `hearth` (`agm job path hearth kernel|sdk`); its scratch `agm job path hearth
+scratch -p`, where `timings/` keeps the scripts, the pinned clone and the numbers.
 
 **What Quire 1 holds.** Items only (padlock Q6 a): an item's stored front matter as a JSON Schema
-(FORMAT 2.1's common fields, 2.3's table and 2.11's `refs`: the 23 names of today's
-`WM_ITEM_FIELDS`, each with its type, whether it is required and its shape: a title of at most 100
-characters, a priority 0-4, dates), and the standard document type: its item kinds, its workflow
+(FORMAT 3.1's 2.3 table, with 2.1's common fields and 2.11's `refs`: the 19 names of today's
+`WM_ITEM_FIELDS`, `type id name title kind state unit_id blocked_by_ids needs created_at closed_at
+repo_names objective generated verified tags status priority refs`, and `external_blocked_by`, 20;
+each with its type, whether it is required and its shape: a title of at most 100 characters, a
+priority 0-4, datetimes), its reference fields' `x-quire-association` (the Spec's associations),
+and the standard document type: its item kinds, its workflow
 states each with its category, the four categories, the tag namespaces (2.8) and the defaults
 (kind idea, state draft). The values a document store may override later (kinds, states, tags:
 egret, anfs-ucbxp) are the standard type's lists, not `enum`s in the schema, so a store's own
 workflow needs no second schema. **Left out:** units and their catalogs (2.2, 2.7), the questions,
 references' resolving and attachments (dsm's until a later round), the moves between states and
-binding the tools to categories (egret), the id's grammar (the store engine's: Quire says only
-unique, stable, never reused), what is derived (blocked, depth, progress: wim's, named in the
-specification as not stored), aliases never reused (walnut, anfs-wzp7s). The dozen places wim
-names `done` and `dropped` in code (`wim.sh:155`, `:393`, `graph.sh:74`, `:192`, `items.sh:96`,
-`:753`, `:796`, `write.sh:363`, `:370`, `:654`, `:674`, `lint.sh:132`, `:185`) are egret's: it binds
-them to the categories hearth ships.
+binding the tools to categories (egret; the state graph as `x-quire-states` is leapfrog's,
+anfs-ntfog, after cloud), the id's grammar (the store engine's: Quire says only unique, stable,
+never reused), what is derived (blocked, depth, progress: wim's, named in the specification as
+not stored), aliases never reused (walnut, anfs-wzp7s), and what the associations need of the
+tools: `[lint: ref]` over every declared field, the external field split from `blocked_by_ids`,
+the list filters for each reference and inverse (seaside's Step A), the models built from the
+schema (seaside's Step B). The places wim names `done` and `dropped` in code (`wim.sh:155`,
+`:393`, `graph.sh:74`, `:192`, `:218`, `items.sh:96`, `:755`, `:798`, `write.sh:347`, `:362`,
+`:369`, `:547-549`, `:630`, `:648`, `lint.sh:185`, `:252`) are egret's: it binds them to the
+categories hearth ships.
 
 1. **The package** (the first merge). `packages/quire/package.yml`: wim's version
-   (0.52.0-dev.1), `depends: [core]` (a tool runs on core's cli.sh; pasture Q3's "no dependencies"
+   (0.52.0 on today's main), `depends: [core]` (a tool runs on core's cli.sh; pasture Q3's "no dependencies"
    read as none on dsm or wim), `links: [.local/share/anfs/tools/quire/]`, meta `layer: agents`,
    `rpc: true`, `kinds: [{name: types, class: state, noun: type}]` (the grammar's noun: no files,
    no store). `packages/quire/README.md` (what it is, its one command, who reads it). The stack:
@@ -105,14 +130,22 @@ them to the categories hearth ships.
 2. **The specification**, `packages/quire/QUIRE.md` (Quire 1, items): river's definition field by
    field (pasture section 1), the one change the id's grammar; what is derived and what is the
    store engine's (path, sections, url, files, links_to) named as not Quire's; the files of step 3
-   as its one source. `packages/dsm/FORMAT.md`: 2.3's `kind` and `state` rows give "Quire's
-   (QUIRE.md)" for their values, and a line under 2.3, 2.4 and 2.5 says the meaning is Quire's and
-   the section its encoding (trowel Q4); the lint marks stay. No glossary change (Quire, workflow
-   and category are there).
+   as its one source; `x-quire-association` as Quire's keyword (its four keys, the macro from the
+   field's shape, what `external` holds), the values Quire's and their resolving the tools'.
+   `packages/dsm/FORMAT.md` (3.1): 2.3's `kind` and `state` rows give "Quire's (QUIRE.md)" for
+   their values, a row for `external_blocked_by` (seaside Q13: declared now, its entries split
+   from `blocked_by_ids` in Step A; 11's 3.1 note says so), and a line under 2.3, 2.4 and 2.5 says
+   the meaning is Quire's and the section its encoding (trowel Q4); the lint marks stay. No
+   glossary change (Quire, workflow, category and blocked by are there).
 3. **The data**, beside the command as wsm keeps its `space.schema.yml`:
    `home/.local/share/anfs/tools/quire/item.schema.yml` (JSON Schema 2020-12 in YAML: `$id`,
-   `title`, `required: [type, id, title, kind, state]`, the properties in FORMAT 2.3's order, each
-   with its description, `additionalProperties: true`: an unknown key stays wim's warning) and
+   `title`, `required: [type, id, title, kind, state]`, the properties in FORMAT 3.1's 2.3 order,
+   each with its description, `additionalProperties: true`: an unknown key stays wim's warning;
+   `$defs` `id` and `external_ref` (`{store_id, record_id}`, FORMAT 2.11's canonical map); the
+   associations: `unit_id` `{class_name: unit, inverse_of: items}`, `blocked_by_ids` `{class_name:
+   item, name: blocked_by, inverse_of: blocks}` (seaside's Decided example, verbatim),
+   `external_blocked_by` an array of `external_ref` with `{class_name: item, external: true}`,
+   `refs` as Q4 settles; `epic_id` added by crag) and
    `item.yml` (the standard type: `kinds: [plan, bug, idea, task]`, `default_kind: idea`, `states:`
    draft open, ready open, done done, dropped dropped, `default_state: draft`, `categories: [open,
    active, done, dropped]`, `tags:` area/<x>, ref/<x>, deferred with what each means and is on, the
@@ -120,7 +153,11 @@ them to the categories hearth ships.
    `packages/quire/tests/data.bats`: the schema loads in core's `anfs_schema_check`; every state's
    category is one of the four; the defaults are among the kinds and states; every property has a
    description; FORMAT 2.3's table (2.11's `refs` added as a row) names exactly the schema's
-   fields (the encoding cannot drift from its source).
+   fields (the encoding cannot drift from its source); every `x-quire-association` has only
+   Quire's keys (the four, and Q4's), an `inverse_of` names no field of its own, `external` is on a field of
+   `external_ref`s only; every field in wim's `links:` (package.yml) is declared with a
+   non-external `x-quire-association` (Q3: the store engine indexes no field the schema does not
+   call a reference; optic makes the two equal, Step A takes `links:` out).
 4. **The read command**, `packages/quire/home/.local/bin/quire` on core's cli.sh, its only command
    (padlock Q7): `quire type show <type>` (`quire show item`, the first kind's noun implied), RPC
    `quire.type.show`, grant read; `<type>` is `item` (another: exit 1, "no document type x: one of
@@ -132,18 +169,20 @@ them to the categories hearth ships.
    "open"}, {"name": "ready", "category": "open"}, {"name": "done", "category": "done"}, {"name":
    "dropped", "category": "dropped"}], "default_state": "draft", "categories": ["open", "active",
    "done", "dropped"], "tags": [{"tag": "area/<x>", "on": "...", "means": "..."}, ...], "fields":
-   ["type", "id", "title", ...], "schema": {...}}`.
+   ["type", "id", "title", ...], "schema": {...}}`, the schema whole, its `x-quire-association`
+   keys and `$defs` kept.
    It reads its files beside itself (`${0%/bin/quire}/share/anfs/tools/quire`, as wsm finds its
    schema; never another package's), one yq; the job line (lib/anfs/job.sh) so `ANFS_JOB` runs a
    job's copy. New `packages/quire/tests/type.bats` (with `helper.bash` and `setup_suite.bash`, the
    link isolation.bats checks): the JSON's keys and values; the text form; the unknown type;
-   `quire __schema` has `quire.type.show`, read, its result declared; its time from a temp HOME
-   recorded (it is on wim's path once a process).
+   `quire __schema` has `quire.type.show`, read, its result declared; the schema's associations
+   in `--json`; its time from a temp HOME recorded (it is on wim's path once a process). quire
+   names no store, so it takes no `--store` (spring, anfs-rg1oy).
 5. **wim through it** (the second merge). `wim.sh`: `WM_KINDS`, `WM_STATES` and `WM_ITEM_FIELDS`
    go; `_wim_quire` reads `quire type show item --json` once a process (one jq) into those three,
    `WM_KIND_DEFAULT`, `WM_STATE_DEFAULT` and `WM_CATEGORY[<state>]` (egret's, unused yet); called
-   by `_wim_lint` (lint.sh:258), create (`write.sh:633-640`) and update's state check
-   (`write.sh:290`), never by list, show or graph, so no read gets slower; quire missing or failing:
+   by `_wim_lint` (lint.sh:258; its enum checks `_wim_lint_item`, `lint.sh:58-62`), create
+   (`write.sh:615-616`) and update's state check (`write.sh:289`), never by list, show or graph, so no read gets slower; quire missing or failing:
    exit 69, "wim: quire is not installed: ppm install anfs/quire". `package.yml`: `depends: [core,
    dsm, quire]`, its comment. The tests' setup only: `packages/wim/tests/helper.bash` links quire's
    bin and data into the temp HOME, as it links dsm; `packages/rsm/tests/helper.bash` too (it links
@@ -151,23 +190,32 @@ them to the categories hearth ships.
    and a state `doing`: `wim create --kind chore` and `wim validate` over `state: doing` pass (wim
    reads the command, not files); no quire: create and validate 69 with the message, list and show
    still run; `rg` finds no copy of the lists in wim's code (its help text aside). Unchanged in
-   what they assert, all twelve of wim's: `write.bats` (270, 288: "a state is one of: draft
-   ready done dropped"), `hooks.bats` (33: the kind's enum), `records.bats`, `aliases.bats`,
+   what they assert, all twelve of wim's: `write.bats` (271, 289: "a state is one of: draft
+   ready done dropped"), `hooks.bats` (33: the kind's enum), `records.bats`, `names.bats` (was
+   `aliases.bats`),
    `commands.bats`, `features.bats`, `graph.bats`, `cache.bats`, `counts.bats`, `docs.bats`,
    `index.bats`, `scale.bats`; and `bats packages/rsm/tests`, `tests/calls.sh` (wim's call to
-   quire declared). wim's help keeps naming today's kinds and states (`bin/wim` 76-77, 201, 227):
+   quire declared). wim's help keeps naming today's kinds and states (`bin/wim` 76-77, 199, 227):
    static text, egret's when a store's own come.
-6. **wim.item.show's schema from Quire** (the second merge, then the sdk; the route is Q1, Rec
-   c). Core: `cli_cmd --detail-schema <key>=<function>` (cli.sh, methods.sh `_am_detail_schema`):
+6. **The schema to the SDK through wim** (the second merge, then the sdk; the route is Q1, Rec
+   d). Core: `cli_cmd --detail-schema <key>=<function>` (cli.sh, methods.sh `_am_detail_schema`):
    a `{}` key's JSON Schema given by the tool's function, called only for `__schema`, never on a
    run; a failing function leaves the open object and a warning, `__schema` still one object. wim's
    `item show` declares `--detail-schema fields=_wim_item_schema` (`_wim_quire`'s `.schema`). New
    `packages/core/tests/detail-schema.bats` (the schema under the key; not called by a run; the
    failing case); `registry.bats` unchanged (its known fails 41-43); `quire.bats` gains `wim
-   __schema`'s `wim.item.show` result with `fields` Quire's schema. Then, after the install, in the
-   sdk: `bin/export-schema && bin/generate` (`fields` becomes a typed `Result.one`), its code
-   unchanged (sdk AGENTS.md: nothing there names a stack tool); `ruby/test/drift_test.rb`,
-   `result_test.rb`, `model/test/generated_test.rb` and RuboCop on the generated files.
+   __schema`'s `wim.item.show` result with `fields` Quire's schema (its `$defs` rebased under the
+   key, so a `$ref` resolves inside `rpc.discover`'s document). And the models' read (Q1 d): a wim
+   read, grant read, that gives the item type of a store (`quire type show item --json`'s object
+   passed through; the store's `quire.yml` applied once egret lands), `--store` its store (spring),
+   its name by the REST grammar (anfs-gptfs; not quire's noun `type`: one tool keeps each kind);
+   `quire.bats` gains it (a stub quire's type comes back as it is). Then, after the install, in the
+   sdk: `bin/export-schema && bin/generate` (`fields` becomes a typed `Result.one`; the new read a
+   generated method), its code unchanged (sdk AGENTS.md: nothing there names a stack tool);
+   `ruby/test/drift_test.rb`, `result_test.rb`, `model/test/generated_test.rb` and RuboCop on the
+   generated files. The models built from that read at load (`x-quire-association` into
+   associations, GlobalID, `StoreNotReachable`, `strict_loading`) are seaside's Step B, not
+   hearth's.
 
 **The landing** (Q2). Each merge rebased on main just before, `git merge --ff-only`, its exit
 checked. The first merge is steps 1-4: nothing calls quire yet, so nothing live changes. Then
@@ -188,10 +236,15 @@ items saved, then `wim create`, `wim update state=ready`, `wim log create`, `wim
 validate` (no fail, main's warns), the twenty diffed (none changed), the new item's keys in
 `WM_KEY_ORDER`.
 
-**The timings** (padlock Q17), main's below, the branch's the same way: (a) the bench sets from the
-worktree, `packages/wim/bench/run -r 3`, `packages/dsm/bench/run -r 3`; (b) the pinned set,
-`timings/pinned.sh <worktree> timings/docs-3c21598` against main's `timings/pinned.sh <kernel
-source clone> timings/docs-3c21598`: the reads, the three writes and the pre-commit check on the
+**The timings** (padlock Q17), main's first, the branch's the same way. The baseline below is the
+old main's (40061af3, before FORMAT 3 and 3.1) and its pinned clone (3c21598) is format 2.6: every
+reader on today's main refuses a store below 3.1, so the agent pins a 3.1 commit of the document
+store (a62f48e, hawk's migration, or the commit then current) and takes main's set again before
+the branch's; the old numbers stay below for reading, not for the 25% test. (a) the bench sets
+from the worktree, `packages/wim/bench/run -r 3`, `packages/dsm/bench/run -r 3` (dsm's fails on
+main still, anfs-f6vqn: its reads through `bench/scale` as before); (b) the pinned set,
+`timings/pinned.sh <worktree> timings/docs-<pin>` against main's `timings/pinned.sh <kernel
+source clone> timings/docs-<pin>`: the reads, the three writes and the pre-commit check on the
 same pinned commit, isolated; (c) the live set, `timings/live.sh <docs store>`, reads only, under
 `ANFS_JOB=hearth` after the install, and the ui's two pages warm (cold needs a restart: a job's own
 ui on its own port, padlock Q5). Best of 3 throughout. A read in (b) or (c) more than 25% slower
@@ -201,12 +254,15 @@ message.
 **Done when:** `quire type show item --json` gives the shape above from its two files; wim's
 kinds, states and fields come only from it; wim's twelve bats files and rsm's pass but the known
 fails, the new `data.bats`, `type.bats`, `quire.bats` and `detail-schema.bats` pass; calls,
-layering, ownership, `ppm validate` and `anfs tool validate` clean; the sdk's `wim.item.show` has
-`fields` as Quire's item; the smoke clean; the timings recorded, none over 25%; this item done,
+layering, ownership, `ppm validate` and `anfs tool validate` clean; the schema declares
+`unit_id`, `blocked_by_ids`, `external_blocked_by` and `refs` with `x-quire-association`; the
+sdk's `wim.item.show` has `fields` as Quire's item and wim's type read is a generated method; the
+smoke clean; the timings recorded, none over 25%; this item done,
 walnut and turnip next (padlock Q8, Q13).
 
-**The baseline on main** (2026-12-29, kernel 40061af3; best of 3, in ms; the scripts, the pinned
-clone and the raw rows in the job's scratch `timings/`):
+**The baseline on the old main** (2026-12-29, kernel 40061af3, before FORMAT 3 and 3.1; taken
+again on today's main before the branch's, the timings above; best of 3, in ms; the scripts, the
+pinned clone and the raw rows in the job's scratch `timings/`):
 
 | Set | Read | 1k | 5k | 20k |
 |---|---|---|---|---|
@@ -250,32 +306,43 @@ is never run for a timing: its one read is. The ui's cold pages need a restart (
 padlock Q5), not taken. The writes are slow in the isolated copy (5-10 s: each commits and renders
 its unit's list over 1,259 items); the branch is measured the same way, so the comparison holds.
 
-**Needs the person:** Q1-Q3 below, before any code (a batch; `y all` takes every Rec).
+**Needs the person:** Q1-Q4 below, before any code (a batch; `y all` takes every Rec). Rewritten
+2026-12-29 against seaside (anfs-2ie2u) and today's main; the shelved Q1-Q3 they replace are in
+git (925b0fc).
 
-1. **How `wim.item.show`'s schema comes from Quire.** padlock Q7 says the sdk's generator reads
-   quire's command; but the sdk's schema is exported from `rpc.discover`, and the sdk's AGENTS.md
-   says nothing there names a stack tool. a) The sdk's `bin/export-schema` calls `quire.type.show`
-   by name and gives its schema to every `<tool>.<noun>.show` whose noun is a Quire type (sdk only;
-   the sdk names a stack tool, and its schema is no longer `rpc.discover`'s alone). b) Core's
-   toolkit API serves document types itself (a package's meta declares them, `rpc.discover`
-   carries them in `components.schemas`, a result names one): the widest change, in core. c)
-   wim, quire's client, gives it: core's `cli_cmd` gains `--detail-schema <key>=<function>`, called
-   only for `__schema`; wim's `item show` declares `fields` from `quire type show item --json`;
-   `rpc.discover` then says it for every client (the sdk, the ui-kit, anfsd), the sdk is only
-   regenerated, and core names no package. Rec: c. Reverses, if c: padlock Q7's wording ("the
-   sdk's generator reads it through that") becomes "through wim's method schema".
-2. **The landing in two merges, with the install between.** Once wim reads quire, a kernel main
-   without quire installed breaks every `wim create`, `update` and `validate` (the pre-commit check
-   too) at once: the tools are links. The first merge ships the package alone (nothing calls it),
-   then `ppm install anfs/quire` on this Mac (it links `~/.local/bin/quire` and its data; undone by
-   `ppm remove anfs/quire`), then the second merge switches wim. The second Mac gets it with its
-   next stack apply (another host: yours). Rec: yes, and the agent runs the install on this Mac
+1. **How the SDK gets Quire's schema.** Decides the route for the methods and the models: seaside
+   Q2 builds the models from the schema at load, so they need the schema itself, associations
+   included, not only `wim.item.show`'s fields.
+   a) the sdk's `bin/export-schema` calls `quire.type.show` and copies it into the OpenRPC: the
+   sdk names a tool, and the models get nothing at load.
+   b) core's `rpc.discover` serves document types from a package's meta: the widest change, in
+   core.
+   c) wim gives the methods' schema (`--detail-schema`, core naming no package), and the models
+   read `quire.type.show` once at load, cached (quire `rpc: true`): no package or grant rule
+   broken (quire is kernel's, its read a read), but anfs-model is a client going around wim to
+   Quire, against pasture Q10 and Q14 and kernel AGENTS.md's client layer ("a workflow's states
+   come from wim's commands"), and after egret it would read Quire's defaults, not a store's
+   `quire.yml`.
+   d) c's methods' schema, and the models read the item type through a wim read once per store at
+   load, cached (Quire's type passed through now, the store's `quire.yml` applied after egret).
+   Rec: d. Reverses: padlock Q7's "the sdk's generator reads quire's command" (there is no model
+   generator now, seaside Q2).
+2. **The landing: two merges, the install between.** Checked on main f24d0920: the tools are
+   links, so once wim reads quire every `wim create`, `update`, `validate` and the pre-commit
+   `wim item validate --staged` needs it installed. The package merges alone, then `ppm install
+   anfs/quire` on this Mac (undone by `ppm remove anfs/quire`), then wim's switch; the second Mac
+   at its next stack apply (another host: yours). Rec: yes, the agent runs the install on this Mac
    under your go on this question.
-3. **wim's `package.yml` kinds stay as they are.** The Spec says they read quire's; they are the
-   store engine's declarations (place, id, the fields it indexes, the alias rule), data a package
-   cannot fill from a command. The one piece of Quire's meaning in them, the alias rule's `unless:
-   {state: [done, dropped]}`, goes in walnut (padlock Q8), right after hearth. Rec: yes (the Spec's
-   bullet reads "wim's `WM_KINDS`, `WM_STATES` and `WM_ITEM_FIELDS`, and the sdk's schema").
+3. **When `links:` leaves wim's `package.yml`.** seaside Q1 decided it goes, for the schema's
+   `x-quire-association`; the storage declarations (files, place, id, fields, the alias rule until
+   walnut) stay. a) in hearth: but the store engine never reads Quire (pasture Q3), and its index
+   cannot ask wim for the fields before optic's route (padlock Q1 b). b) in seaside's Step A,
+   after optic, through that route; until then hearth's test holds every `links:` field declared
+   in the schema, and optic makes the two equal. Rec: b.
+4. **How `refs` is declared** (seaside did not settle it). `refs` points at any record (an item, a
+   unit, a document's path) in any store, so no one `class_name` names its target:
+   `x-quire-association: {external: true, polymorphic: true}`, Rails' word for a target whose kind
+   comes with the value (the GlobalID's Kind); its entries stay FORMAT 2.11's three forms. Rec: yes.
 
 ## Log
 
