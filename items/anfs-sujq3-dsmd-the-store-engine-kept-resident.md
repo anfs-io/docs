@@ -391,8 +391,11 @@ sandbox's copies only, never a real store.
 0. **The baseline**, before any change: the bench sets (best of 3, 1k and 5k), the live set on a
    pinned docs commit, the ui's `/anfs/technical/items` and an item's page by GET (warm, and
    after a store change), each page's calls; the first rows of the TSV (Q11).
-1. **JSON first** (kernel, its own task, Q10): `derive.jq` in wim, wim's load on it, the nested dsm
-   calls gone; wim's bats files and the bench; measured against step 0.
+1. **The SQL views first** (kernel, its own task, Q10, Q2 b): wim's rules as SQL views over dsm's
+   index (`views.sql` in wim, run by `dsm record list --sql`: read-only, SQLite's safe mode),
+   emitting wim's rows and JSON; wim's list, show, graph show and count on them, the nested dsm
+   calls and wim's whole-store rebuild gone from those reads; wim's bats files and dsm's index
+   tests, the bench; measured against step 0.
 2. **dsmd in the spike**: `dsmd/` (Go): the snapshots loaded from the sandbox's SQLite, the read
    methods, the two sockets, the watcher and reconcile, the writer. Go tests:
    `store_test.go` (load, filters, ids in bulk, pages), `watch_test.go` (an edit, a commit in a
@@ -400,7 +403,8 @@ sandbox's copies only, never a real store.
    mid-write sees the old snapshot), `write_test.go` (the bytes equal to `dsm record update`'s on
    twenty items; `--if` stale 75; two writers in order; a hand edit since the read refused),
    `wire_test.go` (the token line, the grants, the errors).
-3. **The stand-ins**: `bin/wim-derive`, `bin/wim-update`; `test/derive_conformance_test.rb`
+3. **The stand-ins**: `bin/wim-derive` (wim's `views.sql` over dsmd's index in memory: the same
+   SQL), `bin/wim-update`; `test/derive_conformance_test.rb`
    (equal to the sandbox's `wim list --json` on blocked, blocks, depth, unblocks_count and progress,
    every item of both copies).
 4. **The models' `dsmd` adapter**, with the versions' cache: `test/dsmd_adapter_test.rb` (the
