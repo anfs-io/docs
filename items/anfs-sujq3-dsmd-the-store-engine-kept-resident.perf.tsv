@@ -72,3 +72,7 @@ date	host	commit	label	benchmark	size	ms
 2026-12-29T22:31	mac-arm64	76502aa8	views	ui item warm	1074	18
 2026-12-29T22:31	mac-arm64	76502aa8	views	ui items calls warm	1074	10
 2026-12-29T22:31	mac-arm64	76502aa8	views	ui item calls warm	1074	10
+2026-12-29T22:55	mac-arm64	76502aa8	views	ui items after-change	1074	9073
+2026-12-29T22:55	mac-arm64	76502aa8	views	ui items calls after-change	1074	20
+2026-12-29T22:55	mac-arm64	76502aa8	views	ui item after-change	1074	5533
+2026-12-29T22:55	mac-arm64	76502aa8	views	ui item calls after-change	1074	12
