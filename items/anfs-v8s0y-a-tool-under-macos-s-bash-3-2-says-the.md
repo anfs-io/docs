@@ -5,6 +5,7 @@ title: "A tool under macOS's bash 3.2 says the anfs library is missing"
 kind: bug
 state: draft
 unit_id: cross-platform
+tags: [opening-night]
 name: tempo
 created_at: "2026-12-28T15:59:55+08:00"
 generated: {by: claude-code, at: "2026-12-28T15:59:46+08:00"}
