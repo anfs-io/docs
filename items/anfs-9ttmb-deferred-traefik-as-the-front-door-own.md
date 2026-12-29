@@ -5,6 +5,7 @@ title: "Deferred: Traefik as the front door (own domain, wildcard TLS, authentik
 kind: idea
 state: draft
 unit_id: ui
+tags: [security]
 name: autumn
 created_at: "2026-12-19T12:46:16+08:00"
 generated: {by: claude-code, at: "2026-12-19T12:42:48+08:00"}
