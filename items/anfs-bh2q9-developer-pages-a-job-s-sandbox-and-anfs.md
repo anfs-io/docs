@@ -1,0 +1,29 @@
+---
+type: item
+id: anfs-bh2q9
+title: "Developer pages: a job's sandbox, and anfs on one machine, each with a diagram"
+kind: task
+state: draft
+unit: agm
+alias: [rebel]
+created: 2026-12-29
+generated: {by: claude, at: "2026-12-29T09:26:01+08:00"}
+---
+
+# Developer pages: a job's sandbox, and anfs on one machine, each with a diagram
+
+Two developer pages the person asked for (2026-12-29), each with a Mermaid diagram:
+
+1. **A job's sandbox, for developers**: what agm's sandbox (dowel, anfs-1v8a2) isolates and what
+   it does not, how to use it, the guards (core's `anfs_host_ok`, `anfs_host_command_ok`,
+   `anfs_bus_ok`), its limits today, and what doorway (anfs-dvzsb) will change, marked planned.
+   In the document store's `notes/`, beside "Notifications, for developers": kernel's `docs/` is
+   for consumers, this store for developers (kernel AGENTS.md, "Documentation").
+2. **anfs on one machine**: what runs on a host (sources, packages' links, the tools, the services
+   under launchd or systemd, the bus, spaces, jobs, the document stores, the updater, the
+   sandbox) as one picture. Kernel's `docs/architecture/overview.md` is that page already (the
+   main pieces and how they connect) but its diagram is where things come from; it gets a second
+   diagram and a section for what runs on the machine, in a kernel job (`sandbox-docs`), for the
+   person's review.
+
+The developers' glossary gets `- See:` lines to them from its terms that exist (agm, core).
