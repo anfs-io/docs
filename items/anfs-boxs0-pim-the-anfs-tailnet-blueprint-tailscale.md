@@ -6,6 +6,7 @@ kind: task
 state: draft
 unit_id: deploy
 tags: [fleet, security]
+needs: person
 name: jar
 created_at: "2026-12-30T04:31:04+08:00"
 generated: {by: claude, at: "2026-12-30T04:31:04+08:00"}
@@ -47,3 +48,11 @@ Left out on purpose:
 ## Tests
 
 `pim validate anfs/tailnet` (static, no network); a `tofu test` suite with a mock provider in the implementation's `tests/` (porthole, anfs-sq1fu), run once the provider is in pim's plugin cache (fetching it is the person's step); pim.bats's own (the target's shape, the blueprint listed and validated). Never against a real tailnet; no credential read.
+
+## Built
+
+On the job jar-blueprint (extensions 002742e, branch jar-blueprint, not merged): `blueprints/tailnet/` (the contract, `tailscale/main.tf`, `tailscale/tests/tailnet.tftest.hcl`), the category `network`, the target fixture `lgat/tailscale`, pim.bats (list, validate, target show; the registry test also runs each implementation's `tests/` suite), the skill and README.
+
+Passed: `pim validate --strict` on it (static); pim.bats offline 18 of 21 (the three that reach the OpenTofu registry fail offline on main too). Not run: `tofu validate` and `tofu test`: the tailscale provider is not in any cache here, and fetching it is the person's step.
+
+**Needs the person:** fetch the providers and run the registry test (it inits every implementation, then runs the tailnet suite on the mock provider; nothing reaches Tailscale, no credential read): `agm job cd jar-blueprint extensions`, then `timeout 900 /opt/homebrew/bin/bats -f 'every implementation' packages/pim/tests/pim.bats </dev/null`. Once it passes, the branch is merged ff-only into extensions main.
