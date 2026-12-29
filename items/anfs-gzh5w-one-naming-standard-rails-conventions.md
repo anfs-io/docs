@@ -435,6 +435,8 @@ Q14 yes, the split: the shared keys (type, title, description, created_at, gener
     experts unit's convention with them); b) `reserved` becomes a warn, and cnfs renames it when
     it chooses. Rec: a.
 
+**Decided:** (the person, 2026-12-29) Q18 a: the coordinator renames cnfs's `experts/e1-marketing/index.md` to `register.md` in cnfs's migration step, its mentions with it.
+
 ## Log
 
 ### 2026-12-29
