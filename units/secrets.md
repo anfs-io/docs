@@ -136,6 +136,7 @@ After the merge, the person: a new shell, then `pi` and `opencode` against Anthr
 - [anfs-j9te](../items/anfs-j9te-openbao-in-production-the-key-from.md) plan, draft: OpenBao in production: the key from 1Password, recovery keys, restore drill, audit
 - [anfs-qnx7](../items/anfs-qnx7-vsm-openbao-plugin-a-vault-is-a-kv-v2.md) plan, draft: vsm openbao plugin (a vault is a KV v2 mount)
 - [anfs-ftkl4](../items/anfs-ftkl4-vsm-redesigned-for-three-actors-a-fleet.md) plan, draft: vsm redesigned for three actors: a fleet owner, an individual with a laptop and a phone, an end user
+- [anfs-c1lgf](../items/anfs-c1lgf-secrets-out-of-transcripts-harnesses.md) task, draft: Secrets out of transcripts: harnesses' transcripts, the event log and reports never hold a secret
 - [anfs-ebue](../items/anfs-ebue-contract.md) plan, done: fnox's precedence, written down, and `fnox_wrap` with a per-command prefix
 - [anfs-rut0](../items/anfs-rut0-declared.md) plan, done: declared wraps
 - [anfs-u8k0](../items/anfs-u8k0-values.md) plan, done: one values file per source
