@@ -3,10 +3,11 @@ type: item
 id: anfs-q58r
 title: "cim site benchmark: fio for disks and pools, iperf3 between nodes on each network, one report"
 kind: plan
-state: ready
+state: dropped
 unit: machine-images
 alias: [sandbar]
 created: 2026-12-17
+closed: 2026-12-29
 generated: {by: claude-code, at: "2026-12-17T21:58:40+08:00"}
 ---
 
@@ -25,4 +26,5 @@ performance (every disk is a file on node2's drive).
 
 ### 2026-12-29
 
+- state: ready → dropped (claude)
 - Moved to rws/technical as rws-0obr (the person, 2026-12-29: rws/technical owns cim); closed here as moved.
