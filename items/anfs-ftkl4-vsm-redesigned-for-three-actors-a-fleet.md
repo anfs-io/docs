@@ -5,6 +5,7 @@ title: "vsm redesigned for three actors: a fleet owner, an individual with a lap
 kind: plan
 state: draft
 unit_id: secrets
+blocked_by_ids: [anfs-mrzy0]
 needs: person
 tags: [fleet, security, opening-night]
 name: sardine
