@@ -418,6 +418,18 @@ Q14 yes, the split: the shared keys (type, title, description, created_at, gener
     developers' `GLOSSARY.md`, written once you answer (domain-modeling). Rec: a, since it is your
     word and Rails' (`internal_metadata`).
 
+**Needs the person:** Q18, from Merge A's trial on a copy of cnfs/technical's store.
+
+18. **cnfs's engagement registers named `index.md`.** FORMAT 3 reserves `index.md` for the
+    store's root (OKF recommendation 7, decided): any other `index.md` is a `reserved` fail of
+    `dsm validate`. cnfs's experts unit keeps each engagement's register as
+    `experts/<engagement>/index.md` (one today, `experts/e1-marketing/index.md`, named in
+    `experts/README.md`, its `brief.internal.md`, `units/experts.md` and cnfs-oryu). Migrated,
+    cnfs's store fails validate on it. a) The coordinator renames it `register.md` in cnfs's
+    migration step (one commit after the migration's, its four mentions changed with it, the
+    experts unit's convention with them); b) `reserved` becomes a warn, and cnfs renames it when
+    it chooses. Rec: a.
+
 ## Log
 
 ### 2026-12-29
