@@ -323,6 +323,8 @@ two items and the extraction.
 
 **Decided:** (the person, 2026-12-29) Q2, revised by the spike: the models are built from Quire's schema at load (no generated model files), its validations included and run in the model with no call; an app may add a model file that extends a built class (scopes, methods, a form's own validations: only what is added); `quire models dump` writes the built classes out as Ruby, marked generated, for reading, never edited; a rule that must hold lives in the schema or the tool, never only in Ruby (the CLI is the authority). The RPC methods stay generated from the OpenRPC, which gains nothing about associations. The extension file is a bridge: code that grows in it is a sign the schema should express it, and building from the schema on demand stays the one way.
 
+**Decided:** (the person, 2026-12-29) Q3: associations load lazily, as in Rails (a call when used, never a value read behind an attribute); many rows are served by `preload`, one call per association with the ids. Only `preload`: never `eager_load` (no join across calls) nor `includes` (in Rails it switches to a join when the query filters on the association, a promise this cannot keep). The builder refuses an association whose target cannot be fetched in one call by its ids.
+
 ## Plan
 
 Once the questions are answered:
