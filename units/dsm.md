@@ -61,6 +61,7 @@ Its open items came here from the units they were filed under before dsm had its
 - [anfs-bwt9s](../items/anfs-bwt9s-store-integrity-how-anfs-finds-out-a.md) idea, draft: Store integrity: how anfs finds out a document store is losing integrity, in the wild
 - [anfs-ntfog](../items/anfs-ntfog-state-graph-declared-in-quire-schema-x.md) task, draft: State graph declared in Quire schema (x-quire-states); the SDK builds AASM from it
 - [anfs-wh6md](../items/anfs-wh6md-seaside-step-a-wim-associations-from.md) task, draft: Seaside Step A: wim associations from Quire schema (lint, external_blocked_by, filters)
+- [anfs-sujq3](../items/anfs-sujq3-dsmd-the-store-engine-kept-resident.md) plan, draft: dsmd: the store engine kept resident, reads in milliseconds, with wim's rules, grants and events
 - [anfs-939eo](../items/anfs-939eo-chorus-index-awk-over-every-path-hits.md) bug, done: dsm index: awk over every path hits ARG_MAX past ~8k files (links, tasks, needs lost)
 - [anfs-2nyqr](../items/anfs-2nyqr-dsm-show-3-4-s-notice-list-1-9-s.md) plan, done: dsm show (3.4 s), notice list (1.9 s), questions (0.6 s): read from the index and the store cache
 - [anfs-9v6kv](../items/anfs-9v6kv-dsm-at-scale-show-answers-from-the-index.md) task, done: dsm at scale: show answers from the index, lint reads it; the curve at 1k, 5k and 20k items
