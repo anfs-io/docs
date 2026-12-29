@@ -106,7 +106,6 @@ image directory; 02 does the layout, 03 the dispatch.
 - [anfs-k4dd](../items/anfs-k4dd-zero-to-hero-1-pmm-blank-machines-that.md) task, draft: Zero to hero 1: pmm blank machines that netboot (boot: network)
 - [anfs-p7hn](../items/anfs-p7hn-zero-to-hero-7-the-lab-as-a-cim-site.md) task, draft: Zero to hero 7: the lab as a cim site, discover to cluster apply (cim's e2e)
 - [anfs-th2b](../items/anfs-th2b-zero-to-hero-6-proxmox-ve-installed-over.md) task, draft: Zero to hero 6: Proxmox VE installed over PXE, unattended
-- [anfs-v7oe](../items/anfs-v7oe-zero-to-hero-4-cim-out-of-band-interface.md) task, draft: Zero to hero 4: cim out-of-band interface (pikvm first, no behaviour change)
 - [anfs-whxu](../items/anfs-whxu-survey-dev-service-vm-images-that-don-t.md) plan, draft: Survey: dev-service VM images that don't containerize well (exercise pmm images usefully)
 - [anfs-yyys](../items/anfs-yyys-zero-to-hero-5-power-emulators-over-pmm.md) task, draft: Zero to hero 5: power emulators over pmm (Wake-on-LAN listener, Redfish)
 - [anfs-yqaf1](../items/anfs-yqaf1-pmm-isolated-networks-advertise-dns-and.md) bug, draft: pmm: isolated networks advertise DNS and a gateway; guests with DHCP on every NIC take them
@@ -127,4 +126,5 @@ image directory; 02 does the layout, 03 the dispatch.
 - [anfs-1o1r](../items/anfs-1o1r-zero-to-hero-2-backplane-vm-with-proxy.md) task, dropped: Zero to hero 2: backplane VM with proxy DHCP and netboot.xyz
 - [anfs-8wr6](../items/anfs-8wr6-zero-to-hero-3-answer-server-per-node.md) task, dropped: Zero to hero 3: answer server, per-node installer answers by MAC
 - [anfs-jcqz](../items/anfs-jcqz-lab-vyos-as-the-lab-s-router-an.md) plan, dropped: Lab: VyOS as the lab's router (an automated install, cim's vyos kind)
+- [anfs-v7oe](../items/anfs-v7oe-zero-to-hero-4-cim-out-of-band-interface.md) task, dropped: Zero to hero 4: cim out-of-band interface (pikvm first, no behaviour change)
 <!-- /dsm:items -->
