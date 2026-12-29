@@ -3,10 +3,11 @@ type: item
 id: anfs-xawn
 title: "cim: node names in the hosts layer (hostname, /etc/hosts, pvecm updatecerts) (G5)"
 kind: plan
-state: ready
+state: dropped
 unit: machine-images
 alias: [brook]
 created: 2026-12-17
+closed: 2026-12-29
 generated: {by: claude-code, at: "2026-12-17T21:41:45+08:00"}
 ---
 
@@ -20,4 +21,5 @@ tenants/ (the answers there). G3, G6 and G8 landed in cim 0.6.0 (anfs-xd44).
 
 ### 2026-12-29
 
+- state: ready → dropped (claude)
 - Moved to rws/technical as rws-2chn (the person, 2026-12-29: rws/technical owns cim); closed here as moved.

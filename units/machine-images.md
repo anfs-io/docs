@@ -90,7 +90,6 @@ image directory; 02 does the layout, 03 the dispatch.
 - [anfs-470l](../items/anfs-470l-app-host-a-debian-13-child-with-docker.md) task, ready: app-host: a debian-13 child with Docker Engine for Kamal
 - [anfs-ug4q](../items/anfs-ug4q-lab-a-truenas-scale-vm-as-the-lab-s-nas.md) plan, ready: Lab: a TrueNAS SCALE VM as the lab's NAS (shared storage for migration)
 - [anfs-wvhe](../items/anfs-wvhe-pmm-drive-an-interactive-installer-keys.md) plan, ready: pmm: drive an interactive installer (keys plus screen/serial matching)
-- [anfs-xawn](../items/anfs-xawn-cim-node-names-in-the-hosts-layer.md) plan, ready: cim: node names in the hosts layer (hostname, /etc/hosts, pvecm updatecerts) (G5)
 - [anfs-zi1pp](../items/anfs-zi1pp-pmm-0-18-live-snapshot-a-nested-kvm.md) task, ready: pmm 0.18 live snapshot: a nested-KVM guest (pve2) spun at 520% CPU after it
 - [anfs-067x](../items/anfs-067x-pmm-image-export-push-of-an-installer.md) idea, draft: pmm image export/push of an installer image: its install state and the ssh key
 - [anfs-7rg7](../items/anfs-7rg7-lab-stage-2-ceph-on-the-three-proxmox.md) plan, draft: Lab stage 2: Ceph on the three Proxmox nodes (mons, OSDs, a pool, HA test)
@@ -126,5 +125,6 @@ image directory; 02 does the layout, 03 the dispatch.
 - [anfs-q58r](../items/anfs-q58r-cim-site-benchmark-fio-for-disks-and.md) plan, dropped: cim site benchmark: fio for disks and pools, iperf3 between nodes on each network, one report
 - [anfs-th2b](../items/anfs-th2b-zero-to-hero-6-proxmox-ve-installed-over.md) task, dropped: Zero to hero 6: Proxmox VE installed over PXE, unattended
 - [anfs-v7oe](../items/anfs-v7oe-zero-to-hero-4-cim-out-of-band-interface.md) task, dropped: Zero to hero 4: cim out-of-band interface (pikvm first, no behaviour change)
+- [anfs-xawn](../items/anfs-xawn-cim-node-names-in-the-hosts-layer.md) plan, dropped: cim: node names in the hosts layer (hostname, /etc/hosts, pvecm updatecerts) (G5)
 - [anfs-yyys](../items/anfs-yyys-zero-to-hero-5-power-emulators-over-pmm.md) task, dropped: Zero to hero 5: power emulators over pmm (Wake-on-LAN listener, Redfish)
 <!-- /dsm:items -->
