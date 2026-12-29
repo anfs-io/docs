@@ -3,10 +3,11 @@ type: item
 id: anfs-irvx
 title: "cim backplane: no host-wide unprivileged_port_start=53; give the service its ports"
 kind: task
-state: ready
+state: dropped
 unit: machine-images
 alias: [pepper]
 created: 2026-12-17
+closed: 2026-12-29
 generated: {by: claude-code, at: "2026-12-17T22:08:21+08:00"}
 ---
 
@@ -24,4 +25,5 @@ node2 when it lands.
 
 ### 2026-12-29
 
+- state: ready → dropped (claude)
 - Moved to rws/technical as rws-7i6d (the person, 2026-12-29: rws/technical owns cim); closed here as moved.
