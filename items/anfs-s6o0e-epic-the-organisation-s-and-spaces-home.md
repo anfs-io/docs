@@ -25,7 +25,7 @@ The person (2026-12-30): an organisation's home page, its root space's and its c
 
 ## Gathers
 
-- toolbox (anfs-1fws): the design workflow, the precursor (Decided 2026-12-16: Penpot first, Stitch optional; the person now names Google Stitch: to settle).
+- toolbox (anfs-1fws): the design workflow, the precursor (Stitch first, Penpot later maybe: the person, 2026-12-30).
 - goggle (anfs-0qri9): navigation by purpose, the Spaces accordion, space home pages.
 - vineyard (anfs-cxtv9): home pages as dashboards of widgets each organisation or space picks.
 - dill (anfs-l3ntf): the items ui, landed first.
@@ -36,4 +36,4 @@ The person (2026-12-30): an organisation's home page, its root space's and its c
 2. toolbox: the design tools integrated (the tool, its MCP or export, the handoff into the ui-kit), proven on one page.
 3. The home pages: references, a brief, directions in the chosen tool, the person chooses, built on the ui-kit, the headless check.
 
-**Needs the person:** toolbox's tool, given Stitch now (asked in chat).
+**Decided:** (the person, 2026-12-30) toolbox starts with Google Stitch; Penpot later, maybe.
