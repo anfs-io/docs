@@ -56,6 +56,7 @@ Its open items came here from the units they were filed under before dsm had its
 - [anfs-dhrxk](../items/anfs-dhrxk-okf-s-stale-after-a-review-date-on-a.md) idea, draft: OKF's stale_after: a review date on a document, and the stale ones listed
 - [anfs-nv2ja](../items/anfs-nv2ja-okf-s-sources-a-document-s-citations-as.md) idea, draft: OKF's sources: a document's citations as a list, cited by footnotes
 - [anfs-qlnau](../items/anfs-qlnau-the-derived-keys-of-wim-s-and-dsm-s-json.md) task, draft: The derived keys of wim's and dsm's --json under the naming standard (blocks, merged, unmerged)
+- [anfs-y2mkd](../items/anfs-y2mkd-wim-list-at-a-revision-before-a-store-s.md) bug, draft: wim list --at a revision before a store's FORMAT 3 commit reads its old names through names3.tsv
 - [anfs-939eo](../items/anfs-939eo-chorus-index-awk-over-every-path-hits.md) bug, done: dsm index: awk over every path hits ARG_MAX past ~8k files (links, tasks, needs lost)
 - [anfs-yka2u](../items/anfs-yka2u-cnfs-run-wsm-migrate-and-dsm-migrate-on.md) task, done: cnfs: run wsm migrate and dsm migrate on its spaces and docs stores (dsm 0.1.0)
 - [anfs-2nyqr](../items/anfs-2nyqr-dsm-show-3-4-s-notice-list-1-9-s.md) plan, done: dsm show (3.4 s), notice list (1.9 s), questions (0.6 s): read from the index and the store cache
