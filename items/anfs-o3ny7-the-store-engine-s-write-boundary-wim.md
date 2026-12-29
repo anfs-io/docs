@@ -64,6 +64,10 @@ over 25% on a live read stops that merge for the person.
 
 ## Log
 
+### 2026-12-29
+
+- Amended to seaside (anfs-2ie2u, section 7 and Q13, GlobalID decided 2026-12-29): an external association's {store_id, record_id} (external_blocked_by, refs) crosses the write boundary as a map value, written in FORMAT 2.11's canonical form, never text (the spike's finding); the chain line on blocked_by_ids.
+
 ### 2026-12-28
 
 - padlock (anfs-60e8g) applied: its undo and smoke (Q16), said where they matter most, since zinc changes every write; the standard paragraph (Q12, Q16, Q17); after egret (bluebell folded in), the Quire chain line.
