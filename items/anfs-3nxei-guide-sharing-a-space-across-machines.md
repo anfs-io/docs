@@ -6,6 +6,7 @@ kind: task
 state: draft
 unit_id: remote-agents
 blocked_by_ids: [anfs-74cd8, anfs-lm4ae]
+tags: [security]
 name: mason
 created_at: "2026-12-29T05:37:53+08:00"
 generated: {by: claude-code, at: "2026-12-29T05:37:45+08:00"}
