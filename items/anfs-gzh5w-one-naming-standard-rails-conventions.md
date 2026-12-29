@@ -439,6 +439,7 @@ Q14 yes, the split: the shared keys (type, title, description, created_at, gener
 
 ### 2026-12-29
 
+- Merge A merged by the coordinator under the person's pre-approval (rebased on 5fa31404; vrm 44/44, dsm 110/110, wim 70/70, upgrade 27/27): kernel fa7e4e28. Migrated: anfs/technical's store (34ea590, 1280 files, 125 times at the fallback; units 30e701a; dsm validate 0 fails, wim validate 21 warns), rws/technical's (401e91a, ee4e3d7; clean); rws/technical told (agm note 4ee67219). cnfs/technical's waits for Q18. Merge B and C in job acorn-bc.
 - Merge A built on kernel branch acorn (9 commits, rebased on main 58c51733, not merged): FORMAT 3, names3.tsv and dsm migrate --to 3, the index at schema 18, dsm, wim, the ui plugins' keys, rsm/vrm/cxm/agm, docs, skills; dsm 110/110, wim 70/70. Trial on copies: anfs 1276 files in 15 s, 125 times at the 14:00 fallback (16 days), validate clean; rws 55 files, 0; cnfs 184 files, 3 (1 day), its index.md register a reserved fail (Q18). Filed anfs-qlnau, anfs-y2mkd, anfs-0443o.
 - The mapping, the commands' names and the Plan brought to the Decided line before Merge A: OKF's type, generated, verified, x- and superseded_by kept; created_at and closed_at from git; name for alias, no former names; repo_names; issue and assignee dropped; after_ids; refs as {store_id, record_id}; the one name map a file (names3.tsv); a root index.md and the reserved names in Merge A.
 - state: draft → ready (claude)
