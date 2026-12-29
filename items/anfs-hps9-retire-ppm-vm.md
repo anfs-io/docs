@@ -65,6 +65,10 @@ Draft; the full spec after 09.
 
 ## Log
 
+### 2026-12-29
+
+- Dropped before 0.52.0 (the person, 2026-12-29: old history, not worth carrying): done in passing by another item's commits (see the log)
+
 ### 2026-12-24
 
 - state: ready → done (claude-code)
