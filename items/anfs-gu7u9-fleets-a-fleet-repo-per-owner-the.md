@@ -1,7 +1,7 @@
 ---
 type: item
 id: anfs-gu7u9
-title: "Fleets: an organisation's fleet nodes in its sources, joined by fleet, and what anfs runs on each"
+title: "Fleets: nodes, services, fleet devices and the tailnet in an operations space's repository"
 kind: plan
 state: draft
 unit_id: platform
@@ -12,331 +12,392 @@ created_at: "2026-12-23T10:29:56+08:00"
 generated: {by: claude-code, at: "2026-12-23T10:29:56+08:00"}
 ---
 
-# Fleets: an organisation's fleet nodes in its sources, joined by fleet, and what anfs runs on each
+# Fleets: nodes, services, fleet devices and the tailnet in an operations space's repository
 
-Rewritten 2026-12-30 into one current plan (the person), against what shipped in 0.52.0 and this
-week's decisions. The text of 2026-12-23 to 2026-12-29 is in git: its last commit is 5a6ce22
-(`git show 5a6ce22:items/anfs-gu7u9-fleets-a-fleet-repo-per-owner-the.md`).
+Rewritten 2026-12-30 (second time that day) under oboe (anfs-mh1cm): the fleet is instances, so it
+lives in an operations space's repository, not in a source. The text before it, with Q1 a (the
+nodes in the organisation's `.anfs`), is in git: its last commit is 887ac65
+(`git show 887ac65:items/anfs-gu7u9-fleets-a-fleet-repo-per-owner-the.md`); the one before that
+rewrite is 5a6ce22.
 
 ## Goal
 
-Every computer that runs anfs is a fleet node of the one organisation that holds it, its entry
-in that organisation's records: what it is, which organisations it hosts, what anfs runs on it,
-who operates it. From the entries come what is above one host: the bus links and federations,
-which host answers for a store, upgrades across nodes, cim's sites, the bootstrap credential. The
-first milestone is small: real fleet nodes joined, this Mac in Roteoh's fleet and BP1, node2 and
-node3 in rws's, with nothing built on them yet.
+Every computer that runs anfs is a fleet node of the one organisation that holds it. A fleet is
+written down once, in its organisation's operations space's repository: its nodes, the services
+they run on the tailnet, the people's fleet devices that reach them, and the facts of its tailnet.
+What is above one host is derived from it, never kept by hand: each node's `serve.yml`, the
+tailnet's policy, DNS and device tags (a pim deployment), a service's public DNS. The first piece
+of work is small: fleet moved to the operations space's repository, and four real fleet nodes
+joined (this Mac in roteoh's fleet; BP1, node3 and node2 in rws's), nothing built on them yet.
 
 ## What is true now
 
 Read 2026-12-30 (kernel b48d4d7e, anfs 0.52.0 on this Mac).
 
-- **The fleet tool has shipped**: kernel `packages/fleet` 0.52.0 (horn's task 5, rooster's
-  rework), in 0.51.0 and 0.52.0. Commands: `join`, `leave`, `show`, `path`, `cd`, `node list|show|
-  validate`, `config`, `git`. The fleet door: `install.sh --fleet`, or `ppm install anfs/fleet`
-  (it brews `anfs-io/tap/anfs-fleet` on `anfs-core`). Its tests: `packages/fleet/tests/fleet.bats`,
-  21 (21 of 21 at rooster's merge, 94ae2cbd; not run for this rewrite).
-- **What join does**: it writes `nodes/<node>/node.yml` (host, os, arch, joined) in one of the
-  organisation's sources, moves `~/.config/anfs/machine.yml` beside it and links it back, so
-  `anfs organization`, `anfs source` and `anfs updates set` write the entry from then on. The
-  source: the one holding the entry already, else `--source`, else `ANFS_FLEET_SOURCE`, else the
-  default source (`anfs`, the organisation's `.anfs`). A public repository is said and asked first
-  (GitHub's API, unauthenticated); under talc (anfs-xd0jk) a public `.anfs` is a step not yet
-  taken, so the warning is a guard, not the expected case. It never pushes (`anfs source push`). `nodes` is a kind:
-  `anfs catalog list nodes` counts them.
-- **The fleet's pages**: anfs/fleet's ui plugin (`packages/fleet/ui`: Nodes, a node, the phone)
-  in the one dashboard, the Fleet collection (`meta.ui`). The old container,
-  `containers/fleet-ui`, is on hold (anfs-0ha10, 2026-12-23: kept, not developed, not removed).
-  village (anfs-9w6ck) says it broke on the regenerated SDK; c9ec5f8b (2026-12-24, after village
-  was filed) moved both to typed results ("the fleet plugin's tests pass again"); village is still
-  open (Q5).
-- **Not built**: `fleet move`, identities, tailnets, the secrets backend's reference, the
-  fleet-wide defaults, federation, stacks per node (the fleet design's Later, below).
-- **No fleet exists**: no source of any organisation on this Mac has a `nodes/` folder;
-  `fleet show` here says "this machine is in no fleet".
-- **The updater** (lizard, anfs-x3638; linden, anfs-3zpg1; both done): `anfs upgrade`, its
-  settings in `machine.yml`'s `updates:` (`anfs updates show|set`), a timer in every install.
-  A joined node's update settings are therefore in its entry.
+- **The fleet tool has shipped** (kernel `packages/fleet` 0.52.0; horn's task 5, rooster's
+  rework): `join`, `leave`, `show`, `path`, `cd`, `node list|show|validate`, `config`, `git`; the
+  fleet door `install.sh --fleet` or `ppm install anfs/fleet`; tests `packages/fleet/tests/
+  fleet.bats` (21 of 21 at rooster's merge, 94ae2cbd).
+- **It writes into a source**: `nodes/<node>/node.yml` (host, os, arch, joined) and the adopted
+  `machine.yml` beside it, linked back as `~/.config/anfs/machine.yml`, in one of the
+  organisation's sources (`--source`, `ANFS_FLEET_SOURCE`, else `.anfs`); `nodes` is a catalog
+  kind; a public repository is said and asked first; it never pushes. Under oboe this is the
+  wrong home: the first piece of work changes it.
+- **No fleet exists**: no source has a `nodes/` folder; `fleet show` here: "this machine is in no
+  fleet". Nothing to move.
+- **No operations space exists**: roteoh has `technical` (its `infra` is `maxcole/roteoh-infra`),
+  rws has `technical` (`rws-io/infra`, cim's site, and `cim-lab`, `docs`).
+- **The tailnet today**: tsm joins each host from `~/.config/tailscale/config.yml`, one file shared
+  by every host from rjayroach's user repository; what a host serves is its own
+  `~/.config/tailscale/serve.yml`, applied by `tsm serve apply` (adds and changes, never removes).
+  The tailnet's policy is edited by hand in Tailscale's admin console: nothing records it.
+- **pim** (anfs/extensions): blueprints in sources, targets (credentials by reference only),
+  deployments `deployments/<name>.yml` in any space's repository, found through `wsm repo list`;
+  `pim deployment apply -n` plans, `pim deployment apply` applies the saved plan. Blueprints
+  `dns-zone`, `dns-record`, `static-site` on main; `anfs/tailnet` (jar, anfs-boxs0: the policy,
+  MagicDNS, nameservers, device tags; Tailscale's own provider) built on its job, the provider's
+  fetch the person's.
+- **cim**: a site is a directory under `ANFS_CIM_SITES_DIR`; rws's is in rws/technical's `infra`.
+- **The updater** (lizard, linden: done): a node's `updates:` are in its `machine.yml`, so in its
+  entry once joined.
 
 | Host | Held by (dresser Q11) | Now |
 | --- | --- | --- |
-| this Mac (`mbp2`, Roberts-MBP-2) | roteoh | macOS, anfs 0.52.0 from the linked sources; organisations rjayroach, lgat, cnfs, rws, roteoh, anfs; roteoh's `.anfs` is `maxcole/.anfs`; the bus's hub; dsmd's scope `host` (lifeboat Q3) |
-| the second Mac (`lgat-mac`) | lgat | to be imploded and reinstalled from released formulas (dresser, anfs-74cd8, its hand steps) |
-| BP1 (172.31.1.11, `bp1`) | rws | Debian 13 arm64, fresh 0.52.0 (2026-12-29, Linuxbrew); rws/anfs (`rws-io/.anfs`, private) cloned through the person's forwarded agent, so the updater cannot pull it (yoga, anfs-0mi2s) |
-| node2 (`node2`) | rws | a Proxmox node of rws's lab under cim; the baseline until node3's lab is verified, then reinstalled (rws/technical's order, 2026-12-29); Singapore to be |
-| node3 (`node3`) | rws | fresh Debian 13, 0.52.0; rws/technical's lab on it (bracelet), Rochester to be; wbk1o and bluegrass (anfs-x5367) found there and on BP1 |
+| this Mac (`mbp2`, Roberts-MBP-2) | roteoh | macOS, anfs 0.52.0 from the linked sources (a kernel merge is live here); organisations rjayroach, lgat, cnfs, rws, roteoh, anfs; roteoh's `.anfs` is `maxcole/.anfs`; the bus's hub; dsmd's scope `host` |
+| the second Mac (`lgat-mac`) | lgat | to be imploded and reinstalled from released formulas (dresser, anfs-74cd8) |
+| BP1 (172.31.1.11, `bp1`) | rws | Debian 13 arm64, 0.52.0 from released formulas (Linuxbrew); `rws-io/.anfs` cloned through the person's forwarded agent, so the updater cannot pull it (yoga, anfs-0mi2s) |
+| node3 (`node3`) | rws | fresh Debian 13, 0.52.0; rws/technical's lab on it; Rochester to be |
+| node2 (`node2`) | rws | a Proxmox node under cim; reinstalled after node3's lab is verified (rws/technical's order); Singapore to be |
 
-The 0.52 package root's bugs found on BP1 and node3: blossom (anfs-u2r9o, done), bluegrass
-(anfs-x5367: `stm install anfs/cim-lab` cannot reach anfs/system), wingspan (anfs-wbk1o: pmm
-finds no installer in the package root), anfs-2onie (the anfs-core formula rewrites VERSION),
-anfs-59reh (BP1's setup messages). None blocks a `fleet join`; bluegrass and wingspan block rws's
-lab on those hosts.
+bluegrass (anfs-x5367), wingspan (anfs-wbk1o), anfs-2onie and anfs-59reh block rws's lab on BP1
+and node3, not a join.
 
 ## Decided
 
-What still holds, one line each, newest last within each source.
+What still holds, one line each, newest last.
 
 - **Decided:** (the person, 2026-12-23) a fleet node is in exactly one fleet; it may join several tailnets on behalf of the organisations it hosts.
-- **Decided:** (the person, 2026-12-23) one operator a node: on a Mac the person; on rws's nodes whoever manages them, mostly configured remotely (how: sketch, anfs-twrei, open).
+- **Decided:** (the person, 2026-12-23) one operator a node: on a Mac the person; on rws's nodes whoever manages them, mostly configured remotely (sketch, anfs-twrei, open).
 - **Decided:** (the person, 2026-12-23) the fleet's tool joins a node to its fleet; a node is identified by an id within its fleet; host-level identities (its tailnet node and the like) are attributes of its entry.
 - **Decided:** (the person, 2026-12-23) joining adopts the node's existing `machine.yml`; it moves into the fleet's records.
-- **Decided:** (the person, 2026-12-23) the bootstrap credential: one per node, for its secrets backend (with 1Password a service account's token); the concept first, mechanisms later.
-- **Decided:** (the person, 2026-12-23) a member of a fleet is a fleet node; a cluster's physical nodes (rws's Proxmox boxes under cim) are its fleet's nodes, the fleet lists every one, and cim's site refers to them; a lab's nodes (pmm's virtual machines) are not fleet nodes.
+- **Decided:** (the person, 2026-12-23) the bootstrap credential: one per node, for its secrets tool (with 1Password a service account's token); the concept first, mechanisms later.
+- **Decided:** (the person, 2026-12-23) a cluster's physical nodes (rws's Proxmox nodes under cim) are its fleet's nodes, the fleet lists every one, and cim's site refers to them; a lab's virtual machines (pmm's) are not fleet nodes.
 - **Decided:** (the person, 2026-12-23) no overlap with cim: cim builds and runs Proxmox clusters; rws's fleet uses cim for its clusters.
 - **Decided:** (the person, 2026-12-23) federation (the buses of two fleets) is decided at the fleet level.
-- **Decided:** (the person, 2026-12-23) the person's own packages (rjayroach's `.anfs`: nvim and the rest) go onto any node of any fleet the person works on; how a person's extensions are found is deferred.
-- **Decided:** (the person, 2026-12-23, rooster anfs-e1qgw) the fleet lives in its organisation's sources, the default source `.anfs` unless a setting names another; nodes are a kind; private sources are a pattern of organisations, not a fleet feature; `fleet join` warns before writing into a public repository (since talc a guard: `.anfs` may be private); a node's write access to its organisation's source is accepted.
-- **Decided:** (the person, 2026-12-23, hilltop anfs-ewjz8) no automatic canary or staggering: a release says whether it is breaking; a breaking one is upgraded together, by the fleet's manager, a stand-down over the bus first, then the upgrade to all.
-- **Decided:** (the person, 2026-12-26, sailor anfs-qopfp) for now, by hand: one key pair for agents, its public key on each host; sailor's packages wait for this work.
-- **Decided:** (the person, 2026-12-29, dresser Q11) a fleet node is held by the organisation whose business it serves, never the person who operates it: this Mac roteoh's, the second Mac lgat's; rjayroach holds packages, not these Macs.
-- **Decided:** (the person, 2026-12-29, dresser Q10, Q13, Q14) a join across fleets is recorded in the joining organisation's default source (dvm's record, no new one) and moves under the fleets' federation record when fleet builds it; LGAT's Mac runs released formulas only.
+- **Decided:** (the person, 2026-12-23) the person's own packages (rjayroach's `.anfs`) go onto any node of any fleet the person works on; how a person's extensions are found is deferred.
+- **Decided:** (the person, 2026-12-23, hilltop anfs-ewjz8) no automatic canary or staggering: a breaking release is upgraded together, by the fleet's manager, a stand-down over the bus first.
+- **Decided:** (the person, 2026-12-26, sailor anfs-qopfp) for now, by hand: one key pair for agents, its public key on each host.
+- **Decided:** (the person, 2026-12-29, dresser Q11) a fleet node is held by the organisation whose business it serves, never the person who operates it: this Mac roteoh's, the second Mac lgat's.
+- **Decided:** (the person, 2026-12-29, dresser Q10, Q13, Q14) a join across fleets is recorded in the joining organisation's records (dvm's record) and moves under the fleets' federation record when fleet builds it; LGAT's Mac runs released formulas only.
 - **Decided:** (the person, 2026-12-29) the order: fleet before the phone (marsh, anfs-ouae5), which is a client of the fleet.
-- **Decided:** (the person, 2026-12-29, lifeboat anfs-sujq3 Q3) dsmd's scope is a setting in the host's `machine.yml` (`host`, `organisation` or `space`, default `organisation`); this Mac sets `host`. Lifeboat's spec: dsmd never listens on the network; a store on another host answers through that host's toolkit API (over the tailnet, a token), forwarded to its dsmd; reads only across hosts.
-- **Decided:** (the person, 2026-12-29, seaside anfs-2ie2u Q5-Q7) the SDK's `Store` model holds a store's id only, never its directory or host; a store not on this host reads as unresolved, `find!` raises `StoreNotReachable`; at fleet the token's scope decides what resolves; an external value is a GlobalID (`gid://<store_id>/<Kind>/<record_id>`).
-- **Decided:** (the person, 2026-12-29, summit anfs-kb17o's goal) a space works only in the repositories its organisation owns, and owns the documents of that work; cim moves to an rws repository. Its scope, enforcement and timing are summit's, kept in view (2026-12-30).
-- **Decided:** (the person, 2026-12-30, talc anfs-xd0jk) an organisation's `.anfs` holds its operation (spaces and their repositories, policies, its fleet) and may be private; a published package repository is public and stands alone, named after its publisher (`rws/cim`), never needing the publisher's `.anfs`. How a host subscribes and where that is configured are talc's open questions.
-- **Decided:** (the person, 2026-12-30, keel anfs-klmu0) dsmd's core lands with keel; its optimisation is independent.
+- **Decided:** (the person, 2026-12-29, lifeboat anfs-sujq3 Q3) dsmd's scope is a setting in the host's `machine.yml`; dsmd never listens on the network; a store on another host answers through that host's toolkit API (over the tailnet, a token); reads only across hosts.
+- **Decided:** (the person, 2026-12-29, seaside anfs-2ie2u Q5-Q7) the SDK's `Store` holds a store's id only; a store not on this host is unresolved (`StoreNotReachable`); at fleet the token's scope decides what resolves; an external value is a GlobalID.
+- **Decided:** (the person, 2026-12-29, summit anfs-kb17o's goal) a space works only in the repositories its organisation owns, and owns the documents of that work.
+- **Decided:** (the person, 2026-12-30, talc anfs-xd0jk) an organisation's `.anfs` may be private; a published package repository is public and stands alone, named after its publisher (`rws/cim`).
+- **Decided:** (the person, 2026-12-30, keel anfs-klmu0) dsmd's core lands with keel.
+- **Decided:** (the person, 2026-12-30, oboe anfs-mh1cm) `.anfs` holds the organisation (who it is, how it is organised), a source holds definitions, a space's repository holds instances; the fleet (nodes, services, fleet devices, the tailnet's values) goes in an operations space's repository; a fleet device is `fleet/devices/<person>/<name>.yml` there, `kind:` inside, the person's record staying in `.anfs` (hrm's `people/<handle>/person.yml`); rooster's setting names that repository, fleet learning a space's repository as its home; pim's tailnet deployment is in the same repository, its values written by fleet.
+- **Decided:** (the person, 2026-12-30) the layout of the fleet in the operations repository (Spec 1) and what is derived from it, never kept by hand (Spec 6-8); the tailnet's API credential by reference only; auth keys later, a step of their own.
 
 Reversed:
 
-- A `.fleet` repository per owner beside `.anfs`, with its own clone (2026-12-23): reversed by rooster (2026-12-23): the organisation's sources.
-- "A fleet's owner is an account, not necessarily an anfs organisation; rjayroach owns a fleet" and "owners now: rjayroach (the laptops) and rws" (2026-12-23): reversed by rooster (the organisation is the fleet's name) and dresser Q11 (2026-12-29: each Mac held by the organisation it serves). The consumers' glossary avoids "owner".
-- "In a fleet, a machine is the physical one" (2026-12-23): replaced the same day by fleet node; a machine is pmm's virtual machine (both glossaries).
-- Fleet after the phone (2026-12-28): reversed 2026-12-29 (fleet first).
-
-Claude's choices in rooster's build, never confirmed by the person (Q4): which source join writes,
-set by a fleet setting rather than in `organization.yml` (its ground: a private source's name
-kept out of a public file, which talc removes, and core's format naming no fleet, which stands);
-the public check through GitHub's API; join needing the organisation on the host first; no
-`fleet.yml` (the organisation is the fleet's name); no `fleet implode`.
+- A `.fleet` repository per owner beside `.anfs` (2026-12-23): reversed by rooster the same day.
+- "A fleet's owner is an account; rjayroach owns a fleet" (2026-12-23): reversed by rooster and dresser Q11.
+- "In a fleet, a machine is the physical one" (2026-12-23): replaced by fleet node.
+- Fleet after the phone (2026-12-28): reversed 2026-12-29.
+- The fleet in its organisation's sources, `.anfs` by default, nodes a catalog kind (rooster, 2026-12-23), and Q1 a (2026-12-30, the nodes in the organisation's `.anfs`): reversed by oboe (2026-12-30): an operations space's repository.
+- rooster's "no `fleet.yml`" (Claude's choice, never confirmed): replaced by the person's layout (2026-12-30), `fleet/fleet.yml`.
 
 ## Spec
 
-What the fleet is, as it stands. Each part names whether it is built, and the item that builds it.
+The fleet as it is to be. Each part names whether it is built and which piece of work builds it.
 
-1. **Where the nodes are** (built; Q1 may change the default). A fleet is the nodes of one
-   organisation, `nodes/<node>/node.yml` with the adopted `machine.yml` beside it, in one of that
-   organisation's sources: a node in two sources is an error. A host that cannot read the source
-   has a partial view and is told so. Under talc the organisation's `.anfs` and its
-   `organization.yml` are private, so a separate fleet source (Q1 b) can be declared there for
-   every node; `machine.yml` alone (`anfs source create <org>/<label> <repo>`) remains for a host's
-   own.
-2. **The entry**: `node.yml` holds references, never a secret's value. Written now: `host`, `os`,
-   `arch`, `joined`. Reserved (the fleet design's): `operator:`, `role:`, `identities:` (dvm's
-   tailnet node, ssh host key, bus key's public half), `secrets:` (the backend and where the
-   bootstrap credential is kept), `tailnets:`, `bus:`, `stacks:`. The adopted `machine.yml` keeps
-   anfs's format and carries the host's organisations, sources, `updates:` and dsmd's scope.
-3. **`fleet join <org>[/<node>]`** (built): run on the node, by its operator; `--source`, `-n`,
-   `--commit`; the push is `anfs source push`. A rebuilt node: its entry wins. A new host whose
-   fleet's source is private clones it first (`anfs source create`, `anfs source pull`), then
-   joins and finds its entry.
-4. **The bootstrap credential** (concept decided, nothing built): the one secret a node holds
-   before its secrets backend; its entry names the backend and where the credential is kept, never
-   the value. Putting it there is the operator's. Reading its organisation's private `.anfs` (and
-   the fleet's source, if Q1 is b) is the first thing it needs: on rws's nodes, rws's GitHub App's installation token (starling,
-   anfs-bjxsp; yoga, anfs-0mi2s), a read-only deploy key meanwhile. Pushing a new entry is a
-   write: the operator's hand at join (Q3).
-5. **The operator** (decided: one a node): `operator:` in the entry. Agents reach a node over ssh
-   with their own key (sailor, by hand now), later over the bus to its anfs (mayfly, anfs-nxnc8);
-   configuration of rws's nodes from afar is sketch's (anfs-twrei). Acting on another host stays a
-   go each time (tier 3) until the person narrows it.
-6. **cim's site refers to fleet nodes** (decided, not built): a site's Proxmox nodes named by
-   their fleet node ids (`rws/node2`), read through `fleet node show --json` (a toolkit API read).
-   cim is rws's (summit), so the reference is rws/technical's to build; anfs offers the read.
-7. **Federation at the fleet level** (decided, not built): two fleets' bus link and tailnet. The
-   first, dresser's (LGAT's Mac a leaf of Roteoh's hub, one space and its children shared), is
-   dvm's join record now; the fleets' federation record takes it later. With no `fleet.yml`, where
-   a fleet-wide fact lives (its hub, its tailnet, its federations, defaults for its nodes) is open:
-   decided when the first one is built (holly, anfs-1ny19: the hub on an always-on node).
-8. **dsmd and remote stores** (decided, not built across hosts): each host's dsmd serves its own
-   stores; a store held on another fleet node answers through that node's toolkit API under a
-   token whose scope is the join's. The fleet says which node holds a store id (from the entries'
-   organisations and spaces; how is the item's, after keel); seaside's locator resolves a
-   GlobalID through it, `StoreNotReachable` when the node cannot be reached.
-9. **The updater across nodes** (each host's built; the fleet's not): each node runs core's
-   updater by its own `updates:`, now in its entry. Breaking releases upgrade together (hilltop,
-   decided); whether the fleet's update policy binds every node is hilltop's question, kept in
-   view. Pulling a private source unattended needs the node's credential (yoga).
-10. **Later, in order** (the fleet design, `items/anfs-k61py-*.fleet.md`, its repository part
-    replaced by rooster): `fleet move` (nodes between sources, with history); identities from the
-    tailnet adapter at join, dvm reading them (with millpond, anfs-m5qb3: its `devices/` record and
-    a node's entry describe one computer twice); the fleet's defaults as a layer below the node in
-    the machine's cascade (a core setting fleet fills, core naming no fleet); `secrets:`,
-    `tailnets:`, `bus:`; `stacks:` per node, a node rebuilt from its entry; federation.
+1. **Where the fleet is** (decided; built in the first piece, Q1, Q2). One repository of the
+   organisation's operations space (Q1), found through wsm, holds:
+
+   ```
+   fleet/fleet.yml                       the fleet: its tailnet, the bus hub, defaults for its
+                                         nodes, a small hand-written block of tailnet rules
+                                         that do not derive
+   fleet/nodes/<id>/node.yml             host, os, arch, joined; later its tailnet join
+                                         (today's config.yml, per node over fleet.yml's defaults)
+   fleet/nodes/<id>/machine.yml          the adopted machine.yml, anfs's format
+   fleet/services/<id>/service.yml       a pcm container's address, its node, its name on the
+                                         tailnet, its port, access (nodes and people)
+   fleet/devices/<person>/<name>.yml     kind, its tailnet node, grants per node, a token by
+                                         reference, revoked
+   deployments/tailnet.yml               pim's deployment of anfs/tailnet, its values rendered
+                                         by fleet (Spec 7)
+   deployments/<service>-dns.yml         pim's dns-record deployment for a public service (Spec 8)
+   ```
+
+   References only, never a secret's value. A node in two repositories is an error. A host that
+   has not installed the operations space has no view of the fleet and is told so.
+2. **`fleet join <org>[/<node>]`** (built for a source; the first piece moves it): run on the
+   node by its operator; needs the operations space installed (`wsm install <org>/operations`),
+   writes `fleet/nodes/<id>/`, moves `machine.yml` there and links it back; `--commit`; never
+   pushes. A rebuilt node: its entry wins. `fleet leave` undoes the link, the entry stays.
+3. **The entry** (`node.yml`): written now `host`, `os`, `arch`, `joined`. Later: `operator:`,
+   `tailnet:` (the node's join: hostname, tags, ssh, routes, over `fleet.yml`'s defaults),
+   `identities:` (its tailnet node id, ssh host key, the bus key's public half: dvm's, millpond
+   anfs-m5qb3), `secrets:` (the secrets tool and where the bootstrap credential is kept), `bus:`,
+   `stacks:`. The adopted `machine.yml` carries the host's organisations, sources, `updates:` and
+   dsmd's scope.
+4. **A service** (later; Q8, Q9): a container pcm runs on a node, named once by its address
+   (`anfs/glitchtip`: its definition in a source), reached on the tailnet by name and port, its
+   access the nodes and people that may reach it. fleet records it; pcm on the node runs it. It is
+   what a node's `serve.yml` and the policy's grants derive from.
+5. **A fleet device** (later; Q7, Q9): a person's phone, tablet or computer that reaches the
+   fleet's services over its tailnet without being a fleet node, filed under the person's handle
+   (the person themselves in `.anfs`, hrm's `people/<handle>/person.yml`): its `kind:`, its tailnet
+   node, its grants per node, the toolkit API token it holds by reference (lifeboat's, seaside's
+   scope), `revoked:`. The phone (marsh) is the first.
+6. **Each node's `serve.yml`** (later, derived; Q8): rendered from the services on that node, one
+   entry per service (its port or path to the container's local target), and applied on the node
+   by `tsm serve apply`. Never written by hand.
+7. **The tailnet through pim** (later, derived; Q8): `fleet tailnet render` writes the values of
+   `deployments/tailnet.yml` (blueprint `anfs/tailnet`, jar): the policy (fleet.yml's hand-written
+   rules, plus the grants and tag owners derived from the nodes, services and fleet devices), DNS
+   (MagicDNS, nameservers) and each node's tags by its tailnet node id. The values are committed and
+   reviewed in the diff; `pim deployment apply -n` plans, the apply is the person's (tier 3). The
+   target names the tailnet; its API credential (an OAuth client) by reference only. Auth keys
+   (`tailscale_tailnet_key`) are a later step of their own, with encrypted state (sushi,
+   anfs-f1fr3).
+8. **A service's public DNS** (later, derived; Q8): a public service gets a `dns-record`
+   deployment in the same `deployments/`, rendered by fleet, planned and applied by pim.
+9. **cim's site refers to fleet nodes** (decided, not built): a site's Proxmox nodes named by their
+   fleet node ids (`rws/node2`), read through `fleet node show --json`. cim is rws's (summit):
+   rws/technical builds the reference; whether its site moves into rws's operations space is
+   rws/technical's.
+10. **dsmd and remote stores** (decided, not built across hosts): a store held on another node
+    answers through that node's toolkit API under a token whose scope is the join's; the fleet says
+    which node holds a store id (after keel); seaside's locator resolves through it.
+11. **The updater across nodes** (each host's built): each node runs core's updater by its own
+    `updates:`, in its entry. Pulling a private repository unattended needs the node's credential
+    (yoga): under oboe two repositories on each node, `.anfs` and the operations repository.
+12. **Later, after the parts above** (the fleet design, `items/anfs-k61py-*.fleet.md`, its
+    repository part replaced by rooster and now oboe): identities at join; the fleet's defaults as
+    a layer below the node in the machine's cascade (a core setting fleet fills; core naming no
+    fleet); `secrets:`; `bus:` and the hub (holly); `stacks:` per node, a node rebuilt from its
+    entry; federation.
 
 ## Related items
 
 | Item | Where it stands | For badger |
 | --- | --- | --- |
-| rooster (anfs-e1qgw) | built and merged (94ae2cbd), shipped; state still ready, blocked by horn | done: Q4 |
-| horn (anfs-k61py) | draft; its task 5 (the fleet tool, the anfs-fleet formula) merged | done for fleet; the rest is horn's |
+| oboe (anfs-mh1cm) | draft; all six decided | the rule this rewrite follows; its 4 (the `.anfs` audit) and 5 (the docs, the terms) are its own |
+| talc (anfs-xd0jk) | draft, needs the person | publishers apart: `.anfs` private, packages public; its distribution questions are its own |
+| bellows (anfs-30gku) | draft, blocked by badger | the security review of the fleet's home: mostly answered by oboe (its log); what is left is reviewed after the joins |
+| jar (anfs-boxs0) | built on its job; the provider's fetch the person's | the `anfs/tailnet` blueprint: Spec 7's deployment |
+| sushi (anfs-f1fr3), porthole (anfs-sq1fu) | draft | pim's encrypted state (before the tailnet's first real plan), blueprint contract tests |
+| rooster (anfs-e1qgw) | built and merged (94ae2cbd), shipped; ready | Q5: close it; its source setting becomes the repository setting here (Q2) |
+| horn (anfs-k61py) | draft; its task 5 (the fleet tool, the formula) merged | the fleet design's later parts |
+| onyx (anfs-qu9s8) | ready | tsm in core, the serves from the CLI and the ui: Spec 6 renders what it applies; a removal on apply is needed (Q8) |
+| tango (anfs-ceeb) | draft, needs the person | tags and NATS accounts per organisation: part of the derived policy (Spec 7) |
 | lizard (anfs-x3638), linden (anfs-3zpg1) | done | the updater each node runs |
-| village (anfs-9w6ck) | draft, blocked by flicker (anfs-ts6zw) | likely fixed by c9ec5f8b: Q5 |
-| hilltop (anfs-ewjz8) | ready, needs the person (kept in view) | its own item after; its policy question stays there |
-| sailor (anfs-qopfp) | draft, needs the person; by hand for now | its own item after, built in fleet's context |
-| yoga (anfs-0mi2s) | draft, needs the person, blocked by starling (anfs-bjxsp) | BP1's credential: blocks BP1's unattended pull, not its join |
-| dresser (anfs-74cd8) | ready; waits for a release with teacher and B1-B4 | its own; its step "fleet join roteoh" is this milestone's first join; LGAT's Mac joins there |
-| lifeboat (anfs-sujq3), keel (anfs-klmu0) | draft; lifeboat closes with keel | Spec 8 after keel |
-| seaside (anfs-2ie2u) | draft | Spec 8: the locator through the fleet |
-| summit (anfs-kb17o) | draft, needs the person, kept in view | rws's source and cim are rws's: the milestone's rws steps are rws/technical's to agree |
-| bluegrass (anfs-x5367), wingspan (anfs-wbk1o), anfs-2onie, anfs-59reh | draft | not fleet's; block rws's lab on BP1 and node3 |
-| blossom (anfs-u2r9o) | done | — |
-| holly (anfs-1ny19), drawer (anfs-5khaa), mayfly (anfs-nxnc8), cotton (anfs-c0gi) | draft | their own items after the milestone (the hub, version skew, work over the bus, zero-touch joining) |
-| sketch (anfs-twrei), sardine (anfs-ftkl4), starling (anfs-bjxsp) | draft, need the person | their own: remote configuration, secrets per node, the GitHub App |
-| millpond (anfs-m5qb3) | draft, blocked by anfs-udzpy | its own; overlaps Spec 10's identities |
-| vsm's items (hunter anfs-3ycw0, sorrel anfs-qxvzc, azure anfs-wlms, juice anfs-zp6a, gong anfs-zq6a, stapler anfs-xx79) | tagged fleet, waiting for it | the secrets backend per node (Spec 4); none blocks the milestone |
-| sundial (anfs-d95zx), whisper (anfs-z16l3) | draft, blocked by shrike (anfs-g3v89) | clean installs; node2's join waits for its reinstall either way |
+| village (anfs-9w6ck) | draft, blocked by flicker (anfs-ts6zw) | likely fixed by c9ec5f8b: Q6 |
+| hilltop (anfs-ewjz8) | ready, needs the person, kept in view | the fleet's update policy, after |
+| sailor (anfs-qopfp) | draft, needs the person; by hand for now | agents' key on each node, after |
+| yoga (anfs-0mi2s), starling (anfs-bjxsp) | draft, need the person | BP1's credential, now for two repositories: blocks unattended pulls, not a join (Q4) |
+| dresser (anfs-74cd8) | ready | LGAT's Mac joins lgat's fleet there, under the same change (lgat's operations space) |
+| summit (anfs-kb17o) | draft, needs the person, kept in view | rws's repositories are rws's: rws/technical creates rws's operations space and agrees the joins |
+| lifeboat (anfs-sujq3), keel (anfs-klmu0), seaside (anfs-2ie2u) | draft | Spec 10, after keel |
+| millpond (anfs-m5qb3) | draft, blocked by anfs-udzpy | dvm's `devices/` (hosts, the bus's leaves): not a fleet device; its identities overlap Spec 3 |
+| marsh (anfs-ouae5) | draft (the phone epic) | the first fleet device; after fleet |
+| holly (anfs-1ny19), drawer (anfs-5khaa), mayfly (anfs-nxnc8), cotton (anfs-c0gi) | draft | the hub, version skew, work over the bus, zero-touch joining: after |
+| sketch (anfs-twrei), sardine (anfs-ftkl4) | draft, need the person | remote configuration (who runs pcm and tsm on a node), secrets per node |
+| vsm's items (hunter, sorrel, azure, juice, gong, stapler) | tagged fleet, waiting | the secrets tool per node (Spec 3); none blocks the joins |
+| bluegrass (anfs-x5367), wingspan (anfs-wbk1o), anfs-2onie, anfs-59reh | draft | not fleet's; rws's lab on BP1 and node3 |
+| sundial (anfs-d95zx), whisper (anfs-z16l3) | draft, blocked by shrike (anfs-g3v89) | clean installs; node2 joins after its reinstall either way |
 | skiing (anfs-m62lr) | draft, blocked by badger | waits |
 
-The other items tagged fleet (`wim list --tags fleet`, 72 in all) are their units' own and wait on
-the fleet as a whole; none blocks the milestone.
+The other items tagged fleet (`wim list --tags fleet`) are their units' own and wait on the fleet
+as a whole; none blocks the joins.
 
-## The first milestone: real fleet nodes joined
+## The first piece of work: fleet in the operations repository, and the joins
 
-Four hosts join two fleets, with the shipped `fleet` and no new code: this Mac as `roteoh/mbp2`,
-then `rws/bp1`, `rws/node3` and `rws/node2`. Nothing else changes on them: no bus link, no
-federation, no update policy, no remote stores. LGAT's Mac joins lgat's fleet in dresser.
+fleet changed to keep its fleet in an operations space's repository (Q2), the operations spaces
+made for roteoh and rws (Q1), then four hosts joined: this Mac as `roteoh/mbp2`, then `rws/bp1`,
+`rws/node3` and `rws/node2` last. Nothing else on them: no service, no fleet device, no tailnet
+render, no bus link, no federation, no update policy, no remote stores (Q9). LGAT's Mac joins
+lgat's fleet in dresser, by the same steps.
 
 ```mermaid
 flowchart TB
-  subgraph RO["roteoh's fleet: the nodes in a source of roteoh's (Q1)"]
-    MBP["mbp2: this Mac, operator the person"]
+  subgraph RO["roteoh/operations: maxcole/roteoh-operations (Q1)"]
+    MBP["fleet/nodes/mbp2: this Mac, operator the person"]
   end
-  subgraph RW["rws's fleet: the nodes in a source of rws's (Q1)"]
-    BP1["bp1: the backplane, Debian 13 arm64"]
-    N3["node3: Proxmox, Rochester to be"]
-    N2["node2: Proxmox, Singapore to be"]
+  subgraph RW["rws/operations: rws-io/operations (Q1)"]
+    BP1["fleet/nodes/bp1: the backplane, Debian 13 arm64"]
+    N3["fleet/nodes/node3: Proxmox, Rochester to be"]
+    N2["fleet/nodes/node2: Proxmox, Singapore to be"]
   end
-  subgraph LG["lgat's fleet: in dresser"]
-    LM["lgat-mac: the second Mac"]
-  end
-  CIM["cim's site in rws-io/infra: names node2 and node3 (later, rws's)"]
+  CIM["cim's site in rws/technical's infra (rws's)"]
   CIM -.-> N2
   CIM -.-> N3
 ```
 
-What each needs, and whose each step is:
+The operations spaces, and whose each step is:
+
+| Organisation | The space | Its repository | Who makes it |
+| --- | --- | --- | --- |
+| roteoh | `roteoh/operations`, in roteoh's `.anfs` (`maxcole/.anfs`): `wsm create -i roteoh/operations --commit`, then `wsm install roteoh/operations` | `maxcole/roteoh-operations`, private (roteoh's repositories' naming) | the person: the GitHub repository (an outside service) and the `wsm` commands (the end-to-end test of space creation); the push |
+| rws | `rws/operations`, in `rws-io/.anfs`, the same commands | `rws-io/operations`, private | rws/technical, at the person's go (an rws-io write is never this space's: summit); the GitHub repository and the push the person's |
+
+What each host needs:
 
 | Host | Needs | Whose |
 | --- | --- | --- |
-| this Mac | Q1's source for roteoh (a: `maxcole/.anfs` made private first, talc's step; b: a private repository made on GitHub, `anfs source create roteoh/fleet <repo>`, `anfs source pull`); `fleet join roteoh/mbp2 [--source <label>] -n`, then without `-n` and with `--commit`; `anfs source push` | the person: the repository (an outside service), the join (it turns this Mac's live `machine.yml` into a link: tier 3, its own go), the push |
-| BP1 | rws/technical's agreement (summit); Q1's source for rws (a: `rws-io/.anfs`, private already); `ppm install anfs/fleet` if absent; `fleet join rws/bp1 [--source <label>] --commit`; the push | the person on BP1 (another host), pushing through their forwarded agent as BP1's clone was made; rws/technical agrees and records it on its board |
-| node3 | the same; after rws/technical's current lab work on it | the person on node3, at rws/technical's say |
-| node2 | the same; after its reinstall (node3's lab verified first: rws/technical's order) | the person on node2, at rws/technical's say |
+| this Mac | roteoh's operations space installed; the changed fleet (live here at its merge: linked sources); `fleet join roteoh/mbp2 -n`, then with `--commit`; the push | the person: the join turns this Mac's live `machine.yml` into a link (tier 3, its own go) |
+| BP1 | rws/technical's say; the release carrying the changed fleet (BP1 runs released formulas); `wsm install rws/operations` (the clone through the forwarded agent); `fleet join rws/bp1 --commit`; the push | the person on BP1 (another host) |
+| node3 | the same, after rws/technical's lab work on it | the person, at rws/technical's say |
+| node2 | the same, after its reinstall | the person, at rws/technical's say |
 
-From this Mac, with the sources pulled, `fleet node ls roteoh` and `fleet node ls rws` read every
-entry: the checks need no other host.
+From this Mac, with both operations spaces installed and pulled, `fleet node ls roteoh` and
+`fleet node ls rws` read every entry: the checks need no other host.
+
+## The later parts
+
+Each its own item once the joins are done, in Q9's order. What they build is Spec 4-8.
+
+1. **The tailnet through pim** (Spec 7; jar's blueprint). `fleet.yml`'s `tailnet:` (the tailnet's
+   id, the pim target's name, the hand-written rules); `fleet tailnet render` writing
+   `deployments/tailnet.yml`; first today's policy adopted whole into the hand-written block (the
+   blueprint's `overwrite_existing_policy` once), so the first plan changes nothing and every later
+   change is a reviewed diff; each node's tailnet join from `node.yml` over `fleet.yml`'s defaults,
+   replacing the one `config.yml` shared from rjayroach's user repository. Encrypted state (sushi)
+   before the first real saved plan; the provider's fetch, the OAuth client and the apply the
+   person's.
+2. **Services** (Spec 4, 6). `fleet/services/<id>/service.yml`, `fleet service ls|show|validate`;
+   each node's `serve.yml` rendered and applied there by `tsm serve apply`, which must also remove
+   a serve the file no longer declares (onyx's); the services' access rendered into the tailnet's
+   policy (the part above).
+3. **Fleet devices** (Spec 5). `fleet/devices/<person>/<name>.yml`, `fleet device ls|show|revoke`;
+   their grants rendered into the policy, their tokens by reference (the toolkit API's, lifeboat);
+   a revoked one's grants gone at the next render and apply. The phone (marsh) the first.
+4. **A service's public DNS** (Spec 8). A `dns-record` deployment rendered for a public service,
+   planned and applied by pim.
 
 ## Needs the person
 
-**Needs the person:** Q1 to Q6 below; then the hand steps of the milestone (its Plan, steps 3 to
-6), each asked at its point.
+**Needs the person:** Q1 to Q9 below (Q1 and Q2 the frontier); then the first piece's hand steps
+(its Plan, steps 2, 5 to 7), each asked at its point.
 
-1. **Where a fleet's nodes are stored** (the frontier). Who holds a fleet is settled (one
-   organisation: rooster, dresser Q11); where its nodes are written is not. Both options below are
-   built (rooster); talc (2026-12-30) lets every `.anfs` be private (each organisation's step on
-   GitHub), so privacy from the public no longer separates them. A third, a level above organisations, reverses rooster and dresser Q11,
-   needs code rooster removed and leaves no organisation owning it (summit): not argued further.
-   The facts: this Mac, roteoh's node, hosts anfs, cnfs, rws, lgat and roteoh, and a node's entry
-   (its adopted `machine.yml`) names every organisation it hosts and the sources it pulls; BP1,
-   node2 and node3 are rws's and host rws; LGAT's Mac is lgat's, and Roteoh writes into
-   `lgat-io/.anfs` (dresser Q10: the join's record); BP1 cannot yet pull `rws-io/.anfs` unattended
-   (yoga); a GitHub deploy key serves one repository; summit: a space works only in its
-   organisation's repositories.
-
-   a) **The organisation's `.anfs`** (rooster's default).
-   - For: talc names the fleet as part of what `.anfs` holds (its operation).
-   - For: one repository. Every host of the organisation clones `.anfs` already (its default
-     source, `organization.yml` linked), so join adds nothing to clone, push or grant; BP1's one
-     credential (yoga) covers its entry too.
-   - For: the default, nothing set on any host; summit holds (the organisation's own repository).
-   - Against: whoever may write `.anfs` may write a node's entry, and the entry's `machine.yml` says
-     which sources that host pulls: every space's agents of the organisation, and any other
-     organisation given write for its joins (Roteoh on `lgat-io/.anfs`).
-   - Against: every host that works for the organisation clones its nodes, its fleet or not (this
-     Mac would hold lgat's and rws's entries).
-   - Against: until talc's step is taken on GitHub (each `.anfs` made private, its organisation's
-     step), the entries are public; join asks first.
-
-   b) **A private source of its own, `fleet`** (`<org>/.fleet`, through `--source` or
-   `ANFS_FLEET_SOURCE`).
-   - For: only the fleet's operators read and write the entries; another organisation that writes
-     `.anfs` for a join (Roteoh on lgat's) cannot change what a node pulls.
-   - For: a host working for the organisation but outside its fleet does not clone its nodes.
-   - For: summit holds too (the same organisation's repository).
-   - Against: two repositories an organisation: two to clone, push and grant on every node, a
-     second deploy key or the App's installation widened (yoga), and a source created on a new host
-     before its join.
-   - Against: under talc `.anfs` is private already, so most installs (one organisation, one operator:
-     lifeboat's default) gain nothing for the second repository.
-
-   Rec: a, the organisation's `.anfs`, with b set for an organisation whose `.anfs` another
-   organisation writes (lgat, decided in dresser). Reason: talc puts the fleet there and the one
-   credential matters on BP1; the write risk exists only where another organisation writes
-   `.anfs`, and the setting already handles that. For the milestone: roteoh's and rws's nodes in
-   their `.anfs`, each made private first.
-2. **The node ids**: a node's id is its host's bus name where it has one (`ANFS_HOST`), not the
-   short host name join defaults to: `roteoh/mbp2`, `rws/bp1`, `rws/node2`, `rws/node3`; the ids
-   stay when node2 and node3 become Singapore and Rochester (a site's name is cim's). Rec: yes.
-3. **rws's nodes join by the person's hand**: the person runs `fleet join` on BP1, node3 and node2
-   (another host each: a go each) and pushes the entry with their forwarded agent, once, at join;
-   the nodes' unattended pulls are yoga's credential (the App, or a read-only deploy key
-   meanwhile); rws/technical agrees first and sets the timing (node2 last). Rec: yes.
-4. **Close rooster as done**: built and merged at 94ae2cbd, shipped in 0.51.0 and 0.52.0, its Spec
-   1-8 done; its Claude's choices confirmed (join's source order and `ANFS_FLEET_SOURCE` as the
-   setting, so core's format names no fleet; the public check kept as a guard under talc; join
-   needing the organisation first; no `fleet.yml`; no `fleet implode`); `fleet move` its own item.
-   Where a host's subscriptions and settings are configured is talc's open question, and may move
-   the setting later. Rec: yes.
-5. **The fleet's pages**: close village once the fleet plugin's own test passes on main
-   (`bin/plugin-test`, c9ec5f8b says it does), and remove `containers/fleet-ui` (on hold since
-   anfs-0ha10; its pages are the plugin's) in a kernel item of its own. Rec: yes.
-6. **The milestone joins and nothing more**: no bus link among rws's nodes, no federation, no
-   update policy, no remote stores; each comes after it, in Spec order, as its own item. Rec: yes.
+1. **The operations space: its name, where it lives, who makes it** (the frontier). a) a space
+   `operations` in each organisation's `.anfs`, with one private repository of its own
+   (`maxcole/roteoh-operations`, `rws-io/operations`), `fleet/` and `deployments/` at its top, no
+   document store of its own (its work is the technical space's items); roteoh's by the person, rws's
+   by rws/technical at the person's go; b) no new space: the technical space's `infra` repository
+   (rws's holds cim's site already), so every agent of the technical space writes the nodes'
+   entries. Rec: a, named `operations` (oboe's word; `ops` if the person prefers it short).
+2. **fleet's change to a space's repository** (kernel `packages/fleet`). Its home the operations
+   space's repository, found through `wsm repo list` as pim finds its deployments: by default
+   `<org>/operations`'s, rooster's setting renamed `ANFS_FLEET_REPOSITORY` (`--repository` for
+   `--source`) naming another; the layout `fleet/fleet.yml`, `fleet/nodes/<id>/`; `nodes` no longer
+   a catalog kind (`fleet node ls` counts); join needing the space installed; fleet's own pull
+   (`fleet pull`: wsm never pulls); `fleet.yml` read and validated, nothing derived yet; the
+   public check kept. Rec: yes.
+3. **The node ids** (the old Q2): a node's id is its host's bus name where it has one
+   (`ANFS_HOST`), not join's default short host name: `roteoh/mbp2`, `rws/bp1`, `rws/node2`,
+   `rws/node3`; the ids stay when node2 and node3 become Singapore and Rochester (cim's names).
+   Rec: yes.
+4. **rws's nodes join by the person's hand** (the old Q3): the person runs `fleet join` on BP1,
+   node3 and node2 (another host each: a go each) and pushes the entry through their forwarded
+   agent, once, at join; rws/technical agrees first and sets the timing (node2 last). Under oboe
+   each node now reads two private repositories (`.anfs`, `operations`): yoga's credential covers
+   both (the GitHub App on both, or a read-only deploy key each meanwhile). Rec: yes.
+5. **Close rooster as done** (the old Q4): built, merged at 94ae2cbd, shipped in 0.51.0 and
+   0.52.0. Kept from its choices: the public check (a guard), join needing the organisation first,
+   no `fleet implode`. Replaced today, built under Q2 here: the source setting (now the
+   repository's), "no `fleet.yml`". `fleet move` is no longer needed (nothing to move). Rec: yes.
+6. **The fleet's pages** (the old Q5): close village once the fleet plugin's `bin/plugin-test`
+   passes on main (c9ec5f8b says it does), and remove `containers/fleet-ui` (on hold since
+   anfs-0ha10) in a kernel item of its own; the plugin reads through fleet's commands, so Q2's
+   change reaches it unchanged. Rec: yes.
+7. **The words** (`domain-modeling`). New, developers': **fleet device**, "A person's phone,
+   tablet or computer that reaches a fleet's services over its tailnet without being one of its
+   fleet nodes; filed under the person in the operations space's repository" (Avoid: endpoint,
+   user device; leaf's Avoid: device stays, a host is never one); **fleet service**, "A container a
+   fleet node runs for the fleet, reached on its tailnet by name and port by the nodes and people
+   its access names", apart from core's service (anfsd, a background program). Reworded: fleet and
+   fleet node, "in its organisation's operations space's repository" for "in its sources".
+   Flagged for oboe's step 5: **operations space** trips the avoided "operation" (the term is
+   action) in `dsm validate`; settled as a term, the check stops flagging it. Rec: yes, all five.
+8. **The derivations** (Spec 6-8). a) each node's `serve.yml` rendered into
+   `fleet/nodes/<id>/serve.yml`, committed and linked as `~/.config/tailscale/serve.yml` on the
+   node (as `machine.yml` is), applied by `tsm serve apply`, which learns to remove what the file
+   drops; b) a service's name on the tailnet a port or path on its node's name (what tsm serves
+   today), a name of its own (Tailscale Services) later; c) `fleet tailnet render` and the public
+   DNS as Spec 7 and 8, rendered values committed, the apply the person's. Rec: yes to a, b, c.
+9. **The first piece, then the order of the later parts** (the old Q6 widened): the first piece
+   is the change and the joins and nothing more; then the tailnet through pim (today's policy
+   adopted first, so later changes are reviewed diffs; jar is being built now), services, fleet
+   devices, public DNS, each its own item; the bus, federation, the update policy and remote stores
+   after, in Spec order. Rec: yes.
 
 ## Plan
 
-For the milestone. The agents' steps are this space's (the fleet package is kernel's); the joins,
-the repositories and the pushes are the person's; rws's source is rws's.
+For the first piece. The agents' steps are this space's (fleet is kernel's); the repositories,
+the `wsm` commands for roteoh, the joins and the pushes are the person's; rws's space is
+rws/technical's.
 
 1. **The check on main** (an agent): in a temp HOME, `timeout 300 /opt/homebrew/bin/bats
-   packages/fleet/tests </dev/null` (21 tests; among them "join --source private (or
-   ANFS_FLEET_SOURCE): a private repository, nothing asked", "a second machine: its own entry in the
-   same fleet; node list has both, this one marked", "a rebuilt node: its entry wins, in its source;
-   a differing local machine.yml is kept aside, asked first", "leave: machine.yml a file again, with
-   the entry's content; the entry stays", "anfs implode with the fleet joined: the machine as before
-   anfs, the pushed entry kept") and `anfs tool validate packages/fleet`; the results logged here.
-   With Q5: the fleet plugin's `bin/plugin-test`.
-2. **Q1's answer in the docs** (an agent, kernel branch): a: fleet's README says the nodes live
-   in the organisation's private `.anfs` (talc), and when to set a source of their own; b: it and
-   the developers' glossary's fleet say a private source named `fleet`. Nothing else changes.
-3. **The note to rws/technical** (the coordinator): `agm message send --to rws/technical --kind
-   note`: rws's nodes join rws's fleet, in rws's source; its agreement and its timing. rws/technical
-   records it on its board.
-4. **This Mac** (the person): roteoh's `.anfs` private (talc; a) or the `fleet` source made (b),
-   then `fleet join roteoh/mbp2 -n` (b: `--source fleet`), the join with `--commit`, `anfs source push`. Check: `fleet show` names roteoh/mbp2;
+   packages/fleet/tests </dev/null` (21) and `anfs tool validate packages/fleet`; the results
+   logged here, the baseline for step 3.
+2. **The operations spaces** (Q1 a). roteoh: the person creates `maxcole/roteoh-operations`
+   (private), runs `wsm create -i roteoh/operations --commit` (its `repositories:` the new one) and
+   `wsm install roteoh/operations`, and pushes `maxcole/.anfs`. rws: the coordinator sends
+   `agm message send --to rws/technical --kind note` (rws's operations space, rws's nodes into it,
+   its agreement and timing); rws/technical makes `rws/operations` at the person's go, the person
+   creates `rws-io/operations`. Check: `wsm show roteoh/operations` lists the repository, cloned;
+   `wsm repo list` shows it.
+3. **fleet changed** (an agent, a kernel job, `packages/fleet`, Q2): the home, the setting, the
+   layout, the kind removed from `package.yml`, `fleet pull`, `fleet.yml` read and validated;
+   the README and the developers' glossary's fleet and fleet node (with Q7). Tests in
+   `packages/fleet/tests/fleet.bats` (a fake wsm on PATH, checked as the one found), new or
+   rewritten:
+   - "join: the entry in the operations space's repository, fleet/nodes/<node>, machine.yml linked back"
+   - "join with the operations space not installed: names wsm install, writes nothing"
+   - "ANFS_FLEET_REPOSITORY (or --repository): another space's repository, the entry there"
+   - "a node in two repositories is an error: node list and join name both"
+   - "join into a public repository: said and asked first; -y joins"
+   - "a rebuilt node: its entry wins; a differing local machine.yml kept aside, asked first"
+   - "a second machine: its own entry in the same fleet; node list has both, this one marked"
+   - "fleet.yml: read and validated (tailnet, hub, defaults, rules); none is no error"
+   - "leave: machine.yml a file again, with the entry's content; the entry stays"
+   - "anfs implode with the fleet joined: the machine as before anfs, the pushed entry kept"
+   The package's whole `bats packages/fleet/tests`, `anfs tool validate packages/fleet`,
+   `tests/ownership.sh`, `tests/layering.sh`, `tests/calls.sh`; merged ff-only (live on this Mac,
+   which is not joined: nothing of the person's changes). It reaches BP1, node3 and node2 in the
+   next release (the person's).
+4. **The record of the change** (an agent): rooster closed (Q5), the change and its commits
+   logged here.
+5. **This Mac** (the person; tier 3): `fleet join roteoh/mbp2 -n`, then `fleet join roteoh/mbp2
+   --commit`, the push of `maxcole/roteoh-operations`. Check: `fleet show` names roteoh/mbp2;
    `anfs organization ls` and `anfs updates show` give what they gave before.
-5. **BP1** (the person, at rws/technical's say): the same with `rws/bp1`, after `ppm install
-   anfs/fleet` if `fleet --version` fails; the push through the forwarded agent.
-6. **node3, then node2** (the person, at rws/technical's say; node2 after its reinstall).
-7. **The record** (an agent): from this Mac, `anfs source pull`, then `fleet node ls
+6. **BP1** (the person, at rws/technical's say, after the release): `wsm install rws/operations`,
+   `ppm install anfs/fleet` if `fleet --version` is older, then the join as on this Mac with
+   `rws/bp1`; the push through the forwarded agent.
+7. **node3, then node2** (the person, at rws/technical's say; node2 after its reinstall).
+8. **The record** (an agent): from this Mac, `fleet pull` for each fleet, then `fleet node ls
    roteoh --json`, `fleet node ls rws --json` and `fleet node validate` for each, logged here with
    each join's commit.
 
-Done when: `fleet node ls roteoh` lists mbp2 and `fleet node ls rws` lists bp1, node2 and node3,
-each in its fleet's source and pushed; `fleet node validate` passes on both; `anfs catalog list
-nodes` counts four; on each host `anfs organization ls` and `anfs updates show` are as before the
-join.
+Done when: fleet.bats passes with the tests above; `fleet node ls roteoh` lists mbp2 and `fleet
+node ls rws` lists bp1, node3 and node2, each entry under `fleet/nodes/` of its organisation's
+operations repository and pushed; `fleet node validate` passes on both; on each host `anfs
+organization ls` and `anfs updates show` are as before its join.
 
-Undo: on any node, `fleet leave` (its `machine.yml` a file again, the entry's content); its entry
-removed by a commit in the fleet's source (`git revert` of the join's commit), pushed by the
-person. A private repository made for Q1 is deleted only by the person (tier 3). Nothing else on
-any host changes.
+Undo: fleet's change by `git revert` of its merge in kernel (no fleet existed before it); on any
+node `fleet leave` (its `machine.yml` a file again, the entry's content), its entry removed by a
+`git revert` of the join's commit in the operations repository, pushed by the person; a space by
+`wsm remove <org>/operations` (the link) and a commit removing it from its `.anfs`. A GitHub
+repository made for Q1 is deleted only by the person (tier 3). Nothing else on any host changes.
 
 ## Log
 
 ### 2026-12-30
 
+- Rewritten under oboe (the coordinator, 2026-12-30): the fleet in an operations space's repository (the person's layout: fleet.yml, nodes, services, fleet devices; serve.yml, the tailnet through pim and public DNS derived); Spec, related items, the first piece of work (fleet changed to a space's repository, the operations spaces for roteoh and rws, the four joins), the later parts and the Plan rewritten; a fresh batch Q1-Q9 (old Q2-Q6 restated as Q3-Q6, Q9). Title from "an organisation's fleet nodes in its sources". The text before is 887ac65.
 - Q1 (the person, 2026-12-30, oboe anfs-mh1cm): the fleet goes in an operations space's repository, reversing Q1 a (nodes in the owner's .anfs).
 - Q1 reopened (the person, 2026-12-30): the repository scope rule (oboe, anfs-mh1cm): .anfs the organisation, sources definitions, a space's repository instances; nodes, services, fleet devices and the tailnet's values are instances, so the fleet goes in an operations space's repository. Q1 and the device layout are asked again under it.
 - Q1 a (the person, 2026-12-30): a fleet's nodes ship in the owner's .anfs, to keep it simple while in development; the case against (the access boundary, a node hosting several organisations) is reviewed after fleet as a security item of its own, before the first public release.
