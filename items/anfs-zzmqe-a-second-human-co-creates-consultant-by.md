@@ -6,6 +6,7 @@ kind: plan
 state: draft
 unit_id: agents
 needs: person
+tags: [security]
 name: hinge
 created_at: "2026-12-20T07:58:50+08:00"
 generated: {by: claude-code, at: "2026-12-20T07:56:59+08:00"}
