@@ -209,6 +209,7 @@ resource) stays as it is.
 - [anfs-eg9ko](../items/anfs-eg9ko-pin-and-upgrade-channels-the-machine-s.md) plan, draft: Pin and upgrade: channels, the machine's pins, anfs upgrade, and the ui's automatic-upgrade switch
 - [anfs-xjqse](../items/anfs-xjqse-sources-in-a-space-and-at-the-machine.md) idea, draft: Sources in a space and at the machine: the words and space.yml's keys, after XDG and node settings
 - [anfs-3l4nz](../items/anfs-3l4nz-psm-s-pmm-s-vrm-s-stm-s-and-agm-s-files.md) plan, draft: psm's, pmm's, vrm's, stm's and agm's files read around them: core, wsm, fleet, rsm, rpi-imager
+- [anfs-xd0jk](../items/anfs-xd0jk-publishers-apart-from-operation-anfs.md) plan, draft: Publishers apart from operation: .anfs private, published package repos public, subscribed alone
 - [anfs-3yf4](../items/anfs-3yf4-inventory.md) plan, done: inventory
 - [anfs-8hpd](../items/anfs-8hpd-cleanup.md) plan, done: Cleanup after the inventory
 - [anfs-6jk9](../items/anfs-6jk9-skills.md) plan, done: Skills: live source skills, npx for the rest
