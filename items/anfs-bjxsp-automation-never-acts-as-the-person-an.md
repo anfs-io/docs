@@ -6,6 +6,7 @@ kind: plan
 state: draft
 unit_id: setup
 needs: person
+tags: [security, opening-night]
 name: starling
 created_at: "2026-12-21T11:18:34+08:00"
 generated: {by: claude-code, at: "2026-12-21T11:18:27+08:00"}
