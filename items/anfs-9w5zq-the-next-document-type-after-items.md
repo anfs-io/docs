@@ -61,6 +61,8 @@ Read only: no code changed.
 
 **Decided:** (the person, 2026-12-30) Q4's file name: `reports/<id>-<slug>.md`, as items. And a rule for Quire (to write into QUIRE.md): every record a Quire document type keeps in git is `<type's plural>/<id>-<slug>.md`: the type's directory (items, reports, ...), the store-allocated id, then a slug for people browsing; tools go by the front matter's `id`. Q10: cowboy folds into the reports round. Q11: `report definition` a consumers' term, "document type" never "schema" (`recipient` waits with people). Q12: after reports, releases (vrm), then contexts (cxm), then fleet's records; agm's messages stay the events spec's.
 
+**Decided:** (the person, 2026-12-30, "go") Quire's types are stored as JSON: `item.schema.json` (converted from item.schema.yml, its comments moved into `description`, maintainers' notes into `$comment`), `item.json` for its values, `report.schema.json` and `report.json` new; the principle into QUIRE.md: each file in its ecosystem's native format (HCL for OpenTofu, YAML for what people edit, JSON for contracts between programs); the toolkit's settings schemas (`section.schema.yml`, `space.schema.yml`) stay YAML. The reports build goes: cowboy, Quire 2's report type, rsm's report list and show in the toolkit API, rsm's views for dsmd, anfs-model's Report, the 7 reports migrated to ids and `reports/<id>-<slug>.md`; the ui's report pages after dill.
+
 Q3, Q5-Q9 wait with Q2 (deferred). (Q3, Q5-Q9 wait with Q2). The questions as asked:
 
 1. Reports next: the space's report first, a person's once hrm's people and seats are filled.
