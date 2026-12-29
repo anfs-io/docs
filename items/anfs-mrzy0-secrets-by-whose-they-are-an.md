@@ -71,4 +71,5 @@ crocus (anfs-c3tc), alley (anfs-j9te), trumpet (anfs-qnx7), syrup (anfs-0pj3), p
 
 ### 2026-12-30
 
+- Q4's 'the repository that holds it' is wombat's (anfs-imyze, built 2026-12-30) instances: true, not holds:: the secrets map is an instance directory of a flagged repository, declared in vsm's package.yml (meta.instances) when sardine (anfs-ftkl4) builds it, found through wsm repo find.
 - state: draft → done (claude): the review decided (Q1-Q11); the build is sardine's (anfs-ftkl4)
