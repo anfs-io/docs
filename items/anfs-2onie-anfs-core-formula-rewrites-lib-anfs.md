@@ -5,6 +5,7 @@ title: "anfs-core formula rewrites lib/anfs/VERSION that the 0.52.0 tarball carr
 kind: bug
 state: draft
 unit_id: setup
+tags: [opening-night]
 name: sandbar
 created_at: "2026-12-29T17:21:25+08:00"
 generated: {by: claude, at: "2026-12-29T17:21:25+08:00"}
