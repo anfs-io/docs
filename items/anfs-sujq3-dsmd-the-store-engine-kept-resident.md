@@ -16,9 +16,401 @@ generated: {by: claude, at: "2026-12-29T19:48:15+08:00"}
 
 The person (2026-12-29): a page that takes 20 seconds is impossible, even for 10 or 20 rows. The store engine is kept resident: dsmd, a service that holds each document store's index in memory and answers the tools' reads and writes in milliseconds, keeping wim's rules, the toolkit API's grants and the bus's events. The quire-orm spike measured the gap: through the tools a warm find is 153 ms, a where over every item 167 ms, a save 1.6 s (about 6 s after another write, wim's re-index), the ui's /items 14-16 s cold; the files adapter's cache design opens a store in 12 ms and answers in under 1 ms (spike README, "The numbers").
 
-## Design first, then built in the spike
+## Spec
 
-1. Design (this item's Spec and numbered questions for the person): what dsmd owns and what stays in dsm and wim; how the tools reach it (anfsd's fast path, a socket of its own, or in-process in anfsd); the index in memory and how it stays true (git as the source; a write's commit; another writer, a pull, a hand edit: file events or a check by mtime as the files adapter does); wim's computed rules (progress from trailers, blocked, aliases) served warm; writes (validation, the commit and its trailer, the event); start, stop and its unit (linger, launchd/systemd, as anfsd and nats); what happens with dsmd down (the tools as today, slower, never wrong); fleet (a store on another host answers through its dsmd); the budget (a list page's reads under 100 ms, a save under 200 ms) and how it is measured.
-2. Then built in the quire-orm spike as a vertical slice: dsmd, the models over it (the tools adapter), and the ui's items list and item page on the models, measured against today's.
+Written 2026-12-29 against kernel main (dsm's index schema 18, FORMAT 3.1), runtime f5c2a82,
+the quire-orm spike (sdk branch quire-orm, 91b35b5, read only) and the document store as it was
+that day. Prior art: quill (anfs-g4rko: dsmd may cache the registry), d9ylx (dsm a tool or a
+service, pros and cons open), zinc (anfs-o3ny7: one write boundary a service can take over),
+pasture (anfs-s38n0: the four layers, dsmd left open, Q12), seaside (anfs-2ie2u: models over the
+tools, the files adapter never loaded by anfs, Q12; a store on another host answers through a
+tool there), hearth (anfs-vpwr0: wim's computed rules stay wim's code), padlock (anfs-60e8g: the
+undo, smoke and timings paragraphs). Every number below is this Mac's (Apple M1 Pro), wall clock,
+best of 3, reads only, unless it says it is the spike's.
 
-Prior art in the store: quill (anfs-g4rko, a registry kept in memory by dsmd), d9ylx (dsm, a tool or a service), zinc (anfs-o3ny7, the write boundary), pasture (anfs-s38n0), seaside (anfs-2ie2u) and the spike's README.
+### 1. Where a page's time goes today
+
+**Calls per page**, from the code (`packages/wim/ui/plugin.rb`, `lib/lists.rb`,
+`lib/counts.rb`, `lib/wim_ui.rb`; dsm's plugin's rail counts), each one tool process through
+anfsd's fast path (at most 16 at once, `ANFS_ANFSD_RPC_MAX`), each kept by the ui 15 s and
+served stale up to 600 s while read again (sdk `cache.rb`, `TTL`, `STALE_TTL`):
+
+| Page | Calls (ms each, measured 2026-12-29) | Calls |
+|---|---|---:|
+| `/anfs/technical/items` | the stores at once: `dsm store list` 99, `wsm repo list` 355, `wsm space list` 477; the store's version, `dsm count` 295; the list, `wim list --up` 767 (skipped when the version is the one kept); the rail: `wim count` over the 3 stores 842, `dsm count` over them 659 | 7 |
+| an item's page | the stores (3, as above); at once `wim show` 966, `dsm question list` 274, `wim graph show` 858; the rail's 2 | 8 |
+
+So a page whose reads are all cold costs about the slowest call of each group, summed: ~2 s for
+the list, ~2.5 s for an item. The 9-16 s (and 24 s for rws's, 33 s for cnfs's item pages, the
+coordinator's measures) is wim's cache: it holds the whole store under the store's version, so
+**any commit to the store** (an agent's `wim log create`, every few minutes on a busy day)
+invalidates it whole, and the next `wim list`, `wim count`, `wim show` and `wim graph show`
+each rebuild it (~5 s each, the spike's), racing one another. The ui's stale cache hides some of it
+and shows a page older than the save that preceded it.
+
+**One call's ~300 ms**, `dsm list --json` (312 ms), traced (`bash -x` with timestamps) and its
+parts timed alone:
+
+| Part | ms |
+|---|---:|
+| bash's start, core's libraries, the kinds register (`dsm --version` 85; `bash -c true` 9) | ~85 |
+| the freshness check: 11 git processes (rev-parse 8, hash-object 7, status 14, a `for-each-ref` per counted repo: 8 of them at ~8), the event cursor's stat | ~100 |
+| the query, its JSON made by SQLite itself (`json_object` over `front_matter`: 1 sqlite3, 9) | ~9 |
+| jq, twice (the name rule's SQL, not the output; ~4 each) | ~8 |
+| bash between them: the argv, building the SQL, printf | ~110 |
+
+A wim call adds its own start and a **whole dsm process** for the store's version: `wim list`
+(503) is wim's start (73), `dsm index --json` (303, its own start and freshness), then `source` of
+its cached script of the store's arrays and the rows shaped again in bash. `wim show` (966) runs
+`dsm store path` and `dsm record show` (two dsm processes, each with its freshness check), then
+three `git hash-object`. The serialising is not the cost (section 6): the processes and the
+checks around them are.
+
+**What dsmd removes**: the nested dsm processes (a call on a socket, under 1 ms), the
+freshness check (dsmd knows the version: section 4), wim's whole-store rebuild (section 2: ~30 ms
+on dsmd's rows), and, for a read answered from the cache (section 3), the tool's process
+altogether. **What is left**: on a cache miss, the tool's start (~75 ms) and its shaping;
+anfsd's relay (~1 ms); the ui's own render (17 ms for an item, 57 ms for the list, warm: hearth's
+baseline); and on a write, `git commit` (26 ms, the spike's).
+
+### 2. What dsmd owns, and what stays dsm's and wim's
+
+dsmd is the store engine kept running: it holds, per document store, what dsm's index holds,
+in memory, and answers the store engine's reads and writes. It never learns what a field means
+(the document layers: the engine "never knowing what a field means"); a tool's meaning stays in
+the tool.
+
+| | dsmd (the store engine, running) | dsm's commands (tools) | wim (tool) |
+|---|---|---|---|
+| Holds | each store's records (path, type, id, name, front matter, blob), `record_links` both ways, the commits and trailers naming each record, the branches naming one, the version; bodies read from disk when asked | the SQLite index on disk (section 6); search, validate, history, questions, notices, docs | Quire's meaning for items: the derived fields, the checks, the unit's list |
+| Answers | `dsm record list` (filters by field with globs, ids in bulk, pages), `record show`, resolve (id or name to record), links and backlinks, the version (`dsm index --json`'s), and writes (section 5) | as today, reading through dsmd when it is up (their freshness check becomes one call) | as today; its load reads dsmd's rows |
+| Never | a kind's states, blocked, progress, a name's rule beyond the store engine's (the field that holds a word) | a file another tool keeps | a file |
+
+**wim's rules, warm.** They stay wim's code, one implementation, in wim's process. What changes
+is wim's load: today it turns dsm's JSON into a bash script of arrays (jq), sources it, and
+computes blocked, blocks, depth and progress in bash loops over the whole store; that is the ~5 s
+after every change. Instead, one jq program in wim's package (`derive.jq`) computes the derived
+fields (FORMAT 7, 7.1) over the store's rows and commit facts, as JSON, and wim's load uses it
+always, dsmd up or down. Measured: a sketch of it over this store's 1,118 records (blocked,
+blocks, depth) takes 29 ms with jq's start, and agrees with `wim list --json` on every one of
+the 1,071 items (109 blocked). wim keeps its result under the store's version as today, so a
+change costs ~30 ms, not ~5 s. The other ways, weighed (Q2): a second implementation of the
+rules inside dsmd (puts meaning in the store engine); a resident wim in another language (a
+second implementation); cached results alone (the 5 s stays, moved onto the save's path).
+
+### 3. How the tools and the ui reach it
+
+- **Its own sockets**, two, as anfs rpc's on Linux: read and write, mode 0600, at the place
+  the paths register gives (a new entry; Linux under `$XDG_RUNTIME_DIR/anfs/`, macOS under
+  `$ANFS_STATE_HOME`), speaking the toolkit API's wire (JSON-RPC 2.0, a request per line, its
+  errors, `version`/`--if` and 75). Never TCP, never the network: a container or another host
+  reaches it only through anfsd.
+- **The ui changes nothing on the wire**: it keeps its one connection to anfsd. anfsd's fast
+  path forwards the methods a package declares as served by a resident server (dsm's
+  package.yml names its engine methods and `dsmd`; core names no package) to that server's
+  socket, under the grant anfsd already checks from its table; a refused connection falls back to
+  running the tool, as now.
+- **A read's result cached by store version** (Q4), in anfsd's fast path: a read declared
+  cacheable (`cli_cmd ... --cache store`: wim's list, show, count, graph; dsm's count, question
+  list) is answered from the cache when every store it names (its `--store`s, the stores above
+  for `--up`) is at the version it was read at; dsmd gives the versions (one call, ~0.1 ms).
+  Never stale: a moved version is a miss; one read runs at a time per key, others wait for it;
+  after a version moves, the reads asked in the last ten minutes are run again in the
+  background, so the page after a save finds them. The tools' own versions are part of the key
+  (an upgrade empties it, as anfsd's table goes stale on ppm's tracker). The ui's 15 s/600 s
+  stale cache then goes for these reads (it is what shows a page older than its save).
+- **The tools** (bash) reach dsmd through its binary as a client (`dsmd call <method> <json>`, a
+  Go start of ~3 ms), when its socket answers; otherwise their own path (section 8).
+- **The grants** stay the toolkit API's, read and write, checked by anfsd as now. dsmd trusts its
+  socket's peer (the account that owns it, by the file's mode) and refuses a write on the read socket.
+- **Language and home** (Q1): Go, its own binary (`go/cmd/dsmd` in anfs-io/runtime, beside
+  anfsd), its package `anfs/dsmd` in kernel. Why: a resident service on every host, Debian
+  servers and fleet included, where no package installs Ruby (the ui's Ruby is in its container);
+  one pinned binary as anfsd and nats are; ~20-30 MB (section 10); the wire, the listeners and
+  fsnotify already in runtime's Go (`internal/rpc`, the shipper). Against: the spike's cache
+  design and surgical writer are Ruby, so they are ported (~1,500 lines), and a YAML writer
+  that keeps every byte but the changed keys is written again in Go. Not inside anfsd: anfsd has
+  "no logic of its own" (the CLI's table), its install is the person's by hand because it
+  restarts the bus, and a store engine's fault would stop dispatch. Not Ruby: a runtime on every
+  host for one service, and the open gem's files adapter loaded by anfs (seaside Q12). wim's rules
+  stay bash and jq (section 2), whatever dsmd's language.
+- **Scope** (Q3): one dsmd per user per host (as anfsd), for every store of every organisation
+  dsm lists there. Each store is its own snapshot, loaded on first ask and kept; a fault in one
+  store's handling is recovered and marks that store unknown (it reloads; the others answer).
+  One process per store would mean a unit per store, a watcher and ~13 MB each, and a store added
+  needing an install; one per organisation buys nothing today, since one host's API reads every
+  organisation's stores (seaside Q7) and at fleet the token's scope is checked at the API's door,
+  not in dsmd.
+
+### 4. The index in memory, and how it stays true
+
+- **Git is the source.** dsmd holds only what dsm's index holds; deleting its state loses
+  nothing.
+- **Its own writes** are applied to its snapshot when their commit succeeds, before it answers:
+  a read after a write it made never sees the old value.
+- **Other writers** (a tool run while dsmd was down, a hand edit, a pull, an agent's commit in a
+  code repo counted for progress, a branch made): file events (FSEvents on macOS, inotify on
+  Linux, through fsnotify) on the store's tree and on each counted repo's `.git` (HEAD, refs,
+  packed-refs), debounced 100 ms; then dsm's own incremental refresh (`dsm index`, the one code
+  that builds the index: section 6) and the changed rows read back from SQLite by blob. Visible within ~0.5 s
+  (`dsm index` when little changed: 303 ms). A lost event (FSEvents' must-scan, inotify's
+  overflow) rescans that store; a reconcile every 30 s (the shipper's period) compares HEAD, the
+  status and the refs with what the snapshot was built from.
+- **A file's identity is its blob**, not its mtime and size (the spike's caveat: an edit in the
+  same tick of the same size is missed by an mtime check).
+- **A reader mid-write** sees the snapshot of its moment: each store's snapshot is immutable and
+  swapped whole after a write's commit (or after a refresh); never half a write.
+- **Every answer carries the version** it was read at; `fresh: true` makes dsmd run the
+  reconcile's check first (~20 ms) for a caller that must be sure (a validate, a release gate).
+
+### 5. Writes
+
+1. A client writes through the tool, as now: the models call `wim.item.update` (the
+   tool applies Quire: the enum, a cycle refused, a name unique, `--if`), never dsmd directly.
+2. The tool hands the store engine values, not text (zinc), and with dsmd up the engine is
+   dsmd: `dsm.record.update` (or a batch: the record and its unit's list in one commit).
+3. dsmd: writes to a store in order, one at a time; `--if` checked against the
+   snapshot and the file's blob on disk (a hand edit since the read is refused, 75); the bytes
+   written (only the changed keys' lines, a new key where the schema's order puts it, every other
+   byte kept, re-read and compared before the commit: the spike's writer); `git commit --only --
+   <paths>` with the trailers the tool passes (`Dsm-Item:`, the agent's); the snapshot swapped;
+   the new version answered. git's `index.lock` held by another process: retried up to 2 s, then
+   busy.
+4. The tool logs its event (`item.updated`, events.sh, as today: tools hold no bus client, anfsd
+   ships it).
+5. With dsmd down, step 2 is `dsm record update` as now. The two writers are held equal by a
+   test: the same values on twenty items give the same bytes (zinc's smoke).
+
+The ~6 s after a write goes: wim's next load is ~30 ms (section 2). A save's estimate: wim's
+start 75, its checks on the cached derived fields ~20, dsmd's write 13 and commit 26, the event
+~5: ~140 ms (Q9's warm workers would take ~70 off it).
+
+### 6. dsm's SQLite index and wim's cache, with dsmd; JSON in SQLite
+
+- **The SQLite index stays** (Q7): it is dsmd's warm start (rows loaded from it in ~10 ms,
+  not every file parsed), the tools' whole path when dsmd is down, search (FTS5: records, docs,
+  commits, questions, notices), validate, history, and ad-hoc reads. dsmd keeps it current by
+  running `dsm index` behind changes (section 4), so the tools' freshness checks find it current
+  and dsm keeps one code that builds the index and one front-matter parser. It is not replaced.
+- **wim's cache** becomes small: the derived fields as JSON under the store's version (section 2),
+  not a script of bash arrays and a copy of the store's tree. Today: 250 MB in
+  `~/.cache/anfs/tools/wim`.
+- **JSON in SQLite is half done.** `records.front_matter` is already the whole front matter as
+  JSON, `record_links` is normalised, and `dsm list --json` already has SQLite emit its JSON
+  (`json_object`, `format/records.sh:807`); its two jq runs build SQL, not output. Measured on a
+  copy of the index: SQLite's JSON of every item's front matter 9 ms with its process, a filtered
+  one with `->>` 8 ms; the same through jq 17 ms; the spike builds every item's record from JSON
+  in 1.5-3.3 ms. The person's "serialise and deserialise for nothing" is real as a chain (files,
+  SQLite, JSON, wim's bash arrays, JSON again, the SDK's objects), but its serialising steps cost
+  ~10 ms together; what costs is a process per step and a freshness check per process.
+- **The minimal chain.** With dsmd: memory, JSON on a socket, anfsd's relay, the SDK's parse,
+  records: no process. Without: one tool process whose SQLite emits the JSON, no nested dsm, no
+  bash arrays: ~150 ms.
+- **What is left to do on SQLite**: wim's load on JSON (`derive.jq`, section 2), the step that
+  pays; generated columns or JSON indexes for the fields filtered on (state, unit_id, kind,
+  priority, needs) only when a bench shows the scan (at 1,118 rows a `json_extract` scan is
+  under 5 ms; at 20k, `dsm bench` list is 4.1 s, mostly not SQL); JSONB not now (smaller, faster to
+  extract, but `front_matter` is read as text by every reader).
+- **attr_json** is ActiveRecord's (typed attributes over a JSON column, jsonb first). The models
+  are ActiveModel over the tools, and no client opens the SQLite file (the document layers;
+  seaside Q12), so it fits only a Ruby service using ActiveRecord on that file, which this design
+  is not. Rec: not used (Q8).
+- **Stale indexes**: `~/.cache/anfs/tools/dsm` holds 190 MB, ~115 MB of it for sources gone or
+  moved: `anfs.sqlite3` (schema 17, this store before its id), `docs-b83935a3` (16, the store at
+  `~/.local/share/anfs/spaces/anfs/technical/docs`, before the organisations' paths),
+  `docs-0a247db3` (16, `work/wim/docs`), `docs-dd4b62b9` (16, `jobs/wim-cnfs/docs`),
+  `docs-1c4645c9` (16, a workflow-spike sandbox), `docs-clone-8b972588` (17, hearth's scratch
+  clone). The live three: vl3fvukzbv 38 MB, ivdxrlls6k (cnfs) 11 MB, j5ftceiysh (rws) 1 MB.
+  Their cleanup is its own item.
+
+### 7. Lifecycle and the package
+
+- **`anfs/dsmd`**, layer `agents`, depends on `dsm` and `linger`; in the `bus` stack beside
+  anfsd (which forwards to it). Its binary pinned (`pins.yml`) as anfsd's, or `ANFS_DSMD_BIN` (a
+  build from source) until runtime releases it.
+- **Its unit**, written by `post_install` as anfsd's (lib/anfs/service.sh): launchd
+  `io.anfs.dsmd` (`KeepAlive`, `ThrottleInterval` 10), systemd user `dsmd.service`
+  (`Restart=on-failure`, `RestartSec=5`), linger for a host with no login. Started at login, not by
+  its socket: its value is being warm.
+- **Start**: `dsm store list`; each store loaded on first ask (`dsm index`, then its rows from
+  SQLite), the stores asked last time loaded at once (a list in its state). **Stop**: the writes in
+  flight finish, the sockets closed; the tools fall back.
+- **Shown and undone**: `ppm install -n anfs/dsmd` shows the binary, the unit and its load;
+  `post_remove` unloads and deletes them; `anfs implode` does it too; its state and cache are
+  rebuildable and deleted. An upgrade is a restart, nothing migrated. `anfs bus status` gains a
+  `dsmd` row (its stores, their versions, the last rescan).
+
+### 8. dsmd down or not installed
+
+The tools work as today, slower, never wrong: the client's connect fails in under 1 ms and the
+tool takes its own path (its index and its freshness check); anfsd's forward is refused and it
+runs the tool; the cache's misses run the tool. dsmd answers only for a store whose snapshot it
+has checked: a store it is unsure of (a lost event, a failed refresh, a fault) answers "not
+loaded", and the caller takes the tool's path until it is rescanned. The bench's down set holds
+the answers equal both ways.
+
+### 9. Fleet
+
+A host's dsmd serves only that host's stores and never listens on the network. A store on
+another host answers through that host's toolkit API (over the tailnet, a token), whose fast
+path forwards to its dsmd: seaside's `Store` model maps the store's id to its host (badger's fleet
+entry, anfs-gu7u9), the model holds a client per host (`Model.client_for(store_id)`). Reads only
+across hosts; a write goes to the store's own host's tools under a write token. dsmd's versions let
+the client keep another host's answers until that host's version moves (one cheap call). What an
+organisation may read of another host is the token's scope at that host's API, never dsmd's.
+
+### 10. Memory
+
+Measured on this store's rows (1,118 records; copied from the index, loaded as parsed JSON):
+
+| Held | Go (heap) | Ruby (RSS) |
+|---|---:|---:|
+| rows only (path, type, id, name, blob, front matter: 335 KB of JSON) | 1.4 MB | 1.9 MB |
+| with bodies (5.7 MB of text) | 7.3 MB | 13.5 MB |
+| the process before any row | ~13 MB (anfsd: 24 MB RSS) | 40 MB (activemodel, activesupport) |
+
+The commits (6,115), their items (5,715) and the links (11,041) add an estimated 2-3 MB. This
+host's three stores (1,366 records): **~25 MB in Go, rows only** (bodies read from disk when
+asked); ~55 MB in Ruby. Ten stores of this size: ~45 MB in Go.
+
+### 11. The budget, how it is measured, and the order
+
+| Measure | Today | Budget |
+|---|---:|---:|
+| the list page's reads, warm (the calls of section 1) | ~2 s, 9-16 s after a change | < 100 ms |
+| the first list after a save | ~5 s (wim's rebuild) | < 300 ms |
+| an item page's reads | ~2.5 s | < 100 ms |
+| a save, its commit included | 1.6 s, ~6 s after another write | < 200 ms |
+| an outside change visible | at the next read | < 1 s |
+| dsmd's cold start, one store with a current index | - | < 1 s (`dsm index` 303 + rows ~10) |
+| a store's first index ever | 13 s (the spike's fresh sandbox) | unchanged: the install warms it |
+
+- **How**: the bench sets (`packages/wim/bench/run`, `packages/dsm/bench/run`, best of 3, 1k
+  and 5k), each gaining a `dsmd` set; the live set on a pinned docs commit (padlock Q17); the
+  ui's two pages cold and warm, read by a GET (today's ui) and through the slice's pages; each page's
+  calls counted (`Store.calls`, the spike's).
+- **Recorded over time** (Q11): vrm perf's row shape (a row per benchmark and size), one row per
+  run with its commit and a label (`before`, the step's name, `after`), appended to a TSV beside
+  this item in the store; the baseline taken on main before any change; vrm's release rows at
+  the next release as now.
+- **The regression rule**: a budget is a failing test in the slice's bench, not a target; and
+  padlock's rule holds (a live read 25% slower than the last recorded run stops the merge for
+  the person).
+- **The order** (the person leans to it, Q10): agreed, as two steps. First the baseline, then
+  "JSON first" on kernel: wim's load on `derive.jq`, wim asking dsm once rather than through nested
+  processes, measured; it is small, needs no new service, and is dsmd's down path and wim's load
+  whatever comes next (pages from ~2 s and 9-16 s to about 1 s). Then dsmd, in the spike, for
+  under 100 ms. The cache (section 3) and the warm workers (Q9) after.
+
+### 12. The slice in the spike
+
+The person (2026-12-29): the spike is the slice: dsmd, the models over it, and the ui's items list
+and item page on the models, measured; dill's other pages land on main after. It mirrors section
+2-5 with stand-ins where the change is another repo's:
+
+- **dsmd** in Go, in the spike (`spikes/quire-orm/dsmd/`, its own module), on the files
+  adapter's cache design: rows by blob, an inverted index per reference field, loaded from dsm's
+  SQLite, the watcher and reconcile, the snapshots, the writer ported from `front_matter.rb`, the
+  two sockets on the toolkit API's wire.
+- **wim's load on JSON**, as a stand-in: `bin/wim-derive` (dsmd's rows, `derive.jq`, wim list's
+  JSON shape) and `bin/wim-update` (wim's checks over the derived rows, then dsmd's write). The
+  kernel's wim gets it in step one (section 11), not from the spike.
+- **The cache**, as a stand-in in the models' new `dsmd` adapter (wim's answers kept by the
+  versions dsmd gives), where anfsd's fast path keeps it later.
+- **The pages**: a Roda and Phlex app in the spike (`app/ui/`), the items list (the filter
+  sidebar's facets as wim's plugin has them) and an item's page (its blocked_by and blocks
+  preloaded, its graph both ways from the derived fields, its questions), on the models, under
+  strict_loading, run on the host.
+- **Reused from the spike**: the Registry, the models and their associations, the adapter seam
+  and its conformance tests, `Store.calls`, the sandbox's copies, `bin/bench`; the cache design
+  (rows by file, an inverted index per reference field) and the surgical writer, ported to Go.
+
+### 13. Risks, and what is left out
+
+- **Two writers** (Go when dsmd is up, dsm's bash when it is down) drifting: the bytes test of
+  section 5, and zinc first, so both write from values.
+- **A missed change**: blobs not mtimes, rescans on a lost event, the 30 s reconcile, `fresh:
+  true`; a store in doubt answers "not loaded", never stale.
+- **The cache's key** missing an input (a store above, `quire.yml`, a tool's version): every
+  input a read names is in the key, and a read that names one the key lacks is not declared
+  cacheable.
+- **Memory with bodies** grows with the stores' text: bodies stay on disk.
+- **Left out**: dsm's other readers (search, validate, history) stay on SQLite; wim's
+  `validate` and the unit's list render on dsmd come after; a write across stores; the warm tool
+  workers (Q9); the registry of ids across stores (quill) stays an idea, though dsmd is where it
+  would live; the stale caches' cleanup is its own item.
+
+**Needs the person:** Q1-Q11 below (a batch; `y all` takes every Rec).
+
+1. **dsmd's language and home.** a) Go, its own binary in anfs-io/runtime, package `anfs/dsmd`
+   in kernel; b) inside anfsd; c) Ruby, the spike's cache design as is; d) a bash service.
+   Rec: a (no Ruby on servers, one pinned binary, ~25 MB, runtime's wire and fsnotify reused; anfsd
+   keeps no logic of its own).
+2. **wim's rules, warm.** a) one jq program in wim (`derive.jq`) for the derived fields, used by
+   wim's load always, over dsmd's rows when it is up (one implementation; ~30 ms, not ~5 s); b) a
+   second implementation in dsmd; c) a resident wim in another language; d) cached results only.
+   Rec: a.
+3. **Scope.** One dsmd per user per host for every store of every organisation, each store its own
+   snapshot, a fault marking only that store unknown; not one per store or per organisation (grants
+   stay at the API's door). Rec: yes.
+4. **How it is reached.** Two unix sockets of its own (read, write) on the toolkit API's wire;
+   anfsd forwards the engine methods a package declares, and keeps a read's result by store
+   version (never stale, run again in the background after a change); the tools call it through
+   `dsmd call`; the ui's stale cache goes for these reads. Rec: yes.
+5. **Keeping it true.** File events on the store and its counted repos' `.git`, a rescan on a
+   lost event, a 30 s reconcile, blobs not mtimes, `fresh: true` for a caller that must be sure;
+   rather than the spike's stat of every file on each request. Rec: yes.
+6. **Writes.** Through the tool always; dsmd is the engine's boundary when it is up (writes to a
+   store in order, `--if` against memory and disk, the spike's surgical writer, one commit with the
+   tool's trailers); the event stays the tool's; zinc lands first, and a test holds the bash and
+   Go writers' bytes equal. Rec: yes.
+7. **dsm's SQLite index stays**: dsmd's warm start, the tools' path when it is down, search,
+   validate, history; kept current by `dsm index` behind dsmd's changes (one index code, one
+   parser). Rec: yes.
+8. **JSON in SQLite.** Already the front matter's form and dsm list's output; the work left is
+   wim's load on JSON (Q2); generated columns only when a bench shows the scan; JSONB not now;
+   attr_json not used (ActiveRecord's, and no client opens the index). Rec: yes.
+9. **Warm tool workers**, its own item, after the slice: anfsd keeps a tool's process with its
+   libraries loaded and forks one per request (bash's subshell), taking ~75 ms off every call that
+   still runs a tool. Rec: yes, filed after the slice's numbers.
+10. **The order.** The baseline now; then "JSON first" on kernel (wim's load on `derive.jq`, no
+    nested dsm calls), measured; then the spike's slice; then anfsd's forward and cache, and the
+    package. Rec: yes.
+11. **Timings over time.** vrm perf's row shape, a row per benchmark and run (commit, label),
+    appended to a TSV beside this item; the budgets as failing tests in the slice's bench; padlock's
+    25% rule for merges. Rec: yes.
+
+## Plan
+
+For the spike's slice, once the questions are answered. Job `quire-orm` (the spike's), sdk
+worktree `agm job path quire-orm sdk`, `spikes/quire-orm/`; its scratch for the timings; the
+sandbox's copies only, never a real store.
+
+0. **The baseline**, before any change: the bench sets (best of 3, 1k and 5k), the live set on a
+   pinned docs commit, the ui's `/anfs/technical/items` and an item's page by GET (warm, and
+   after a store change), each page's calls; the first rows of the TSV (Q11).
+1. **JSON first** (kernel, its own task, Q10): `derive.jq` in wim, wim's load on it, the nested dsm
+   calls gone; wim's bats files and the bench; measured against step 0.
+2. **dsmd in the spike**: `dsmd/` (Go): the snapshots loaded from the sandbox's SQLite, the read
+   methods, the two sockets, the watcher and reconcile, the writer. Go tests:
+   `store_test.go` (load, filters, ids in bulk, pages), `watch_test.go` (an edit, a commit in a
+   counted repo, a pull, a lost event's rescan; visible under 1 s), `snapshot_test.go` (a reader
+   mid-write sees the old snapshot), `write_test.go` (the bytes equal to `dsm record update`'s on
+   twenty items; `--if` stale 75; two writers in order; a hand edit since the read refused),
+   `wire_test.go` (the token line, the grants, the errors).
+3. **The stand-ins**: `bin/wim-derive`, `bin/wim-update`; `test/derive_conformance_test.rb`
+   (equal to the sandbox's `wim list --json` on blocked, blocks, depth, unblocks_count and progress,
+   every item of both copies).
+4. **The models' `dsmd` adapter**, with the versions' cache: `test/dsmd_adapter_test.rb` (the
+   seam's conformance tests the files and cli adapters pass), `test/dsmd_down_test.rb` (dsmd
+   stopped: the cli adapter's answers, equal).
+5. **The two pages** in `app/ui/`: `test/pages_test.rb` (strict_loading, each page's call
+   budget), `test/budget_test.rb` (section 11's budgets as failures, best of 3).
+6. **Measured**: `bin/bench` gains the `dsmd` column; the pages over the cli adapter and over
+   dsmd against step 0's; the rows appended to the TSV; the README's numbers.
+
+**Done when:** section 11's budgets pass in `test/budget_test.rb`; the derive conformance equal on
+every item; the down test equal; the Go and Ruby tests green; no write outside the sandbox; the
+numbers in the README, the TSV and this log. Then the production items (dsmd in runtime, anfsd's
+forward and cache, `anfs/dsmd`) are filed from it. Undo: the spike is a branch not merged; step 1
+is a `git revert` of its merge on kernel main.
