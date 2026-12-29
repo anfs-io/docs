@@ -17,7 +17,7 @@ A follow-up of [pasture (anfs-s38n0)](anfs-s38n0-quire-and-what-it-means-for-dsm
 walnut and resin. bluebell (anfs-cjpp8), `quire.yml`'s overrides, is folded in here and dropped:
 one job (padlock Q8), since bluebell's check (every state in a category) is egret's data.
 
-**The Quire chain** (padlock, anfs-60e8g, Q8, Q11, Q13), set in its items' `after:`: pigeon, pug
+**The Quire chain** (padlock, anfs-60e8g, Q8, Q11, Q13), set in its items' `blocked_by_ids`: pigeon, pug
 and weasel (anfs-0zvi6, anfs-5q0ek, anfs-3bcqh); hearth (anfs-vpwr0); resin (anfs-tzel4); walnut
 (anfs-wzp7s) and turnip (anfs-s8q3a); egret (anfs-ucbxp, bluebell folded in); zinc (anfs-o3ny7);
 optic (anfs-akuyt); sagebrush's three: bangle (anfs-1vgw0), island (anfs-l2a6f), sagebrush
@@ -43,8 +43,16 @@ and category, Q8).
 - **Active** (padlock Q9): an item is active when its state's category is `active` or git shows
   work on it (a commit with its trailer); merged stays git's alone. The clash of the word (the
   category and the progress) goes to the domain-modeling session.
+- **Associations stay Quire's** (seaside, anfs-2ie2u, section 7 and its Q1 of 2026-12-29): a
+  store's `quire.yml` may not redeclare a field's `x-quire-association` (its target, its inverse,
+  whether it is external) nor add one; references are declared once, in Quire's schema.
+- **The moves** are this item's `quire.yml` data for now; leapfrog (anfs-ntfog, after cloud)
+  declares the state graph in Quire's schema (`x-quire-states`) and the models' AASM interface
+  from it. Whether a store's `quire.yml` may then override that graph, and in what shape, is not
+  settled (leapfrog names no override).
 - **Checked** (pasture section 6): `quire.yml` against Quire's schema (every state in a category,
-  moves naming real states), every item against the result, by `wim validate`.
+  moves naming real states, no association redeclared), every item against the result, by `wim
+  validate`.
 - **What it reverses** (Q6 a, from bluebell): venture Q35's wording, in the consumers' glossary
   under document type ("declared in its `store.yml`"), rewritten in this item's commit to say
   `quire.yml`; venture Q28 and Q32 (a document store's valid values in its `store.yml`); and concert
