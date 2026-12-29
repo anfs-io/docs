@@ -5,7 +5,7 @@ title: "`anfs-admin` (`anfs-io/admin-anfs`, private)"
 kind: idea
 state: draft
 unit_id: foundation
-tags: [sources]
+tags: [sources, opening-night]
 name: candle
 created_at: "2026-10-13T14:00:00+08:00"
 ---
