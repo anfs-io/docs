@@ -3,10 +3,10 @@ type: item
 id: anfs-jj5e3
 title: "cnfs runs wsm migrate: its space.yml files are two YAML documents and the old shape"
 kind: task
-state: done
+state: dropped
 unit_id: wsm-spaces
 created_at: "2026-12-19T18:05:52+08:00"
-closed_at: "2026-12-24T14:59:17+08:00"
+closed_at: "2026-12-29T15:39:39+08:00"
 generated: {by: claude-code, at: "2026-12-19T18:05:40+08:00"}
 ---
 
@@ -37,6 +37,7 @@ agm read its old shape with lint warnings. cnfs's own agents commit it.
 
 ### 2026-12-29
 
+- state: done → dropped (claude)
 - Dropped before 0.52.0 (the person, 2026-12-29: old history, not worth carrying): done in cnfs's repos (see the log), where the reconcile cannot see
 
 ### 2026-12-24
