@@ -9,6 +9,7 @@ blocked_by_ids: [anfs-yctw]
 created_at: "2026-12-16T08:21:49+08:00"
 generated: {by: claude-code, at: "2026-12-16T08:21:49+08:00"}
 needs: person
+tags: [opening-night]
 name: rhubarb
 ---
 
