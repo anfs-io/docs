@@ -102,6 +102,8 @@ moved there). A capability a backend lacks hides its facet.
 
 ### Phase 1: job dill-1 (dill's plumbing, without turnip)
 
+**Decided:** (the person, 2026-12-29) phase 1 is split: its commands (`wim graph show`, `wim stats show`, the index they need) are built right after acorn's (anfs-gzh5w) kernel merge, alongside the person's quire-orm spike; its pages (`/items/graph`, `/items/stats`) wait for the ui on anfs-model's records (cloud, anfs-7dl17), as do phases 2a and 2b. The podman exception for the job's own ui is asked when the pages start.
+
 Written 2026-12-29 before any code (padlock Q12), against kernel main 520008cf, sdk e35bfb4 and
 the document store at 0c8c9fa; paths are kernel's unless named. The job is `dill-1` (`agm job
 path dill-1 kernel|sdk`), its scratch `agm job path dill-1 scratch -p`, where `timings/` keeps the
