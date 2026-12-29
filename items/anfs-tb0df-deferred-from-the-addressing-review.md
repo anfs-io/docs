@@ -6,6 +6,7 @@ kind: idea
 state: draft
 unit_id: config
 blocked_by_ids: [anfs-25m4x]
+tags: [security, opening-night]
 name: taco
 created_at: "2026-12-22T12:00:45+08:00"
 generated: {by: claude-code, at: "2026-12-22T12:00:20+08:00"}
