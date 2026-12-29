@@ -6,7 +6,7 @@ kind: idea
 state: draft
 unit_id: setup
 needs: person
-tags: [fleet]
+tags: [fleet, opening-night]
 name: bottle
 created_at: "2026-12-21T10:53:39+08:00"
 generated: {by: claude-code, at: "2026-12-21T10:52:00+08:00"}
