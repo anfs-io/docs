@@ -352,6 +352,10 @@ Once the questions are answered:
 
 ## Log
 
+### 2026-12-30
+
+- Step B (robin, anfs-8a2g5) and the ui's items list and item page (part of cloud, anfs-7dl17) are planned as one merge with dsmd in keel (anfs-klmu0); Step A (cabbage) stays after optic, unchanged; flicker is proposed off the path (keel Q5).
+
 ### 2026-12-29
 
 - The spike's scope (the person, 2026-12-29): a vertical slice: dsmd (anfs-sujq3), the models over it, and the ui's items list and item page on the models, measured against today's (14-16 s cold); dill's other pages are built on main after it lands, not in the spike.
