@@ -3,10 +3,10 @@ type: item
 id: anfs-2tsy
 title: "An agent's `chorus skip`: refused for now, open"
 kind: idea
-state: done
+state: dropped
 unit_id: chorus
 created_at: "2026-12-11T14:00:00+08:00"
-closed_at: "2026-12-24T02:43:10+08:00"
+closed_at: "2026-12-29T15:41:43+08:00"
 ---
 
 # An agent's `chorus skip`: refused for now, open
@@ -21,6 +21,7 @@ the variable gets past it).
 
 ### 2026-12-29
 
+- state: done → dropped (claude)
 - Dropped before 0.52.0 (the person, 2026-12-29: old history, not worth carrying): chorus is retired
 
 ### 2026-12-24
