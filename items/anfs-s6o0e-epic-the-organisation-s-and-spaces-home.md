@@ -6,6 +6,7 @@ kind: plan
 state: draft
 unit_id: ui
 blocked_by_ids: [anfs-l3ntf, anfs-1fws]
+tags: [design]
 name: topsoil
 created_at: "2026-12-30T05:55:50+08:00"
 generated: {by: claude, at: "2026-12-30T05:55:51+08:00"}
