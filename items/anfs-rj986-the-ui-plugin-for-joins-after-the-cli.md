@@ -6,6 +6,7 @@ kind: idea
 state: draft
 unit_id: ui
 blocked_by_ids: [anfs-9rweu]
+tags: [security]
 name: trophy
 created_at: "2026-12-29T05:38:34+08:00"
 generated: {by: claude-code, at: "2026-12-29T05:38:26+08:00"}
