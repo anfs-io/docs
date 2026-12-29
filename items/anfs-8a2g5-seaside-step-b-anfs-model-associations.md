@@ -25,6 +25,8 @@ Every seaside Decided line of 2026-12-29, as the quire-orm spike (sdk branch qui
 3. External associations as GlobalID (the globalid gem), resolved through `Store`; `StoreNotReachable` beside `RecordNotFound`.
 4. Lazy loading, `preload` only; `strict_loading` with Rails' names; an association never writes the other end; `update`, `update!`, `reflect_on_all_associations`.
 5. The adapter seam with the RPC adapter only (Q10).
+7. `to_cli` (the person, 2026-12-29): a relation's `to_cli` gives the command line(s) it would run, ready to paste (`wim list --store <id> --state ready ... --json`), as Rails' `to_sql`; preloads included as their own lines.
+8. Rails' relation, found in the spike by the person (2026-12-29): each model's relation class is a named constant (`Item::Relation`, as Rails' `Item::ActiveRecord_Relation`), and a relation delegates the model's class methods and scopes to it, scoped (`Item.ready_for_me.name` is "Item"), with `klass` and `model`.
 6. Missing today: a `wim unit show` the models can call for `item.unit` (found by seaside step 2's agent): add it, or say which read serves it.
 
 Minitest against `Transport::Fake`.
