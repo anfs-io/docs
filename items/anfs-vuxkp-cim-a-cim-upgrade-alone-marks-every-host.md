@@ -21,6 +21,10 @@ change it), or let `cim host plan` with no changes re-record the hosts itself.
 
 ## Log
 
+### 2026-12-29
+
+- Moved to rws/technical as rws-ky18 (the person, 2026-12-29: rws/technical owns cim); closed here as moved.
+
 ### 2026-12-18
 
 - stack@81af20d (cim 0.11.0, on main, not pushed): a host's fingerprint is its entry, group_vars,
