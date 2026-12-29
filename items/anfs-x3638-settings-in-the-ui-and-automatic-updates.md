@@ -360,6 +360,7 @@ never runs `wsm migrate` or `dsm migrate`, it ends with them as `next:` lines th
 
 ### 2026-12-29
 
+- This Mac, 2026-12-29, the person's go: stm install anfs/system installed anfs/updater and anfs/updates (io.anfs-updater and io.anfs.updates loaded, ~/anfs-updater removed); anfs updates show gives the defaults, development true (main); anfs upgrade -n plans 3 packages and 5 software with the updater step; the ui restarted, /admin/settings shows Software Update, after one check 8 updates are ready. Not run: an actual upgrade.
 - state: draft → done (claude)
 - The person, 2026-12-29: development unset follows what the core source tracks (a tag on a fresh install, main on a development host): yes. Merged to kernel main (60d2bfbc..58c51733).
 - anfs updates show gains version and available (the release the last check found), so the banner and Settings name it without a Check now and Later is keyed on it (kernel dead80c9 before the rebase). Branch updater-prod rebased onto main (10 commits: linden's, then lizard's CLI and page); after it: 104 bats tests pass but the known system.bats setup fail (also on main), the settings plugin's 20 and updates_test's 9 in the dev image, ownership, layering, calls, tool validate ok. Not merged: it changes the live installs.
