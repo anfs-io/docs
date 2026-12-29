@@ -41,7 +41,8 @@ Read 2026-12-30 (kernel b48d4d7e, anfs 0.52.0 on this Mac).
   `anfs organization`, `anfs source` and `anfs updates set` write the entry from then on. The
   source: the one holding the entry already, else `--source`, else `ANFS_FLEET_SOURCE`, else the
   default source (`anfs`, the organisation's `.anfs`). A public repository is said and asked first
-  (GitHub's API, unauthenticated). It never pushes (`anfs source push`). `nodes` is a kind:
+  (GitHub's API, unauthenticated); under talc (anfs-xd0jk) a public `.anfs` is a step not yet
+  taken, so the warning is a guard, not the expected case. It never pushes (`anfs source push`). `nodes` is a kind:
   `anfs catalog list nodes` counts them.
 - **The fleet's pages**: anfs/fleet's ui plugin (`packages/fleet/ui`: Nodes, a node, the phone)
   in the one dashboard, the Fleet collection (`meta.ui`). The old container,
@@ -84,7 +85,7 @@ What still holds, one line each, newest last within each source.
 - **Decided:** (the person, 2026-12-23) no overlap with cim: cim builds and runs Proxmox clusters; rws's fleet uses cim for its clusters.
 - **Decided:** (the person, 2026-12-23) federation (the buses of two fleets) is decided at the fleet level.
 - **Decided:** (the person, 2026-12-23) the person's own packages (rjayroach's `.anfs`: nvim and the rest) go onto any node of any fleet the person works on; how a person's extensions are found is deferred.
-- **Decided:** (the person, 2026-12-23, rooster anfs-e1qgw) the fleet lives in its organisation's sources, the default source `.anfs` unless a setting names another; nodes are a kind; private sources are a pattern of organisations, not a fleet feature; `fleet join` warns before writing into a public repository; a node's write access to its organisation's source is accepted.
+- **Decided:** (the person, 2026-12-23, rooster anfs-e1qgw) the fleet lives in its organisation's sources, the default source `.anfs` unless a setting names another; nodes are a kind; private sources are a pattern of organisations, not a fleet feature; `fleet join` warns before writing into a public repository (since talc a guard: `.anfs` may be private); a node's write access to its organisation's source is accepted.
 - **Decided:** (the person, 2026-12-23, hilltop anfs-ewjz8) no automatic canary or staggering: a release says whether it is breaking; a breaking one is upgraded together, by the fleet's manager, a stand-down over the bus first, then the upgrade to all.
 - **Decided:** (the person, 2026-12-26, sailor anfs-qopfp) for now, by hand: one key pair for agents, its public key on each host; sailor's packages wait for this work.
 - **Decided:** (the person, 2026-12-29, dresser Q11) a fleet node is held by the organisation whose business it serves, never the person who operates it: this Mac roteoh's, the second Mac lgat's; rjayroach holds packages, not these Macs.
@@ -93,6 +94,7 @@ What still holds, one line each, newest last within each source.
 - **Decided:** (the person, 2026-12-29, lifeboat anfs-sujq3 Q3) dsmd's scope is a setting in the host's `machine.yml` (`host`, `organisation` or `space`, default `organisation`); this Mac sets `host`. Lifeboat's spec: dsmd never listens on the network; a store on another host answers through that host's toolkit API (over the tailnet, a token), forwarded to its dsmd; reads only across hosts.
 - **Decided:** (the person, 2026-12-29, seaside anfs-2ie2u Q5-Q7) the SDK's `Store` model holds a store's id only, never its directory or host; a store not on this host reads as unresolved, `find!` raises `StoreNotReachable`; at fleet the token's scope decides what resolves; an external value is a GlobalID (`gid://<store_id>/<Kind>/<record_id>`).
 - **Decided:** (the person, 2026-12-29, summit anfs-kb17o's goal) a space works only in the repositories its organisation owns, and owns the documents of that work; cim moves to an rws repository. Its scope, enforcement and timing are summit's, kept in view (2026-12-30).
+- **Decided:** (the person, 2026-12-30, talc anfs-xd0jk) an organisation's `.anfs` holds its operation (spaces and their repositories, policies, its fleet) and may be private; a published package repository is public and stands alone, named after its publisher (`rws/cim`), never needing the publisher's `.anfs`. How a host subscribes and where that is configured are talc's open questions.
 - **Decided:** (the person, 2026-12-30, keel anfs-klmu0) dsmd's core lands with keel; its optimisation is independent.
 
 Reversed:
@@ -102,7 +104,9 @@ Reversed:
 - "In a fleet, a machine is the physical one" (2026-12-23): replaced the same day by fleet node; a machine is pmm's virtual machine (both glossaries).
 - Fleet after the phone (2026-12-28): reversed 2026-12-29 (fleet first).
 
-Claude's choices in rooster's build, never confirmed by the person (Q4): which source join writes;
+Claude's choices in rooster's build, never confirmed by the person (Q4): which source join writes,
+set by a fleet setting rather than in `organization.yml` (its ground: a private source's name
+kept out of a public file, which talc removes, and core's format naming no fleet, which stands);
 the public check through GitHub's API; join needing the organisation on the host first; no
 `fleet.yml` (the organisation is the fleet's name); no `fleet implode`.
 
@@ -113,9 +117,10 @@ What the fleet is, as it stands. Each part names whether it is built, and the it
 1. **Where the nodes are** (built; Q1 may change the default). A fleet is the nodes of one
    organisation, `nodes/<node>/node.yml` with the adopted `machine.yml` beside it, in one of that
    organisation's sources: a node in two sources is an error. A host that cannot read the source
-   has a partial view and is told so. A source the public must not see is listed in the node's
-   `machine.yml` only (`anfs source create <org>/<label> <repo>`), never in the public
-   `organization.yml`.
+   has a partial view and is told so. Under talc the organisation's `.anfs` and its
+   `organization.yml` are private, so a separate fleet source (Q1 b) can be declared there for
+   every node; `machine.yml` alone (`anfs source create <org>/<label> <repo>`) remains for a host's
+   own.
 2. **The entry**: `node.yml` holds references, never a secret's value. Written now: `host`, `os`,
    `arch`, `joined`. Reserved (the fleet design's): `operator:`, `role:`, `identities:` (dvm's
    tailnet node, ssh host key, bus key's public half), `secrets:` (the backend and where the
@@ -127,8 +132,8 @@ What the fleet is, as it stands. Each part names whether it is built, and the it
    joins and finds its entry.
 4. **The bootstrap credential** (concept decided, nothing built): the one secret a node holds
    before its secrets backend; its entry names the backend and where the credential is kept, never
-   the value. Putting it there is the operator's. Reading the fleet's own private source is the
-   first thing it needs: on rws's nodes, rws's GitHub App's installation token (starling,
+   the value. Putting it there is the operator's. Reading its organisation's private `.anfs` (and
+   the fleet's source, if Q1 is b) is the first thing it needs: on rws's nodes, rws's GitHub App's installation token (starling,
    anfs-bjxsp; yoga, anfs-0mi2s), a read-only deploy key meanwhile. Pushing a new entry is a
    write: the operator's hand at join (Q3).
 5. **The operator** (decided: one a node): `operator:` in the entry. Agents reach a node over ssh
@@ -214,8 +219,8 @@ What each needs, and whose each step is:
 
 | Host | Needs | Whose |
 | --- | --- | --- |
-| this Mac | Q1's source for roteoh (b: a private repository made on GitHub, `anfs source create roteoh/fleet <repo>`, `anfs source pull`); `fleet join roteoh/mbp2 --source <label> -n`, then without `-n` and with `--commit`; `anfs source push` | the person: the repository (an outside service), the join (it turns this Mac's live `machine.yml` into a link: tier 3, its own go), the push |
-| BP1 | rws/technical's agreement (summit); Q1's source for rws; `ppm install anfs/fleet` if absent; `fleet join rws/bp1 [--source <label>] --commit`; the push | the person on BP1 (another host), pushing through their forwarded agent as BP1's clone was made; rws/technical agrees and records it on its board |
+| this Mac | Q1's source for roteoh (a: `maxcole/.anfs` made private first, talc's step; b: a private repository made on GitHub, `anfs source create roteoh/fleet <repo>`, `anfs source pull`); `fleet join roteoh/mbp2 [--source <label>] -n`, then without `-n` and with `--commit`; `anfs source push` | the person: the repository (an outside service), the join (it turns this Mac's live `machine.yml` into a link: tier 3, its own go), the push |
+| BP1 | rws/technical's agreement (summit); Q1's source for rws (a: `rws-io/.anfs`, private already); `ppm install anfs/fleet` if absent; `fleet join rws/bp1 [--source <label>] --commit`; the push | the person on BP1 (another host), pushing through their forwarded agent as BP1's clone was made; rws/technical agrees and records it on its board |
 | node3 | the same; after rws/technical's current lab work on it | the person on node3, at rws/technical's say |
 | node2 | the same; after its reinstall (node3's lab verified first: rws/technical's order) | the person on node2, at rws/technical's say |
 
@@ -228,18 +233,48 @@ entry: the checks need no other host.
 6), each asked at its point.
 
 1. **Where a fleet's nodes are stored** (the frontier). Who holds a fleet is settled (one
-   organisation: rooster, dresser Q11); where its nodes are written is not. a) the organisation's
-   `.anfs` (rooster's default, built): one repository, but `anfs-io/.anfs` is public and an entry
-   names its host, its OS and every organisation it hosts, so Roteoh's would publish the organisations it works
-   for and rws's its infrastructure (rws's `.anfs` is private: fine for rws alone). b) a private source
-   of the same organisation (`<org>/.fleet`, through rooster's `--source` and `ANFS_FLEET_SOURCE`,
-   built): the facts stay private, the organisation still owns the repository (summit's rule
-   holds), at the cost of one more repository and one more credential a node must hold. c) a
-   level above organisations (badger's first idea, since a node hosts several organisations): it
-   reverses rooster and dresser Q11, needs code rooster removed, and no organisation owns it, so
-   summit's rule has no space to work in it. Rec: b, every fleet's nodes in a private source of its
-   organisation named `fleet`; the rest of this plan holds for a and b, and for c waits on a new
-   item.
+   organisation: rooster, dresser Q11); where its nodes are written is not. Both options below are
+   built (rooster); talc (2026-12-30) lets every `.anfs` be private (each organisation's step on
+   GitHub), so privacy from the public no longer separates them. A third, a level above organisations, reverses rooster and dresser Q11,
+   needs code rooster removed and leaves no organisation owning it (summit): not argued further.
+   The facts: this Mac, roteoh's node, hosts anfs, cnfs, rws, lgat and roteoh, and a node's entry
+   (its adopted `machine.yml`) names every organisation it hosts and the sources it pulls; BP1,
+   node2 and node3 are rws's and host rws; LGAT's Mac is lgat's, and Roteoh writes into
+   `lgat-io/.anfs` (dresser Q10: the join's record); BP1 cannot yet pull `rws-io/.anfs` unattended
+   (yoga); a GitHub deploy key serves one repository; summit: a space works only in its
+   organisation's repositories.
+
+   a) **The organisation's `.anfs`** (rooster's default).
+   - For: talc names the fleet as part of what `.anfs` holds (its operation).
+   - For: one repository. Every host of the organisation clones `.anfs` already (its default
+     source, `organization.yml` linked), so join adds nothing to clone, push or grant; BP1's one
+     credential (yoga) covers its entry too.
+   - For: the default, nothing set on any host; summit holds (the organisation's own repository).
+   - Against: whoever may write `.anfs` may write a node's entry, and the entry's `machine.yml` says
+     which sources that host pulls: every space's agents of the organisation, and any other
+     organisation given write for its joins (Roteoh on `lgat-io/.anfs`).
+   - Against: every host that works for the organisation clones its nodes, its fleet or not (this
+     Mac would hold lgat's and rws's entries).
+   - Against: until talc's step is taken on GitHub (each `.anfs` made private, its organisation's
+     step), the entries are public; join asks first.
+
+   b) **A private source of its own, `fleet`** (`<org>/.fleet`, through `--source` or
+   `ANFS_FLEET_SOURCE`).
+   - For: only the fleet's operators read and write the entries; another organisation that writes
+     `.anfs` for a join (Roteoh on lgat's) cannot change what a node pulls.
+   - For: a host working for the organisation but outside its fleet does not clone its nodes.
+   - For: summit holds too (the same organisation's repository).
+   - Against: two repositories an organisation: two to clone, push and grant on every node, a
+     second deploy key or the App's installation widened (yoga), and a source created on a new host
+     before its join.
+   - Against: under talc `.anfs` is private already, so most installs (one organisation, one operator:
+     lifeboat's default) gain nothing for the second repository.
+
+   Rec: a, the organisation's `.anfs`, with b set for an organisation whose `.anfs` another
+   organisation writes (lgat, decided in dresser). Reason: talc puts the fleet there and the one
+   credential matters on BP1; the write risk exists only where another organisation writes
+   `.anfs`, and the setting already handles that. For the milestone: roteoh's and rws's nodes in
+   their `.anfs`, each made private first.
 2. **The node ids**: a node's id is its host's bus name where it has one (`ANFS_HOST`), not the
    short host name join defaults to: `roteoh/mbp2`, `rws/bp1`, `rws/node2`, `rws/node3`; the ids
    stay when node2 and node3 become Singapore and Rochester (a site's name is cim's). Rec: yes.
@@ -248,9 +283,11 @@ entry: the checks need no other host.
    the nodes' unattended pulls are yoga's credential (the App, or a read-only deploy key
    meanwhile); rws/technical agrees first and sets the timing (node2 last). Rec: yes.
 4. **Close rooster as done**: built and merged at 94ae2cbd, shipped in 0.51.0 and 0.52.0, its Spec
-   1-8 done; its Claude's choices confirmed (join's source order, the public check by GitHub's API,
-   join needing the organisation first, no `fleet.yml`, no `fleet implode`); `fleet move` its own
-   item. Rec: yes.
+   1-8 done; its Claude's choices confirmed (join's source order and `ANFS_FLEET_SOURCE` as the
+   setting, so core's format names no fleet; the public check kept as a guard under talc; join
+   needing the organisation first; no `fleet.yml`; no `fleet implode`); `fleet move` its own item.
+   Where a host's subscriptions and settings are configured is talc's open question, and may move
+   the setting later. Rec: yes.
 5. **The fleet's pages**: close village once the fleet plugin's own test passes on main
    (`bin/plugin-test`, c9ec5f8b says it does), and remove `containers/fleet-ui` (on hold since
    anfs-0ha10; its pages are the plugin's) in a kernel item of its own. Rec: yes.
@@ -270,14 +307,14 @@ the repositories and the pushes are the person's; rws's source is rws's.
    the entry's content; the entry stays", "anfs implode with the fleet joined: the machine as before
    anfs, the pushed entry kept") and `anfs tool validate packages/fleet`; the results logged here.
    With Q5: the fleet plugin's `bin/plugin-test`.
-2. **Q1's answer in the docs** (an agent, kernel branch): b: fleet's README and the developers'
-   glossary's fleet say a fleet's nodes go in a private source named `fleet`; nothing else. a:
-   nothing. c: a new item; the milestone waits for it.
+2. **Q1's answer in the docs** (an agent, kernel branch): a: fleet's README says the nodes live
+   in the organisation's private `.anfs` (talc), and when to set a source of their own; b: it and
+   the developers' glossary's fleet say a private source named `fleet`. Nothing else changes.
 3. **The note to rws/technical** (the coordinator): `agm message send --to rws/technical --kind
    note`: rws's nodes join rws's fleet, in rws's source; its agreement and its timing. rws/technical
    records it on its board.
-4. **This Mac** (the person): the source (Q1), then `fleet join roteoh/mbp2 --source <label> -n`
-   (b: `fleet`), the join with `--commit`, `anfs source push`. Check: `fleet show` names roteoh/mbp2;
+4. **This Mac** (the person): roteoh's `.anfs` private (talc; a) or the `fleet` source made (b),
+   then `fleet join roteoh/mbp2 -n` (b: `--source fleet`), the join with `--commit`, `anfs source push`. Check: `fleet show` names roteoh/mbp2;
    `anfs organization ls` and `anfs updates show` give what they gave before.
 5. **BP1** (the person, at rws/technical's say): the same with `rws/bp1`, after `ppm install
    anfs/fleet` if `fleet --version` fails; the push through the forwarded agent.
@@ -301,6 +338,10 @@ any host changes.
 ### 2026-12-30
 
 - The publisher rule (anfs-xd0jk, decided 2026-12-30): .anfs holds an organisation's operation and may be private; published package repositories are public and stand alone, named after their publisher. Read this item against it.
+- Read against talc (the coordinator, 2026-12-30): Q1 laid out as a case, a against b, with the
+  facts each rests on; Rec now a (the organisation's private `.anfs`), b where another organisation
+  writes it. Q4 reworded (two of rooster's choices lose their public-`.anfs` ground); Q2, Q3, Q5, Q6
+  unchanged (Q3 needs a second grant only if b).
 - Rewritten into one current plan (the person, 2026-12-30): the shipped fleet 0.52.0, rooster,
   horn, this week's decisions (lifeboat, seaside, keel, summit), the hosts now, the related items
   and a first milestone; the old text's last commit is 5a6ce22. Title from ".fleet repo per
