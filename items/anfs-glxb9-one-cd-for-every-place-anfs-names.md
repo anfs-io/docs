@@ -198,4 +198,5 @@ prints the fallback line and exits 69.
 
 ### 2026-12-29
 
+- Plan written before code (padlock Q12): cli.sh's cd binary side and x-anfs-kind, core's generated wrappers and bash hooks, the tools' stubs gone and paths' defaults, the new cd's, the completion gaps, validate's cd and kind rules; undo and smoke in the Plan
 - state: draft → ready (claude)
