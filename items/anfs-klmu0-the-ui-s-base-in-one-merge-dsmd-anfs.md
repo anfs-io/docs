@@ -147,7 +147,7 @@ flowchart TB
     dsm["dsm (bash): the store engine: records, the index, commits"]
   end
   subgraph stored["What is stored"]
-    index[("dsm's SQLite index, ~/.cache/anfs/tools/dsm/<store>.sqlite3: a cache")]
+    index[("dsm's SQLite index, ~/.cache/anfs/tools/dsm/STORE.sqlite3: a cache")]
     repo[("the docs store: a git repo of Markdown files with front matter: the truth")]
     counted[("the counted repos' .git: commits and their Dsm-Item trailers")]
   end
