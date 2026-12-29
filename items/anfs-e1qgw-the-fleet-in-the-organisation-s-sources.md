@@ -3,12 +3,13 @@ type: item
 id: anfs-e1qgw
 title: "The fleet in the organisation's sources: .anfs by default, nodes a kind, private sources"
 kind: plan
-state: ready
+state: done
 unit_id: machines
 blocked_by_ids: [anfs-k61py]
 tags: [fleet]
 name: rooster
 created_at: "2026-12-23T22:02:27+08:00"
+closed_at: "2026-12-30T05:11:40+08:00"
 generated: {by: claude-code, at: "2026-12-23T22:02:07+08:00"}
 ---
 
@@ -91,6 +92,7 @@ question.
 
 ### 2026-12-30
 
+- state: ready → done (claude): Closed per badger Q5 (the person, 2026-12-30): built, merged 94ae2cbd, shipped 0.51.0 and 0.52.0; its source setting and nodes kind replaced by badger's change (kernel 2d32fb55: the operations space's repository, ANFS_FLEET_REPOSITORY)
 - Read against the repository scope rule (oboe, anfs-mh1cm, 2026-12-30): .anfs the organisation, sources definitions, a space's repository instances.
 - badger (anfs-gu7u9) rewritten 2026-12-30 (4da7ea0) into one current plan built on this item; its Q4 asks to close rooster as done and confirm the build's choices; its Q1 asks where a fleet's nodes are stored (Rec: a private source of the organisation, fleet).
 
