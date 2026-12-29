@@ -371,6 +371,7 @@ pre-commit check); the rest of hearth is built, its first merge landed and quire
 
 ### 2026-12-30
 
+- Merge 2 on kernel main (76502aa8..01a13556, rebased on lifeboat's views, no conflict): --detail-schema, wim reads Quire, wim item-type show (Q5 a, wim.item_type.show). wim's 13 files, rsm's 5, detail, detail-schema, quire's 2 pass; live checks clean (list, show, create --help, item validate --staged, validate, item-type show, dsm validate).
 - Q5 a and Q6 a (the person, 2026-12-30, 'yes to all'; said as Q4 and Q5, Q4 being answered already): the type read is wim item-type show (kind item-types, method wim.item_type.show); merge 2 lands as built despite the gate (wim item validate --staged 142 to 251 ms, quire's start).
 
 ### 2026-12-29
