@@ -69,7 +69,6 @@ reached on localhost and the tailnet only; never outside-facing. Its conventions
 - [anfs-klmu0](../items/anfs-klmu0-the-ui-s-base-in-one-merge-dsmd-anfs.md) plan, draft: The ui's base in one merge: dsmd, anfs-model's models, the items list and an item's page
 - [anfs-2ugea](../items/anfs-2ugea-remove-containers-fleet-ui-the-fleet-s.md) task, draft: Remove containers/fleet-ui: the fleet's pages are the fleet plugin's in the one ui
 - [anfs-a58qo](../items/anfs-a58qo-the-first-ui-page-after-a-store-commit-3.md) task, draft: The first ui page after a store commit: 3.7 s, keel's budget 1 s
-- [anfs-q78qb](../items/anfs-q78qb-the-organisation-s-root-pages-ask-dsm.md) bug, draft: The organisation's root pages ask dsm.store.show for a space with no store: 2.7-7.7 s each
 - [anfs-s6o0e](../items/anfs-s6o0e-epic-the-organisation-s-and-spaces-home.md) plan, draft: Epic: the organisation's and spaces' home pages, for people, through the design tools
 - [anfs-1nui0](../items/anfs-1nui0-chorus-ui-item-pages-404-for-5-character.md) bug, done: chorus UI: item pages 404 for 5-character ids (the id route allows 4 only)
 - [anfs-37q5x](../items/anfs-37q5x-anfs-ui-and-the-tenant-console.md) idea, done: anfs-ui and the tenant console: OpenTelemetry to pcm's telemetry stack (evaluation)
@@ -107,4 +106,5 @@ reached on localhost and the tailnet only; never outside-facing. Its conventions
 - [anfs-54g1f](../items/anfs-54g1f-one-path-helper-in-the-ui-kit-path.md) task, done: One path helper in the ui-kit: path(record) from ActiveModel's route key, as Rails has
 - [anfs-zdd5z](../items/anfs-zdd5z-the-ui-s-rail-no-longer-auto-hides-it.md) bug, done: The ui's rail no longer auto-hides: it should show on hover and slide back
 - [anfs-0326r](../items/anfs-0326r-an-item-s-page-and-its-questions-scroll.md) bug, done: An item's page and its questions scroll together: each pane should scroll on its own
+- [anfs-q78qb](../items/anfs-q78qb-the-organisation-s-root-pages-ask-dsm.md) bug, done: The organisation's root pages ask dsm.store.show for a space with no store: 2.7-7.7 s each
 - [anfs-7gf9c](../items/anfs-7gf9c-cim-and-ctm-as-anfs-ui-plugins-the.md) plan, dropped: cim and ctm as anfs UI plugins: the single operator's console (infrastructure, one tenant)
