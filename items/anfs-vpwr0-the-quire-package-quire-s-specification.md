@@ -278,6 +278,10 @@ its unit's list over 1,259 items); the branch is measured the same way, so the c
 
 ## Log
 
+### 2026-12-29
+
+- Plan written in full before code (padlock Q12): six steps (the package; QUIRE.md and FORMAT 2.3-2.5 as its encoding; the schema and the standard type as data; the read command quire type show item; wim through it; wim.item.show's fields from Quire), the bats files by name, landing in two merges, undo, smoke and timings; the baseline on main taken (bench sets, the pinned set at 3c21598, the live reads); Q1-Q3 for the person, needs: person. Found: dsm's bench fails on main (anfs-f6vqn).
+
 ### 2026-12-28
 
 - padlock (anfs-60e8g) applied: items only (Q6 a: the questions, references and attachments stay dsm's); one read command, `packages/quire` in kernel, wim and the sdk's generator through it, the ui only through wim (Q7); its undo and smoke (Q16) and timings (Q17) in the standard paragraph; the Plan gains the command's step; the Quire chain line.
