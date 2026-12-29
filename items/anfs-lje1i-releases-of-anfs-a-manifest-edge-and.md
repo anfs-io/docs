@@ -32,6 +32,8 @@ no payload field: `specversion` is CloudEvents' 1.0); "spec 1.4.0" appears only 
 which the release rewrites. A docs review is part of every release: an agent checks core/docs
 and the packages' READMEs against what changed since the last release.
 
+**Decided:** (the person, 2026-12-29) extensions joins the release from 0.52.0, reversing "Stack stays out for now": vrm tags it in lockstep with the other parts (v0.52.0, even when unchanged; its packages keep their own versions), and the updater, on a host off the development branch, holds every anfs source at its release tag, extensions included (organisations' own sources stay on their main). The manifest, edge and stable, and the auditors stay this item's, for later.
+
 ## Where the rules live: one truth, three readers
 
 - **Checks in the tools**, for every commit: whatever can be checked is (the layering ratchet,
