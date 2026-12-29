@@ -32,6 +32,10 @@ item is the pointer for them; rjayroach's is the person's.
 
 ## Log
 
+### 2026-12-29
+
+- Dropped before 0.52.0 (the person, 2026-12-29: old history, not worth carrying): done in cnfs's repos (see the log), where the reconcile cannot see
+
 ### 2026-12-25
 
 - state: draft → done (claude-code): cnfs's cnfs finds lib/anfs as anfs's tools do: cnfs/anfs b0a3a8e, on main and origin/main; rjayroach's pjm entry script no longer sources lib/anfs (only its tests/helper.bash still defaults to ~/.local/lib/anfs, the person's)
