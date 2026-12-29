@@ -3,10 +3,11 @@ type: item
 id: anfs-dvzsb
 title: "A job's sandbox still writes HOME and launchd: agm apply, psm, anfs-updater are unguarded"
 kind: bug
-state: ready
+state: done
 unit: agm
 alias: [doorway]
 created: 2026-12-29
+closed: 2026-12-29
 generated: {by: claude, at: "2026-12-29T08:21:56+08:00"}
 ---
 
@@ -134,6 +135,7 @@ state, config or service is touched. **Smoke** (the person, after the merge): in
 
 ### 2026-12-29
 
+- state: ready → done (claude)
 - Built and merged ff-only (kernel e3e29eb3, c4e82173, 2c2f84eb; extensions 2a8f407): cli_cmd --host/--bus refused by cli.sh in a sandbox (cli_guard, -n allowed), __hosts, x-anfs-host, validate's host row; anfs_host_command_ok, anfs's and pmm's case and _agm_bus_ok gone; Q2's labels; Q3's extensions, firstmate up and anfs-updater's own check; Q4 a in agm help sandboxes. Tests: host.bats 17/17, agm headless/message/sandbox/upgrade, wsm projection, ui, pcm up, ppm backup, updater (self-test 35/35 under bash 3.2), schema, table, tool.bats, claude settings/agm/import, ssh-key, git account, opm, firstmate browser all ok; psm skills.bats 36 and scope.bats 1 fail on main too; anfs tool validate rows the same as main's; ownership, layering, calls ok
 - Plan written before code (padlock Q12): labels --host/--bus in cli.sh, the hand-written lists removed, the new labels, the extensions' and the updater's own checks; undo and smoke in the Plan
 - state: draft → ready (claude)
