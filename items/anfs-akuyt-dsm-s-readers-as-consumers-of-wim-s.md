@@ -20,7 +20,7 @@ person 2026-12-28 (y all): step (2) of Q8's order. Retargeted 2026-12-28 to
 reason now is pasture's layers: dsm's commands are a client of the family tools, and the store
 engine keeps the bytes, never the meaning.
 
-**The Quire chain** (padlock, anfs-60e8g, Q8, Q11, Q13), set in its items' `after:`: pigeon, pug
+**The Quire chain** (padlock, anfs-60e8g, Q8, Q11, Q13), set in its items' `blocked_by_ids`: pigeon, pug
 and weasel (anfs-0zvi6, anfs-5q0ek, anfs-3bcqh); hearth (anfs-vpwr0); resin (anfs-tzel4); walnut
 (anfs-wzp7s) and turnip (anfs-s8q3a); egret (anfs-ucbxp, bluebell folded in); zinc (anfs-o3ny7);
 optic (anfs-akuyt); sagebrush's three: bangle (anfs-1vgw0), island (anfs-l2a6f), sagebrush
@@ -48,6 +48,14 @@ holding the model" rows of pasture's section 3.
   dsm's own copies read it: `dsm/bin/dsm:612`, `dsm/stores.sh:393`, `format/refs.sh:28`, `:61`,
   `format/migrate.sh:160`. The other tools' copies (wim's, rsm's, the ui's) are sagebrush's third
   (anfs-89xei); every copy is on resin's allow-list until then.
+- **The index's links are the schema's references** (seaside, anfs-2ie2u, section 7 and Q1 of
+  2026-12-29): wim's `links:` names every non-external reference field Quire's schema declares
+  with `x-quire-association` (`unit_id`, `blocked_by_ids`; `epic_id` with crag), held equal to
+  the schema by hearth's test (made exact here); `record_links(path, field, position, target_id)`
+  gains `store_id` for an external entry (`external_blocked_by`), and `dsm show`'s refs and
+  backlinks read them. The store engine still reads no Quire: it indexes the fields it is told
+  hold ids, never their kind. `links:` then leaves `package.yml` in seaside's Step A, after this,
+  the index learning the fields from wim by the route above (hearth Q3 b, open).
 
 **Plan, undo and timings** (padlock, anfs-60e8g, Q12, Q16, Q17). Before any code, its agent
 writes this item's Plan (the steps, the bats files by name, done-when) and logs it. Its undo: a
@@ -79,7 +87,9 @@ optic leaves of these is sagebrush's third: its log says which.
 Its place: after zinc (anfs-o3ny7), the store engine's write boundary, in the Quire chain; hearth
 (anfs-vpwr0) before both, since the meaning wim gives (a state's category, what is active, an
 item's aliases) is quire's data, the rules computed in wim (pasture Q4 a). optic stops the engine
-reading items' meaning, zinc stops wim writing their bytes. Then sagebrush's three, and pasture's
+reading items' meaning, zinc stops wim writing their bytes. Then seaside's Step A (wim's
+references: `[lint: ref]` over every declared field, the external field split out, the list
+filters for each reference and inverse) and sagebrush's three, and pasture's
 items round (its section 7, venture's moved there). The agent writes the steps, bats files and
 done-when here before code (the paragraph above).
 
