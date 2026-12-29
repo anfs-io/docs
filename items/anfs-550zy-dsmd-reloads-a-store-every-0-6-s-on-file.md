@@ -15,7 +15,7 @@ generated: {by: claude, at: "2026-12-30T04:58:29+08:00"}
 ## What was seen
 
 The live dsmd's log (`~/.local/state/anfs/tools/dsmd/dsmd.log`, runtime 300529b, scope host),
-2026-12-30 04:34:37-04:34:56: after one real change (`items/anfs-boxs0-...`), the store
+2026-12-30 04:34:37-04:34:56: after one real change (an item of anfs-boxs0), the store
 vl3fvukzbv was loaded again 30 times in 20 s, each `loaded (file events:
 .anfs/commits-map.tsv)`, the version unchanged (`ee9dee0...:03b8a71ac565`), `dsm index` ~350 ms and
 the load ~590 ms each, back to back. It ended only when keel's live check stopped dsmd (`launchctl
