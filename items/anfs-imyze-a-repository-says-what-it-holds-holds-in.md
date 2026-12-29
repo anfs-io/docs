@@ -29,7 +29,7 @@ A space's name carries no meaning to a tool (the person, 2026-12-30: "a space is
 
 Q1. The shape above (holds: on a repository entry, packages declaring what they keep, wsm answering, no name convention). **Decided** (the person, 2026-12-30: "certainly the right direction for the shape").
 Q2. A holder in another organisation's space? **Decided: no** (the person, 2026-12-30), as kb17o.
-Q3. Does `.anfs` declare its own default holdings? Being discussed.
-Q4. Does a tool read only the holder (fleet today reads `fleet/nodes/` in every installed repository of the organisation)? Being discussed.
+Q3. **Decided** (the person, 2026-12-30, revised in discussion; reverses Q1's `holds:` list): presence, not a declaration. A repository holds a kind when the kind's directory is in it, laid out as in `.anfs` (`fleet/nodes/`, `people/<handle>/`, `deployments/`); a repository entry's `instances: true` says which repositories are scanned (fast, and a code repository's own `people/` or `deployments/` is never read as the organisation's). Packages declare their directory in package.yml (Q1's part stands). The organisation (`organization.yml`) and its spaces are `.anfs`'s alone: wsm refuses them elsewhere. A kind with a default holder (people: `.anfs`) needs nothing; the first write of a kind found nowhere names its repository once (`--repository`), and creating the directory is the declaration. wsm shows what each flagged repository holds (`wsm repo list --instances`), derived. The word `instances` goes through the glossary.
+Q4. **Decided: c** (the person, 2026-12-30): several repositories may hold a kind, for departments or regions as spaces: at most one flagged repository with a kind per space; a write goes to the nearest repository up the space tree that has the kind, else the organisation's only one, else it names its place (`--repository`); a read takes the union of those installed here (`--space` narrows it to a subtree); the same record in two is an error. Who sees what is git's access to each repository, not anfs's policy.
 
-**Needs the person:** Q3 and Q4.
+Every question is answered.
