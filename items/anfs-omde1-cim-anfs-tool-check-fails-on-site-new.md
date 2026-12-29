@@ -16,3 +16,9 @@ Found in anfs-k1ur: `tests/linux/run check` (anfs tool check) in cim's bench fai
 before cim 0.7.0 as after it: `command-help: site new --help 63/60, device define --help 63/60
 (lines/limit)`, `help-width: wider than 80: site new --help 96`. The help of those two commands
 needs trimming (core's limits).
+
+## Log
+
+### 2026-12-29
+
+- Moved to rws/technical as rws-zu8c (merged) (the person, 2026-12-29: rws/technical owns cim); closed here as moved.
