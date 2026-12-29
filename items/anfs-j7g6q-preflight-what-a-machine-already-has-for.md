@@ -5,7 +5,7 @@ title: "Preflight: what a machine already has, for developers, novices and the i
 kind: idea
 state: draft
 unit_id: setup
-tags: [fleet]
+tags: [fleet, opening-night]
 name: dusk
 created_at: "2026-12-21T10:44:10+08:00"
 generated: {by: claude-code, at: "2026-12-21T10:44:03+08:00"}
