@@ -6,6 +6,7 @@ kind: bug
 state: draft
 unit_id: agents
 needs: person
+tags: [security]
 name: cocoa
 created_at: "2026-12-24T00:28:18+08:00"
 generated: {by: claude-code, at: "2026-12-24T00:28:18+08:00"}
