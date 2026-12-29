@@ -3,11 +3,11 @@ type: item
 id: anfs-bh2q9
 title: "Developer pages: a job's sandbox, and anfs on one machine, each with a diagram"
 kind: task
-state: draft
+state: done
 unit: agm
-needs: person
 alias: [rebel]
 created: 2026-12-29
+closed: 2026-12-29
 generated: {by: claude, at: "2026-12-29T09:26:01+08:00"}
 ---
 
@@ -41,10 +41,11 @@ The developers' glossary gets `- See:` lines to them from its terms that exist (
 - The developers' glossary: `See:` on `agm` (the note) and `core` (the overview). Sandbox, job,
   anfsd, the bus and host are consumers' terms; "sandbox" is in neither glossary (Q2).
 
-**Needs the person:** Q1 (merge the kernel job), Q2 (the term "job sandbox").
+**Decided:** (the person, 2026-12-29) Q1 yes, Q2 yes: kernel main 3186cd30 (the overview's "On one machine" and the consumers' term "job sandbox", Avoid: sandbox alone), the job removed.
 
 ## Log
 
 ### 2026-12-29
 
+- state: draft → done (claude)
 - Both pages written and their diagrams rendered offline; the note committed (811cd71) with doorway Q1-Q4 as decided; kernel overview on job rebel-sandbox-docs (e4c98bfc), not merged: Q1, Q2 asked (claude-code, 2026-12-29)

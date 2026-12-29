@@ -26,9 +26,9 @@ the units they were filed under before agm had its own (anfs-ov2uo).
 - [anfs-zkc7z](../items/anfs-zkc7z-a-stopped-agent-is-an-event-who-why-and.md) plan, draft: A stopped agent is an event: who, why, and what it was doing; a stall seen before the stop
 - [anfs-3sl5r](../items/anfs-3sl5r-agm-message-kind-request-one-space-asks.md) task, draft: agm message --kind request: one space asks another for work and is answered with an item
 - [anfs-udrnk](../items/anfs-udrnk-a-job-s-own-anfsd-and-bus-in-its-sandbox.md) task, draft: A job's own anfsd and bus in its sandbox, so a trial ui or an RPC test never meets the live one
-- [anfs-bh2q9](../items/anfs-bh2q9-developer-pages-a-job-s-sandbox-and-anfs.md) task, draft: Developer pages: a job's sandbox, and anfs on one machine, each with a diagram
 - [anfs-1v8a2](../items/anfs-1v8a2-job-sandboxes-one-mise-toml-at-the-jobs.md) plan, done: Job sandboxes: one mise.toml at the jobs' root isolates a job that opted in
 - [anfs-6koq4](../items/anfs-6koq4-jobs-named-for-their-item-an-agent-s.md) plan, done: Jobs named for their item; an agent's presence ends with its session
 - [anfs-xdfw1](../items/anfs-xdfw1-a-job-s-sandbox-changes-the-host-s.md) bug, done: A job's sandbox changes the host's services: anfs ui up rewrites the live ui
 - [anfs-h054w](../items/anfs-h054w-agm-guard-a-failed-or-empty-discovery-is.md) bug, done: agm guard: a failed or empty discovery is cached as no spaces and guards nothing
+- [anfs-bh2q9](../items/anfs-bh2q9-developer-pages-a-job-s-sandbox-and-anfs.md) task, done: Developer pages: a job's sandbox, and anfs on one machine, each with a diagram
 <!-- /dsm:items -->
