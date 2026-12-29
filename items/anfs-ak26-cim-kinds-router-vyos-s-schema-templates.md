@@ -19,6 +19,10 @@ recommendations, 2026-12-17: the design and research are there. Router legs come
 
 ## Log
 
+### 2026-12-29
+
+- Moved to rws/technical as rws-p8ci (the person, 2026-12-29: rws/technical owns cim); closed here as moved.
+
 ### 2026-12-18
 
 - cim 0.9.0, stack@c02ced0 (on main, not pushed): `kinds/router`. Tests in cim's Linux bench:
