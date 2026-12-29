@@ -5,6 +5,7 @@ title: "Remove containers/fleet-ui: the fleet's pages are the fleet plugin's in 
 kind: task
 state: draft
 unit_id: ui
+tags: [fleet]
 name: lens
 created_at: "2026-12-30T05:12:03+08:00"
 generated: {by: claude, at: "2026-12-30T05:12:04+08:00"}
