@@ -5,7 +5,7 @@ title: "anfs onboard's apply walk, for a newcomer"
 kind: idea
 state: draft
 unit_id: setup
-tags: [toolkit, fleet]
+tags: [toolkit, fleet, opening-night]
 name: garland
 created_at: "2026-12-14T14:00:00+08:00"
 ---
