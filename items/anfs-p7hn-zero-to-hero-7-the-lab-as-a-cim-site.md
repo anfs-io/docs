@@ -3,12 +3,13 @@ type: item
 id: anfs-p7hn
 title: "Zero to hero 7: the lab as a cim site, discover to cluster apply (cim's e2e)"
 kind: task
-state: draft
+state: dropped
 unit: machine-images
 after: [anfs-th2b, anfs-yyys]
 tags: [deferred, zero-to-hero]
 alias: [poppy]
 created: 2026-12-17
+closed: 2026-12-29
 generated: {by: claude-code, at: "2026-12-17T19:54:57+08:00"}
 ---
 
@@ -24,4 +25,5 @@ serving, rehearsal).
 
 ### 2026-12-29
 
+- state: draft → dropped (claude)
 - Moved to rws/technical as rws-1d0u (merged) (the person, 2026-12-29: rws/technical takes over the PXE, zero-to-hero and lab work); closed here as moved.
