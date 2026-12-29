@@ -29,3 +29,9 @@ Three kinds:
 1. Optional calls: the inversion (the called tool registers what it adds, a callback or a drop-in core runs without naming it, as `anfs.d/` and the `__` hooks half-do now), rather than a declared optional dependency (`meta.uses:` that ppm installs nothing for but the check accepts): which?
 2. The plain ones: declare them (vrm: dsm; claude: wsm; firstmate: wsm), each a one-line package.yml change: yes?
 3. nats's `bus.sh`: core's library (it moves into `lib/anfs/`, nats ships the server only), or nats's commands (`anfs bus` grows what agm and core need)? It is the bus's client, which anfs-1e99h makes every service's way to talk.
+
+## Log
+
+### 2026-12-30
+
+- A new optional call (badger anfs-gu7u9 Q2, kernel 2d32fb55): fleet calls wsm repo list for the spaces' repositories, when wsm is installed; fleet's layer may not depend on wsm's (agents), pim's case; listed in kernel .calls-allow under this item. Q1's answer (the inversion or a declared optional dependency) covers it.
