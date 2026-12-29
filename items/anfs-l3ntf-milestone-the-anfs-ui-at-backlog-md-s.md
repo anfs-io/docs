@@ -77,6 +77,10 @@ milestone (anfs-mhofg's discussions: the ui on the phone, the PWA, push), then f
 
 ## Log
 
+### 2026-12-29
+
+- Phase 1 (job dill-1) planned on elk (anfs-m8uj0), all but turnip: elk Q2, Q3, Q8 and the plain pages in three merges; the baseline on main taken; elk Q15-Q18 wait on the person.
+
 ### 2026-12-28
 
 - padlock (anfs-60e8g) applied: after: the concrete items (turnip, peacock, nectar, elk, sagebrush's three), not pasture (Q18); the Plan written with the phases from this log: phase 1 the plumbing, then sagebrush's three and the timings again, 2a unmerged for the person's review, 2b; each of elk's steps placed, the chart scales in 2b with the charts (Q18); the ui on anfs-model's records left phase 1 for cloud (anfs-7dl17, Q4); how a ui step is proven (Q5 amended); 2a's brief points at ~/elk (Q19).
