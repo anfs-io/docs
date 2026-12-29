@@ -246,3 +246,9 @@ you like; their screenshots go in the pilot's brief.
 **12. The brand first or after?** Recommended: after the pilot: the pilot keeps today's palette
 and accent; anfs-jkim's brand later sets the tokens through the same files, for the ui and
 anfs.io alike.
+
+## Log
+
+### 2026-12-30
+
+- gathered by anfs-s6o0e (the person, 2026-12-30): the organisation's and spaces' home pages redesigned for people after dill, with the design tools' integration (toolbox) as the precursor.
