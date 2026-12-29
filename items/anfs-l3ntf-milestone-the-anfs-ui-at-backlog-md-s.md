@@ -75,6 +75,138 @@ Elk's Plan steps by phase:
 Steps 7 and 8 answer no question of elk's; they go with 2b, after the review. Then pocket's
 milestone (anfs-mhofg's discussions: the ui on the phone, the PWA, push), then fleet.
 
+### Phase 1: the build (job dill-1, 2026-12-30)
+
+Written before any code (padlock Q12), against kernel main 7fe93523 and sdk main 2fb9c4d (keel
+landed: the ui reads through anfs-model and anfsd's forward), the store at 33f361d. It replaces
+elk's "Phase 1: job dill-1" block of 2026-12-29 where they differ: turnip is in (hearth is done);
+elk Q16 c (the index records each field change: `record_changes`, acorn's schema 18 table, still
+empty) replaces that block's step 1 (a commit's time: `commits.committed_at` is in the index
+already, and wim's views read it); the new keys follow the naming standard (acorn Q13:
+`ready_next_ids`); the pages are on wim's typed SDK reads, not the models (keel: every other page
+stays on the SDK's results until cloud). Elk Q15-Q18 are answered: nothing here waits on the
+person. Scratch `agm job path dill-1 scratch -p` (`timings/`, the job's ui state); the bench
+stores and the test HOMEs outside HOME (`/private/tmp/claude-501/s/890545998482/scratchpad/dill-1`).
+
+**Merge A** (kernel: dsm, wim, rsm; live at once, the tools are links):
+
+1. **dsm: `record_changes` filled** (elk Q16 c; acorn Q12). `index/index.sh`: a new part of the
+   refresh, after the repos' commits: the source's commits on its first-parent line from
+   `changes_head` (internal_metadata; all of them on a full build, or when it is not an ancestor
+   of HEAD) to HEAD, one `git log --raw` over the record types' directories, the blobs through
+   one `git cat-file --batch`, an awk reading each blob's front matter's top-level keys. Per
+   record (its front matter's `id:`, else the file name's), per commit: a row for each key whose
+   value differs (old NULL: the record appeared; new NULL: it went), `changed_at` the committer
+   time (ISO 8601, its offset), `commit_id` the source's row in `commits`. A value as written, a
+   scalar unquoted, a list as `[a, b]`. Keys of a commit before format 3 and 3.1 read through
+   `format/names3.tsv`'s item and unit `key` rows; a commit that changes the store's declared
+   format (`.anfs/store.yml`'s `format:`, README's before it) records nothing. `_idx_current`
+   wants `changes_head` at HEAD, so an index of schema 18 fills itself at its next read (no
+   schema change: dsmd loads the same file). Test: `packages/dsm/tests/index.bats`, a new test
+   "record_changes: each field a commit changed, a rename none, a migration none, the old names
+   mapped" (a store of three items over five commits at fixed `GIT_COMMITTER_DATE`s, one a slug
+   rename, one a `format:` change with renamed keys); the file's tests unchanged.
+2. **wim graph show: `--all`, `ready_next_ids`, `in_scope`, `recommended`, `reason`** (elk Q2,
+   Q3). In `graph.sh`'s views query: `--all` every open item, edge or none (with `--unit` the
+   unit's, and the open items they wait on); an id with `--all` refused, 64. `ready_next_ids`: the
+   open items whose only unsatisfied entry is this one, in the store's order (`[]` on a closed
+   row). `in_scope`: false only for a `--unit` graph's prerequisites. `recommended` on one row,
+   `wim list --unblocked`'s head among the rows in scope (its order, `priority,-unblocks_count,
+   created_at`, given once in `items.sh` and read by both), `reason` its words ("ready, nothing
+   open in its way; priority 1; unblocks 3, 2 ready next; created 2026-12-02"); none when nothing
+   can start; the text's last line `Next: <id> <title> (<reason>)`. The rows' loop without its
+   subshell per row. The table spec gains `:ready_next_ids[] :in_scope? :recommended? :reason`.
+   Tests: `packages/wim/tests/graph.bats`, three new (elk's names); its tests unchanged.
+3. **wim stats show** (elk Q8, Q15). `wim stats show [--unit u] [--since <n>d|<date>|<time>|all]
+   [--until <date>|<time>] [--json]`, RPC `wim.stats.show`, read; a state kind `{name: stats,
+   class: state, noun: stats}`; its library `stats.sh`, loaded by its command alone. One views
+   query (dsm record list --sql) over the index: now (open, a count per open state, waiting,
+   questions, blocked, ready_now, active), the window (whole local days for a date or `<n>d`,
+   default 14d to today; an instant as given, for rsm: Q16 c's exact), its ISO weeks (created,
+   done, dropped, open at the week's end), the lists created, done and dropped, lead_time and
+   wip_age (days, from an item's first trailered commit's `committed_at`), answer_time (hours,
+   the questions answered in the window), the top 10 unblockers with their `ready_next_ids`.
+   Created is an item's first `record_changes` row, done and dropped the change of `state` to a
+   state of that category (Quire's categories, as `wim item-type show` gives them: no state name
+   in the code), each falling back to `created_at` and `closed_at` when the history has none.
+   `--unit`: every figure over its items. An empty or reversed window 64. The detail's keys are
+   elk's (`store unit_id window now weeks created done dropped lead_time wip_age answer_time
+   unblockers`), each object's JSON Schema declared (`--detail-schema`, one schema file), so the
+   SDK types it; the text a line per figure and the tables. Tests: new
+   `packages/wim/tests/stats.bats` (elk's list: now's counts against `wim list`'s, the window's
+   lists and weeks, `--since 7d`, a date, an instant, `all`, `--until`, an empty window 64, lead
+   time and wip age from commits, a done item with none apart, answer time, the unblockers cut at
+   10, `--unit`, the text, `__schema`'s `wim.stats.show` read with its result).
+4. **rsm on wim stats** (padlock Q14). `facts.sh`: `items_added` and `items_closed` are `wim
+   stats show --since <window start> --until <window end> --json`'s created, and done with
+   dropped, in rsm's keys as now; the rest stays rsm's holdings diff. Tests:
+   `packages/rsm/tests/facts.bats` a new case (activity's items_closed are wim stats' done and
+   dropped for the window); `rsm.bats`, `run.bats`, `rollup.bats`, `validate.bats` pass.
+
+   Before Merge A: the named bats files, `bats packages/wim/tests`, `bats packages/rsm/tests`,
+   `bats packages/dsm/tests/index.bats` and the dsm files the index touches (`store-records.bats`,
+   `counts.bats`), `tests/calls.sh`, `tests/layering.sh`, `tests/ownership.sh`, `anfs tool
+   validate wim rsm dsm`, `ppm validate packages/wim`. A failure counts only where main lacks it.
+
+**Merge B** (sdk; after A is live, `bin/export-schema` reads the installed anfs): `bin/export-schema
+&& bin/generate`: `Wim::Graph#show(all:)` with its four keys, `Wim::Stats#show(unit:, since:,
+until:)` typed; `ruby` and `model`'s `bundle exec rake`. Its generated files are never merged by
+hand: on a conflict, dropped and made again from the installed anfs.
+
+**Merge C** (kernel: the ui), `containers/ui/bin/vendor-sdk <sdk> main` first:
+
+5. **turnip** (anfs-s8q3a): wim's ui plugin's states, the closed states and the priorities from
+   the store's item type (`wim.item_type.show`, which the models read already: its states, their
+   categories, the priority's schema range), no constant of them (`wim_ui.rb`'s STATES,
+   PRIORITIES, CLOSED and ITEM_FILE, which nothing reads, go; `filters.rb`, `views/items.rb`,
+   `plugin.rb`'s writes, `graph.rb`, `space.rb` take the store's). Tests: the plugin's
+   `items_test.rb` (the facets and the state menu from a fixture's item type with a state of its
+   own; a write of a state the type lacks refused).
+6. **The plain pages** (elk steps 1 and 4; Q17: Graph and Stats under Items in the rail, beside
+   Board, no tab): `r.get("graph")`, `r.get("stats")` before the alias route; `path(:graph)`,
+   `path(:stats)`. `views/items_graph_page.rb` on `wim.graph.show(all: true, unit:, store:)`: the
+   recommended item and its reason, then the layers (each row its state icon, id, title, unblocks,
+   "N ready next", "outside the unit" when not in scope), `?unit=`. `views/items_stats.rb` on
+   `wim.stats.show(since:, unit:, store:)`: the now figures (each a link to the list filtered where
+   a filter exists), 14d, 30d and 90d links, the weeks as a table, the three times as median, p85
+   and count, the unblockers. No charts, no Mermaid. Admin (no space) says to open a space's
+   Items. Tests: `packages/wim/ui/test/items_graph_page_test.rb`, `items_stats_test.rb` (elk's
+   cases), fixtures recorded from Merge A's commands (`$HOME` as `/home/me`). Run:
+   `bin/plugin-test packages/wim/ui`, the ui's suite in the dev image (its vendored SDK changed).
+   The headless check on the job's own ui (its own port, 9294; its state in the job's scratch;
+   the bus pointed nowhere, never the live one) at 1440x900 and 390x844, light and dark. Then
+   `anfs ui restart` and the two pages checked live.
+
+**Undo** (padlock Q16), newest first: C `git revert --no-edit <before>..<after>` on kernel main
+and `anfs ui restart`; B the same on sdk main; A the same on kernel main (graph show's keys and
+`--all`, stats show and rsm's counting gone; `record_changes` left filled in the indexes, which
+nothing else reads: `dsm index --rebuild` empties it, since a rebuild by A's revert has no filler).
+No step writes the store's data but this Plan and the logs.
+
+**The smoke** after A, on a scratch clone of the store (a temp HOME; nothing reaches the real
+store): twenty items' front matter saved; `wim graph show --json` less the four keys equals
+main's; `--all`'s rows are the open items; the recommended row is `wim list --unblocked --limit
+1`'s; `wim stats show --json`'s now.blocked and created against `wim list`'s; `rsm activity show
+--since 14d --json`'s items_added and items_closed against main's, a difference explained in the
+log; `wim create`, `wim update state=ready`, `wim log create`, `wim validate`, `dsm validate`; the
+twenty diffed (none changed).
+
+**The timings** (padlock Q17), before (main, `timings/main-2026-12-30`), after A and after C,
+best of 3: wim's bench sets at 1k and 5k and `timings/graph-bench.sh` on its stores (after A
+`--all` and `stats show` too); `timings/live.sh` on the real store, reads only (`ANFS_JOB=dill-1`
+for the branch); the ui's pages warm, on the live ui after the restart and the job's own ui before
+it. A live read over 25% slower stops that merge for the person; the new reads are held to elk
+Q18 (`--all` within 25% of `graph show --json`, `stats show` under 2 s live, the two pages warm
+within 25% of `/items` warm).
+
+**Beside it**: another agent finishes keel's budgets (cupboard anfs-a58qo, anfs-q78qb: dsmd and
+anfsd, wim's units view, the root pages' store lookup). Not touched here; each merge rebased onto
+main just before.
+
+**Done when**: the three merges are on main; the bats above pass but main's own fails; the two
+pages render live; the timings recorded and within budget; turnip and elk's phase 1 logged and
+turnip done; dill's phase 1 logged done.
+
 ## Log
 
 ### 2026-12-29
