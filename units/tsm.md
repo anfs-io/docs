@@ -1,11 +1,16 @@
 ---
 type: unit
 id: tsm
-objective: "Someone who knows nothing about Tailscale gets a dev host and their phone onto a tailnet, correctly, in a few minutes. tsm explains each step, does what it can, and checks what it can't"
+objective: "This host's Tailscale client: tsm installs Tailscale, joins this host to a tailnet from its config, sets its preferences and serves what serve.yml declares, and says each step plainly; the tailnet's control is its deployment's (pim), its values a fleet's"
 state: active
 ---
 
 # tsm
+
+Narrowed 2026-12-30 (soccer, anfs-zob9x, Q1 b and Q2): tsm is this host's Tailscale client. The
+tailnet's control (its policy file, DNS, devices' tags and approval) is pim's `anfs/tailnet`; each
+node's `config.yml` and `serve.yml` will be a fleet's render (anfs-4erl5). What follows is the
+unit's history.
 
 The person, 2026-12-12: tsm "comes from when I didn't know hardly anything about tailscale".
 Servers that use Tailscale belong to Ansible or similar, not anfs. anfs is for dev and backplane

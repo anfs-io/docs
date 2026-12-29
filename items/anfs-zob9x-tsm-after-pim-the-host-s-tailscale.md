@@ -75,7 +75,7 @@ The build (2026-12-30), the parts that do not wait on fleet's renders. One job, 
    `docs/concepts/glossary.md`) gets **tailnet** (a tailnet join, the tailnet's policy file:
    Tailscale's words always qualified), and **host** avoids "this machine".
 
-**Later** (waits on wombat anfs-imyze and badger anfs-gu7u9's later parts): Q3's first half (fleet
+**Later**, filed as anfs-4erl5 (waits on wombat anfs-imyze and badger anfs-gu7u9's later parts): Q3's first half (fleet
 renders each node's `config.yml`, rjayroach's shared one goes), Q5 (fleet the one writer of
 `serve.yml`; cim's telemetry play as a fleet service, an interaction to rws/technical), Q7's login
 mode for a person's laptop that is a fleet node (teal anfs-4y7p: its values from the node's entry).
