@@ -64,6 +64,7 @@ loginctl or sudo there, the user manager starting the units at boot, and a real 
 
 ### 2026-12-29
 
+- The person, 2026-12-29: Q1 yes (the updater, linger and updates in anfs setup's base, every door and --core); Q2 yes (tag 1: this merged, the tap's mku3m merged, 0.52.0 released with vrm, the person's push, then BP1). Merged: kernel updater-prod ff to main (58c51733); homebrew-tap mku3m ff to main (144767d), its tests 7/7.
 - Built on the branch updater-prod (kernel dfe6599d, not merged: it changes the live installs): steps 1-4 as planned. Tests: updater.bats 8, migrate.bats 12, path.bats 12, install-brew.bats 10, upgrade.bats, updates.bats, linger.bats; system.bats 'anfs setup: the last step is stm install system' fails on main too. Smoke in a temp HOME with fakes: stm install anfs/system -n lists anfs/linger and anfs/updater; ppm install anfs/updater (Linux) writes anfs-updater.service and .path naming ~/.local/lib/anfs/updater/anfs-updater, the services' PATH, removes the spike's copy. ownership, layering, calls, anfs tool validate: ok.
 
 **Needs the person:** two things the plan cannot settle.
