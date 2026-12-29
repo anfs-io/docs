@@ -3,10 +3,11 @@ type: item
 id: anfs-cqhf5
 title: "pmm's sh provisioner forwards ANFS_MACHINE_*, not the renamed ANFS_PMM_MACHINE_*"
 kind: bug
-state: draft
+state: done
 unit_id: pcm
 name: arrow
 created_at: "2026-12-30T02:20:10+08:00"
+closed_at: "2026-12-30T02:50:03+08:00"
 generated: {by: claude, at: "2026-12-30T02:20:11+08:00"}
 ---
 
@@ -18,4 +19,5 @@ Report f770e4b7 from rws/technical (2026-12-29T18:19Z, pmm 0.52.0 and main): a m
 
 ### 2026-12-30
 
+- state: draft → done (claude): fixed by f770e4b7, b48d4d7e
 - fixed: job arrow-fix, kernel b48d4d7e (provisioners/sh forwards ANFS_PMM_MACHINE_*; pmm's test fixtures on the new names), merged ff-only; the new provision.bats test passes, the changed set 331 passed, 13 failed (each failing on main too).

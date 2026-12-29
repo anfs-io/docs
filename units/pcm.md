@@ -26,7 +26,6 @@ there is none, since `podman run --rm` is the tool for a stock image (the person
 - [anfs-xuaax](../items/anfs-xuaax-pcm-cannot-say-where-a-service-s-data-is.md) idea, draft: pcm cannot say where a service's data is (PCM_VOLUMES_HOME): cim computes it from XDG
 - [anfs-nlio0](../items/anfs-nlio0-pcm-validate-optional-host-checks-a.md) idea, draft: pcm validate: optional host checks a container declares (ports, DNS, TLS), headscale as the case
 - [anfs-hpu6f](../items/anfs-hpu6f-donwunder33-a-home-assistant-container.md) task, draft: donwunder33: a Home Assistant container (HomeKit Bridge to Apple Home)
-- [anfs-cqhf5](../items/anfs-cqhf5-pmm-s-sh-provisioner-forwards-anfs.md) bug, draft: pmm's sh provisioner forwards ANFS_MACHINE_*, not the renamed ANFS_PMM_MACHINE_*
 - [anfs-9ozx](../items/anfs-9ozx-run.md) plan, done: `pcm run <service> [--] <cmd...>`: a one-off container from a service's definition
 - [anfs-djo3](../items/anfs-djo3-logs.md) plan, done: Log: pcm/06-logs
 - [anfs-jfno](../items/anfs-jfno-empty-image-list.md) plan, done: Log: pcm/04-empty-image-list
@@ -42,5 +41,6 @@ there is none, since `podman run --rm` is the tool for a stock image (the person
 - [anfs-cs1r](../items/anfs-cs1r-pcm-an-allowed-mount-a-dependency-makes.md) bug, done: pcm: an allowed mount a dependency makes fails validate before the dependency is installed
 - [anfs-0e16](../items/anfs-0e16-shared-postgres-a-role-per-database.md) task, done: Shared postgres: a role per database, PostgreSQL 18; shared-service version rule
 - [anfs-38x8q](../items/anfs-38x8q-pcm-a-dependency-is-not-on-its.md) task, done: pcm: a dependency is not on its dependents' network (found with telemetry)
+- [anfs-cqhf5](../items/anfs-cqhf5-pmm-s-sh-provisioner-forwards-anfs.md) bug, done: pmm's sh provisioner forwards ANFS_MACHINE_*, not the renamed ANFS_PMM_MACHINE_*
 - [anfs-hsf3](../items/anfs-hsf3-pcm-upgrade-shared-services-majors.md) plan, dropped: pcm upgrade: shared services' majors, checked against dependents' ranges, with the data migration
 <!-- /dsm:items -->
