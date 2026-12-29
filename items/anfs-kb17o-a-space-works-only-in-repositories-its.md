@@ -32,4 +32,5 @@ What showed it: rws/technical has been building cim in anfs's repository (anfs/e
 
 ### 2026-12-30
 
+- The publisher rule (anfs-xd0jk, decided 2026-12-30): .anfs holds an organisation's operation and may be private; published package repositories are public and stand alone, named after their publisher. Read this item against it.
 - Deferred (kiv, the person, 2026-12-30): the note to rws/technical waits; it is in the middle of its work.
