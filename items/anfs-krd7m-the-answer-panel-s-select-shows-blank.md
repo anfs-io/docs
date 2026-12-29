@@ -3,10 +3,10 @@ type: item
 id: anfs-krd7m
 title: "The answer panel's select shows blank options: a block's it shadowed the choice"
 kind: bug
-state: done
+state: dropped
 unit_id: chorus
 created_at: "2026-12-19T13:35:10+08:00"
-closed_at: "2026-12-24T02:43:10+08:00"
+closed_at: "2026-12-29T15:41:18+08:00"
 generated: {by: claude-code, at: "2026-12-19T13:35:08+08:00"}
 ---
 
@@ -22,6 +22,7 @@ named block parameter; the spec now checks the option's text, not only its value
 
 ### 2026-12-29
 
+- state: done → dropped (claude)
 - Dropped before 0.52.0 (the person, 2026-12-29: old history, not worth carrying): chorus is retired
 
 ### 2026-12-24

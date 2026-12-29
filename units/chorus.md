@@ -298,7 +298,6 @@ Later, not planned (decision 17): orchestrators, other sources.
 - [anfs-adru2](../items/anfs-adru2-deferred-a-sqlite-index-for-the-ui-s.md) plan, done: A SQLite index of a source (items, Q&A, events, commits, docs); git stays the single truth
 - [anfs-nvjor](../items/anfs-nvjor-q-a-beside-the-document-a-sidecar-per.md) plan, done: Q&A beside the document: a sidecar per item, chorus ask/answer/wait, the ui's answer panel and inbox
 - [anfs-yntw1](../items/anfs-yntw1-search-and-orientation-chorus-search.md) plan, done: Search and orientation: chorus search over the index, the ui's search, an orient skill
-- [anfs-krd7m](../items/anfs-krd7m-the-answer-panel-s-select-shows-blank.md) bug, done: The answer panel's select shows blank options: a block's it shadowed the choice
 - [anfs-4gg9e](../items/anfs-4gg9e-chorus-repo-resolves-the-source-through.md) bug, done: chorus --repo resolves the source through wsm repo list: 0.6 s of every ui read
 - [anfs-7xlta](../items/anfs-7xlta-check-bats-the-cache-test-fails-on-main.md) bug, done: check.bats: the cache test fails on main (no #w line for ~/.config/anfs/user.list in projects.tsv)
 - [anfs-49apq](../items/anfs-49apq-org-step-1-docs-store-ids-repository.md) plan, done: Org step 1: docs-store ids, repository roles in space.yml, chorus reads spaces (no projects)
@@ -321,6 +320,7 @@ Later, not planned (decision 17): orchestrators, other sources.
 - [anfs-yrz1](../items/anfs-yrz1-naming-chorus-is-every-agent-on-every.md) task, dropped: Naming: chorus is every agent on every machine; a section is a machine, a voice an agent
 - [anfs-wcj6](../items/anfs-wcj6-chorus-md-the-structure-of-a-chorus.md) task, dropped: CHORUS.md: the structure of a chorus (chorus id, identity, several choruses on a tailnet)
 - [anfs-dmmqr](../items/anfs-dmmqr-digests-chorus-digest-writes-a-periodic.md) plan, dropped: Digests: chorus digest writes a periodic roll-up per unit and space, an agent's starting point
+- [anfs-krd7m](../items/anfs-krd7m-the-answer-panel-s-select-shows-blank.md) bug, dropped: The answer panel's select shows blank options: a block's it shadowed the choice
 - [anfs-2h75h](../items/anfs-2h75h-chorus-reports-defined-by-each-space.md) plan, dropped: chorus reports defined by each space: audience, schedule, prompt, and reach into its subspaces
 - [anfs-gc63c](../items/anfs-gc63c-check-bats-timing-a-governed-check-is-50.md) bug, dropped: check.bats timing: a governed check is ~50 ms on a loaded Mac, the 50 ms limit fails on main too
 <!-- /dsm:items -->
