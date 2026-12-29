@@ -70,6 +70,7 @@ reached on localhost and the tailnet only; never outside-facing. Its conventions
 - [anfs-2ugea](../items/anfs-2ugea-remove-containers-fleet-ui-the-fleet-s.md) task, draft: Remove containers/fleet-ui: the fleet's pages are the fleet plugin's in the one ui
 - [anfs-a58qo](../items/anfs-a58qo-the-first-ui-page-after-a-store-commit-3.md) task, draft: The first ui page after a store commit: 3.7 s, keel's budget 1 s
 - [anfs-s6o0e](../items/anfs-s6o0e-epic-the-organisation-s-and-spaces-home.md) plan, draft: Epic: the organisation's and spaces' home pages, for people, through the design tools
+- [anfs-jwm19](../items/anfs-jwm19-wim-list-unblocked-sorts-an-item-with-no.md) bug, draft: wim list --unblocked sorts an item with no priority before P0 (the recommended item too)
 - [anfs-1nui0](../items/anfs-1nui0-chorus-ui-item-pages-404-for-5-character.md) bug, done: chorus UI: item pages 404 for 5-character ids (the id route allows 4 only)
 - [anfs-37q5x](../items/anfs-37q5x-anfs-ui-and-the-tenant-console.md) idea, done: anfs-ui and the tenant console: OpenTelemetry to pcm's telemetry stack (evaluation)
 - [anfs-n5llj](../items/anfs-n5llj-chorus-ui-routes-to-the-roda-conventions.md) task, done: chorus ui routes to the Roda conventions: /units/:unit a show page, matchers, path, PATCH
