@@ -3,11 +3,12 @@ type: item
 id: anfs-2zt2u
 title: "after becomes blocked by / blocks everywhere: data, schema, commands, ui, sdk"
 kind: task
-state: draft
+state: done
 unit_id: dsm
 blocked_by_ids: [anfs-gzh5w]
 name: hawk
 created_at: "2026-12-29T16:33:42+08:00"
+closed_at: "2026-12-29T18:27:55+08:00"
 generated: {by: claude, at: "2026-12-29T16:33:42+08:00"}
 ---
 
@@ -32,5 +33,6 @@ No alias, no shim: the old names go.
 
 ### 2026-12-29
 
+- state: draft → done (claude): merged in kernel and sdk, the three stores on FORMAT 3.1
 - rws/technical store migrated to 3.1 by the coordinator after a note to its coordinator (c651cbb6): rws docs 5e3d819 (11 files), index rebuilt, dsm and wim validate clean. All three stores on 3.1.
 - Merged: kernel 479b9d93..f24d0920 (dsm FORMAT 3.1 and dsm migrate --to 3.1, wim, wim ui, docs and skills with the consumers' glossary's blocked by, the vendored sdk), sdk beeb48e (0.52.0, schema and stubs). Stores migrated: anfs/technical a62f48e (207 files), cnfs/technical 5846f38 (14 files); GLOSSARY 7b83917. rws/technical waits on the coordinator (it is active): 11 files, blocked_by_ids and 1 marker. Job blocked-by removed. Not pushed; the live ui needs a restart.
