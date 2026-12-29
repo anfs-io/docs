@@ -108,7 +108,6 @@ project networks); cloud-init; agents driving machines; `space.yml` `containers:
 - [anfs-1n1n1](../items/anfs-1n1n1-pmm-s-hypervisor-seam-a-driver-per.md) task, draft: pmm's hypervisor seam: a driver per engine (QEMU, tart) inside pmm, at its next engine change
 - [anfs-kwfi](../items/anfs-kwfi-machine-files.md) plan, done: machine files
 - [anfs-ydvw](../items/anfs-ydvw-review.md) plan, done: review pmm
-- [anfs-dk9y](../items/anfs-dk9y-cli-open.md) plan, done: The open commands
 - [anfs-sx8k](../items/anfs-sx8k-cli-parity.md) plan, done: pcm and pmm: the commands they share
 - [anfs-zbtf](../items/anfs-zbtf-push.md) plan, done: Push: exploration
 - [anfs-1il8](../items/anfs-1il8-lookup.md) plan, done: One lookup library
@@ -135,5 +134,6 @@ project networks); cloud-init; agents driving machines; `space.yml` `containers:
 - [anfs-6do3](../items/anfs-6do3-pmm-an-iso-image-whose-installer-reads.md) task, done: pmm: an ISO image whose installer reads an answer file (Proxmox's auto-install)
 - [anfs-mh3b](../items/anfs-mh3b-pmm-nested-virtualization-as-a-machine.md) task, done: pmm: nested virtualization as a machine setting (QEMU -cpu host, kvm nested)
 - [anfs-dh36x](../items/anfs-dh36x-pmm-a-network-s-dns-off-libvirt-s.md) task, done: pmm: a network's DNS off (libvirt's dnsmasq DHCP only), so the site's DNS can hold the gateway's :53
+- [anfs-dk9y](../items/anfs-dk9y-cli-open.md) plan, dropped: The open commands
 - [anfs-hps9](../items/anfs-hps9-retire-ppm-vm.md) plan, dropped: Retire ppm vm and ppm container
 <!-- /dsm:items -->

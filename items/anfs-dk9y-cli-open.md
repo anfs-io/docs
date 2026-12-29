@@ -3,10 +3,10 @@ type: item
 id: anfs-dk9y
 title: "The open commands"
 kind: plan
-state: done
+state: dropped
 unit_id: machines
 created_at: "2026-12-14T09:52:10+08:00"
-closed_at: "2026-12-24T17:42:11+08:00"
+closed_at: "2026-12-29T15:44:14+08:00"
 objective: "Decide the five commands where pcm and pmm do not obviously share a meaning"
 ---
 
@@ -42,6 +42,7 @@ Closed done by the coordinator (2026-12-24, triage of the ready items): Built on
 
 ### 2026-12-29
 
+- state: done → dropped (claude)
 - Dropped before 0.52.0 (the person, 2026-12-29: old history, not worth carrying): done by commits without its trailer (the close note names them)
 
 ### 2026-12-24
