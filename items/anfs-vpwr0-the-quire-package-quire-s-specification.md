@@ -352,8 +352,19 @@ and today's main (the shelved Q1-Q3 they replace are in git, 925b0fc); all four 
    too, more than a workflow (the glossary's: states and moves). c) a sub-noun, `wim item schema
    show`: "schema" is the consumers' glossary's avoided word. Done: everything else in the Plan;
    the read is the one step left. Rec: a.
+6. **The second merge's one regression over 25%** (padlock Q17's gate; asked 2026-12-29). Built
+   and tested on branch `hearth` (kernel ebe9c39f, bd1801e3), not merged. On the pinned 3.1 store
+   (docs 6833a5d, isolated, best of 7) the pre-commit `wim item validate --staged` on one item
+   goes 142 to 251 ms (+77%, +109 ms): the call to `quire type show item --json` (92 ms, a tool's
+   start on core's cli.sh) and its jq; nothing else moved past the noise (below). a) merge as
+   built: about 0.1 s more on each commit of items, wim validate within the gate, and a
+   resident route later (lifeboat, anfs-sujq3); b) hold the merge until wim reads Quire without a
+   process per commit (a cache wim may key on nothing of quire's but its command: needs a cheap
+   version read from quire first). Done: the build, its tests, the timings, the smoke on the
+   branch. To do: the merge, then the sdk's regeneration (Plan step 6). Rec: a.
 
-**Needs the person:** Q5 above (the read's name); the rest of hearth is built.
+**Needs the person:** Q5 and Q6 above (the read's name; the second merge's +109 ms on the
+pre-commit check); the rest of hearth is built, its first merge landed and quire installed.
 
 **Decided:** (the person, 2026-12-29) Q1 d: the methods' schema comes from wim (`--detail-schema`), and the models read the item type through a wim read once per store at load, cached (Quire's type passed through now, a store's `quire.yml` applied after egret). Q3 b: `links:` leaves wim's `package.yml` in seaside's Step A (anfs-wh6md), after optic; until then hearth's test holds every `links:` field declared in the schema. Q4: `refs` is `x-quire-association: {external: true, polymorphic: true}`. Q2 (the person, 2026-12-29): wim declares `depends: [anfs/quire]` (every tool that owns a kind reads Quire for it; wim is the first consumer, the store engine never reads it); how it lands on this Mac's linked packages is the agent's choice (one merge then `ppm install anfs/quire` at once, or two merges), and the agent runs that install under this go.
 
