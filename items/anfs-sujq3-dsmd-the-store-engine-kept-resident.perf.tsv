@@ -114,3 +114,32 @@ date	host	commit	label	benchmark	size	ms
 2026-12-30T01:39	mac-arm64	a7ce88f8	dsmd-modernc	spike budget cold start	1068	588
 2026-12-30T01:39	mac-arm64	a7ce88f8	dsmd-modernc	spike dsmd views (wim, in memory)	1068	33
 2026-12-30T01:39	mac-arm64	a7ce88f8	dsmd-modernc	spike dsmd index into memory	1068	29
+2026-12-30T03:34	mac-arm64	b48d4d7e	before-base	wim show	1000	555
+2026-12-30T03:34	mac-arm64	b48d4d7e	before-base	wim list	1000	258
+2026-12-30T03:34	mac-arm64	b48d4d7e	before-base	wim list.page	1000	239
+2026-12-30T03:34	mac-arm64	b48d4d7e	before-base	wim validate	1000	982
+2026-12-30T03:34	mac-arm64	b48d4d7e	before-base	wim show	5000	628
+2026-12-30T03:34	mac-arm64	b48d4d7e	before-base	wim list	5000	397
+2026-12-30T03:34	mac-arm64	b48d4d7e	before-base	wim list.page	5000	302
+2026-12-30T03:34	mac-arm64	b48d4d7e	before-base	wim validate	5000	2670
+2026-12-30T03:33	mac-arm64	b48d4d7e	before-base	dsm show	1000	362
+2026-12-30T03:33	mac-arm64	b48d4d7e	before-base	dsm list	1000	387
+2026-12-30T03:33	mac-arm64	b48d4d7e	before-base	dsm list.page	1000	363
+2026-12-30T03:33	mac-arm64	b48d4d7e	before-base	dsm search	1000	441
+2026-12-30T03:33	mac-arm64	b48d4d7e	before-base	dsm validate	1000	1908
+2026-12-30T03:33	mac-arm64	b48d4d7e	before-base	dsm show	5000	396
+2026-12-30T03:33	mac-arm64	b48d4d7e	before-base	dsm list	5000	1370
+2026-12-30T03:33	mac-arm64	b48d4d7e	before-base	dsm list.page	5000	1284
+2026-12-30T03:33	mac-arm64	b48d4d7e	before-base	dsm search	5000	2666
+2026-12-30T03:33	mac-arm64	b48d4d7e	before-base	dsm validate	5000	10763
+2026-12-30T03:34	mac-arm64	b48d4d7e	before-base	live wim list --json	1082	447
+2026-12-30T03:34	mac-arm64	b48d4d7e	before-base	live wim list --up --json	1082	440
+2026-12-30T03:34	mac-arm64	b48d4d7e	before-base	live wim show	1082	1475
+2026-12-30T03:34	mac-arm64	b48d4d7e	before-base	live wim graph show <id>	1082	494
+2026-12-30T03:34	mac-arm64	b48d4d7e	before-base	live wim count	1082	887
+2026-12-30T03:34	mac-arm64	b48d4d7e	before-base	live dsm count	1082	671
+2026-12-30T03:34	mac-arm64	b48d4d7e	before-base	live dsm question list <id>	1082	287
+2026-12-30T03:34	mac-arm64	b48d4d7e	before-base	ui items warm	1082	50
+2026-12-30T03:34	mac-arm64	b48d4d7e	before-base	ui item warm	1082	19
+2026-12-30T03:08	mac-arm64	b48d4d7e	before-base	ui items after-change	1082	34334
+2026-12-30T03:08	mac-arm64	b48d4d7e	before-base	ui item after-change	1082	11076
