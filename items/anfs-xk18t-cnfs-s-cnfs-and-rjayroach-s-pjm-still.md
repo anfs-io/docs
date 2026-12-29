@@ -3,11 +3,11 @@ type: item
 id: anfs-xk18t
 title: "cnfs's cnfs and rjayroach's pjm still source ~/.local/lib/anfs, gone with the distro step"
 kind: bug
-state: done
+state: dropped
 after_ids: [anfs-vlxf0]
 name: compass
 created_at: "2026-12-21T19:37:59+08:00"
-closed_at: "2026-12-25T19:08:41+08:00"
+closed_at: "2026-12-29T15:39:15+08:00"
 generated: {by: claude-code, at: "2026-12-21T19:33:17+08:00"}
 ---
 
@@ -34,6 +34,7 @@ item is the pointer for them; rjayroach's is the person's.
 
 ### 2026-12-29
 
+- state: done → dropped (claude)
 - Dropped before 0.52.0 (the person, 2026-12-29: old history, not worth carrying): done in cnfs's repos (see the log), where the reconcile cannot see
 
 ### 2026-12-25
