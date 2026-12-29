@@ -5,7 +5,7 @@ title: "Three formulas: core (libraries, ppm, stm), anfs and fleet, each with an
 kind: plan
 state: draft
 unit_id: platform
-tags: [fleet]
+tags: [fleet, opening-night]
 name: horn
 created_at: "2026-12-23T11:08:20+08:00"
 generated: {by: claude-code, at: "2026-12-23T11:08:20+08:00"}
