@@ -3,10 +3,11 @@ type: item
 id: anfs-bb2n
 title: "A cim plugin for the anfs ui, the first operator ui: a site's cloud, metal to services"
 kind: idea
-state: draft
+state: dropped
 unit: deploy
 alias: [napkin]
 created: 2026-12-17
+closed: 2026-12-29
 generated: {by: claude-code, at: "2026-12-17T11:07:25+08:00"}
 ---
 
@@ -62,4 +63,5 @@ Read-only views first (status, shows, events) need nothing new in cim; actions n
 
 ### 2026-12-29
 
+- state: draft → dropped (claude)
 - Moved to rws/technical as rws-cdzl (the person, 2026-12-29: rws/technical owns cim); closed here as moved.
