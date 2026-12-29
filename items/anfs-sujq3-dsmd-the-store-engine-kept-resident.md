@@ -415,3 +415,9 @@ every item; the down test equal; the Go and Ruby tests green; no write outside t
 numbers in the README, the TSV and this log. Then the production items (dsmd in runtime, anfsd's
 forward and cache, `anfs/dsmd`) are filed from it. Undo: the spike is a branch not merged; step 1
 is a `git revert` of its merge on kernel main.
+
+## Log
+
+### 2026-12-29
+
+- Spec written (sections 1-13), Q1-Q11 asked (needs: person), the spike slice's Plan. Measured here (best of 3, reads only): a call ~300 ms = start 85, freshness 11 gits ~100, SQLite's JSON 9, bash ~110; wim list 503 (a nested dsm index 303), wim show 966, graph 858; /items 7 calls, an item page 8; derive.jq sketch 29 ms, equal to wim list on 1,071 items; rows 1.4 MB Go / 1.9 MB Ruby (7.3 / 13.5 with bodies). Filed chalet (anfs-ose59), the stale caches.
