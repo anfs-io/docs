@@ -21,3 +21,9 @@ and `cim cluster plan` shows the `+` lines, so it is said, not silent.
 Options: the network's and the services' apply ending with the cluster's guests step (the cluster
 role's `guests.yml`, through the key) for the guests it made; or a `cim apply` that runs the
 cluster's guests step again after the layers above. Not decided.
+
+## Log
+
+### 2026-12-29
+
+- Moved to rws/technical as rws-yss0 (the person, 2026-12-29: rws/technical owns cim); closed here as moved.
