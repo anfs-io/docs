@@ -3,11 +3,12 @@ type: item
 id: anfs-llj7
 title: "cim router kind: WireGuard and dnsmasq inputs"
 kind: task
-state: draft
+state: dropped
 unit: deploy
 after: [anfs-ak26]
 alias: [puffer]
 created: 2026-12-17
+closed: 2026-12-29
 generated: {by: claude-code, at: "2026-12-17T20:45:21+08:00"}
 ---
 
@@ -21,4 +22,5 @@ recommendations, 2026-12-17: the design and research are there. Router legs come
 
 ### 2026-12-29
 
+- state: draft → dropped (claude)
 - Moved to rws/technical as rws-j2dx (the person, 2026-12-29: rws/technical owns cim); closed here as moved.
