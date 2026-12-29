@@ -96,6 +96,10 @@ reboot, quorum checked, next); the lab rehearses them first.
 
 ## Log
 
+### 2026-12-29
+
+- Moved to rws/technical as rws-7gk9 (the person, 2026-12-29: rws/technical takes over the PXE, zero-to-hero and lab work); closed here as moved.
+
 ### 2026-12-17
 
 - Round 2's storage in cim 0.7.0 (stack@484a0cb, stack@10b1132; on main, not pushed). Tests:
