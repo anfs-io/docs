@@ -50,7 +50,6 @@ reached on localhost and the tailnet only; never outside-facing. Its conventions
 - [anfs-6blk7](../items/anfs-6blk7-system-the-machine-s-page-what-else.md) task, draft: System, the machine's page: what else belongs on it, from what the CLI already reads
 - [anfs-q0464](../items/anfs-q0464-the-dashboard-s-job-becomes-task-in-the.md) task, draft: The dashboard's job becomes task in the ui: Anfs::Jobs, its pages, labels and the old /jobs routes
 - [anfs-6i0px](../items/anfs-6i0px-anfs-ui-restart-unloads-the-launchd.md) bug, draft: anfs ui restart unloads the launchd agent, then cannot load it again, leaving 9292 down
-- [anfs-9w6ck](../items/anfs-9w6ck-fleet-ui-breaks-on-the-regenerated-sdk.md) bug, draft: fleet-ui breaks on the regenerated SDK: views index typed results as hashes
 - [anfs-02x3x](../items/anfs-02x3x-the-ui-framework-on-the-rebuilt-sdk-anfs.md) task, draft: The ui framework on the rebuilt SDK: anfs-ui, the ui-kit and fleet-ui on its typed results
 - [anfs-1vd41](../items/anfs-1vd41-the-ui-s-tests-run-natively-no-podman.md) task, draft: The ui's tests run natively: no podman image for a ui that runs natively
 - [anfs-mhofg](../items/anfs-mhofg-evaluate-the-phone-with-anfs-shortcuts.md) idea, draft: Evaluate: the phone with anfs (Shortcuts, Siri, push, the PWA, Remote Control; AppleScript)
@@ -97,6 +96,7 @@ reached on localhost and the tailnet only; never outside-facing. Its conventions
 - [anfs-x3638](../items/anfs-x3638-settings-in-the-ui-and-automatic-updates.md) plan, done: Keeping a host up to date: anfs upgrade, its settings in machine.yml, timer, layers' hooks, ui page
 - [anfs-tfja3](../items/anfs-tfja3-ui-a-page-reads-only-the-selected-store.md) plan, done: ui: a page reads only the selected store; the rail's counts come from one dsm call, not every list
 - [anfs-kc7ri](../items/anfs-kc7ri-wsm-show-and-psm-ls-one-yq-over-the.md) task, done: wsm show and psm ls: one yq over the installed packages' package.yml, not one per package
+- [anfs-9w6ck](../items/anfs-9w6ck-fleet-ui-breaks-on-the-regenerated-sdk.md) bug, done: fleet-ui breaks on the regenerated SDK: views index typed results as hashes
 - [anfs-ucuop](../items/anfs-ucuop-routing-is-the-path-s-a-ui-s-get-params.md) task, done: Routing is the path's: a ui's GET params only filter, sort, page or search
 - [anfs-9oniv](../items/anfs-9oniv-ui-items-list-the-title-column-squeezed.md) bug, done: ui items list: the Title column squeezed to a character or a few at desktop widths
 - [anfs-jkutx](../items/anfs-jkutx-docs-the-ui-s-native-way-anfs-ui-restart.md) task, done: Docs: the ui's native way (anfs ui restart), not pcm build, up or down ui
