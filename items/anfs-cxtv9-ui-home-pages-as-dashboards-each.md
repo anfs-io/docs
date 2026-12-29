@@ -32,3 +32,9 @@ Open: a project as a unit, or its own thing; where the choice of widgets is decl
 edits it (the ui, or the file only); which widgets first.
 Related: anfs-0qri9 (navigation, space home pages), anfs-w6g78 (the organisation switcher),
 anfs-aa3l4.
+
+## Log
+
+### 2026-12-30
+
+- gathered by anfs-s6o0e (the person, 2026-12-30): the organisation's and spaces' home pages redesigned for people after dill, with the design tools' integration (toolbox) as the precursor.
