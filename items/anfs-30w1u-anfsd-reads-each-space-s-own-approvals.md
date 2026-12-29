@@ -6,6 +6,7 @@ kind: bug
 state: draft
 unit_id: agents
 blocked_by_ids: [anfs-r43pk]
+tags: [security, opening-night]
 name: shelf
 created_at: "2026-12-24T01:10:44+08:00"
 generated: {by: claude-code, at: "2026-12-24T01:10:44+08:00"}
