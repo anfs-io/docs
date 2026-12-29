@@ -88,3 +88,9 @@ only the decisions (which findings block; go or no-go).
 2. Cadence: monthly, or when the release item's ready queue is empty?
 3. Hosts other than the dev Mac on stable once the first release exists?
 4. The contracts document in `core/docs/architecture/` (public) or anfs-dev's (developers only)?
+
+## Log
+
+### 2026-12-29
+
+- extensions joins the release from 0.52.0, built (kernel 6660d0a7, 5fa31404): vrm's part field versions: own (tagged in order, even unchanged, its packages' own versions; no versions step); anfs/anfs's parts events, runtime, extensions, core (extensions before core so core's notes and the tap's formulas come last); the updater, development false, holds every other source of the core's organisation at its newest v* tag and moves it to a newer one, never pulls main (one with no tag yet, anfs/anfs, is held where it is); other organisations' sources pull main. vrm cut -n anfs/anfs --version 0.52.0: extensions window, would check ci, would tag v0.52.0, would push. Tests: vrm own.bats 2/2, vrm/freeze/formula/ci 30/30, core upgrade.bats 27/27.
