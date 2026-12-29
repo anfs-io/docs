@@ -90,6 +90,8 @@ deployment's own `main.tf`, and `.env.schema` for targets and blueprints.
 | `pim deployment apply -n [<deployment>...]` | the plan, in dependency order: the root module and tfvars generated, `tofu init`, `validate`, and `plan -out` when the target's credentials resolve; one whose reference has no outputs yet waits (refused) |
 | `pim deployment apply [<deployment>...]` | the saved plan, as saved |
 
+**Decided:** (the person, 2026-12-29) cim (anfs/cloud-infrastructure-manager, in anfs/extensions) is owned by rws/technical: its agents make every change to cim and merge cim-only changes after its Linux bench passes; anfs/technical's agents step off it; changes outside the package (kernel, the shared containers, images and stacks) come to anfs/technical. It stays in anfs/extensions; whether it comes back at fleet is decided then. No backward compatibility in cim's commands (nothing is in production).
+
 ## Open Questions
 
 - The first build's questions (targets' shape, DigitalOcean from git, account ids as a
