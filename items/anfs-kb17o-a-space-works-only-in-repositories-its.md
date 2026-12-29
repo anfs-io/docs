@@ -26,3 +26,9 @@ What showed it: rws/technical has been building cim in anfs's repository (anfs/e
 3. **cim moves to rws**: an extensions repository of rws's own (rws-io), cim's package with its history, rws's source of it (`anfs source create`), rws's stack installing it; anfs/extensions drops it; anfs's items on cim (anfs-vkl9, anfs-j0v8, anfs-lgqc, anfs-4uh9n, anfs-vuxkp, others by search) move to rws's store or are closed with a pointer. Agreed with rws/technical first, who is active on it; done after its current work.
 
 **Needs the person:** the rule's scope, the enforcement points, and cim's move (its repository's name, its timing, and the items): asked once the design is written.
+
+## Log
+
+### 2026-12-30
+
+- Deferred (kiv, the person, 2026-12-30): the note to rws/technical waits; it is in the middle of its work.
