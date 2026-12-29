@@ -32,6 +32,14 @@ consumers' pages say you.
 - Avoid: the user, the human
 - Decided: anfs-wro23
 
+### opening night
+
+anfs's first public release: the first time people outside its organisations use it. Items it
+must have are tagged `opening-night`; security items carry `security` too.
+
+- Avoid: launch, GA, v1
+- Decided: anfs-30gku
+
 ### core
 
 The layer anfs/kernel holds: the tools, their libraries and the contracts the layer above adapts
