@@ -3,12 +3,13 @@ type: item
 id: anfs-yyys
 title: "Zero to hero 5: power emulators over pmm (Wake-on-LAN listener, Redfish)"
 kind: task
-state: draft
+state: dropped
 unit: machine-images
 after: [anfs-v7oe, anfs-k4dd]
 tags: [deferred, zero-to-hero]
 alias: [cosmos]
 created: 2026-12-17
+closed: 2026-12-29
 generated: {by: claude-code, at: "2026-12-17T19:54:56+08:00"}
 ---
 
@@ -24,4 +25,5 @@ serving, rehearsal).
 
 ### 2026-12-29
 
+- state: draft → dropped (claude)
 - Moved to rws/technical as rws-1d0u (merged) (the person, 2026-12-29: rws/technical takes over the PXE, zero-to-hero and lab work); closed here as moved.

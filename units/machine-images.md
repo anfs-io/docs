@@ -103,7 +103,6 @@ image directory; 02 does the layout, 03 the dispatch.
 - [anfs-p7hn](../items/anfs-p7hn-zero-to-hero-7-the-lab-as-a-cim-site.md) task, draft: Zero to hero 7: the lab as a cim site, discover to cluster apply (cim's e2e)
 - [anfs-th2b](../items/anfs-th2b-zero-to-hero-6-proxmox-ve-installed-over.md) task, draft: Zero to hero 6: Proxmox VE installed over PXE, unattended
 - [anfs-whxu](../items/anfs-whxu-survey-dev-service-vm-images-that-don-t.md) plan, draft: Survey: dev-service VM images that don't containerize well (exercise pmm images usefully)
-- [anfs-yyys](../items/anfs-yyys-zero-to-hero-5-power-emulators-over-pmm.md) task, draft: Zero to hero 5: power emulators over pmm (Wake-on-LAN listener, Redfish)
 - [anfs-yqaf1](../items/anfs-yqaf1-pmm-isolated-networks-advertise-dns-and.md) bug, draft: pmm: isolated networks advertise DNS and a gateway; guests with DHCP on every NIC take them
 - [anfs-w6iv](../items/anfs-w6iv-fold-pim-into-pmm.md) plan, done: Fold pim into pmm
 - [anfs-je3g](../items/anfs-je3g-image-definition.md) plan, done: The image directory is complete
@@ -127,4 +126,5 @@ image directory; 02 does the layout, 03 the dispatch.
 - [anfs-k1ur](../items/anfs-k1ur-rws-production-cluster-what-the-lab-must.md) task, dropped: RWS production cluster: what the lab must reach (spec, with the person)
 - [anfs-k4dd](../items/anfs-k4dd-zero-to-hero-1-pmm-blank-machines-that.md) task, dropped: Zero to hero 1: pmm blank machines that netboot (boot: network)
 - [anfs-v7oe](../items/anfs-v7oe-zero-to-hero-4-cim-out-of-band-interface.md) task, dropped: Zero to hero 4: cim out-of-band interface (pikvm first, no behaviour change)
+- [anfs-yyys](../items/anfs-yyys-zero-to-hero-5-power-emulators-over-pmm.md) task, dropped: Zero to hero 5: power emulators over pmm (Wake-on-LAN listener, Redfish)
 <!-- /dsm:items -->
