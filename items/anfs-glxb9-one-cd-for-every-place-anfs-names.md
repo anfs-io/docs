@@ -198,5 +198,20 @@ prints the fallback line and exits 69.
 
 ### 2026-12-29
 
+- Built: the declared cd, core's shell init, every cd and object argument completing (Q1-Q8); branch guards, not merged (the live shell)
+  Built on branch guards (kernel 401fa423..33061a36, 7 commits; extensions a89ee02, dfbeef6, rebased on main), not merged: it changes the person's live shell, so the merge waits for the person's go.
+
+  - cli.sh: a declared cd with no cmd_ is the binary's side (one line naming `cd "$(<tool> <noun> path ...)"`, exit 69); `--file` for a path that prints a file (`__files`); every argument's `x-anfs-kind` in `__schema` (methods.sh, `cli_arg_kind`).
+  - Core's shell init (`anfs_complete`) reads each tool's cds from `__schema`, cached in `$XDG_CACHE_HOME/anfs/shell/cd/<tool>` (stale when the bin, cli.sh or the tool's libraries are newer), and defines the tool's function when it has none; a tool's own function calls `_anfs_cd_try`. `_anfs_cd [-p WORDS] TOOL ARG...`: the resolver is the noun's path (else its show), a file's path goes to its directory, bash runs `chpwd_functions`.
+  - The hand-written cmd_cd stubs and wrappers are gone (ppm, pcm, pmm, psm, wsm, dsm, iso, agm, anfs; pim, ovm, remotefs, gem-local). `path` with no argument prints its default (ppm, pcm, pmm, pmm image, psm skill).
+  - New: `wsm repo path|cd`, `anfs organization path|cd`, `anfs path cd`, `psm skill path|cd`, `stm stack cd`, `fleet cd`, gem-local's on core (bucd is `gem-local cd --bundled`).
+  - Validate: the `cd` row (a cd with its path, a path with its cd or `--file`, no `builtin cd` in 20-tools, a cd's or path's arguments complete) and the `arg-kind` row (an argument named for a kind, an id or a ref completes).
+  - Completions added: dsm (records, questions, documents, from the index), wim, anfs (kind, service, subscriptions, a path's name), agm (session, a job's repos plus scratch and vms), events, ui, vrm, ventoy, vsm, wsm (repo, skill), gem-local.
+
+  Deviations from the Plan: gem-local's bundled gem is `--bundled` on `path|cd` (a `bundle` noun failed the grammar row: no kind of its package); `_anfs_cd -s WORD` became `-p WORDS` (the resolver from the schema); pcm's `complete_service` is `complete_container` (its argument's word); core's `git check` argument is `git-hook` (its kind); ovm's `path --dir` is no longer needed by cd (a file's path goes to its directory).
+
+  Smoke after the merge (a new shell, zsh and `bash -i`): `agm job cd quire-orm <TAB>`; `agm job cd quire-orm kernel && pwd`; `pcm cd <TAB>`; `wsm repo cd anfs/technical docs`; `anfs path cd scratch`; `command agm job cd x` prints the one line and exits 69.
+
+  Tests: cd.bats 14, shell-lib, shell, shell-hooks, host, source, organization, path, schema, verbs, kinds-cache, agm job and sandbox and headless, dsm qa and commands, wim commands, ppm names, pcm and pmm sources, pmm image-sources and network, wsm repos, active, skills and events, fleet, iso, tool (the cd and arg-kind rows), ui, vrm, cxm; obsidian cd, remotefs, gem-local, vsm: all ok but those that fail on main too (rpc-declared 13, psm skills 36, stm stacks 49, pim 12, ventoy 4 and 8) and events 36 (flaky under load: ok alone). `anfs tool validate` on the 22 tools touched: no new fail or warn against main. ownership, layering and calls: ok (the kernel); the extensions as on main.
 - Plan written before code (padlock Q12): cli.sh's cd binary side and x-anfs-kind, core's generated wrappers and bash hooks, the tools' stubs gone and paths' defaults, the new cd's, the completion gaps, validate's cd and kind rules; undo and smoke in the Plan
 - state: draft → ready (claude)
