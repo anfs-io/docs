@@ -37,7 +37,7 @@ a named exception beside CloudEvents' (Q8b), costs little: no store uses `verifi
 and OKF has nothing to say about it.
 
 On `index.md` the person's recollection is not what OKF says: **`index.md` is a directory listing
-(and, at the root, the bundle's metadata); `log.md` is the history, and its newest date comes first,
+(and, at the root, the bundle's own fields); `log.md` is the history, and its newest date comes first,
 so entries go in at the top, not appended.** OKF never says "append-only". Those two are its only
 reserved file names.
 
@@ -55,7 +55,7 @@ reserved file names.
   task list describes an edit in progress", a workflow, not knowledge; put it on a branch or in a
   PR checklist and log the result in `log.md` on merge.
 - **`index.md`** (8): progressive disclosure. Sections under headings, entries
-  `* [Title](path) - description`, the description copied from the concept's front matter. MAY be
+  a bulleted link to the concept, a dash, then its description, copied from its front matter. MAY be
   generated; consumers MAY build one where none exists, and MUST NOT reject a bundle without one.
   Only the root's has front matter (8.1): `okf_version` (quoted), `title`, `description` (one
   sentence: scope and when to use the bundle; agents choose bundles by it), `license` (SPDX or a
@@ -68,7 +68,7 @@ reserved file names.
   front matter. The example bundle's `log.md` (acme_retail) records migrations, deprecations and
   verifications. Not append-only: an edit adds at the top. Open edge cases: non-date `##`
   headings, an unterminated block (issue #55).
-- **Links** (6): standard `[text](target)` only (no wikilinks); a URI scheme is external, a leading
+- **Links** (6): standard inline and reference-style Markdown links only (no wikilinks); a URI scheme is external, a leading
   `/` resolves from the bundle root, anything else from the file's directory; both in-bundle forms
   MUST be resolved; percent-encoded, case-sensitive; broken links MUST be accepted. A link is an
   untyped, directed edge; path fields (`resource`, `sources[].resource`, `superseded_by`, the
@@ -176,7 +176,7 @@ matter and no `type` (28 files, skipped); `README.md`, `BACKLOG.md` without `typ
 | Lifecycle | `status`, `superseded_by` | 2.9.2: both; acorn drops `superseded_by` | small | keep | 0 in use, OKF's |
 | Freshness | `stale_after` | none (standards, guides drift silently) | medium | lift | context rot is OKF's issue #63 too |
 | Per-claim sources | `sources[]` + `[^id]` footnotes | research's prose "Sources" lists | medium | lift | machine-checkable provenance for research |
-| Bundle metadata | root `index.md`: `okf_version`, `title`, `description` | README.md; `.anfs/store.yml` | small | lift | OKF tools find and pick the store |
+| The bundle's fields | root `index.md`: `okf_version`, `title`, `description` | README.md; `.anfs/store.yml` | small | lift | OKF tools find and pick the store |
 | Directory indexes | `index.md` per directory, MAY be generated | `dsm doc list`, `wim list`, the ui | none | ignore | 2026-12-15: a committed generated index is a collision hot spot; consumers may build their own |
 | `log.md` | newest-first dated history, no front matter | 2.5, the same shape, as `<id>-<slug>.log.md` | none | keep | ours already OKF's shape |
 | Reserved names | `index.md`, `log.md` | no rule | small | lift | a document named so would be skipped |
@@ -210,7 +210,7 @@ maintainer's answer on `tasks.md`, does not want it. **Where we are behind**: fr
 
 **Risks**: maturity (v0.3, no releases, 2 contributors by the API, 25 commits since 2026-09-30,
 48 open issues and PRs; before 1.0 a minor may break: two breaks in v0.3), governance in flux (a
-Google CLA; PR #50 proposes MVG governance; Google's skill metadata says `publisher: google`),
+Google CLA; PR #50 proposes MVG governance; the skills' front matter says `publisher: google`),
 licence Apache-2.0 (ideas and code both free to take, with the notice). Lock-in: none, it is
 Markdown and YAML. Unsure: whether v0.4 adopts `verified[].digest` or `relations` and in what
 shape; how many consumers apply the "unknown `status` is not current" rule to MADR statuses.
