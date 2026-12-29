@@ -1,5 +1,5 @@
 # lifeboat (anfs-sujq3): its measurements, a row per run (Q11: vrm perf's row shape, with the commit and a label).
-# host mac-arm64 (this Mac, other agents working); commit: the kernel's; label: before (step 0), views (step 1), after.
+# host mac-arm64 (this Mac, other agents working); commit: the kernel's; label: before (step 0), views (step 1), after; dsmd (step 6); dsmd-cgo and dsmd-modernc (Q12: the driver, back to back, the sdk's commit).
 # benchmark: "wim <read>" and "dsm <read>" (bench/run, best of 3, on synthetic stores of size items);
 # "ui <page> <when>" a GET of the ui (127.0.0.1:9292) on anfs/technical/docs (size its items): after-change the first
 # GET after another agent's commit, warm the best of 3 GETs then; "ui <page> calls <when>" the tool calls the ui ran for it (a count).
@@ -98,3 +98,19 @@ date	host	commit	label	benchmark	size	ms
 2026-12-29T23:55	mac-arm64	ff10ba98	dsmd	spike budget save	1068	145
 2026-12-29T23:55	mac-arm64	ff10ba98	dsmd	spike budget outside change visible	1068	442
 2026-12-29T23:55	mac-arm64	ff10ba98	dsmd	spike budget cold start	1068	487
+2026-12-30T01:39	mac-arm64	ff10ba98	dsmd-cgo	spike budget list warm	1068	21
+2026-12-30T01:39	mac-arm64	ff10ba98	dsmd-cgo	spike budget first list after a save	1068	75
+2026-12-30T01:39	mac-arm64	ff10ba98	dsmd-cgo	spike budget item page	1068	3.0
+2026-12-30T01:39	mac-arm64	ff10ba98	dsmd-cgo	spike budget save	1068	138
+2026-12-30T01:39	mac-arm64	ff10ba98	dsmd-cgo	spike budget outside change visible	1068	641
+2026-12-30T01:39	mac-arm64	ff10ba98	dsmd-cgo	spike budget cold start	1068	586
+2026-12-30T01:39	mac-arm64	ff10ba98	dsmd-cgo	spike dsmd views (wim, in memory)	1068	22
+2026-12-30T01:39	mac-arm64	ff10ba98	dsmd-cgo	spike dsmd index into memory	1068	19
+2026-12-30T01:39	mac-arm64	a7ce88f8	dsmd-modernc	spike budget list warm	1068	20
+2026-12-30T01:39	mac-arm64	a7ce88f8	dsmd-modernc	spike budget first list after a save	1068	90
+2026-12-30T01:39	mac-arm64	a7ce88f8	dsmd-modernc	spike budget item page	1068	2.5
+2026-12-30T01:39	mac-arm64	a7ce88f8	dsmd-modernc	spike budget save	1068	136
+2026-12-30T01:39	mac-arm64	a7ce88f8	dsmd-modernc	spike budget outside change visible	1068	671
+2026-12-30T01:39	mac-arm64	a7ce88f8	dsmd-modernc	spike budget cold start	1068	588
+2026-12-30T01:39	mac-arm64	a7ce88f8	dsmd-modernc	spike dsmd views (wim, in memory)	1068	33
+2026-12-30T01:39	mac-arm64	a7ce88f8	dsmd-modernc	spike dsmd index into memory	1068	29
