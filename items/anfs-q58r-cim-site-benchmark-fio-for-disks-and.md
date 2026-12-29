@@ -20,3 +20,9 @@ every pair of nodes on each network, latency; one report (text and `--json`) kep
 per run, so a site's numbers compare across changes (lab against metal, before and after).
 Read-only to guests: runs on scratch volumes, cleans up. The lab's numbers prove it runs, not
 performance (every disk is a file on node2's drive).
+
+## Log
+
+### 2026-12-29
+
+- Moved to rws/technical as rws-0obr (the person, 2026-12-29: rws/technical owns cim); closed here as moved.
