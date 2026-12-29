@@ -219,3 +219,9 @@ reads `tenants/` and asks cim for a site (cim never depends on ctm: one repo, tw
 the repo is declarations it leaves alone. Separate repos (per-site access, blast radius) can come
 later through branch protection or CODEOWNERS on paths, if outside operators push. Observed
 state stays out of the repo, as 3 says.
+
+## Log
+
+### 2026-12-29
+
+- Moved to rws/technical as rws-qcs1 (the person, 2026-12-29: rws/technical takes over the PXE, zero-to-hero and lab work); closed here as moved.
