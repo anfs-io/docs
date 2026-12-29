@@ -373,6 +373,15 @@ allocates and resolves ids and keeps a record's encoding, never what a field mea
 - Avoid: store layer
 - Decided: anfs-s38n0 Q11, Q22
 
+### gateway
+
+anfs-model's one way to the toolkit API: a model's reads and writes as the tools' methods
+(`dsm.record.list` with wim's view, `wim.item.update`); which service answers is anfsd's choice.
+Not an adapter, which is a stack package's side of a contract.
+
+- Avoid: transport, backend
+- Decided: anfs-klmu0
+
 ### format
 
 The rules a document store follows, FORMAT.md in anfs/dsm, its version declared in the store's
