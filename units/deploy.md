@@ -158,7 +158,6 @@ deployment's own `main.tf`, and `.env.schema` for targets and blueprints.
 - [anfs-sqx7g](../items/anfs-sqx7g-cim-pcm-telemetry-s-verify-does-not.md) idea, done: cim: pcm-telemetry's verify does not expect node_* from a router's members (lan_agents)
 - [anfs-gibtt](../items/anfs-gibtt-cim-resolvers-pve1-and-pve3-s-dns.md) bug, done: cim resolvers: pve1 and pve3's DNS drifted after a restart; node_exporter not running
 - [anfs-3n6zd](../items/anfs-3n6zd-snapshots-to-the-nas-from-the-site-host.md) task, done: Snapshots to the NAS from the site host: a truenas share for it, the hosts layer's NFS mount
-- [anfs-g30mt](../items/anfs-g30mt-cim-network-apply-say-the-telemetry.md) task, done: cim network apply: say the telemetry needs re-applying when the LAN's node_exporter agents change
 - [anfs-2bqah](../items/anfs-2bqah-cim-s-local-storage-plan-line-is-in-hash.md) bug, done: cim's local-storage plan line is in hash-seed order (Ansible's difference): its test flakes
 - [anfs-ng4d3](../items/anfs-ng4d3-pcm-dnsmasq-the-site-s-dns-from-stack-s.md) plan, done: pcm-dnsmasq: the site's DNS from stack's dnsmasq container, names from the inventory
 - [anfs-nwwkm](../items/anfs-nwwkm-cim-after-a-reboot-the-site-agent-s.md) bug, done: cim after a reboot: the site agent's socket is gone and ssh falls back to site.pub, then hangs
@@ -189,6 +188,7 @@ deployment's own `main.tf`, and `.env.schema` for targets and blueprints.
 - [anfs-gdchr](../items/anfs-gdchr-cim-no-layer-gives-storage-local-the.md) task, dropped: cim: no layer gives storage local the snippets and import content the kinds need
 - [anfs-vuxkp](../items/anfs-vuxkp-cim-a-cim-upgrade-alone-marks-every-host.md) bug, dropped: cim: a cim upgrade alone marks every host changed, blocking the cluster layer
 - [anfs-fmeta](../items/anfs-fmeta-cim-pcm-service-kinds-a-new-definition.md) bug, dropped: cim pcm service kinds: a new resource version (compose, files) plans no change, never recreated
+- [anfs-g30mt](../items/anfs-g30mt-cim-network-apply-say-the-telemetry.md) task, dropped: cim network apply: say the telemetry needs re-applying when the LAN's node_exporter agents change
 - [anfs-xxi1y](../items/anfs-xxi1y-cim-host-apply-counts-a-restart-handler.md) bug, dropped: cim host apply counts a restart handler and a retrying journal-upload as changes
 - [anfs-nnl3u](../items/anfs-nnl3u-cim-cluster-verify-fails-on-one-past.md) bug, dropped: cim cluster verify fails on one past replication failure, not only a current one
 - [anfs-3fgrt](../items/anfs-3fgrt-cim-writes-a-site-s-readme-md-what-is.md) idea, dropped: cim writes a site's README.md: what is deployed, in prose and Mermaid, from the site's assets
