@@ -5,6 +5,7 @@ title: "Security architecture: a small trusted core (ring 0) and userland, enfor
 kind: plan
 state: draft
 unit_id: design
+tags: [security, opening-night]
 name: sand
 created_at: "2026-12-22T17:44:25+08:00"
 generated: {by: claude-code, at: "2026-12-22T17:44:16+08:00"}
