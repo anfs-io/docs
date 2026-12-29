@@ -142,7 +142,6 @@ deployment's own `main.tf`, and `.env.schema` for targets and blueprints.
 - [anfs-7f58](../items/anfs-7f58-kubernetes-on-rws-s-proxmox-cluster-wrap.md) idea, draft: Kubernetes on RWS's Proxmox cluster: wrap it (as anfs does) or use Helm and kubectl as they are
 - [anfs-8om8](../items/anfs-8om8-ctm-the-anfs-tenant-manager-tenants-on-a.md) plan, draft: ctm, the anfs tenant manager: tenants on a Proxmox cluster via OpenTofu (proposal)
 - [anfs-9zcl5](../items/anfs-9zcl5-pcm-telemetry-on-a-site-host-that-is-not.md) task, draft: pcm-telemetry on a site host that is not the backplane: nothing installs pcm for its account
-- [anfs-en8v](../items/anfs-en8v-cim-the-nas-s-s3-service-and-the.md) plan, draft: cim: the NAS's S3 service and the operator's buckets (cim's and ctm's tofu state)
 - [anfs-llj7](../items/anfs-llj7-cim-router-kind-wireguard-and-dnsmasq.md) task, draft: cim router kind: WireGuard and dnsmasq inputs
 - [anfs-mnbg](../items/anfs-mnbg-catalog-vocabulary-e-the-resources-kind.md) plan, draft: Catalog vocabulary (e): the blueprints/ kind and its tool (design only)
 - [anfs-mwl6](../items/anfs-mwl6-evpn-zones-with-the-router-as-the-nodes.md) idea, draft: EVPN zones with the router as the nodes' BGP peer (ctm's later EVPN)
@@ -189,6 +188,7 @@ deployment's own `main.tf`, and `.env.schema` for targets and blueprints.
 - [anfs-ak26](../items/anfs-ak26-cim-kinds-router-vyos-s-schema-templates.md) task, dropped: cim kinds/router: vyos's schema, templates, firewall, tests; a lab run on rws-lab
 - [anfs-bb2n](../items/anfs-bb2n-a-cim-plugin-for-the-anfs-ui-the-first.md) idea, dropped: A cim plugin for the anfs ui, the first operator ui: a site's cloud, metal to services
 - [anfs-e4a89](../items/anfs-e4a89-cim-a-nas-adopted-as-a-service-truenas.md) task, dropped: cim: a NAS adopted as a service (truenas) is an unknown device in cim device list
+- [anfs-en8v](../items/anfs-en8v-cim-the-nas-s-s3-service-and-the.md) plan, dropped: cim: the NAS's S3 service and the operator's buckets (cim's and ctm's tofu state)
 - [anfs-gmomz](../items/anfs-gmomz-cim-s-linux-bench-has-no-pip-or.md) task, dropped: cim's Linux bench has no pip or ensurepip: the tests that need Ansible always skip there
 - [anfs-i2m5](../items/anfs-i2m5-ctm-slice-6-the-ui-plugin-a-poc-meta-rpc.md) plan, dropped: ctm slice 6: the ui plugin, a POC (meta.rpc, operator's ui, --tenant)
 - [anfs-omde1](../items/anfs-omde1-cim-anfs-tool-check-fails-on-site-new.md) bug, dropped: cim: anfs tool validate fails on site new and device define --help (too long, too wide)

@@ -3,12 +3,13 @@ type: item
 id: anfs-en8v
 title: "cim: the NAS's S3 service and the operator's buckets (cim's and ctm's tofu state)"
 kind: plan
-state: draft
+state: dropped
 unit: deploy
 after: [anfs-xd44]
 tags: [deferred]
 alias: [gateway]
 created: 2026-12-17
+closed: 2026-12-29
 generated: {by: claude-code, at: "2026-12-17T20:43:03+08:00"}
 ---
 
@@ -30,6 +31,7 @@ tofu state is in Postgres; backups go to an NFS dataset on the NAS).
 
 ### 2026-12-29
 
+- state: draft → dropped (claude)
 - Moved to rws/technical as rws-nhdi (the person, 2026-12-29: rws/technical owns cim); closed here as moved.
 
 ### 2026-12-17
