@@ -5,6 +5,7 @@ title: "space setup: what partitia needs (fnox 1Password provider per space, non
 kind: bug
 state: ready
 unit_id: report
+tags: [security]
 name: oven
 created_at: "2026-10-23T14:00:00+08:00"
 ---
