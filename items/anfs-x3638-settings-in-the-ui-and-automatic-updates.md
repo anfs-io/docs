@@ -3,9 +3,10 @@ type: item
 id: anfs-x3638
 title: "Keeping a host up to date: anfs upgrade, its settings in machine.yml, timer, layers' hooks, ui page"
 kind: plan
-state: draft
+state: done
 unit: ui
 created: 2026-12-20
+closed: 2026-12-29
 generated: {by: claude-code, at: "2026-12-20T10:25:48+08:00"}
 tags: [fleet]
 alias: [lizard]
@@ -359,6 +360,7 @@ never runs `wsm migrate` or `dsm migrate`, it ends with them as `next:` lines th
 
 ### 2026-12-29
 
+- state: draft → done (claude)
 - The person, 2026-12-29: development unset follows what the core source tracks (a tag on a fresh install, main on a development host): yes. Merged to kernel main (60d2bfbc..58c51733).
 - anfs updates show gains version and available (the release the last check found), so the banner and Settings name it without a Check now and Later is keyed on it (kernel dead80c9 before the rebase). Branch updater-prod rebased onto main (10 commits: linden's, then lizard's CLI and page); after it: 104 bats tests pass but the known system.bats setup fail (also on main), the settings plugin's 20 and updates_test's 9 in the dev image, ownership, layering, calls, tool validate ok. Not merged: it changes the live installs.
 - Step 7 built in the job updater-prod (kernel e0b9e796, e121af33; not merged): core's Settings, packages/core/ui at /admin/settings (About; Software Update: Status with Check now and what the check found, Install now detached via anfs.call.create and followed until the ui answers, Tonight, Cancel; Automatic updates, Download ahead, Install automatically, Quiet hours, Notify me, Development branch), only anfs updates show/set and anfs upgrade through the toolkit API; the ui's banner on every page and the logo's dot while a set is ready (Later per browser), redrawn on upgrade.* events. Tests: plugin 20 runs green, the ui's updates_test 8 green, the ui suite's 4 fails also on the branch without it, RuboCop at its baseline; headless check 47 ok at 1440x900 and 390x844, light and dark, against a trial ui on 9487 with a fake toolkit API. Gaps: anfs updates show has no available version (the banner says the count, Later is keyed on it); a form posted without script gets 403 in Chromium (Origin null under the ui-kit's Referrer-Policy no-referrer, plugin_act's same-origin check: a ui-kit fix); the vendored SDK has no anfs.updates methods (called by name).
