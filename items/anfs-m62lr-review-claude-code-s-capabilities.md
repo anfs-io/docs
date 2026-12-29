@@ -5,7 +5,7 @@ title: "Review Claude Code's capabilities against anfs, and compare OpenCode, An
 kind: idea
 state: draft
 unit: agm
-after: [anfs-gu7u9, anfs-05orl, anfs-y3c91]
+after: [anfs-gu7u9, anfs-x3638, anfs-y3c91]
 alias: [skiing]
 created: 2026-12-29
 generated: {by: claude, at: "2026-12-29T10:36:24+08:00"}
