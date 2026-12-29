@@ -3,10 +3,10 @@ type: item
 id: anfs-tys9
 title: "`pcm run`, and snapshots as a group"
 kind: plan
-state: done
+state: dropped
 unit_id: container-images
 created_at: "2026-10-13T09:36:35-04:00"
-closed_at: "2026-12-24T17:42:34+08:00"
+closed_at: "2026-12-29T15:43:50+08:00"
 ---
 
 # Plan 01 — `pcm run`, and snapshots as a group
@@ -317,6 +317,7 @@ Closed done by the coordinator (2026-12-24, triage of the ready items): pcm snap
 
 ### 2026-12-29
 
+- state: done → dropped (claude)
 - Dropped before 0.52.0 (the person, 2026-12-29: old history, not worth carrying): done by commits without its trailer (the close note names them)
 
 ### 2026-12-24
