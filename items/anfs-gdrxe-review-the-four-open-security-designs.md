@@ -7,6 +7,7 @@ state: draft
 unit_id: agents
 blocked_by_ids: [anfs-7qwxj]
 needs: person
+tags: [security, opening-night]
 name: bowling
 created_at: "2026-12-27T12:08:42+08:00"
 generated: {by: claude-code, at: "2026-12-27T12:08:34+08:00"}
