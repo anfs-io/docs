@@ -1,7 +1,7 @@
 ---
 type: item
 id: anfs-imyze
-title: "A repository says what it holds: holds: in space.yml, no space-name convention"
+title: "A repository holds a kind by having its directory: instances: true, no space-name convention"
 kind: plan
 state: ready
 unit_id: wsm-spaces
@@ -10,7 +10,7 @@ created_at: "2026-12-30T05:28:14+08:00"
 generated: {by: claude, at: "2026-12-30T05:28:15+08:00"}
 ---
 
-# A repository says what it holds: holds: in space.yml, no space-name convention
+# A repository holds a kind by having its directory: instances: true, no space-name convention
 
 ## Why
 
