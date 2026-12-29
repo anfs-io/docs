@@ -134,4 +134,5 @@ state, config or service is touched. **Smoke** (the person, after the merge): in
 
 ### 2026-12-29
 
+- Plan written before code (padlock Q12): labels --host/--bus in cli.sh, the hand-written lists removed, the new labels, the extensions' and the updater's own checks; undo and smoke in the Plan
 - state: draft → ready (claude)
