@@ -1,0 +1,89 @@
+---
+type: item
+id: anfs-dvzsb
+title: "A job's sandbox still writes HOME and launchd: agm apply, psm, anfs-updater are unguarded"
+kind: bug
+state: draft
+unit: agm
+needs: person
+alias: [doorway]
+created: 2026-12-29
+generated: {by: claude, at: "2026-12-29T08:21:56+08:00"}
+---
+
+# A job's sandbox still writes HOME and launchd: agm apply, psm, anfs-updater are unguarded
+
+An audit of what a job's sandbox (dowel, anfs-1v8a2; `agm help sandboxes`) still lets reach the
+host. The sandbox moves the XDG and ANFS homes into the job; HOME, `~/Library/LaunchAgents`,
+`~/.claude`, `~/.agents`, launchd and the terminal's session host stay the host's. Core's guards
+(`kernel/distro/lib/anfs/paths.sh`: `anfs_host_ok`, `anfs_host_command_ok`, `anfs_bus_ok`) are
+called by service.sh, rpc.sh, ppm, pcm, tsm, pmm (and tart.sh), anfs-bus, and `anfs`'s implode
+and service up/down/restart. Read only; proven where marked by a probe in a temp HOME with fakes
+first on PATH (`probe.bats` in the auditing agent's scratch, not kept).
+
+## The three suspected gaps
+
+1. **agm and wsm call no host guard: confirmed for agm and psm, refuted for wsm but one
+   command.** wsm's writes are its spaces tree, its state and the spaces' `.mcp.json`, all
+   under the moved homes: in a sandbox it sees no installed spaces and changes only the job's.
+   agm's `apply` writes HOME outright (proven), and psm, which it calls, writes HOME's skill
+   folders from a record the sandbox has emptied (proven: `prune` takes every live npx skill
+   for unrecorded).
+2. **`anfs_bus_ok` is called by no tool: refuted.** agm wraps it (`_agm_bus_ok`, dispatch.sh) for
+   `dispatch pause|resume`, `route apply`, `message answer`, `message send --ask`, `session
+   remove`, `session create --event`. Not wrapped: `wsm projection apply` (fails closed: the
+   bus's port file is in the sandbox's state, so "NATS is not set up here", a misleading
+   message); `agm message send` (fails "no space X": the sandbox has no spaces; misleading);
+   `agm coordinator claim|release` (a lease in the sandbox's state: harmless, but a claim anfsd
+   never sees). There is no `wsm event`.
+3. **Direct commands bypass the guards: confirmed, by design.** `brew`, `launchctl`, `git push`,
+   `podman`, `tart` typed at the sandbox's prompt reach the host. Q4.
+
+## Findings
+
+| Tool | Command | Writes what | Guarded? | Proposed fix |
+|---|---|---|---|---|
+| agm | `apply` | `~/.claude/CLAUDE.md` link (when missing); `~/.claude/settings.json` (the adapter's `hooks sync`, proven); then `psm apply` | no | `--host` on the command (Q1, Q2) |
+| psm | `skill install/remove/apply/upgrade/prune`, `implode`, `agent remove` | links in `~/.agents/skills` and each harness's folder (`~/.claude/skills`), `~/.agents/.skill-lock.json`; its record is the sandbox's, so `prune` would remove the live npx skills (proven with -n) and `install` links a skill into the job's sandbox, dangling once the job goes | no | `--host` on each (Q2) |
+| claude (ext) | `wsm.d/claude/settings install/remove`, `agm.d/claude/adapter hooks sync` | `~/.claude/settings.json` (proven) | no | refuse in the adapter too, as agm apply's backstop (Q3) |
+| anfs | `migrate` | runs each package's `meta.migrate`; claude's rewrites `~/.claude.json` keys | no | `--host` (Q2) |
+| anfs-updater | `service install/remove`, `submit` | `~/Library/LaunchAgents/io.anfs-updater.plist` with the sandbox's PATH (the job's tools first) and its queue as WatchPaths; `launchctl bootstrap/bootout/kickstart` | no (it sources nothing of anfs, on purpose) | an inline check of its own (Q3) |
+| anfs-updater | `run` | `anfs service down --all --save` first | yes, indirectly: `anfs` refuses, so nothing is applied | none |
+| wsm | `projection apply` | the bus's `wsm` bucket | no (fails closed, misleading) | `--bus` (Q1) |
+| agm | `message send` (a note), `coordinator claim/release` | the sandbox's event log, lease | no (fails or stays in the job) | `--bus` on message send, for the message (Q1) |
+| agm | `session send`, `session create` | the host's session host (tmux, herdr): a live session's input | no | accepted (Q4) |
+| firstmate (ext) | its writes to `~/.claude.json` | HOME | no | `--host` (Q3) |
+| claude-import (ext) | an import | `~/.claude/projects` | no | `--host` (Q3) |
+| git-account (ext) | its account writes | `git config --global` (`~/.gitconfig`) | no | `--host` (Q3) |
+| ssh-key (ext) | `create` | `~/.ssh` (only when no key) | no | `--host` (Q3) |
+| opm (ext) | its creates | 1Password, an outside service | no | `--host` (Q3) |
+| cim (ext) | `apply`, `destroy` | real infrastructure; its sites are in its config home, so the sandbox finds none and fails closed | no | `--host`, for when a site is pointed at (Q3) |
+| dvm, hrm, vrm, fleet, iso, wsm (rest) | | their records and homes, the sandbox's | n/a | none |
+| ppm, pcm, tsm, pmm, anfs-bus, ui, anfs service/implode | | | yes | none |
+
+## Questions
+
+**Needs the person:** Q1-Q4.
+
+1. **One declaration, checked by cli.sh.** A command that changes the host says so in its
+   table, `cli_cmd ... --host` (HOME outside the XDG homes, launchd, systemd, the keychain, an
+   outside service) or `--bus` (an act anfsd must see), and cli.sh refuses it in a sandbox
+   (`anfs_host_ok`, `anfs_bus_ok`) before dispatch, -n allowed. It replaces the hand-written
+   lists: `anfs`'s and pmm's `case` in `cli_before_command`, ppm's, pcm's, tsm's and anfs-bus's
+   blanket `anfs_host_command_ok` over `--changes` (most of their `--changes` are host-wide
+   anyway: they mark every one), and agm's `_agm_bus_ok` calls. `anfs tool validate` then lists a
+   tool's host commands. Rec: yes.
+2. **The kernel commands that get `--host` or `--bus`:** agm `apply`; psm's seven changing
+   commands; `anfs migrate`; wsm `projection apply` (`--bus`); agm `message send` (`--bus`, so
+   it says "the sandbox" instead of "no space"). Rec: yes, all.
+3. **The extensions and the updater.** The claude adapter's settings writer and `hooks sync`
+   refuse in a sandbox themselves (a backstop: they are called by path, not through a table);
+   firstmate, claude-import, git-account, ssh-key create, opm and cim apply/destroy take `--host`;
+   anfs-updater, which sources nothing of anfs, checks `ANFS_AGM_SANDBOX` and HOME itself
+   before `service install|remove` and `submit`. Rec: yes.
+4. **Direct commands (brew, launchctl, git push, podman, tart, the session host).** (a) Accepted:
+   the sandbox keeps anfs's own tools off the host; it is no jail, and a command the person types
+   is theirs (a push stays the person's tier anyway). Said in `agm help sandboxes`. (b) A
+   `bin/` of shims first on the sandbox's PATH refusing launchctl's and systemctl's changing
+   verbs only. (c) Shims for all of them. Rec: a; b only if a tool outside anfs is found to
+   call launchctl on anfs's labels.
