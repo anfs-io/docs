@@ -5,7 +5,7 @@ title: "Audit: an off-host, append-only copy of each host's event log; a rewritt
 kind: plan
 state: draft
 unit_id: agents
-tags: [fleet]
+tags: [fleet, security]
 name: yogurt
 created_at: "2026-12-24T01:29:31+08:00"
 generated: {by: claude-code, at: "2026-12-24T01:22:21+08:00"}
