@@ -61,6 +61,7 @@ None yet.
 - [anfs-wqx0l](../items/anfs-wqx0l-terraform-opentofu-well-architected.md) plan, draft: Terraform/OpenTofu well-architected auditor: scanners, a pillar review, mapped controls (eval)
 - [anfs-dcp1f](../items/anfs-dcp1f-prepare-the-first-lockstep-release-0-50.md) task, draft: Prepare the first lockstep release, 0.50.0: versions, pre-release ordering, source refs, docs review
 - [anfs-s1gc3](../items/anfs-s1gc3-vrm-releases-as-source-definitions-a.md) plan, draft: vrm: releases as source resources, a reconciled freeze in stages, plugins for the steps after it
+- [anfs-ujktl](../items/anfs-ujktl-public-repos-scanned-before-opening.md) task, draft: Public repos scanned before opening night: history for secrets, personal data, internal hosts, names
 - [anfs-khyn](../items/anfs-khyn-test-implode-and-onboarding-loops-on-a.md) task, done: Test implode and onboarding loops on a VM: install, implode, reinstall, upgrade from old
 - [anfs-dlnu](../items/anfs-dlnu-stack-ssh-remove-leaves-ssh-config-the.md) bug, done: stack/ssh: remove leaves ~/.ssh/config, the Include line it added
 - [anfs-eobx](../items/anfs-eobx-stack-fnox-remove-leaves-xdg-state-home.md) bug, done: stack/fnox: remove leaves $XDG_STATE_HOME/fnox, the state it wrote
