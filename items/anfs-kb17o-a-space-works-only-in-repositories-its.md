@@ -6,7 +6,7 @@ kind: plan
 state: draft
 unit_id: wsm-spaces
 needs: person
-tags: [kiv]
+tags: [kiv, security, opening-night]
 name: summit
 created_at: "2026-12-29T20:31:25+08:00"
 generated: {by: claude, at: "2026-12-29T20:31:26+08:00"}
