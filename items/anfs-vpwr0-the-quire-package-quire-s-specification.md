@@ -370,6 +370,10 @@ pre-commit check); the rest of hearth is built, its first merge landed and quire
 
 ## Log
 
+### 2026-12-30
+
+- Q5 a and Q6 a (the person, 2026-12-30, 'yes to all'; said as Q4 and Q5, Q4 being answered already): the type read is wim item-type show (kind item-types, method wim.item_type.show); merge 2 lands as built despite the gate (wim item validate --staged 142 to 251 ms, quire's start).
+
 ### 2026-12-29
 
 - Second merge built on branch hearth, not merged (Q6): kernel ebe9c39f (cli.sh --detail-schema, core tests/detail-schema.bats 4/4) and bd1801e3 (wim reads quire type show item: WM_KINDS, WM_STATES, WM_ITEM_FIELDS gone; depends on quire; item show's fields Quire's schema in __schema; tests/quire.bats 5/5). wim's twelve bats files and rsm's five pass (write 13, hooks 1, records 18, names 7, commands 5, features 9, graph 8, cache 3, counts 2, docs 2, index 2, scale 2; rsm 32); registry.bats fails 41-43, 52, 76, 78, 79, the same on main; calls, layering, ownership clean; anfs tool validate wim as main (columns, command-help, claims). Timings, main 4c9eaba3 then the branch, best of 3: pinned on docs 6833a5d (3.1): wim validate 1035/1207, dsm validate 3712/3902, graph 982/1028, wim show 1028/1120, dsm show 729/777, wim list 331/329, dsm search 229/231, store show 98/100, create 5847/6218, update 10475/11109, log create 5815/6140, item validate --staged 153/262 (again, best of 7: 142/251, +77%: quire's start, 92 ms); wim bench 1k show 562/615, list 288/315, list.page 283/290, validate 886/1048; 5k 689/695, 431/438, 331/336, 3162/3260; live reads (ANFS_JOB=hearth for the branch) wim validate 1624/1780, dsm validate 5668/5489, graph 1528/1567, wim show 1646/1728, dsm show 1324/1237, wim list 514/518, dsm search 408/404, store show 132/153. The smoke on the branch, a clone of docs aca682c: create, update, log, wim validate (main's 24 warns), dsm validate (0 fails), the twenty items unchanged, the new item's keys in order: clean. The sdk's step waits on the merge; the type read on Q5.
