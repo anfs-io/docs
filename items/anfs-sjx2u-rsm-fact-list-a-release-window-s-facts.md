@@ -17,3 +17,9 @@ generated: {by: claude, at: "2026-12-29T15:10:21+08:00"}
 report (`$prev`) to jq with `--argjson`; a release's window (523 kernel commits, 2273 in all) is
 past the kernel's ARG_MAX. Fix: the two go to jq as files (`--slurpfile`). Test: run.bats, a jq on
 PATH that refuses a JSON argument over 1000 bytes, with the misses scenario.
+
+## Log
+
+### 2026-12-29
+
+- fixed: kernel ac1775f3 (rsm 32/32; the new test fails before); rsm fact list release-notes on 0.52.0's window: 2273 commits in 100 s, exit 0.
