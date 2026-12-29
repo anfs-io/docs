@@ -3,11 +3,12 @@ type: item
 id: anfs-vkl9
 title: "cim network leg add|rm|list: router legs as cim's own interface (ctm calls it)"
 kind: task
-state: ready
+state: dropped
 unit: deploy
 after: [anfs-xd44]
 alias: [puma]
 created: 2026-12-17
+closed: 2026-12-29
 generated: {by: claude-code, at: "2026-12-17T20:43:02+08:00"}
 ---
 
@@ -26,4 +27,5 @@ recommendation 10 (cim reading `ctm tenant list`).
 
 ### 2026-12-29
 
+- state: ready → dropped (claude)
 - Moved to rws/technical as rws-4t7s (the person, 2026-12-29: rws/technical owns cim); closed here as moved.
