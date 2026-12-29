@@ -281,6 +281,7 @@ its unit's list over 1,259 items); the branch is measured the same way, so the c
 
 ### 2026-12-29
 
+- Q1-Q3 deferred (kiv) by the person, 2026-12-29: after they explore the quire-orm spike's sandbox by hand
 - Plan written in full before code (padlock Q12): six steps (the package; QUIRE.md and FORMAT 2.3-2.5 as its encoding; the schema and the standard type as data; the read command quire type show item; wim through it; wim.item.show's fields from Quire), the bats files by name, landing in two merges, undo, smoke and timings; the baseline on main taken (bench sets, the pinned set at 3c21598, the live reads); Q1-Q3 for the person, needs: person. Found: dsm's bench fails on main (anfs-f6vqn).
 
 ### 2026-12-28
