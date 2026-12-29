@@ -3,10 +3,11 @@ type: item
 id: anfs-c7p4c
 title: "cim writes ip_unprivileged_port_start in two sysctl files: one owner"
 kind: bug
-state: draft
+state: dropped
 unit: deploy
 alias: [fairway]
 created: 2026-12-18
+closed: 2026-12-29
 generated: {by: claude-code, at: "2026-12-18T10:40:31+08:00"}
 ---
 
@@ -22,4 +23,5 @@ other asks it; the old file removed on apply.
 
 ### 2026-12-29
 
+- state: draft → dropped (claude)
 - Moved to rws/technical as rws-lvln (the person, 2026-12-29: rws/technical owns cim); closed here as moved.
