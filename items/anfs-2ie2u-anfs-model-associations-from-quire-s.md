@@ -324,6 +324,10 @@ Once the questions are answered:
 
 ## Log
 
+### 2026-12-29
+
+- The Rails naming plan filed: acorn (anfs-gzh5w). Front-matter keys become Rails' (unit_id, after_ids, epic_id, created_on, aliases), so the model's attributes keep the keys' names and are Rails' too (Q4's 'saving unit_id writes the field unit' goes); the associations keep item.unit and after_items. The spike's schema, index.rb and sandbox are regenerated and re-seeded in acorn's step 6.
+
 ### 2026-12-28
 
 - The spike: sdk branch quire-orm, commit 83f91ae (spikes/quire-orm, not merged: the person reviews it). An ActiveModel ORM derived from its own Quire schema over three adapters (files under four index strategies, the tools, the spike's own anfsd), measured side by side in homes of its own. Its README has the numbers and the 13 questions: keep 2, 3, 5-9, 11, 12; change 1 (as: and a polymorphic refs), 4 (attributes keep the keys' names), 10 (dsmd on the cache design), 13 (refs' mix, dsm's maps as text). Found: dsm list --id 826 ms against --where id= 155 ms; a wim write makes wim's next call cost ~5 s; RPC adds nothing over the command.
