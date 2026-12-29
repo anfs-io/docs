@@ -19,6 +19,10 @@ different should say changed=0.
 
 ## Log
 
+### 2026-12-29
+
+- Moved to rws/technical as rws-4hqs (the person, 2026-12-29: rws/technical owns cim); closed here as moved.
+
 ### 2026-12-18
 
 - stack@a15dcf8 (cim 0.11.0, on main, not pushed): the restart handlers (node_exporter,
