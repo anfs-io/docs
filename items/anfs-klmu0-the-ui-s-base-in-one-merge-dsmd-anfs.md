@@ -297,7 +297,7 @@ flowchart LR
 
 ## Questions
 
-**Needs the person:** Q1-Q9 below (a batch), before any code.
+**Decided:** (the person, 2026-12-30, after the diagrams) Q1-Q9 yes, every Rec: one job, four merges in order; one RPC adapter, anfsd choosing (the models' word for it settled in a domain-modeling round before the sdk's commit); Q3 a, wim's views over the index; the read-only start and its budgets; flicker off the path; Q6 a, units a generated model with `wim unit show`; anfsd's cache for the rail's reads; lifeboat and robin close with keel; the person's steps asked one at a time at their point. dsmd's core lands here; its optimisation is independent (log, 2026-12-30).
 
 1. **One merge, four branches, in order.** One job; branches in runtime, kernel (the tools),
    sdk and kernel (the ui), ff-merged in that order, each after a rebase; nothing live before the
