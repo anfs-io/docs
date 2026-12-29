@@ -321,6 +321,8 @@ two items and the extraction.
 
 **Decided:** (the person, 2026-12-29) Q6: an association into a store not on this machine reads as unresolved (a `Reference`, `resolved?` false, its store id and record id kept); a list never raises; `find!` raises `Unreachable`, not `RecordNotFound`. Q7: across organisations nothing changes until fleet; at fleet the token's scope (badger's bus link) decides what resolves, and one outside it reads as unresolved, never an error that names the store.
 
+**Decided:** (the person, 2026-12-29) Q2, revised by the spike: the models are built from Quire's schema at load (no generated model files), its validations included and run in the model with no call; an app may add a model file that extends a built class (scopes, methods, a form's own validations: only what is added); `quire models dump` writes the built classes out as Ruby, marked generated, for reading, never edited; a rule that must hold lives in the schema or the tool, never only in Ruby (the CLI is the authority). The RPC methods stay generated from the OpenRPC, which gains nothing about associations. The extension file is a bridge: code that grows in it is a sign the schema should express it, and building from the schema on demand stays the one way.
+
 ## Plan
 
 Once the questions are answered:
