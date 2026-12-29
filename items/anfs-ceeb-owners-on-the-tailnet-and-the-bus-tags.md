@@ -7,7 +7,7 @@ state: draft
 unit_id: remote-agents
 blocked_by_ids: [anfs-j9p7]
 needs: person
-tags: [fleet]
+tags: [fleet, security]
 name: tango
 created_at: "2026-12-16T16:09:37+08:00"
 generated: {by: claude-code, at: "2026-12-16T16:09:37+08:00"}
