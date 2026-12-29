@@ -55,7 +55,7 @@ object should have. "via core": through `_anfs_cd`.
 | agm | a job, its repo, scratch, vms | `agm job path <job> [repo\|scratch\|vms]` | `agm job cd` (via core) | as is |
 | wsm | a space | `wsm path [query]` | `wsm cd` (via core, then `wsm exec`) | as is |
 | wsm | a space's repo | none (`wsm repo show` is its id) | none | `wsm repo path\|cd [space] <repo>` |
-| dsm | a docs store | `dsm store path [store]` | `dsm store cd` (via core) | as is |
+| dsm | a document store | `dsm store path [store]` | `dsm store cd` (via core) | as is |
 | anfs | a source's clone | `anfs source path [source]` | `anfs source cd` (via core) | as is |
 | anfs | an organisation | none | none | `anfs organization path\|cd <org>` |
 | anfs | any register directory (a tool's config/state, an org's cache, a scratch) | `anfs path show <activity> [name]` | none | `anfs path cd <activity> [name]` |
@@ -74,7 +74,7 @@ object should have. "via core": through `_anfs_cd`.
 | gem-local, `bucd` (ruby) | a local gem | own | hand-rolled `builtin cd` | onto core |
 | remotefs | a mount | own (mounts first) | hand-rolled `builtin cd` | onto core, the mount before |
 
-Not cd-able (a file or a device, not a directory): `pmm network path` (networks.yml), `cxm
+Not cd-able (a file or a disk, not a directory): `pmm network path` (networks.yml), `cxm
 context path` (CONTEXT.md), `iso path` (an ISO), `ventoy disk path`; wim's items and units
 (files).
 
