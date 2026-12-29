@@ -17,3 +17,9 @@ Found on node2 (2026-12-18, anfs-ng4d3). The hosts layer writes
 `roles/unprivileged_ports` writes the same key in 60-cim-unprivileged-ports.conf. Same value,
 harmless, but two owners drift. **Fix:** one role owns it (the lowest port any role asks for), the
 other asks it; the old file removed on apply.
+
+## Log
+
+### 2026-12-29
+
+- Moved to rws/technical as rws-lvln (the person, 2026-12-29: rws/technical owns cim); closed here as moved.
