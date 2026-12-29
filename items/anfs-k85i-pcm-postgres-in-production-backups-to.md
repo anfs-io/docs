@@ -21,3 +21,9 @@ pgBackRest or WAL-G that speaks S3), the schedule and retention, who runs it (a 
 on the site host, or cim's services layer), encryption at rest on the NAS (keys from OpenBao,
 anfs-avta), and a restore drill in the lab that is part of verify. Also covers what else on the
 site host needs the same treatment (OpenBao's Raft snapshots).
+
+## Log
+
+### 2026-12-29
+
+- Moved to rws/technical as rws-41j1 (the person, 2026-12-29: rws/technical owns cim); closed here as moved.
