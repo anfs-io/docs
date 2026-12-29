@@ -439,6 +439,10 @@ is a `git revert` of its merge on kernel main.
 
 ## Log
 
+### 2026-12-30
+
+- Q12 a (the person, 2026-12-30): dsmd's SQLite driver is modernc.org/sqlite (pure Go, CGO_ENABLED=0 as runtime's release builds), once a probe confirms serialize, deserialize and the authorizer reach Go.
+
 ### 2026-12-29
 
 - Step 6, measured (docs f1ac2e8, label dsmd, commit the sdk's): the pages, in process, against step 0's ui GETs: items warm 49 (the ui's cache) / 572 over the tools / 19 over dsmd; items after a commit 8,640-16,148 / 913 / 80; an item warm 17 / 1,186 / 3; an item after a commit 2,712-9,957 / 1,526 / 37; calls warm 10 / 2 / 1, after a change 20-24 / 2 / 3. bin/bench's dsmd column against cli: cold load 22 vs 403, warm find 0.07 vs 153, preload of 20 1.6 vs 295, one save 165 vs 1,588. README updated. Not done: the bench sets of kernel's bench/run gaining a dsmd set (the spike's bin/bench is), and the live set on a pinned docs commit.
