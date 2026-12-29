@@ -5,7 +5,7 @@ title: "tsm after fleet renders: each node's config.yml and serve.yml, approvals
 kind: plan
 state: draft
 unit_id: tsm
-blocked_by_ids: [anfs-imyze]
+blocked_by_ids: [anfs-imyze, anfs-gu7u9]
 tags: [fleet]
 name: canyon
 created_at: "2026-12-30T06:45:23+08:00"
