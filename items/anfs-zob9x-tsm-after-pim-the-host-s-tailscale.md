@@ -29,7 +29,9 @@ The review is this item's attachment: [the review](anfs-zob9x-tsm-after-pim-the-
 
 ## Needs the person
 
-**Needs the person:** the review's Q1 to Q9 (its last part), the frontier first:
+**Decided:** (the person, 2026-12-30, "yes to all") Q1 b: shrink tsm to the host's Tailscale client; Q2: keep `tsm`, its description and the unit's objective reworded; Q3: fleet renders the join's values per node and links them, the package install stops joining and serving; Q4 a: `serve apply` removes only what tsm set that the file no longer declares; Q5: fleet is `serve.yml`'s one writer, cim's telemetry play through a fleet service (rws/technical's); Q6 a: a node's approval through pim, removal the adapter's API call; Q7: a person's phone or computer is a fleet device with its own login and no tsm, a person's laptop that is a fleet node joins by `tsm join`'s login mode (teal); Q8: the prerequisite gate, onyx's admin API and the ui's writers from tsm's policy go; Q9 a, b, c: `tailnet` a consumers' term, Tailscale's join and policy file always qualified, "this host" for "this machine".
+
+The questions as asked:
 
 1. Retire tsm or shrink it to the host's Tailscale client. Rec: shrink (b).
 2. Its name. Rec: keep `tsm`, its description and the unit's objective reworded.
