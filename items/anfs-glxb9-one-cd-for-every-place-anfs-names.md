@@ -142,6 +142,58 @@ hook turns the sandbox on), or anywhere `cd "$(agm job path quire-orm)"`
    it; Q6's validate row fails an object argument with none. The gaps fixed with a test each, in
    this item's job. Rec: yes.
 
+## Plan
+
+Written 2026-12-29 before any code (padlock Q12), against kernel main 2c2f84eb, extensions
+2a8f407 (doorway merged); job `guards` (`agm job path guards kernel|extensions`). Not merged:
+it changes the person's live shell (`anfs shell init`'s snippets); the branch is left ready.
+
+1. **cli.sh** (kernel `distro/lib/anfs/cli.sh`): a command whose verb is `cd` and has no
+   `cmd_` function gets the binary side from cli.sh: `<tool>: <tool> <noun> cd needs the shell
+   function: open a new shell (zsh: zsrc), or: cd "$(<tool> <noun> path <args>)"`, exit 69 (Q3).
+   `cli_arg_kind` gives an argument's completion kind (its word, when `complete_<word>`, dir or
+   file completes it) and `__schema` carries it as `x-anfs-kind` (Q8). A `path` that prints a
+   file, not a directory, is declared `--file` (pmm network path, cxm context path, iso path,
+   ventoy disk path).
+2. **Core's shell** (`packages/core/home/.config/sh/10-lib/`): `_anfs_cd [-s WORDS] TOOL [ARG...]`
+   loses DEFAULT (Q2: cd goes where `path` says); in bash it runs `chpwd_functions` after the cd
+   (Q5; agm's snippet adds its sandbox hook there in bash too). `anfs_complete <tool>` also
+   caches the tool's cd commands, read from `<tool> __schema`, beside its completion and as
+   stale as it (`$XDG_CACHE_HOME/anfs/shell/cd/<tool>`), and defines `<tool>()` when the tool
+   has a cd and no function of its own: a cd line goes to `_anfs_cd`, anything else to
+   `command <tool>` (Q1). `_anfs_cd_try <tool> "$@"` is what a tool's own function (agm's
+   sandbox, wsm's exec and use, ppm's reload, remotefs's mount) calls first.
+3. **The tools**: the 12 `cmd_*cd` stubs and the wrappers' cd branches go (ppm, pcm, pmm and
+   pmm image, psm, wsm, dsm store, anfs source, agm job, iso source, ovm, pim and pim target);
+   each `path` with no argument prints its default (ppm: the sources; pcm: the containers; pmm:
+   the machines, pmm image: the images; iso source: the config's). New (Q4): `wsm repo path|cd
+   [space] <repo>`, `anfs organization path|cd <org>`, `anfs path cd <activity> [name]`, `psm
+   skill path|cd <skill>`, `psm path` declared, `stm cd`, `fleet cd`; gem-local's cd, `bucd` (as
+   `gem-local bundle path|cd <gem> [subpath]`) and remotefs's (its mount first, in its function)
+   onto core.
+4. **Completion** (Q7, Q8): `pcm`'s container arguments (`complete_container`), `agm job cd`'s
+   REPO (the job's repos, scratch, vms), agm's session arguments, dsm's and wim's `ref`/`id`
+   (records' ids and aliases), question, doc, notice, item and unit arguments, anfs's service,
+   kind and event arguments, and the rest the rule finds (anfs-ui collection, vrm part, wsm
+   skill and event, ovm doc, ventoy disk, vsm item and secret); each with a test.
+5. **Validate** (Q6, Q8): `anfs tool validate`'s `cd` row: a `cd` with no `path`, a `path` (not
+   `--file`) with no `cd`, a `builtin cd` in the package's `20-tools/` files, a cd or path
+   argument with no completion kind: fail; its `kinds` of arguments: an argument named for one
+   of the tool's own kinds, or `id`/`ref`, with no completion kind: fail.
+
+**Tests.** core `cd.bats` rewritten (bash and zsh: the generated wrapper, exit 0/3/other, no
+argument, the binary's message and 69, a tool with its own function, bash's chpwd hooks);
+`shell.bats`/`shell-lib.bats` for the cache; each new `path` in its tool's bats (wsm, core's
+organization/path, psm, stm, fleet, gem-local, remotefs); completion probes with `<tool>
+__complete` per gap; anfs/tool's `tool.bats` for the two rows; `anfs tool validate` per tool
+touched; ownership, layering, calls. Temp HOMEs, fakes first.
+
+**Undo.** Revert the branch's commits (nothing merged); a shell that loaded it is put back by a
+new shell. **Smoke** (the person, after the merge): a new shell (zsh and `bash -i`); `agm job cd
+quire-orm <TAB>` offers the job's repos, scratch and vms; `agm job cd quire-orm kernel && pwd`;
+`pcm cd <TAB>`; `wsm repo cd anfs/technical docs`; `anfs path cd scratch`; `command agm job cd x`
+prints the fallback line and exits 69.
+
 ## Log
 
 ### 2026-12-29
