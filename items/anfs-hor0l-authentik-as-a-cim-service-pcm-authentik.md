@@ -3,10 +3,11 @@ type: item
 id: anfs-hor0l
 title: "authentik as a cim service (pcm-authentik), so cim manages it and the site's DNS names it"
 kind: task
-state: draft
+state: dropped
 unit: deploy
 alias: [leopard]
 created: 2026-12-18
+closed: 2026-12-29
 generated: {by: claude-code, at: "2026-12-18T10:40:45+08:00"}
 ---
 
@@ -23,4 +24,5 @@ running one plans as no change.
 
 ### 2026-12-29
 
+- state: draft → dropped (claude)
 - Moved to rws/technical as rws-empe (the person, 2026-12-29: rws/technical owns cim); closed here as moved.
