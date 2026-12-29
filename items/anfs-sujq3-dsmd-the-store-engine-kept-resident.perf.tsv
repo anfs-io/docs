@@ -76,3 +76,25 @@ date	host	commit	label	benchmark	size	ms
 2026-12-29T22:55	mac-arm64	76502aa8	views	ui items calls after-change	1074	20
 2026-12-29T22:55	mac-arm64	76502aa8	views	ui item after-change	1074	5533
 2026-12-29T22:55	mac-arm64	76502aa8	views	ui item calls after-change	1074	12
+2026-12-29T23:48	mac-arm64	b8e32533	dsmd	spike items warm (cli)	1068	572
+2026-12-29T23:48	mac-arm64	b8e32533	dsmd	spike items after-change (cli)	1068	913
+2026-12-29T23:48	mac-arm64	b8e32533	dsmd	spike items calls warm (cli)	1068	2
+2026-12-29T23:48	mac-arm64	b8e32533	dsmd	spike items calls after-change (cli)	1068	2
+2026-12-29T23:48	mac-arm64	b8e32533	dsmd	spike item warm (cli)	1068	1186
+2026-12-29T23:48	mac-arm64	b8e32533	dsmd	spike item after-change (cli)	1068	1526
+2026-12-29T23:48	mac-arm64	b8e32533	dsmd	spike item calls warm (cli)	1068	6
+2026-12-29T23:48	mac-arm64	b8e32533	dsmd	spike item calls after-change (cli)	1068	6
+2026-12-29T23:48	mac-arm64	b8e32533	dsmd	spike items warm (dsmd)	1068	19
+2026-12-29T23:48	mac-arm64	b8e32533	dsmd	spike items after-change (dsmd)	1068	80
+2026-12-29T23:48	mac-arm64	b8e32533	dsmd	spike items calls warm (dsmd)	1068	1
+2026-12-29T23:48	mac-arm64	b8e32533	dsmd	spike items calls after-change (dsmd)	1068	3
+2026-12-29T23:48	mac-arm64	b8e32533	dsmd	spike item warm (dsmd)	1068	3
+2026-12-29T23:48	mac-arm64	b8e32533	dsmd	spike item after-change (dsmd)	1068	37
+2026-12-29T23:48	mac-arm64	b8e32533	dsmd	spike item calls warm (dsmd)	1068	1
+2026-12-29T23:48	mac-arm64	b8e32533	dsmd	spike item calls after-change (dsmd)	1068	7
+2026-12-29T23:55	mac-arm64	ff10ba98	dsmd	spike budget list warm	1068	22
+2026-12-29T23:55	mac-arm64	ff10ba98	dsmd	spike budget first list after a save	1068	73
+2026-12-29T23:55	mac-arm64	ff10ba98	dsmd	spike budget item page	1068	2
+2026-12-29T23:55	mac-arm64	ff10ba98	dsmd	spike budget save	1068	145
+2026-12-29T23:55	mac-arm64	ff10ba98	dsmd	spike budget outside change visible	1068	442
+2026-12-29T23:55	mac-arm64	ff10ba98	dsmd	spike budget cold start	1068	487
