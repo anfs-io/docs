@@ -57,7 +57,9 @@ Read only: no code changed.
 
 **Decided:** (the person, 2026-12-30) Q1: reports next, the space's report first: Quire's second document type, a JSON Schema for reports beside the item's. Q2 deferred (kiv): hrm, people and seats are kept out of the discussion for now, and with them what rests on them (a person's report, recipients, mail: Q3, Q5-Q9 wait).
 
-**Needs the person:** Q4, Q10, Q11, Q12 (Q3, Q5-Q9 wait with Q2). The questions as asked:
+**Decided:** (the person, 2026-12-30) Q4, reversing its Rec: no meaning in the id. A report gets an id allocated by the store, as an item does (the primary key); its name is derived from its fields, as Rails would: `generated.at` and its report definition ("Release notes, 2026-12-29"), never stored as the key.
+
+**Needs the person:** Q4's file name (proposed: as items, `reports/<id>-<slug>.md`), Q10, Q11, Q12 (Q3, Q5-Q9 wait with Q2). The questions as asked:
 
 1. Reports next: the space's report first, a person's once hrm's people and seats are filled.
    Rec: yes.
