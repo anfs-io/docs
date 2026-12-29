@@ -45,3 +45,43 @@ The questions as asked:
 ## Bears on
 
 badger (anfs-gu7u9) Spec 3, 6, 7 and Q8; jar (anfs-boxs0); oboe (anfs-mh1cm) and its audit's tsm row; onyx (anfs-qu9s8); teal (anfs-4y7p); sprinkle (anfs-xa748); yam (anfs-aac8u); dream (anfs-0ha10) and bittern (anfs-dwzba), the ui's writers; sketch (anfs-twrei), who runs tsm on a remote node.
+
+## Plan
+
+The build (2026-12-30), the parts that do not wait on fleet's renders. One job, `soccer-client`
+(kernel, extensions, sdk).
+
+1. **The host's client** (Q1, Q2, Q3's second half; kernel `packages/tsm`): `tsm` and `anfs/tsm`
+   kept, described as this host's Tailscale client (package.yml, `CLI_DESCRIPTION`, the README's
+   opening, the unit's objective); its help and README say "this host" (Q9 c). The install only
+   installs: `post_install` neither joins nor serves, it says the two commands
+   (`tsm join`, `tsm serve apply`); `ANFS_TSM_AUTOJOIN` goes from `tsm.env`, the README and the tests.
+2. **`serve apply` removes what it set** (Q4 a): each serve it sets is recorded in tsm's state
+   (`~/.local/state/anfs/tools/tsm/serves.tsv`: port, path, target); an entry recorded, still
+   served with that target and no longer declared is turned off (`tailscale serve --https=<port>
+   --set-path=<path> off`), shown first under `-n`; one tsm never set, or one changed since by
+   someone else, stays `kept`. Tests on a fake `tailscale`.
+3. **The control leftovers go** (Q8): the prerequisite gate and its acknowledgement
+   (`~/.cache/anfs/tools/tsm/prereqs-ack`, `show`'s `prereq_ack`); `tsm help prereqs` keeps the
+   credential (the OAuth client, the secret) and points at the tailnet's policy file, pim's
+   (`anfs/tailnet`), for tag owners and the SSH grant. The sdk's ui-kit: `Anfs::Writers` takes
+   `ANFS_UI_WRITERS` only (no `tsm.policy.show`), re-vendored into kernel's `containers/ui`; the
+   ui's README and the fleet plugin's Phone say so. onyx (anfs-qu9s8) logged: its admin API dropped.
+4. **Approval through pim** (Q6 a): extensions' `anfs/tailnet` blueprint takes
+   `authorized_devices` (device ids, `tailscale_device_authorization`), its output and its tofu
+   test (mock provider, offline). tsm's adapter keeps `facts` and `remove`; `approve` goes, and
+   dvm's contract with it: `dvm approve` says the node is authorized by the tailnet's deployment.
+5. **The words** (Q9 a, b; domain-modeling): the consumers' glossary (kernel
+   `docs/concepts/glossary.md`) gets **tailnet** (a tailnet join, the tailnet's policy file:
+   Tailscale's words always qualified), and **host** avoids "this machine".
+
+**Later** (waits on wombat anfs-imyze and badger anfs-gu7u9's later parts): Q3's first half (fleet
+renders each node's `config.yml`, rjayroach's shared one goes), Q5 (fleet the one writer of
+`serve.yml`; cim's telemetry play as a fleet service, an interaction to rws/technical), Q7's login
+mode for a person's laptop that is a fleet node (teal anfs-4y7p: its values from the node's entry).
+
+**Undo**: each repository's commits reverted (`git revert`, the `Dsm-Item: anfs-zob9x` commits);
+nothing migrated. The record `serves.tsv` is tsm's state: deleting it makes every serve `kept`
+again. A host that relied on `ANFS_TSM_AUTOJOIN` runs `tsm join` once.
+
+## Log
