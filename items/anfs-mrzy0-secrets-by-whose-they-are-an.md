@@ -5,7 +5,6 @@ title: "Secrets by whose they are: an organisation's in a store it owns, never t
 kind: plan
 state: draft
 unit_id: secrets
-needs: person
 tags: [security, fleet, opening-night]
 name: parade
 created_at: "2026-12-30T06:02:09+08:00"
