@@ -5,6 +5,7 @@ title: "dsmd: the store engine kept resident, reads in milliseconds, with wim's 
 kind: plan
 state: draft
 unit_id: dsm
+needs: person
 name: lifeboat
 created_at: "2026-12-29T19:48:14+08:00"
 generated: {by: claude, at: "2026-12-29T19:48:15+08:00"}
