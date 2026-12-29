@@ -6,7 +6,7 @@ kind: idea
 state: draft
 unit_id: setup
 needs: person
-tags: [fleet]
+tags: [fleet, security]
 name: thunder
 created_at: "2026-12-21T13:57:47+08:00"
 generated: {by: claude-code, at: "2026-12-21T13:57:39+08:00"}
