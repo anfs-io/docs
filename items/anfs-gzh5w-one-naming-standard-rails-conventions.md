@@ -5,6 +5,7 @@ title: "One naming standard, Rails conventions, for front matter and dsm's index
 kind: plan
 state: ready
 unit: dsm
+needs: person
 alias: [acorn]
 created: 2026-12-29
 generated: {by: claude, at: "2026-12-29T10:04:37+08:00"}
