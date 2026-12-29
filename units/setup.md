@@ -146,7 +146,6 @@ The install is now a base (`core/system`, no background process) and, for scalin
 - [anfs-1hip3](../items/anfs-1hip3-glossary-the-words-of-updates-updates.md) task, draft: Glossary: the words of updates (updates, upgrade, the window, a release found)
 - [anfs-2onie](../items/anfs-2onie-anfs-core-formula-rewrites-lib-anfs.md) bug, draft: anfs-core formula rewrites lib/anfs/VERSION that the 0.52.0 tarball carries: installs fail
 - [anfs-59reh](../items/anfs-59reh-fresh-install-on-bp1-setup-says-anfs.md) bug, draft: Fresh install on BP1: setup says anfs-agents is not brewed, tag read as a commit, ppm check named
-- [anfs-u2r9o](../items/anfs-u2r9o-fresh-0-52-host-shell-init-leaves-xdg.md) bug, draft: Fresh 0.52 host: shell init leaves XDG unset, so zsh writes /zsh; the rc line is never named
 - [anfs-0mi2s](../items/anfs-0mi2s-bp1-pulls-rws-anfs-unattended-watch-the.md) task, draft: BP1 pulls rws/anfs unattended: watch the updater with it unpullable, then the GitHub App
 - [anfs-dkhj](../items/anfs-dkhj-interactive.md) plan, done: `-i, --interactive` on every command
 - [anfs-1ha4](../items/anfs-1ha4-git-account.md) plan, done: `git account` and `ssh-key`: the first onboarding step as commands
@@ -156,5 +155,6 @@ The install is now a base (`core/system`, no background process) and, for scalin
 - [anfs-mzgt](../items/anfs-mzgt-pcm-anfs-tests-failing-on-main-before.md) bug, done: pcm/anfs tests failing on main before machines/03
 - [anfs-d29d](../items/anfs-d29d-no-sudo-anfs-install-system-exit-69.md) bug, done: no-sudo anfs install system: exit 69, misleading; exit 77 and the sudo ask must reach install.sh
 - [anfs-gnla6](../items/anfs-gnla6-anfs-setup-runs-stm-but-the-formula-does.md) bug, done: anfs setup runs stm, but the formula does not install stm: a fresh brew install's setup fails
+- [anfs-u2r9o](../items/anfs-u2r9o-fresh-0-52-host-shell-init-leaves-xdg.md) bug, done: Fresh 0.52 host: shell init leaves XDG unset, so zsh writes /zsh; the rc line is never named
 - [anfs-c1d9b](../items/anfs-c1d9b-machine-care-in-core-an-upgrade-policy.md) plan, dropped: Machine care in core: an upgrade policy in machine.yml, a timer, hooks for the layers
 <!-- /dsm:items -->
