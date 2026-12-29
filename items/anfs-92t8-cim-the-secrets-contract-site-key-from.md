@@ -3,10 +3,11 @@ type: item
 id: anfs-92t8
 title: "cim: the secrets contract (site key from the vault, created credentials recreated and stored) (G7)"
 kind: plan
-state: ready
+state: dropped
 unit: secrets
 alias: [bronze]
 created: 2026-12-17
+closed: 2026-12-29
 generated: {by: claude-code, at: "2026-12-17T21:41:45+08:00"}
 ---
 
@@ -20,4 +21,5 @@ tenants/ (the answers there). G3, G6 and G8 landed in cim 0.6.0 (anfs-xd44).
 
 ### 2026-12-29
 
+- state: ready → dropped (claude)
 - Moved to rws/technical as rws-bwm2 (the person, 2026-12-29: rws/technical owns cim); closed here as moved.
