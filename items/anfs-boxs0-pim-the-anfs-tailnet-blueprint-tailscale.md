@@ -60,4 +60,5 @@ The person's go (2026-12-30): the providers fetched and the registry test run. t
 
 ### 2026-12-30
 
+- Registry test passed (init and validate of all 5 implementations, the tailnet suite 4/4 on the mock provider) after 83f48dc's fixes; pim.bats whole 20/21 (12 fails on main too); merged ff-only into extensions main at 83f48dc, not pushed.
 - Built on jar-blueprint (extensions 002742e): pim validate --strict ok, pim.bats offline 18/21 (the 3 registry tests fail offline on main too); tofu validate and tofu test wait on the provider's fetch (the person's).
