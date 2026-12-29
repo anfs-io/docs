@@ -5,7 +5,7 @@ title: "The hub attests host: an event sourced from a leaf's stream is that leaf
 kind: task
 state: draft
 unit_id: remote-agents
-tags: [fleet]
+tags: [fleet, security]
 name: teacher
 created_at: "2026-12-24T01:29:31+08:00"
 generated: {by: claude-code, at: "2026-12-24T01:22:15+08:00"}
