@@ -339,6 +339,8 @@ Written by Merge A's job once A lands, in the document store, with this item's t
 
 Q14 yes, the split: the shared keys (type, title, description, created_at, generated, item_ids) change in this merge; rsm's, vrm's and cxm's own keys each a follow-up item, filed now, after this item and before hearth (anfs-vpwr0). Q3 yes: `after_ids`. Q13 yes. Q7 yes: `refs` (and a notice's `document`) an array of maps `{store_id, record_id}`, the string form `<store id>:<id>` still read; one reference alone would be fields, a list of them is this (the person).
 
+**Decided:** (the person, 2026-12-29) Q15 amended: anfs/technical's coordinator migrates rws/technical's and cnfs/technical's stores itself, not their coordinators: the person takes rws/technical's session offline for the migration (cnfs/technical's has none running), the coordinator runs `dsm migrate --to 3` on each store here (each a tier-3 write in their repos, its own go at the time), the person restarts rws/technical, and a note tells it what changed only if its work needs it. Two tags (the person): tag 1 when the updater and lizard land (BP1's fresh install); tag 2 with this, its migrations, the spike and the ui on the models, which BP1 takes through its updater.
+
 1. **The version.** Renaming fields breaks every reader of 2.x, so FORMAT 3, not 2.7. Quire 1
    (hearth) encodes 3. Rec: yes.
 2. **Dates or times.** `created`, `closed` and documents' `date` are whole days today. a) They
