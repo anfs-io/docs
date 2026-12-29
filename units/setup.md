@@ -143,6 +143,7 @@ The install is now a base (`core/system`, no background process) and, for scalin
 - [anfs-ignk0](../items/anfs-ignk0-sweep-sh-after-an-implode-a-standalone.md) task, draft: sweep.sh: after an implode, a standalone report of anything anfs left, and --clean to move it aside
 - [anfs-jba9g](../items/anfs-jba9g-guided-user-onboarding-a-first.md) idea, draft: Guided user onboarding: a first conversation that sets up a non-technical user's work
 - [anfs-sbtb7](../items/anfs-sbtb7-evaluate-vrm-against-github-gitlab-and.md) plan, draft: Evaluate: vrm against GitHub, GitLab and the release tools: own the model, plug only the forge
+- [anfs-1hip3](../items/anfs-1hip3-glossary-the-words-of-updates-updates.md) task, draft: Glossary: the words of updates (updates, upgrade, the window, a release found)
 - [anfs-59uxm](../items/anfs-59uxm-vrm-s-own-front-matter-keys-under-the.md) task, draft: vrm's own front-matter keys under the naming standard (acorn Q14)
 - [anfs-dkhj](../items/anfs-dkhj-interactive.md) plan, done: `-i, --interactive` on every command
 - [anfs-1ha4](../items/anfs-1ha4-git-account.md) plan, done: `git account` and `ssh-key`: the first onboarding step as commands
