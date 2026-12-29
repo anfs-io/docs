@@ -5,7 +5,7 @@ title: "The ui on anfs-model's records, not the SDK's raw results; path(record) 
 kind: task
 state: draft
 unit_id: ui
-blocked_by_ids: [anfs-j46zc, anfs-ts6zw]
+blocked_by_ids: [anfs-j46zc, anfs-ts6zw, anfs-8a2g5]
 name: cloud
 created_at: "2026-12-28T19:14:23+08:00"
 generated: {by: claude-code, at: "2026-12-28T19:14:15+08:00"}
