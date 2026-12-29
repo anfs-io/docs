@@ -6,7 +6,6 @@ kind: task
 state: draft
 unit_id: deploy
 tags: [fleet, security]
-needs: person
 name: jar
 created_at: "2026-12-30T04:31:04+08:00"
 generated: {by: claude, at: "2026-12-30T04:31:04+08:00"}
@@ -51,11 +50,11 @@ Left out on purpose:
 
 ## Built
 
-On the job jar-blueprint (extensions 002742e, branch jar-blueprint, not merged): `blueprints/tailnet/` (the contract, `tailscale/main.tf`, `tailscale/tests/tailnet.tftest.hcl`), the category `network`, the target fixture `lgat/tailscale`, pim.bats (list, validate, target show; the registry test also runs each implementation's `tests/` suite), the skill and README.
+On the job jar-blueprint (extensions 002742e, 83f48dc): `blueprints/tailnet/` (the contract, `tailscale/main.tf`, `tailscale/tests/tailnet.tftest.hcl`), the category `network`, the target fixture `lgat/tailscale`, pim.bats (list, validate, target show; the registry test also runs each implementation's `tests/` suite), the skill and README.
 
 Passed: `pim validate --strict` on it (static); pim.bats offline 18 of 21 (the three that reach the OpenTofu registry fail offline on main too). Not run: `tofu validate` and `tofu test`: the tailscale provider is not in any cache here, and fetching it is the person's step.
 
-**Needs the person:** fetch the providers and run the registry test (it inits every implementation, then runs the tailnet suite on the mock provider; nothing reaches Tailscale, no credential read): `agm job cd jar-blueprint extensions`, then `timeout 900 /opt/homebrew/bin/bats -f 'every implementation' packages/pim/tests/pim.bats </dev/null`. Once it passes, the branch is merged ff-only into extensions main.
+The person's go (2026-12-30): the providers fetched and the registry test run. tofu test found two things the provider rejects, fixed with their tests (83f48dc): `tailscale_dns_nameservers` takes one nameserver at least, so it is made only when a deployment gives some (none: the tailnet's left as they are); `device_tags`'s output a map. Merged ff-only into extensions main at 83f48dc; not pushed.
 
 ## Log
 
