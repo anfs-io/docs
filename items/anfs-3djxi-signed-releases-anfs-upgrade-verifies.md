@@ -5,7 +5,7 @@ title: "Signed releases: anfs upgrade verifies the tags of core and of the sourc
 kind: plan
 state: draft
 unit_id: setup
-tags: [fleet]
+tags: [fleet, security, opening-night]
 name: crown
 created_at: "2026-12-24T01:29:31+08:00"
 generated: {by: claude-code, at: "2026-12-24T01:22:22+08:00"}
