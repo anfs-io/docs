@@ -26,3 +26,9 @@ looks fresh because the watched files did not change again.
 Fix: never write a register with no kind while any installed package declares kinds (ppm's
 manifests say so without ppm's answer); an empty build returns 1 and leaves the old cache. Test: a
 fake ppm answering `[]` with a manifest that declares kinds leaves the old cache in place.
+
+## Log
+
+### 2026-12-29
+
+- Fixed (kernel eb099a5a, ff to main): _anfs_kinds_build, with no kind in ppm's answer ([] or nothing), reads the installed manifests (ppm_installed_manifests); one declaring meta.kinds makes it return 1 and keep the old cache. Tests: kinds-cache.bats 11/11 (3 new, the 2 kept-cache ones failed before the fix); a build from this machine's tracker into a scratch cache: 87 kinds.
