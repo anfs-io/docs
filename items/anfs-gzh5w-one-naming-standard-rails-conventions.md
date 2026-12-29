@@ -345,9 +345,9 @@ Written by Merge A's job once A lands, in the document store, with this item's t
 
 ## 5. Questions
 
-**Decided:** (the person, 2026-12-29) Q2 b, revised: `created_at` and `closed_at` (documents' `date` too: `created_at`), exact instants from now on (ISO 8601 with offset); the migration takes past times from git (the commit that added the file; the first that set done or dropped), falling back to 14:00 local on the recorded day where git has none, its log counting the fallbacks. Q5 revised: `alias` becomes `name`, one word (a string), and the old names (`secrets/04`, `factory-e2e/04`, format 1's, catalogs', bug reports' ids) are dropped, kept only in git: no `former_names`; the glossary term "alias" becomes "name" (alias under its Avoid), the CLI's words and `--json`'s `word` follow as `name`; title and name side by side is no confusion (the person). Q1 yes (FORMAT 3).
+**Decided:** (the person, 2026-12-29) Q2 b, revised: `created_at` and `closed_at` (documents' `date` too: `created_at`), exact instants from now on (ISO 8601 with offset); the migration takes past times from git (the commit that added the file; the first that set done or dropped), falling back to 14:00 local on the recorded day where git has none, its log counting the fallbacks. Q5 revised: `alias` becomes `name`, one word (a string), and the old names (`secrets/04`, `factory-e2e/04`, format 1's, catalogs', bug reports' ids) are dropped, kept only in git: no `former_names`; the glossary term "alias" becomes "name" (alias under its Avoid), the CLI's words and `--json`'s `word` follow as `name`; title and name side by side is no confusion (the person). Q1 yes (FORMAT 3). Q4 keep `needs` (`requires` and `waiting_on` weighed: needs says the item waits on the person, requires reads as a prerequisite, which `after_ids` is). Q6 yes. Q7 taken again after the rest. Q8 split into Q8a-Q8h at the person's asking (below); Q8b yes: the events table keeps CloudEvents' names (the spec).
 
-**Needs the person:** Q3, Q4, Q6-Q16 below, before any code.
+**Needs the person:** Q3, Q7 (last), Q8a, Q8c-Q8h, Q9-Q16 below, before any code.
 
 1. **The version.** Renaming fields breaks every reader of 2.x, so FORMAT 3, not 2.7. Quire 1
    (hearth) encodes 3. Rec: yes.
@@ -373,12 +373,18 @@ Written by Merge A's job once A lands, in the document store, with this item's t
 7. **Composite references across stores.** Rails has no rule for a reference that is a pair. `refs`
    and a notice's `document` keep their names; their entries' `{store, id}` become `{store_id,
    record_id}`; the one-string forms (`<store id>:<id>`) stay. Rec: yes.
-8. **Kept on purpose, as the standard's exceptions.** `type` (a record's or a document's class,
-   STI's own meaning; a question's `type` is not one, so it becomes `kind`); the events table's
-   CloudEvents names (`type`, `time`, `spacepath`: an outside standard's); `_by` for an actor
-   (`posted_by`, `answered_by`), never `_id`, since an actor is no record; and `repos`, `tags`,
-   `issue`, `assignee`, `audience`, which hold names, actors or outside references, not store
-   records' ids. Rec: yes.
+8. **Kept on purpose?** Split (the person, 2026-12-29), one question each:
+   - 8a. `type` (a record's or document's class: item, unit, research, note...): the person would avoid
+     `type` in front matter unless the sdk implements STI. Open.
+   - 8b. The events table's CloudEvents names (`type`, `time`, `source`, `subject`, `spacepath`):
+     kept, the spec's. Decided yes.
+   - 8c. `_by` for an actor (`posted_by`, `answered_by`, `generated_by`): actors are no store's
+     records yet; whether they should be is to explore first. Open.
+   - 8d. `repos` (repo paths). Open.
+   - 8e. `tags` (plain words). Open.
+   - 8f. `issue` (an outside tracker's reference). Open.
+   - 8g. `assignee` (an actor). Open.
+   - 8h. `audience` (who a document is for). Open.
 9. **Dropped by the migration.** `report` (its value moves into `aliases`, where it is read
    already), `v1_status` (112 anfs files; the values stay in git), `milestones` (no store uses it;
    epics replace it) and `superseded_by` (derived, so metadata; no store writes it). Rec: yes.
