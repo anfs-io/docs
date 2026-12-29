@@ -6,7 +6,7 @@ kind: plan
 state: draft
 unit_id: agents
 needs: person
-tags: [fleet]
+tags: [fleet, security]
 name: plaza
 created_at: "2026-12-21T10:27:21+08:00"
 generated: {by: claude-code, at: "2026-12-21T10:27:13+08:00"}
