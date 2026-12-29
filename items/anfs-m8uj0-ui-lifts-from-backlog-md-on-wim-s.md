@@ -6,6 +6,7 @@ kind: plan
 state: ready
 unit: ui
 after: [anfs-2nzpk]
+needs: person
 alias: [elk]
 created: 2026-12-28
 generated: {by: claude-code, at: "2026-12-28T11:26:06+08:00"}
