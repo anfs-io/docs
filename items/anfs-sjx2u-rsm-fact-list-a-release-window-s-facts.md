@@ -3,10 +3,11 @@ type: item
 id: anfs-sjx2u
 title: "rsm fact list: a release window's facts passed to jq as arguments, past ARG_MAX (vrm gate stops)"
 kind: bug
-state: ready
+state: done
 unit_id: report
 name: spark
 created_at: "2026-12-29T15:10:20+08:00"
+closed_at: "2026-12-29T15:13:24+08:00"
 generated: {by: claude, at: "2026-12-29T15:10:21+08:00"}
 ---
 
@@ -22,4 +23,5 @@ PATH that refuses a JSON argument over 1000 bytes, with the misses scenario.
 
 ### 2026-12-29
 
+- state: ready → done (claude)
 - fixed: kernel ac1775f3 (rsm 32/32; the new test fails before); rsm fact list release-notes on 0.52.0's window: 2273 commits in 100 s, exit 0.
