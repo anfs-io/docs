@@ -3,10 +3,11 @@ type: item
 id: anfs-550zy
 title: "dsmd reloads a store every ~0.6 s on file events its own refresh causes (.anfs/commits-map.tsv)"
 kind: bug
-state: draft
+state: done
 unit_id: dsm
 name: chive
 created_at: "2026-12-30T04:58:27+08:00"
+closed_at: "2026-12-30T05:33:13+08:00"
 generated: {by: claude, at: "2026-12-30T04:58:29+08:00"}
 ---
 
@@ -42,4 +43,5 @@ store's `Refreshes` stays put for 2 s after a load. Confirm on macOS first by a 
 
 ### 2026-12-30
 
+- state: draft → done (claude): fixed and live: runtime 9cfe8a6, e5c5ea7
 - fixed: runtime 9cfe8a6 (a Chmod alone is no event; a file event reloads only when the fingerprint, blobs, differs; bursts gathered at most 1 s; the fingerprint taken before dsm index) and e5c5ea7 (the kinds register in the fingerprint and watched: with the loop gone, a 0-record load during the 05:20 kinds-cache overwrite, anfs-yctw, was kept until the next change); docs fa4e68f (the developers' note). Tests: TestWhatChangesNothingReloadsNothing (failed before: its own refresh reloaded on .anfs/commits-map.tsv in 548 ms; now quiet 2 s, a real write's refresh begun in ~160 ms, seen ~750 ms, a burst of 20 one refresh), TestKindsRegisterIsSeen; go test ./... green but cmd/anfsd TestRunPostMerge, which fails the same on the base. Live: dsmd rebuilt to its dev path (the old as dsmd.pre-chive), restarted; 60 s of reads and git hash-object of the commits' map: no load; every load after was a real commit or a merge; a real change in a scratch sandbox store: one load, none after.

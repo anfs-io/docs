@@ -78,6 +78,7 @@ Its open items came here from the units they were filed under before dsm had its
 - [anfs-vpwr0](../items/anfs-vpwr0-the-quire-package-quire-s-specification.md) plan, done: The quire package: Quire's specification, JSON Schema and standard document types
 - [anfs-2zt2u](../items/anfs-2zt2u-after-becomes-blocked-by-blocks.md) task, done: after becomes blocked by / blocks everywhere: data, schema, commands, ui, sdk
 - [anfs-rg1oy](../items/anfs-rg1oy-one-store-flag-names-a-store-its-id.md) task, done: One --store flag names a store (its id, repository id or label); --repo goes
+- [anfs-550zy](../items/anfs-550zy-dsmd-reloads-a-store-every-0-6-s-on-file.md) bug, done: dsmd reloads a store every ~0.6 s on file events its own refresh causes (.anfs/commits-map.tsv)
 - [anfs-941c](../items/anfs-941c-chorus-export-import-tool-adapters-for.md) idea, dropped: dsm export|import <tool>: adapters for beads, spec-kit, Backlog.md, Linear
 - [anfs-9lut](../items/anfs-9lut-export-items-to-beads-and-linear-format.md) idea, dropped: Export items to beads and Linear (FORMAT.md 6's mapping)
 - [anfs-5dab](../items/anfs-5dab-chorus-0-14-fixes-from-cnfs-s-conversion.md) task, dropped: dsm: the fixes from cnfs's conversion to format 2 (appwork's feedback)
