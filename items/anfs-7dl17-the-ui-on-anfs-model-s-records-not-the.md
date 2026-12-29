@@ -56,6 +56,10 @@ gains it when it is.
 
 ## Log
 
+### 2026-12-29
+
+- Amended to seaside (anfs-2ie2u, section 7 and its Decided lines of 2026-12-29): after Step B (Waiting on: not filed yet, blocked_by_ids gains it when it is); the item page on item.unit, item.blocked_by and item.blocks, preloaded; models built from the schema at load (Q2), preload only (Q3), Store and store: (Q5, spring), GlobalID and StoreNotReachable (Q6); page tests under strict_loading with a call budget (Q8); quire-record extracted after this (Q10, Q11).
+
 ### 2026-12-28
 
 - Filed from padlock (anfs-60e8g) Q4: the ui's move onto anfs-model's records, after piglet (anfs-j46zc) and flicker (anfs-ts6zw), before nectar's (anfs-54g1f) path(record) is final.
