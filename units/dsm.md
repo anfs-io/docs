@@ -57,6 +57,7 @@ Its open items came here from the units they were filed under before dsm had its
 - [anfs-qlnau](../items/anfs-qlnau-the-derived-keys-of-wim-s-and-dsm-s-json.md) task, draft: The derived keys of wim's and dsm's --json under the naming standard (blocks, merged, unmerged)
 - [anfs-0443o](../items/anfs-0443o-okf-s-generated-at-the-last-meaningful.md) task, draft: OKF's generated.at (the last meaningful change) and actors as <harness>/<version> (acorn recs 3, 6)
 - [anfs-y2mkd](../items/anfs-y2mkd-wim-list-at-a-revision-before-a-store-s.md) bug, draft: wim list --at a revision before a store's FORMAT 3 commit reads its old names through names3.tsv
+- [anfs-6fkkq](../items/anfs-6fkkq-format-3-three-items-fail-the-schema.md) bug, draft: FORMAT 3: three items fail the schema that wim validate passes (needs a list, no created_at)
 - [anfs-939eo](../items/anfs-939eo-chorus-index-awk-over-every-path-hits.md) bug, done: dsm index: awk over every path hits ARG_MAX past ~8k files (links, tasks, needs lost)
 - [anfs-yka2u](../items/anfs-yka2u-cnfs-run-wsm-migrate-and-dsm-migrate-on.md) task, done: cnfs: run wsm migrate and dsm migrate on its spaces and docs stores (dsm 0.1.0)
 - [anfs-2nyqr](../items/anfs-2nyqr-dsm-show-3-4-s-notice-list-1-9-s.md) plan, done: dsm show (3.4 s), notice list (1.9 s), questions (0.6 s): read from the index and the store cache
