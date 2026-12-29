@@ -3,10 +3,11 @@ type: item
 id: anfs-k85i
 title: "pcm postgres in production: backups to the NAS (schedule, restore drill, what cim declares)"
 kind: plan
-state: ready
+state: dropped
 unit: deploy
 alias: [tiger]
 created: 2026-12-17
+closed: 2026-12-29
 generated: {by: claude-code, at: "2026-12-17T21:06:14+08:00"}
 ---
 
@@ -26,4 +27,5 @@ site host needs the same treatment (OpenBao's Raft snapshots).
 
 ### 2026-12-29
 
+- state: ready → dropped (claude)
 - Moved to rws/technical as rws-41j1 (the person, 2026-12-29: rws/technical owns cim); closed here as moved.

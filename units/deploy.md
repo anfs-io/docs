@@ -124,7 +124,6 @@ deployment's own `main.tf`, and `.env.schema` for targets and blueprints.
 - [anfs-g0fl](../items/anfs-g0fl-identity-provider-evaluation-and-the.md) plan, ready: Identity provider evaluation and the console's auth (OIDC login, sessions, tenants, audit)
 - [anfs-hky9](../items/anfs-hky9-ctm-console-skeleton-from-the-base-pcm.md) plan, ready: ctm console skeleton: FROM the base, pcm resource, theme, read-only pages on a fake ctm
 - [anfs-il4q](../items/anfs-il4q-ctm-rpc-the-tenant-socket-verb-list.md) plan, ready: ctm rpc: the tenant socket, verb list, tenant/actor checks, audit events
-- [anfs-k85i](../items/anfs-k85i-pcm-postgres-in-production-backups-to.md) plan, ready: pcm postgres in production: backups to the NAS (schedule, restore drill, what cim declares)
 - [anfs-maim](../items/anfs-maim-ctm-slice-2-the-skeleton-anfs-tool-new.md) plan, ready: ctm slice 2: the skeleton (anfs tool new ctm), tenants directory, site resolution
 - [anfs-ru5z](../items/anfs-ru5z-ctm-console-writes-plan-confirm-apply.md) plan, ready: ctm console writes: plan, confirm, apply, quota shown; two tenants and isolation drills
 - [anfs-sizg](../items/anfs-sizg-telemetry-on-the-lab-pve1-3-and-node2.md) task, ready: telemetry on the lab: pve1-3 and node2 into node2's telemetry, proven
@@ -189,6 +188,7 @@ deployment's own `main.tf`, and `.env.schema` for targets and blueprints.
 - [anfs-en8v](../items/anfs-en8v-cim-the-nas-s-s3-service-and-the.md) plan, dropped: cim: the NAS's S3 service and the operator's buckets (cim's and ctm's tofu state)
 - [anfs-gmomz](../items/anfs-gmomz-cim-s-linux-bench-has-no-pip-or.md) task, dropped: cim's Linux bench has no pip or ensurepip: the tests that need Ansible always skip there
 - [anfs-i2m5](../items/anfs-i2m5-ctm-slice-6-the-ui-plugin-a-poc-meta-rpc.md) plan, dropped: ctm slice 6: the ui plugin, a POC (meta.rpc, operator's ui, --tenant)
+- [anfs-k85i](../items/anfs-k85i-pcm-postgres-in-production-backups-to.md) plan, dropped: pcm postgres in production: backups to the NAS (schedule, restore drill, what cim declares)
 - [anfs-omde1](../items/anfs-omde1-cim-anfs-tool-check-fails-on-site-new.md) bug, dropped: cim: anfs tool validate fails on site new and device define --help (too long, too wide)
 - [anfs-vg36](../items/anfs-vg36-ctm-s-tenant-console-its-own-app-not-an.md) plan, dropped: ctm's tenant console: its own app, not an anfs ui plugin; a shared Roda base (proposal)
 - [anfs-3fgrt](../items/anfs-3fgrt-cim-writes-a-site-s-readme-md-what-is.md) idea, dropped: cim writes a site's README.md: what is deployed, in prose and Mermaid, from the site's assets
