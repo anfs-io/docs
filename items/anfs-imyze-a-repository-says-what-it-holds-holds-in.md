@@ -3,9 +3,8 @@ type: item
 id: anfs-imyze
 title: "A repository says what it holds: holds: in space.yml, no space-name convention"
 kind: plan
-state: draft
+state: ready
 unit_id: wsm-spaces
-needs: person
 name: wombat
 created_at: "2026-12-30T05:28:14+08:00"
 generated: {by: claude, at: "2026-12-30T05:28:15+08:00"}
@@ -33,3 +32,9 @@ Q3. **Decided** (the person, 2026-12-30, revised in discussion; reverses Q1's `h
 Q4. **Decided: c** (the person, 2026-12-30): several repositories may hold a kind, for departments or regions as spaces: at most one flagged repository with a kind per space; a write goes to the nearest repository up the space tree that has the kind, else the organisation's only one, else it names its place (`--repository`); a read takes the union of those installed here (`--space` narrows it to a subtree); the same record in two is an error. Who sees what is git's access to each repository, not anfs's policy.
 
 Every question is answered.
+
+## Log
+
+### 2026-12-30
+
+- state: draft → ready (claude): Q1-Q4 decided
