@@ -121,15 +121,15 @@ package's declared view). Paths are kernel's unless named.
 store_id audience window_from_at window_from_commits window_to_at window_to_commits
 done_item_ids dropped_item_ids added_item_ids decisions_count claims_count backed_count
 commits_count trailered_count blocking_count minor_count findings missed_findings
-claim_accuracy docs_accuracy coverage misses_count docs_checked subspace_report_ids`. Renamed:
+claim_accuracy docs_accuracy coverage misses_count docs_checked child_report_ids`. Renamed:
 `report` to `report_definition` (`<source>/<name>`, `anfs/release-notes`), `space`/`store` to
 `space_id`/`store_id` (the store's id, `vl3fvukzbv`, as 2.11's `store_id`), `window: {from, to}`
 flattened, `claims: {done, dropped, added, decisions}` to the `_item_ids` lists and
 `decisions_count`, `counts` to `<x>_count`, `findings: {blocking, minor, missed, list}` to
 `blocking_count`, `minor_count`, `missed_findings` and `findings` (the list), `scores` flattened
-(`misses` to `misses_count`), a rollup's `subspaces` to `subspace_report_ids` (external refs).
+(`misses` to `misses_count`), a rollup's `subspaces` to `child_report_ids` (external refs; the glossary avoids "subspace": child space).
 Associations: `item_ids` `{class_name: item, inverse_of: reports}`; `done_item_ids`,
-`dropped_item_ids`, `added_item_ids` `{class_name: item}`; `subspace_report_ids` `{class_name:
+`dropped_item_ids`, `added_item_ids` `{class_name: item}`; `child_report_ids` `{class_name:
 report, external: true}`. `report_definition`, `entry`, `space_id`, `store_id`, `audience` are
 plain values (no record of a store holds them). Required: `type id title`; rsm writes every key.
 The window's commit maps (`{repo: sha}`) stay maps: values, not a pair of our own.
