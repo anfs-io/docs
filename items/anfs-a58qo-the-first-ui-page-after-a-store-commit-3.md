@@ -30,4 +30,5 @@ dsmd could serve the units through a wim view (one `dsm.record.list` with view w
 
 ### 2026-12-30
 
+- keel's write budgets on a sandbox of this store (its own dsmd, anfsd on 9312, ui on 9313; budget_test fixed, kernel cfee6dec: the session's cookie, a save timed to its commit), 6 runs: list warm 35-43 ms, item 20-24, outside change visible 609-888, first list after a save 41-97 (one run 1,052), a save 5.2-5.5 s against wim update's 4.4-4.7 s on the same store (1.14-1.21x, within 25%). anfsd's reruns after a move now 4 at a time, the latest first (runtime 3bc3584).
 - Merged: wim.units (kernel 6b5c847e: wim's view of its units, read by dsmd), anfs-model reading the units through it (sdk 6f9ceca; ui d6446001), dsm.index.watch and anfsd's watch (runtime 4fc4b66): anfsd reruns the recent reads as a version moves. dsmd and anfsd rebuilt and restarted.
