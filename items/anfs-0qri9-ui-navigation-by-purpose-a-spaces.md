@@ -27,3 +27,9 @@ a target is anywhere a blueprint can deploy to, else a separate word (e.g. Machi
 running. The other groups (besides Infrastructure) to be worked out from the catalog's kinds.
 Follows the CLI-then-ui pattern: what a page shows comes from the CLI's RPC.
 Related: anfs-aa3l4 (the ui improvements list), anfs-3cypa (feeds and contexts per space).
+
+## Log
+
+### 2026-12-30
+
+- gathered by anfs-s6o0e (the person, 2026-12-30): the organisation's and spaces' home pages redesigned for people after dill, with the design tools' integration (toolbox) as the precursor.
