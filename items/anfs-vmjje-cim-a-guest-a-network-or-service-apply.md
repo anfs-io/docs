@@ -3,10 +3,11 @@ type: item
 id: anfs-vmjje
 title: "cim: a guest a network or service apply makes is replicated only at the next cim cluster apply"
 kind: idea
-state: draft
+state: dropped
 unit: deploy
 alias: [matrix]
 created: 2026-12-17
+closed: 2026-12-29
 generated: {by: claude-code, at: "2026-12-17T22:59:19+08:00"}
 ---
 
@@ -26,4 +27,5 @@ cluster's guests step again after the layers above. Not decided.
 
 ### 2026-12-29
 
+- state: draft → dropped (claude)
 - Moved to rws/technical as rws-yss0 (the person, 2026-12-29: rws/technical owns cim); closed here as moved.
