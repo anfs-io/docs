@@ -71,8 +71,8 @@ The `meta:` part of a package's `package.yml`: what its tool is (its kinds, its 
 block's schema, its RPC, ui and git records, its layer, the document types it keeps and their
 defaults), never edited by a person.
 
-- Avoid: metadata, manifest (the whole package.yml)
-- Decided: anfs-pfjaa Q37
+- Avoid: manifest (the whole package.yml)
+- Decided: anfs-pfjaa Q37, anfs-gzh5w Q16
 
 ### rename stub
 
@@ -342,7 +342,7 @@ wim's.
 
 ### wim
 
-The work item manager, anfs/wim: a document store's items and units, their catalogs, the `after:`
+The work item manager, anfs/wim: a document store's items and units, their catalogs, the `after_ids`
 graph and their progress, read from the commits whose trailer names them; dsm keeps their files.
 
 - Decided: anfs-rp3dk
@@ -370,6 +370,24 @@ The rules a document store follows, FORMAT.md in anfs/dsm, its version declared 
 `.anfs/store.yml`.
 
 - Decided: anfs-v19zc
+
+### front matter
+
+What a person, or an agent for them, writes at the top of a record or a document: the YAML that is
+the store's truth, Quire's types and wim's and dsm's fields, named by the naming standard.
+
+- Avoid: header, frontmatter
+- Decided: anfs-gzh5w Q16
+- See: [Naming](standards/naming.md), [a document store's internals](notes/document-store-internals-for-developers.md)
+
+### metadata
+
+What dsm derives from a store's files and git into its index (progress, blocked, backlinks, a
+field's history), kept in SQLite only and never written to a file.
+
+- Avoid: derived data, the index's data
+- Decided: anfs-gzh5w Q16
+- See: [a document store's internals](notes/document-store-internals-for-developers.md)
 
 ### prefix
 
