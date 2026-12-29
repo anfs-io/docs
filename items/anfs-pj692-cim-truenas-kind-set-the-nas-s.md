@@ -29,6 +29,10 @@ do exactly that, keyed on the MAC.
 
 ## Log
 
+### 2026-12-29
+
+- Moved to rws/technical as rws-e8rz (the person, 2026-12-29: rws/technical owns cim); closed here as moved.
+
 ### 2026-12-18
 
 - stack@3002792 (cim 0.11.0, on main, not pushed): the truenas kind's interfaces step: ports
