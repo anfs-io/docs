@@ -110,9 +110,9 @@ Later: the `stack` source is renamed, so `stack/...` and `stacks/` do not read a
 - [anfs-hoy9](../items/anfs-hoy9-stack-obsidian-sync-test-failed-once-in.md) bug, draft: stack obsidian `init.bats`' sync test failed once in a full ovm-02 run (passed alone and in two…
 - [anfs-zxqi](../items/anfs-zxqi-stack-op-is-stack-1password.md) idea, draft: stack/op is stack/1password
 - [anfs-u7vhm](../items/anfs-u7vhm-telemetry-the-collector-s-spanmetrics.md) task, draft: telemetry: the collector's spanmetrics connector (request rate, errors, latency from traces)
-- [anfs-x74c](../items/anfs-x74c-stacks.md) plan, done: Stacks: the manifest and anfs's commands on the host
-- [anfs-ohgz](../items/anfs-ohgz-system.md) plan, done: `system`: the toolkit is a stack
 - [anfs-cg77](../items/anfs-cg77-container-manifest.md) plan, done: `container.yml`, the hook for every resource, pcm's memory
+- [anfs-ohgz](../items/anfs-ohgz-system.md) plan, done: `system`: the toolkit is a stack
+- [anfs-x74c](../items/anfs-x74c-stacks.md) plan, done: Stacks: the manifest and anfs's commands on the host
 - [anfs-1uv3](../items/anfs-1uv3-tests-failing-on-main-2026-10-22.md) bug, done: Tests failing on main (2026-10-22)
 - [anfs-bmyo](../items/anfs-bmyo-path-set-outside-the-env-band-bash-lc.md) bug, done: PATH set outside the env band: bash -lc has no solana, cargo-build-sbf or local gems
 - [anfs-geo0](../items/anfs-geo0-stack-solana-source-build-no-agave.md) bug, done: stack/solana source build: no agave-install config.yml, so agave-install list fails

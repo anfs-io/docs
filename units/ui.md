@@ -19,86 +19,86 @@ reached on localhost and the tailnet only; never outside-facing. Its conventions
 - [anfs-s8q3a](../items/anfs-s8q3a-the-ui-holds-no-part-of-quire-its-states.md) task, ready: The ui holds no part of Quire: its states, priorities and file pattern from wim's commands
 - [anfs-hcn1g](../items/anfs-hcn1g-ui-dev-reload-an-edit-to-views-events-rb.md) bug, draft: ui dev reload: an edit to views/events.rb breaks pages until a restart (no Views::FilterSidebar)
 - [anfs-mt33x](../items/anfs-mt33x-ui-questions-from-anfs-kygen-the-pager.md) task, draft: UI questions from anfs-kygen: the pager, the header's counts, Commands' place, the old 'Activity'
-- [anfs-2n5v5](../items/anfs-2n5v5-ui-in-its-container-shows-the-host-s.md) bug, draft: ui in its container shows the host's home as /Users/..., never ~ (Dir.home is the container's)
-- [anfs-2p1d5](../items/anfs-2p1d5-search-page-polish-no-sort-select-on-the.md) task, draft: Search page polish: no Sort select on the phone when no column sorts; doc paths wrap in Ref
 - [anfs-3u87v](../items/anfs-3u87v-ui-auth-tailscale-identity-passkeys.md) idea, draft: ui auth (Tailscale identity, passkeys later) and a browser CLI for agents (chrome-devtools-axi)
+- [anfs-nqwgb](../items/anfs-nqwgb-ui-shell-after-cloudflare-and-tailscale.md) plan, draft: ui shell after Cloudflare and Tailscale: hover rail, sections, Home notice, profile, hosts
+- [anfs-ltpq3](../items/anfs-ltpq3-ui-a-hosts-entry-the-bus-s-members-each.md) idea, draft: ui: a Hosts entry: the bus's members, each opening to that host's kinds
+- [anfs-vpi15](../items/anfs-vpi15-ui-the-anfs-ui-page-skill-s-gaps-found.md) task, draft: ui: the anfs-ui-page skill's gaps found building Skills; ppm list statuses with no meaning
+- [anfs-2n5v5](../items/anfs-2n5v5-ui-in-its-container-shows-the-host-s.md) bug, draft: ui in its container shows the host's home as /Users/..., never ~ (Dir.home is the container's)
 - [anfs-447lz](../items/anfs-447lz-deferred-lexxy-lexical-as-the-ui-s.md) idea, draft: Deferred: Lexxy (Lexical) as the ui's editor for item bodies, answers and notes
 - [anfs-56vab](../items/anfs-56vab-the-ui-s-observe-rail-links-to-grafana.md) plan, draft: The ui's Observe: rail links to Grafana, deep links from hosts, events and traces, Home tiles
 - [anfs-9ttmb](../items/anfs-9ttmb-deferred-traefik-as-the-front-door-own.md) idea, draft: Deferred: Traefik as the front door (own domain, wildcard TLS, authentik forwardAuth)
-- [anfs-aac8u](../items/anfs-aac8u-phone-section-point-at-serve-yml-and-tsm.md) idea, draft: Phone section: point at serve.yml and tsm serve apply, not a hand-run tailscale serve
-- [anfs-d4noz](../items/anfs-d4noz-notes-on-the-phone-one-markdown-file.md) plan, draft: Deferred: Notes on the phone: one markdown file, edited in the ui, voice through the keyboard
 - [anfs-d7ph7](../items/anfs-d7ph7-a-chat-in-the-anfs-ui-on-ruby-llm-a-step.md) idea, draft: Deferred: a chat in the anfs ui on ruby_llm: a step toward parity with a harness in a terminal
-- [anfs-hwzjc](../items/anfs-hwzjc-the-space-page-waits-3-s-on-wsm-show-for.md) bug, draft: The space page waits ~3 s on wsm show for a space like anfs-dev
-- [anfs-ltpq3](../items/anfs-ltpq3-ui-a-hosts-entry-the-bus-s-members-each.md) idea, draft: ui: a Hosts entry: the bus's members, each opening to that host's kinds
-- [anfs-nqwgb](../items/anfs-nqwgb-ui-shell-after-cloudflare-and-tailscale.md) plan, draft: ui shell after Cloudflare and Tailscale: hover rail, sections, Home notice, profile, hosts
+- [anfs-aac8u](../items/anfs-aac8u-phone-section-point-at-serve-yml-and-tsm.md) idea, draft: Phone section: point at serve.yml and tsm serve apply, not a hand-run tailscale serve
 - [anfs-ru1pn](../items/anfs-ru1pn-one-operators-list-per-machine-for-the.md) idea, draft: One operators list per machine for the ui and Grafana (ANFS_UI_OPERATORS set twice)
-- [anfs-vpi15](../items/anfs-vpi15-ui-the-anfs-ui-page-skill-s-gaps-found.md) task, draft: ui: the anfs-ui-page skill's gaps found building Skills; ppm list statuses with no meaning
+- [anfs-2p1d5](../items/anfs-2p1d5-search-page-polish-no-sort-select-on-the.md) task, draft: Search page polish: no Sort select on the phone when no column sorts; doc paths wrap in Ref
+- [anfs-d4noz](../items/anfs-d4noz-notes-on-the-phone-one-markdown-file.md) plan, draft: Deferred: Notes on the phone: one markdown file, edited in the ui, voice through the keyboard
+- [anfs-hwzjc](../items/anfs-hwzjc-the-space-page-waits-3-s-on-wsm-show-for.md) bug, draft: The space page waits ~3 s on wsm show for a space like anfs-dev
 - [anfs-z2xsg](../items/anfs-z2xsg-the-ui-shows-host-paths-under-the-home.md) bug, draft: The ui shows host paths under the home as /Users/<name>, not ~: Dir.home is the container's
 - [anfs-rkhw1](../items/anfs-rkhw1-iphone-safari-filter-search-still-drops.md) bug, draft: iPhone Safari: filter search still drops the keyboard per key; the x doesn't clear; no way to submit
 - [anfs-87kfs](../items/anfs-87kfs-minitest-everywhere-convert-the-ui-s-and.md) task, draft: Minitest everywhere: convert the ui's and its plugins' RSpec suites, and remove RSpec
 - [anfs-l2j0l](../items/anfs-l2j0l-evaluate-the-ui-s-test-suites-before.md) idea, draft: Evaluate: the ui's test suites before Minitest and the Ruby SDK: what to keep, drop and rewrite
-- [anfs-7pdh3](../items/anfs-7pdh3-ui-poller-review-its-robustness-a-list-s.md) task, draft: ui poller: review its robustness (a list's failure kept until the next reconcile, 300 s)
-- [anfs-aa3l4](../items/anfs-aa3l4-ui-improvements-the-person-s-list-from.md) plan, draft: UI improvements: the person's list from using the app (collected as found)
-- [anfs-btd9k](../items/anfs-btd9k-deferred-organisations-as-tenants-in-the.md) idea, draft: Deferred: organisations as tenants in the ui: sign-in through each organisation's authentik
 - [anfs-iwot6](../items/anfs-iwot6-deferred-the-ui-reads-a-snapshot-of-dsm.md) idea, draft: Deferred: read replicas of dsm's index: one writer per store's host, read-only copies for readers
-- [anfs-ky0g6](../items/anfs-ky0g6-ui-organisation-first-switcher-o-org-an.md) plan, draft: ui: organisation-first (switcher, /<org>/<kind>/<name>, an org's Home), System under /admin
 - [anfs-r8v6b](../items/anfs-r8v6b-evaluate-hosted-remote-replicated-sqlite.md) idea, draft: Deferred: hosted/remote/replicated SQLite (D1, Turso, rqlite, LiteFS, Litestream) vs snapshots
 - [anfs-z4d1u](../items/anfs-z4d1u-ui-home-summarises-the-sources-marked-ui.md) idea, draft: ui: Home summarises the sources marked ui: true in sources.yml; a store's pages keep the dropdown
-- [anfs-6blk7](../items/anfs-6blk7-system-the-machine-s-page-what-else.md) task, draft: System, the machine's page: what else belongs on it, from what the CLI already reads
+- [anfs-ky0g6](../items/anfs-ky0g6-ui-organisation-first-switcher-o-org-an.md) plan, draft: ui: organisation-first (switcher, /<org>/<kind>/<name>, an org's Home), System under /admin
+- [anfs-btd9k](../items/anfs-btd9k-deferred-organisations-as-tenants-in-the.md) idea, draft: Deferred: organisations as tenants in the ui: sign-in through each organisation's authentik
+- [anfs-7pdh3](../items/anfs-7pdh3-ui-poller-review-its-robustness-a-list-s.md) task, draft: ui poller: review its robustness (a list's failure kept until the next reconcile, 300 s)
+- [anfs-aa3l4](../items/anfs-aa3l4-ui-improvements-the-person-s-list-from.md) plan, draft: UI improvements: the person's list from using the app (collected as found)
 - [anfs-r569a](../items/anfs-r569a-a-docs-store-per-space-by-convention-so.md) idea, draft: A docs store per space by convention, so ui links need no ?repo= (/anfs/items)
-- [anfs-rgori](../items/anfs-rgori-resident-rpc-in-anfsd-one-server-method.md) task, draft: Resident RPC in anfsd: one server, method table from the OpenRPC schema, persistent connections
 - [anfs-z1jkv](../items/anfs-z1jkv-items-page-and-home-where-the-time-goes.md) task, draft: Items page and Home: where the time goes (RPC spawns, uncached wsm show, not facet counts)
-- [anfs-02x3x](../items/anfs-02x3x-the-ui-framework-on-the-rebuilt-sdk-anfs.md) task, draft: The ui framework on the rebuilt SDK: anfs-ui, the ui-kit and fleet-ui on its typed results
+- [anfs-rgori](../items/anfs-rgori-resident-rpc-in-anfsd-one-server-method.md) task, draft: Resident RPC in anfsd: one server, method table from the OpenRPC schema, persistent connections
+- [anfs-6blk7](../items/anfs-6blk7-system-the-machine-s-page-what-else.md) task, draft: System, the machine's page: what else belongs on it, from what the CLI already reads
+- [anfs-q0464](../items/anfs-q0464-the-dashboard-s-job-becomes-task-in-the.md) task, draft: The dashboard's job becomes task in the ui: Anfs::Jobs, its pages, labels and the old /jobs routes
 - [anfs-6i0px](../items/anfs-6i0px-anfs-ui-restart-unloads-the-launchd.md) bug, draft: anfs ui restart unloads the launchd agent, then cannot load it again, leaving 9292 down
 - [anfs-9w6ck](../items/anfs-9w6ck-fleet-ui-breaks-on-the-regenerated-sdk.md) bug, draft: fleet-ui breaks on the regenerated SDK: views index typed results as hashes
-- [anfs-q0464](../items/anfs-q0464-the-dashboard-s-job-becomes-task-in-the.md) task, draft: The dashboard's job becomes task in the ui: Anfs::Jobs, its pages, labels and the old /jobs routes
+- [anfs-02x3x](../items/anfs-02x3x-the-ui-framework-on-the-rebuilt-sdk-anfs.md) task, draft: The ui framework on the rebuilt SDK: anfs-ui, the ui-kit and fleet-ui on its typed results
 - [anfs-1vd41](../items/anfs-1vd41-the-ui-s-tests-run-natively-no-podman.md) task, draft: The ui's tests run natively: no podman image for a ui that runs natively
-- [anfs-9qapf](../items/anfs-9qapf-the-phone-s-shortcuts-anfs-rpc-over-ssh.md) plan, draft: The phone's Shortcuts: anfs rpc over SSH, anfs phone, four Shortcuts, the Phone page
 - [anfs-mhofg](../items/anfs-mhofg-evaluate-the-phone-with-anfs-shortcuts.md) idea, draft: Evaluate: the phone with anfs (Shortcuts, Siri, push, the PWA, Remote Control; AppleScript)
+- [anfs-9qapf](../items/anfs-9qapf-the-phone-s-shortcuts-anfs-rpc-over-ssh.md) plan, draft: The phone's Shortcuts: anfs rpc over SSH, anfs phone, four Shortcuts, the Phone page
 - [anfs-n1et1](../items/anfs-n1et1-the-order-of-epics-seen-in-the-ui-the.md) idea, draft: The order of epics, seen in the ui: the person's roadmap by epic, not by item
 - [anfs-uue6h](../items/anfs-uue6h-web-push-keys-on-this-computer-the-vapid.md) task, draft: Web Push keys on this computer: the VAPID pair in the secrets manager and ANFS_SECRETS_CMD
-- [anfs-27ucm](../items/anfs-27ucm-dsm-s-plugin-test-admin-s-home-links-a.md) bug, draft: dsm's plugin test: Admin's Home links a question at /items/<id>, not /admin/items/<id>
-- [anfs-7dl17](../items/anfs-7dl17-the-ui-on-anfs-model-s-records-not-the.md) task, draft: The ui on anfs-model's records, not the SDK's raw results; path(record) made final on them
 - [anfs-l3ntf](../items/anfs-l3ntf-milestone-the-anfs-ui-at-backlog-md-s.md) plan, draft: Epic: the anfs ui at Backlog.md's quality for the AI tools
-- [anfs-mi44z](../items/anfs-mi44z-a-space-s-page-does-not-scroll-while-the.md) bug, draft: A space's page does not scroll while the pointer is over its repositories' box
-- [anfs-olgam](../items/anfs-olgam-a-walk-through-of-the-anfs-ui-with-the.md) task, draft: A walk-through of the anfs ui with the person: each part and its UX name
 - [anfs-ouae5](../items/anfs-ouae5-milestone-pocket-the-anfs-ui-and-its.md) plan, draft: Epic: pocket, the anfs ui and its notifications on the phone
+- [anfs-olgam](../items/anfs-olgam-a-walk-through-of-the-anfs-ui-with-the.md) task, draft: A walk-through of the anfs ui with the person: each part and its UX name
+- [anfs-mi44z](../items/anfs-mi44z-a-space-s-page-does-not-scroll-while-the.md) bug, draft: A space's page does not scroll while the pointer is over its repositories' box
+- [anfs-7dl17](../items/anfs-7dl17-the-ui-on-anfs-model-s-records-not-the.md) task, draft: The ui on anfs-model's records, not the SDK's raw results; path(record) made final on them
+- [anfs-27ucm](../items/anfs-27ucm-dsm-s-plugin-test-admin-s-home-links-a.md) bug, draft: dsm's plugin test: Admin's Home links a question at /items/<id>, not /admin/items/<id>
+- [anfs-rj986](../items/anfs-rj986-the-ui-plugin-for-joins-after-the-cli.md) idea, draft: The ui plugin for joins, after the CLI walk-through and a review of the uses and security
 - [anfs-eosq3](../items/anfs-eosq3-ui-kit-a-form-posted-without-javascript.md) bug, draft: ui-kit: a form posted without JavaScript gets a 403 (Origin null under no-referrer)
 - [anfs-f8109](../items/anfs-f8109-settings-never-checked-reads-up-to-date.md) bug, draft: Settings: never checked reads Up to date: say Not checked yet until the first check
-- [anfs-rj986](../items/anfs-rj986-the-ui-plugin-for-joins-after-the-cli.md) idea, draft: The ui plugin for joins, after the CLI walk-through and a review of the uses and security
-- [anfs-1kqgu](../items/anfs-1kqgu-core-ui-s-kinds-row-actions-to-the-roda.md) task, done: core ui's kinds' row actions to the Roda conventions: the verb on the resource, the CSRF token
 - [anfs-1nui0](../items/anfs-1nui0-chorus-ui-item-pages-404-for-5-character.md) bug, done: chorus UI: item pages 404 for 5-character ids (the id route allows 4 only)
 - [anfs-37q5x](../items/anfs-37q5x-anfs-ui-and-the-tenant-console.md) idea, done: anfs-ui and the tenant console: OpenTelemetry to pcm's telemetry stack (evaluation)
-- [anfs-krb5q](../items/anfs-krb5q-activity-filter-events-by-domain-level.md) task, done: Activity: filter events by domain, level, source and time; events carry a severity
-- [anfs-kygen](../items/anfs-kygen-filter-pages-sidebar-and-list-scroll.md) task, done: Filter pages: sidebar and list scroll independently in a fixed page
-- [anfs-mvlf2](../items/anfs-mvlf2-chorus-ui-links-drop-the-request-s.md) bug, done: chorus ui: links drop the request's project (?repo=), so another project's unit opens the default's
 - [anfs-n5llj](../items/anfs-n5llj-chorus-ui-routes-to-the-roda-conventions.md) task, done: chorus ui routes to the Roda conventions: /units/:unit a show page, matchers, path, PATCH
-- [anfs-oyg9s](../items/anfs-oyg9s-activity-sidebar-checkboxes-and-rail.md) bug, done: Activity sidebar: checkboxes and rail toggle do nothing; fold arrow; shared sidebar for Work's items
+- [anfs-krb5q](../items/anfs-krb5q-activity-filter-events-by-domain-level.md) task, done: Activity: filter events by domain, level, source and time; events carry a severity
+- [anfs-1kqgu](../items/anfs-1kqgu-core-ui-s-kinds-row-actions-to-the-roda.md) task, done: core ui's kinds' row actions to the Roda conventions: the verb on the resource, the CSRF token
 - [anfs-wcnh2](../items/anfs-wcnh2-activity-on-desktop-a-filter-sidebar.md) task, done: Activity on desktop: a filter sidebar beside the table; an icon rail for the areas (a trial)
-- [anfs-1fouv](../items/anfs-1fouv-ui-a-skill-for-building-a-ui-page-with.md) task, done: ui: a skill for building a ui page with the shared list-page components
-- [anfs-5w57c](../items/anfs-5w57c-ui-0-25-0-the-rail-drew-unstyled-after-a.md) bug, done: ui 0.25.0: the rail drew unstyled after a Turbo visit; styles.css's version ignored app.css
-- [anfs-8fdma](../items/anfs-8fdma-ui-one-list-page-component-filters-model.md) idea, done: ui: one list-page component (filters model, table, pager), a SQLite index, a page skill
-- [anfs-8o1zw](../items/anfs-8o1zw-push-from-the-ui-for-a-space-s.md) plan, done: Push from the ui for a space's repositories: on the space page and the Repositories page
-- [anfs-a4jut](../items/anfs-a4jut-the-resource-hub-s-contents-drawer-a.md) plan, done: The resource hub in the rail: its README sections as its child entries, like Items has
-- [anfs-ch4yp](../items/anfs-ch4yp-link-url-pill-on-hover-focus-when-the-ui.md) task, done: Link URL pill on hover/focus when the ui runs as an installed app
-- [anfs-ewljy](../items/anfs-ewljy-ui-the-skills-page-in-the-filter-sidebar.md) task, done: ui: the Skills page in the filter-sidebar layout, a rail icon, a skill's show page
-- [anfs-f9uf9](../items/anfs-f9uf9-home-notice-one-state-driven-line-a.md) task, done: Home notice: one state-driven line, a button, a session dismiss; plugins add theirs
-- [anfs-fwwy9](../items/anfs-fwwy9-ui-the-installed-desktop-app-gets-back.md) task, done: ui: the installed desktop app gets back and reload in its title bar (minimal-ui)
-- [anfs-iaonu](../items/anfs-iaonu-ui-the-spaces-page-in-the-filter-sidebar.md) task, done: ui: the Spaces page in the filter-sidebar layout, a rail icon, a space's show page with its skills
-- [anfs-mel3q](../items/anfs-mel3q-markdown-a-code-span-wrapped-onto-a-line.md) bug, done: Markdown: a code span wrapped onto a line starting <word> turns the rest of the doc into raw text
+- [anfs-mvlf2](../items/anfs-mvlf2-chorus-ui-links-drop-the-request-s.md) bug, done: chorus ui: links drop the request's project (?repo=), so another project's unit opens the default's
+- [anfs-oyg9s](../items/anfs-oyg9s-activity-sidebar-checkboxes-and-rail.md) bug, done: Activity sidebar: checkboxes and rail toggle do nothing; fold arrow; shared sidebar for Work's items
+- [anfs-kygen](../items/anfs-kygen-filter-pages-sidebar-and-list-scroll.md) task, done: Filter pages: sidebar and list scroll independently in a fixed page
 - [anfs-pl69r](../items/anfs-pl69r-ui-drop-commands-rail-icons-always-shown.md) task, done: ui: drop Commands, rail icons always shown, tooltips beside the icons
-- [anfs-qen3r](../items/anfs-qen3r-the-space-page-status-with-its-fix-repo.md) plan, done: The space page: status with its fix, repo roles, chorus, repo actions, Spaces under Work
+- [anfs-8fdma](../items/anfs-8fdma-ui-one-list-page-component-filters-model.md) idea, done: ui: one list-page component (filters model, table, pager), a SQLite index, a page skill
+- [anfs-1fouv](../items/anfs-1fouv-ui-a-skill-for-building-a-ui-page-with.md) task, done: ui: a skill for building a ui page with the shared list-page components
+- [anfs-ewljy](../items/anfs-ewljy-ui-the-skills-page-in-the-filter-sidebar.md) task, done: ui: the Skills page in the filter-sidebar layout, a rail icon, a skill's show page
+- [anfs-iaonu](../items/anfs-iaonu-ui-the-spaces-page-in-the-filter-sidebar.md) task, done: ui: the Spaces page in the filter-sidebar layout, a rail icon, a space's show page with its skills
+- [anfs-fwwy9](../items/anfs-fwwy9-ui-the-installed-desktop-app-gets-back.md) task, done: ui: the installed desktop app gets back and reload in its title bar (minimal-ui)
+- [anfs-f9uf9](../items/anfs-f9uf9-home-notice-one-state-driven-line-a.md) task, done: Home notice: one state-driven line, a button, a session dismiss; plugins add theirs
+- [anfs-5w57c](../items/anfs-5w57c-ui-0-25-0-the-rail-drew-unstyled-after-a.md) bug, done: ui 0.25.0: the rail drew unstyled after a Turbo visit; styles.css's version ignored app.css
+- [anfs-mel3q](../items/anfs-mel3q-markdown-a-code-span-wrapped-onto-a-line.md) bug, done: Markdown: a code span wrapped onto a line starting <word> turns the rest of the doc into raw text
+- [anfs-ch4yp](../items/anfs-ch4yp-link-url-pill-on-hover-focus-when-the-ui.md) task, done: Link URL pill on hover/focus when the ui runs as an installed app
 - [anfs-zc5w2](../items/anfs-zc5w2-mermaid-diagrams-render-as-plain-code.md) bug, done: Mermaid diagrams render as plain code blocks in the ui's markdown (core and chorus)
+- [anfs-a4jut](../items/anfs-a4jut-the-resource-hub-s-contents-drawer-a.md) plan, done: The resource hub in the rail: its README sections as its child entries, like Items has
+- [anfs-qen3r](../items/anfs-qen3r-the-space-page-status-with-its-fix-repo.md) plan, done: The space page: status with its fix, repo roles, chorus, repo actions, Spaces under Work
+- [anfs-8o1zw](../items/anfs-8o1zw-push-from-the-ui-for-a-space-s.md) plan, done: Push from the ui for a space's repositories: on the space page and the Repositories page
+- [anfs-zpilh](../items/anfs-zpilh-ui-a-restart-button-on-the-stale-banner.md) task, done: ui: a Restart button on the stale banner, run on the host detached from the request
 - [anfs-2zvbq](../items/anfs-2zvbq-phone-typing-in-the-filter-sidebar-s.md) bug, done: Phone: typing in the filter sidebar's search closes the sheet; no clear (x) button
 - [anfs-x3638](../items/anfs-x3638-settings-in-the-ui-and-automatic-updates.md) plan, done: Keeping a host up to date: anfs upgrade, its settings in machine.yml, timer, layers' hooks, ui page
-- [anfs-zpilh](../items/anfs-zpilh-ui-a-restart-button-on-the-stale-banner.md) task, done: ui: a Restart button on the stale banner, run on the host detached from the request
 - [anfs-tfja3](../items/anfs-tfja3-ui-a-page-reads-only-the-selected-store.md) plan, done: ui: a page reads only the selected store; the rail's counts come from one dsm call, not every list
 - [anfs-kc7ri](../items/anfs-kc7ri-wsm-show-and-psm-ls-one-yq-over-the.md) task, done: wsm show and psm ls: one yq over the installed packages' package.yml, not one per package
 - [anfs-ucuop](../items/anfs-ucuop-routing-is-the-path-s-a-ui-s-get-params.md) task, done: Routing is the path's: a ui's GET params only filter, sort, page or search
 - [anfs-9oniv](../items/anfs-9oniv-ui-items-list-the-title-column-squeezed.md) bug, done: ui items list: the Title column squeezed to a character or a few at desktop widths
 - [anfs-jkutx](../items/anfs-jkutx-docs-the-ui-s-native-way-anfs-ui-restart.md) task, done: Docs: the ui's native way (anfs ui restart), not pcm build, up or down ui
-- [anfs-0326r](../items/anfs-0326r-an-item-s-page-and-its-questions-scroll.md) bug, done: An item's page and its questions scroll together: each pane should scroll on its own
-- [anfs-54g1f](../items/anfs-54g1f-one-path-helper-in-the-ui-kit-path.md) task, done: One path helper in the ui-kit: path(record) from ActiveModel's route key, as Rails has
 - [anfs-7hf2x](../items/anfs-7hf2x-the-ui-answers-404-for-a-document-s.md) bug, done: The ui answers 404 for a document's images: elk's screenshots do not show
+- [anfs-54g1f](../items/anfs-54g1f-one-path-helper-in-the-ui-kit-path.md) task, done: One path helper in the ui-kit: path(record) from ActiveModel's route key, as Rails has
 - [anfs-zdd5z](../items/anfs-zdd5z-the-ui-s-rail-no-longer-auto-hides-it.md) bug, done: The ui's rail no longer auto-hides: it should show on hover and slide back
+- [anfs-0326r](../items/anfs-0326r-an-item-s-page-and-its-questions-scroll.md) bug, done: An item's page and its questions scroll together: each pane should scroll on its own
 - [anfs-7gf9c](../items/anfs-7gf9c-cim-and-ctm-as-anfs-ui-plugins-the.md) plan, dropped: cim and ctm as anfs UI plugins: the single operator's console (infrastructure, one tenant)

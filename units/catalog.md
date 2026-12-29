@@ -200,24 +200,24 @@ resource) stays as it is.
 - [anfs-vkaq](../items/anfs-vkaq-ansible-as-anfs-s-host-layer-a-shared.md) plan, draft: anfs's catalog: sources, resources and kinds, once and for all
 - [anfs-y5g4](../items/anfs-y5g4-contracts-and-consumers-what-a.md) plan, draft: Contracts and consumers: what a resource publishes, who uses it (a catalog 'used by')
 - [anfs-w3tnj](../items/anfs-w3tnj-every-repository-has-one-stable-id-names.md) idea, draft: Deferred: every repository has one stable id; names like core and stack become labels
-- [anfs-kgb74](../items/anfs-kgb74-the-catalog-as-a-hosted-app-on-anfs-io.md) idea, draft: The catalog as a hosted app on anfs.io, released by vrm and deployed by pdm: dogfooding both
-- [anfs-ox8dn](../items/anfs-ox8dn-hrm-people-as-source-definitions-a-space.md) plan, draft: hrm: people as source resources, a space's seats, identity resolution, then invite and revoke
 - [anfs-tq2dn](../items/anfs-tq2dn-the-definition-standard-typed-folders.md) plan, draft: The resource standard: typed folders, priority, from:, install by address; psm's engine shared
+- [anfs-ox8dn](../items/anfs-ox8dn-hrm-people-as-source-definitions-a-space.md) plan, draft: hrm: people as source resources, a space's seats, identity resolution, then invite and revoke
 - [anfs-ujoh1](../items/anfs-ujoh1-a-curated-rated-catalog-of-skills-and.md) idea, draft: A curated, rated catalog of skills (and other resources) for subscribers: which layer owns it
+- [anfs-kgb74](../items/anfs-kgb74-the-catalog-as-a-hosted-app-on-anfs-io.md) idea, draft: The catalog as a hosted app on anfs.io, released by vrm and deployed by pdm: dogfooding both
 - [anfs-y3w6q](../items/anfs-y3w6q-evaluate-microsoft-apm-vs-anfs-package.md) plan, draft: Evaluate: Microsoft APM vs anfs package, psm and the harness adapters (gaps, lift, incorporate)
-- [anfs-eg9ko](../items/anfs-eg9ko-pin-and-upgrade-channels-the-machine-s.md) plan, draft: Pin and upgrade: channels, the machine's pins, anfs upgrade, and the ui's automatic-upgrade switch
 - [anfs-pydub](../items/anfs-pydub-one-organisation-one-repo-anfs-dev-and.md) plan, draft: One organisation, one repo: anfs-dev and anfs-admin merge into anfs-io/.anfs
-- [anfs-3l4nz](../items/anfs-3l4nz-psm-s-pmm-s-vrm-s-stm-s-and-agm-s-files.md) plan, draft: psm's, pmm's, vrm's, stm's and agm's files read around them: core, wsm, fleet, rsm, rpi-imager
+- [anfs-eg9ko](../items/anfs-eg9ko-pin-and-upgrade-channels-the-machine-s.md) plan, draft: Pin and upgrade: channels, the machine's pins, anfs upgrade, and the ui's automatic-upgrade switch
 - [anfs-xjqse](../items/anfs-xjqse-sources-in-a-space-and-at-the-machine.md) idea, draft: Sources in a space and at the machine: the words and space.yml's keys, after XDG and node settings
+- [anfs-3l4nz](../items/anfs-3l4nz-psm-s-pmm-s-vrm-s-stm-s-and-agm-s-files.md) plan, draft: psm's, pmm's, vrm's, stm's and agm's files read around them: core, wsm, fleet, rsm, rpi-imager
 - [anfs-3yf4](../items/anfs-3yf4-inventory.md) plan, done: inventory
 - [anfs-8hpd](../items/anfs-8hpd-cleanup.md) plan, done: Cleanup after the inventory
 - [anfs-6jk9](../items/anfs-6jk9-skills.md) plan, done: Skills: live source skills, npx for the rest
 - [anfs-h33f](../items/anfs-h33f-records.md) plan, done: Records: who asked, removal from the record, safe writes
 - [anfs-bamt](../items/anfs-bamt-core-s-test-29-fails-on-main.md) bug, done: core's `iso.bats` test 29 fails on main
 - [anfs-aw87](../items/anfs-aw87-git-terminal-prompt-0-on-source-clone.md) bug, done: GIT_TERMINAL_PROMPT=0 on source clone and update
-- [anfs-qalpi](../items/anfs-qalpi-authentik-production-ready-2026-11-base.md) plan, done: authentik production-ready: 2026.11, Base URL, confidential clients, MFA setting
 - [anfs-r353](../items/anfs-r353-catalog-vocabulary-a-core-and-stack.md) plan, done: Catalog vocabulary (a): core and stack AGENTS.md say catalog, definition, kind
 - [anfs-z9y5](../items/anfs-z9y5-authentik-bind-user-seeding-cnfs-kgf1-s.md) task, done: authentik bind: user= seeding (cnfs-kgf1's spec) and group= for tenants
+- [anfs-qalpi](../items/anfs-qalpi-authentik-production-ready-2026-11-base.md) plan, done: authentik production-ready: 2026.11, Base URL, confidential clients, MFA setting
 - [anfs-l2q6l](../items/anfs-l2q6l-catalog-vocabulary-g-definitions-become.md) plan, done: Catalog vocabulary (g): definitions become resources, the resources kind becomes blueprints
 - [anfs-8f6o](../items/anfs-8f6o-ppm-a-resource-handler-s-seed-counts-as.md) idea, dropped: ppm: a resource handler's seed counts as installed
 <!-- /dsm:items -->

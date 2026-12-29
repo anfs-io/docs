@@ -53,7 +53,7 @@ input to the agent layer's next plans.
 - [anfs-p1yzv](../items/anfs-p1yzv-core-s-cd-bats-fails-on-main-its-probe.md) bug, draft: core's cd.bats fails on main: its probe sources packages/anfs/, where _anfs_cd is not
 - [anfs-08jy](../items/anfs-08jy-oh-my-zsh.md) plan, done: plain zsh stands alone; oh-my-zsh and p10k become stack/oh-my-zsh
 - [anfs-jg01](../items/anfs-jg01-portable.md) plan, done: portable by default: one file per package in `sh/`, per-shell files only where they must be
-- [anfs-l64j](../items/anfs-l64j-stack-bash-a-non-interactive-login-shell.md) bug, done: stack/bash: a non-interactive login shell loses ~/.local/bin
 - [anfs-ugcc](../items/anfs-ugcc-stack-zsh-sets-path-only-in-zshrc-a.md) bug, done: stack/zsh sets PATH only in .zshrc: a login non-interactive zsh finds no anfs
+- [anfs-l64j](../items/anfs-l64j-stack-bash-a-non-interactive-login-shell.md) bug, done: stack/bash: a non-interactive login shell loses ~/.local/bin
 - [anfs-lp0r](../items/anfs-lp0r-oh-my-bash.md) plan, done: stack/oh-my-bash, an enhancement on a bash that already stands alone
 <!-- /dsm:items -->

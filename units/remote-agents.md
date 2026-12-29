@@ -89,27 +89,27 @@ To write after tsm/01. Likely:
 - [anfs-n9lr](../items/anfs-n9lr-tailnet-ui.md) plan, ready: A unified anfs UI across the tailnet (review)
 - [anfs-ox8c](../items/anfs-ox8c-guard-against-syncing-away-unpushed-work.md) task, ready: Guard against syncing away unpushed work
 - [anfs-74cd8](../items/anfs-74cd8-a-bus-link-across-two-fleets-lgat-s-mac.md) plan, ready: A bus link across two fleets: LGAT's Mac a leaf of Roteoh's hub, scoped to the organisation lgat
-- [anfs-dj40](../items/anfs-dj40-runtime-clone-main-cannot-fast-forward.md) task, draft: runtime clone: main cannot fast-forward to the rebased anfsd-050; stale v0.4.0 tag
 - [anfs-wliw](../items/anfs-wliw-one-bus-after-remote-agents-03.md) task, draft: One bus, after remote-agents/03
+- [anfs-dj40](../items/anfs-dj40-runtime-clone-main-cannot-fast-forward.md) task, draft: runtime clone: main cannot fast-forward to the rebased anfsd-050; stale v0.4.0 tag
+- [anfs-dd5r](../items/anfs-dd5r-chorus-net-hosts-keep-themselves-in-sync.md) idea, draft: anfs-net: hosts keep themselves in sync when a package moves
 - [anfs-basy](../items/anfs-basy-a-message-between-agents-or-hosts-over.md) idea, draft: a message between agents or hosts over the bus
 - [anfs-ceeb](../items/anfs-ceeb-owners-on-the-tailnet-and-the-bus-tags.md) plan, draft: Owners on the tailnet and the bus: tags and NATS accounts per owner, a shared agents account
-- [anfs-dd5r](../items/anfs-dd5r-chorus-net-hosts-keep-themselves-in-sync.md) idea, draft: anfs-net: hosts keep themselves in sync when a package moves
 - [anfs-1ny19](../items/anfs-1ny19-the-hub-moves-without-re-joins-a-join.md) plan, draft: The hub moves without re-joins: a join names the hub's role, and the hub on an always-on host
 - [anfs-1pu8y](../items/anfs-1pu8y-layer-publisher-users-scoped-by-space.md) task, draft: Layer publisher users scoped by space: cnfs publishes into cnfs's spaces only, never anfs-dev
 - [anfs-5g2cf](../items/anfs-5g2cf-the-hub-attests-host-an-event-sourced.md) task, draft: The hub attests host: an event sourced from a leaf's stream is that leaf's, whatever it says
 - [anfs-5khaa](../items/anfs-5khaa-fleet-version-skew-a-hub-and-a-device.md) task, draft: Fleet version skew: a hub and a leaf one release apart, tested; an incompatible join refused
+- [anfs-ytxbm](../items/anfs-ytxbm-a-hub-at-default-limits-takes-one-device.md) bug, draft: A hub at default limits takes one device: each staging stream reserves 1 GiB of JetStream's 2 GiB
 - [anfs-m5qb3](../items/anfs-m5qb3-dvm-s-device-in-code-the-anfs-device.md) task, draft: dvm's device in code: the anfs device command, the devices/ kind, DEVICE_<device> accounts, keys
 - [anfs-niugp](../items/anfs-niugp-the-runtime-readme-s-words-host-and-leaf.md) task, draft: The runtime README's words: host and leaf for device, organisation for layer, logs for emits
 - [anfs-s8jzv](../items/anfs-s8jzv-rename-anfs-bus-layers-and-the-bus-s.md) task, draft: Rename ANFS_BUS_LAYERS and the bus's other "layer" words in code and the event spec to organisation
-- [anfs-ytxbm](../items/anfs-ytxbm-a-hub-at-default-limits-takes-one-device.md) bug, draft: A hub at default limits takes one device: each staging stream reserves 1 GiB of JetStream's 2 GiB
 - [anfs-nxnc8](../items/anfs-nxnc8-agents-and-ssh-across-a-fleet-no-hang.md) plan, draft: Agents and SSH across a fleet: no hang, ask the other host, narrow keys, every remote call seen
 - [anfs-twrei](../items/anfs-twrei-evaluate-how-fleet-runs-work-on-remote.md) plan, draft: Evaluate: how fleet runs work on remote nodes: Ansible, a thin ssh exec of our own, or a split
+- [anfs-lm4ae](../items/anfs-lm4ae-glossary-a-section-on-sharing-across-one.md) task, draft: Glossary: a section on sharing, across one person's machines and between organisations
 - [anfs-3nxei](../items/anfs-3nxei-guide-sharing-a-space-across-machines.md) task, draft: Guide: sharing a space across machines and organisations (on, off, uses, limits, security)
 - [anfs-9rweu](../items/anfs-9rweu-walk-through-for-the-person-set-up-and.md) task, draft: Walk-through for the person: set up and tear down the Roteoh-LGAT link from both Macs, by CLI
-- [anfs-lm4ae](../items/anfs-lm4ae-glossary-a-section-on-sharing-across-one.md) task, draft: Glossary: a section on sharing, across one person's machines and between organisations
 - [anfs-koe9](../items/anfs-koe9-herdr-laptop.md) plan, done: herdr on the laptop, with the three harnesses
-- [anfs-9i7j](../items/anfs-9i7j-chorus-notify-other-hosts-approval.md) idea, done: chorus-notify: other hosts' approval.requested and run.resolved, without doubling
 - [anfs-l00k](../items/anfs-l00k-one-bus.md) plan, done: One bus across two Macs
+- [anfs-9i7j](../items/anfs-9i7j-chorus-notify-other-hosts-approval.md) idea, done: chorus-notify: other hosts' approval.requested and run.resolved, without doubling
 - [anfs-2erw](../items/anfs-2erw-anfs-report-list-shows-nothing-for-a.md) bug, done: anfs report list shows nothing for a chorus project target (reads BACKLOG.md's headings)
 - [anfs-x8pq](../items/anfs-x8pq-bus-a-1password-touch-id-timeout-reads.md) bug, done: bus: a 1Password/Touch ID timeout reads as 'no password for this host'
 - [anfs-yanr](../items/anfs-yanr-anfsd-s-report-sink-still-writes-backlog.md) bug, dropped: anfsd's report sink still writes BACKLOG.md (format 1) into the docs repo

@@ -303,27 +303,27 @@ None left: the draft's seven were answered on 2026-10-21 (decisions 8–14).
 - [anfs-384f5](../items/anfs-384f5-the-host-s-data-by-noun-every-resource-a.md) plan, draft: The host's data by noun: every resource a person names a root of its own, tools/ for internals
 - [anfs-3bcqh](../items/anfs-3bcqh-tools-libraries-under-local-lib-anfs.md) task, draft: Tools' libraries under ~/.local/lib/anfs/tools/<tool>: ANFS_LIB_HOME, lib.tools, adapters' new path
 - [anfs-5q0ek](../items/anfs-5q0ek-environment-variables-one-naming-rule.md) plan, draft: Environment variables: one naming rule, ANFS_ for every public one and _HOME for the paths register
-- [anfs-obvd](../items/anfs-obvd-tool-env.md) plan, done: Each tool's `<tool>.env`, one loader, `anfs.conf` gone
+- [anfs-51ww](../items/anfs-51ww-xdg-rule.md) plan, done: The XDG rule, and every write into a config directory held to it
 - [anfs-9tgz](../items/anfs-9tgz-config-command.md) plan, done: `<tool> config`: one command group from `lib/anfs/config.sh`, in every tool with settings
 - [anfs-ca1h](../items/anfs-ca1h-work-switch.md) plan, done: `ANFS_WORK=<job>`: a job's code on live data
 - [anfs-j4ba](../items/anfs-j4ba-pcm-local-env.md) plan, done: A container's settings beside its definition: `containers/<name>/local.env`
-- [anfs-51ww](../items/anfs-51ww-xdg-rule.md) plan, done: The XDG rule, and every write into a config directory held to it
-- [anfs-2su7](../items/anfs-2su7-onboard-bats-profile-applied-the-stack.md) bug, done: onboard.bats: 'profile: applied, the stack is installed' fails on main (demo/alpha install failed)
-- [anfs-9q1t](../items/anfs-9q1t-anfs-a-stack-record-s-claims-migration.md) bug, done: anfs: a stack record's claims migration fails forever on a package no source has any more
-- [anfs-bfq9](../items/anfs-bfq9-enable-systemd-linger-during-install-not.md) task, done: Enable systemd linger during install, not by hand (polkit, then sudo -n, else print)
+- [anfs-obvd](../items/anfs-obvd-tool-env.md) plan, done: Each tool's `<tool>.env`, one loader, `anfs.conf` gone
 - [anfs-l8k3](../items/anfs-l8k3-pcm-ls-fails-silently-when-a-service-s.md) bug, done: pcm ls fails silently when a service's definition is in an inactive source
+- [anfs-9q1t](../items/anfs-9q1t-anfs-a-stack-record-s-claims-migration.md) bug, done: anfs: a stack record's claims migration fails forever on a package no source has any more
+- [anfs-2su7](../items/anfs-2su7-onboard-bats-profile-applied-the-stack.md) bug, done: onboard.bats: 'profile: applied, the stack is installed' fails on main (demo/alpha install failed)
 - [anfs-lb8u](../items/anfs-lb8u-anfs-src-set-url-alias-url-one-write.md) task, done: anfs src set-url <alias> <url>: one write through sources.sh; stack/git onboard publish uses it
 - [anfs-lssr](../items/anfs-lssr-anfs-src-add-remove-rewrites-user-yml-s.md) bug, done: anfs src add/remove rewrites user.yml's formatting, dirtying the user's source repo
+- [anfs-bfq9](../items/anfs-bfq9-enable-systemd-linger-during-install-not.md) task, done: Enable systemd linger during install, not by hand (polkit, then sudo -n, else print)
 - [anfs-xyil](../items/anfs-xyil-no-magic-user-alias-a-user-source-takes.md) task, done: No magic user alias: a user source takes its name; upgrade renames an old 'user' source
 - [anfs-qw88](../items/anfs-qw88-anfs-config-set-refuses-core-s-settings.md) bug, done: anfs config set refuses core's settings when a user layer's anfs.env replaces core's
-- [anfs-25m4x](../items/anfs-25m4x-anfs-src-layered-sources-yml-tool.md) plan, done: anfs src: layered sources.yml (tool default, orgs' files, machine's) replaces user.yml, system.yml
 - [anfs-29jki](../items/anfs-29jki-anfs-src-emit-source-added-source.md) task, done: anfs src: emit source.added, source.removed and source.changed, beside source.updated
+- [anfs-25m4x](../items/anfs-25m4x-anfs-src-layered-sources-yml-tool.md) plan, done: anfs src: layered sources.yml (tool default, orgs' files, machine's) replaces user.yml, system.yml
 - [anfs-anre3](../items/anfs-anre3-bring-every-org-s-anfs-up-to-date-readme.md) task, done: Bring every org's .anfs up to date (README, AGENTS.md, sources.yml) after anfs-25m4x; push
 - [anfs-t0r8s](../items/anfs-t0r8s-resource-addresses-once-and-for-all-the.md) idea, done: Resource addresses once and for all: the organisation as the namespace, repos as storage
 - [anfs-z4sd7](../items/anfs-z4sd7-clean-up-the-organisations-anfs-repos.md) task, done: Clean up the organisations' .anfs repos: old source lists, core/ and stack/ names, also:
 - [anfs-5pzvj](../items/anfs-5pzvj-one-core-library-for-layered-settings.md) task, done: One core library for layered settings and policies with provenance (layers.sh), adopted
+- [anfs-vssaf](../items/anfs-vssaf-tools-directories-under-anfs-base-anfs.md) plan, done: Tools' directories under anfs: <base>/anfs/tools/<name> in every XDG base
 - [anfs-61j5z](../items/anfs-61j5z-the-paths-register-where-every-activity.md) plan, done: The paths register: where every activity's files go, read by tools, agents and the ui
 - [anfs-vrahl](../items/anfs-vrahl-kinds-a-failed-build-wrote-a-register-of.md) bug, done: kinds: a failed build wrote a register of #watch lines only
-- [anfs-vssaf](../items/anfs-vssaf-tools-directories-under-anfs-base-anfs.md) plan, done: Tools' directories under anfs: <base>/anfs/tools/<name> in every XDG base
 - [anfs-71xty](../items/anfs-71xty-an-organisation-s-sources-yml-with.md) plan, dropped: An organisation's sources.yml with repositories:, read in place (no links in ~/.config/anfs)
 <!-- /dsm:items -->

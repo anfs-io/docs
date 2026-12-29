@@ -31,32 +31,32 @@ upgrade` themselves; `ppm upgrade` now brings it up to date.
 - [anfs-pwpn](../items/anfs-pwpn-anfs-ui-a-software-kind.md) idea, draft: anfs-ui: a Software kind
 - [anfs-xbm2](../items/anfs-xbm2-runner-bats-bare-check-fails-on-main.md) bug, draft: runner.bats' bare `!` check fails on main
 - [anfs-3fhvz](../items/anfs-3fhvz-ppm-package-categories-from-a-declared.md) task, draft: ppm: package categories from a declared list, with did-you-mean (a typo makes a new category today)
-- [anfs-flywa](../items/anfs-flywa-ppm-when-a-package-needs-a-newer-anfs.md) plan, draft: ppm: when a package needs a newer anfs, offer the upgrade and do it (-y: no question)
 - [anfs-v6pqg](../items/anfs-v6pqg-ppm-a-renamed-package-replaces-so-anfs.md) plan, draft: ppm: a renamed package (replaces:), so anfs/tailscale becomes anfs/tsm without losing its cask
-- [anfs-fdl9a](../items/anfs-fdl9a-anfs-linger-systemd-s-linger-as-a.md) task, draft: anfs/linger: systemd's linger as a package, shown in the plan and undone by remove and implode
+- [anfs-flywa](../items/anfs-flywa-ppm-when-a-package-needs-a-newer-anfs.md) plan, draft: ppm: when a package needs a newer anfs, offer the upgrade and do it (-y: no question)
 - [anfs-wvjlo](../items/anfs-wvjlo-ppm-list-a-source-column-the-label-of.md) task, draft: ppm list: a SOURCE column, the label of the source a package comes from
-- [anfs-1jel4](../items/anfs-1jel4-calls-ratchet-debts-optional-calls-to.md) task, draft: Calls ratchet debts: optional calls to tools when installed, undeclared calls, nats's bus library
+- [anfs-fdl9a](../items/anfs-fdl9a-anfs-linger-systemd-s-linger-as-a.md) task, draft: anfs/linger: systemd's linger as a package, shown in the plan and undone by remove and implode
 - [anfs-cmkek](../items/anfs-cmkek-ppm-changed-the-installed-packages-a.md) task, draft: ppm changed: the installed packages a commit range touches, for the install after a merge
-- [anfs-vkbjd](../items/anfs-vkbjd-ppm-validate-no-cycles-in-depends-and-a.md) task, draft: ppm validate: no cycles in depends, and a tool calls only the packages it declares
 - [anfs-y7xwg](../items/anfs-y7xwg-anfs-reads-ppm-s-tracker-and-package-yml.md) plan, draft: anfs reads ppm's tracker and package.yml itself: through ppm list --json and --meta
-- [anfs-pf70](../items/anfs-pf70-ppm-upgrade-wants-json-for-anfsd.md) task, done: ppm upgrade wants --json for anfsd
+- [anfs-vkbjd](../items/anfs-vkbjd-ppm-validate-no-cycles-in-depends-and-a.md) task, draft: ppm validate: no cycles in depends, and a tool calls only the packages it declares
+- [anfs-1jel4](../items/anfs-1jel4-calls-ratchet-debts-optional-calls-to.md) task, draft: Calls ratchet debts: optional calls to tools when installed, undeclared calls, nats's bus library
 - [anfs-imju](../items/anfs-imju-upgrade.md) plan, done: ppm upgrade
+- [anfs-pf70](../items/anfs-pf70-ppm-upgrade-wants-json-for-anfsd.md) task, done: ppm upgrade wants --json for anfsd
 - [anfs-lgd3](../items/anfs-lgd3-software.md) plan, done: ppm software list; ppm upgrade -n as lists
-- [anfs-2tjw](../items/anfs-2tjw-core-ppm-remove-from-file-breaks-on-a-in.md) bug, done: core/ppm: remove_from_file breaks on a / in the line under GNU sed
 - [anfs-2y2l](../items/anfs-2y2l-a-package-whose-user-service-could-not.md) bug, done: A package whose user service could not be loaded is recorded installed, and re-installs skip it
-- [anfs-3p0x](../items/anfs-3p0x-anfs-src-rename-renaming-a-source-leaves.md) bug, done: anfs src rename: renaming a source leaves its packages' links and ppm records behind
-- [anfs-5s1n](../items/anfs-5s1n-evaluate-chezmoi-as-the-dotfile-engine.md) plan, done: Evaluate chezmoi as the dotfile engine ppm wraps
-- [anfs-d7ro](../items/anfs-d7ro-ppm-a-layer-s-link-ownership-from-what.md) bug, done: ppm: a layer's link ownership from what is installed, not only this run's source lists
 - [anfs-eokn](../items/anfs-eokn-ppm-install-exits-0-when-a-package-fails.md) bug, done: ppm install exits 0 when a package fails
-- [anfs-f1sx](../items/anfs-f1sx-ppm-check-pkg-json-a-host-wide-verify-of.md) task, done: ppm check [pkg...] [--json]: a host-wide verify of every link
-- [anfs-ii85](../items/anfs-ii85-ppm-remove-and-implode-leave-empty-dirs.md) bug, done: ppm remove and implode leave empty dirs linking made; core/podman leaves podman.socket enabled
 - [anfs-ugff](../items/anfs-ugff-ppm-upgrade-marks-a-cask-failed-when.md) bug, done: ppm upgrade marks a cask failed when brew upgrade exited 0
+- [anfs-5s1n](../items/anfs-5s1n-evaluate-chezmoi-as-the-dotfile-engine.md) plan, done: Evaluate chezmoi as the dotfile engine ppm wraps
+- [anfs-3p0x](../items/anfs-3p0x-anfs-src-rename-renaming-a-source-leaves.md) bug, done: anfs src rename: renaming a source leaves its packages' links and ppm records behind
+- [anfs-d7ro](../items/anfs-d7ro-ppm-a-layer-s-link-ownership-from-what.md) bug, done: ppm: a layer's link ownership from what is installed, not only this run's source lists
+- [anfs-f1sx](../items/anfs-f1sx-ppm-check-pkg-json-a-host-wide-verify-of.md) task, done: ppm check [pkg...] [--json]: a host-wide verify of every link
+- [anfs-2tjw](../items/anfs-2tjw-core-ppm-remove-from-file-breaks-on-a-in.md) bug, done: core/ppm: remove_from_file breaks on a / in the line under GNU sed
+- [anfs-ii85](../items/anfs-ii85-ppm-remove-and-implode-leave-empty-dirs.md) bug, done: ppm remove and implode leave empty dirs linking made; core/podman leaves podman.socket enabled
 - [anfs-ymo3](../items/anfs-ymo3-ppm-a-higher-layer-takes-over-a-lower.md) bug, done: ppm: a higher layer takes over a lower layer's link; a lower layer never drops a higher one's
-- [anfs-7lsd](../items/anfs-7lsd-stack-ssh-puts-its-include-line-first-in.md) bug, done: stack/ssh appends its Include line to ~/.ssh/config; it must come first
-- [anfs-d0jy](../items/anfs-d0jy-catalog-vocabulary-b-ppm-s-declared.md) plan, done: Catalog vocabulary (b): ppm's declared resources removed (code, tests, docs)
-- [anfs-g4nx](../items/anfs-g4nx-stack-nfs-system-sudo-a-backup-of-etc.md) bug, done: stack/nfs: _system_sudo, a backup of /etc/exports, remove hooks, the file names
-- [anfs-hwm1](../items/anfs-hwm1-fresh-debian-install-fails-on-a-held.md) bug, done: Fresh Debian install fails on a held dpkg lock, said as psm not installed
-- [anfs-k1hm](../items/anfs-k1hm-upgrade-clears-an-old-host-s-leftovers.md) task, done: Upgrade clears an old host's leftovers: gone packages' links and trackers, pre-psm skill dirs
 - [anfs-ycgo](../items/anfs-ycgo-the-ppm-command-link-vanished-on-mbp2.md) bug, done: The ppm command link vanished on mbp2 while ppm stays recorded as installed
+- [anfs-k1hm](../items/anfs-k1hm-upgrade-clears-an-old-host-s-leftovers.md) task, done: Upgrade clears an old host's leftovers: gone packages' links and trackers, pre-psm skill dirs
+- [anfs-hwm1](../items/anfs-hwm1-fresh-debian-install-fails-on-a-held.md) bug, done: Fresh Debian install fails on a held dpkg lock, said as psm not installed
+- [anfs-7lsd](../items/anfs-7lsd-stack-ssh-puts-its-include-line-first-in.md) bug, done: stack/ssh appends its Include line to ~/.ssh/config; it must come first
+- [anfs-g4nx](../items/anfs-g4nx-stack-nfs-system-sudo-a-backup-of-etc.md) bug, done: stack/nfs: _system_sudo, a backup of /etc/exports, remove hooks, the file names
+- [anfs-d0jy](../items/anfs-d0jy-catalog-vocabulary-b-ppm-s-declared.md) plan, done: Catalog vocabulary (b): ppm's declared resources removed (code, tests, docs)
 - [anfs-zcfzt](../items/anfs-zcfzt-ppm-remove-no-n-plan-and-brew-s.md) bug, done: ppm remove: no -n plan, and brew's autoremove takes formulae the run never showed
 <!-- /dsm:items -->

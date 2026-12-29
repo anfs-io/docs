@@ -139,8 +139,8 @@ After the merge, the person: a new shell, then `pi` and `opencode` against Anthr
 - [anfs-ebue](../items/anfs-ebue-contract.md) plan, done: fnox's precedence, written down, and `fnox_wrap` with a per-command prefix
 - [anfs-rut0](../items/anfs-rut0-declared.md) plan, done: declared wraps
 - [anfs-u8k0](../items/anfs-u8k0-values.md) plan, done: one values file per source
+- [anfs-dzje](../items/anfs-dzje-one-gh-token-helper-that-follows-fnox-s.md) bug, done: One gh-token helper that follows fnox's prefix rule (GH__GH_TOKEN)
 - [anfs-avta](../items/anfs-avta-evaluate-openbao-and-alternatives-as.md) plan, done: Evaluate: OpenBao (and alternatives) as anfs's machine-secrets store (incorporate)
 - [anfs-dnae](../items/anfs-dnae-openbao-on-node2-stack-openbao-the-pcm.md) plan, done: OpenBao on node2: stack/openbao, the pcm container (Raft, static seal, self-init), TLS
-- [anfs-dzje](../items/anfs-dzje-one-gh-token-helper-that-follows-fnox-s.md) bug, done: One gh-token helper that follows fnox's prefix rule (GH__GH_TOKEN)
 - [anfs-92t8](../items/anfs-92t8-cim-the-secrets-contract-site-key-from.md) plan, dropped: cim: the secrets contract (site key from the vault, created credentials recreated and stored) (G7)
 <!-- /dsm:items -->

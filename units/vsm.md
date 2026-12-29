@@ -207,8 +207,8 @@ from secrets/03).
 - [anfs-zq6a](../items/anfs-zq6a-vsm-05-s-leftovers-bitwarden.md) idea, draft: vsm/05's leftovers (Bitwarden)
 - [anfs-3ycw0](../items/anfs-3ycw0-vsm-setup-fails-on-the-bitwarden-backend.md) bug, draft: vsm setup fails on the Bitwarden backend after the renames
 - [anfs-oju4](../items/anfs-oju4-op-ssh-hook-bats-4-tests-fail-ssh-zsh.md) bug, done: op/ssh-hook.bats: 4 tests fail, ssh.zsh calls zcomp which zsh -f lacks
-- [anfs-yp0x](../items/anfs-yp0x-core.md) plan, done: vsm's core, user scope, against a stub plugin
 - [anfs-51nf](../items/anfs-51nf-1password.md) plan, done: the 1Password plugin, in stack/op
+- [anfs-yp0x](../items/anfs-yp0x-core.md) plan, done: vsm's core, user scope, against a stub plugin
 - [anfs-d2h7](../items/anfs-d2h7-item.md) plan, done: vsm item, and 01/02's open questions
 - [anfs-i8o2](../items/anfs-i8o2-bitwarden.md) plan, done: Bitwarden, a second backend
 - [anfs-1whd](../items/anfs-1whd-vsm-s-no-plugin-for-type-doesn-t-name.md) bug, done: vsm's 'no plugin for type' doesn't name the package to install

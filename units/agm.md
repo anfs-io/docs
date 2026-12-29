@@ -18,8 +18,8 @@ the units they were filed under before agm had its own (anfs-ov2uo).
 - [anfs-0ozz0](../items/anfs-0ozz0-agm-job-add-refuses-the-anfs-docs-store.md) bug, ready: agm job add refuses the anfs docs store by its wsm repo id (anfs/docs) and by its path
 - [anfs-c55mm](../items/anfs-c55mm-tmuxinator-back-anfs-tmuxinator-one-tmux.md) plan, ready: tmuxinator back (anfs/tmuxinator); one tmux session of coordinators across the spaces
 - [anfs-lqyu](../items/anfs-lqyu-what-the-first-managed-unit-showed.md) idea, draft: What the first managed unit showed
-- [anfs-mwz3](../items/anfs-mwz3-evaluate-orca-orca-dev-vs-anfs-gaps-lift.md) plan, draft: Evaluate: Orca (orca.dev) vs anfs (gaps, lift, incorporate)
 - [anfs-s148](../items/anfs-s148-ideas-lifted-from-the-chorus-projects.md) plan, draft: Ideas lifted from the Chorus projects survey (identity, sessions, wakes, messages, verdicts, waits)
+- [anfs-mwz3](../items/anfs-mwz3-evaluate-orca-orca-dev-vs-anfs-gaps-lift.md) plan, draft: Evaluate: Orca (orca.dev) vs anfs (gaps, lift, incorporate)
 - [anfs-sezza](../items/anfs-sezza-start-on-a-ready-item-the-ui-s-button.md) plan, draft: Start on a ready item: the ui's button wakes the coordinating session, as an approval typed in chat
 - [anfs-f0rz0](../items/anfs-f0rz0-a-job-s-environment-by-contribution.md) plan, draft: A job's environment by contribution: packages and spaces declare job variables; pcm's job instances
 - [anfs-zkc7z](../items/anfs-zkc7z-a-stopped-agent-is-an-event-who-why-and.md) plan, draft: A stopped agent is an event: who, why, and what it was doing; a stall seen before the stop
@@ -27,9 +27,9 @@ the units they were filed under before agm had its own (anfs-ov2uo).
 - [anfs-udrnk](../items/anfs-udrnk-a-job-s-own-anfsd-and-bus-in-its-sandbox.md) task, draft: A job's own anfsd and bus in its sandbox, so a trial ui or an RPC test never meets the live one
 - [anfs-m62lr](../items/anfs-m62lr-review-claude-code-s-capabilities.md) idea, draft: Review Claude Code's capabilities against anfs, and compare OpenCode, Antigravity and bosun
 - [anfs-1v8a2](../items/anfs-1v8a2-job-sandboxes-one-mise-toml-at-the-jobs.md) plan, done: Job sandboxes: one mise.toml at the jobs' root isolates a job that opted in
-- [anfs-6koq4](../items/anfs-6koq4-jobs-named-for-their-item-an-agent-s.md) plan, done: Jobs named for their item; an agent's presence ends with its session
 - [anfs-xdfw1](../items/anfs-xdfw1-a-job-s-sandbox-changes-the-host-s.md) bug, done: A job's sandbox changes the host's services: anfs ui up rewrites the live ui
+- [anfs-6koq4](../items/anfs-6koq4-jobs-named-for-their-item-an-agent-s.md) plan, done: Jobs named for their item; an agent's presence ends with its session
 - [anfs-h054w](../items/anfs-h054w-agm-guard-a-failed-or-empty-discovery-is.md) bug, done: agm guard: a failed or empty discovery is cached as no spaces and guards nothing
-- [anfs-bh2q9](../items/anfs-bh2q9-developer-pages-a-job-s-sandbox-and-anfs.md) task, done: Developer pages: a job's sandbox, and anfs on one machine, each with a diagram
 - [anfs-dvzsb](../items/anfs-dvzsb-a-job-s-sandbox-still-writes-home-and.md) bug, done: A job's sandbox still writes HOME and launchd: agm apply, psm, anfs-updater are unguarded
+- [anfs-bh2q9](../items/anfs-bh2q9-developer-pages-a-job-s-sandbox-and-anfs.md) task, done: Developer pages: a job's sandbox, and anfs on one machine, each with a diagram
 <!-- /dsm:items -->

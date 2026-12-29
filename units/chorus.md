@@ -288,38 +288,38 @@ Later, not planned (decision 17): orchestrators, other sources.
 - [anfs-ko1r](../items/anfs-ko1r-guard.md) plan, done: the guard: chorus knows its projects, and an agent is told before it changes one
 - [anfs-bl0i](../items/anfs-bl0i-harnesses.md) plan, done: OpenCode and Pi: the same guard and brief in two more harnesses
 - [anfs-ng2d](../items/anfs-ng2d-core-agents-md-s-development-section.md) task, done: core AGENTS.md's Development section still describes chorus format 1 (plan.md, log.md)
-- [anfs-aami](../items/anfs-aami-chorus-drop-project-import-and-the-0-10.md) plan, done: chorus: drop project import and the 0.10 projects/ warning
 - [anfs-daqw](../items/anfs-daqw-a-chorus-project-is-defined-in-its-docs.md) plan, done: A chorus project is defined in its docs repo, not a hand-written file per machine
 - [anfs-krnm](../items/anfs-krnm-format-2-for-a-second-project-what-cnfs.md) idea, done: Format 2 for a second project: what cnfs's feature lists need
-- [anfs-dlj3o](../items/anfs-dlj3o-check-bats-the-cache-found-again-fails.md) bug, done: check.bats: 'the cache: found again' fails on main (no #w user.list line)
-- [anfs-km1rx](../items/anfs-km1rx-chorus-docs-still-name-chorusui-paths.md) task, done: chorus docs still name ChorusUi::Paths and ROUTE_* (gone, anfs-n5llj); ui needs core/ui 0.16
+- [anfs-aami](../items/anfs-aami-chorus-drop-project-import-and-the-0-10.md) plan, done: chorus: drop project import and the 0.10 projects/ warning
 - [anfs-v19zc](../items/anfs-v19zc-chorus-documents-one-typed-class-beside.md) plan, done: Chorus documents: one typed class beside work (ADRs, standards, reviews, research), a format 2.1
+- [anfs-dlj3o](../items/anfs-dlj3o-check-bats-the-cache-found-again-fails.md) bug, done: check.bats: 'the cache: found again' fails on main (no #w user.list line)
 - [anfs-xvz2x](../items/anfs-xvz2x-chorus-ui-links-a-ui-base-url-setting.md) task, done: chorus: ui links (a ui base URL setting, show --url, json url) and the report-as-item skill rule
-- [anfs-3smkn](../items/anfs-3smkn-chorus-index-a-source-no-store-owns.md) bug, done: chorus index: a source no store owns fails (index.sh:77 ${#FMT_SRC##*/}: bad substitution)
-- [anfs-49apq](../items/anfs-49apq-org-step-1-docs-store-ids-repository.md) plan, done: Org step 1: docs-store ids, repository roles in space.yml, chorus reads spaces (no projects)
-- [anfs-4gg9e](../items/anfs-4gg9e-chorus-repo-resolves-the-source-through.md) bug, done: chorus --repo resolves the source through wsm repo list: 0.6 s of every ui read
-- [anfs-4ysxi](../items/anfs-4ysxi-a-register-role-naming-a-repository-that.md) idea, done: dsm: a register that is only a register (notices, no items) is a store
-- [anfs-7xlta](../items/anfs-7xlta-check-bats-the-cache-test-fails-on-main.md) bug, done: check.bats: the cache test fails on main (no #w line for ~/.config/anfs/user.list in projects.tsv)
+- [anfs-km1rx](../items/anfs-km1rx-chorus-docs-still-name-chorusui-paths.md) task, done: chorus docs still name ChorusUi::Paths and ROUTE_* (gone, anfs-n5llj); ui needs core/ui 0.16
 - [anfs-adru2](../items/anfs-adru2-deferred-a-sqlite-index-for-the-ui-s.md) plan, done: A SQLite index of a source (items, Q&A, events, commits, docs); git stays the single truth
-- [anfs-h6hz7](../items/anfs-h6hz7-benchmark-chorus-search-the-sqlite-fts5.md) idea, done: Benchmark chorus search: the SQLite FTS5 index against ripgrep, for speed and query flexibility
-- [anfs-hgiui](../items/anfs-hgiui-split-chorus-the-records-into-core-items.md) plan, done: Split chorus: records become dsm in core; notify and dispatch are core; chorus keeps the workflow
+- [anfs-nvjor](../items/anfs-nvjor-q-a-beside-the-document-a-sidecar-per.md) plan, done: Q&A beside the document: a sidecar per item, chorus ask/answer/wait, the ui's answer panel and inbox
+- [anfs-yntw1](../items/anfs-yntw1-search-and-orientation-chorus-search.md) plan, done: Search and orientation: chorus search over the index, the ui's search, an orient skill
+- [anfs-krd7m](../items/anfs-krd7m-the-answer-panel-s-select-shows-blank.md) bug, done: The answer panel's select shows blank options: a block's it shadowed the choice
+- [anfs-4gg9e](../items/anfs-4gg9e-chorus-repo-resolves-the-source-through.md) bug, done: chorus --repo resolves the source through wsm repo list: 0.6 s of every ui read
+- [anfs-7xlta](../items/anfs-7xlta-check-bats-the-cache-test-fails-on-main.md) bug, done: check.bats: the cache test fails on main (no #w line for ~/.config/anfs/user.list in projects.tsv)
+- [anfs-49apq](../items/anfs-49apq-org-step-1-docs-store-ids-repository.md) plan, done: Org step 1: docs-store ids, repository roles in space.yml, chorus reads spaces (no projects)
 - [anfs-hw0r8](../items/anfs-hw0r8-org-step-2-the-hierarchy-stores-up-the.md) plan, done: Org step 2: the hierarchy: stores up the tree, inherited reads, search and orientation
 - [anfs-ivt4w](../items/anfs-ivt4w-org-step-3-references-across-stores.md) plan, done: Org step 3: references across stores: {store, id}, prefix resolution, backlinks
-- [anfs-k5trr](../items/anfs-k5trr-chorus-search-snippets-for-the-top-rows.md) plan, done: chorus search: snippets for the top rows, ids and title: indexed, a --grep mode (rg)
 - [anfs-kkeka](../items/anfs-kkeka-org-step-5-an-lgat-shaped-fixture-that.md) task, done: Org step 5: an LGAT-shaped fixture that proves steps 1-4 end to end
-- [anfs-krd7m](../items/anfs-krd7m-the-answer-panel-s-select-shows-blank.md) bug, done: The answer panel's select shows blank options: a block's it shadowed the choice
-- [anfs-nvjor](../items/anfs-nvjor-q-a-beside-the-document-a-sidecar-per.md) plan, done: Q&A beside the document: a sidecar per item, chorus ask/answer/wait, the ui's answer panel and inbox
-- [anfs-r06oj](../items/anfs-r06oj-chorus-search-events-ignore-or-and-not-a.md) bug, done: chorus search: events ignore OR and NOT (a NOT b returns the events with both)
-- [anfs-rbv2c](../items/anfs-rbv2c-the-derived-ready-queue-blocked-from.md) plan, done: The derived ready queue: blocked from after:, chorus next, graph view, cycle lint, cross-store after
-- [anfs-rre5u](../items/anfs-rre5u-chorus-say-store-not-project-in-check.md) idea, done: chorus: say store, not project, in check and skip (--project to --store, 'a repo project X governs')
-- [anfs-tbopc](../items/anfs-tbopc-chorus-search-the-one-phrase-hint-is.md) bug, done: chorus search: the one-phrase hint is quadratic in the output (25 s at 768 rows, 2.5 s at 200)
-- [anfs-yntw1](../items/anfs-yntw1-search-and-orientation-chorus-search.md) plan, done: Search and orientation: chorus search over the index, the ui's search, an orient skill
 - [anfs-zil8n](../items/anfs-zil8n-org-step-4-the-register-notices-with.md) plan, done: Org step 4: the register: notices with RACI, in force, responses through Q&A
+- [anfs-hgiui](../items/anfs-hgiui-split-chorus-the-records-into-core-items.md) plan, done: Split chorus: records become dsm in core; notify and dispatch are core; chorus keeps the workflow
+- [anfs-rre5u](../items/anfs-rre5u-chorus-say-store-not-project-in-check.md) idea, done: chorus: say store, not project, in check and skip (--project to --store, 'a repo project X governs')
+- [anfs-4ysxi](../items/anfs-4ysxi-a-register-role-naming-a-repository-that.md) idea, done: dsm: a register that is only a register (notices, no items) is a store
+- [anfs-h6hz7](../items/anfs-h6hz7-benchmark-chorus-search-the-sqlite-fts5.md) idea, done: Benchmark chorus search: the SQLite FTS5 index against ripgrep, for speed and query flexibility
+- [anfs-rbv2c](../items/anfs-rbv2c-the-derived-ready-queue-blocked-from.md) plan, done: The derived ready queue: blocked from after:, chorus next, graph view, cycle lint, cross-store after
+- [anfs-3smkn](../items/anfs-3smkn-chorus-index-a-source-no-store-owns.md) bug, done: chorus index: a source no store owns fails (index.sh:77 ${#FMT_SRC##*/}: bad substitution)
+- [anfs-k5trr](../items/anfs-k5trr-chorus-search-snippets-for-the-top-rows.md) plan, done: chorus search: snippets for the top rows, ids and title: indexed, a --grep mode (rg)
+- [anfs-r06oj](../items/anfs-r06oj-chorus-search-events-ignore-or-and-not-a.md) bug, done: chorus search: events ignore OR and NOT (a NOT b returns the events with both)
+- [anfs-tbopc](../items/anfs-tbopc-chorus-search-the-one-phrase-hint-is.md) bug, done: chorus search: the one-phrase hint is quadratic in the output (25 s at 768 rows, 2.5 s at 200)
 - [anfs-lpqdz](../items/anfs-lpqdz-dsm-a-profile-script-for-its-reads-then.md) plan, done: dsm: a profile script for its reads, then dsm list's JSON made by SQLite (json_object), not bash
 - [anfs-1cmao](../items/anfs-1cmao-revisit-the-workflow-once-agm-lands-the.md) idea, done: Revisit the workflow once agm lands: the guard, skip, reports, the skill
 - [anfs-j0ud](../items/anfs-j0ud-chorus-report-what-is-left.md) task, dropped: chorus report: what is left
-- [anfs-wcj6](../items/anfs-wcj6-chorus-md-the-structure-of-a-chorus.md) task, dropped: CHORUS.md: the structure of a chorus (chorus id, identity, several choruses on a tailnet)
 - [anfs-yrz1](../items/anfs-yrz1-naming-chorus-is-every-agent-on-every.md) task, dropped: Naming: chorus is every agent on every machine; a section is a machine, a voice an agent
+- [anfs-wcj6](../items/anfs-wcj6-chorus-md-the-structure-of-a-chorus.md) task, dropped: CHORUS.md: the structure of a chorus (chorus id, identity, several choruses on a tailnet)
 - [anfs-dmmqr](../items/anfs-dmmqr-digests-chorus-digest-writes-a-periodic.md) plan, dropped: Digests: chorus digest writes a periodic roll-up per unit and space, an agent's starting point
 - [anfs-2h75h](../items/anfs-2h75h-chorus-reports-defined-by-each-space.md) plan, dropped: chorus reports defined by each space: audience, schedule, prompt, and reach into its subspaces
 - [anfs-gc63c](../items/anfs-gc63c-check-bats-timing-a-governed-check-is-50.md) bug, dropped: check.bats timing: a governed check is ~50 ms on a loaded Mac, the 50 ms limit fails on main too

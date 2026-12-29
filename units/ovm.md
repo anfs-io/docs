@@ -262,7 +262,7 @@ source at its release tag; nothing was tried in a running Obsidian).
 - [anfs-fblv4](../items/anfs-fblv4-ovm-moves-to-rjayroach-s-source-a-person.md) plan, draft: ovm moves to rjayroach's source; a person's links into a space become wsm's, outside space.yml
 - [anfs-b619](../items/anfs-b619-pvm-to-ovm.md) plan, done: pvm leaves core as `ovm`, in `stack/obsidian`; vaults stop being a resource
 - [anfs-0o0q](../items/anfs-0o0q-vaults-home.md) plan, done: `~/vaults` is where vaults are; no registry, no scan
-- [anfs-v5b1](../items/anfs-v5b1-tasks.md) plan, done: `ovm tasks`: the open tasks of a vault, the source `pjm` pulls from
-- [anfs-r0hj](../items/anfs-r0hj-vault-spaces.md) plan, done: `vault.yml`, vault spaces, `links.yml`: `ovm space` replaces `ovm link`
 - [anfs-2ekh](../items/anfs-2ekh-workflow-init.md) plan, done: `ovm init` makes a vault workflow ready: pinned plugins, their settings, our templates
+- [anfs-r0hj](../items/anfs-r0hj-vault-spaces.md) plan, done: `vault.yml`, vault spaces, `links.yml`: `ovm space` replaces `ovm link`
+- [anfs-v5b1](../items/anfs-v5b1-tasks.md) plan, done: `ovm tasks`: the open tasks of a vault, the source `pjm` pulls from
 <!-- /dsm:items -->

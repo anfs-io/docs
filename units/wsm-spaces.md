@@ -242,8 +242,8 @@ None left: the draft's four were answered on 2026-10-21 (decisions 13–17).
 - [anfs-g85i](../items/anfs-g85i-review.md) plan, ready: Review of space management (2026-12-14)
 - [anfs-u4xd4](../items/anfs-u4xd4-wsm-move-a-repository-between-spaces-its.md) task, ready: wsm: move a repository between spaces, its clone and local work with it (no wsm repo move)
 - [anfs-7lsa5](../items/anfs-7lsa5-wsm-on-entering-a-space-completes-it-on.md) plan, ready: wsm on entering a space completes it: on_enter auto, ask or off, a setting that cascades
-- [anfs-un9dt](../items/anfs-un9dt-a-space-provisions-what-its-blocks.md) plan, ready: A space provisions what its blocks declare: owners apply and remove, record who asked, prune orphans
 - [anfs-xakrh](../items/anfs-xakrh-a-space-s-observe-section-errors.md) plan, ready: A space's observe: section: errors, telemetry and alerts for its services, wired by their owners
+- [anfs-un9dt](../items/anfs-un9dt-a-space-provisions-what-its-blocks.md) plan, ready: A space provisions what its blocks declare: owners apply and remove, record who asked, prune orphans
 - [anfs-18cb](../items/anfs-18cb-forms-for-the-person-s-config-files.md) plan, draft: Forms for the person's config files: space.yml first, from a schema that validates and asks
 - [anfs-pvkbg](../items/anfs-pvkbg-extension-keys-x-tool-which-anfs-files.md) idea, draft: space.yml's top-level keys are resources, each read by one tool (not x-<tool>, not tool names)
 - [anfs-yn1ip](../items/anfs-yn1ip-anfs-src-new-source-templates-and-a.md) plan, draft: anfs src new: source templates and a wizard that sets up a whole organisation (spaces, repos)
@@ -252,8 +252,8 @@ None left: the draft's four were answered on 2026-10-21 (decisions 13–17).
 - [anfs-veglg](../items/anfs-veglg-the-anfs-space-organised-into.md) plan, draft: The anfs space organised into departments: technical and marketing, each with its own skills
 - [anfs-0ty9d](../items/anfs-0ty9d-review-where-skills-belong-in-an.md) idea, draft: Review where skills belong in an organisation's spaces: the root space or a subspace
 - [anfs-1ai3z](../items/anfs-1ai3z-wsm-a-space-move-leaves-the-old-space-s.md) bug, draft: wsm: a space move leaves the old space's source links behind
-- [anfs-lkuz](../items/anfs-lkuz-spaces.md) plan, done: Spaces by `space.yml`, path ids, no tracker, one root
 - [anfs-g662](../items/anfs-g662-repo-lib.md) plan, done: `lib/anfs/repo.sh`: one clone at one path, for `anfs src` and `wsm repo`
+- [anfs-lkuz](../items/anfs-lkuz-spaces.md) plan, done: Spaces by `space.yml`, path ids, no tracker, one root
 - [anfs-w4gw](../items/anfs-w4gw-skills-and-links.md) plan, done: `lib/anfs/skill.sh`, `wsm skill`, and `skills:` and `links:` in `space.yml`
 - [anfs-8cgg](../items/anfs-8cgg-repo-push.md) plan, done: `push`: `anfs src push` and `wsm repo push` on `lib/anfs/repo.sh`
 - [anfs-wpnn](../items/anfs-wpnn-push-spec.md) plan, done: Log: wsm-spaces/05-push-spec (r-20261023-1, core 589bacf, wsm 0.11.0)
@@ -262,7 +262,7 @@ None left: the draft's four were answered on 2026-10-21 (decisions 13–17).
 - [anfs-mtsyn](../items/anfs-mtsyn-space-repositories-as-sources-source-on.md) plan, done: Space repositories as sources: source: on a repository entry; links: and stores.also removed
 - [anfs-3corl](../items/anfs-3corl-wsm-ls-a-declared-space-never-installed.md) task, done: wsm ls: a declared space never installed here shows '- - no id'; say 'not installed'
 - [anfs-49rxo](../items/anfs-49rxo-skills-cascade-a-skill-installed-in-a.md) task, done: Skills cascade: a skill installed in a space reaches its subspaces, as a setting
-- [anfs-98gdy](../items/anfs-98gdy-space-yml-by-tool-the-space-s-own-keys.md) plan, done: space.yml by tool: the space's own keys at the top, then one block per package that reads it
 - [anfs-dnde2](../items/anfs-dnde2-wsm-home-move-the-claude-adapter-skips-a.md) bug, done: wsm home move: the claude adapter skips a project folder that is a link, leaving it dangling
+- [anfs-98gdy](../items/anfs-98gdy-space-yml-by-tool-the-space-s-own-keys.md) plan, done: space.yml by tool: the space's own keys at the top, then one block per package that reads it
 - [anfs-vib02](../items/anfs-vib02-donwunder33-its-space-and-docs-store-wsm.md) task, dropped: donwunder33: its space and docs store (wsm new, a docs repo, dsm), after organization new
 <!-- /dsm:items -->

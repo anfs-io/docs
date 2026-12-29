@@ -120,17 +120,17 @@ Order now: records (resources/05) lands; `03-help-and-color` (ppm first); `06-ux
 - [anfs-o4z0](../items/anfs-o4z0-pcm-8-13-fail-on-main.md) task, done: pcm `edges.bats` 8-13 fail on main
 - [anfs-xx2m](../items/anfs-xx2m-core-main-fails-at-73fe8e0-packages-anfs.md) bug, done: core main fails at 73fe8e0: packages/anfs/tests/shell-lib.bats (14 tests)
 - [anfs-5if9](../items/anfs-5if9-anfs-install-says-stack-yml-is-not-a-map.md) bug, done: anfs install says 'stack.yml is not a map' when yq is not on PATH
+- [anfs-zpbb](../items/anfs-zpbb-anfs-src-update-a-git-failure-doesn-t.md) bug, done: anfs src update: a git failure doesn't name its source
 - [anfs-9690](../items/anfs-9690-registry-bats-test-69-completion-gives.md) bug, done: registry.bats test 69 (completion gives up after 2 s) flakes under load
 - [anfs-avjd](../items/anfs-avjd-psm-install-without-y-says-only-failed.md) bug, done: psm install without -y says only failed when it cannot prompt (r-20261025-1)
-- [anfs-zpbb](../items/anfs-zpbb-anfs-src-update-a-git-failure-doesn-t.md) bug, done: anfs src update: a git failure doesn't name its source
 - [anfs-2uq4](../items/anfs-2uq4-core-main-green-for-post-merge-stale.md) task, done: Core main green for post-merge: stale tests and what fails only under anfsd's run
 - [anfs-x5mg](../items/anfs-x5mg-anfs-work-new-takes-the-shared-anfs-lock.md) bug, done: anfs work new takes the shared anfs_lock, not its own
 - [anfs-atrus](../items/anfs-atrus-anfs-mask-one-way-for-every-tool-to-keep.md) plan, done: anfs_mask: one way for every tool to keep a secret out of what it prints
 - [anfs-0bw53](../items/anfs-0bw53-completion-of-catalog-resources-one.md) plan, done: Completion of catalog resources: one kernel walk (anfs_complete_kind) for every tool
-- [anfs-r161v](../items/anfs-r161v-anfs-service-down-all-save-and-up-saved.md) task, done: anfs service down --all --save and up --saved: services and agents' sessions round an upgrade
 - [anfs-zv09d](../items/anfs-zv09d-the-updater-service-anfs-updater-made-a.md) task, done: The updater service: ~/anfs-updater made a service, run by anfs upgrade and its timer
+- [anfs-r161v](../items/anfs-r161v-anfs-service-down-all-save-and-up-saved.md) task, done: anfs service down --all --save and up --saved: services and agents' sessions round an upgrade
 - [anfs-363i6](../items/anfs-363i6-anfs-validate-warns-on-the-run-s-own.md) bug, done: anfs validate warns on the run's own variables (ANFS_SCOPE_RUN, ANFS_ACTOR) as unknown settings
-- [anfs-3zpg1](../items/anfs-3zpg1-the-updater-in-every-install-the-system.md) plan, done: The updater in every install: the system stack, linger, a place migrate never moves, arm64 Linux
 - [anfs-glxb9](../items/anfs-glxb9-one-cd-for-every-place-anfs-names.md) plan, done: One cd for every place anfs names: wrappers generated from the declarations, the gaps filled
+- [anfs-3zpg1](../items/anfs-3zpg1-the-updater-in-every-install-the-system.md) plan, done: The updater in every install: the system stack, linger, a place migrate never moves, arm64 Linux
 - [anfs-05orl](../items/anfs-05orl-the-updater-as-a-homebrew-formula.md) plan, dropped: The updater as a Homebrew formula: release notifications offered, drain then install
 <!-- /dsm:items -->

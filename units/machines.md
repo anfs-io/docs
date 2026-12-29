@@ -99,39 +99,39 @@ project networks); cloud-init; agents driving machines; `space.yml` `containers:
 - [anfs-iu9f](../items/anfs-iu9f-space-yml-s-map-form-still-used-so-kept.md) idea, draft: space.yml's `skills:` map form: still used, so kept by machines/08
 - [anfs-p53b](../items/anfs-p53b-pmm-after-machines-09.md) task, draft: pmm, after machines/09
 - [anfs-v6r5](../items/anfs-v6r5-machines-09-s-macos-half-user-data-on.md) idea, draft: machines/09's macOS half: user_data on tart machines
+- [anfs-xvox](../items/anfs-xvox-dev-vms-that-know-the-project.md) idea, draft: Dev VMs that know the project: credentials carried in, tooling detected
 - [anfs-f73n](../items/anfs-f73n-pmm-a-guest-paused-on-io-error-host-disk.md) bug, draft: pmm: a guest paused on io-error (host disk full) hangs provision and ssh silently
 - [anfs-pib0](../items/anfs-pib0-an-image-per-stack-the-anfs-step-s-build.md) idea, draft: an image per stack: the anfs step's build key follows its packages, not every source's commit
-- [anfs-xvox](../items/anfs-xvox-dev-vms-that-know-the-project.md) idea, draft: Dev VMs that know the project: credentials carried in, tooling detected
 - [anfs-tm7e](../items/anfs-tm7e-a-pmm-machines-skill-define-and-run-vms.md) idea, draft: A pmm-machines skill: define and run VMs (pmm.yml), beside pmm-images
 - [anfs-xau0](../items/anfs-xau0-catalog-vocabulary-d-the-roles-kind-pmm.md) plan, draft: Catalog vocabulary (d): the roles/ kind, pmm's .yml Ansible provisioner, cim's roles moved
 - [anfs-6zwvq](../items/anfs-6zwvq-pmm-network-install-refuses-a-project-s.md) bug, draft: pmm network install refuses a project's own network: a dns change needs a machine started
 - [anfs-1n1n1](../items/anfs-1n1n1-pmm-s-hypervisor-seam-a-driver-per.md) task, draft: pmm's hypervisor seam: a driver per engine (QEMU, tart) inside pmm, at its next engine change
 - [anfs-kwfi](../items/anfs-kwfi-machine-files.md) plan, done: machine files
 - [anfs-ydvw](../items/anfs-ydvw-review.md) plan, done: review pmm
-- [anfs-sx8k](../items/anfs-sx8k-cli-parity.md) plan, done: pcm and pmm: the commands they share
 - [anfs-dk9y](../items/anfs-dk9y-cli-open.md) plan, done: The open commands
+- [anfs-sx8k](../items/anfs-sx8k-cli-parity.md) plan, done: pcm and pmm: the commands they share
 - [anfs-zbtf](../items/anfs-zbtf-push.md) plan, done: Push: exploration
-- [anfs-7dsj](../items/anfs-7dsj-macos-machines-don-t-grow-apfs-after.md) bug, done: macOS machines don't grow APFS after disk: grows the tart disk
+- [anfs-1il8](../items/anfs-1il8-lookup.md) plan, done: One lookup library
+- [anfs-arsm](../items/anfs-arsm-commands.md) plan, done: The commands, and space.yml's stanzas
+- [anfs-ghi1](../items/anfs-ghi1-machine-file.md) plan, done: The machine file in Compose's terms; pcm's project files
+- [anfs-hps9](../items/anfs-hps9-retire-ppm-vm.md) plan, done: Retire ppm vm and ppm container
 - [anfs-fys2](../items/anfs-fys2-is-is-is.md) task, done: `profile:` is `size:`, `pmm run --profile` is `--size`, `machines/profiles.yml` is…
 - [anfs-w4lb](../items/anfs-w4lb-wsm-5-fails-on-main.md) bug, done: wsm `skills.bats` 5 fails on main
 - [anfs-yk9k](../items/anfs-yk9k-partly-done.md) idea, done: Partly done
-- [anfs-1il8](../items/anfs-1il8-lookup.md) plan, done: One lookup library
-- [anfs-ghi1](../items/anfs-ghi1-machine-file.md) plan, done: The machine file in Compose's terms; pcm's project files
-- [anfs-arsm](../items/anfs-arsm-commands.md) plan, done: The commands, and space.yml's stanzas
-- [anfs-hps9](../items/anfs-hps9-retire-ppm-vm.md) plan, done: Retire ppm vm and ppm container
 - [anfs-6p3i](../items/anfs-6p3i-pmm-anfs-provisioner-sources-host-writes.md) bug, done: pmm anfs provisioner (sources: host) writes user.list as a file; a source's anfs layer shipping…
-- [anfs-6733](../items/anfs-6733-pmm-image-push-pull-share-a-build.md) plan, done: pmm image push/pull: share a build between hosts over the tailnet
+- [anfs-7dsj](../items/anfs-7dsj-macos-machines-don-t-grow-apfs-after.md) bug, done: macOS machines don't grow APFS after disk: grows the tart disk
+- [anfs-is1v](../items/anfs-is1v-pmm-hides-tart-list-s-failure-snapshots.md) bug, done: pmm hides tart list's failure: snapshots vanish while a tart machine runs
+- [anfs-njkz](../items/anfs-njkz-pmm-push-from-macos-copies-appledouble.md) bug, done: pmm push from macOS copies AppleDouble ._ files into the guest
+- [anfs-zf0q](../items/anfs-zf0q-pmm-snapshot-list-doesn-t-see-a-project.md) bug, done: pmm snapshot list doesn't see a project tart machine's snapshots
 - [anfs-bc22](../items/anfs-bc22-a-from-image-ignores-build-disk.md) bug, done: a from: image ignores build.disk
 - [anfs-i7hy](../items/anfs-i7hy-pmm-volumes-guest-user-can-t-write-a-9p.md) bug, done: pmm volumes: guest user can't write a 9p share (uid mismatch)
-- [anfs-is1v](../items/anfs-is1v-pmm-hides-tart-list-s-failure-snapshots.md) bug, done: pmm hides tart list's failure: snapshots vanish while a tart machine runs
-- [anfs-j9p7](../items/anfs-j9p7-a-vm-per-organization-stack-ships-images.md) plan, done: A VM per organization: stack ships images, an organization's source ships machines
 - [anfs-l80q](../items/anfs-l80q-stack-solana-on-arm64-linux-cargo-build.md) task, done: stack/solana on arm64 Linux: cargo-build-sbf, anchor via avm on a source-built Agave, txtx
-- [anfs-njkz](../items/anfs-njkz-pmm-push-from-macos-copies-appledouble.md) bug, done: pmm push from macOS copies AppleDouble ._ files into the guest
-- [anfs-rqum](../items/anfs-rqum-anfs-dev-anfs-hooks-read-the-sources-via.md) task, done: anfs-dev anfs-hooks: read the sources via anfs src list --json, not the .list files
 - [anfs-rztt](../items/anfs-rztt-pmm-shell-with-quoted-words-hint-at-pmm.md) idea, done: pmm shell -- with quoted words: hint at pmm exec
-- [anfs-t01n](../items/anfs-t01n-stack-git-onboard-publish-set-the-user.md) task, done: stack/git onboard publish: set the user entry's url in user.yml, not awk on user.list
+- [anfs-j9p7](../items/anfs-j9p7-a-vm-per-organization-stack-ships-images.md) plan, done: A VM per organization: stack ships images, an organization's source ships machines
 - [anfs-xe2c](../items/anfs-xe2c-sources-as-yaml-every-source-cloned-only.md) plan, done: Sources as YAML: every source cloned, only the active ones installed
-- [anfs-zf0q](../items/anfs-zf0q-pmm-snapshot-list-doesn-t-see-a-project.md) bug, done: pmm snapshot list doesn't see a project tart machine's snapshots
+- [anfs-rqum](../items/anfs-rqum-anfs-dev-anfs-hooks-read-the-sources-via.md) task, done: anfs-dev anfs-hooks: read the sources via anfs src list --json, not the .list files
+- [anfs-t01n](../items/anfs-t01n-stack-git-onboard-publish-set-the-user.md) task, done: stack/git onboard publish: set the user entry's url in user.yml, not awk on user.list
+- [anfs-6733](../items/anfs-6733-pmm-image-push-pull-share-a-build.md) plan, done: pmm image push/pull: share a build between hosts over the tailnet
 - [anfs-0hby](../items/anfs-0hby-pmm-extra-disks-per-machine-for-ceph-and.md) task, done: pmm: extra disks per machine (for Ceph and ZFS in the Proxmox lab)
 - [anfs-6do3](../items/anfs-6do3-pmm-an-iso-image-whose-installer-reads.md) task, done: pmm: an ISO image whose installer reads an answer file (Proxmox's auto-install)
 - [anfs-mh3b](../items/anfs-mh3b-pmm-nested-virtualization-as-a-machine.md) task, done: pmm: nested virtualization as a machine setting (QEMU -cpu host, kvm nested)
