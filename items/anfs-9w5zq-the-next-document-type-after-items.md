@@ -54,7 +54,9 @@ Read only: no code changed.
 
 ## Needs the person
 
-**Needs the person:** the review's Q1 to Q12 (its last part), the frontier first:
+**Decided:** (the person, 2026-12-30) Q1: reports next, the space's report first: Quire's second document type, a JSON Schema for reports beside the item's. Q2 deferred (kiv): hrm, people and seats are kept out of the discussion for now, and with them what rests on them (a person's report, recipients, mail: Q3, Q5-Q9 wait).
+
+**Needs the person:** Q4, Q10, Q11, Q12 (Q3, Q5-Q9 wait with Q2). The questions as asked:
 
 1. Reports next: the space's report first, a person's once hrm's people and seats are filled.
    Rec: yes.
