@@ -420,5 +420,6 @@ Q14 yes, the split: the shared keys (type, title, description, created_at, gener
 
 ### 2026-12-29
 
+- The mapping, the commands' names and the Plan brought to the Decided line before Merge A: OKF's type, generated, verified, x- and superseded_by kept; created_at and closed_at from git; name for alias, no former names; repo_names; issue and assignee dropped; after_ids; refs as {store_id, record_id}; the one name map a file (names3.tsv); a root index.md and the reserved names in Merge A.
 - state: draft → ready (claude)
 - OKF v0.3 checked against FORMAT 3 (research attachment): a FORMAT 3 store stays a conformant OKF bundle; keeping type, generated/verified as OKF's maps, the x- prefix and superseded_by keeps OKF's meaning; 10 recommendations there.
