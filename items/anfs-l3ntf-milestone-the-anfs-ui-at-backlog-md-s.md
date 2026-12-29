@@ -209,6 +209,10 @@ turnip done; dill's phase 1 logged done.
 
 ## Log
 
+### 2026-12-30
+
+- Phase 1's build planned (job dill-1, rebased on kernel 7fe93523, sdk 2fb9c4d): Merge A (dsm fills record_changes, elk Q16 c; wim graph show --all, ready_next_ids, in_scope, recommended and reason; wim stats show; rsm's items added and closed from it), Merge B (the sdk), Merge C (turnip; the plain /items/graph and /items/stats pages); undo, smoke and timings in the Plan. Baseline on main being taken (timings/main-2026-12-30). Nothing waits on the person: elk Q15-Q18 are answered.
+
 ### 2026-12-29
 
 - Phase 1 (job dill-1) planned on elk (anfs-m8uj0), all but turnip: elk Q2, Q3, Q8 and the plain pages in three merges; the baseline on main taken; elk Q15-Q18 wait on the person.
