@@ -234,10 +234,10 @@ sequenceDiagram
   W->>Q: the item type: is the state allowed, the fields valid
   W->>S: dsm record update
   S->>G: write the file, commit with its trailers
-  S-->>A: done; the event on the bus
+  S-->>A: done, the event on the bus
   A-->>M: the item as saved
   G-->>D: a file event
-  D->>D: reload that store's snapshot; its version moves
+  D->>D: reload that store's snapshot, its version moves
   Note over A,D: the next read misses anfsd's cache and gets the new rows (under 1 s)
 ```
 
