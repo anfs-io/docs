@@ -22,7 +22,7 @@ One word for the relation between items that wim calls "after" (seaside anfs-2ie
 1. dsm's name map gains `after_ids` → `blocked_by_ids` (and `after_outside`/cross-store entries → `external_blocked_by`); `dsm migrate` on this store, rws/technical's and cnfs/technical's, as acorn did.
 2. wim: `--after` → `--blocked-by`; `after_ids=` → `blocked_by_ids=`; its derived `blocked_by_ids`/`unblocks_ids` go (the open ones are a filter); its `links:` leave `package.yml` and come from Quire's schema (Q1).
 3. The marker **Blocked by:** → **Waiting on:** in dsm's FORMAT, its lint, and every item and unit.
-4. Quire's schema (hearth's step 2) declares it with `x-quire-ref: {class_name, name, inverse_of, external}`.
+4. Quire's schema (hearth's step 2) declares it with `x-quire-association: {class_name, name, inverse_of, external}`.
 5. The ui (wim's plugin) and the SDK on the new names; the spike's schema too.
 6. The glossaries: "blocked by" in the consumers' (with the docs change), the builders' marker entry, `after` under Avoid and Old names; the skills (wim, dsm) and the docs.
 

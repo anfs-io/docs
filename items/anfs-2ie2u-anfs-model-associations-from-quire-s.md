@@ -315,6 +315,8 @@ two items and the extraction.
   "x-quire-ref": { "class_name": "item", "name": "blocked_by", "inverse_of": "blocks" } }
 ```
 
+**Decided:** (the person, 2026-12-29) the schema key is `x-quire-association`, not `x-quire-ref` (Rails' word; `$ref` is JSON Schema's own and means a part of the schema). The namespace stays, as `x-quire-kind` and `x-quire-store` have it: it names who defines the keyword and keeps it apart from other tools' `x-` keys once a schema leaves ours. `Reference`, the value of an external association, goes to the domain-modeling session.
+
 ## Plan
 
 Once the questions are answered:
