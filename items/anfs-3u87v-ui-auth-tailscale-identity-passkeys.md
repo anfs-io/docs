@@ -6,6 +6,7 @@ kind: idea
 state: draft
 unit_id: ui
 needs: person
+tags: [security, opening-night]
 name: guppy
 created_at: "2026-12-19T06:29:25+08:00"
 generated: {by: claude-code, at: "2026-12-19T06:28:22+08:00"}
