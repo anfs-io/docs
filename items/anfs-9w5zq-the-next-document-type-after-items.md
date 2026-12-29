@@ -223,3 +223,9 @@ hearth (anfs-vpwr0), seaside (anfs-2ie2u), keel (anfs-klmu0), lifeboat (anfs-suj
 (anfs-gzh5w), singer (anfs-ox8dn), collie (anfs-pz4sy), guppy (anfs-3u87v), wombat (anfs-imyze),
 badger (anfs-gu7u9), oboe (anfs-mh1cm), cowbell (anfs-gptfs), whisk (anfs-lafvf), crag
 (anfs-e1zqi).
+
+## Log
+
+### 2026-12-30
+
+- Plan written before code (job scholar-reports, kernel and sdk): Quire's types as JSON, Quire 2's report type, rsm's reports a record type (reports/<id>-<slug>.md, rsm report list|show|report-type show in the toolkit API, views.sql for dsmd), definitions as report-definitions (rsm definition ...), cowboy's keys, the sdk's Report, the 7 reports migrated; its undo and done-when
