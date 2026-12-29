@@ -3,10 +3,11 @@ type: item
 id: anfs-4wig
 title: "ctm's contract with cim: what a tenant operator gets from a site's cloud"
 kind: plan
-state: draft
+state: dropped
 unit: deploy
 alias: [sonar]
 created: 2026-12-17
+closed: 2026-12-29
 generated: {by: claude-code, at: "2026-12-17T01:22:49+08:00"}
 ---
 
@@ -20,4 +21,5 @@ ctm's proposal, with the contract's terms (its research, section 4.1): [anfs-8om
 
 ### 2026-12-29
 
+- state: draft → dropped (claude)
 - Moved to rws/technical as rws-7lis (the person, 2026-12-29: rws/technical owns cim); closed here as moved.

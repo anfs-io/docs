@@ -138,7 +138,6 @@ deployment's own `main.tf`, and `.env.schema` for targets and blueprints.
 - [anfs-3q9b4](../items/anfs-3q9b4-other-hosts-a-clean-install-on-the-new.md) plan, ready: Other hosts: a clean install on the new layout, then anfs organization migrate goes
 - [anfs-w6lbp](../items/anfs-w6lbp-pim-s-first-build-the-tool-the.md) plan, ready: pim's first build: the tool, the blueprints and targets kinds, dns-zone, dns-record, static-site
 - [anfs-1wpy](../items/anfs-1wpy-ctm-console-later-ctm-verifies-the.md) idea, draft: ctm console later: ctm verifies the forwarded token, other sites over ssh, own VM
-- [anfs-4wig](../items/anfs-4wig-ctm-s-contract-with-cim-what-a-tenant.md) plan, draft: ctm's contract with cim: what a tenant operator gets from a site's cloud
 - [anfs-5l2i](../items/anfs-5l2i-tenant-telemetry-a-ctm-resource-kind-on.md) idea, draft: tenant telemetry: a ctm resource kind on its own instance
 - [anfs-6t7b](../items/anfs-6t7b-a-ctm-plugin-for-the-anfs-ui-a-tenant.md) idea, draft: A ctm plugin for the anfs ui: a tenant operator's pages
 - [anfs-7f58](../items/anfs-7f58-kubernetes-on-rws-s-proxmox-cluster-wrap.md) idea, draft: Kubernetes on RWS's Proxmox cluster: wrap it (as anfs does) or use Helm and kubectl as they are
@@ -190,6 +189,7 @@ deployment's own `main.tf`, and `.env.schema` for targets and blueprints.
 - [anfs-nrjj](../items/anfs-nrjj-targets.md) plan, dropped: Targets, the tool, the provider contract
 - [anfs-cajq](../items/anfs-cajq-proxmox-publish.md) plan, dropped: The proxmox provider
 - [anfs-2hxg](../items/anfs-2hxg-deployments.md) plan, dropped: Deployments over OpenTofu
+- [anfs-4wig](../items/anfs-4wig-ctm-s-contract-with-cim-what-a-tenant.md) plan, dropped: ctm's contract with cim: what a tenant operator gets from a site's cloud
 - [anfs-gmomz](../items/anfs-gmomz-cim-s-linux-bench-has-no-pip-or.md) task, dropped: cim's Linux bench has no pip or ensurepip: the tests that need Ansible always skip there
 - [anfs-i2m5](../items/anfs-i2m5-ctm-slice-6-the-ui-plugin-a-poc-meta-rpc.md) plan, dropped: ctm slice 6: the ui plugin, a POC (meta.rpc, operator's ui, --tenant)
 - [anfs-omde1](../items/anfs-omde1-cim-anfs-tool-check-fails-on-site-new.md) bug, dropped: cim: anfs tool validate fails on site new and device define --help (too long, too wide)
