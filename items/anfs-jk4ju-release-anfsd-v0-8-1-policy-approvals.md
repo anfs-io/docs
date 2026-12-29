@@ -5,6 +5,7 @@ title: "anfsd reads approvals: at the top of space.yml only: drop runtime@27565c
 kind: task
 state: draft
 unit_id: agents
+tags: [security]
 name: wildfire
 created_at: "2026-12-19T18:05:52+08:00"
 generated: {by: claude-code, at: "2026-12-19T18:05:41+08:00"}
