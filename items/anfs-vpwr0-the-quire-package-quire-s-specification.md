@@ -5,7 +5,7 @@ title: "The quire package: Quire's specification, JSON Schema and standard docum
 kind: plan
 state: ready
 unit: dsm
-after: [anfs-0zvi6, anfs-3bcqh, anfs-5q0ek]
+after: [anfs-0zvi6, anfs-3bcqh, anfs-5q0ek, anfs-gzh5w, anfs-stvz8, anfs-59uxm, anfs-lafvf]
 needs: person
 tags: [kiv]
 alias: [hearth]
