@@ -35,5 +35,6 @@ Minitest against `Transport::Fake`.
 
 ### 2026-12-30
 
+- the spike branch quire-orm tagged spike-quire-orm (sdk a7ce88f) and removed with its job (the person, 2026-12-30); its results landed on main in keel.
 - Not closed: 1 of its commits is on sdk's spike branch quire-orm, kept unmerged by design; the person's choice is on lifeboat (anfs-sujq3, its Needs the person).
 - Closed with keel (anfs-klmu0, its Q8): anfs-model's models (sdk 6f9ceca, vendored into the ui at kernel d6446001) carry the ui's items list and item page within keel's budgets (keel's log, 2026-12-30); the generated Unit model now reads its rows through wim.units.
