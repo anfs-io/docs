@@ -3,11 +3,11 @@ type: item
 id: anfs-60e8g
 title: "Review of the pasture and dill build plans: what to change before the unattended build"
 kind: task
-state: done
+state: dropped
 unit_id: dsm
 name: padlock
 created_at: "2026-12-28T18:38:50+08:00"
-closed_at: "2026-12-28T19:08:10+08:00"
+closed_at: "2026-12-29T15:42:08+08:00"
 generated: {by: claude-code, at: "2026-12-28T18:38:41+08:00"}
 ---
 
@@ -255,6 +255,7 @@ starts.
 
 ### 2026-12-29
 
+- state: done → dropped (claude)
 - Dropped before 0.52.0 (the person, 2026-12-29: old history, not worth carrying): a review, its answers applied to the plans
 
 ### 2026-12-28

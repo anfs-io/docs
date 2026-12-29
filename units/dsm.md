@@ -69,7 +69,6 @@ Its open items came here from the units they were filed under before dsm had its
 - [anfs-qqh1n](../items/anfs-qqh1n-dsm-s-stores-cache-never-sees-a-store.md) bug, done: dsm's stores cache never sees a store that appears after it was built (a space moved or installed)
 - [anfs-yglr7](../items/anfs-yglr7-dsm-doc-create-attach-ignores-dry-run.md) bug, done: dsm doc create --attach ignores --dry-run, --from and --replace
 - [anfs-livyz](../items/anfs-livyz-wim-log-create-fails-on-a-large-item-the.md) bug, done: wim log create fails on a large item: the front matter read through a pipe gets SIGPIPE
-- [anfs-60e8g](../items/anfs-60e8g-review-of-the-pasture-and-dill-build.md) task, done: Review of the pasture and dill build plans: what to change before the unattended build
 - [anfs-941c](../items/anfs-941c-chorus-export-import-tool-adapters-for.md) idea, dropped: dsm export|import <tool>: adapters for beads, spec-kit, Backlog.md, Linear
 - [anfs-9lut](../items/anfs-9lut-export-items-to-beads-and-linear-format.md) idea, dropped: Export items to beads and Linear (FORMAT.md 6's mapping)
 - [anfs-5dab](../items/anfs-5dab-chorus-0-14-fixes-from-cnfs-s-conversion.md) task, dropped: dsm: the fixes from cnfs's conversion to format 2 (appwork's feedback)
@@ -85,4 +84,5 @@ Its open items came here from the units they were filed under before dsm had its
 - [anfs-l6q2n](../items/anfs-l6q2n-evaluate-river-s-quire-contract-against.md) plan, dropped: Evaluate: river's Quire contract against Backlog.md 2.1.1 and our code (critical)
 - [anfs-cjpp8](../items/anfs-cjpp8-quire-yml-a-document-store-s-overrides.md) plan, dropped: quire.yml: a document store's overrides of Quire's defaults, read by wim, never by the store engine
 - [anfs-9dfza](../items/anfs-9dfza-configurable-ids-a-store-yml-s-id-scheme.md) plan, dropped: Configurable ids: a store.yml's id scheme, allocated by the store engine, its 13 copies gone
+- [anfs-60e8g](../items/anfs-60e8g-review-of-the-pasture-and-dill-build.md) task, dropped: Review of the pasture and dill build plans: what to change before the unattended build
 <!-- /dsm:items -->
