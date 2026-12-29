@@ -38,7 +38,7 @@ The layer anfs/kernel holds: the tools, their libraries and the contracts the la
 to. Core never names the stack layer, a harness or a stack tool.
 
 - Old names: the anfs source, the core source (anfs-io/system)
-- See: [old names](notes/old-names.md)
+- See: [old names](notes/old-names.md), kernel's docs/architecture/overview.md ("On one machine")
 
 ### stack (the layer)
 
@@ -320,6 +320,7 @@ the person skips it.
 - Avoid: chorus
 - Old names: chorus (the guard, the skips and a session's brief, until anfs-1cmao)
 - Decided: anfs-1cmao, anfs-ov2uo, anfs-yf77n
+- See: [A job's sandbox, for developers](notes/job-sandbox-for-developers.md)
 
 ## The document store's format
 
