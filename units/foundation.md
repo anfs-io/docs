@@ -28,6 +28,7 @@ Restructures the monolithic ppm script into libraries, introduces `package.yml` 
 - [anfs-1ez1](../items/anfs-1ez1-private.md) idea, draft: `anfs-admin` (`anfs-io/admin-anfs`, private)
 - [anfs-glhg](../items/anfs-glhg-telemetry-knowing-how-anfs-is-used-once.md) idea, draft: Telemetry: knowing how anfs is used once it's released, with an opt-out
 - [anfs-78f4t](../items/anfs-78f4t-kernel-tests-failing-on-main-registry.md) task, draft: Kernel tests failing on main: registry, stacks, rpc-declared, system, settings, pmm
+- [anfs-m8de7](../items/anfs-m8de7-tests-all-hangs-in-a-job-mise-s-bats.md) bug, draft: tests/all hangs in a job: mise's bats shim ignores SIGPIPE, urandom pipes never end
 - [anfs-brtk](../items/anfs-brtk-package-yml-migration.md) plan, done: Package.yml Migration
 - [anfs-ejzr](../items/anfs-ejzr-installed-tracking.md) plan, done: Installed Package Tracking with Stale File Cleanup
 - [anfs-f8oe](../items/anfs-f8oe-post-migration-fixes.md) plan, done: Post-Migration Fixes
