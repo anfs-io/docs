@@ -407,6 +407,7 @@ padlock Q19: the screenshots stay in the store for now, 2a's brief pointing at `
 
 ### 2026-12-29
 
+- The Rails naming plan filed: acorn (anfs-gzh5w). record_changes (id, record_id, commit_id, field, old_value, new_value, changed_at) is in its mapping, commit_id being commits.id at index schema 18; its Q12 Rec: history before a store's FORMAT 3 commit is read through the migration's map. Step 3 (wim stats show) is built after it; dill-1's new keys follow the standard (ready_next becomes ready_next_ids, unblocks unblocks_count: acorn Q13).
 - Phase 1's Plan written in full before code (padlock Q12), job dill-1, in this item's Plan block (### Phase 1; no attachment type fits a plan): (1) dsm's --keys git commits carry their time; (2) wim graph show --all, ready_next, in_scope, the recommended item and its reason, the row loop without a subshell per row; (3) wim stats show (Q15), counted by created:/closed: (Q16); (4) rsm's items added and closed from it (padlock Q14); Merge A; (5) the SDK regenerated, Merge B; (6) the plain /items/graph and /items/stats pages, the SDK vendored, Merge C. Undo, smoke, timings and hearth's overlap written. Baseline on main 520008cf: bench 1k/5k graph show 1005/4367 ms, show 525/604, list 265/368; live graph show 1323, show 1090, list 421, list --unblocked 666, rsm activity show 14d 113756; ui /items warm 49. Q15-Q18 asked, needs: person.
 
 ### 2026-12-28
