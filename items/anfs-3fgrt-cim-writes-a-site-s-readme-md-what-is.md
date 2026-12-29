@@ -33,3 +33,9 @@ state; whether one file or one per layer.
 
 **Done when:** node2's lab's site has the file, a person new to it can say from it alone what runs
 where and how it connects, and changing services.yml without regenerating fails the check.
+
+## Log
+
+### 2026-12-29
+
+- Moved to rws/technical as rws-osr2 (the person, 2026-12-29: rws/technical owns cim); closed here as moved.
