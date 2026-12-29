@@ -6,7 +6,7 @@ kind: plan
 state: draft
 unit_id: secrets
 needs: person
-tags: [fleet]
+tags: [fleet, security, opening-night]
 name: sardine
 created_at: "2026-12-28T10:26:22+08:00"
 generated: {by: claude-code, at: "2026-12-28T10:26:08+08:00"}
