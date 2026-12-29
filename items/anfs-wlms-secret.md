@@ -5,7 +5,7 @@ title: "vsm secret, and secrets/03's follow-ups"
 kind: plan
 state: ready
 unit_id: vsm
-tags: [fleet]
+tags: [fleet, security]
 name: azure
 created_at: "2026-12-12T20:53:45+08:00"
 objective: "`vsm secret` writes and reads the person's fnox values file, so adding a secret is one command from the item in the vault to the variable a command gets; and the follow-ups secrets/03 left are closed"
