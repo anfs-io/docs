@@ -130,6 +130,7 @@ deployment's own `main.tf`, and `.env.schema` for targets and blueprints.
 - [anfs-sizg](../items/anfs-sizg-telemetry-on-the-lab-pve1-3-and-node2.md) task, ready: telemetry on the lab: pve1-3 and node2 into node2's telemetry, proven
 - [anfs-3q9b4](../items/anfs-3q9b4-other-hosts-a-clean-install-on-the-new.md) plan, ready: Other hosts: a clean install on the new layout, then anfs organization migrate goes
 - [anfs-w6lbp](../items/anfs-w6lbp-pim-s-first-build-the-tool-the.md) plan, ready: pim's first build: the tool, the blueprints and targets kinds, dns-zone, dns-record, static-site
+- [anfs-ilpsg](../items/anfs-ilpsg-pim-targets-in-an-operations-repository.md) plan, ready: pim: targets in an operations repository, and static rows for targets and deployments
 - [anfs-6t7b](../items/anfs-6t7b-a-ctm-plugin-for-the-anfs-ui-a-tenant.md) idea, draft: A ctm plugin for the anfs ui: a tenant operator's pages
 - [anfs-7f58](../items/anfs-7f58-kubernetes-on-rws-s-proxmox-cluster-wrap.md) idea, draft: Kubernetes on RWS's Proxmox cluster: wrap it (as anfs does) or use Helm and kubectl as they are
 - [anfs-mnbg](../items/anfs-mnbg-catalog-vocabulary-e-the-resources-kind.md) plan, draft: Catalog vocabulary (e): the blueprints/ kind and its tool (design only)
