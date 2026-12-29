@@ -39,4 +39,5 @@ The first item's **Needs the person** questions.
 - [anfs-g5i69](../items/anfs-g5i69-evaluate-nvidia-openshell-vs-our-command.md) plan, draft: Evaluate: NVIDIA OpenShell vs our command policy, pmm VMs and pcm boxes (incorporate, lift)
 - [anfs-t11yo](../items/anfs-t11yo-architecture-review-how-every-tool-fits.md) plan, draft: Architecture review: how every tool fits, and where anfs wraps, plugs or owns what is under it
 - [anfs-pdn0g](../items/anfs-pdn0g-glossary-context-value-internal-variable.md) task, draft: Glossary: context value, internal variable, paths register and root (pug Q19)
+- [anfs-9w5zq](../items/anfs-9w5zq-the-next-document-type-after-items.md) plan, draft: The next document type after items: reports, the space's first, then a person's on hrm's seats
 <!-- /dsm:items -->
