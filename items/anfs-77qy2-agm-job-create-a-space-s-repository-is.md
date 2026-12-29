@@ -3,10 +3,11 @@ type: item
 id: anfs-77qy2
 title: "agm job create: a space's repository is never named by its wsm id, nor narrowed by the space"
 kind: bug
-state: ready
+state: done
 unit_id: agm
 name: kite
 created_at: "2026-12-30T05:12:17+08:00"
+closed_at: "2026-12-30T05:17:16+08:00"
 generated: {by: claude, at: "2026-12-30T05:12:17+08:00"}
 ---
 
@@ -24,4 +25,5 @@ Done when the command above makes the job with `infra`'s worktree, and job.bats 
 
 ### 2026-12-30
 
+- state: ready → done (claude)
 - Fixed (kernel f4fced95): _aj_space_repo takes the wsm id (exact repository match, the worktree named for its directory) and narrows a bare name several spaces clone to the current space's (--space, ANFS_SPACE, the directory's); refused, the ids listed. Test in packages/agm/tests/job.bats (fails before the fix); job.bats 48 of 48 ok in a temp HOME.
