@@ -109,3 +109,27 @@ rounds:
         answered_at: "2026-12-28T17:56:10+08:00"
         value: false
         note: 'reworded and taken (the person, 2026-12-28): no drag and drop; the board is for viewing, a state change comes from the peek''s buttons or the item page through wim update; lanes by unit kept as a view'
+  - round: 2
+    asked_by:
+      harness: claude-code
+    asked_at: "2026-12-29T08:51:34+08:00"
+    questions:
+      - id: Q15
+        prompt: 'Q15. `wim stats` is `wim stats show` (RPC `wim.stats.show`): the grammar (anfs-gptfs) ends every command in a verb and `stats` is none; a state kind `stats`, its own plural as `dispatch` and `mcp` are. Rec: yes.'
+        type: bool
+        state: open
+      - id: Q16
+        prompt: 'Q16. The window''s counting (created, done, dropped) is by the items'' `created:` and `closed:`, whole days (a), not by the store''s commits as rsm''s holdings diff counts now (b). (a) is fast and the page''s weeks need it; rsm''s reports then count whole days, so a day on the boundary of two back-to-back reports is in both. (b) is exact to the minute but needs a `wim list --at` per boundary (a week each on the page). Rec: a.'
+        type: select
+        options:
+          - a
+          - b
+        state: open
+      - id: Q17
+        prompt: 'Q17. Phase 1''s two pages are reached from the rail (Graph and Stats under Items, beside Board), with no tab until phase 2a gives the item graph its tab. Rec: yes.'
+        type: bool
+        state: open
+      - id: Q18
+        prompt: 'Q18. The new reads'' budgets: `wim graph show --all --json` within 25% of today''s `wim graph show --json` on the live store, `wim stats show --json` under 2 s live, the two pages warm within 25% of `/items` warm. Rec: yes.'
+        type: bool
+        state: open
