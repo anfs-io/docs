@@ -5,7 +5,7 @@ title: "vsm secret trace"
 kind: plan
 state: draft
 unit_id: vsm
-tags: [fleet]
+tags: [fleet, security]
 name: juice
 created_at: "2026-12-12T21:30:07+08:00"
 objective: "When a command gets a value the person didn't expect, one command walks the chain (wrapper, name, file, reference, account, item, what the command received, the cache) and shows where it went another way, without ever showing a value"
