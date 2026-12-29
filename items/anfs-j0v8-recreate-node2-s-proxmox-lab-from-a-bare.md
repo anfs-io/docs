@@ -3,10 +3,11 @@ type: item
 id: anfs-j0v8
 title: "cim lab: a lab is a cim site on virtual metal, restored from its git repo on a bare amd64 box"
 kind: plan
-state: ready
+state: dropped
 unit: machine-images
 alias: [decade]
 created: 2026-12-17
+closed: 2026-12-29
 generated: {by: claude-code, at: "2026-12-17T21:09:03+08:00"}
 ---
 
@@ -224,4 +225,5 @@ state stays out of the repo, as 3 says.
 
 ### 2026-12-29
 
+- state: ready → dropped (claude)
 - Moved to rws/technical as rws-qcs1 (the person, 2026-12-29: rws/technical takes over the PXE, zero-to-hero and lab work); closed here as moved.

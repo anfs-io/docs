@@ -90,7 +90,6 @@ image directory; 02 does the layout, 03 the dispatch.
 - [anfs-470l](../items/anfs-470l-app-host-a-debian-13-child-with-docker.md) task, ready: app-host: a debian-13 child with Docker Engine for Kamal
 - [anfs-iar5](../items/anfs-iar5-cim-lab-create-restore-up-down-reset.md) plan, ready: cim lab: create, restore, up, down, reset, verify, status; lab.yml (G1)
 - [anfs-irvx](../items/anfs-irvx-cim-backplane-no-host-wide-unprivileged.md) task, ready: cim backplane: no host-wide unprivileged_port_start=53; give the service its ports
-- [anfs-j0v8](../items/anfs-j0v8-recreate-node2-s-proxmox-lab-from-a-bare.md) plan, ready: cim lab: a lab is a cim site on virtual metal, restored from its git repo on a bare amd64 box
 - [anfs-o02v](../items/anfs-o02v-cim-the-metal-provider-seam-metal-pmm.md) plan, ready: cim: the metal provider seam, metal/pmm its first provider (G2)
 - [anfs-pj692](../items/anfs-pj692-cim-truenas-kind-set-the-nas-s.md) task, ready: cim truenas kind: set the NAS's interfaces (static compute and storage addresses)
 - [anfs-q58r](../items/anfs-q58r-cim-site-benchmark-fio-for-disks-and.md) plan, ready: cim site benchmark: fio for disks and pools, iperf3 between nodes on each network, one report
@@ -124,6 +123,7 @@ image directory; 02 does the layout, 03 the dispatch.
 - [anfs-1o1r](../items/anfs-1o1r-zero-to-hero-2-backplane-vm-with-proxy.md) task, dropped: Zero to hero 2: backplane VM with proxy DHCP and netboot.xyz
 - [anfs-3uoq](../items/anfs-3uoq-cim-in-the-virtual-lab-real-discovery-a.md) plan, dropped: cim in the virtual lab: real discovery, a qemu out-of-band adapter, answers by MAC
 - [anfs-8wr6](../items/anfs-8wr6-zero-to-hero-3-answer-server-per-node.md) task, dropped: Zero to hero 3: answer server, per-node installer answers by MAC
+- [anfs-j0v8](../items/anfs-j0v8-recreate-node2-s-proxmox-lab-from-a-bare.md) plan, dropped: cim lab: a lab is a cim site on virtual metal, restored from its git repo on a bare amd64 box
 - [anfs-jcqz](../items/anfs-jcqz-lab-vyos-as-the-lab-s-router-an.md) plan, dropped: Lab: VyOS as the lab's router (an automated install, cim's vyos kind)
 - [anfs-k1ur](../items/anfs-k1ur-rws-production-cluster-what-the-lab-must.md) task, dropped: RWS production cluster: what the lab must reach (spec, with the person)
 - [anfs-v7oe](../items/anfs-v7oe-zero-to-hero-4-cim-out-of-band-interface.md) task, dropped: Zero to hero 4: cim out-of-band interface (pikvm first, no behaviour change)
