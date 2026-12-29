@@ -59,7 +59,6 @@ Its open items came here from the units they were filed under before dsm had its
 - [anfs-y2mkd](../items/anfs-y2mkd-wim-list-at-a-revision-before-a-store-s.md) bug, draft: wim list --at a revision before a store's FORMAT 3 commit reads its old names through names3.tsv
 - [anfs-6fkkq](../items/anfs-6fkkq-format-3-three-items-fail-the-schema.md) bug, draft: FORMAT 3: three items fail the schema that wim validate passes (needs a list, no created_at)
 - [anfs-939eo](../items/anfs-939eo-chorus-index-awk-over-every-path-hits.md) bug, done: dsm index: awk over every path hits ARG_MAX past ~8k files (links, tasks, needs lost)
-- [anfs-yka2u](../items/anfs-yka2u-cnfs-run-wsm-migrate-and-dsm-migrate-on.md) task, done: cnfs: run wsm migrate and dsm migrate on its spaces and docs stores (dsm 0.1.0)
 - [anfs-2nyqr](../items/anfs-2nyqr-dsm-show-3-4-s-notice-list-1-9-s.md) plan, done: dsm show (3.4 s), notice list (1.9 s), questions (0.6 s): read from the index and the store cache
 - [anfs-9v6kv](../items/anfs-9v6kv-dsm-at-scale-show-answers-from-the-index.md) task, done: dsm at scale: show answers from the index, lint reads it; the curve at 1k, 5k and 20k items
 - [anfs-dbsak](../items/anfs-dbsak-dsm-counts-an-item-whose-needs-is-a-list.md) bug, done: dsm counts: an item whose needs: is a list holding person is not counted as waiting on the person
@@ -74,6 +73,7 @@ Its open items came here from the units they were filed under before dsm had its
 - [anfs-941c](../items/anfs-941c-chorus-export-import-tool-adapters-for.md) idea, dropped: dsm export|import <tool>: adapters for beads, spec-kit, Backlog.md, Linear
 - [anfs-9lut](../items/anfs-9lut-export-items-to-beads-and-linear-format.md) idea, dropped: Export items to beads and Linear (FORMAT.md 6's mapping)
 - [anfs-5dab](../items/anfs-5dab-chorus-0-14-fixes-from-cnfs-s-conversion.md) task, dropped: dsm: the fixes from cnfs's conversion to format 2 (appwork's feedback)
+- [anfs-yka2u](../items/anfs-yka2u-cnfs-run-wsm-migrate-and-dsm-migrate-on.md) task, dropped: cnfs: run wsm migrate and dsm migrate on its spaces and docs stores (dsm 0.1.0)
 - [anfs-pfjaa](../items/anfs-pfjaa-the-docs-store-s-layout-a-section-per.md) plan, dropped: The docs store's layout: a section per kind of document, each written by one tool (format 3)
 - [anfs-gbdqc](../items/anfs-gbdqc-evaluate-backlog-md-2-1-vs-the-document.md) plan, dropped: Pluggable task backends: wim's contract; Quire (native) first, then Backlog.md, then Linear
 - [anfs-wlhl8](../items/anfs-wlhl8-wim-s-task-contract-capabilities.md) plan, dropped: wim's task contract: capabilities, conformance suite, Quire's native items behind it

@@ -3,11 +3,11 @@ type: item
 id: anfs-yka2u
 title: "cnfs: run wsm migrate and dsm migrate on its spaces and docs stores (dsm 0.1.0)"
 kind: task
-state: done
+state: dropped
 unit_id: dsm
 name: laser
 created_at: "2026-12-20T09:03:54+08:00"
-closed_at: "2026-12-25T19:08:39+08:00"
+closed_at: "2026-12-29T15:40:04+08:00"
 ---
 
 # cnfs: run wsm migrate and dsm migrate on its spaces and docs stores (dsm 0.1.0)
@@ -40,6 +40,7 @@ On a host with core and stack pulled, and `ppm install core/dsm` done:
 
 ### 2026-12-29
 
+- state: done → dropped (claude)
 - Dropped before 0.52.0 (the person, 2026-12-29: old history, not worth carrying): done in cnfs's repos (see the log), where the reconcile cannot see
 
 ### 2026-12-25
