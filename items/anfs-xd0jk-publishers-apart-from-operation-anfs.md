@@ -6,6 +6,7 @@ kind: plan
 state: draft
 unit_id: catalog
 needs: person
+tags: [security, opening-night]
 name: talc
 created_at: "2026-12-30T03:35:24+08:00"
 generated: {by: claude, at: "2026-12-30T03:35:25+08:00"}
