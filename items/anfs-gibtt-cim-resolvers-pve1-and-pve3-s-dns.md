@@ -18,6 +18,10 @@ Found on node2 (2026-12-18): after the stopped `storage-telemetry` snapshot rest
 
 ## Log
 
+### 2026-12-29
+
+- Dropped before 0.52.0 (the person, 2026-12-29: old history, not worth carrying): moved to rws/technical (it owns cim)
+
 ### 2026-12-24
 
 - state: ready → done (claude-code)
