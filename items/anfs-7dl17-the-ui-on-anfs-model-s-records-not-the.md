@@ -41,7 +41,7 @@ SDK's raw results. Today it does not use anfs-model at all: no `require "anfs/mo
 - **The gem is anfs-model** here; quire-record (seaside Q10, Q11) is extracted from it after this
   item proves the associations in the ui.
 
-**Waiting on:** seaside's Step B (anfs-2ie2u, its Plan's step 4), not filed yet: `blocked_by_ids`
+**Waiting on:** seaside's Step B (its Plan's step 4), not filed as an item yet: `blocked_by_ids`
 gains it when it is.
 - **path(record) made final**: nectar builds it over today's results with `model_name` supplied by
   the helper (padlock Q4); here it reads the records' own `model_name.route_key` and `to_param`,
