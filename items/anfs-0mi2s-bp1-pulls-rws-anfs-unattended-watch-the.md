@@ -7,6 +7,7 @@ state: draft
 unit_id: setup
 blocked_by_ids: [anfs-bjxsp]
 needs: person
+tags: [security]
 name: yoga
 created_at: "2026-12-29T18:06:01+08:00"
 generated: {by: claude, at: "2026-12-29T18:06:01+08:00"}
