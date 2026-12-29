@@ -357,6 +357,10 @@ never runs `wsm migrate` or `dsm migrate`, it ends with them as `next:` lines th
 
 ## Log
 
+### 2026-12-29
+
+- The CLI half built in the job updater-prod (kernel branch updater-prod, after linden; not merged): anfs upgrade -n is what is ready as rows of THING CHANGE STATUS DETAIL (--fetch checks first; --json those rows and a result: version, available, ready, checked, scheduled, put_off, last, notes), bare anfs upgrade the plan, the question (-y) and the run, --tonight and --cancel kept, --now, --policy and --set deleted; the settings are anfs updates show (each value's layer) and anfs updates set KEY=VALUE (KEY= the default); the tick runs the -n --fetch check. New keys install: ask|tonight (the tick schedules a new set once per set) and development (Q7 b: true sets the core source's ref to main; false holds it until a release's tag is newer, then the tick sets the ref and the upgrade checks it out; unset, what the core source follows; Homebrew's anfs: skipped); notify defaults to false; anfs/updates is in the system stack. A busy host (a before hook, or the updater's drain) stops with nothing changed, naming what was busy; at the window it is put off a night, counted. Notices: with notify on a new set, an upgrade done, a put-off; a failure or roll-back always, with its log. The bash fault is anfs-8ypbp (LANG in every unit). The words: host, the host's update settings; AGENTS.md's section is Updates. Next: the ui page (step 7).
+
 ### 2026-12-25
 
 - Merged with anfs-c1d9b (claude-code, the person's decision): retitled; the design rewritten on
