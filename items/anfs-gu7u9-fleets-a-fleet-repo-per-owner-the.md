@@ -281,7 +281,7 @@ Each its own item once the joins are done, in Q9's order. What they build is Spe
 
 **Decided:** (the person, 2026-12-30, "yes to all") Q1 a: an `operations` space with a private repository per organisation (the person creates roteoh's, `wsm create -i roteoh/operations`; rws/technical rws's at the person's go); Q2: fleet's home through wsm (`ANFS_FLEET_REPOSITORY`), `fleet/nodes/`, nodes no longer a catalog kind, `fleet pull`, fleet.yml validated only; Q3: node ids are bus names (roteoh/mbp2, rws/bp1, rws/node3, rws/node2); Q4: the person joins rws's nodes by hand, yoga's credential covers two repositories; Q5: close rooster; Q6: close village, remove containers/fleet-ui; Q7: fleet device and fleet service new, fleet and fleet node reworded, operations space flagged for oboe's glossary step; Q8: serve.yml committed per node and linked, tsm serve apply learns to remove, a service a port or path on its node for now, the tailnet's render and public DNS through pim, the apply the person's; Q9: the change and the joins first, then the tailnet (today's policy adopted first), services, fleet devices, public DNS.
 
-**Needs the person:** Q1 to Q9 below (Q1 and Q2 the frontier); then the first piece's hand steps
+**Needs the person:** the first piece's hand steps (Q1 to Q9 answered, above)
 (its Plan, steps 2, 5 to 7), each asked at its point.
 
 1. **The operations space: its name, where it lives, who makes it** (the frontier). a) a space
