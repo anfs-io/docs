@@ -88,5 +88,6 @@ again. A host that relied on `ANFS_TSM_AUTOJOIN` runs `tsm join` once.
 
 ### 2026-12-30
 
+- Built 1-5, merged ff-only: kernel a9149500 (tsm: this host's client; install only installs, no AUTOJOIN; no prerequisite gate, help prereqs the credential; serve apply records what it sets in ~/.local/state/anfs/tools/tsm/serves.tsv and removes what it set that serve.yml drops, -n first), 381378b2 (dvm approve takes no tailnet step; the adapter is facts and remove), 632ad4d2 (ui-kit vendored at sdk d04b918), a78cb42b and its fix (glossary: tailnet; host avoids this machine); sdk d04b918 (Anfs::Writers ANFS_UI_WRITERS only); extensions 3b7039e (anfs/tailnet authorized_devices, tailscale_device_authorization). Core names no pim (layering): the words are "the tailnet's deployment (anfs/tailnet)".
 - Plan written (1-5 now, the rest after wombat and badger); job soccer-client on kernel, extensions, sdk
 - state: draft → ready (claude)
