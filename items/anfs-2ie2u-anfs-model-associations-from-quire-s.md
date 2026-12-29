@@ -328,6 +328,8 @@ two items and the extraction.
 
 **Decided:** (the person, 2026-12-29) Q10, Q11, Q12 as recommended: the adapter seam built now inside anfs-model with the RPC adapter alone, the gem extracted with the files adapter after cloud; its own repository in anfs-io, its name domain-modeling's, its own version pinned by anfs-model; the files adapter checks the schema only, anfs never loads it, a test holds that.
 
+**Decided:** (the person, 2026-12-29) an association's macro is never declared: it comes from the field's shape (an id: `belongs_to`; an array of ids: has many by ids; their inverses `has_many` and has many by who lists me), and `quire models dump` shows it. A `has_one` key (the inverse of a `belongs_to` when one record at most points at each) is added only when a real case is named.
+
 ## Plan
 
 Once the questions are answered:
