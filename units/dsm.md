@@ -27,6 +27,7 @@ Its open items came here from the units they were filed under before dsm had its
 - [anfs-vpwr0](../items/anfs-vpwr0-the-quire-package-quire-s-specification.md) plan, ready: The quire package: Quire's specification, JSON Schema and standard document types
 - [anfs-wzp7s](../items/anfs-wzp7s-aliases-never-reused-not-even-after.md) task, ready: Aliases never reused, not even after their item closes (FORMAT 2.4 reversed)
 - [anfs-f6vqn](../items/anfs-f6vqn-dsm-bench-scale-search-common-queries.md) bug, ready: dsm bench/scale: search.common queries items_fts, renamed records_fts by mambo; the bench fails
+- [anfs-gzh5w](../items/anfs-gzh5w-one-naming-standard-rails-conventions.md) plan, ready: One naming standard, Rails conventions, for front matter and dsm's index: mapping, migration, order
 - [anfs-3u7q](../items/anfs-3u7q-chorus-lint-the-other-contradictions-r1.md) idea, draft: dsm lint: the other contradictions R1 names (commits for a draft item; merged, no log)
 - [anfs-bu4y](../items/anfs-bu4y-install-the-github-issue-forms-chorus.md) task, draft: Install the GitHub issue forms (dsm format github) into the governed repos
 - [anfs-z66h](../items/anfs-z66h-chorus-import-gh-issue-an-issue-filed.md) idea, draft: dsm import gh <issue>: an issue filed with the forms becomes an item (issue:)
@@ -52,8 +53,8 @@ Its open items came here from the units they were filed under before dsm had its
 - [anfs-g4rko](../items/anfs-g4rko-opaque-ids-and-a-central-registry-id-to.md) idea, draft: Opaque ids and a central registry: id to store to path, kept in memory by dsmd
 - [anfs-bii30](../items/anfs-bii30-okf-s-trust-levels-generated-verified.md) idea, draft: OKF's trust levels: generated, verified and between, named and shown
 - [anfs-dhrxk](../items/anfs-dhrxk-okf-s-stale-after-a-review-date-on-a.md) idea, draft: OKF's stale_after: a review date on a document, and the stale ones listed
-- [anfs-gzh5w](../items/anfs-gzh5w-one-naming-standard-rails-conventions.md) plan, draft: One naming standard, Rails conventions, for front matter and dsm's index: mapping, migration, order
 - [anfs-nv2ja](../items/anfs-nv2ja-okf-s-sources-a-document-s-citations-as.md) idea, draft: OKF's sources: a document's citations as a list, cited by footnotes
+- [anfs-qlnau](../items/anfs-qlnau-the-derived-keys-of-wim-s-and-dsm-s-json.md) task, draft: The derived keys of wim's and dsm's --json under the naming standard (blocks, merged, unmerged)
 - [anfs-939eo](../items/anfs-939eo-chorus-index-awk-over-every-path-hits.md) bug, done: dsm index: awk over every path hits ARG_MAX past ~8k files (links, tasks, needs lost)
 - [anfs-yka2u](../items/anfs-yka2u-cnfs-run-wsm-migrate-and-dsm-migrate-on.md) task, done: cnfs: run wsm migrate and dsm migrate on its spaces and docs stores (dsm 0.1.0)
 - [anfs-2nyqr](../items/anfs-2nyqr-dsm-show-3-4-s-notice-list-1-9-s.md) plan, done: dsm show (3.4 s), notice list (1.9 s), questions (0.6 s): read from the index and the store cache
