@@ -302,7 +302,6 @@ None left: the draft's seven were answered on 2026-10-21 (decisions 8–14).
 - [anfs-tb0df](../items/anfs-tb0df-deferred-from-the-addressing-review.md) idea, draft: Deferred: from the addressing review: trust, organisations off GitHub, cross-org delegation, knobs
 - [anfs-384f5](../items/anfs-384f5-the-host-s-data-by-noun-every-resource-a.md) plan, draft: The host's data by noun: every resource a person names a root of its own, tools/ for internals
 - [anfs-3bcqh](../items/anfs-3bcqh-tools-libraries-under-local-lib-anfs.md) task, draft: Tools' libraries under ~/.local/lib/anfs/tools/<tool>: ANFS_LIB_HOME, lib.tools, adapters' new path
-- [anfs-5q0ek](../items/anfs-5q0ek-environment-variables-one-naming-rule.md) plan, draft: Environment variables: one naming rule, ANFS_ for every public one and _HOME for the paths register
 - [anfs-51ww](../items/anfs-51ww-xdg-rule.md) plan, done: The XDG rule, and every write into a config directory held to it
 - [anfs-9tgz](../items/anfs-9tgz-config-command.md) plan, done: `<tool> config`: one command group from `lib/anfs/config.sh`, in every tool with settings
 - [anfs-ca1h](../items/anfs-ca1h-work-switch.md) plan, done: `ANFS_WORK=<job>`: a job's code on live data
@@ -325,5 +324,6 @@ None left: the draft's seven were answered on 2026-10-21 (decisions 8–14).
 - [anfs-vssaf](../items/anfs-vssaf-tools-directories-under-anfs-base-anfs.md) plan, done: Tools' directories under anfs: <base>/anfs/tools/<name> in every XDG base
 - [anfs-61j5z](../items/anfs-61j5z-the-paths-register-where-every-activity.md) plan, done: The paths register: where every activity's files go, read by tools, agents and the ui
 - [anfs-vrahl](../items/anfs-vrahl-kinds-a-failed-build-wrote-a-register-of.md) bug, done: kinds: a failed build wrote a register of #watch lines only
+- [anfs-5q0ek](../items/anfs-5q0ek-environment-variables-one-naming-rule.md) plan, done: Environment variables: one naming rule, ANFS_ for every public one and _HOME for the paths register
 - [anfs-71xty](../items/anfs-71xty-an-organisation-s-sources-yml-with.md) plan, dropped: An organisation's sources.yml with repositories:, read in place (no links in ~/.config/anfs)
 <!-- /dsm:items -->

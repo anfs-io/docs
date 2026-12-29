@@ -3,11 +3,11 @@ type: item
 id: anfs-5q0ek
 title: "Environment variables: one naming rule, ANFS_ for every public one and _HOME for the paths register"
 kind: plan
-state: draft
+state: done
 unit_id: config
-needs: person
 name: pug
 created_at: "2026-12-28T12:02:25+08:00"
+closed_at: "2026-12-29T20:26:03+08:00"
 generated: {by: claude-code, at: "2026-12-28T11:57:39+08:00"}
 ---
 
@@ -125,4 +125,5 @@ declares.
 
 ### 2026-12-29
 
+- state: draft → done (claude): delivered: job renames, kernel 40061af3, landed 2026-12-29 by the updater (the person); Q19 moved to its own task
 - Landed 2026-12-29 by ~/anfs-updater (run 20261228T221125Z-95608, done and verified): job renames ff-merged, kernel 40061af3, extensions d1f35dd, anfs 619449f, runtime 6b54c97, sdk e35bfb4; anfsd rebuilt; anfs migrate relinked 16 packages and rewrote 3 local.env files. Two runs before rolled back cleanly: macOS chmod refused -- after the mode (fixed in 40061af3 with a test), then the ui check ran 1 s after its start (the plan now waits 60 s). Open: the person's questions on this item, the old names in cnfs, lgat and rws files (11 said), the SDK schema re-export.
