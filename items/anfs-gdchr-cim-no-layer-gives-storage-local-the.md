@@ -27,6 +27,10 @@ the check when not `local`.
 
 ## Log
 
+### 2026-12-29
+
+- Moved to rws/technical as rws-knxm (the person, 2026-12-29: rws/technical owns cim); closed here as moved.
+
 ### 2026-12-18
 
 - stack@1c7fc13 (cim 0.11.0, on main, not pushed): the cluster layer, not the hosts layer:
