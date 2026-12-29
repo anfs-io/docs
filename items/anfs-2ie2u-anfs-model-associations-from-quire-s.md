@@ -5,7 +5,6 @@ title: "anfs-model associations from Quire's schema, across stores; then an ORM-
 kind: plan
 state: draft
 unit_id: toolkit-api
-needs: person
 name: seaside
 refs: [anfs-g4rko, anfs-e1zqi, anfs-7dl17]
 created_at: "2026-12-28T20:36:29+08:00"
