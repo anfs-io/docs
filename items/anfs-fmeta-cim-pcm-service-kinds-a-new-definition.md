@@ -3,10 +3,10 @@ type: item
 id: anfs-fmeta
 title: "cim pcm service kinds: a new resource version (compose, files) plans no change, never recreated"
 kind: bug
-state: done
+state: dropped
 unit_id: deploy
 created_at: "2026-12-18T01:58:43+08:00"
-closed_at: "2026-12-24T17:42:13+08:00"
+closed_at: "2026-12-29T15:37:37+08:00"
 generated: {by: claude-code, at: "2026-12-18T01:58:41+08:00"}
 ---
 
@@ -18,6 +18,7 @@ Found on node2 (2026-12-18): after telemetry 0.5.0 (stack 3813e0f: a new Grafana
 
 ### 2026-12-29
 
+- state: done → dropped (claude)
 - Dropped before 0.52.0 (the person, 2026-12-29: old history, not worth carrying): moved to rws/technical (it owns cim)
 
 ### 2026-12-24
