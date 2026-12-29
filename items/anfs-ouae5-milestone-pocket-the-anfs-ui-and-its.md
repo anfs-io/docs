@@ -23,3 +23,9 @@ fleet borderline list), into a plan with the person's answers.
 ## Plan
 
 Filled in when the ui milestone lands. Fleet follows this milestone.
+
+## Log
+
+### 2026-12-29
+
+- The order (the person, 2026-12-29): fleet (badger, anfs-gu7u9) before the phone (marsh, anfs-ouae5); the phone is a client of the fleet (a token's scope on a bus link, stores on other hosts), so it comes after, the cherry on top. Reverses 2026-12-28's marsh-then-fleet.
