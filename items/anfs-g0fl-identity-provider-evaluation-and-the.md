@@ -6,6 +6,7 @@ kind: plan
 state: ready
 unit_id: deploy
 blocked_by_ids: [anfs-hky9]
+tags: [security]
 name: rumba
 created_at: "2026-12-17T21:26:09+08:00"
 generated: {by: claude-code, at: "2026-12-17T21:26:07+08:00"}
