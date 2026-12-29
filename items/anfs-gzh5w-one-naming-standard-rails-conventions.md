@@ -345,9 +345,9 @@ Written by Merge A's job once A lands, in the document store, with this item's t
 
 ## 5. Questions
 
-**Decided:** (the person, 2026-12-29) Q2 b, revised: `created_at` and `closed_at` (documents' `date` too: `created_at`), exact instants from now on (ISO 8601 with offset); the migration takes past times from git (the commit that added the file; the first that set done or dropped), falling back to 14:00 local on the recorded day where git has none, its log counting the fallbacks.
+**Decided:** (the person, 2026-12-29) Q2 b, revised: `created_at` and `closed_at` (documents' `date` too: `created_at`), exact instants from now on (ISO 8601 with offset); the migration takes past times from git (the commit that added the file; the first that set done or dropped), falling back to 14:00 local on the recorded day where git has none, its log counting the fallbacks. Q5 revised: `alias` becomes `name`, one word (a string), and the old names (`secrets/04`, `factory-e2e/04`, format 1's, catalogs', bug reports' ids) are dropped, kept only in git: no `former_names`; the glossary term "alias" becomes "name" (alias under its Avoid), the CLI's words and `--json`'s `word` follow as `name`; title and name side by side is no confusion (the person).
 
-**Needs the person:** Q1, Q3-Q16 below, before any code.
+**Needs the person:** Q1, Q3, Q4, Q6-Q16 below, before any code.
 
 1. **The version.** Renaming fields breaks every reader of 2.x, so FORMAT 3, not 2.7. Quire 1
    (hearth) encodes 3. Rec: yes.
