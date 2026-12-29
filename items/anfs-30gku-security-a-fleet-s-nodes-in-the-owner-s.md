@@ -34,3 +34,9 @@ badger (anfs-gu7u9) Q1 a (the person, 2026-12-30): a fleet's nodes ship in the o
 A private source of the owner's own (`fleet`, rooster's setting names it): only the fleet's operators read and write the entries; a node's credential writes its own fleet repository only; hosts outside the fleet do not clone it. Its cost: two repositories to clone, push and grant (one GitHub App installation can cover both).
 
 **Needs the person:** after fleet: keep a, move every fleet to b, or b only where another organisation writes the `.anfs`; asked once fleet's joins have run.
+
+## Log
+
+### 2026-12-30
+
+- Sweep applied (the person's yes, 2026-12-30): security added to 80 items, opening-night to 63 (119 items changed, 24 gaining both; bellows had both already; none skipped, none done or dropped). Gaps filed, all opening-night, security on all but squid and hawk: arrow (anfs-c1lgf), dowel (anfs-ujktl), squid (anfs-92lxs), silk (anfs-z6pyj), gerbil (anfs-pmb5y), tuba (anfs-ro9so), washboard (anfs-gglym), hawk (anfs-k3rmw), clipper (anfs-5crka); the epic cuckoo (anfs-hqw4w, a plan titled Epic: until wim has an epic kind, anfs-e1zqi).
