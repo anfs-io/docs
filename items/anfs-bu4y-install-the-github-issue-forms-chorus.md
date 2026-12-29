@@ -5,6 +5,7 @@ title: "Install the GitHub issue forms (dsm format github) into the governed rep
 kind: task
 state: draft
 unit_id: dsm
+tags: [opening-night]
 name: knapsack
 created_at: "2026-12-15T19:37:20+08:00"
 generated: {by: claude-code, at: "2026-12-15T19:36:47+08:00"}
