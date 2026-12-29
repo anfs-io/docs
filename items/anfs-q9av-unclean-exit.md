@@ -4,9 +4,8 @@ id: anfs-q9av
 title: "Log: pcm/03-unclean-exit"
 kind: plan
 state: done
-unit: pcm
-alias: [pcm/03]
-created: 2026-10-22
+unit_id: pcm
+created_at: "2026-10-22T14:00:00+08:00"
 ---
 
 # Log: items/anfs-q9av-unclean-exit.md

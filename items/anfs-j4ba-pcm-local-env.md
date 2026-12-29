@@ -4,9 +4,8 @@ id: anfs-j4ba
 title: "A container's settings beside its definition: `containers/<name>/local.env`"
 kind: plan
 state: done
-unit: config
-alias: [config/04]
-created: 2026-10-21
+unit_id: config
+created_at: "2026-10-21T21:49:21-04:00"
 ---
 
 # Plan 04 — A container's settings beside its definition: `containers/<name>/local.env`

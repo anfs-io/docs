@@ -4,9 +4,9 @@ id: anfs-pzce
 title: "Out of support or out of date: pcm validate warns on pinned versions, then every kind"
 kind: plan
 state: ready
-unit: pcm
-alias: [scone]
-created: 2026-12-17
+unit_id: pcm
+name: scone
+created_at: "2026-12-17T22:05:52+08:00"
 generated: {by: claude-code, at: "2026-12-17T22:05:42+08:00"}
 ---
 

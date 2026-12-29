@@ -4,9 +4,9 @@ id: anfs-mi44z
 title: "A space's page does not scroll while the pointer is over its repositories' box"
 kind: bug
 state: draft
-unit: ui
-alias: [jigsaw]
-created: 2026-12-28
+unit_id: ui
+name: jigsaw
+created_at: "2026-12-28T18:42:49+08:00"
 generated: {by: claude-code, at: "2026-12-28T18:42:40+08:00"}
 ---
 

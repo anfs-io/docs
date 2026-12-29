@@ -4,8 +4,8 @@ id: anfs-8fdma
 title: "ui: one list-page component (filters model, table, pager), a SQLite index, a page skill"
 kind: idea
 state: done
-unit: ui
-created: 2026-12-19
+unit_id: ui
+created_at: "2026-12-19T06:19:02+08:00"
 generated: {by: claude-code, at: "2026-12-19T06:18:57+08:00"}
 ---
 

@@ -4,9 +4,9 @@ id: anfs-k1hm
 title: "Upgrade clears an old host's leftovers: gone packages' links and trackers, pre-psm skill dirs"
 kind: task
 state: done
-closed: 2026-12-17
-unit: ppm
-created: 2026-12-17
+closed_at: "2026-12-17T00:35:15+08:00"
+unit_id: ppm
+created_at: "2026-12-17T00:35:15+08:00"
 generated: {by: claude-code, at: "2026-12-17T00:20:39+08:00"}
 ---
 

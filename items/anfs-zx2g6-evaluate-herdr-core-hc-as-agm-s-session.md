@@ -5,8 +5,8 @@ title: "Evaluate herdr-core (hc) as agm's session-host adapter: the contract aga
 kind: idea
 state: draft
 tags: [christmas-2026]
-alias: [geode]
-created: 2026-12-23
+name: geode
+created_at: "2026-12-23T05:03:48+08:00"
 generated: {by: claude-code, at: "2026-12-23T05:02:48+08:00"}
 ---
 

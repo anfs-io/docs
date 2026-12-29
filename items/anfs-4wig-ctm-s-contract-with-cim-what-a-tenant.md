@@ -4,10 +4,10 @@ id: anfs-4wig
 title: "ctm's contract with cim: what a tenant operator gets from a site's cloud"
 kind: plan
 state: dropped
-unit: deploy
-alias: [sonar]
-created: 2026-12-17
-closed: 2026-12-29
+unit_id: deploy
+name: sonar
+created_at: "2026-12-17T01:22:50+08:00"
+closed_at: "2026-12-29T11:19:29+08:00"
 generated: {by: claude-code, at: "2026-12-17T01:22:49+08:00"}
 ---
 

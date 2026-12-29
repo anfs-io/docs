@@ -4,10 +4,9 @@ id: anfs-cbec
 title: "pmm is not part of the default install"
 kind: plan
 state: dropped
-unit: machine-images
-alias: [machine-images/05]
-created: 2026-10-13
-closed: 2026-12-24
+unit_id: machine-images
+created_at: "2026-10-13T13:14:01-04:00"
+closed_at: "2026-12-24T17:45:40+08:00"
 ---
 
 > **Superseded 2026-10-19 by the `stacks` unit (`units/stacks.md`).** Kept for the record.

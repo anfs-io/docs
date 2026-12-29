@@ -1,7 +1,7 @@
 ---
 plan: wsm-spaces/01-spaces
 job: wsm-01
-date: 2026-10-21
+created_at: "2026-10-21T20:38:36-04:00"
 ---
 
 # Log: items/anfs-lkuz-spaces.md

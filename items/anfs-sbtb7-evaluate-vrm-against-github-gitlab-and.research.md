@@ -1,6 +1,6 @@
 ---
 type: research
-date: 2026-12-28
+created_at: "2026-12-28T11:38:50+08:00"
 description: "vrm's model is anfs's own; only the forge (CI result, the tag's run, the release page) is a plug, through silo's forge tool; CI by the forge's commit checks, signing by protocol, the tap a wrap"
 generated: {by: claude-code, at: "2026-12-28T11:37:30+08:00"}
 ---

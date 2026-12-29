@@ -1,6 +1,6 @@
 ---
 type: research
-date: 2026-12-29
+created_at: "2026-12-29T10:36:26+08:00"
 description: "A FORMAT 3 store stays a conformant OKF v0.3 bundle under every change acorn proposes, but it keeps OKF's meaning only if type, generated and verified as OKF's maps, the x- prefix and superseded_by stay OKF's; OKF's index.md is a directory listing and its log.md a newest-first history, neither an append-only log."
 generated: {by: claude-code/2.1.358, at: "2026-12-29T10:35:00+08:00"}
 ---

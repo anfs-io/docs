@@ -2,7 +2,7 @@
 type: research
 title: "Orchestrator Evaluation: Firstmate and Paperclip"
 description: Choose how agent orchestrators plug into ANFS as interchangeable front ends
-date: 2026-10-10
+created_at: "2026-10-10T22:42:36-04:00"
 ---
 
 # Orchestrator Evaluation: Firstmate and Paperclip

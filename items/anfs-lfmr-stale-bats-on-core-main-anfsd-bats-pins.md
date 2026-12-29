@@ -4,8 +4,8 @@ id: anfs-lfmr
 title: "Stale bats on core main: anfsd.bats pins v0.5.0, settings.bats undocumented settings"
 kind: bug
 state: done
-unit: agents
-created: 2026-12-16
+unit_id: agents
+created_at: "2026-12-16T21:56:52+08:00"
 generated: {by: claude-code, at: "2026-12-16T21:56:40+08:00"}
 ---
 

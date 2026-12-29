@@ -4,9 +4,9 @@ id: anfs-hau7f
 title: "The shipper drains a backlog at one scope's rate: batches taken fairly across scopes"
 kind: bug
 state: draft
-unit: agents
-alias: [frontier]
-created: 2026-12-24
+unit_id: agents
+name: frontier
+created_at: "2026-12-24T01:29:31+08:00"
 generated: {by: claude-code, at: "2026-12-24T01:22:19+08:00"}
 ---
 

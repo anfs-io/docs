@@ -4,9 +4,9 @@ id: anfs-7xlta
 title: "check.bats: the cache test fails on main (no #w line for ~/.config/anfs/user.list in projects.tsv)"
 kind: bug
 state: done
-unit: chorus
-created: 2026-12-19
-closed: 2026-12-20
+unit_id: chorus
+created_at: "2026-12-19T13:44:21+08:00"
+closed_at: "2026-12-20T07:59:36+08:00"
 generated: {by: claude-code, at: "2026-12-19T13:44:09+08:00"}
 ---
 

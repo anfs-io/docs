@@ -4,9 +4,8 @@ id: anfs-djo3
 title: "Log: pcm/06-logs"
 kind: plan
 state: done
-unit: pcm
-alias: [pcm/06]
-created: 2026-10-22
+unit_id: pcm
+created_at: "2026-10-22T14:00:00+08:00"
 ---
 
 # Log: items/anfs-djo3-logs.md

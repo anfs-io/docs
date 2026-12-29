@@ -4,11 +4,11 @@ id: anfs-9dfza
 title: "Configurable ids: a store.yml's id scheme, allocated by the store engine, its 13 copies gone"
 kind: plan
 state: dropped
-unit: dsm
-after: [anfs-o3ny7]
-alias: [pendant]
-created: 2026-12-28
-closed: 2026-12-28
+unit_id: dsm
+after_ids: [anfs-o3ny7]
+name: pendant
+created_at: "2026-12-28T18:20:48+08:00"
+closed_at: "2026-12-28T18:47:06+08:00"
 generated: {by: claude-code, at: "2026-12-28T18:20:40+08:00"}
 ---
 

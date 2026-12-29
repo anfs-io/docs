@@ -1,6 +1,6 @@
 ---
 type: research
-date: 2026-12-27
+created_at: "2026-12-27T10:52:03+08:00"
 generated: {by: claude-code, at: "2026-12-27T10:51:43+08:00"}
 description: "The phone reaches anfs best through push and writers already built, and the CLI over SSH from Shortcuts; AppleScript and a native app add little"
 ---

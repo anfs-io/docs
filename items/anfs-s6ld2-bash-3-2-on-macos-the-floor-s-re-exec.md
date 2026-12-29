@@ -4,11 +4,11 @@ id: anfs-s6ld2
 title: "Bash 3.2 on macOS: the floor's re-exec keeps PATH, so hooks and children run /bin/bash"
 kind: plan
 state: done
-unit: cross-platform
-after: [anfs-384f5]
-alias: [shebang]
-created: 2026-12-28
-closed: 2026-12-28
+unit_id: cross-platform
+after_ids: [anfs-384f5]
+name: shebang
+created_at: "2026-12-28T06:41:08+08:00"
+closed_at: "2026-12-28T10:39:06+08:00"
 generated: {by: claude-code, at: "2026-12-28T06:40:05+08:00"}
 ---
 

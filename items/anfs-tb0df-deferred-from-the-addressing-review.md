@@ -4,10 +4,10 @@ id: anfs-tb0df
 title: "Deferred: from the addressing review: trust, organisations off GitHub, cross-org delegation, knobs"
 kind: idea
 state: draft
-unit: config
-after: [anfs-25m4x]
-alias: [taco]
-created: 2026-12-22
+unit_id: config
+after_ids: [anfs-25m4x]
+name: taco
+created_at: "2026-12-22T12:00:45+08:00"
 generated: {by: claude-code, at: "2026-12-22T12:00:20+08:00"}
 ---
 

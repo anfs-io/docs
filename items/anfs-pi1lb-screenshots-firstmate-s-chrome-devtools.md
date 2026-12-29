@@ -5,8 +5,8 @@ title: "Screenshots: Firstmate's chrome-devtools-axi, and a headless Chrome that
 kind: idea
 state: draft
 needs: person
-alias: [plumber]
-created: 2026-12-23
+name: plumber
+created_at: "2026-12-23T03:43:04+08:00"
 generated: {by: claude-code, at: "2026-12-23T03:41:46+08:00"}
 ---
 

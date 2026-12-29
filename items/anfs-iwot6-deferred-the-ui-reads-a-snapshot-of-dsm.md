@@ -4,10 +4,10 @@ id: anfs-iwot6
 title: "Deferred: read replicas of dsm's index: one writer per store's host, read-only copies for readers"
 kind: idea
 state: draft
-unit: ui
-after: [anfs-tfja3]
-alias: [crater]
-created: 2026-12-22
+unit_id: ui
+after_ids: [anfs-tfja3]
+name: crater
+created_at: "2026-12-22T08:44:27+08:00"
 generated: {by: claude-code, at: "2026-12-22T08:43:49+08:00"}
 ---
 

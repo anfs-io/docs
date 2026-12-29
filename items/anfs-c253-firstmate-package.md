@@ -4,10 +4,8 @@ id: anfs-c253
 title: "`ai/firstmate` package"
 kind: plan
 state: done
-unit: firstmate-foundation
-alias: [firstmate-foundation/02]
-created: 2026-10-10
-v1_status: "complete"
+unit_id: firstmate-foundation
+created_at: "2026-10-10T22:42:36-04:00"
 ---
 
 # Plan 02: `ai/firstmate` package

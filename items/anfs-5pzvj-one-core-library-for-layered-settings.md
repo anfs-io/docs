@@ -4,8 +4,8 @@ id: anfs-5pzvj
 title: "One core library for layered settings and policies with provenance (layers.sh), adopted"
 kind: task
 state: done
-unit: config
-created: 2026-12-23
+unit_id: config
+created_at: "2026-12-23T06:55:46+08:00"
 generated: {by: claude-code, at: "2026-12-23T06:27:03+08:00"}
 ---
 

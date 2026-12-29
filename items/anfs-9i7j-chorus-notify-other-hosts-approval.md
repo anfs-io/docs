@@ -4,9 +4,9 @@ id: anfs-9i7j
 title: "chorus-notify: other hosts' approval.requested and run.resolved, without doubling"
 kind: idea
 state: done
-unit: remote-agents
-created: 2026-12-15
-closed: 2026-12-20
+unit_id: remote-agents
+created_at: "2026-12-15T19:46:31+08:00"
+closed_at: "2026-12-20T09:55:10+08:00"
 generated: {by: claude-code, at: "2026-12-15T19:45:42+08:00"}
 ---
 

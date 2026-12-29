@@ -1,7 +1,7 @@
 ---
 plan: agents/06-coordinator (to-stack)
 job: claude-to-stack
-date: 2026-10-27
+created_at: "2026-10-27T14:00:00+08:00"
 ---
 
 # Log: the Claude Code adapter moves to stack/claude

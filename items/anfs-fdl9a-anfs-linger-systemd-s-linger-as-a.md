@@ -4,11 +4,11 @@ id: anfs-fdl9a
 title: "anfs/linger: systemd's linger as a package, shown in the plan and undone by remove and implode"
 kind: task
 state: draft
-unit: ppm
-after: [anfs-k61py]
+unit_id: ppm
+after_ids: [anfs-k61py]
 tags: [fleet]
-alias: [quail]
-created: 2026-12-23
+name: quail
+created_at: "2026-12-23T20:38:58+08:00"
 generated: {by: claude-code, at: "2026-12-23T20:38:49+08:00"}
 ---
 

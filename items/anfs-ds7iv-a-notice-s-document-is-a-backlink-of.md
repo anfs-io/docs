@@ -4,9 +4,9 @@ id: anfs-ds7iv
 title: "A notice's document is a backlink of that document; the ui's document page lists its references"
 kind: task
 state: draft
-unit: dsm
-alias: [banyan]
-created: 2026-12-19
+unit_id: dsm
+name: banyan
+created_at: "2026-12-19T20:00:49+08:00"
 generated: {by: claude-code, at: "2026-12-19T19:59:38+08:00"}
 ---
 

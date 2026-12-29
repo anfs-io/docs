@@ -4,10 +4,10 @@ id: anfs-b4njp
 title: "Evaluate: Grafana dashboards and mixins upstream vs our telemetry dashboards (adopt, replace)"
 kind: plan
 state: draft
-unit: operations
+unit_id: operations
 needs: person
-alias: [bracken]
-created: 2026-12-19
+name: bracken
+created_at: "2026-12-19T16:57:17+08:00"
 generated: {by: claude-code, at: "2026-12-19T16:55:22+08:00"}
 ---
 

@@ -3,9 +3,9 @@ type: item
 id: anfs-98gdy
 title: "space.yml by tool: the space's own keys at the top, then one block per package that reads it"
 kind: plan
-unit: wsm-spaces
-created: 2026-12-24
-closed: 2026-12-24
+unit_id: wsm-spaces
+created_at: "2026-12-24T12:01:39+08:00"
+closed_at: "2026-12-24T14:59:17+08:00"
 generated: {by: claude-code, at: "2026-12-24T11:58:39+08:00"}
 state: done
 ---

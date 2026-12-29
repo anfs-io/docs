@@ -4,9 +4,9 @@ id: anfs-1n1n1
 title: "pmm's hypervisor seam: a driver per engine (QEMU, tart) inside pmm, at its next engine change"
 kind: task
 state: draft
-unit: machines
-alias: [raccoon]
-created: 2026-12-28
+unit_id: machines
+name: raccoon
+created_at: "2026-12-28T11:07:44+08:00"
 generated: {by: claude-code, at: "2026-12-28T11:07:36+08:00"}
 ---
 

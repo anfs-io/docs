@@ -4,8 +4,8 @@ id: anfs-z4jh4
 title: "bosun: the Ruby harness spike as a harness package, tested e2e as a space's coordinator"
 kind: plan
 state: draft
-alias: [lilac]
-created: 2026-12-24
+name: lilac
+created_at: "2026-12-24T17:08:35+08:00"
 generated: {by: claude-code, at: "2026-12-24T17:08:34+08:00"}
 ---
 

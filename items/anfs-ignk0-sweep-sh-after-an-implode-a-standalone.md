@@ -4,12 +4,12 @@ id: anfs-ignk0
 title: "sweep.sh: after an implode, a standalone report of anything anfs left, and --clean to move it aside"
 kind: task
 state: draft
-unit: setup
-after: [anfs-g3v89]
+unit_id: setup
+after_ids: [anfs-g3v89]
 needs: person
 tags: [fleet]
-alias: [siskin]
-created: 2026-12-24
+name: siskin
+created_at: "2026-12-24T02:52:58+08:00"
 generated: {by: claude-code, at: "2026-12-24T02:52:58+08:00"}
 ---
 

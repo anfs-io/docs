@@ -4,11 +4,11 @@ id: anfs-1edxb
 title: "Jira, Asana and other large-installed-base ticket systems as task backends, after Linear"
 kind: idea
 state: dropped
-unit: dsm
-after: [anfs-z5jx6]
-alias: [moon]
-created: 2026-12-28
-closed: 2026-12-28
+unit_id: dsm
+after_ids: [anfs-z5jx6]
+name: moon
+created_at: "2026-12-28T11:26:45+08:00"
+closed_at: "2026-12-28T16:39:33+08:00"
 generated: {by: claude-code, at: "2026-12-28T11:26:37+08:00"}
 ---
 

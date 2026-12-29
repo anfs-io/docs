@@ -4,10 +4,10 @@ id: anfs-djez2
 title: "Epic: move to production: anfsd running an organisation's hosts"
 kind: plan
 state: draft
-unit: operations
+unit_id: operations
 tags: [fleet]
-alias: [hallway]
-created: 2026-12-24
+name: hallway
+created_at: "2026-12-24T01:29:31+08:00"
 generated: {by: claude-code, at: "2026-12-24T01:21:59+08:00"}
 ---
 

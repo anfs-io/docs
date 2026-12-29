@@ -4,9 +4,9 @@ id: anfs-x8pq
 title: "bus: a 1Password/Touch ID timeout reads as 'no password for this host'"
 kind: bug
 state: done
-unit: remote-agents
-created: 2026-12-16
-closed: 2026-12-16
+unit_id: remote-agents
+created_at: "2026-12-16T05:30:14+08:00"
+closed_at: "2026-12-16T07:14:35+08:00"
 generated: {by: claude-code, at: "2026-12-16T05:30:14+08:00"}
 ---
 

@@ -4,9 +4,8 @@ id: anfs-w4gw
 title: "`lib/anfs/skill.sh`, `wsm skill`, and `skills:` and `links:` in `space.yml`"
 kind: plan
 state: done
-unit: wsm-spaces
-alias: [wsm-spaces/03]
-created: 2026-10-21
+unit_id: wsm-spaces
+created_at: "2026-10-21T17:26:48-04:00"
 ---
 
 # Plan 03 — `lib/anfs/skill.sh`, `wsm skill`, and `skills:` and `links:` in `space.yml`

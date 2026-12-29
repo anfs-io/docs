@@ -1,7 +1,7 @@
 ---
 plan: agents/06-coordinator (wsm-d)
 job: wsm-d
-date: 2026-10-28
+created_at: "2026-10-28T14:00:00+08:00"
 ---
 
 # Log: the Claude Code adapter to `wsm.d/claude`, `ANFS_ENABLED` to wsm as `WSM_ANFS`

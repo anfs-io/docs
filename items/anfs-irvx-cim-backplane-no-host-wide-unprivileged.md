@@ -4,10 +4,10 @@ id: anfs-irvx
 title: "cim backplane: no host-wide unprivileged_port_start=53; give the service its ports"
 kind: task
 state: dropped
-unit: machine-images
-alias: [pepper]
-created: 2026-12-17
-closed: 2026-12-29
+unit_id: machine-images
+name: pepper
+created_at: "2026-12-17T22:08:23+08:00"
+closed_at: "2026-12-29T11:24:48+08:00"
 generated: {by: claude-code, at: "2026-12-17T22:08:21+08:00"}
 ---
 

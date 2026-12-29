@@ -4,9 +4,9 @@ id: anfs-pcvv
 title: "stack/txtx: the linux-arm64 source build fails on the supervisor_ui feature"
 kind: bug
 state: done
-unit: stacks
-created: 2026-12-16
-closed: 2026-12-24
+unit_id: stacks
+created_at: "2026-12-16T13:13:39+08:00"
+closed_at: "2026-12-24T17:42:32+08:00"
 generated: {by: claude-code, at: "2026-12-16T13:13:39+08:00"}
 ---
 

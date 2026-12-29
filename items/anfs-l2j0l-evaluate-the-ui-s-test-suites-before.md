@@ -4,9 +4,9 @@ id: anfs-l2j0l
 title: "Evaluate: the ui's test suites before Minitest and the Ruby SDK: what to keep, drop and rewrite"
 kind: idea
 state: draft
-unit: ui
-alias: [kiwi]
-created: 2026-12-21
+unit_id: ui
+name: kiwi
+created_at: "2026-12-21T11:13:07+08:00"
 generated: {by: claude-code, at: "2026-12-21T11:11:30+08:00"}
 ---
 

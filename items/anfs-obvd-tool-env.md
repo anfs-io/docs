@@ -4,9 +4,8 @@ id: anfs-obvd
 title: "Each tool's `<tool>.env`, one loader, `anfs.conf` gone"
 kind: plan
 state: done
-unit: config
-alias: [config/01]
-created: 2026-10-21
+unit_id: config
+created_at: "2026-10-21T21:49:21-04:00"
 ---
 
 # Plan 01 — Each tool's `<tool>.env`, one loader, `anfs.conf` gone

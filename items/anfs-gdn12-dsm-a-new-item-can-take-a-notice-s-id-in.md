@@ -4,9 +4,9 @@ id: anfs-gdn12
 title: "dsm: a new item can take a notice's id in a store that is also the register (anfs/docs)"
 kind: bug
 state: done
-unit: dsm
-created: 2026-12-24
-closed: 2026-12-24
+unit_id: dsm
+created_at: "2026-12-24T05:40:29+08:00"
+closed_at: "2026-12-24T05:57:56+08:00"
 generated: {by: claude-code, at: "2026-12-24T05:40:06+08:00"}
 ---
 

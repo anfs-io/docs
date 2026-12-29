@@ -4,9 +4,9 @@ id: anfs-1e99h
 title: "Services depend on infrastructure only: agm and anfsd talk over the bus, not each other"
 kind: plan
 state: ready
-unit: agents
-alias: [haven]
-created: 2026-12-24
+unit_id: agents
+name: haven
+created_at: "2026-12-24T11:41:45+08:00"
 generated: {by: claude-code, at: "2026-12-24T11:41:45+08:00"}
 needs: person
 ---

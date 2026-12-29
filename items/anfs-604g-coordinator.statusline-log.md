@@ -1,7 +1,7 @@
 ---
 plan: agents/06-coordinator (status line)
 job: claude-status
-date: 2026-10-24
+created_at: "2026-10-24T15:57:41-04:00"
 ---
 
 # Log: the coordinator's status line

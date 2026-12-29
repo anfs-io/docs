@@ -4,9 +4,9 @@ id: anfs-zf0q
 title: "pmm snapshot list doesn't see a project tart machine's snapshots"
 kind: bug
 state: done
-unit: machines
-created: 2026-12-16
-closed: 2026-12-24
+unit_id: machines
+created_at: "2026-12-16T07:26:25+08:00"
+closed_at: "2026-12-24T18:02:27+08:00"
 generated: {by: claude-code, at: "2026-12-16T07:26:25+08:00"}
 ---
 

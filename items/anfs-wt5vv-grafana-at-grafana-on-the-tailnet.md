@@ -4,9 +4,9 @@ id: anfs-wt5vv
 title: "Grafana at /grafana on the tailnet: tailscale serve, sub-path, auth.proxy on Tailscale identity"
 kind: plan
 state: done
-unit: operations
-created: 2026-12-19
-closed: 2026-12-19
+unit_id: operations
+created_at: "2026-12-19T12:46:16+08:00"
+closed_at: "2026-12-19T13:23:08+08:00"
 generated: {by: claude-code, at: "2026-12-19T12:42:53+08:00"}
 ---
 

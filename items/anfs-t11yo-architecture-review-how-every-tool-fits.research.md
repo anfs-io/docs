@@ -1,6 +1,6 @@
 ---
 type: research
-date: 2026-12-28
+created_at: "2026-12-28T10:16:14+08:00"
 description: "anfs owns its contracts and its coordinating layer, wraps one engine where the engines differ only in settings (NATS, Podman, Tailscale's client), and plugs where a second implementation is real and differs in code (secrets, harnesses, task backends, model providers, forges, chat); the bus stays NATS inside, met at the edge by bridges; one declaration shape generalises vsm's and lamb's backends."
 generated: {by: claude-code, at: "2026-12-28T12:00:00+08:00"}
 ---

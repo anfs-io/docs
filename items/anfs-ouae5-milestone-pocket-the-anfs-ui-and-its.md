@@ -4,10 +4,10 @@ id: anfs-ouae5
 title: "Epic: pocket, the anfs ui and its notifications on the phone"
 kind: plan
 state: draft
-unit: ui
-after: [anfs-l3ntf]
-alias: [marsh]
-created: 2026-12-28
+unit_id: ui
+after_ids: [anfs-l3ntf]
+name: marsh
+created_at: "2026-12-28T16:59:45+08:00"
 generated: {by: claude-code, at: "2026-12-28T16:59:36+08:00"}
 ---
 

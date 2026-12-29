@@ -4,11 +4,11 @@ id: anfs-gdrxe
 title: "Review the four open security designs with eclipse, at the keyboard"
 kind: task
 state: draft
-unit: agents
-after: [anfs-7qwxj]
+unit_id: agents
+after_ids: [anfs-7qwxj]
 needs: person
-alias: [bowling]
-created: 2026-12-27
+name: bowling
+created_at: "2026-12-27T12:08:42+08:00"
 generated: {by: claude-code, at: "2026-12-27T12:08:34+08:00"}
 ---
 

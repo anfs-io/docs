@@ -4,9 +4,9 @@ id: anfs-3ykjw
 title: "The human seam: an agent-native department working with departments still at human speed"
 kind: idea
 state: draft
-unit: agents
-alias: [castle]
-created: 2026-12-21
+unit_id: agents
+name: castle
+created_at: "2026-12-21T08:30:57+08:00"
 generated: {by: claude-code, at: "2026-12-21T08:30:50+08:00"}
 ---
 # The human seam: an agent-native department working with departments still at human speed

@@ -1,7 +1,7 @@
 ---
 plan: remote-agents/03-one-bus
 job: one-bus
-date: 2026-12-15
+created_at: "2026-12-15T19:07:57+08:00"
 ---
 
 # Log: items/anfs-l00k-one-bus.md

@@ -4,9 +4,9 @@ id: anfs-4ysxi
 title: "dsm: a register that is only a register (notices, no items) is a store"
 kind: idea
 state: done
-unit: chorus
-created: 2026-12-19
-closed: 2026-12-20
+unit_id: chorus
+created_at: "2026-12-19T19:37:11+08:00"
+closed_at: "2026-12-20T09:04:16+08:00"
 generated: {by: claude-code, at: "2026-12-19T19:36:29+08:00"}
 ---
 

@@ -4,9 +4,9 @@ id: anfs-kva5t
 title: "This Mac in its own Grafana: node_exporter on macOS through ppm, scraped by local telemetry"
 kind: plan
 state: done
-unit: operations
-created: 2026-12-19
-closed: 2026-12-19
+unit_id: operations
+created_at: "2026-12-19T13:44:45+08:00"
+closed_at: "2026-12-19T13:52:30+08:00"
 generated: {by: claude-code, at: "2026-12-19T13:44:44+08:00"}
 ---
 

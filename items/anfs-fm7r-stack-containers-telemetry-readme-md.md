@@ -4,10 +4,10 @@ id: anfs-fm7r
 title: "stack/containers/telemetry/README.md names `~/.config/pcm/registry.yml`"
 kind: idea
 state: draft
-unit: pcm
+unit_id: pcm
 tags: [toolkit]
-alias: [flagship]
-created: 2026-12-13
+name: flagship
+created_at: "2026-12-13T14:00:00+08:00"
 ---
 
 # stack/containers/telemetry/README.md names `~/.config/pcm/registry.yml`

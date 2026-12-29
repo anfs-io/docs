@@ -4,9 +4,9 @@ id: anfs-1z1y
 title: "ppm: `remove` does nothing when the package's directory is gone from its source"
 kind: bug
 state: draft
-unit: ppm
-alias: [charcoal]
-created: 2026-12-12
+unit_id: ppm
+name: charcoal
+created_at: "2026-12-12T14:00:00+08:00"
 ---
 
 # ppm: `remove` does nothing when the package's directory is gone from its source

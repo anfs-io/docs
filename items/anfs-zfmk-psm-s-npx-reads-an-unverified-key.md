@@ -4,10 +4,10 @@ id: anfs-zfmk
 title: "psm's npx `version` reads an unverified key"
 kind: idea
 state: draft
-unit: catalog
+unit_id: catalog
 tags: [toolkit]
-alias: [empire]
-created: 2026-12-14
+name: empire
+created_at: "2026-12-14T14:00:00+08:00"
 ---
 
 # psm's npx `version` reads an unverified key

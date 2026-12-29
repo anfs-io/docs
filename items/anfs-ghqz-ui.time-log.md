@@ -1,7 +1,7 @@
 ---
 plan: agents/03-ui (ui-time)
 job: ui-time
-date: 2026-10-24
+created_at: "2026-10-24T14:00:00+08:00"
 ---
 
 # Log: ui-time (local times, Activity's empty state, Push)

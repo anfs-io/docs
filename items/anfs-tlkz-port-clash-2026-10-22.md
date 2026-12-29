@@ -4,10 +4,10 @@ id: anfs-tlkz
 title: "Port clash (2026-10-22)"
 kind: idea
 state: draft
-unit: pcm
+unit_id: pcm
 tags: [sources]
-alias: [raven]
-created: 2026-10-22
+name: raven
+created_at: "2026-10-22T14:00:00+08:00"
 ---
 
 # Port clash (2026-10-22)

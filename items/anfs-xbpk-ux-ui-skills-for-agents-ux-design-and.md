@@ -4,9 +4,9 @@ id: anfs-xbpk
 title: "UX/UI skills for agents: ux-design and ruby-ui in stack"
 kind: task
 state: done
-unit: harnesses
-created: 2026-12-16
-closed: 2026-12-16
+unit_id: harnesses
+created_at: "2026-12-16T05:28:21+08:00"
+closed_at: "2026-12-16T05:28:21+08:00"
 generated: {by: claude-code, at: "2026-12-16T05:21:44+08:00"}
 ---
 

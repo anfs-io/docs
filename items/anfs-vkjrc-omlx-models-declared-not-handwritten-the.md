@@ -5,8 +5,8 @@ title: "oMLX models declared, not handwritten: the package applies a model list;
 kind: idea
 state: draft
 tags: [christmas-2026]
-alias: [elbow]
-created: 2026-12-23
+name: elbow
+created_at: "2026-12-23T03:00:39+08:00"
 generated: {by: claude-code, at: "2026-12-23T03:00:39+08:00"}
 ---
 

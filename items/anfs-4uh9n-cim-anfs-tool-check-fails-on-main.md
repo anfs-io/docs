@@ -4,9 +4,9 @@ id: anfs-4uh9n
 title: "cim: anfs tool check fails on main (undocumented settings, help too long and wide)"
 kind: bug
 state: done
-unit: deploy
-created: 2026-12-19
-closed: 2026-12-22
+unit_id: deploy
+created_at: "2026-12-19T16:56:20+08:00"
+closed_at: "2026-12-22T06:00:30+08:00"
 generated: {by: claude-code, at: "2026-12-19T16:55:22+08:00"}
 ---
 

@@ -4,10 +4,8 @@ id: anfs-yp0x
 title: "vsm's core, user scope, against a stub plugin"
 kind: plan
 state: done
-unit: vsm
-alias: [vsm/01]
-created: 2026-12-12
-v1_status: "built"
+unit_id: vsm
+created_at: "2026-12-12T16:34:25+08:00"
 ---
 
 # Plan 01: vsm's core, user scope, against a stub plugin

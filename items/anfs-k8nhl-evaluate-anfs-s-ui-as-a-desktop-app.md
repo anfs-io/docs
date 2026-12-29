@@ -4,11 +4,11 @@ id: anfs-k8nhl
 title: "Evaluate: anfs's ui as a desktop app (Electron, Tauri, a native shell, a PWA, Herdr mods)"
 kind: idea
 state: ready
-unit: ui
+unit_id: ui
 needs: person
 tags: [ecosystem]
-alias: [quark]
-created: 2026-12-24
+name: quark
+created_at: "2026-12-24T15:31:47+08:00"
 generated: {by: claude-code, at: "2026-12-24T15:29:16+08:00"}
 ---
 

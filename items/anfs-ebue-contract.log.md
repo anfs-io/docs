@@ -1,7 +1,7 @@
 ---
 plan: secrets/01-contract
 branch: secrets-01 (stack, docs)
-date: 2026-12-12
+created_at: "2026-12-12T18:22:28+08:00"
 ---
 
 # Log: items/anfs-ebue-contract.md

@@ -1,7 +1,7 @@
 ---
 plan: agents/02c-podman
 job: agents-02c
-date: 2026-10-23
+created_at: "2026-10-23T15:21:31-04:00"
 ---
 
 # Log: agents/02c, podman events into the bus

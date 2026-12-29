@@ -4,10 +4,9 @@ id: anfs-hqzm
 title: "The Claude Code adapter to `wsm.d/claude`, `ANFS_ENABLED` to wsm as `WSM_ANFS`"
 kind: plan
 state: done
-unit: agents
-alias: [units/agents/06-coordinator/wsm-d.md, wsm-d]
-created: 2026-10-28
-closed: 2026-10-28
+unit_id: agents
+created_at: "2026-10-28T14:00:00+08:00"
+closed_at: "2026-10-28T14:00:00+08:00"
 generated: {by: claude-code, at: "2026-12-15T19:54:12+08:00"}
 ---
 

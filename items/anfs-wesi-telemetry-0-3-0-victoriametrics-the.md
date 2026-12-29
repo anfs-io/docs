@@ -4,9 +4,9 @@ id: anfs-wesi
 title: "telemetry 0.3.0: VictoriaMetrics, the metrics pipeline, Grafana source, bind hook"
 kind: plan
 state: done
-unit: operations
-created: 2026-12-17
-closed: 2026-12-17
+unit_id: operations
+created_at: "2026-12-17T22:17:29+08:00"
+closed_at: "2026-12-17T22:41:49+08:00"
 generated: {by: claude-code, at: "2026-12-17T22:17:25+08:00"}
 ---
 

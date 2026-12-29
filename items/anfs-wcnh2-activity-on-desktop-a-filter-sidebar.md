@@ -4,10 +4,10 @@ id: anfs-wcnh2
 title: "Activity on desktop: a filter sidebar beside the table; an icon rail for the areas (a trial)"
 kind: task
 state: done
-repos: [core]
-unit: ui
-after: [anfs-krb5q]
-created: 2026-12-18
+repo_names: [kernel]
+unit_id: ui
+after_ids: [anfs-krb5q]
+created_at: "2026-12-18T14:53:25+08:00"
 generated: {by: claude-code, at: "2026-12-18T14:53:19+08:00"}
 ---
 

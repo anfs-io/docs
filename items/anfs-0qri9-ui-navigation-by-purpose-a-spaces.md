@@ -5,8 +5,8 @@ title: "UI navigation by purpose: a Spaces accordion, space home pages, Infrastr
 kind: idea
 state: draft
 tags: [christmas-2026]
-alias: [goggle]
-created: 2026-12-23
+name: goggle
+created_at: "2026-12-23T02:39:00+08:00"
 generated: {by: claude-code, at: "2026-12-23T02:39:00+08:00"}
 ---
 

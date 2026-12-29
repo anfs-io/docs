@@ -4,9 +4,9 @@ id: anfs-l8k3
 title: "pcm ls fails silently when a service's definition is in an inactive source"
 kind: bug
 state: done
-unit: config
-created: 2026-12-16
-closed: 2026-12-16
+unit_id: config
+created_at: "2026-12-16T16:22:58+08:00"
+closed_at: "2026-12-16T16:29:02+08:00"
 generated: {by: claude-code, at: "2026-12-16T16:22:58+08:00"}
 ---
 

@@ -1,6 +1,6 @@
 ---
 type: research
-date: 2026-12-24
+created_at: "2026-12-24T13:28:31+08:00"
 description: "herdr-core has no plugins (labels, documents, events only); the Herdr app has JS mods; labels on agm's sessions and an anfs mod fit, and the app's home joins anfs-97sld's list"
 generated: {by: claude-code, at: "2026-12-24T13:27:51+08:00"}
 ---

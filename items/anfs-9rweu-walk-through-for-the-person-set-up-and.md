@@ -4,11 +4,11 @@ id: anfs-9rweu
 title: "Walk-through for the person: set up and tear down the Roteoh-LGAT link from both Macs, by CLI"
 kind: task
 state: draft
-unit: remote-agents
-after: [anfs-74cd8, anfs-3nxei]
+unit_id: remote-agents
+after_ids: [anfs-74cd8, anfs-3nxei]
 needs: person
-alias: [candor]
-created: 2026-12-29
+name: candor
+created_at: "2026-12-29T05:38:13+08:00"
 generated: {by: claude-code, at: "2026-12-29T05:38:05+08:00"}
 ---
 

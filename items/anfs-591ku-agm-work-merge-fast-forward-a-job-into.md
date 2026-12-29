@@ -4,10 +4,10 @@ id: anfs-591ku
 title: "agm work merge: fast-forward a job into its sources' main, checked, with source.updated"
 kind: task
 state: draft
-unit: agents
-after: [anfs-k3ehi]
-alias: [satin]
-created: 2026-12-24
+unit_id: agents
+after_ids: [anfs-k3ehi]
+name: satin
+created_at: "2026-12-24T02:38:11+08:00"
 generated: {by: claude-code, at: "2026-12-24T02:37:06+08:00"}
 ---
 

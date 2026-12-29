@@ -4,10 +4,10 @@ id: anfs-1wpy
 title: "ctm console later: ctm verifies the forwarded token, other sites over ssh, own VM"
 kind: idea
 state: draft
-unit: deploy
-after: [anfs-ru5z]
-alias: [stockade]
-created: 2026-12-17
+unit_id: deploy
+after_ids: [anfs-ru5z]
+name: stockade
+created_at: "2026-12-17T21:26:09+08:00"
 generated: {by: claude-code, at: "2026-12-17T21:26:08+08:00"}
 ---
 

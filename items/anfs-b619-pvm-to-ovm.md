@@ -4,9 +4,8 @@ id: anfs-b619
 title: "pvm leaves core as `ovm`, in `stack/obsidian`; vaults stop being a resource"
 kind: plan
 state: done
-unit: ovm
-alias: [ovm/01]
-created: 2026-10-21
+unit_id: ovm
+created_at: "2026-10-21T16:23:56-04:00"
 ---
 
 # Plan 01 — pvm leaves core as `ovm`, in `stack/obsidian`; vaults stop being a resource

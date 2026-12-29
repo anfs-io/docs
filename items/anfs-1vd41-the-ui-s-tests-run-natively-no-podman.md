@@ -4,9 +4,9 @@ id: anfs-1vd41
 title: "The ui's tests run natively: no podman image for a ui that runs natively"
 kind: task
 state: draft
-unit: ui
-alias: [angle]
-created: 2026-12-27
+unit_id: ui
+name: angle
+created_at: "2026-12-27T05:33:35+08:00"
 generated: {by: claude-code, at: "2026-12-27T05:33:27+08:00"}
 ---
 

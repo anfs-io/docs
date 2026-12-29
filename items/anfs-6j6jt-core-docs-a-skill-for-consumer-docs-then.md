@@ -4,10 +4,10 @@ id: anfs-6j6jt
 title: "core/docs: a skill for consumer docs, then an audit that documents organisations, spaces, policy"
 kind: plan
 state: draft
-unit: docs-cleanup
-after: [anfs-2l8z9]
-alias: [grapevine]
-created: 2026-12-22
+unit_id: docs-cleanup
+after_ids: [anfs-2l8z9]
+name: grapevine
+created_at: "2026-12-22T15:03:57+08:00"
 generated: {by: claude-code, at: "2026-12-22T15:03:47+08:00"}
 ---
 

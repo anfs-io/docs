@@ -4,10 +4,10 @@ id: anfs-10ax8
 title: "pim: pinned blueprints and providers; the orchestrator and its Terragrunt tripwire"
 kind: plan
 state: draft
-unit: deploy
-after: [anfs-w6lbp]
-alias: [teacup]
-created: 2026-12-22
+unit_id: deploy
+after_ids: [anfs-w6lbp]
+name: teacup
+created_at: "2026-12-22T17:15:20+08:00"
 generated: {by: claude-code, at: "2026-12-22T17:14:57+08:00"}
 ---
 

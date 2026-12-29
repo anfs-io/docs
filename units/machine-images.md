@@ -3,7 +3,6 @@ type: unit
 id: machine-images
 objective: "Machine images are pmm's, as container images are pcm's — one tool, an image directory that holds everything that defines it, and provisioning open to any provisioner"
 state: idea
-v1_status: "pending"
 ---
 
 Brings VM images into line with the rest of the toolkit. Today `pim` builds and `pmm` runs, the

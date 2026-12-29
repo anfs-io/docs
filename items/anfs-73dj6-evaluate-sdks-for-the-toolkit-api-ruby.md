@@ -4,10 +4,10 @@ id: anfs-73dj6
 title: "Evaluate: SDKs for the toolkit API (Ruby, Python, TypeScript) from one schema derived from cli_cmd"
 kind: idea
 state: draft
-unit: toolkit-api
+unit_id: toolkit-api
 needs: person
-alias: [ladle]
-created: 2026-12-21
+name: ladle
+created_at: "2026-12-21T09:41:16+08:00"
 generated: {by: claude-code, at: "2026-12-21T09:39:13+08:00"}
 ---
 

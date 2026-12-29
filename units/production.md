@@ -3,7 +3,6 @@ type: unit
 id: production
 objective: "You can trust it — dependency installation is correct, deduplicated, and ordered"
 state: active
-v1_status: "complete"
 ---
 
 Production tier for dependency graph resolution. Replaces the recursive subprocess install pattern with up-front graph resolution, topological sorting, and deduplication.

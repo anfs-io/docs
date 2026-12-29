@@ -4,10 +4,10 @@ id: anfs-zq6a
 title: "vsm/05's leftovers (Bitwarden)"
 kind: idea
 state: draft
-unit: vsm
+unit_id: vsm
 tags: [toolkit, fleet]
-alias: [gong]
-created: 2026-12-15
+name: gong
+created_at: "2026-12-15T19:32:15+08:00"
 ---
 
 # vsm/05's leftovers (Bitwarden)

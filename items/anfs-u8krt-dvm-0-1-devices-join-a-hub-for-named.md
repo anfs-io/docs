@@ -4,11 +4,11 @@ id: anfs-u8krt
 title: "dvm 0.1: leaves join a hub for named spaces: invite, join, approve, with git and public keys only"
 kind: plan
 state: draft
-unit: agents
+unit_id: agents
 needs: person
 tags: [fleet]
-alias: [plaza]
-created: 2026-12-21
+name: plaza
+created_at: "2026-12-21T10:27:21+08:00"
 generated: {by: claude-code, at: "2026-12-21T10:27:13+08:00"}
 ---
 # dvm 0.1: leaves join a hub for named spaces: invite, join, approve, with git and public keys only

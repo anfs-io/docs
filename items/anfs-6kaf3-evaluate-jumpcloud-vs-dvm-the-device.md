@@ -4,11 +4,11 @@ id: anfs-6kaf3
 title: "Evaluate: JumpCloud vs dvm, the device manager (lift, gaps): what fits a small git-backed toolkit"
 kind: idea
 state: draft
-unit: agents
+unit_id: agents
 needs: person
 tags: [fleet]
-alias: [emu]
-created: 2026-12-21
+name: emu
+created_at: "2026-12-21T10:04:09+08:00"
 generated: {by: claude-code, at: "2026-12-21T10:01:43+08:00"}
 ---
 

@@ -4,10 +4,10 @@ id: anfs-pj692
 title: "cim truenas kind: set the NAS's interfaces (static compute and storage addresses)"
 kind: task
 state: dropped
-unit: machine-images
-alias: [lasso]
-created: 2026-12-17
-closed: 2026-12-29
+unit_id: machine-images
+name: lasso
+created_at: "2026-12-17T23:49:37+08:00"
+closed_at: "2026-12-29T11:27:13+08:00"
 generated: {by: claude-code, at: "2026-12-17T23:49:36+08:00"}
 ---
 

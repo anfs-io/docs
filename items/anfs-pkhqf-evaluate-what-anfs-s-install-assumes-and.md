@@ -4,11 +4,11 @@ id: anfs-pkhqf
 title: "Evaluate: what anfs's install assumes, and how careful installers check first (preflight)"
 kind: idea
 state: draft
-unit: setup
+unit_id: setup
 needs: person
 tags: [fleet]
-alias: [bottle]
-created: 2026-12-21
+name: bottle
+created_at: "2026-12-21T10:53:39+08:00"
 generated: {by: claude-code, at: "2026-12-21T10:52:00+08:00"}
 ---
 

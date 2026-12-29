@@ -2,8 +2,8 @@
 type: note
 title: "A job's sandbox, for developers"
 description: "What agm's job sandbox moves into the job (the XDG and ANFS homes) and what stays the host's (HOME, launchd, the bus), how to use it, the guards, and its limits today."
-unit: agm
-items: [anfs-bh2q9, anfs-1v8a2, anfs-xdfw1, anfs-dvzsb]
+unit_id: agm
+item_ids: [anfs-bh2q9, anfs-1v8a2, anfs-xdfw1, anfs-dvzsb]
 ---
 
 # A job's sandbox, for developers

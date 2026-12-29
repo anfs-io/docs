@@ -4,9 +4,9 @@ id: anfs-cbis5
 title: "Spike: Grafana behind tailscale serve on a unix socket (closes anfs-sakp8 on site hosts)"
 kind: task
 state: done
-unit: operations
-created: 2026-12-19
-closed: 2026-12-19
+unit_id: operations
+created_at: "2026-12-19T15:17:43+08:00"
+closed_at: "2026-12-19T17:02:08+08:00"
 generated: {by: claude-code, at: "2026-12-19T15:17:42+08:00"}
 ---
 

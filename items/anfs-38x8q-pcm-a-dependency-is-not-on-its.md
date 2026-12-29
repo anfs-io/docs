@@ -4,9 +4,9 @@ id: anfs-38x8q
 title: "pcm: a dependency is not on its dependents' network (found with telemetry)"
 kind: task
 state: done
-unit: pcm
-created: 2026-12-17
-closed: 2026-12-24
+unit_id: pcm
+created_at: "2026-12-17T22:34:30+08:00"
+closed_at: "2026-12-24T17:52:16+08:00"
 generated: {by: claude-code, at: "2026-12-17T22:34:29+08:00"}
 ---
 

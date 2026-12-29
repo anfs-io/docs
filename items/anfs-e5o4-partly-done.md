@@ -4,10 +4,10 @@ id: anfs-e5o4
 title: "iso's catalog lookup onto the source library (blocked: iso needs an entries mode)"
 kind: idea
 state: draft
-unit: linker
+unit_id: linker
 tags: [toolkit]
-alias: [carob]
-created: 2026-12-15
+name: carob
+created_at: "2026-12-15T19:32:15+08:00"
 ---
 
 # Partly done

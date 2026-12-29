@@ -1,7 +1,7 @@
 ---
 plan: secrets/03-values
 branch: secrets-03 (stack, rjayroach, docs)
-date: 2026-12-12
+created_at: "2026-12-12T19:57:30+08:00"
 ---
 
 # Log: items/anfs-u8k0-values.md

@@ -4,8 +4,8 @@ id: anfs-68da4
 title: "anfs ui restart unloads the ui and cannot load it again from a non-GUI shell"
 kind: bug
 state: done
-created: 2026-12-24
-closed: 2026-12-24
+created_at: "2026-12-24T16:23:46+08:00"
+closed_at: "2026-12-24T16:33:27+08:00"
 generated: {by: claude-code, at: "2026-12-24T16:23:46+08:00"}
 ---
 

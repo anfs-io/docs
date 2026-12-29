@@ -4,9 +4,9 @@ id: anfs-5s1n
 title: "Evaluate chezmoi as the dotfile engine ppm wraps"
 kind: plan
 state: done
-unit: ppm
-created: 2026-12-16
-closed: 2026-12-16
+unit_id: ppm
+created_at: "2026-12-16T16:37:11+08:00"
+closed_at: "2026-12-16T16:48:39+08:00"
 generated: {by: claude-code, at: "2026-12-16T16:37:10+08:00"}
 ---
 

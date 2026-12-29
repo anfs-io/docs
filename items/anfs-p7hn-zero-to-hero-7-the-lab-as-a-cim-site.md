@@ -4,12 +4,12 @@ id: anfs-p7hn
 title: "Zero to hero 7: the lab as a cim site, discover to cluster apply (cim's e2e)"
 kind: task
 state: dropped
-unit: machine-images
-after: [anfs-th2b, anfs-yyys]
+unit_id: machine-images
+after_ids: [anfs-th2b, anfs-yyys]
 tags: [deferred, zero-to-hero]
-alias: [poppy]
-created: 2026-12-17
-closed: 2026-12-29
+name: poppy
+created_at: "2026-12-17T19:55:25+08:00"
+closed_at: "2026-12-29T10:06:12+08:00"
 generated: {by: claude-code, at: "2026-12-17T19:54:57+08:00"}
 ---
 

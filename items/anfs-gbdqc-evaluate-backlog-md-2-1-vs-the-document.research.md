@@ -1,6 +1,6 @@
 ---
 type: research
-date: 2026-12-28
+created_at: "2026-12-28T08:02:27+08:00"
 description: "Re-scoped to pluggable task backends (part 9: the seam, the common model, the backends' mappings). Backlog.md cannot read the document store as it is (counter ids, its own folders, a data upgrade that rewrites files on the first command), so none of the four ideas works without a rewrite or a lossy copy; its UX is the thing to take, into wim's ui plugin, CLI first."
 generated: {by: claude-code, at: "2026-12-28T07:58:21+08:00"}
 ---

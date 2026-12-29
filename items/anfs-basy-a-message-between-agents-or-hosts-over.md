@@ -6,9 +6,9 @@ kind: idea
 state: draft
 needs: person
 tags: [fleet]
-alias: [lava]
-unit: remote-agents
-created: 2026-12-16
+name: lava
+unit_id: remote-agents
+created_at: "2026-12-16T04:46:45+08:00"
 generated: {by: claude-code, at: "2026-12-16T04:46:45+08:00"}
 ---
 

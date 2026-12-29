@@ -4,10 +4,10 @@ id: anfs-fxou
 title: "Catalog vocabulary (c): images promoted to a top-level images/ kind"
 kind: plan
 state: done
-unit: machine-images
-after: [anfs-d0jy]
-created: 2026-12-17
-closed: 2026-12-17
+unit_id: machine-images
+after_ids: [anfs-d0jy]
+created_at: "2026-12-17T17:44:42+08:00"
+closed_at: "2026-12-17T18:30:01+08:00"
 generated: {by: claude-code, at: "2026-12-17T17:41:16+08:00"}
 ---
 

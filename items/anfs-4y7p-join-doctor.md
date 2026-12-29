@@ -4,12 +4,11 @@ id: anfs-4y7p
 title: "tsm/01: join, doctor, device ls"
 kind: plan
 state: draft
-unit: tsm
+unit_id: tsm
 tags: [fleet]
-alias: [teal, tsm/01]
-created: 2026-12-12
+name: teal
+created_at: "2026-12-12T18:11:54+08:00"
 objective: "On a Mac or a Linux dev host, `tsm join` puts the host on the person's tailnet with SSH the platform's way, `tsm doctor` says whether the phone can reach it and why not, and `tsm device ls` shows the tailnet"
-v1_status: "draft 2026-12-12; reviewed with the person 2026-12-12 and deferred: the tsm/tailscale simplification is looked at after Bitwarden, herdr, cli 03-05 and onboarding (setup/06), which will shape it"
 ---
 
 # tsm/01: join, doctor, device ls

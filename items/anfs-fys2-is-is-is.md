@@ -4,10 +4,10 @@ id: anfs-fys2
 title: "`profile:` is `size:`, `pmm run --profile` is `--size`, `machines/profiles.yml` is…"
 kind: task
 state: done
-unit: machines
+unit_id: machines
 tags: [toolkit]
-created: 2026-12-15
-closed: 2026-12-15
+created_at: "2026-12-15T19:32:15+08:00"
+closed_at: "2026-12-15T19:32:15+08:00"
 ---
 
 # `profile:` is `size:`, `pmm run --profile` is `--size`, `machines/profiles.yml` is…

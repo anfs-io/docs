@@ -4,10 +4,10 @@ id: anfs-hgiui
 title: "Split chorus: records become dsm in core; notify and dispatch are core; chorus keeps the workflow"
 kind: plan
 state: done
-unit: chorus
-after: [anfs-kkeka]
-created: 2026-12-19
-closed: 2026-12-23
+unit_id: chorus
+after_ids: [anfs-kkeka]
+created_at: "2026-12-19T17:22:41+08:00"
+closed_at: "2026-12-23T23:59:45+08:00"
 generated: {by: claude-code, at: "2026-12-19T17:22:39+08:00"}
 refs: [anfs-4ysxi, anfs-jk4ju, anfs-4gg9e, anfs-hwzjc, anfs-7xlta, anfs-dlj3o, anfs-rre5u, anfs-ijkp, anfs-ng2d, anfs-jj5e3, anfs-iu9f, anfs-e79i2, anfs-xgekb, anfs-0l2b, anfs-2erw, anfs-9i7j, anfs-5nld, anfs-18cb, anfs-f03d, anfs-604g, anfs-pvkbg, anfs-2h75h, anfs-w3tnj, anfs-ici0c, anfs-j33t]
 ---

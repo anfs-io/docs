@@ -4,10 +4,9 @@ id: anfs-wwsz
 title: "Profiles: hosts and roles"
 kind: plan
 state: dropped
-unit: profiles
-alias: [profiles/01]
-created: 2026-10-13
-closed: 2026-12-24
+unit_id: profiles
+created_at: "2026-10-13T13:14:01-04:00"
+closed_at: "2026-12-24T17:45:46+08:00"
 ---
 
 # Plan 01 — Profiles: hosts and roles

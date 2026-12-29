@@ -4,9 +4,9 @@ id: anfs-s148
 title: "Ideas lifted from the Chorus projects survey (identity, sessions, wakes, messages, verdicts, waits)"
 kind: plan
 state: draft
-unit: agm
-alias: [pancake]
-created: 2026-12-17
+unit_id: agm
+name: pancake
+created_at: "2026-12-17T14:15:37+08:00"
 generated: {by: claude-code, at: "2026-12-17T14:15:36+08:00"}
 ---
 

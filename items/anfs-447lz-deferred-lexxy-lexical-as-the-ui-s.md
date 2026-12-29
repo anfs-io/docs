@@ -4,9 +4,9 @@ id: anfs-447lz
 title: "Deferred: Lexxy (Lexical) as the ui's editor for item bodies, answers and notes"
 kind: idea
 state: draft
-unit: ui
-alias: [hubcap]
-created: 2026-12-19
+unit_id: ui
+name: hubcap
+created_at: "2026-12-19T12:46:16+08:00"
 generated: {by: claude-code, at: "2026-12-19T12:42:49+08:00"}
 ---
 

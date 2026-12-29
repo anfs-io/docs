@@ -4,11 +4,9 @@ id: anfs-1il8
 title: "One lookup library"
 kind: plan
 state: done
-unit: machines
-alias: [machines/06]
-created: 2026-12-15
+unit_id: machines
+created_at: "2026-12-15T08:39:29+08:00"
 objective: "One lookup library and one rule for every kind's definitions — a tool's local origin first, then the sources in priority order; the same name in two sources, the higher wins (ppm's layering stays ppm's); a dependency resolves in the same or a lower source"
-v1_status: "done"
 ---
 
 # 06 — One lookup library

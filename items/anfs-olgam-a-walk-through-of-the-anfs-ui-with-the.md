@@ -4,11 +4,11 @@ id: anfs-olgam
 title: "A walk-through of the anfs ui with the person: each part and its UX name"
 kind: task
 state: draft
-unit: ui
-after: [anfs-l3ntf]
+unit_id: ui
+after_ids: [anfs-l3ntf]
 needs: person
-alias: [hammer]
-created: 2026-12-28
+name: hammer
+created_at: "2026-12-28T18:19:26+08:00"
 generated: {by: claude-code, at: "2026-12-28T18:19:17+08:00"}
 ---
 

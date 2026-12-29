@@ -4,10 +4,10 @@ id: anfs-bb2n
 title: "A cim plugin for the anfs ui, the first operator ui: a site's cloud, metal to services"
 kind: idea
 state: dropped
-unit: deploy
-alias: [napkin]
-created: 2026-12-17
-closed: 2026-12-29
+unit_id: deploy
+name: napkin
+created_at: "2026-12-17T11:09:00+08:00"
+closed_at: "2026-12-29T11:21:30+08:00"
 generated: {by: claude-code, at: "2026-12-17T11:07:25+08:00"}
 ---
 

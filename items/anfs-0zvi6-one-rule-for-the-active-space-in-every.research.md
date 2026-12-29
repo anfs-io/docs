@@ -1,6 +1,6 @@
 ---
 type: research
-date: 2026-12-28
+created_at: "2026-12-28T10:22:20+08:00"
 description: "118 commands act on a space and 110 take it by name, but only one reads ANFS_SPACE and none follows flag, environment and directory alike; the directory is read four ways in fifteen copies; one core resolver with the order --space, ANFS_SPACE (one path), the directory, none fixes it"
 generated: {by: claude-code, at: "2026-12-28T10:21:07+08:00"}
 ---

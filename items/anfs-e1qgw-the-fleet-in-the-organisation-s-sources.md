@@ -4,11 +4,11 @@ id: anfs-e1qgw
 title: "The fleet in the organisation's sources: .anfs by default, nodes a kind, private sources"
 kind: plan
 state: ready
-unit: machines
-after: [anfs-k61py]
+unit_id: machines
+after_ids: [anfs-k61py]
 tags: [fleet]
-alias: [rooster]
-created: 2026-12-23
+name: rooster
+created_at: "2026-12-23T22:02:27+08:00"
 generated: {by: claude-code, at: "2026-12-23T22:02:07+08:00"}
 ---
 

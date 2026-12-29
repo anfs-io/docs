@@ -4,9 +4,8 @@ id: anfs-x603
 title: "`pcm provision` / `pcm deprovision`: a service's hooks for a consumer outside pcm"
 kind: plan
 state: done
-unit: pcm
-alias: [pcm/02]
-created: 2026-10-22
+unit_id: pcm
+created_at: "2026-10-22T17:02:10-04:00"
 ---
 
 # Plan 02 — `pcm provision` / `pcm deprovision`: a service's hooks for a consumer outside pcm

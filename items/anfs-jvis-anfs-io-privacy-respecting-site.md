@@ -4,9 +4,9 @@ id: anfs-jvis
 title: "anfs.io: privacy-respecting site analytics"
 kind: idea
 state: draft
-unit: website
-alias: [fortress]
-created: 2026-12-16
+unit_id: website
+name: fortress
+created_at: "2026-12-16T08:24:43+08:00"
 generated: {by: claude-code, at: "2026-12-16T08:24:43+08:00"}
 ---
 

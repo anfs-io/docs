@@ -4,10 +4,10 @@ id: anfs-ivt4w
 title: "Org step 3: references across stores: {store, id}, prefix resolution, backlinks"
 kind: plan
 state: done
-unit: chorus
-after: [anfs-hw0r8]
-created: 2026-12-19
-closed: 2026-12-19
+unit_id: chorus
+after_ids: [anfs-hw0r8]
+created_at: "2026-12-19T17:13:36+08:00"
+closed_at: "2026-12-19T19:01:18+08:00"
 generated: {by: claude-code, at: "2026-12-19T17:13:34+08:00"}
 ---
 

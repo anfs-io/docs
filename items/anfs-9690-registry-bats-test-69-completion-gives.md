@@ -4,8 +4,8 @@ id: anfs-9690
 title: "registry.bats test 69 (completion gives up after 2 s) flakes under load"
 kind: bug
 state: done
-unit: cli
-created: 2026-12-16
+unit_id: cli
+created_at: "2026-12-16T08:18:28+08:00"
 generated: {by: claude-code, at: "2026-12-16T08:18:27+08:00"}
 ---
 

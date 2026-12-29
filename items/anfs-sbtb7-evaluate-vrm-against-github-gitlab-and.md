@@ -4,11 +4,11 @@ id: anfs-sbtb7
 title: "Evaluate: vrm against GitHub, GitLab and the release tools: own the model, plug only the forge"
 kind: plan
 state: draft
-unit: setup
+unit_id: setup
 needs: person
 tags: [kiv]
-alias: [guava]
-created: 2026-12-28
+name: guava
+created_at: "2026-12-28T11:38:50+08:00"
 generated: {by: claude-code, at: "2026-12-28T11:37:12+08:00"}
 ---
 

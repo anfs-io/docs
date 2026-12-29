@@ -4,9 +4,9 @@ id: anfs-d955c
 title: "Every machine-changing command takes -n: add it where missing, a tool check rule"
 kind: task
 state: draft
-unit: toolkit-api
-alias: [bugle]
-created: 2026-12-24
+unit_id: toolkit-api
+name: bugle
+created_at: "2026-12-24T10:26:07+08:00"
 generated: {by: claude-code, at: "2026-12-24T10:25:58+08:00"}
 ---
 

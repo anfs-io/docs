@@ -4,9 +4,9 @@ id: anfs-tvg2n
 title: "ans (Mar 2026): how close anfs came to its first vision, and what its docs' voice offers"
 kind: task
 state: draft
-unit: website
-alias: [parcel]
-created: 2026-12-24
+unit_id: website
+name: parcel
+created_at: "2026-12-24T00:15:26+08:00"
 generated: {by: claude-code, at: "2026-12-24T00:15:26+08:00"}
 ---
 

@@ -4,10 +4,10 @@ id: anfs-81u2
 title: "The base and the `bus` stack: what is left"
 kind: task
 state: draft
-unit: agents
+unit_id: agents
 tags: [toolkit, fleet]
-alias: [bayou]
-created: 2026-12-15
+name: bayou
+created_at: "2026-12-15T19:32:15+08:00"
 ---
 
 # The base and the `bus` stack: what is left

@@ -1,7 +1,7 @@
 ---
 plan: agents/03-ui
 job: agents-03
-date: 2026-10-23
+created_at: "2026-10-23T15:58:13-04:00"
 ---
 
 # Log: agents/03, anfs-ui on the bus

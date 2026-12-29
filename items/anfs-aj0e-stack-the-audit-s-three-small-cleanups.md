@@ -4,10 +4,10 @@ id: anfs-aj0e
 title: "Stack: the audit's three small cleanups"
 kind: idea
 state: ready
-unit: ppm
+unit_id: ppm
 needs: person
-alias: [lawyer]
-created: 2026-12-17
+name: lawyer
+created_at: "2026-12-17T16:50:04+08:00"
 generated: {by: claude-code, at: "2026-12-17T16:49:51+08:00"}
 ---
 

@@ -1,6 +1,6 @@
 ---
 type: research
-date: 2026-12-16
+created_at: "2026-12-16T16:03:18+08:00"
 ---
 
 # anfs-c3tc research: agent credentials by proxy (2026-12-16)

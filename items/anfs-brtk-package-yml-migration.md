@@ -4,10 +4,8 @@ id: anfs-brtk
 title: "Package.yml Migration"
 kind: plan
 state: done
-unit: foundation
-alias: [foundation/04]
-created: 2026-03-21
-v1_status: "complete"
+unit_id: foundation
+created_at: "2026-03-21T06:28:09+08:00"
 ---
 
 # Plan 04 — Package.yml Migration

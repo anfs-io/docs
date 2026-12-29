@@ -4,8 +4,8 @@ id: anfs-3n6zd
 title: "Snapshots to the NAS from the site host: a truenas share for it, the hosts layer's NFS mount"
 kind: task
 state: done
-unit: deploy
-created: 2026-12-18
+unit_id: deploy
+created_at: "2026-12-18T02:16:25+08:00"
 generated: {by: claude-code, at: "2026-12-18T02:04:01+08:00"}
 ---
 

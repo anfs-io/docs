@@ -4,10 +4,10 @@ id: anfs-hor0l
 title: "authentik as a cim service (pcm-authentik), so cim manages it and the site's DNS names it"
 kind: task
 state: dropped
-unit: deploy
-alias: [leopard]
-created: 2026-12-18
-closed: 2026-12-29
+unit_id: deploy
+name: leopard
+created_at: "2026-12-18T10:40:48+08:00"
+closed_at: "2026-12-29T11:23:51+08:00"
 generated: {by: claude-code, at: "2026-12-18T10:40:45+08:00"}
 ---
 

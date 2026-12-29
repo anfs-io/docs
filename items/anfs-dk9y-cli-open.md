@@ -4,12 +4,10 @@ id: anfs-dk9y
 title: "The open commands"
 kind: plan
 state: done
-unit: machines
-alias: [machines/04]
-created: 2026-12-14
-closed: 2026-12-24
+unit_id: machines
+created_at: "2026-12-14T09:52:10+08:00"
+closed_at: "2026-12-24T17:42:11+08:00"
 objective: "Decide the five commands where pcm and pmm do not obviously share a meaning"
-v1_status: "decided 2026-12-15 with the person; built in the pmm plans (units/machines.md)"
 ---
 
 # 04 — The open commands

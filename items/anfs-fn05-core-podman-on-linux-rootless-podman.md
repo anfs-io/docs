@@ -4,9 +4,9 @@ id: anfs-fn05
 title: "core/podman on Linux: rootless podman fails until relogin (no user dbus)"
 kind: bug
 state: done
-unit: pcm
-created: 2026-12-16
-closed: 2026-12-16
+unit_id: pcm
+created_at: "2026-12-16T05:39:29+08:00"
+closed_at: "2026-12-16T07:37:59+08:00"
 generated: {by: claude-code, at: "2026-12-16T05:32:28+08:00"}
 ---
 

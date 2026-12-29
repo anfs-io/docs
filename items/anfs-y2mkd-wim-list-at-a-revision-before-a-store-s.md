@@ -4,10 +4,10 @@ id: anfs-y2mkd
 title: "wim list --at a revision before a store's FORMAT 3 commit reads its old names through names3.tsv"
 kind: bug
 state: draft
-unit: dsm
-after: [anfs-gzh5w]
-alias: [sickle]
-created: 2026-12-29
+unit_id: dsm
+after_ids: [anfs-gzh5w]
+name: sickle
+created_at: "2026-12-29T13:27:37+08:00"
 generated: {by: claude, at: "2026-12-29T13:27:28+08:00"}
 ---
 

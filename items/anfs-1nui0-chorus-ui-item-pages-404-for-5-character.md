@@ -4,8 +4,8 @@ id: anfs-1nui0
 title: "chorus UI: item pages 404 for 5-character ids (the id route allows 4 only)"
 kind: bug
 state: done
-unit: ui
-created: 2026-12-18
+unit_id: ui
+created_at: "2026-12-18T11:16:31+08:00"
 generated: {by: claude-code, at: "2026-12-18T11:15:51+08:00"}
 ---
 

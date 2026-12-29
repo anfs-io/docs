@@ -4,9 +4,9 @@ id: anfs-s8v6a
 title: "cim plan writes: records applies, discovers, and keeps its logs and run directories in the state"
 kind: bug
 state: done
-unit: deploy
-created: 2026-12-24
-closed: 2026-12-24
+unit_id: deploy
+created_at: "2026-12-24T09:17:04+08:00"
+closed_at: "2026-12-24T09:41:18+08:00"
 generated: {by: claude-code, at: "2026-12-24T09:16:54+08:00"}
 ---
 

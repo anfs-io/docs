@@ -4,8 +4,8 @@ id: anfs-0hby
 title: "pmm: extra disks per machine (for Ceph and ZFS in the Proxmox lab)"
 kind: task
 state: done
-unit: machines
-created: 2026-12-17
+unit_id: machines
+created_at: "2026-12-17T14:05:30+08:00"
 generated: {by: claude-code, at: "2026-12-17T14:05:18+08:00"}
 ---
 

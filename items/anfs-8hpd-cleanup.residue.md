@@ -1,6 +1,6 @@
 ---
 type: findings
-date: 2026-12-13
+created_at: "2026-12-13T08:51:41+08:00"
 ---
 
 # Pre-anfs residue on this machine

@@ -1,6 +1,6 @@
 ---
 type: review
-date: 2026-12-16
+created_at: "2026-12-16T13:08:16+08:00"
 ---
 
 # The design as discussed (2026-12-16): an adversarial critique

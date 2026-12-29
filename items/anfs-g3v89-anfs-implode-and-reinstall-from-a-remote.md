@@ -4,11 +4,11 @@ id: anfs-g3v89
 title: "anfs implode and reinstall from a remote agent, without losing the agent doing it"
 kind: plan
 state: draft
-unit: setup
+unit_id: setup
 needs: person
 tags: [fleet]
-alias: [shrike]
-created: 2026-12-22
+name: shrike
+created_at: "2026-12-22T19:28:15+08:00"
 generated: {by: claude-code, at: "2026-12-22T19:28:06+08:00"}
 ---
 

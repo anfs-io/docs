@@ -4,9 +4,8 @@ id: anfs-ps91
 title: "Move the dev and test assets to the `anfs-dev` source"
 kind: plan
 state: done
-unit: dev-source
-alias: [dev-source/01]
-created: 2026-10-13
+unit_id: dev-source
+created_at: "2026-10-13T09:36:35-04:00"
 ---
 
 # Plan 01 — Move the dev and test assets to the `anfs-dev` source

@@ -1,6 +1,6 @@
 ---
 type: research
-date: 2026-12-17
+created_at: "2026-12-17T20:51:32+08:00"
 ---
 
 # anfs-avta research: a machine-secrets store for anfs (OpenBao first)

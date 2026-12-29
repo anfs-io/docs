@@ -4,10 +4,10 @@ id: anfs-jc8v3
 title: "cim: node2's Grafana on the socket behind serve (anfs-cbis5 slice c)"
 kind: task
 state: done
-unit: deploy
-after: [anfs-v7yph, anfs-1gpkt]
-created: 2026-12-19
-closed: 2026-12-19
+unit_id: deploy
+after_ids: [anfs-v7yph, anfs-1gpkt]
+created_at: "2026-12-19T15:52:44+08:00"
+closed_at: "2026-12-19T17:02:07+08:00"
 generated: {by: claude-code, at: "2026-12-19T15:52:43+08:00"}
 ---
 

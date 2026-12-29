@@ -4,10 +4,10 @@ id: anfs-fblv4
 title: "ovm moves to rjayroach's source; a person's links into a space become wsm's, outside space.yml"
 kind: plan
 state: draft
-unit: ovm
+unit_id: ovm
 needs: person
-alias: [postcard]
-created: 2026-12-25
+name: postcard
+created_at: "2026-12-25T16:48:08+08:00"
 generated: {by: claude-code, at: "2026-12-25T16:47:43+08:00"}
 ---
 

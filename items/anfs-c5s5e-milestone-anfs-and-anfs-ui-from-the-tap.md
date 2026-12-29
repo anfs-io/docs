@@ -4,9 +4,9 @@ id: anfs-c5s5e
 title: "Epic: anfs and anfs-ui from the tap, ppm restructured, a stable SDK, then the Partitia engine"
 kind: plan
 state: draft
-unit: setup
-alias: [atom]
-created: 2026-12-21
+unit_id: setup
+name: atom
+created_at: "2026-12-21T13:14:57+08:00"
 generated: {by: claude-code, at: "2026-12-21T13:14:55+08:00"}
 ---
 # Epic: anfs and anfs-ui from the tap, ppm restructured, a stable SDK, then the Partitia engine

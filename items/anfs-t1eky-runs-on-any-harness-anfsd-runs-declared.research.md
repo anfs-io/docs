@@ -1,6 +1,6 @@
 ---
 type: research
-date: 2026-12-24
+created_at: "2026-12-24T12:23:52+08:00"
 description: "herdr-core does a run's lifecycle, state, exit, stop, screen, attach and remote for every harness; not usage, cost, sign-in, confinement or resume ids"
 generated: {by: claude-code, at: "2026-12-24T12:23:29+08:00"}
 ---

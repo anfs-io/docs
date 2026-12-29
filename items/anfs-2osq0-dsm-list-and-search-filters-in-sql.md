@@ -4,9 +4,9 @@ id: anfs-2osq0
 title: "dsm list and search: filters in SQL, client paging with --limit and --after, no default limit"
 kind: task
 state: done
-unit: dsm
-created: 2026-12-24
-closed: 2026-12-24
+unit_id: dsm
+created_at: "2026-12-24T13:58:51+08:00"
+closed_at: "2026-12-24T13:58:51+08:00"
 generated: {by: claude-code, at: "2026-12-24T12:48:49+08:00"}
 ---
 

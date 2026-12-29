@@ -4,9 +4,9 @@ id: anfs-a14pw
 title: "wsm id --new writes id: above a leading ---, leaving space.yml two YAML documents"
 kind: bug
 state: done
-unit: wsm-spaces
-created: 2026-12-19
-closed: 2026-12-19
+unit_id: wsm-spaces
+created_at: "2026-12-19T09:21:48+08:00"
+closed_at: "2026-12-19T18:05:54+08:00"
 generated: {by: claude-code, at: "2026-12-19T09:20:44+08:00"}
 ---
 

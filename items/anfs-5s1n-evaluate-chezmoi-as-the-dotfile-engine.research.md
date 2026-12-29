@@ -1,6 +1,6 @@
 ---
 type: research
-date: 2026-12-16
+created_at: "2026-12-16T16:42:18+08:00"
 ---
 
 # anfs-5s1n research: chezmoi as the dotfile engine ppm wraps (2026-12-16)

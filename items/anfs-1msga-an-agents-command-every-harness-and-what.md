@@ -5,8 +5,8 @@ title: "An agents command: every harness and what each gets (instructions, skill
 kind: idea
 state: draft
 tags: [christmas-2026]
-alias: [crackle]
-created: 2026-12-23
+name: crackle
+created_at: "2026-12-23T04:22:25+08:00"
 generated: {by: claude-code, at: "2026-12-23T04:22:25+08:00"}
 ---
 

@@ -4,11 +4,9 @@ id: anfs-u8k0
 title: "one values file per source"
 kind: plan
 state: done
-unit: secrets
-alias: [secrets/03]
-created: 2026-12-12
+unit_id: secrets
+created_at: "2026-12-12T18:39:56+08:00"
 objective: "The person's secrets are one values file per source, ~/.config/fnox/<source>.toml, naming the account providers vsm generates; no toml-only packages, no provider block in any values file, and fnox's cache set so a wrapped command rarely waits on 1Password"
-v1_status: "built 2026-12-12, merged (stack 0699099, 5525630; core 87b6adc)"
 ---
 
 # Plan 03: one values file per source

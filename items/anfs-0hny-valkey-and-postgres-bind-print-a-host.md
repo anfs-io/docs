@@ -4,9 +4,9 @@ id: anfs-0hny
 title: "valkey and postgres bind print a host with underscores (valkey_valkey_1); JVM clients reject it"
 kind: bug
 state: done
-unit: pcm
-created: 2026-12-16
-closed: 2026-12-22
+unit_id: pcm
+created_at: "2026-12-16T11:39:13+08:00"
+closed_at: "2026-12-22T06:00:23+08:00"
 generated: {by: claude-code, at: "2026-12-16T11:37:49+08:00"}
 ---
 

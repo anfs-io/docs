@@ -4,10 +4,8 @@ id: anfs-8xxb
 title: "the report (was chorus/09-report)"
 kind: plan
 state: done
-unit: workflow
-alias: [workflow/01]
+unit_id: workflow
 objective: "the workflow package's report writes what was done over a stated period, for three readers (the person, a project or product manager, the CEO), from facts gathered without AI, run by hand or daily"
-v1_status: "built 2026-12-15 (stack 95f45f6, chorus 0.5.0, as chorus report until the workflow package exists); open points settled below; first real reports written (reports/2026-12-15T1502-tech.md, -summary.md); second round built 2026-12-15 (chorus 0.6.0: direction's facts, the waits marker, report.repos, help) and the first direction report written; the daily timer not loaded (the person: chorus timer install); see log.md. Was chorus/09-report (chorus decision 20)"
 ---
 
 # Plan 01: the report (was chorus/09-report)

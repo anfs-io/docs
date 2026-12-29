@@ -4,9 +4,9 @@ id: anfs-1whd
 title: "vsm's 'no plugin for type' doesn't name the package to install"
 kind: bug
 state: done
-unit: vsm
-created: 2026-12-15
-closed: 2026-12-22
+unit_id: vsm
+created_at: "2026-12-15T20:46:22+08:00"
+closed_at: "2026-12-22T06:00:25+08:00"
 generated: {by: claude-code, at: "2026-12-15T20:46:22+08:00"}
 ---
 

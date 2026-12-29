@@ -4,9 +4,9 @@ id: anfs-6622
 title: "pcm-local-env.bats varlock test fails on main: varlock now prints X='local'"
 kind: bug
 state: draft
-unit: config
-alias: [scarlet]
-created: 2026-12-17
+unit_id: config
+name: scarlet
+created_at: "2026-12-17T15:13:07+08:00"
 generated: {by: claude-code, at: "2026-12-17T15:12:57+08:00"}
 ---
 

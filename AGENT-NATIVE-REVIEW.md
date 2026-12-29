@@ -1,7 +1,7 @@
 ---
 type: review
 title: "Agent native: review and recommendations"
-date: 2026-10-24
+created_at: "2026-10-24T02:37:31-04:00"
 ---
 
 # Agent native: review and recommendations

@@ -4,10 +4,10 @@ id: anfs-o1xj
 title: "The tools' command lines alike (psm groups, `wsm repo`, one list shape)"
 kind: task
 state: draft
-unit: cli
+unit_id: cli
 tags: [now-units]
-alias: [grove]
-created: 2026-10-19
+name: grove
+created_at: "2026-10-19T14:00:00+08:00"
 ---
 
 # The tools' command lines alike (psm groups, `wsm repo`, one list shape)

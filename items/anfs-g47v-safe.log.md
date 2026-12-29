@@ -1,7 +1,7 @@
 ---
 plan: agents/02d-safe
 job: agents-02d
-date: 2026-10-24
+created_at: "2026-10-24T03:49:22-04:00"
 ---
 
 # Log: agents/02d, safe to turn on dispatch

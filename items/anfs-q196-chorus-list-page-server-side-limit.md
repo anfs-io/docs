@@ -4,9 +4,9 @@ id: anfs-q196
 title: "dsm list: page server-side (--limit/--offset) with git's progress read only for the rows returned"
 kind: idea
 state: draft
-unit: toolkit-api
-alias: [beetle]
-created: 2026-12-16
+unit_id: toolkit-api
+name: beetle
+created_at: "2026-12-16T09:05:17+08:00"
 generated: {by: claude-code, at: "2026-12-16T09:04:51+08:00"}
 ---
 

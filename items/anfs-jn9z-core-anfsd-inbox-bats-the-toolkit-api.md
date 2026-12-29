@@ -4,9 +4,9 @@ id: anfs-jn9z
 title: "core anfsd inbox.bats: the toolkit API test fails on main"
 kind: bug
 state: draft
-unit: agents
-alias: [vase]
-created: 2026-12-15
+unit_id: agents
+name: vase
+created_at: "2026-12-15T19:46:31+08:00"
 generated: {by: claude-code, at: "2026-12-15T19:45:43+08:00"}
 ---
 

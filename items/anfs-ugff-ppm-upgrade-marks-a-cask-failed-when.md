@@ -4,9 +4,9 @@ id: anfs-ugff
 title: "ppm upgrade marks a cask failed when brew upgrade exited 0"
 kind: bug
 state: done
-unit: ppm
-created: 2026-12-16
-closed: 2026-12-24
+unit_id: ppm
+created_at: "2026-12-16T07:58:24+08:00"
+closed_at: "2026-12-24T17:53:17+08:00"
 generated: {by: claude-code, at: "2026-12-16T07:58:24+08:00"}
 ---
 

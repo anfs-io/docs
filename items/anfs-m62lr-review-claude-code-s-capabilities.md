@@ -4,10 +4,10 @@ id: anfs-m62lr
 title: "Review Claude Code's capabilities against anfs, and compare OpenCode, Antigravity and bosun"
 kind: idea
 state: draft
-unit: agm
-after: [anfs-gu7u9, anfs-x3638, anfs-y3c91]
-alias: [skiing]
-created: 2026-12-29
+unit_id: agm
+after_ids: [anfs-gu7u9, anfs-x3638, anfs-y3c91]
+name: skiing
+created_at: "2026-12-29T10:36:33+08:00"
 generated: {by: claude, at: "2026-12-29T10:36:24+08:00"}
 ---
 

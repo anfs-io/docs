@@ -4,9 +4,9 @@ id: anfs-7f58
 title: "Kubernetes on RWS's Proxmox cluster: wrap it (as anfs does) or use Helm and kubectl as they are"
 kind: idea
 state: draft
-unit: deploy
-alias: [attic]
-created: 2026-12-17
+unit_id: deploy
+name: attic
+created_at: "2026-12-17T11:11:50+08:00"
 generated: {by: claude-code, at: "2026-12-17T11:11:49+08:00"}
 ---
 

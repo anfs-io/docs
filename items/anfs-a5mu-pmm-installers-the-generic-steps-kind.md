@@ -4,10 +4,10 @@ id: anfs-a5mu
 title: "pmm installers: the generic steps kind (QMP keys, OCR and serial waits), then record"
 kind: plan
 state: draft
-unit: machine-images
-after: [anfs-j00a]
-alias: [sugar]
-created: 2026-12-17
+unit_id: machine-images
+after_ids: [anfs-j00a]
+name: sugar
+created_at: "2026-12-17T20:12:44+08:00"
 generated: {by: claude-code, at: "2026-12-17T20:12:43+08:00"}
 ---
 

@@ -1,7 +1,7 @@
 ---
 type: review
 title: "Claude Code settings on this Mac: a review"
-date: 2026-10-23
+created_at: "2026-10-23T15:54:16-04:00"
 ---
 
 # Claude Code settings on this Mac: a review

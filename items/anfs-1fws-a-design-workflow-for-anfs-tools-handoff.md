@@ -4,10 +4,10 @@ id: anfs-1fws
 title: "A design workflow for ANFS: tools, handoff and the records"
 kind: idea
 state: ready
-unit: design
-created: 2026-12-16
+unit_id: design
+created_at: "2026-12-16T09:36:05+08:00"
 tags: [design]
-alias: [toolbox]
+name: toolbox
 generated: {by: claude-code, at: "2026-12-16T09:33:21+08:00"}
 ---
 

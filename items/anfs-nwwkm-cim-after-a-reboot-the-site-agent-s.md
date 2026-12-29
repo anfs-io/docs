@@ -4,9 +4,9 @@ id: anfs-nwwkm
 title: "cim after a reboot: the site agent's socket is gone and ssh falls back to site.pub, then hangs"
 kind: bug
 state: done
-unit: deploy
-created: 2026-12-19
-closed: 2026-12-24
+unit_id: deploy
+created_at: "2026-12-19T14:41:39+08:00"
+closed_at: "2026-12-24T18:02:29+08:00"
 generated: {by: claude-code, at: "2026-12-19T14:41:38+08:00"}
 ---
 

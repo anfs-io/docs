@@ -4,9 +4,9 @@ id: anfs-kc4b
 title: "Penpot as a pcm container (stack/containers/penpot), on Sapphire over the tailnet"
 kind: plan
 state: ready
-unit: design
-alias: [skillet]
-created: 2026-12-16
+unit_id: design
+name: skillet
+created_at: "2026-12-16T11:39:13+08:00"
 generated: {by: claude-code, at: "2026-12-16T11:28:09+08:00"}
 ---
 

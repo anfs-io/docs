@@ -4,10 +4,10 @@ id: anfs-bj4pp
 title: "Evaluate: goreleaser, a Homebrew tap, signing and provenance vs vrm and install.sh (incorporate)"
 kind: idea
 state: draft
-unit: setup
+unit_id: setup
 needs: person
-alias: [cork]
-created: 2026-12-21
+name: cork
+created_at: "2026-12-21T11:28:56+08:00"
 generated: {by: claude-code, at: "2026-12-21T11:25:55+08:00"}
 ---
 

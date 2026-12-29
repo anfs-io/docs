@@ -4,10 +4,10 @@ id: anfs-y3w6q
 title: "Evaluate: Microsoft APM vs anfs package, psm and the harness adapters (gaps, lift, incorporate)"
 kind: plan
 state: draft
-unit: catalog
+unit_id: catalog
 needs: person
-alias: [thermos]
-created: 2026-12-21
+name: thermos
+created_at: "2026-12-21T18:11:06+08:00"
 generated: {by: claude-code, at: "2026-12-21T18:09:30+08:00"}
 ---
 

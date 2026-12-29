@@ -4,9 +4,9 @@ id: anfs-f6vqn
 title: "dsm bench/scale: search.common queries items_fts, renamed records_fts by mambo; the bench fails"
 kind: bug
 state: ready
-unit: dsm
-alias: [chipmunk]
-created: 2026-12-29
+unit_id: dsm
+name: chipmunk
+created_at: "2026-12-29T07:15:43+08:00"
 generated: {by: claude, at: "2026-12-29T07:15:35+08:00"}
 ---
 

@@ -4,9 +4,9 @@ id: anfs-5dab
 title: "dsm: the fixes from cnfs's conversion to format 2 (appwork's feedback)"
 kind: task
 state: dropped
-unit: dsm
-created: 2026-12-16
-closed: 2026-12-24
+unit_id: dsm
+created_at: "2026-12-16T06:50:10+08:00"
+closed_at: "2026-12-24T17:45:37+08:00"
 generated: {by: claude-code, at: "2026-12-16T06:50:04+08:00"}
 ---
 

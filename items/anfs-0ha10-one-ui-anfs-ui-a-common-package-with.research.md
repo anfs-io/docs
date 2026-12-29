@@ -1,6 +1,6 @@
 ---
 type: research
-date: 2026-12-23
+created_at: "2026-12-23T23:07:21+08:00"
 description: "Core's app runs natively on Homebrew's Ruby with plugins from ppm's meta; round 2: a terminal hand-off and owner-only tailnet writes, collections declared by their door packages, anfs-console's look in three steps"
 generated: {by: claude-code, at: "2026-12-23T23:04:08+08:00"}
 ---

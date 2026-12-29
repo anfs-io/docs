@@ -4,9 +4,9 @@ id: anfs-dzje
 title: "One gh-token helper that follows fnox's prefix rule (GH__GH_TOKEN)"
 kind: bug
 state: done
-unit: secrets
-created: 2026-12-17
-closed: 2026-12-24
+unit_id: secrets
+created_at: "2026-12-17T16:50:04+08:00"
+closed_at: "2026-12-24T17:58:38+08:00"
 generated: {by: claude-code, at: "2026-12-17T16:49:51+08:00"}
 ---
 

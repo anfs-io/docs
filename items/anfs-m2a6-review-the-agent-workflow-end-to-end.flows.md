@@ -1,6 +1,6 @@
 ---
 type: research
-date: 2026-12-16
+created_at: "2026-12-16T11:48:11+08:00"
 ---
 
 # The agent workflow as it runs (2026-12-16): the walk-throughs

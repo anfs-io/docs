@@ -4,9 +4,9 @@ id: anfs-2y2l
 title: "A package whose user service could not be loaded is recorded installed, and re-installs skip it"
 kind: bug
 state: done
-unit: ppm
-created: 2026-12-16
-closed: 2026-12-16
+unit_id: ppm
+created_at: "2026-12-16T05:39:29+08:00"
+closed_at: "2026-12-16T07:14:29+08:00"
 generated: {by: claude-code, at: "2026-12-16T05:34:55+08:00"}
 ---
 

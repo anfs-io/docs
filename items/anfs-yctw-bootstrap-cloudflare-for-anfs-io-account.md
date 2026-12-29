@@ -4,11 +4,11 @@ id: anfs-yctw
 title: "Bootstrap Cloudflare for anfs.io: account, R2 state, token, DNS under tofu"
 kind: plan
 state: ready
-unit: website
-created: 2026-12-16
+unit_id: website
+created_at: "2026-12-16T08:21:47+08:00"
 generated: {by: claude-code, at: "2026-12-16T08:21:47+08:00"}
 needs: person
-alias: [aspen]
+name: aspen
 ---
 
 # Bootstrap Cloudflare for anfs.io: account, R2 state, token, DNS under tofu

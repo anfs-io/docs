@@ -4,9 +4,8 @@ id: anfs-mxxo
 title: "`move`: a resource to another source, with its history"
 kind: plan
 state: done
-unit: linker
-alias: [linker/05]
-created: 2026-10-22
+unit_id: linker
+created_at: "2026-10-22T01:05:30-04:00"
 ---
 
 # Plan 05 — `move`: a resource to another source, with its history

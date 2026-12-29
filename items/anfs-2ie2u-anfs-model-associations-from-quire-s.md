@@ -4,11 +4,11 @@ id: anfs-2ie2u
 title: "anfs-model associations from Quire's schema, across stores; then an ORM-over-git gem"
 kind: plan
 state: draft
-unit: toolkit-api
+unit_id: toolkit-api
 needs: person
-alias: [seaside]
+name: seaside
 refs: [anfs-g4rko, anfs-e1zqi, anfs-7dl17]
-created: 2026-12-28
+created_at: "2026-12-28T20:36:29+08:00"
 generated: {by: claude-code, at: "2026-12-28T20:35:08+08:00"}
 ---
 

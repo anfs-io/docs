@@ -4,10 +4,10 @@ id: anfs-v9je
 title: "Profiles for more than one machine (hosts, roles, software)"
 kind: task
 state: draft
-unit: profiles
+unit_id: profiles
 tags: [now-units, fleet]
-alias: [redbird]
-created: 2026-10-14
+name: redbird
+created_at: "2026-10-14T14:00:00+08:00"
 ---
 
 # Profiles for more than one machine (hosts, roles, software)

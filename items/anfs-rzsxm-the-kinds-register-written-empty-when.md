@@ -4,10 +4,10 @@ id: anfs-rzsxm
 title: "The kinds register written empty when ppm answers [] mid-merge: every dsm and wim command fails"
 kind: bug
 state: done
-unit: platform
-alias: [possum]
-created: 2026-12-29
-closed: 2026-12-29
+unit_id: platform
+name: possum
+created_at: "2026-12-29T13:11:14+08:00"
+closed_at: "2026-12-29T13:25:36+08:00"
 generated: {by: claude, at: "2026-12-29T13:11:06+08:00"}
 ---
 

@@ -4,7 +4,7 @@ id: anfs-jk1v0
 title: "Global --time flag; profile and fix agm sync and anfs ls; partitia MCP merge failure"
 kind: task
 state: done
-created: 2026-12-23
+created_at: "2026-12-23T09:11:06+08:00"
 generated: {by: claude-code, at: "2026-12-23T09:11:00+08:00"}
 ---
 

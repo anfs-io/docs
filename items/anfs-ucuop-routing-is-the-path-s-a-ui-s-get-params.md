@@ -4,10 +4,10 @@ id: anfs-ucuop
 title: "Routing is the path's: a ui's GET params only filter, sort, page or search"
 kind: task
 state: done
-unit: ui
-alias: [bellows]
-created: 2026-12-25
-closed: 2026-12-25
+unit_id: ui
+name: bellows
+created_at: "2026-12-25T18:44:42+08:00"
+closed_at: "2026-12-25T19:03:16+08:00"
 generated: {by: claude-code, at: "2026-12-25T18:44:39+08:00"}
 ---
 

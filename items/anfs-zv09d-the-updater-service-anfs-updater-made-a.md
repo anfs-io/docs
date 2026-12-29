@@ -4,10 +4,10 @@ id: anfs-zv09d
 title: "The updater service: ~/anfs-updater made a service, run by anfs upgrade and its timer"
 kind: task
 state: done
-unit: cli
-alias: [magma]
-created: 2026-12-28
-closed: 2026-12-28
+unit_id: cli
+name: magma
+created_at: "2026-12-28T22:31:10+08:00"
+closed_at: "2026-12-28T23:31:24+08:00"
 generated: {by: claude-code, at: "2026-12-28T22:31:01+08:00"}
 ---
 

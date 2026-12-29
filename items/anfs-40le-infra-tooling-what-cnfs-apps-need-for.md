@@ -4,10 +4,9 @@ id: anfs-40le
 title: "infra tooling: what cnfs apps need for production deploy (provision parity with pcm, one app def…"
 kind: bug
 state: ready
-unit: report
-alias: [osprey]
-report: r-20261022-7
-created: 2026-10-23
+unit_id: report
+name: osprey
+created_at: "2026-10-23T14:00:00+08:00"
 ---
 
 Status: open

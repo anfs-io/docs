@@ -4,9 +4,9 @@ id: anfs-mszto
 title: "Observing the ui: traces on, errors to GlitchTip, alerts to an agent that fixes (the loop)"
 kind: plan
 state: draft
-unit: operations
-alias: [grebe]
-created: 2026-12-22
+unit_id: operations
+name: grebe
+created_at: "2026-12-22T19:21:51+08:00"
 generated: {by: claude-code, at: "2026-12-22T19:21:42+08:00"}
 ---
 

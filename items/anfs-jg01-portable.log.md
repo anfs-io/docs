@@ -1,7 +1,7 @@
 ---
 plan: shell-frameworks/02-portable
 job: portable
-date: 2026-12-12
+created_at: "2026-12-12T13:35:19+08:00"
 summary: one sh/ file per package in core, stack, cnfs and rjayroach; ANFS_SHELL and core/anfs anfs_complete, os, load_conf; band-major rcs (stack/zsh 0.3.0, stack/bash 0.2.0); bash gets every package's aliases, functions and completions, and starts ~95 ms faster once its completions are cached
 ---
 

@@ -4,10 +4,8 @@ id: anfs-xddf
 title: "PSM Package and Shell Function"
 kind: plan
 state: done
-unit: platform
-alias: [platform/03]
-created: 2026-03-21
-v1_status: "complete"
+unit_id: platform
+created_at: "2026-03-21T06:28:09+08:00"
 ---
 
 # Plan 03 — PSM Package and Shell Function

@@ -4,10 +4,10 @@ id: anfs-qen3r
 title: "The space page: status with its fix, repo roles, chorus, repo actions, Spaces under Work"
 kind: plan
 state: done
-unit: ui
-after: [anfs-a4jut]
-created: 2026-12-19
-closed: 2026-12-19
+unit_id: ui
+after_ids: [anfs-a4jut]
+created_at: "2026-12-19T20:25:05+08:00"
+closed_at: "2026-12-19T20:55:48+08:00"
 generated: {by: claude-code, at: "2026-12-19T20:24:55+08:00"}
 ---
 

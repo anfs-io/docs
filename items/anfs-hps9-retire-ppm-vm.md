@@ -4,12 +4,10 @@ id: anfs-hps9
 title: "Retire ppm vm and ppm container"
 kind: plan
 state: done
-unit: machines
-alias: [machines/10]
-created: 2026-12-15
-closed: 2026-12-24
+unit_id: machines
+created_at: "2026-12-15T08:39:29+08:00"
+closed_at: "2026-12-24T09:43:33+08:00"
 objective: "anfs-dev's `ppm vm` and `ppm container` retired: the round trips run from a `pmm.yml` (macOS) and a `compose.yml` (the Linux boxes) with plain `pmm`/`pcm` commands"
-v1_status: "decided 2026-12-15 with the person; not started (after 09; run with the person present)"
 ---
 
 # 10 — Retire ppm vm and ppm container

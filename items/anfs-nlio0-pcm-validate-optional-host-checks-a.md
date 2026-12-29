@@ -4,10 +4,10 @@ id: anfs-nlio0
 title: "pcm validate: optional host checks a container declares (ports, DNS, TLS), headscale as the case"
 kind: idea
 state: draft
-unit: pcm
-after: [anfs-nqfrx]
-alias: [lamplight]
-created: 2026-12-22
+unit_id: pcm
+after_ids: [anfs-nqfrx]
+name: lamplight
+created_at: "2026-12-22T02:55:14+08:00"
 generated: {by: claude-code, at: "2026-12-22T02:54:47+08:00"}
 ---
 

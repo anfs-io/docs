@@ -4,10 +4,8 @@ id: anfs-ebue
 title: "fnox's precedence, written down, and `fnox_wrap` with a per-command prefix"
 kind: plan
 state: done
-unit: secrets
-alias: [secrets/01]
-created: 2026-12-12
-v1_status: "built"
+unit_id: secrets
+created_at: "2026-12-12T16:30:29+08:00"
 ---
 
 # Plan 01: fnox's precedence, written down, and `fnox_wrap` with a per-command prefix

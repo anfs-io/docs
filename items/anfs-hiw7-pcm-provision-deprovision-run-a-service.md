@@ -4,10 +4,9 @@ id: anfs-hiw7
 title: "pcm provision/deprovision: run a service's provision hooks for a consumer that isn't a pcm…"
 kind: bug
 state: done
-unit: report
-report: r-20261022-2
-created: 2026-10-23
-closed: 2026-10-22
+unit_id: report
+created_at: "2026-10-23T14:00:00+08:00"
+closed_at: "2026-10-22T14:00:00+08:00"
 ---
 
 Status: fixed in core b7be10b (2026-10-22)

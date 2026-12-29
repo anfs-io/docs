@@ -4,8 +4,8 @@ id: anfs-dmui
 title: "ppm's check.bats sets HOME without unsetting ANFS_WORK and a run's variables (isolation.bats fails)"
 kind: bug
 state: done
-unit: dev-source
-created: 2026-12-17
+unit_id: dev-source
+created_at: "2026-12-17T00:59:41+08:00"
 generated: {by: claude-code, at: "2026-12-17T00:59:17+08:00"}
 ---
 

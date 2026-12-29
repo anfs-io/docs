@@ -4,11 +4,11 @@ id: anfs-97sld
 title: "Runs through herdr can reach herdr-core's socket: no HC_* in a run, the socket among its secrets"
 kind: bug
 state: draft
-unit: agents
-created: 2026-12-24
+unit_id: agents
+created_at: "2026-12-24T12:29:50+08:00"
 generated: {by: claude-code, at: "2026-12-24T12:29:50+08:00"}
-after: [anfs-t1eky]
-alias: [tortoise]
+after_ids: [anfs-t1eky]
+name: tortoise
 ---
 
 # Runs through herdr can reach herdr-core's socket: no HC_* in a run, the socket among its secrets

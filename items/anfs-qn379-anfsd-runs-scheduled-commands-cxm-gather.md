@@ -4,7 +4,7 @@ id: anfs-qn379
 title: "anfsd runs scheduled commands: cxm gather --due, and rsm's schedules"
 kind: plan
 state: done
-created: 2026-12-23
+created_at: "2026-12-23T07:48:31+08:00"
 generated: {by: claude-code, at: "2026-12-23T07:48:21+08:00"}
 ---
 

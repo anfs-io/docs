@@ -4,9 +4,8 @@ id: anfs-smnb
 title: "The socket: `anfs rpc` reachable from containers, and pcm's grant"
 kind: plan
 state: done
-unit: toolkit-api
-alias: [toolkit-api/02]
-created: 2026-10-19
+unit_id: toolkit-api
+created_at: "2026-10-19T14:28:13-04:00"
 ---
 
 # Plan 02 — The socket: `anfs rpc` reachable from containers, and pcm's grant

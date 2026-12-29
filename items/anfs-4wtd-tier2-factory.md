@@ -4,9 +4,9 @@ id: anfs-4wtd
 title: "Tier 2, the factory claim"
 kind: plan
 state: ready
-unit: factory-e2e
-alias: [fusion, factory-e2e/04]
-created: 2026-10-10
+unit_id: factory-e2e
+name: fusion
+created_at: "2026-10-10T22:42:36-04:00"
 ---
 
 # Plan 04: Tier 2, the factory claim

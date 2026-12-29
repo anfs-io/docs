@@ -4,10 +4,10 @@ id: anfs-zu0n9
 title: "Policy enforced in each harness: anfsd applies the merged policy per harness"
 kind: plan
 state: draft
-unit: agents
-after: [anfs-m1y4f]
-alias: [terrier]
-created: 2026-12-22
+unit_id: agents
+after_ids: [anfs-m1y4f]
+name: terrier
+created_at: "2026-12-22T18:44:54+08:00"
 generated: {by: claude-code, at: "2026-12-22T18:44:45+08:00"}
 ---
 

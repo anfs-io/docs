@@ -4,10 +4,10 @@ id: anfs-9qapf
 title: "The phone's Shortcuts: anfs rpc over SSH, anfs phone, four Shortcuts, the Phone page"
 kind: plan
 state: draft
-unit: ui
-after: [anfs-mhofg]
-alias: [eggshell]
-created: 2026-12-27
+unit_id: ui
+after_ids: [anfs-mhofg]
+name: eggshell
+created_at: "2026-12-27T11:31:09+08:00"
 generated: {by: claude-code, at: "2026-12-27T11:31:01+08:00"}
 ---
 

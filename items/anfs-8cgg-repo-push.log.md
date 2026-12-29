@@ -1,7 +1,7 @@
 ---
 plan: wsm-spaces/04-repo-push
 job: repo-push
-date: 2026-10-22
+created_at: "2026-10-22T13:10:03-04:00"
 ---
 
 # Log: items/anfs-8cgg-repo-push.md

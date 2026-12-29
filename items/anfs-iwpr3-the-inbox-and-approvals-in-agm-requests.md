@@ -4,10 +4,10 @@ id: anfs-iwpr3
 title: "The inbox and approvals in agm: requests by the tools, performed by the CLI that answers"
 kind: plan
 state: draft
-unit: agents
-after: [anfs-k3ehi]
-alias: [mustang]
-created: 2026-12-24
+unit_id: agents
+after_ids: [anfs-k3ehi]
+name: mustang
+created_at: "2026-12-24T02:38:11+08:00"
 generated: {by: claude-code, at: "2026-12-24T02:37:07+08:00"}
 ---
 

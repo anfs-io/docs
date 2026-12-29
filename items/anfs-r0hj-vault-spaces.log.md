@@ -1,7 +1,7 @@
 ---
 plan: ovm/04a-vault-spaces
 job: ovm-04a
-date: 2026-10-22
+created_at: "2026-10-22T02:49:10-04:00"
 ---
 
 # Log: items/anfs-r0hj-vault-spaces.md

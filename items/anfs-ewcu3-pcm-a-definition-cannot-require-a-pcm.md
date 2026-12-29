@@ -4,9 +4,9 @@ id: anfs-ewcu3
 title: "pcm: a resource cannot require a pcm version (telemetry 0.8.0 needs pcm 0.18's x-pcm.overrides)"
 kind: task
 state: ready
-unit: pcm
-alias: [kiln]
-created: 2026-12-19
+unit_id: pcm
+name: kiln
+created_at: "2026-12-19T16:19:08+08:00"
 generated: {by: claude-code, at: "2026-12-19T16:18:58+08:00"}
 ---
 

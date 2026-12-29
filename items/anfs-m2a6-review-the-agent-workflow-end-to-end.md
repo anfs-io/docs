@@ -4,11 +4,11 @@ id: anfs-m2a6
 title: "Review: the agent workflow end to end (agm and the bus)"
 kind: plan
 state: draft
-unit: agents
+unit_id: agents
 priority: 0
 needs: person
-alias: [mantis]
-created: 2026-12-16
+name: mantis
+created_at: "2026-12-16T11:48:11+08:00"
 generated: {by: claude-code, at: "2026-12-16T11:46:24+08:00"}
 ---
 

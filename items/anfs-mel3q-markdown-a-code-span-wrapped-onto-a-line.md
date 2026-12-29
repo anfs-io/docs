@@ -4,8 +4,8 @@ id: anfs-mel3q
 title: "Markdown: a code span wrapped onto a line starting <word> turns the rest of the doc into raw text"
 kind: bug
 state: done
-unit: ui
-created: 2026-12-19
+unit_id: ui
+created_at: "2026-12-19T07:51:45+08:00"
 generated: {by: claude-code, at: "2026-12-19T07:51:39+08:00"}
 ---
 

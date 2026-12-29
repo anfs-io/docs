@@ -3,8 +3,8 @@ type: guide
 title: "A document store's internals, for developers"
 description: "What a document store is inside: front matter against metadata and who owns each, the files, dsm's index (its tables, how it is built and rebuilt, read by dsm only), the naming standard, changing a field, and the code to read first."
 status: stable
-unit: dsm
-items: [anfs-gzh5w]
+unit_id: dsm
+item_ids: [anfs-gzh5w]
 generated: {by: claude-code, at: "2026-12-29T11:45:00+08:00"}
 ---
 

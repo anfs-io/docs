@@ -4,11 +4,9 @@ id: anfs-8hpd
 title: "Cleanup after the inventory"
 kind: plan
 state: done
-unit: catalog
-alias: [resources/02]
-created: 2026-12-13
+unit_id: catalog
+created_at: "2026-12-13T08:40:11+08:00"
 objective: "Fix the doc/code mismatches and list the pre-anfs residue the inventory found"
-v1_status: "done"
 ---
 
 # 02 — Cleanup after the inventory

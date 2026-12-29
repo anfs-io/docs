@@ -4,9 +4,9 @@ id: anfs-kc7ri
 title: "wsm show and psm ls: one yq over the installed packages' package.yml, not one per package"
 kind: task
 state: done
-unit: ui
-created: 2026-12-23
-closed: 2026-12-24
+unit_id: ui
+created_at: "2026-12-23T07:17:13+08:00"
+closed_at: "2026-12-24T17:42:25+08:00"
 generated: {by: claude-code, at: "2026-12-23T07:17:03+08:00"}
 ---
 

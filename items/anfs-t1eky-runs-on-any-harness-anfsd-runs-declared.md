@@ -3,13 +3,13 @@ type: item
 id: anfs-t1eky
 title: "Runs on any harness: anfsd runs declared work; agm pairs each harness's adapter with herdr's host"
 kind: plan
-unit: agents
+unit_id: agents
 refs: [anfs-6g8un, anfs-1e99h, anfs-umsto, anfs-zx2g6, anfs-1msga]
-created: 2026-12-24
+created_at: "2026-12-24T12:23:52+08:00"
 generated: {by: claude-code, at: "2026-12-24T12:23:26+08:00"}
 state: ready
-after: [anfs-1e99h]
-alias: [hockey]
+after_ids: [anfs-1e99h]
+name: hockey
 ---
 
 # Runs on any harness: anfsd runs declared work; agm pairs each harness's adapter with herdr's host

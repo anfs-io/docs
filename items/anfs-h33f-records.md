@@ -4,11 +4,9 @@ id: anfs-h33f
 title: "Records: who asked, removal from the record, safe writes"
 kind: plan
 state: done
-unit: catalog
-alias: [resources/05]
-created: 2026-12-14
+unit_id: catalog
+created_at: "2026-12-14T11:57:42+08:00"
 objective: "Every tool that installs records who asked (`by:`), removes from its record, and writes its record safely; ppm gains prune and a dependents guard; psm's record names its stack"
-v1_status: "done"
 ---
 
 # 05 — Records: who asked, removal from the record, safe writes

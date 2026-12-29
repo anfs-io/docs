@@ -1,6 +1,6 @@
 ---
 type: research
-date: 2026-12-17
+created_at: "2026-12-17T20:51:36+08:00"
 ---
 
 # anfs-vg36 research: ctm's tenant console, and what it shares with anfs-ui

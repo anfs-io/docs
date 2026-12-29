@@ -4,9 +4,9 @@ id: anfs-adru2
 title: "A SQLite index of a source (items, Q&A, events, commits, docs); git stays the single truth"
 kind: plan
 state: done
-unit: chorus
-created: 2026-12-19
-closed: 2026-12-19
+unit_id: chorus
+created_at: "2026-12-19T06:30:50+08:00"
+closed_at: "2026-12-19T13:45:08+08:00"
 generated: {by: claude-code, at: "2026-12-19T06:30:42+08:00"}
 ---
 

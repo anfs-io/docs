@@ -4,9 +4,9 @@ id: anfs-z0xaj
 title: "dsm notice reads from the index and the store finder's cached tree, not wsm each read"
 kind: task
 state: draft
-unit: dsm
-alias: [ravine]
-created: 2026-12-23
+unit_id: dsm
+name: ravine
+created_at: "2026-12-23T08:31:17+08:00"
 refs: [anfs-z1jkv, anfs-adru2]
 generated: {by: claude-code, at: "2026-12-23T08:10:29+08:00"}
 ---

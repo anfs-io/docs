@@ -4,11 +4,11 @@ id: anfs-46eb9
 title: "XDG only: the tools write nothing in home outside XDG; spaces and work move from ~/spaces and ~/work"
 kind: plan
 state: ready
-unit: setup
-after: [anfs-k61py]
+unit_id: setup
+after_ids: [anfs-k61py]
 needs: person
-alias: [tractor]
-created: 2026-12-23
+name: tractor
+created_at: "2026-12-23T22:13:19+08:00"
 generated: {by: claude-code, at: "2026-12-23T22:13:19+08:00"}
 ---
 

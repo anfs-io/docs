@@ -4,10 +4,10 @@ id: anfs-qqh1n
 title: "dsm's stores cache never sees a store that appears after it was built (a space moved or installed)"
 kind: bug
 state: done
-unit: dsm
-alias: [buzzard]
-created: 2026-12-27
-closed: 2026-12-27
+unit_id: dsm
+name: buzzard
+created_at: "2026-12-27T04:30:54+08:00"
+closed_at: "2026-12-27T04:30:54+08:00"
 generated: {by: claude-code, at: "2026-12-27T04:19:56+08:00"}
 ---
 

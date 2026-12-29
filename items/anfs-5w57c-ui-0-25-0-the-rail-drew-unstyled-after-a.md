@@ -4,8 +4,8 @@ id: anfs-5w57c
 title: "ui 0.25.0: the rail drew unstyled after a Turbo visit; styles.css's version ignored app.css"
 kind: bug
 state: done
-unit: ui
-created: 2026-12-19
+unit_id: ui
+created_at: "2026-12-19T07:20:13+08:00"
 generated: {by: claude-code, at: "2026-12-19T07:20:11+08:00"}
 ---
 

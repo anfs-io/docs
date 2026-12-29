@@ -4,9 +4,9 @@ id: anfs-ii85
 title: "ppm remove and implode leave empty dirs linking made; core/podman leaves podman.socket enabled"
 kind: bug
 state: done
-unit: ppm
-created: 2026-12-16
-closed: 2026-12-16
+unit_id: ppm
+created_at: "2026-12-16T20:27:00+08:00"
+closed_at: "2026-12-16T20:27:00+08:00"
 generated: {by: claude-code, at: "2026-12-16T20:14:44+08:00"}
 ---
 

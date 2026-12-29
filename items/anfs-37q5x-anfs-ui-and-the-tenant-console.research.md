@@ -1,6 +1,6 @@
 ---
 type: research
-date: 2026-12-18
+created_at: "2026-12-18T11:35:15+08:00"
 ---
 
 # anfs-37q5x research: anfs-ui (and the tenant console) to pcm's telemetry stack, off the shelf

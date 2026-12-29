@@ -4,9 +4,9 @@ id: anfs-d29d
 title: "no-sudo anfs install system: exit 69, misleading; exit 77 and the sudo ask must reach install.sh"
 kind: bug
 state: done
-unit: setup
-created: 2026-12-16
-closed: 2026-12-16
+unit_id: setup
+created_at: "2026-12-16T20:26:59+08:00"
+closed_at: "2026-12-16T20:26:59+08:00"
 generated: {by: claude-code, at: "2026-12-16T20:14:46+08:00"}
 ---
 

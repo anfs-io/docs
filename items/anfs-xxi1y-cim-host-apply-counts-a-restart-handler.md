@@ -4,10 +4,10 @@ id: anfs-xxi1y
 title: "cim host apply counts a restart handler and a retrying journal-upload as changes"
 kind: bug
 state: dropped
-unit: deploy
-alias: [willow]
-created: 2026-12-18
-closed: 2026-12-29
+unit_id: deploy
+name: willow
+created_at: "2026-12-18T02:35:55+08:00"
+closed_at: "2026-12-29T11:31:48+08:00"
 generated: {by: claude-code, at: "2026-12-18T02:09:52+08:00"}
 ---
 

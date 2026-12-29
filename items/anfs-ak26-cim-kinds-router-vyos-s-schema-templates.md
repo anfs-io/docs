@@ -4,11 +4,11 @@ id: anfs-ak26
 title: "cim kinds/router: vyos's schema, templates, firewall, tests; a lab run on rws-lab"
 kind: task
 state: dropped
-unit: deploy
-after: [anfs-fv7k, anfs-xd44, anfs-vkl9]
-alias: [wagon]
-created: 2026-12-17
-closed: 2026-12-29
+unit_id: deploy
+after_ids: [anfs-fv7k, anfs-xd44, anfs-vkl9]
+name: wagon
+created_at: "2026-12-17T20:45:23+08:00"
+closed_at: "2026-12-29T11:21:00+08:00"
 generated: {by: claude-code, at: "2026-12-17T20:45:21+08:00"}
 ---
 

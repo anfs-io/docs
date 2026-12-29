@@ -4,11 +4,11 @@ id: anfs-hobec
 title: "wim's own terminal ui over the contract, only if lamb's trial shows terminal use"
 kind: idea
 state: dropped
-unit: dsm
-after: [anfs-2nzpk]
-alias: [emblem]
-created: 2026-12-28
-closed: 2026-12-28
+unit_id: dsm
+after_ids: [anfs-2nzpk]
+name: emblem
+created_at: "2026-12-28T11:27:01+08:00"
+closed_at: "2026-12-28T16:39:49+08:00"
 generated: {by: claude-code, at: "2026-12-28T11:26:52+08:00"}
 ---
 

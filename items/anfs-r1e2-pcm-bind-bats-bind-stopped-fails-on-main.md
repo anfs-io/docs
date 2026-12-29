@@ -4,9 +4,9 @@ id: anfs-r1e2
 title: "pcm bind.bats 'bind, stopped' fails on main: its compose stub creates no container"
 kind: bug
 state: draft
-unit: pcm
-alias: [skunk]
-created: 2026-12-17
+unit_id: pcm
+name: skunk
+created_at: "2026-12-17T17:31:02+08:00"
 generated: {by: claude-code, at: "2026-12-17T17:29:41+08:00"}
 ---
 

@@ -4,9 +4,9 @@ id: anfs-2su7
 title: "onboard.bats: 'profile: applied, the stack is installed' fails on main (demo/alpha install failed)"
 kind: bug
 state: done
-unit: config
-created: 2026-12-16
-closed: 2026-12-16
+unit_id: config
+created_at: "2026-12-16T17:44:33+08:00"
+closed_at: "2026-12-16T18:07:52+08:00"
 generated: {by: claude-code, at: "2026-12-16T17:44:09+08:00"}
 ---
 

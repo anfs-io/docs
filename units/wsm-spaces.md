@@ -3,7 +3,6 @@ type: unit
 id: wsm-spaces
 objective: "A space is any directory of a source's spaces/ that has a space.yml, at any depth, named by its path; what is installed is read off the tree, not a tracker; a space declares its repositories, skills and links"
 state: active
-v1_status: "plans 01–03 written 2026-10-21; decisions taken with the person 2026-10-21, revised after review the same day"
 ---
 
 wsm cuts a source's `spaces/` into levels by depth (`spaces/`, `spaces/<ws>/`,

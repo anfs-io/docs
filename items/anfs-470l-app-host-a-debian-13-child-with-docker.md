@@ -4,10 +4,10 @@ id: anfs-470l
 title: "app-host: a debian-13 child with Docker Engine for Kamal"
 kind: task
 state: ready
-unit: machine-images
+unit_id: machine-images
 needs: person
-alias: [cobble]
-created: 2026-12-17
+name: cobble
+created_at: "2026-12-17T15:11:22+08:00"
 generated: {by: claude-code, at: "2026-12-17T15:09:49+08:00"}
 ---
 

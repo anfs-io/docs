@@ -4,10 +4,10 @@ id: anfs-fzo46
 title: "Retire anfs/dev: builder commands to the kernel, bench to vrm, boxes deleted, e2e to tests/"
 kind: plan
 state: done
-unit: toolkit-api
-after: [anfs-0iq1y]
-created: 2026-12-24
-closed: 2026-12-24
+unit_id: toolkit-api
+after_ids: [anfs-0iq1y]
+created_at: "2026-12-24T08:52:44+08:00"
+closed_at: "2026-12-24T11:15:57+08:00"
 generated: {by: claude-code, at: "2026-12-24T08:50:57+08:00"}
 ---
 

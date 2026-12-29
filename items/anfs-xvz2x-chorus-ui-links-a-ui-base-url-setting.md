@@ -4,9 +4,9 @@ id: anfs-xvz2x
 title: "chorus: ui links (a ui base URL setting, show --url, json url) and the report-as-item skill rule"
 kind: task
 state: done
-unit: chorus
-created: 2026-12-18
-closed: 2026-12-18
+unit_id: chorus
+created_at: "2026-12-18T14:12:19+08:00"
+closed_at: "2026-12-18T14:12:19+08:00"
 generated: {by: claude-code, at: "2026-12-18T14:06:25+08:00"}
 ---
 

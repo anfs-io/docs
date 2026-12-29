@@ -4,9 +4,9 @@ id: anfs-9ttmb
 title: "Deferred: Traefik as the front door (own domain, wildcard TLS, authentik forwardAuth)"
 kind: idea
 state: draft
-unit: ui
-alias: [autumn]
-created: 2026-12-19
+unit_id: ui
+name: autumn
+created_at: "2026-12-19T12:46:16+08:00"
 generated: {by: claude-code, at: "2026-12-19T12:42:48+08:00"}
 ---
 

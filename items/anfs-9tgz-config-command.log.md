@@ -1,7 +1,7 @@
 ---
 plan: config/02-config-command
 job: config-02
-date: 2026-10-22
+created_at: "2026-10-22T02:12:13-04:00"
 ---
 
 # Log: items/anfs-9tgz-config-command.md

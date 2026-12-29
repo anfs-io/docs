@@ -4,9 +4,9 @@ id: anfs-ymo3
 title: "ppm: a higher layer takes over a lower layer's link; a lower layer never drops a higher one's"
 kind: bug
 state: done
-closed: 2026-12-16
-unit: ppm
-created: 2026-12-16
+closed_at: "2026-12-16T20:27:02+08:00"
+unit_id: ppm
+created_at: "2026-12-16T20:27:02+08:00"
 generated: {by: claude-code, at: "2026-12-16T20:14:46+08:00"}
 ---
 

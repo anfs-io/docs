@@ -4,9 +4,9 @@ id: anfs-z9y5
 title: "authentik bind: user= seeding (cnfs-kgf1's spec) and group= for tenants"
 kind: task
 state: done
-unit: catalog
-created: 2026-12-17
-closed: 2026-12-17
+unit_id: catalog
+created_at: "2026-12-17T21:31:29+08:00"
+closed_at: "2026-12-17T22:31:47+08:00"
 generated: {by: claude-code, at: "2026-12-17T21:31:28+08:00"}
 ---
 

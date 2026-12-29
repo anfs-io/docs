@@ -4,10 +4,8 @@ id: anfs-rshe
 title: "(runs first) — `~/work`, `anfs work`, commands from packages, and the tools as `anfs <resource>`"
 kind: plan
 state: done
-unit: dev-source
-alias: [dev-source/02]
-created: 2026-10-13
-v1_status: "built, awaiting review"
+unit_id: dev-source
+created_at: "2026-10-13T13:38:01-04:00"
 ---
 
 # Plan 02 (runs first) — `~/work`, `anfs work`, commands from packages, and the tools as `anfs <resource>`

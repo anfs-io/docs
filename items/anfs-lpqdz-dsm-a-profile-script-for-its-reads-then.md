@@ -4,9 +4,9 @@ id: anfs-lpqdz
 title: "dsm: a profile script for its reads, then dsm list's JSON made by SQLite (json_object), not bash"
 kind: plan
 state: done
-unit: chorus
-created: 2026-12-22
-closed: 2026-12-22
+unit_id: chorus
+created_at: "2026-12-22T09:02:52+08:00"
+closed_at: "2026-12-22T09:37:09+08:00"
 generated: {by: claude-code, at: "2026-12-22T09:02:44+08:00"}
 ---
 

@@ -4,10 +4,10 @@ id: anfs-yk9k
 title: "Partly done"
 kind: idea
 state: done
-unit: machines
+unit_id: machines
 tags: [toolkit]
-created: 2026-12-15
-closed: 2026-12-17
+created_at: "2026-12-15T19:32:15+08:00"
+closed_at: "2026-12-17T00:21:41+08:00"
 ---
 
 # Partly done

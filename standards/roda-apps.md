@@ -1,10 +1,10 @@
 ---
 type: standard
 title: "Roda apps: conventions"
-unit: ui
+unit_id: ui
 status: stable
 description: "How anfs builds its web apps: Roda with Phlex, REST paths per resource, matchers and path helpers defined once"
-items: [anfs-n5llj, anfs-1kqgu, anfs-8fdma, anfs-nqwgb, anfs-1fouv]
+item_ids: [anfs-n5llj, anfs-1kqgu, anfs-8fdma, anfs-nqwgb, anfs-1fouv]
 ---
 
 # Roda apps: conventions

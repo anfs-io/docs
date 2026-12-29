@@ -4,10 +4,10 @@ id: anfs-zi1pp
 title: "pmm 0.18 live snapshot: a nested-KVM guest (pve2) spun at 520% CPU after it"
 kind: task
 state: ready
-unit: machine-images
-created: 2026-12-17
+unit_id: machine-images
+created_at: "2026-12-17T23:08:49+08:00"
 needs: person
-alias: [quarry]
+name: quarry
 generated: {by: claude-code, at: "2026-12-17T23:08:48+08:00"}
 ---
 

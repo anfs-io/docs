@@ -4,10 +4,10 @@ id: anfs-c1d9b
 title: "Machine care in core: an upgrade policy in machine.yml, a timer, hooks for the layers"
 kind: plan
 state: dropped
-unit: setup
-after: [anfs-k61py]
-created: 2026-12-23
-closed: 2026-12-24
+unit_id: setup
+after_ids: [anfs-k61py]
+created_at: "2026-12-23T22:50:32+08:00"
+closed_at: "2026-12-24T12:29:27+08:00"
 generated: {by: claude-code, at: "2026-12-23T22:50:31+08:00"}
 ---
 

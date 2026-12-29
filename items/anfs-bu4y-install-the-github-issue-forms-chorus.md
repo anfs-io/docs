@@ -4,9 +4,9 @@ id: anfs-bu4y
 title: "Install the GitHub issue forms (dsm format github) into the governed repos"
 kind: task
 state: draft
-unit: dsm
-alias: [knapsack]
-created: 2026-12-15
+unit_id: dsm
+name: knapsack
+created_at: "2026-12-15T19:37:20+08:00"
 generated: {by: claude-code, at: "2026-12-15T19:36:47+08:00"}
 ---
 

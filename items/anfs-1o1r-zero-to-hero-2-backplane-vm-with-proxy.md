@@ -4,12 +4,12 @@ id: anfs-1o1r
 title: "Zero to hero 2: backplane VM with proxy DHCP and netboot.xyz"
 kind: task
 state: dropped
-unit: machine-images
-after: [anfs-k4dd]
+unit_id: machine-images
+after_ids: [anfs-k4dd]
 tags: [deferred, zero-to-hero]
-alias: [voyage]
-created: 2026-12-17
-closed: 2026-12-29
+name: voyage
+created_at: "2026-12-17T19:55:21+08:00"
+closed_at: "2026-12-29T10:00:08+08:00"
 generated: {by: claude-code, at: "2026-12-17T19:54:55+08:00"}
 ---
 

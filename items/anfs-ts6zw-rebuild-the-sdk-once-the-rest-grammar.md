@@ -4,11 +4,11 @@ id: anfs-ts6zw
 title: "Rebuild the SDK once the REST grammar and validate step 1 have landed"
 kind: task
 state: draft
-unit: toolkit-api
-created: 2026-12-24
+unit_id: toolkit-api
+created_at: "2026-12-24T12:27:30+08:00"
 generated: {by: claude-code, at: "2026-12-24T12:27:30+08:00"}
-after: [anfs-gptfs, anfs-g2buy, anfs-1e99h, anfs-l0jgc, anfs-98gdy]
-alias: [flicker]
+after_ids: [anfs-gptfs, anfs-g2buy, anfs-1e99h, anfs-l0jgc, anfs-98gdy]
+name: flicker
 ---
 
 # Rebuild the SDK once the REST grammar and validate step 1 have landed

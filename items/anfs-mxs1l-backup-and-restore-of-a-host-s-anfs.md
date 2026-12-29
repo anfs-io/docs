@@ -4,10 +4,10 @@ id: anfs-mxs1l
 title: "Backup and restore of a host's anfs state: the log, anfsd's records, the bus's users; a drill"
 kind: plan
 state: draft
-unit: agents
+unit_id: agents
 tags: [fleet]
-alias: [signpost]
-created: 2026-12-24
+name: signpost
+created_at: "2026-12-24T01:29:31+08:00"
 generated: {by: claude-code, at: "2026-12-24T01:22:17+08:00"}
 ---
 

@@ -4,12 +4,12 @@ id: anfs-x3638
 title: "Keeping a host up to date: anfs upgrade, its settings in machine.yml, timer, layers' hooks, ui page"
 kind: plan
 state: done
-unit: ui
-created: 2026-12-20
-closed: 2026-12-29
+unit_id: ui
+created_at: "2026-12-20T10:29:09+08:00"
+closed_at: "2026-12-29T13:09:26+08:00"
 generated: {by: claude-code, at: "2026-12-20T10:25:48+08:00"}
 tags: [fleet]
-alias: [lizard]
+name: lizard
 refs: [anfs-lje1i, anfs-zpilh, anfs-dd5r, anfs-hgiui, anfs-ewjz8, anfs-0ha10, anfs-eg9ko]
 ---
 

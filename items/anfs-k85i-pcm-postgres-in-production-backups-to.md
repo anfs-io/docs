@@ -4,10 +4,10 @@ id: anfs-k85i
 title: "pcm postgres in production: backups to the NAS (schedule, restore drill, what cim declares)"
 kind: plan
 state: dropped
-unit: deploy
-alias: [tiger]
-created: 2026-12-17
-closed: 2026-12-29
+unit_id: deploy
+name: tiger
+created_at: "2026-12-17T21:06:15+08:00"
+closed_at: "2026-12-29T11:25:18+08:00"
 generated: {by: claude-code, at: "2026-12-17T21:06:14+08:00"}
 ---
 

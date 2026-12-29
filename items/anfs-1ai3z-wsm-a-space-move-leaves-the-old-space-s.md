@@ -4,9 +4,9 @@ id: anfs-1ai3z
 title: "wsm: a space move leaves the old space's source links behind"
 kind: bug
 state: draft
-unit: wsm-spaces
-alias: [seahorse]
-created: 2026-12-27
+unit_id: wsm-spaces
+name: seahorse
+created_at: "2026-12-27T11:52:50+08:00"
 generated: {by: claude-code, at: "2026-12-27T11:52:42+08:00"}
 ---
 

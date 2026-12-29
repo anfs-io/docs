@@ -4,9 +4,9 @@ id: anfs-fv7k
 title: "stack/router: a pmm image from debian-13 (nftables, keepalived, FRR), exported qcow2"
 kind: task
 state: done
-unit: machine-images
-created: 2026-12-17
-closed: 2026-12-17
+unit_id: machine-images
+created_at: "2026-12-17T20:45:23+08:00"
+closed_at: "2026-12-17T22:26:51+08:00"
 generated: {by: claude-code, at: "2026-12-17T20:45:20+08:00"}
 ---
 

@@ -4,10 +4,10 @@ id: anfs-ebmdf
 title: "Commands that write where they should print: a writes audit of kernel and extensions (2026-12-25)"
 kind: task
 state: draft
-unit: toolkit-api
+unit_id: toolkit-api
 needs: person
-alias: [smith]
-created: 2026-12-24
+name: smith
+created_at: "2026-12-24T08:53:04+08:00"
 generated: {by: claude-code, at: "2026-12-24T08:51:37+08:00"}
 ---
 

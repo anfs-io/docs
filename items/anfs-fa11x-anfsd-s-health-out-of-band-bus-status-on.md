@@ -4,10 +4,10 @@ id: anfs-fa11x
 title: "anfsd's health out of band: bus status on a timer, the person told when a node's bus fails"
 kind: plan
 state: draft
-unit: operations
+unit_id: operations
 tags: [fleet]
-alias: [teapot]
-created: 2026-12-24
+name: teapot
+created_at: "2026-12-24T01:29:31+08:00"
 generated: {by: claude-code, at: "2026-12-24T01:22:16+08:00"}
 ---
 

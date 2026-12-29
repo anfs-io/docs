@@ -4,9 +4,9 @@ id: anfs-5if9
 title: "anfs install says 'stack.yml is not a map' when yq is not on PATH"
 kind: bug
 state: done
-unit: cli
-created: 2026-12-16
-closed: 2026-12-16
+unit_id: cli
+created_at: "2026-12-16T05:39:29+08:00"
+closed_at: "2026-12-16T07:14:31+08:00"
 generated: {by: claude-code, at: "2026-12-16T05:31:04+08:00"}
 ---
 

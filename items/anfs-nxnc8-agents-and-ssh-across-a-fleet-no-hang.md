@@ -4,11 +4,11 @@ id: anfs-nxnc8
 title: "Agents and SSH across a fleet: no hang, ask the other host, narrow keys, every remote call seen"
 kind: plan
 state: draft
-unit: remote-agents
+unit_id: remote-agents
 needs: person
 tags: [fleet]
-alias: [mayfly]
-created: 2026-12-27
+name: mayfly
+created_at: "2026-12-27T11:54:47+08:00"
 generated: {by: claude-code, at: "2026-12-27T11:54:39+08:00"}
 ---
 

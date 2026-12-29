@@ -4,9 +4,9 @@ id: anfs-pvkbg
 title: "space.yml's top-level keys are resources, each read by one tool (not x-<tool>, not tool names)"
 kind: idea
 state: draft
-unit: wsm-spaces
-alias: [ranch]
-created: 2026-12-20
+unit_id: wsm-spaces
+name: ranch
+created_at: "2026-12-20T05:41:12+08:00"
 generated: {by: claude-code, at: "2026-12-20T05:40:58+08:00"}
 ---
 

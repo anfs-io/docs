@@ -4,9 +4,9 @@ id: anfs-g491y
 title: "Deferred: tool language per tool (bash, Ruby, Rust) for an open-source release"
 kind: idea
 state: draft
-unit: audit
-alias: [vetch]
-created: 2026-12-19
+unit_id: audit
+name: vetch
+created_at: "2026-12-19T17:22:41+08:00"
 generated: {by: claude-code, at: "2026-12-19T17:22:40+08:00"}
 ---
 

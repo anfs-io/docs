@@ -4,11 +4,11 @@ id: anfs-vgm0
 title: "No one command brings a machine up to its sources"
 kind: idea
 state: draft
-unit: setup
+unit_id: setup
 needs: person
 tags: [fleet]
-alias: [trout]
-created: 2026-12-15
+name: trout
+created_at: "2026-12-15T19:32:15+08:00"
 ---
 
 # No one command brings a machine up to its sources

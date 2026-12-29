@@ -3,7 +3,6 @@ type: unit
 id: herdr-tui
 objective: "Optional. If the person tries herdr's TUI (stack/herdr-tui), its agent integrations follow the installed harnesses automatically, as skills do"
 state: idea
-v1_status: "idea 2026-12-12 (the person); optional, not scheduled"
 ---
 
 # herdr-tui

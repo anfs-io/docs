@@ -4,12 +4,12 @@ id: anfs-k4dd
 title: "Zero to hero 1: pmm blank machines that netboot (boot: network)"
 kind: task
 state: dropped
-unit: machine-images
-after: [anfs-k1ur]
+unit_id: machine-images
+after_ids: [anfs-k1ur]
 tags: [deferred, zero-to-hero]
-alias: [driftwood]
-created: 2026-12-17
-closed: 2026-12-29
+name: driftwood
+created_at: "2026-12-17T19:55:20+08:00"
+closed_at: "2026-12-29T10:04:51+08:00"
 generated: {by: claude-code, at: "2026-12-17T19:54:54+08:00"}
 ---
 

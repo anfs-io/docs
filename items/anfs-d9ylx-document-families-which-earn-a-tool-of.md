@@ -4,11 +4,11 @@ id: anfs-d9ylx
 title: "Document families: which earn a tool of their own, as items have wim; the rest stay types under dsm"
 kind: plan
 state: draft
-unit: dsm
+unit_id: dsm
 needs: person
 tags: [kiv]
-alias: [cream]
-created: 2026-12-28
+name: cream
+created_at: "2026-12-28T11:34:41+08:00"
 generated: {by: claude-code, at: "2026-12-28T11:32:54+08:00"}
 ---
 

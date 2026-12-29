@@ -4,9 +4,9 @@ id: anfs-0cdi
 title: "Answering an item's questions from the ui (and seeing mockups)"
 kind: idea
 state: draft
-unit: design
-alias: [catkin]
-created: 2026-12-16
+unit_id: design
+name: catkin
+created_at: "2026-12-16T10:35:54+08:00"
 generated: {by: claude-code, at: "2026-12-16T10:35:54+08:00"}
 ---
 

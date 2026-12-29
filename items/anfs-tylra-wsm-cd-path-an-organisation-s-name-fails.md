@@ -4,10 +4,10 @@ id: anfs-tylra
 title: "wsm cd/path: an organisation's name fails inside its scope when it has no root space"
 kind: bug
 state: done
-repos: [anfs/kernel]
-alias: [ochre]
-created: 2026-12-25
-closed: 2026-12-25
+repo_names: [kernel]
+name: ochre
+created_at: "2026-12-25T18:53:19+08:00"
+closed_at: "2026-12-25T19:27:05+08:00"
 generated: {by: claude-code, at: "2026-12-25T18:53:15+08:00"}
 ---
 

@@ -3,7 +3,6 @@ type: unit
 id: setup
 objective: "Onboarding is not a mechanism of its own — any manifest (a stack, a space) lists ordinary toolkit commands to run, every command can ask for what it needs with -i, and the same list run backwards is offboarding"
 state: active
-v1_status: "plan 01 written; 06 (revisit) designed 2026-12-14, its prototype built 2026-12-14 (06-revisit/log.md); stack/op's onboarding steps removed 2026-12-12"
 ---
 
 Replaces `anfs onboard` (`lib/anfs/onboard.sh`, `onboard:` in `package.yml`, `ppm __onboard`,

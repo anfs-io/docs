@@ -4,10 +4,10 @@ id: anfs-s8q3a
 title: "The ui holds no part of Quire: its states, priorities and file pattern from wim's commands"
 kind: task
 state: ready
-unit: ui
-after: [anfs-vpwr0]
-alias: [turnip]
-created: 2026-12-28
+unit_id: ui
+after_ids: [anfs-vpwr0]
+name: turnip
+created_at: "2026-12-28T18:21:20+08:00"
 generated: {by: claude-code, at: "2026-12-28T18:21:12+08:00"}
 ---
 

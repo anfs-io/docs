@@ -3,7 +3,6 @@ type: unit
 id: docs-cleanup
 objective: "anfs-dev's docs say what is true now, and a session finds the current work without reading them whole"
 state: active
-v1_status: "decided 2026-12-11 with the person; scope below, plans to write; after shell-frameworks"
 ---
 
 # docs-cleanup

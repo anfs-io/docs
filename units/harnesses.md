@@ -3,7 +3,6 @@ type: unit
 id: harnesses
 objective: "Every coding-agent harness anfs installs can be extended by dropping a file into a directory — instructions, hooks or extensions, the status line — so any package (agm's hooks, the person's own layer) adds to a harness without owning its config files"
 state: active
-v1_status: "decided 2026-12-11 with the person; plans to write"
 ---
 
 > **Now agm's (anfs-1msga, anfs-1cmao):** agm's lifecycle hooks are what each harness's adapter

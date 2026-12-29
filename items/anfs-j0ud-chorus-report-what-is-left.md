@@ -4,10 +4,10 @@ id: anfs-j0ud
 title: "chorus report: what is left"
 kind: task
 state: dropped
-unit: chorus
+unit_id: chorus
 needs: person
-created: 2026-12-15
-closed: 2026-12-24
+created_at: "2026-12-15T19:32:15+08:00"
+closed_at: "2026-12-24T02:43:10+08:00"
 ---
 
 # chorus report: what is left

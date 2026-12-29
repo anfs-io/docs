@@ -1,6 +1,6 @@
 ---
 type: research
-date: 2026-12-23
+created_at: "2026-12-23T11:30:28+08:00"
 description: "The split is right in direction, wrong in order: make the layering true inside today's repos first (kinds register, stm's tools, the service PATH, mise on demand, the shell minimum), then the fleet tool, then repos and formulas"
 generated: {by: claude-code, at: "2026-12-23T11:29:19+08:00"}
 ---

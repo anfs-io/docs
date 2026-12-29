@@ -1,6 +1,6 @@
 ---
 type: research
-date: 2026-12-17
+created_at: "2026-12-17T21:55:35+08:00"
 ---
 
 # anfs-9rxb research: telemetry for an RWS site (Proxmox, TrueNAS, router, site host)

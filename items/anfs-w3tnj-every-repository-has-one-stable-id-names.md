@@ -4,9 +4,9 @@ id: anfs-w3tnj
 title: "Deferred: every repository has one stable id; names like core and stack become labels"
 kind: idea
 state: draft
-unit: catalog
-alias: [shark]
-created: 2026-12-19
+unit_id: catalog
+name: shark
+created_at: "2026-12-19T16:36:06+08:00"
 generated: {by: claude-code, at: "2026-12-19T16:36:05+08:00"}
 ---
 

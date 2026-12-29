@@ -3,7 +3,6 @@ type: unit
 id: toolkit-api
 objective: "The toolkit has one API on a host, so everything built on it ships as a container — anfs-ui first, part of a default install"
 state: active
-v1_status: "plans 01-02 written"
 ---
 
 Draft. The plans are written once the open questions are settled and the macOS transport has

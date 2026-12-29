@@ -6,8 +6,8 @@ kind: plan
 state: draft
 needs: person
 tags: [fleet]
-alias: [sailor]
-created: 2026-12-26
+name: sailor
+created_at: "2026-12-26T08:03:02+08:00"
 generated: {by: claude-code, at: "2026-12-26T08:03:02+08:00"}
 ---
 

@@ -4,9 +4,9 @@ id: anfs-zwoc
 title: "On Linux (rootless pasta) the ui container cannot reach the bus on 127.0.0.1"
 kind: bug
 state: done
-unit: pcm
-created: 2026-12-16
-closed: 2026-12-16
+unit_id: pcm
+created_at: "2026-12-16T05:39:29+08:00"
+closed_at: "2026-12-16T07:38:00+08:00"
 generated: {by: claude-code, at: "2026-12-16T05:38:48+08:00"}
 ---
 

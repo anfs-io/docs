@@ -4,10 +4,8 @@ id: anfs-ko1r
 title: "the guard: chorus knows its projects, and an agent is told before it changes one"
 kind: plan
 state: done
-unit: chorus
-alias: [chorus/01]
-created: 2026-12-11
-v1_status: "merged"
+unit_id: chorus
+created_at: "2026-12-11T17:30:25+08:00"
 ---
 
 # Plan 01 — the guard: chorus knows its projects, and an agent is told before it changes one

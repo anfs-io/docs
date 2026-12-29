@@ -1,7 +1,7 @@
 ---
 plan: agents/01-events
 job: agents-01
-date: 2026-10-23
+created_at: "2026-10-23T13:17:36-04:00"
 ---
 
 # Log: items/anfs-fg1v-events.md

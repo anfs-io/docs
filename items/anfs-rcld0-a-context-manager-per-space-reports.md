@@ -5,8 +5,8 @@ title: "A context manager per space: reports become one output of it"
 kind: idea
 state: draft
 tags: [christmas-2026]
-alias: [dial]
-created: 2026-12-23
+name: dial
+created_at: "2026-12-23T05:16:12+08:00"
 generated: {by: claude-code, at: "2026-12-23T05:16:12+08:00"}
 ---
 

@@ -4,10 +4,8 @@ id: anfs-el2p
 title: "install round trip (no LLM)"
 kind: plan
 state: done
-unit: firstmate-foundation
-alias: [firstmate-foundation/04]
-created: 2026-10-10
-v1_status: "complete"
+unit_id: firstmate-foundation
+created_at: "2026-10-10T22:42:36-04:00"
 ---
 
 # Plan 04: install round trip (no LLM)

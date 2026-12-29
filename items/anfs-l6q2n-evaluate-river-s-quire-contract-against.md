@@ -4,11 +4,11 @@ id: anfs-l6q2n
 title: "Evaluate: river's Quire contract against Backlog.md 2.1.1 and our code (critical)"
 kind: plan
 state: dropped
-unit: dsm
-after: [anfs-wlhl8]
-alias: [trowel]
-created: 2026-12-28
-closed: 2026-12-28
+unit_id: dsm
+after_ids: [anfs-wlhl8]
+name: trowel
+created_at: "2026-12-28T16:16:58+08:00"
+closed_at: "2026-12-28T16:38:29+08:00"
 generated: {by: claude-code, at: "2026-12-28T16:12:17+08:00"}
 ---
 

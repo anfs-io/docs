@@ -4,9 +4,8 @@ id: anfs-1ha4
 title: "`git account` and `ssh-key`: the first onboarding step as commands"
 kind: plan
 state: done
-unit: setup
-alias: [setup/03a]
-created: 2026-10-19
+unit_id: setup
+created_at: "2026-10-19T21:14:25-04:00"
 ---
 
 # Plan 03a — `git account` and `ssh-key`: the first onboarding step as commands

@@ -4,10 +4,10 @@ id: anfs-gbdqc
 title: "Pluggable task backends: wim's contract; Quire (native) first, then Backlog.md, then Linear"
 kind: plan
 state: dropped
-unit: dsm
-alias: [lamb]
-created: 2026-12-28
-closed: 2026-12-28
+unit_id: dsm
+name: lamb
+created_at: "2026-12-28T08:01:59+08:00"
+closed_at: "2026-12-28T16:37:57+08:00"
 generated: {by: claude-code, at: "2026-12-28T07:58:12+08:00"}
 ---
 

@@ -4,10 +4,10 @@ id: anfs-5993
 title: "Onboarding as a wizard in the ui: anfs onboard's steps as forms"
 kind: idea
 state: draft
-unit: setup
-after: [anfs-nvjor]
-alias: [ember]
-created: 2026-12-17
+unit_id: setup
+after_ids: [anfs-nvjor]
+name: ember
+created_at: "2026-12-17T10:27:08+08:00"
 generated: {by: claude-code, at: "2026-12-17T10:26:13+08:00"}
 ---
 

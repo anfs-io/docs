@@ -4,8 +4,8 @@ id: anfs-6733
 title: "pmm image push/pull: share a build between hosts over the tailnet"
 kind: plan
 state: done
-unit: machines
-created: 2026-12-16
+unit_id: machines
+created_at: "2026-12-16T17:42:27+08:00"
 generated: {by: claude-code, at: "2026-12-16T17:42:26+08:00"}
 ---
 

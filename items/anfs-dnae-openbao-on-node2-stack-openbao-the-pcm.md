@@ -4,10 +4,10 @@ id: anfs-dnae
 title: "OpenBao on node2: stack/openbao, the pcm container (Raft, static seal, self-init), TLS"
 kind: plan
 state: done
-unit: secrets
+unit_id: secrets
 priority: 1
-created: 2026-12-17
-closed: 2026-12-19
+created_at: "2026-12-17T21:21:10+08:00"
+closed_at: "2026-12-19T22:30:54+08:00"
 generated: {by: claude-code, at: "2026-12-17T21:21:07+08:00"}
 ---
 

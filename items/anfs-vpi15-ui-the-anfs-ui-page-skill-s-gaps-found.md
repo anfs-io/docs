@@ -4,9 +4,9 @@ id: anfs-vpi15
 title: "ui: the anfs-ui-page skill's gaps found building Skills; ppm list statuses with no meaning"
 kind: task
 state: draft
-unit: ui
-alias: [hacksaw]
-created: 2026-12-19
+unit_id: ui
+name: hacksaw
+created_at: "2026-12-19T07:39:08+08:00"
 generated: {by: claude-code, at: "2026-12-19T07:38:58+08:00"}
 ---
 

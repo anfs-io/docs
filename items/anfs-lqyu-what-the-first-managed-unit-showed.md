@@ -4,9 +4,9 @@ id: anfs-lqyu
 title: "What the first managed unit showed"
 kind: idea
 state: draft
-unit: agm
-alias: [goblet]
-created: 2026-12-12
+unit_id: agm
+name: goblet
+created_at: "2026-12-12T14:00:00+08:00"
 ---
 
 # What the first managed unit showed

@@ -4,11 +4,11 @@ id: anfs-ftkl4
 title: "vsm redesigned for three actors: a fleet owner, an individual with a laptop and a phone, an end user"
 kind: plan
 state: draft
-unit: secrets
+unit_id: secrets
 needs: person
 tags: [fleet]
-alias: [sardine]
-created: 2026-12-28
+name: sardine
+created_at: "2026-12-28T10:26:22+08:00"
 generated: {by: claude-code, at: "2026-12-28T10:26:08+08:00"}
 ---
 

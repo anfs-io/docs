@@ -4,10 +4,10 @@ id: anfs-mnbg
 title: "Catalog vocabulary (e): the blueprints/ kind and its tool (design only)"
 kind: plan
 state: draft
-unit: deploy
-after: [anfs-xau0]
-alias: [carton]
-created: 2026-12-17
+unit_id: deploy
+after_ids: [anfs-xau0]
+name: carton
+created_at: "2026-12-17T17:44:42+08:00"
 generated: {by: claude-code, at: "2026-12-17T17:41:17+08:00"}
 ---
 

@@ -3,7 +3,6 @@ type: unit
 id: catalog
 objective: "A clear rule for what an anfs source holds as a kind of resource in the catalog, and where every tool's resources come from, so no tool has a split brain (sources vs its own local dir vs an outside registry)"
 state: active
-v1_status: "review, started 2026-12-13 with the person; before machines/03-06"
 ---
 
 # catalog

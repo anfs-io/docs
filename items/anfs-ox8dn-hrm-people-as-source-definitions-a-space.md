@@ -4,9 +4,9 @@ id: anfs-ox8dn
 title: "hrm: people as source resources, a space's seats, identity resolution, then invite and revoke"
 kind: plan
 state: draft
-unit: catalog
-alias: [singer]
-created: 2026-12-21
+unit_id: catalog
+name: singer
+created_at: "2026-12-21T05:57:07+08:00"
 generated: {by: claude-code, at: "2026-12-21T05:56:53+08:00"}
 ---
 # hrm: people as source resources, a space's seats, identity resolution, then invite and revoke

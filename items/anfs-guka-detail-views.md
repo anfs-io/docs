@@ -4,11 +4,9 @@ id: anfs-guka
 title: "Detail views"
 kind: plan
 state: done
-unit: cli
-alias: [cli/08]
-created: 2026-12-14
+unit_id: cli
+created_at: "2026-12-14T18:22:44+08:00"
 objective: "Every detail view (show, info, a one-object status) prints through one library, by ppm show's rules, with --json from the same calls; the generator and anfs tool check hold new tools to it"
-v1_status: "done"
 ---
 
 # 08 — Detail views

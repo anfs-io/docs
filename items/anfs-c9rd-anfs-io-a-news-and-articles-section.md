@@ -4,9 +4,9 @@ id: anfs-c9rd
 title: "anfs.io: a news and articles section"
 kind: idea
 state: draft
-unit: website
-alias: [pumpkin]
-created: 2026-12-16
+unit_id: website
+name: pumpkin
+created_at: "2026-12-16T08:24:42+08:00"
 generated: {by: claude-code, at: "2026-12-16T08:24:42+08:00"}
 ---
 

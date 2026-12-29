@@ -4,9 +4,9 @@ id: anfs-lssr
 title: "anfs src add/remove rewrites user.yml's formatting, dirtying the user's source repo"
 kind: bug
 state: done
-unit: config
-created: 2026-12-16
-closed: 2026-12-16
+unit_id: config
+created_at: "2026-12-16T18:13:19+08:00"
+closed_at: "2026-12-16T18:19:44+08:00"
 generated: {by: claude-code, at: "2026-12-16T18:13:18+08:00"}
 ---
 

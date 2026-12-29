@@ -4,9 +4,9 @@ id: anfs-eokn
 title: "ppm install exits 0 when a package fails"
 kind: bug
 state: done
-unit: ppm
-created: 2026-12-16
-closed: 2026-12-16
+unit_id: ppm
+created_at: "2026-12-16T07:40:51+08:00"
+closed_at: "2026-12-16T08:14:48+08:00"
 generated: {by: claude-code, at: "2026-12-16T07:40:51+08:00"}
 ---
 

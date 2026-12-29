@@ -4,9 +4,9 @@ id: anfs-ne9ln
 title: "A help sweep ran a bare agm resume: a command that changes the machine ran without asking"
 kind: bug
 state: draft
-unit: agents
-alias: [cobalt]
-created: 2026-12-24
+unit_id: agents
+name: cobalt
+created_at: "2026-12-24T00:50:06+08:00"
 generated: {by: claude-code, at: "2026-12-24T00:50:06+08:00"}
 ---
 

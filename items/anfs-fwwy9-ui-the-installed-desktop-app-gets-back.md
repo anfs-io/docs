@@ -4,8 +4,8 @@ id: anfs-fwwy9
 title: "ui: the installed desktop app gets back and reload in its title bar (minimal-ui)"
 kind: task
 state: done
-unit: ui
-created: 2026-12-19
+unit_id: ui
+created_at: "2026-12-19T06:48:52+08:00"
 generated: {by: claude-code, at: "2026-12-19T06:48:37+08:00"}
 ---
 

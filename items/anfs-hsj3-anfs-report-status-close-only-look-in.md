@@ -4,9 +4,9 @@ id: anfs-hsj3
 title: "anfs report status/close only look in reports/host, not an older scope's records"
 kind: bug
 state: done
-unit: report
-created: 2026-12-16
-closed: 2026-12-16
+unit_id: report
+created_at: "2026-12-16T08:16:43+08:00"
+closed_at: "2026-12-16T18:07:49+08:00"
 generated: {by: claude-code, at: "2026-12-16T08:16:43+08:00"}
 ---
 

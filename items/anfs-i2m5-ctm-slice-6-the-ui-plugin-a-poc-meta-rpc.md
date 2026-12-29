@@ -4,10 +4,10 @@ id: anfs-i2m5
 title: "ctm slice 6: the ui plugin, a POC (meta.rpc, operator's ui, --tenant)"
 kind: plan
 state: dropped
-unit: deploy
-after: [anfs-80xr]
-created: 2026-12-17
-closed: 2026-12-17
+unit_id: deploy
+after_ids: [anfs-80xr]
+created_at: "2026-12-17T20:43:04+08:00"
+closed_at: "2026-12-17T21:26:10+08:00"
 generated: {by: claude-code, at: "2026-12-17T20:43:01+08:00"}
 ---
 

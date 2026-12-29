@@ -4,10 +4,10 @@ id: anfs-bamt
 title: "core's `iso.bats` test 29 fails on main"
 kind: bug
 state: done
-unit: catalog
+unit_id: catalog
 tags: [toolkit]
-created: 2026-12-15
-closed: 2026-12-13
+created_at: "2026-12-15T19:32:15+08:00"
+closed_at: "2026-12-13T14:00:00+08:00"
 ---
 
 # core's `iso.bats` test 29 fails on main

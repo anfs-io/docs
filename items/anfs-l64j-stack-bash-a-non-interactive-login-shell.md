@@ -4,9 +4,9 @@ id: anfs-l64j
 title: "stack/bash: a non-interactive login shell loses ~/.local/bin"
 kind: bug
 state: done
-unit: shell-frameworks
-created: 2026-12-16
-closed: 2026-12-16
+unit_id: shell-frameworks
+created_at: "2026-12-16T05:39:29+08:00"
+closed_at: "2026-12-16T07:14:33+08:00"
 generated: {by: claude-code, at: "2026-12-16T05:30:25+08:00"}
 ---
 

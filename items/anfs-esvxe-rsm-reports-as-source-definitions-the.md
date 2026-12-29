@@ -4,9 +4,9 @@ id: anfs-esvxe
 title: "rsm: reports as source resources, the reconcile process, scores and a judge, in core"
 kind: plan
 state: draft
-unit: report
-alias: [relic]
-created: 2026-12-21
+unit_id: report
+name: relic
+created_at: "2026-12-21T05:30:02+08:00"
 generated: {by: claude-code, at: "2026-12-21T05:29:35+08:00"}
 ---
 # rsm: reports as source resources, the reconcile process, scores and a judge, in core

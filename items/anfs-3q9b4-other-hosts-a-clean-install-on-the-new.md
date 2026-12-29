@@ -4,10 +4,10 @@ id: anfs-3q9b4
 title: "Other hosts: a clean install on the new layout, then anfs organization migrate goes"
 kind: plan
 state: ready
-unit: deploy
+unit_id: deploy
 tags: [fleet]
-alias: [ocean]
-created: 2026-12-22
+name: ocean
+created_at: "2026-12-22T14:23:34+08:00"
 generated: {by: claude-code, at: "2026-12-22T14:23:25+08:00"}
 ---
 

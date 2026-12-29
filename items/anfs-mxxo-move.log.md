@@ -1,7 +1,7 @@
 ---
 plan: linker/05-move
 job: linker-05
-date: 2026-10-22
+created_at: "2026-10-22T03:16:47-04:00"
 ---
 
 # Log: items/anfs-mxxo-move.md

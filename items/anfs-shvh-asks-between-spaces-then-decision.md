@@ -4,9 +4,9 @@ id: anfs-shvh
 title: "Asks between spaces, then decision dialogues"
 kind: plan
 state: draft
-unit: agents
-alias: [bistro, agents/07]
-created: 2026-10-24
+unit_id: agents
+name: bistro
+created_at: "2026-10-24T14:00:00+08:00"
 generated: {by: claude-code, at: "2026-12-15T19:54:12+08:00"}
 ---
 

@@ -4,10 +4,10 @@ id: anfs-cy0m
 title: "anfs-ui: show its tailnet address and a QR code to install it"
 kind: plan
 state: done
-unit: toolkit-api
-created: 2026-12-16
-closed: 2026-12-16
-repos: [core, stack]
+unit_id: toolkit-api
+created_at: "2026-12-16T10:37:15+08:00"
+closed_at: "2026-12-16T10:37:15+08:00"
+repo_names: [kernel, extensions]
 generated: {by: claude-code, at: "2026-12-16T10:20:00+08:00"}
 ---
 

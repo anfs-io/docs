@@ -4,10 +4,10 @@ id: anfs-vssaf
 title: "Tools' directories under anfs: <base>/anfs/tools/<name> in every XDG base"
 kind: plan
 state: done
-unit: config
-alias: [marvel]
-created: 2026-12-27
-closed: 2026-12-27
+unit_id: config
+name: marvel
+created_at: "2026-12-27T00:20:46+08:00"
+closed_at: "2026-12-27T03:35:28+08:00"
 generated: {by: claude-code, at: "2026-12-27T00:20:37+08:00"}
 ---
 

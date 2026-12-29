@@ -4,11 +4,11 @@ id: anfs-dcp1f
 title: "Prepare the first lockstep release, 0.50.0: versions, pre-release ordering, source refs, docs review"
 kind: task
 state: draft
-unit: audit
+unit_id: audit
 refs: [anfs-lje1i]
 needs: person
-alias: [apron]
-created: 2026-12-20
+name: apron
+created_at: "2026-12-20T10:43:54+08:00"
 generated: {by: claude-code, at: "2026-12-20T10:10:03+08:00"}
 ---
 

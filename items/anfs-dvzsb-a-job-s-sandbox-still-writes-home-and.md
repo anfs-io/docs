@@ -4,10 +4,10 @@ id: anfs-dvzsb
 title: "A job's sandbox still writes HOME and launchd: agm apply, psm, anfs-updater are unguarded"
 kind: bug
 state: done
-unit: agm
-alias: [doorway]
-created: 2026-12-29
-closed: 2026-12-29
+unit_id: agm
+name: doorway
+created_at: "2026-12-29T08:22:05+08:00"
+closed_at: "2026-12-29T10:06:31+08:00"
 generated: {by: claude, at: "2026-12-29T08:21:56+08:00"}
 ---
 

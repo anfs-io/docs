@@ -4,10 +4,10 @@ id: anfs-6blk7
 title: "System, the machine's page: what else belongs on it, from what the CLI already reads"
 kind: task
 state: draft
-unit: ui
-alias: [tennis]
+unit_id: ui
+name: tennis
 refs: [anfs-z1jkv, anfs-l2ulj, anfs-mszto]
-created: 2026-12-23
+created_at: "2026-12-23T08:00:25+08:00"
 generated: {by: claude-code, at: "2026-12-23T07:59:02+08:00"}
 ---
 

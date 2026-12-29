@@ -4,10 +4,10 @@ id: anfs-d0jy
 title: "Catalog vocabulary (b): ppm's declared resources removed (code, tests, docs)"
 kind: plan
 state: done
-unit: ppm
-after: [anfs-r353]
-created: 2026-12-17
-closed: 2026-12-17
+unit_id: ppm
+after_ids: [anfs-r353]
+created_at: "2026-12-17T17:44:42+08:00"
+closed_at: "2026-12-17T18:18:23+08:00"
 generated: {by: claude-code, at: "2026-12-17T17:41:12+08:00"}
 ---
 

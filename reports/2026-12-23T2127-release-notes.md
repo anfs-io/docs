@@ -2,11 +2,11 @@
 type: report
 title: Release notes
 description: 'anfs: 29 done, 906 commits, 13 findings (4 blocking)'
-date: "2026-12-23"
+created_at: "2026-12-23T23:28:31+08:00"
 generated:
   by: rsm
   at: "2026-12-23T21:28:31+08:00"
-items:
+item_ids:
   - anfs-0bw53
   - anfs-0hny
   - anfs-1whd

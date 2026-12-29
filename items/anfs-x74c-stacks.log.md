@@ -1,7 +1,7 @@
 ---
 plan: stacks/01-stacks
 job: stacks-01
-date: 2026-10-19
+created_at: "2026-10-19T13:46:38-04:00"
 ---
 
 # Log: items/anfs-x74c-stacks.md

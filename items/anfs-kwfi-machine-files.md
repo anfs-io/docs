@@ -4,11 +4,9 @@ id: anfs-kwfi
 title: "machine files"
 kind: plan
 state: done
-unit: machines
-alias: [machines/01]
-created: 2026-12-12
+unit_id: machines
+created_at: "2026-12-12T22:57:37+08:00"
 objective: "pmm runs machines defined in a pmm.yml anywhere (found upwards from the current directory, or -f), several per file, identified by file and name, with shares relative to the file, a screen on tart (window or VNC) and provisioning on first up; pmm works on this Mac again first"
-v1_status: "built 2026-12-12, merged (core 855a50f, pmm 0.2.0; anfs-dev 9d4e69c); ROADMAP order 4"
 ---
 
 # Plan 01: machine files

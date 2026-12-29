@@ -3,7 +3,6 @@ type: unit
 id: profiles
 objective: "One repo sets up every machine a person has — a profile per host, built from roles, says what each tool installs there"
 state: idea
-v1_status: "pending"
 ---
 
 > **Superseded 2026-10-19 by the `stacks` unit (`units/stacks.md`).** Kept for the record.

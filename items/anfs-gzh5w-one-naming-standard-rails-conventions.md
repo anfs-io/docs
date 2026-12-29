@@ -4,10 +4,10 @@ id: anfs-gzh5w
 title: "One naming standard, Rails conventions, for front matter and dsm's index: mapping, migration, order"
 kind: plan
 state: ready
-unit: dsm
+unit_id: dsm
 needs: person
-alias: [acorn]
-created: 2026-12-29
+name: acorn
+created_at: "2026-12-29T10:04:46+08:00"
 generated: {by: claude, at: "2026-12-29T10:04:37+08:00"}
 ---
 

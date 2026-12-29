@@ -4,10 +4,10 @@ id: anfs-rqum
 title: "anfs-dev anfs-hooks: read the sources via anfs src list --json, not the .list files"
 kind: task
 state: done
-unit: machines
-after: [anfs-xe2c]
-created: 2026-12-16
-closed: 2026-12-16
+unit_id: machines
+after_ids: [anfs-xe2c]
+created_at: "2026-12-16T16:14:48+08:00"
+closed_at: "2026-12-16T17:41:26+08:00"
 generated: {by: claude-code, at: "2026-12-16T16:14:17+08:00"}
 ---
 

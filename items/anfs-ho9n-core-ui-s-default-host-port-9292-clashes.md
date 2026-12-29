@@ -4,9 +4,9 @@ id: anfs-ho9n
 title: "core/ui's default host port 9292 clashes with gemstash"
 kind: bug
 state: ready
-unit: agents
-alias: [gopher]
-created: 2026-12-15
+unit_id: agents
+name: gopher
+created_at: "2026-12-15T20:18:35+08:00"
 generated: {by: claude-code, at: "2026-12-15T20:18:26+08:00"}
 ---
 

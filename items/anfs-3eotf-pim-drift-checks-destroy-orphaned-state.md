@@ -4,10 +4,10 @@ id: anfs-3eotf
 title: "pim: drift checks, destroy, orphaned state, import"
 kind: plan
 state: draft
-unit: deploy
-after: [anfs-w6lbp]
-alias: [cobbler]
-created: 2026-12-22
+unit_id: deploy
+after_ids: [anfs-w6lbp]
+name: cobbler
+created_at: "2026-12-22T17:15:20+08:00"
 generated: {by: claude-code, at: "2026-12-22T17:14:59+08:00"}
 ---
 

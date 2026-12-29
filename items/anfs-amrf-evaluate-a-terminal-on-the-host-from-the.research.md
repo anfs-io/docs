@@ -1,6 +1,6 @@
 ---
 type: research
-date: 2026-12-17
+created_at: "2026-12-17T15:08:02+08:00"
 ---
 
 # anfs-amrf research: a terminal on the host from the web UI

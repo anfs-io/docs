@@ -4,9 +4,8 @@ id: anfs-jfno
 title: "Log: pcm/04-empty-image-list"
 kind: plan
 state: done
-unit: pcm
-alias: [pcm/04]
-created: 2026-10-22
+unit_id: pcm
+created_at: "2026-10-22T14:00:00+08:00"
 ---
 
 # Log: items/anfs-jfno-empty-image-list.md

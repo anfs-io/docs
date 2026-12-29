@@ -4,10 +4,10 @@ id: anfs-5biq8
 title: "Retire roles: one coordinator per space (definitions, agm.agents, per-role leases and commands)"
 kind: task
 state: done
-unit: agents
+unit_id: agents
 refs: [anfs-wro23]
-created: 2026-12-24
-closed: 2026-12-24
+created_at: "2026-12-24T15:09:35+08:00"
+closed_at: "2026-12-24T16:18:27+08:00"
 generated: {by: claude-code, at: "2026-12-24T15:09:10+08:00"}
 ---
 

@@ -4,11 +4,11 @@ id: anfs-pz4sy
 title: "Integration tiers: a person and a host into an anfs organisation, from portal guest to operator"
 kind: idea
 state: draft
-unit: agents
+unit_id: agents
 needs: person
 tags: [fleet]
-alias: [collie]
-created: 2026-12-21
+name: collie
+created_at: "2026-12-21T09:45:30+08:00"
 generated: {by: claude-code, at: "2026-12-21T09:43:48+08:00"}
 ---
 

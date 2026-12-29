@@ -1,7 +1,7 @@
 ---
 plan: toolkit-api/06-watch-loop
 job: ui-rpc-loop
-date: 2026-10-23
+created_at: "2026-10-23T10:45:19-04:00"
 ---
 
 # Log: items/anfs-7mfd-watch-loop.md

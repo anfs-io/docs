@@ -4,10 +4,10 @@ id: anfs-ky0g6
 title: "ui: organisation-first (switcher, /<org>/<kind>/<name>, an org's Home), System under /admin"
 kind: plan
 state: draft
-unit: ui
-after: [anfs-25m4x, anfs-2l8z9]
-alias: [seashell]
-created: 2026-12-22
+unit_id: ui
+after_ids: [anfs-25m4x, anfs-2l8z9]
+name: seashell
+created_at: "2026-12-22T13:23:28+08:00"
 generated: {by: claude-code, at: "2026-12-22T13:23:20+08:00"}
 ---
 

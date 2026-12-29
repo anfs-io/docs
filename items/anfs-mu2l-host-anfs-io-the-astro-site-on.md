@@ -4,12 +4,12 @@ id: anfs-mu2l
 title: "Host anfs.io: the Astro site on Cloudflare, deployed on merge"
 kind: plan
 state: ready
-unit: website
-after: [anfs-yctw]
-created: 2026-12-16
+unit_id: website
+after_ids: [anfs-yctw]
+created_at: "2026-12-16T08:21:49+08:00"
 generated: {by: claude-code, at: "2026-12-16T08:21:49+08:00"}
 needs: person
-alias: [rhubarb]
+name: rhubarb
 ---
 
 # Host anfs.io: the Astro site on Cloudflare, deployed on merge

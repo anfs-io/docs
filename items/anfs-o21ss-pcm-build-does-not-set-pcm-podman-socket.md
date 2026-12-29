@@ -4,8 +4,8 @@ id: anfs-o21ss
 title: "pcm build does not set PCM_PODMAN_SOCKET for a container's build"
 kind: bug
 state: draft
-alias: [pitcher]
-created: 2026-12-22
+name: pitcher
+created_at: "2026-12-22T22:54:22+08:00"
 generated: {by: claude-code, at: "2026-12-22T22:54:21+08:00"}
 ---
 

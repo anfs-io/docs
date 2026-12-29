@@ -1,6 +1,6 @@
 ---
 type: research
-date: 2026-12-22
+created_at: "2026-12-22T22:24:23+08:00"
 description: "OpenShell is a shipped, Apache-2.0 version of the box anfs-i7wc and anfs-c3tc decided: a supervisor outside a no-network sandbox, per-binary egress, placeholder credentials; spike it as anfsd's box, lift its mechanisms, demote the command policy"
 generated: {by: claude-code, at: "2026-12-22T22:22:36+08:00"}
 ---

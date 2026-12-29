@@ -1,7 +1,7 @@
 ---
 plan: pcm/01-run
 job: pcm-run
-date: 2026-10-22
+created_at: "2026-10-22T12:15:01-04:00"
 ---
 
 # Log: items/anfs-9ozx-run.md

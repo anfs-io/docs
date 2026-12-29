@@ -4,11 +4,11 @@ id: anfs-z16l3
 title: "Clean install on sg-main (the backplane, RPi 500, remote): the same, once node2 is proven"
 kind: plan
 state: draft
-unit: setup
-after: [anfs-d95zx]
+unit_id: setup
+after_ids: [anfs-d95zx]
 tags: [fleet]
-alias: [whisper]
-created: 2026-12-22
+name: whisper
+created_at: "2026-12-22T19:28:35+08:00"
 generated: {by: claude-code, at: "2026-12-22T19:28:27+08:00"}
 ---
 

@@ -4,11 +4,11 @@ id: anfs-eg9ko
 title: "Pin and upgrade: channels, the machine's pins, anfs upgrade, and the ui's automatic-upgrade switch"
 kind: plan
 state: draft
-unit: catalog
+unit_id: catalog
 needs: person
 tags: [fleet]
-alias: [valve]
-created: 2026-12-22
+name: valve
+created_at: "2026-12-22T04:07:22+08:00"
 generated: {by: claude-code, at: "2026-12-22T04:06:52+08:00"}
 ---
 

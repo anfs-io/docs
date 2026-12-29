@@ -4,10 +4,8 @@ id: anfs-vtx9
 title: "Container Harness"
 kind: plan
 state: done
-unit: cross-platform
-alias: [cross-platform/02a]
-created: 2026-10-10
-v1_status: "complete"
+unit_id: cross-platform
+created_at: "2026-10-10T22:42:36-04:00"
 ---
 
 # Plan 02a — Container Harness

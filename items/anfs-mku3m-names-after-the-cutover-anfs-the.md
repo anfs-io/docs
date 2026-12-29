@@ -4,10 +4,10 @@ id: anfs-mku3m
 title: "Names after the cutover: anfs the umbrella, the agent layer its own name, core alone a door"
 kind: plan
 state: ready
-unit: setup
-after: [anfs-k61py]
-alias: [gold]
-created: 2026-12-23
+unit_id: setup
+after_ids: [anfs-k61py]
+name: gold
+created_at: "2026-12-23T21:43:40+08:00"
 generated: {by: claude-code, at: "2026-12-23T21:43:40+08:00"}
 ---
 

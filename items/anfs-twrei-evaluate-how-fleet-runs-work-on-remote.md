@@ -4,12 +4,12 @@ id: anfs-twrei
 title: "Evaluate: how fleet runs work on remote nodes: Ansible, a thin ssh exec of our own, or a split"
 kind: plan
 state: draft
-unit: remote-agents
+unit_id: remote-agents
 needs: person
 tags: [eval, fleet, kiv]
 refs: [anfs-3x0ts, anfs-nxnc8, anfs-gu7u9]
-alias: [sketch]
-created: 2026-12-28
+name: sketch
+created_at: "2026-12-28T16:14:02+08:00"
 generated: {by: claude-code, at: "2026-12-28T16:10:17+08:00"}
 ---
 

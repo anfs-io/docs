@@ -4,11 +4,9 @@ id: anfs-fjs7
 title: "Installer Bootstrap"
 kind: plan
 state: dropped
-unit: cross-platform
-alias: [cross-platform/01]
-created: 2026-10-10
-closed: 2026-12-24
-v1_status: "in_progress"
+unit_id: cross-platform
+created_at: "2026-10-10T22:42:36-04:00"
+closed_at: "2026-12-24T17:45:41+08:00"
 ---
 
 # Plan 01 — Installer Bootstrap

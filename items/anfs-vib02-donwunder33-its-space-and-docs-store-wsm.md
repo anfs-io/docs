@@ -4,10 +4,10 @@ id: anfs-vib02
 title: "donwunder33: its space and docs store (wsm new, a docs repo, dsm), after organization new"
 kind: task
 state: dropped
-unit: wsm-spaces
-after: [anfs-fdmwe]
-created: 2026-12-22
-closed: 2026-12-22
+unit_id: wsm-spaces
+after_ids: [anfs-fdmwe]
+created_at: "2026-12-22T12:48:10+08:00"
+closed_at: "2026-12-22T15:15:12+08:00"
 generated: {by: claude-code, at: "2026-12-22T12:47:56+08:00"}
 ---
 

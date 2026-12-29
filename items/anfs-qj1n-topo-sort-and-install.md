@@ -4,10 +4,8 @@ id: anfs-qj1n
 title: "Topological Sort & Installer Rewrite"
 kind: plan
 state: done
-unit: production
-alias: [production/02]
-created: 2026-03-21
-v1_status: "complete"
+unit_id: production
+created_at: "2026-03-21T06:28:09+08:00"
 ---
 
 # Plan 02 — Topological Sort & Installer Rewrite

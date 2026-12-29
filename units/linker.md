@@ -3,7 +3,6 @@ type: unit
 id: linker
 objective: "The toolkit links files itself — one library that ppm and wsm share, built for layers, platforms and trackers, with GNU stow gone from the bootstrap"
 state: idea
-v1_status: "pending"
 ---
 
 ppm and wsm put files in place with GNU stow. They use five of its options (`-d`, `-t`, `-D`,

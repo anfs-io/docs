@@ -4,9 +4,9 @@ id: anfs-0ozz0
 title: "agm job add refuses the anfs docs store by its wsm repo id (anfs/docs) and by its path"
 kind: bug
 state: ready
-unit: agm
-alias: [squire]
-created: 2026-12-25
+unit_id: agm
+name: squire
+created_at: "2026-12-25T15:51:13+08:00"
 generated: {by: claude-code, at: "2026-12-25T15:51:07+08:00"}
 ---
 

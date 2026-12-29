@@ -1,6 +1,6 @@
 ---
 type: research
-date: 2026-12-26
+created_at: "2026-12-26T09:47:44+08:00"
 description: "Paperclip is a heavy, fast-moving peer that wants to be the system of record: adopt none of it, lift about a dozen mechanisms from its changelog, keep our ground (git records, whole machines, fenced runs) and say so in our positioning"
 generated: {by: claude-code, at: "2026-12-26T09:43:56+08:00"}
 ---

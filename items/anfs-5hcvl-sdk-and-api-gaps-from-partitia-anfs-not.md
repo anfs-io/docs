@@ -4,9 +4,9 @@ id: anfs-5hcvl
 title: "SDK and API gaps from partitia-anfs: not-found, typed writes, actor, speed, exec env, gem server"
 kind: task
 state: draft
-unit: toolkit-api
-alias: [crystal]
-created: 2026-12-23
+unit_id: toolkit-api
+name: crystal
+created_at: "2026-12-23T13:11:06+08:00"
 generated: {by: claude-code, at: "2026-12-23T13:11:06+08:00"}
 ---
 

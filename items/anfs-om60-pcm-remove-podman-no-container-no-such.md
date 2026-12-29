@@ -4,10 +4,9 @@ id: anfs-om60
 title: "pcm remove: podman 'no container / no such pod' Error lines when the service has no containers"
 kind: bug
 state: done
-unit: report
-report: r-20261022-5
-created: 2026-10-23
-closed: 2026-10-22
+unit_id: report
+created_at: "2026-10-23T14:00:00+08:00"
+closed_at: "2026-10-22T14:00:00+08:00"
 ---
 
 Status: fixed in core 4d8cf0e (2026-10-22)

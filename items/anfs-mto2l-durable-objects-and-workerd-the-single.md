@@ -4,11 +4,11 @@ id: anfs-mto2l
 title: "Durable Objects and workerd: the single-owner pattern for anfsd, the product only at the edge"
 kind: idea
 state: draft
-unit: agents
+unit_id: agents
 needs: person
 tags: [performance, deferred]
-alias: [hollow]
-created: 2026-12-26
+name: hollow
+created_at: "2026-12-26T23:11:56+08:00"
 generated: {by: claude-code, at: "2026-12-26T23:11:52+08:00"}
 ---
 

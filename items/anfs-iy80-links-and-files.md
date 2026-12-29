@@ -4,9 +4,8 @@ id: anfs-iy80
 title: "`links:`, `files:` and `platforms:`: one vocabulary in `package.yml` and `space.yml`"
 kind: plan
 state: done
-unit: linker
-alias: [linker/02]
-created: 2026-10-21
+unit_id: linker
+created_at: "2026-10-21T23:13:41-04:00"
 ---
 
 # Plan 02 — `links:`, `files:` and `platforms:`: one vocabulary in `package.yml` and `space.yml`

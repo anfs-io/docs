@@ -4,10 +4,10 @@ id: anfs-bgaos
 title: "pim: the first build's open questions (targets' shape, references, account ids, exits, resolver)"
 kind: plan
 state: draft
-unit: deploy
-after: [anfs-w6lbp]
-alias: [tablet]
-created: 2026-12-22
+unit_id: deploy
+after_ids: [anfs-w6lbp]
+name: tablet
+created_at: "2026-12-22T17:15:20+08:00"
 generated: {by: claude-code, at: "2026-12-22T17:15:01+08:00"}
 ---
 

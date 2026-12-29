@@ -4,11 +4,11 @@ id: anfs-xdfw1
 title: "A job's sandbox changes the host's services: anfs ui up rewrites the live ui"
 kind: bug
 state: done
-unit: agm
+unit_id: agm
 tags: [fleet]
-alias: [griddle]
-created: 2026-12-27
-closed: 2026-12-27
+name: griddle
+created_at: "2026-12-27T12:07:17+08:00"
+closed_at: "2026-12-27T12:27:51+08:00"
 generated: {by: claude-code, at: "2026-12-27T12:07:09+08:00"}
 ---
 

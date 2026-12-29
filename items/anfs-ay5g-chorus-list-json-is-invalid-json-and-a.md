@@ -4,9 +4,9 @@ id: anfs-ay5g
 title: "chorus list --json is invalid JSON, and a docs commit counts as merged progress"
 kind: bug
 state: done
-unit: workflow
-created: 2026-12-16
-closed: 2026-12-16
+unit_id: workflow
+created_at: "2026-12-16T03:02:26+08:00"
+closed_at: "2026-12-16T03:32:35+08:00"
 generated: {by: claude-code, at: "2026-12-16T03:02:25+08:00"}
 ---
 

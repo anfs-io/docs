@@ -4,10 +4,10 @@ id: anfs-9s6kb
 title: "Eval: Starlight (Astro) for core/docs, published at docs.anfs.io and served in the ui under /help"
 kind: idea
 state: draft
-unit: docs-cleanup
+unit_id: docs-cleanup
 needs: person
-alias: [bison]
-created: 2026-12-22
+name: bison
+created_at: "2026-12-22T15:12:08+08:00"
 generated: {by: claude-code, at: "2026-12-22T15:12:00+08:00"}
 ---
 

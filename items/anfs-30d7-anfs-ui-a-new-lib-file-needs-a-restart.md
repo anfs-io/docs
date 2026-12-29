@@ -4,9 +4,9 @@ id: anfs-30d7
 title: "anfs-ui: a new lib/ file needs a restart; pcm up after build doesn't give one"
 kind: bug
 state: done
-unit: toolkit-api
-created: 2026-12-16
-closed: 2026-12-16
+unit_id: toolkit-api
+created_at: "2026-12-16T09:48:25+08:00"
+closed_at: "2026-12-16T18:07:51+08:00"
 generated: {by: claude-code, at: "2026-12-16T09:48:25+08:00"}
 ---
 

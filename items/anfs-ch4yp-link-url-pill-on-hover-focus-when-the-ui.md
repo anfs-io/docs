@@ -4,8 +4,8 @@ id: anfs-ch4yp
 title: "Link URL pill on hover/focus when the ui runs as an installed app"
 kind: task
 state: done
-unit: ui
-created: 2026-12-19
+unit_id: ui
+created_at: "2026-12-19T08:01:48+08:00"
 generated: {by: claude-code, at: "2026-12-19T07:42:16+08:00"}
 ---
 

@@ -1,7 +1,7 @@
 ---
 plan: vsm/03-item
 job: vsm-item
-date: 2026-12-12
+created_at: "2026-12-12T20:23:17+08:00"
 summary: stack/vsm 0.2.0 (vsm item ls|add|mv, status's references check and --dir, init's ignore:), stack/op 0.3.0 (the 1password plugin's items, yq instead of jq); tested with the fake plugin and with the 1password plugin against a stubbed op
 ---
 

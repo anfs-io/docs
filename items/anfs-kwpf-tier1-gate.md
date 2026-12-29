@@ -4,9 +4,9 @@ id: anfs-kwpf
 title: "Tier 1, the gate"
 kind: plan
 state: ready
-unit: factory-e2e
-alias: [oyster, factory-e2e/03]
-created: 2026-10-10
+unit_id: factory-e2e
+name: oyster
+created_at: "2026-10-10T22:42:36-04:00"
 ---
 
 # Plan 03: Tier 1, the gate

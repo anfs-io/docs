@@ -1,7 +1,7 @@
 ---
 plan: shell-frameworks/03-oh-my-bash
 job: oh-my-bash
-date: 2026-12-12
+created_at: "2026-12-12T15:19:31+08:00"
 summary: stack/oh-my-bash 0.1.0 holds oh-my-bash at a pinned commit, loaded from bash/10-lib (font theme, git/ansible/kubectl plugins, ls aliases, completions only where nothing else completes); our aliases, PROMPT_COMMAND entries, completions and mise's cd survive it; +~60 ms startup; stack/bash 0.2.1 gets a plain-shell test
 ---
 

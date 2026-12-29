@@ -4,12 +4,11 @@ id: anfs-zp6a
 title: "vsm secret trace"
 kind: plan
 state: draft
-unit: vsm
+unit_id: vsm
 tags: [fleet]
-alias: [juice, vsm/06]
-created: 2026-12-12
+name: juice
+created_at: "2026-12-12T21:30:07+08:00"
 objective: "When a command gets a value the person didn't expect, one command walks the chain (wrapper, name, file, reference, account, item, what the command received, the cache) and shows where it went another way, without ever showing a value"
-v1_status: "draft 2026-12-12 (asked by the person); not a blocker for anything else (tsm, cli, setup go ahead without it)"
 ---
 
 # Plan 06: vsm secret trace

@@ -4,9 +4,9 @@ id: anfs-3sl5r
 title: "agm message --kind request: one space asks another for work and is answered with an item"
 kind: task
 state: draft
-unit: agm
-alias: [redwood]
-created: 2026-12-28
+unit_id: agm
+name: redwood
+created_at: "2026-12-28T19:44:18+08:00"
 generated: {by: claude-code, at: "2026-12-28T19:44:09+08:00"}
 ---
 

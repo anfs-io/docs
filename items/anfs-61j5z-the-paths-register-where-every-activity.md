@@ -4,10 +4,10 @@ id: anfs-61j5z
 title: "The paths register: where every activity's files go, read by tools, agents and the ui"
 kind: plan
 state: done
-unit: config
-alias: [navy]
-created: 2026-12-27
-closed: 2026-12-27
+unit_id: config
+name: navy
+created_at: "2026-12-27T02:31:25+08:00"
+closed_at: "2026-12-27T03:55:41+08:00"
 generated: {by: claude-code, at: "2026-12-27T02:31:17+08:00"}
 ---
 

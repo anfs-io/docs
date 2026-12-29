@@ -4,10 +4,9 @@ id: anfs-zceo
 title: "pcm logs: no public command; 'podman compose --pcm logs' is a zsh function only"
 kind: bug
 state: done
-unit: report
-report: r-20261022-6
-created: 2026-10-23
-closed: 2026-10-22
+unit_id: report
+created_at: "2026-10-23T14:00:00+08:00"
+closed_at: "2026-10-22T14:00:00+08:00"
 ---
 
 Status: fixed in core f54fb97 (2026-10-22)

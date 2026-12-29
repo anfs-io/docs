@@ -4,9 +4,9 @@ id: anfs-nqwgb
 title: "ui shell after Cloudflare and Tailscale: hover rail, sections, Home notice, profile, hosts"
 kind: plan
 state: draft
-unit: ui
-alias: [salad]
-created: 2026-12-19
+unit_id: ui
+name: salad
+created_at: "2026-12-19T06:45:12+08:00"
 generated: {by: claude-code, at: "2026-12-19T06:45:06+08:00"}
 ---
 

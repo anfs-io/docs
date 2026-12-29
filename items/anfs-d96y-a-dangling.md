@@ -4,10 +4,10 @@ id: anfs-d96y
 title: "A dangling `~/.agents/skills/hello`"
 kind: idea
 state: draft
-unit: harnesses
+unit_id: harnesses
 tags: [toolkit]
-alias: [garnet]
-created: 2026-12-14
+name: garnet
+created_at: "2026-12-14T14:00:00+08:00"
 ---
 
 # A dangling `~/.agents/skills/hello`

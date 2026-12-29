@@ -4,9 +4,9 @@ id: anfs-whxu
 title: "Survey: dev-service VM images that don't containerize well (exercise pmm images usefully)"
 kind: plan
 state: draft
-unit: machine-images
-alias: [butler]
-created: 2026-12-17
+unit_id: machine-images
+name: butler
+created_at: "2026-12-17T11:11:50+08:00"
 generated: {by: claude-code, at: "2026-12-17T11:11:49+08:00"}
 ---
 

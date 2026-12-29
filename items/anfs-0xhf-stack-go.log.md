@@ -1,7 +1,7 @@
 ---
 plan: agents/00-stack-go
 job: stack-go
-date: 2026-10-23
+created_at: "2026-10-23T12:54:33-04:00"
 ---
 
 # Log: items/anfs-0xhf-stack-go.md

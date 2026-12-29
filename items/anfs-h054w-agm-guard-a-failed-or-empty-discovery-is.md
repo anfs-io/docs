@@ -4,10 +4,10 @@ id: anfs-h054w
 title: "agm guard: a failed or empty discovery is cached as no spaces and guards nothing"
 kind: bug
 state: done
-unit: agm
-alias: [beacon]
-created: 2026-12-28
-closed: 2026-12-28
+unit_id: agm
+name: beacon
+created_at: "2026-12-28T10:25:51+08:00"
+closed_at: "2026-12-28T10:41:49+08:00"
 generated: {by: claude-code, at: "2026-12-28T10:25:41+08:00"}
 ---
 

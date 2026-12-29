@@ -4,9 +4,9 @@ id: anfs-vpn5h
 title: "dsm store path|cd: a docs store's directory, and the shell's cd into it"
 kind: task
 state: done
-alias: [jungle]
-created: 2026-12-25
-closed: 2026-12-25
+name: jungle
+created_at: "2026-12-25T20:19:36+08:00"
+closed_at: "2026-12-25T20:26:12+08:00"
 generated: {by: claude-code, at: "2026-12-25T20:19:31+08:00"}
 ---
 

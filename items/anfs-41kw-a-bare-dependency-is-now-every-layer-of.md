@@ -5,8 +5,8 @@ title: "a bare dependency is now every layer of the name (`anfs_resolve`), and a
 kind: task
 state: done
 tags: [toolkit]
-created: 2026-12-12
-closed: 2026-12-12
+created_at: "2026-12-12T14:00:00+08:00"
+closed_at: "2026-12-12T14:00:00+08:00"
 ---
 
 # a bare dependency is now every layer of the name (`anfs_resolve`), and a dependency installed and…

@@ -4,10 +4,10 @@ id: anfs-xx79
 title: "Upstream (fnox): the Bitwarden session in bw's argv"
 kind: idea
 state: draft
-unit: vsm
+unit_id: vsm
 tags: [toolkit, fleet]
-alias: [stapler]
-created: 2026-12-15
+name: stapler
+created_at: "2026-12-15T19:32:15+08:00"
 ---
 
 # Upstream (fnox): the Bitwarden session in bw's argv

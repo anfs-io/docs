@@ -4,10 +4,10 @@ id: anfs-1ny19
 title: "The hub moves without re-joins: a join names the hub's role, and the hub on an always-on host"
 kind: plan
 state: draft
-unit: remote-agents
+unit_id: remote-agents
 tags: [fleet]
-alias: [holly]
-created: 2026-12-24
+name: holly
+created_at: "2026-12-24T01:29:31+08:00"
 generated: {by: claude-code, at: "2026-12-24T01:22:18+08:00"}
 ---
 

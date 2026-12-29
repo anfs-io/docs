@@ -4,11 +4,10 @@ id: anfs-n9lr
 title: "A unified anfs UI across the tailnet (review)"
 kind: plan
 state: ready
-unit: remote-agents
-alias: [turbine, remote-agents/02]
-created: 2026-12-14
+unit_id: remote-agents
+name: turbine
+created_at: "2026-12-14T13:13:44+08:00"
 objective: "One view of every anfs host, reachable from the phone over the tailnet, with no dashboard listening on a LAN; and how anfs and herdr's machine model fit together"
-v1_status: "deferred 2026-12-14 by the person (until after the cli work); the design decided, seven questions open with recommendations below"
 ---
 
 # 02 — A unified anfs UI across the tailnet (review)

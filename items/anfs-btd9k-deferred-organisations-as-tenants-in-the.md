@@ -4,10 +4,10 @@ id: anfs-btd9k
 title: "Deferred: organisations as tenants in the ui: sign-in through each organisation's authentik"
 kind: idea
 state: draft
-unit: ui
-after: [anfs-ky0g6]
-alias: [tin]
-created: 2026-12-22
+unit_id: ui
+after_ids: [anfs-ky0g6]
+name: tin
+created_at: "2026-12-22T13:35:39+08:00"
 generated: {by: claude-code, at: "2026-12-22T13:35:31+08:00"}
 ---
 

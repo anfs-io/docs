@@ -4,10 +4,9 @@ id: anfs-6gjf
 title: "the daemon: NATS, the shipper, dispatch, supervision (index)"
 kind: plan
 state: done
-unit: agents
-alias: [agents/02]
-created: 2026-10-23
-closed: 2026-12-24
+unit_id: agents
+created_at: "2026-10-23T13:33:56-04:00"
+closed_at: "2026-12-24T17:42:02+08:00"
 ---
 
 # Plan 02 — the daemon: NATS, the shipper, dispatch, supervision (index)

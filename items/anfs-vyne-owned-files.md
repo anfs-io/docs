@@ -4,9 +4,9 @@ id: anfs-vyne
 title: "`anfs owner`, `anfs mv`, `anfs status`"
 kind: plan
 state: ready
-unit: linker
-alias: [spice, linker/03]
-created: 2026-10-13
+unit_id: linker
+name: spice
+created_at: "2026-10-13T13:14:01-04:00"
 ---
 
 # Plan 03 — `anfs owner`, `anfs mv`, `anfs status`

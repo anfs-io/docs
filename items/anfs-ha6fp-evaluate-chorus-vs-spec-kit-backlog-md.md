@@ -4,13 +4,13 @@ id: anfs-ha6fp
 title: "Evaluate: dsm vs Spec Kit, Backlog.md, beads, Linear, again (gaps, compatibility, deps)"
 kind: plan
 state: draft
-unit: dsm
+unit_id: dsm
 needs: person
-alias: [farmer]
-created: 2026-12-19
+name: farmer
+created_at: "2026-12-19T20:36:41+08:00"
 generated: {by: claude-code, at: "2026-12-19T20:34:06+08:00"}
 refs:
-  - {store: vl3fvukzbv, id: notes/doc-structure-review.md}
+  - {store_id: vl3fvukzbv, record_id: notes/doc-structure-review.md}
   - anfs-941c
   - anfs-9lut
   - anfs-s148

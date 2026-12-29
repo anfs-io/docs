@@ -4,9 +4,9 @@ id: anfs-yrz1
 title: "Naming: chorus is every agent on every machine; a section is a machine, a voice an agent"
 kind: task
 state: dropped
-unit: chorus
-created: 2026-12-17
-closed: 2026-12-20
+unit_id: chorus
+created_at: "2026-12-17T11:23:11+08:00"
+closed_at: "2026-12-20T06:12:51+08:00"
 generated: {by: claude-code, at: "2026-12-17T11:23:10+08:00"}
 ---
 

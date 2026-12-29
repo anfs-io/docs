@@ -4,10 +4,10 @@ id: anfs-3oay
 title: "pmm installer kinds: the seam, the serial console socket, validate"
 kind: plan
 state: done
-unit: machine-images
+unit_id: machine-images
 priority: 1
-created: 2026-12-17
-closed: 2026-12-17
+created_at: "2026-12-17T20:12:44+08:00"
+closed_at: "2026-12-17T20:39:08+08:00"
 generated: {by: claude-code, at: "2026-12-17T20:12:42+08:00"}
 ---
 

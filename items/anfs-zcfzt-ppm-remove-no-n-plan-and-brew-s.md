@@ -4,9 +4,9 @@ id: anfs-zcfzt
 title: "ppm remove: no -n plan, and brew's autoremove takes formulae the run never showed"
 kind: bug
 state: done
-unit: ppm
-created: 2026-12-24
-closed: 2026-12-24
+unit_id: ppm
+created_at: "2026-12-24T10:22:55+08:00"
+closed_at: "2026-12-24T10:23:01+08:00"
 generated: {by: claude-code, at: "2026-12-24T09:50:08+08:00"}
 ---
 

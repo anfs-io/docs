@@ -1,6 +1,6 @@
 ---
 type: research
-date: 2026-12-17
+created_at: "2026-12-17T21:40:32+08:00"
 ---
 
 # anfs-g0fl research: self-hosted identity providers for the tenant console and the operator

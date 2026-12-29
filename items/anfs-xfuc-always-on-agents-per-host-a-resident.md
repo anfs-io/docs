@@ -4,10 +4,10 @@ id: anfs-xfuc
 title: "Always-on agents per host: a resident daemon wakes headless runs; a lead reaches hosts over the bus"
 kind: plan
 state: draft
-unit: agents
+unit_id: agents
 tags: [fleet]
-alias: [mustard]
-created: 2026-12-16
+name: mustard
+created_at: "2026-12-16T21:56:24+08:00"
 generated: {by: claude-code, at: "2026-12-16T21:56:24+08:00"}
 ---
 

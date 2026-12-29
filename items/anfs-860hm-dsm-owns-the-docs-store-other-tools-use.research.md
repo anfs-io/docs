@@ -1,6 +1,6 @@
 ---
 type: research
-date: 2026-12-24
+created_at: "2026-12-24T04:36:20+08:00"
 description: "The principle holds: 6 tools and 3 skills touch the docs store's files directly (24 places), the worst anfs bug's second copy of dsm's format; dsm reads space.yml itself in 4; a grep check can hold the paths, not the variables"
 generated: {by: claude-code, at: "2026-12-24T04:31:17+08:00"}
 ---

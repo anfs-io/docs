@@ -4,9 +4,8 @@ id: anfs-51ww
 title: "The XDG rule, and every write into a config directory held to it"
 kind: plan
 state: done
-unit: config
-alias: [config/05]
-created: 2026-10-21
+unit_id: config
+created_at: "2026-10-21T21:49:21-04:00"
 ---
 
 # Plan 05 — The XDG rule, and every write into a config directory held to it

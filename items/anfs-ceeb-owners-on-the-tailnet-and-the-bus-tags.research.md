@@ -1,6 +1,6 @@
 ---
 type: research
-date: 2026-12-16
+created_at: "2026-12-16T18:03:58+08:00"
 ---
 
 # anfs-ceeb research: Tailscale and NATS for owners

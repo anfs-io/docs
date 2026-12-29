@@ -1,6 +1,6 @@
 ---
 type: research
-date: 2026-12-21
+created_at: "2026-12-21T10:53:39+08:00"
 description: "anfs's install checks Homebrew's owner, link conflicts and a few platform facts; it misses an Intel or Rosetta Homebrew, an existing zshrc, Docker, another tailnet and ssh config scoping, and it already has most of a planner and a receipt in pieces"
 generated: {by: claude-code, at: "2026-12-21T10:52:04+08:00"}
 ---

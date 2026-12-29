@@ -4,10 +4,10 @@ id: anfs-m1y4f
 title: "Policy: what agents may do, at four layers (kernel, machine, organisation, space), with tests"
 kind: plan
 state: dropped
-unit: agents
-after: [anfs-2l8z9]
-created: 2026-12-22
-closed: 2026-12-23
+unit_id: agents
+after_ids: [anfs-2l8z9]
+created_at: "2026-12-22T14:58:34+08:00"
+closed_at: "2026-12-23T03:20:25+08:00"
 generated: {by: claude-code, at: "2026-12-22T14:58:25+08:00"}
 ---
 

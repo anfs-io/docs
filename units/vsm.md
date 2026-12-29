@@ -3,7 +3,6 @@ type: unit
 id: vsm
 objective: "vsm manages the person's secrets for anfs's fnox setup, across any backend (1Password now; Bitwarden and KeePass later) through a plugin per backend. It knows the accounts, the vaults and the rules, so nobody hand-writes a provider block, a secret reference or a vault policy"
 state: active
-v1_status: "decided 2026-12-12 with the person (user scope first; spaces and ssh later); 01 and 02 ready, before secrets"
 ---
 
 # vsm

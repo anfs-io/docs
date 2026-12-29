@@ -4,9 +4,8 @@ id: anfs-eunu
 title: "`podman events` into the bus"
 kind: plan
 state: done
-unit: agents
-alias: [agents/02c]
-created: 2026-10-23
+unit_id: agents
+created_at: "2026-10-23T13:33:56-04:00"
 ---
 
 Part of [anfs-6gjf](anfs-6gjf-daemon.md).

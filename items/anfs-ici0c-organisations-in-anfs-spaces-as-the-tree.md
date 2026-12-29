@@ -4,9 +4,9 @@ id: anfs-ici0c
 title: "Organisations in anfs: spaces as the tree, docs stores, directives, coordinators and policy"
 kind: idea
 state: draft
-unit: agents
-alias: [snake]
-created: 2026-12-19
+unit_id: agents
+name: snake
+created_at: "2026-12-19T15:21:24+08:00"
 generated: {by: claude-code, at: "2026-12-19T15:21:23+08:00"}
 ---
 

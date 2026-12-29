@@ -4,10 +4,9 @@ id: anfs-oju4
 title: "op/ssh-hook.bats: 4 tests fail, ssh.zsh calls zcomp which zsh -f lacks"
 kind: bug
 state: done
-unit: vsm
-report: r-20261025-3
-created: 2026-10-25
-closed: 2026-10-29
+unit_id: vsm
+created_at: "2026-10-25T14:00:00+08:00"
+closed_at: "2026-10-29T14:00:00+08:00"
 generated: {by: claude-code, at: "2026-12-15T19:56:43+08:00"}
 ---
 

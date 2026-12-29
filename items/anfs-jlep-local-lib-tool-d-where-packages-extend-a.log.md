@@ -1,7 +1,7 @@
 ---
 plan: agents/06-coordinator (lib-d)
 job: lib-d
-date: 2026-10-28
+created_at: "2026-10-28T14:00:00+08:00"
 ---
 
 # Log: `~/.local/lib/<tool>.d/`, where packages extend a tool

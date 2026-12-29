@@ -4,9 +4,9 @@ id: anfs-2erw
 title: "anfs report list shows nothing for a chorus project target (reads BACKLOG.md's headings)"
 kind: bug
 state: done
-unit: remote-agents
-created: 2026-12-16
-closed: 2026-12-20
+unit_id: remote-agents
+created_at: "2026-12-16T02:02:04+08:00"
+closed_at: "2026-12-20T09:15:11+08:00"
 generated: {by: claude-code, at: "2026-12-16T02:01:42+08:00"}
 ---
 

@@ -4,10 +4,10 @@ id: anfs-1jel4
 title: "Calls ratchet debts: optional calls to tools when installed, undeclared calls, nats's bus library"
 kind: task
 state: draft
-unit: ppm
+unit_id: ppm
 needs: person
-alias: [lever]
-created: 2026-12-24
+name: lever
+created_at: "2026-12-24T13:06:04+08:00"
 generated: {by: claude-code, at: "2026-12-24T12:58:20+08:00"}
 ---
 

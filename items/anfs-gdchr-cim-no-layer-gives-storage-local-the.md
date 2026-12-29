@@ -4,10 +4,10 @@ id: anfs-gdchr
 title: "cim: no layer gives storage local the snippets and import content the kinds need"
 kind: task
 state: dropped
-unit: deploy
-alias: [flask]
-created: 2026-12-18
-closed: 2026-12-29
+unit_id: deploy
+name: flask
+created_at: "2026-12-18T00:28:08+08:00"
+closed_at: "2026-12-29T11:23:23+08:00"
 generated: {by: claude-code, at: "2026-12-18T00:18:46+08:00"}
 ---
 

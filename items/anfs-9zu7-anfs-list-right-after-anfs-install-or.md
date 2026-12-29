@@ -4,9 +4,9 @@ id: anfs-9zu7
 title: "anfs list right after anfs install or implode misses a source's rows until later"
 kind: bug
 state: dropped
-unit: stacks
-created: 2026-12-16
-closed: 2026-12-16
+unit_id: stacks
+created_at: "2026-12-16T20:27:16+08:00"
+closed_at: "2026-12-16T22:00:27+08:00"
 generated: {by: claude-code, at: "2026-12-16T20:14:43+08:00"}
 ---
 

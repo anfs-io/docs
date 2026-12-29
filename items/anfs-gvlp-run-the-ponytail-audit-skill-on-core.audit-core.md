@@ -1,6 +1,6 @@
 ---
 type: review
-date: 2026-12-17
+created_at: "2026-12-17T15:12:45+08:00"
 ---
 
 # ponytail-audit: core (c737635)

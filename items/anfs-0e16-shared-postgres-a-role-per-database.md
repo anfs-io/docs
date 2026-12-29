@@ -4,9 +4,9 @@ id: anfs-0e16
 title: "Shared postgres: a role per database, PostgreSQL 18; shared-service version rule"
 kind: task
 state: done
-closed: 2026-12-17
-unit: pcm
-created: 2026-12-17
+closed_at: "2026-12-17T16:54:34+08:00"
+unit_id: pcm
+created_at: "2026-12-17T16:54:34+08:00"
 generated: {by: claude-code, at: "2026-12-17T16:45:46+08:00"}
 ---
 

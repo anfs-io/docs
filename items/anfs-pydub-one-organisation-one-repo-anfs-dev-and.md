@@ -4,9 +4,9 @@ id: anfs-pydub
 title: "One organisation, one repo: anfs-dev and anfs-admin merge into anfs-io/.anfs"
 kind: plan
 state: draft
-unit: catalog
-alias: [rooftop]
-created: 2026-12-22
+unit_id: catalog
+name: rooftop
+created_at: "2026-12-22T02:47:17+08:00"
 generated: {by: claude-code, at: "2026-12-22T02:46:38+08:00"}
 ---
 

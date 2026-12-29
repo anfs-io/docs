@@ -4,9 +4,8 @@ id: anfs-ghqz
 title: "anfs-ui on the bus"
 kind: plan
 state: done
-unit: agents
-alias: [agents/03]
-created: 2026-10-23
+unit_id: agents
+created_at: "2026-10-23T15:29:04-04:00"
 ---
 
 # Plan 03 — anfs-ui on the bus

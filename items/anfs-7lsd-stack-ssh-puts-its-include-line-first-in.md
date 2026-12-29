@@ -4,9 +4,9 @@ id: anfs-7lsd
 title: "stack/ssh appends its Include line to ~/.ssh/config; it must come first"
 kind: bug
 state: done
-unit: ppm
-created: 2026-12-17
-closed: 2026-12-22
+unit_id: ppm
+created_at: "2026-12-17T16:50:04+08:00"
+closed_at: "2026-12-22T06:00:21+08:00"
 generated: {by: claude-code, at: "2026-12-17T16:49:50+08:00"}
 ---
 

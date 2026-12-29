@@ -4,8 +4,8 @@ id: anfs-wcj6
 title: "CHORUS.md: the structure of a chorus (chorus id, identity, several choruses on a tailnet)"
 kind: task
 state: dropped
-unit: chorus
-created: 2026-12-17
+unit_id: chorus
+created_at: "2026-12-17T14:19:33+08:00"
 generated: {by: claude-code, at: "2026-12-17T14:16:28+08:00"}
 ---
 

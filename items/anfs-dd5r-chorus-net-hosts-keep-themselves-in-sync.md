@@ -4,10 +4,10 @@ id: anfs-dd5r
 title: "anfs-net: hosts keep themselves in sync when a package moves"
 kind: idea
 state: draft
-unit: remote-agents
+unit_id: remote-agents
 tags: [fleet]
-alias: [field]
-created: 2026-12-16
+name: field
+created_at: "2026-12-16T02:11:07+08:00"
 generated: {by: claude-code, at: "2026-12-16T02:11:06+08:00"}
 ---
 

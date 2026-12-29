@@ -4,9 +4,9 @@ id: anfs-ro9hp
 title: "The Debian router as a network entry gets no node_exporter or journal-upload from cim"
 kind: task
 state: done
-closed: 2026-12-18
-unit: deploy
-created: 2026-12-17
+closed_at: "2026-12-18T00:28:08+08:00"
+unit_id: deploy
+created_at: "2026-12-17T23:35:20+08:00"
 generated: {by: claude-code, at: "2026-12-17T23:26:47+08:00"}
 ---
 

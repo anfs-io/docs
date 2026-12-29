@@ -4,9 +4,9 @@ id: anfs-2bqah
 title: "cim's local-storage plan line is in hash-seed order (Ansible's difference): its test flakes"
 kind: bug
 state: done
-unit: deploy
-created: 2026-12-18
-closed: 2026-12-22
+unit_id: deploy
+created_at: "2026-12-18T03:19:07+08:00"
+closed_at: "2026-12-22T06:00:32+08:00"
 generated: {by: claude-code, at: "2026-12-18T03:18:41+08:00"}
 ---
 

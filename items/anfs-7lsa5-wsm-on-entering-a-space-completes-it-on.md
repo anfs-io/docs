@@ -4,10 +4,10 @@ id: anfs-7lsa5
 title: "wsm on entering a space completes it: on_enter auto, ask or off, a setting that cascades"
 kind: plan
 state: ready
-unit: wsm-spaces
-after: [anfs-46eb9]
-alias: [spiral]
-created: 2026-12-24
+unit_id: wsm-spaces
+after_ids: [anfs-46eb9]
+name: spiral
+created_at: "2026-12-24T03:45:14+08:00"
 generated: {by: claude-code, at: "2026-12-24T03:45:14+08:00"}
 ---
 

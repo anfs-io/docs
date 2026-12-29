@@ -4,10 +4,10 @@ id: anfs-067x
 title: "pmm image export/push of an installer image: its install state and the ssh key"
 kind: idea
 state: draft
-unit: machine-images
-after: [anfs-j00a]
-alias: [crimson]
-created: 2026-12-17
+unit_id: machine-images
+after_ids: [anfs-j00a]
+name: crimson
+created_at: "2026-12-17T20:29:48+08:00"
 generated: {by: claude-code, at: "2026-12-17T20:29:32+08:00"}
 ---
 

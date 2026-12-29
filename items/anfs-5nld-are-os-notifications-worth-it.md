@@ -4,10 +4,10 @@ id: anfs-5nld
 title: "Are OS notifications worth it?"
 kind: idea
 state: done
-unit: agents
+unit_id: agents
 tags: [toolkit]
-created: 2026-10-24
-closed: 2026-12-20
+created_at: "2026-10-24T14:00:00+08:00"
+closed_at: "2026-12-20T06:12:53+08:00"
 generated: {by: claude-code, at: "2026-12-15T19:57:06+08:00"}
 ---
 

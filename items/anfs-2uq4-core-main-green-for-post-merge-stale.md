@@ -4,8 +4,8 @@ id: anfs-2uq4
 title: "Core main green for post-merge: stale tests and what fails only under anfsd's run"
 kind: task
 state: done
-unit: cli
-created: 2026-12-17
+unit_id: cli
+created_at: "2026-12-17T14:56:10+08:00"
 generated: {by: claude-code, at: "2026-12-17T14:55:19+08:00"}
 ---
 

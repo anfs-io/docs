@@ -3,7 +3,6 @@ type: unit
 id: ppm
 objective: "ppm keeps what it installed current, not only present"
 state: active
-v1_status: "plan 01 verified 2026-12-14 (ppm 0.5.0, herdr 0.3.0); plan 02 built 2026-12-14 (ppm 0.8.0)"
 ---
 
 # ppm

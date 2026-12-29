@@ -2,8 +2,8 @@
 type: note
 title: "Notifications, for developers"
 description: "Notifications are core's: anfs notify delivers, anfsd's notify: person rules choose, the hub tells of every host's; how to change and test them."
-unit: agents
-items: [anfs-hgiui, anfs-9i7j]
+unit_id: agents
+item_ids: [anfs-hgiui, anfs-9i7j]
 ---
 
 # Notifications, for developers

@@ -4,11 +4,11 @@ id: anfs-lm4ae
 title: "Glossary: a section on sharing, across one person's machines and between organisations"
 kind: task
 state: draft
-unit: remote-agents
-after: [anfs-74cd8]
+unit_id: remote-agents
+after_ids: [anfs-74cd8]
 needs: person
-alias: [atoll]
-created: 2026-12-29
+name: atoll
+created_at: "2026-12-29T05:37:33+08:00"
 generated: {by: claude-code, at: "2026-12-29T05:37:25+08:00"}
 ---
 

@@ -4,10 +4,10 @@ id: anfs-l3ntf
 title: "Epic: the anfs ui at Backlog.md's quality for the AI tools"
 kind: plan
 state: draft
-unit: ui
-after: [anfs-0326r, anfs-zdd5z, anfs-s8q3a, anfs-7hf2x, anfs-54g1f, anfs-m8uj0, anfs-1vgw0, anfs-l2a6f, anfs-89xei]
-alias: [dill]
-created: 2026-12-28
+unit_id: ui
+after_ids: [anfs-0326r, anfs-zdd5z, anfs-s8q3a, anfs-7hf2x, anfs-54g1f, anfs-m8uj0, anfs-1vgw0, anfs-l2a6f, anfs-89xei]
+name: dill
+created_at: "2026-12-28T16:59:28+08:00"
 generated: {by: claude-code, at: "2026-12-28T16:59:19+08:00"}
 ---
 

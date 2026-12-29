@@ -4,9 +4,9 @@ id: anfs-dbsak
 title: "dsm counts: an item whose needs: is a list holding person is not counted as waiting on the person"
 kind: bug
 state: done
-unit: dsm
-created: 2026-12-24
-closed: 2026-12-24
+unit_id: dsm
+created_at: "2026-12-24T05:40:29+08:00"
+closed_at: "2026-12-24T05:58:00+08:00"
 generated: {by: claude-code, at: "2026-12-24T05:40:07+08:00"}
 ---
 

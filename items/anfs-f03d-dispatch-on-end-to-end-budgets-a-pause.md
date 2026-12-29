@@ -4,12 +4,12 @@ id: anfs-f03d
 title: "dispatch on, end to end: budgets, a pause flag, a breaker, TRACEPARENT, systemd units"
 kind: plan
 state: ready
-unit: agents
-after: [anfs-6gjf]
+unit_id: agents
+after_ids: [anfs-6gjf]
 needs: person
-repos: [runtime, core]
-alias: [outback]
-created: 2026-12-17
+repo_names: [runtime, kernel]
+name: outback
+created_at: "2026-12-17T00:28:15+08:00"
 generated: {by: claude-code, at: "2026-12-17T00:15:33+08:00"}
 ---
 

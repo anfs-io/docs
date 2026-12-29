@@ -4,10 +4,10 @@ id: anfs-6i0px
 title: "anfs ui restart unloads the launchd agent, then cannot load it again, leaving 9292 down"
 kind: bug
 state: draft
-unit: ui
+unit_id: ui
 tags: [fleet]
-alias: [ginseng]
-created: 2026-12-24
+name: ginseng
+created_at: "2026-12-24T04:19:03+08:00"
 generated: {by: claude-code, at: "2026-12-24T04:19:03+08:00"}
 ---
 

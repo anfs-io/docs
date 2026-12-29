@@ -4,10 +4,10 @@ id: anfs-941c
 title: "dsm export|import <tool>: adapters for beads, spec-kit, Backlog.md, Linear"
 kind: idea
 state: dropped
-unit: dsm
-alias: [gulf]
-created: 2026-12-15
-closed: 2026-12-28
+unit_id: dsm
+name: gulf
+created_at: "2026-12-15T19:37:20+08:00"
+closed_at: "2026-12-28T11:27:57+08:00"
 generated: {by: claude-code, at: "2026-12-15T19:36:47+08:00"}
 ---
 

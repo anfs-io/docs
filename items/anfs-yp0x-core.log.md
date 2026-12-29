@@ -1,7 +1,7 @@
 ---
 plan: vsm/01-core
 job: vsm
-date: 2026-12-12
+created_at: "2026-12-12T16:55:51+08:00"
 summary: stack/vsm 0.1.0, vsm's core with the user scope (init, account, vault, stamp, status, the plugin contract, fnox's providers), tested against a fake plugin; stack/fnox 0.2.0 imports $XDG_STATE_HOME/fnox/imports.d/*.toml
 ---
 

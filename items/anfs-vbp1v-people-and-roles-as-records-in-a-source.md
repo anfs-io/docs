@@ -4,9 +4,9 @@ id: anfs-vbp1v
 title: "People and roles as records in a source, so who decided and who answered is first-class"
 kind: plan
 state: dropped
-unit: agents
-created: 2026-12-19
-closed: 2026-12-21
+unit_id: agents
+created_at: "2026-12-19T12:46:16+08:00"
+closed_at: "2026-12-21T05:57:08+08:00"
 generated: {by: claude-code, at: "2026-12-19T12:42:52+08:00"}
 ---
 

@@ -4,12 +4,12 @@ id: anfs-v7oe
 title: "Zero to hero 4: cim out-of-band interface (pikvm first, no behaviour change)"
 kind: task
 state: dropped
-unit: machine-images
-after: [anfs-k1ur]
+unit_id: machine-images
+after_ids: [anfs-k1ur]
 tags: [deferred, zero-to-hero]
-alias: [badge]
-created: 2026-12-17
-closed: 2026-12-29
+name: badge
+created_at: "2026-12-17T19:55:23+08:00"
+closed_at: "2026-12-29T10:01:00+08:00"
 generated: {by: claude-code, at: "2026-12-17T19:54:56+08:00"}
 ---
 

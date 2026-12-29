@@ -4,9 +4,9 @@ id: anfs-29jki
 title: "anfs src: emit source.added, source.removed and source.changed, beside source.updated"
 kind: task
 state: done
-unit: config
-created: 2026-12-22
-closed: 2026-12-22
+unit_id: config
+created_at: "2026-12-22T09:28:36+08:00"
+closed_at: "2026-12-22T09:38:46+08:00"
 generated: {by: claude-code, at: "2026-12-22T09:28:28+08:00"}
 ---
 

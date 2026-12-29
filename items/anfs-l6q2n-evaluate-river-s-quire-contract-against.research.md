@@ -1,6 +1,6 @@
 ---
 type: research
-date: 2026-12-28
+created_at: "2026-12-28T16:16:58+08:00"
 description: "No-go on Backlog.md as a live backend: it breaks Quire's own core on ids (reuse, renames, case, dotted subtasks), most of a Quire item would sit in a blob its tools never show, and it changes weekly with one maintainer; go narrower: Quire written down, wim export|import for Backlog.md, the contract kept for a remote system with a user."
 generated: {by: claude-code, at: "2026-12-28T16:12:43+08:00"}
 ---

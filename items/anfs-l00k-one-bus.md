@@ -4,11 +4,9 @@ id: anfs-l00k
 title: "One bus across two Macs"
 kind: plan
 state: done
-unit: remote-agents
-alias: [remote-agents/03]
-created: 2026-12-15
+unit_id: remote-agents
+created_at: "2026-12-15T17:48:59+08:00"
 objective: "Two Macs, one bus: an event on either host (first: a filed report) reaches the other within seconds, and the person is notified; the thin first slice of M8, before the rest of chorus"
-v1_status: "built 2026-12-15 (approved by the person 2026-12-15); the two-server test passed on this Mac; the live test on the two Macs waits for the person (Needs the person, below) and for runtime v0.5.0's release"
 ---
 
 # 03 — One bus across two Macs

@@ -4,10 +4,10 @@ id: anfs-qhu8q
 title: "Evaluate: chat as a first-class client of the anfs Studio (Slack, Teams, Google Chat and others)"
 kind: plan
 state: draft
-unit: agents
+unit_id: agents
 needs: person
-alias: [diner]
-created: 2026-12-25
+name: diner
+created_at: "2026-12-25T09:52:06+08:00"
 generated: {by: claude-code, at: "2026-12-25T09:51:31+08:00"}
 ---
 

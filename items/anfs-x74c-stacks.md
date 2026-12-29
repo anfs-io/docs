@@ -4,9 +4,8 @@ id: anfs-x74c
 title: "Stacks: the manifest and anfs's commands on the host"
 kind: plan
 state: done
-unit: stacks
-alias: [stacks/01]
-created: 2026-10-19
+unit_id: stacks
+created_at: "2026-10-19T13:33:27-04:00"
 ---
 
 # Plan 01 — Stacks: the manifest and anfs's commands on the host

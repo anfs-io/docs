@@ -4,11 +4,11 @@ id: anfs-todoh
 title: "Evaluate: FirstMate vs anfs (incorporate, partial adoption): beside anfs, not part of it"
 kind: plan
 state: draft
-unit: firstmate-foundation
+unit_id: firstmate-foundation
 needs: person
 tags: [deferred, ecosystem]
-alias: [figure]
-created: 2026-12-24
+name: figure
+created_at: "2026-12-24T13:15:22+08:00"
 generated: {by: claude-code, at: "2026-12-24T13:13:14+08:00"}
 ---
 

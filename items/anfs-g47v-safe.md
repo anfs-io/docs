@@ -4,9 +4,8 @@ id: anfs-g47v
 title: "safe to turn on dispatch"
 kind: plan
 state: done
-unit: agents
-alias: [agents/02d]
-created: 2026-10-24
+unit_id: agents
+created_at: "2026-10-24T02:57:24-04:00"
 ---
 
 Part of [anfs-6gjf](anfs-6gjf-daemon.md).

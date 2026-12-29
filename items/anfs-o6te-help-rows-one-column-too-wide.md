@@ -4,10 +4,10 @@ id: anfs-o6te
 title: "Help rows one column too wide"
 kind: idea
 state: draft
-unit: cli
+unit_id: cli
 tags: [toolkit]
-alias: [pencil]
-created: 2026-12-14
+name: pencil
+created_at: "2026-12-14T14:00:00+08:00"
 ---
 
 # Help rows one column too wide

@@ -3,7 +3,6 @@ type: unit
 id: dev-source
 objective: "core holds the toolkit and nothing else — what is only for developing and testing it lives in its own source, `anfs-dev`"
 state: idea
-v1_status: "pending"
 ---
 
 core is the first thing every user clones, and its resources are every user's: `pcm list` shows

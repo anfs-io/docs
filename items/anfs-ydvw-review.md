@@ -4,12 +4,10 @@ id: anfs-ydvw
 title: "review pmm"
 kind: plan
 state: done
-unit: machines
-alias: [machines/02]
-created: 2026-12-13
-closed: 2026-12-24
+unit_id: machines
+created_at: "2026-12-13T05:04:48+08:00"
+closed_at: "2026-12-24T17:42:38+08:00"
 objective: "Re-evaluate pmm's place in anfs now that it is a general tool, not the test boxes' engine — what it is for, a machine file in a format a dev/ops person already knows, test-only assumptions moved out of images and pmm, and ppm vm/ppm container retired for pmm.yml and compose.yml"
-v1_status: "decided 2026-12-13 with the person; plans 03-07 to write"
 ---
 
 # Plan 02: review pmm

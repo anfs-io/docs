@@ -4,8 +4,8 @@ id: anfs-9gzap
 title: "cc remembers its Claude Code session per shell: cc-resume with no argument resumes it"
 kind: task
 state: done
-unit: agents
-created: 2026-12-18
+unit_id: agents
+created_at: "2026-12-18T10:16:58+08:00"
 generated: {by: claude-code, at: "2026-12-18T10:16:46+08:00"}
 ---
 

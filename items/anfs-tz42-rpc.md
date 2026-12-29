@@ -4,9 +4,8 @@ id: anfs-tz42
 title: "`anfs rpc`: the toolkit's API as a filter"
 kind: plan
 state: done
-unit: toolkit-api
-alias: [toolkit-api/01]
-created: 2026-10-19
+unit_id: toolkit-api
+created_at: "2026-10-19T14:28:13-04:00"
 ---
 
 # Plan 01 — `anfs rpc`: the toolkit's API as a filter

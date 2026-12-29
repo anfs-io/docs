@@ -4,8 +4,8 @@ id: anfs-7834
 title: "Move anfs work into core/anfs"
 kind: task
 state: done
-unit: dev-source
-created: 2026-12-17
+unit_id: dev-source
+created_at: "2026-12-17T00:41:10+08:00"
 generated: {by: claude-code, at: "2026-12-17T00:40:54+08:00"}
 ---
 

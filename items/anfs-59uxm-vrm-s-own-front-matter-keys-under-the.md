@@ -4,10 +4,10 @@ id: anfs-59uxm
 title: "vrm's own front-matter keys under the naming standard (acorn Q14)"
 kind: task
 state: draft
-unit: setup
-after: [anfs-gzh5w]
-alias: [peach]
-created: 2026-12-29
+unit_id: setup
+after_ids: [anfs-gzh5w]
+name: peach
+created_at: "2026-12-29T11:14:47+08:00"
 generated: {by: claude, at: "2026-12-29T11:14:38+08:00"}
 ---
 

@@ -4,9 +4,9 @@ id: anfs-v7yph
 title: "telemetry GRAFANA_SOCKET: Grafana on a unix socket, no published port (anfs-cbis5 slice a)"
 kind: task
 state: done
-unit: operations
-created: 2026-12-19
-closed: 2026-12-19
+unit_id: operations
+created_at: "2026-12-19T15:52:44+08:00"
+closed_at: "2026-12-19T16:19:32+08:00"
 generated: {by: claude-code, at: "2026-12-19T15:52:22+08:00"}
 ---
 

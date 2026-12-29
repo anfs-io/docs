@@ -4,10 +4,10 @@ id: anfs-yvxl
 title: "`anfs config list --all`"
 kind: idea
 state: draft
-unit: config
+unit_id: config
 tags: [sources]
-alias: [tweed]
-created: 2026-10-22
+name: tweed
+created_at: "2026-10-22T14:00:00+08:00"
 ---
 
 # `anfs config list --all`

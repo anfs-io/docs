@@ -4,11 +4,11 @@ id: anfs-9w6ck
 title: "fleet-ui breaks on the regenerated SDK: views index typed results as hashes"
 kind: bug
 state: draft
-unit: ui
-created: 2026-12-24
+unit_id: ui
+created_at: "2026-12-24T11:20:55+08:00"
 generated: {by: claude-code, at: "2026-12-24T11:20:55+08:00"}
-after: [anfs-ts6zw]
-alias: [village]
+after_ids: [anfs-ts6zw]
+name: village
 ---
 
 # fleet-ui breaks on the regenerated SDK: views index typed results as hashes

@@ -4,10 +4,9 @@ id: anfs-ig07
 title: "The Claude Code adapter moves to stack/claude"
 kind: plan
 state: done
-unit: agents
-alias: [units/agents/06-coordinator/to-stack.md, claude-to-stack]
-created: 2026-10-27
-closed: 2026-10-27
+unit_id: agents
+created_at: "2026-10-27T14:00:00+08:00"
+closed_at: "2026-10-27T14:00:00+08:00"
 generated: {by: claude-code, at: "2026-12-15T19:54:11+08:00"}
 ---
 

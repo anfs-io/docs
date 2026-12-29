@@ -4,10 +4,10 @@ id: anfs-hw0r8
 title: "Org step 2: the hierarchy: stores up the tree, inherited reads, search and orientation"
 kind: plan
 state: done
-unit: chorus
-after: [anfs-49apq]
-created: 2026-12-19
-closed: 2026-12-19
+unit_id: chorus
+after_ids: [anfs-49apq]
+created_at: "2026-12-19T17:13:36+08:00"
+closed_at: "2026-12-19T18:35:20+08:00"
 generated: {by: claude-code, at: "2026-12-19T17:13:33+08:00"}
 ---
 

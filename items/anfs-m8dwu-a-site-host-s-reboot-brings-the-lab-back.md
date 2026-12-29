@@ -4,9 +4,9 @@ id: anfs-m8dwu
 title: "A site host's reboot brings the lab back: pmm machines, pcm stacks and OpenBao start in order"
 kind: task
 state: draft
-unit: deploy
-alias: [glen]
-created: 2026-12-18
+unit_id: deploy
+name: glen
+created_at: "2026-12-18T08:26:57+08:00"
 generated: {by: claude-code, at: "2026-12-18T08:26:41+08:00"}
 ---
 

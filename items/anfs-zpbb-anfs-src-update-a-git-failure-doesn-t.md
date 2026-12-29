@@ -4,9 +4,9 @@ id: anfs-zpbb
 title: "anfs src update: a git failure doesn't name its source"
 kind: bug
 state: done
-unit: cli
-created: 2026-12-16
-closed: 2026-12-24
+unit_id: cli
+created_at: "2026-12-16T07:58:24+08:00"
+closed_at: "2026-12-24T17:52:07+08:00"
 generated: {by: claude-code, at: "2026-12-16T07:58:24+08:00"}
 ---
 

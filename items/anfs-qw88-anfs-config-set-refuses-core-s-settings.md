@@ -4,8 +4,8 @@ id: anfs-qw88
 title: "anfs config set refuses core's settings when a user layer's anfs.env replaces core's"
 kind: bug
 state: done
-unit: config
-created: 2026-12-17
+unit_id: config
+created_at: "2026-12-17T14:28:11+08:00"
 generated: {by: claude-code, at: "2026-12-17T14:28:10+08:00"}
 ---
 

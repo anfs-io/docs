@@ -4,9 +4,9 @@ id: anfs-qprbt
 title: "Placeholder: cnfs's Partitia engine built on the anfs SDK; cnfs development moves to this Mac"
 kind: idea
 state: dropped
-alias: [nutmeg]
-created: 2026-12-23
-closed: 2026-12-25
+name: nutmeg
+created_at: "2026-12-23T03:07:39+08:00"
+closed_at: "2026-12-25T19:08:37+08:00"
 generated: {by: claude-code, at: "2026-12-23T03:07:39+08:00"}
 ---
 

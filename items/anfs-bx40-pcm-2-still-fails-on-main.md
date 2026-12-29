@@ -5,8 +5,8 @@ title: "pcm `anfs/tests/pcm-local-env.bats` 2 still fails on main"
 kind: bug
 state: done
 tags: [toolkit]
-created: 2026-12-15
-closed: 2026-12-15
+created_at: "2026-12-15T19:32:15+08:00"
+closed_at: "2026-12-15T19:32:15+08:00"
 ---
 
 # pcm `anfs/tests/pcm-local-env.bats` 2 still fails on main

@@ -1,19 +1,18 @@
 # The questions of anfs-bh2q9 and their answers (FORMAT.md 2.10). Written by dsm ask and
 # dsm answer (the ui's answer panel is dsm answer): not by hand.
 type: qa
-item: anfs-bh2q9
+record_id: anfs-bh2q9
 rounds:
   - round: 1
-    asked_by:
-      harness: claude
-      session: bb8e0cfc
+    asked_by: claude
+    session_id: bb8e0cfc
     asked_at: "2026-12-29T09:33:37+08:00"
     questions:
       - id: Q1
         prompt: 'Merge the kernel job rebel-sandbox-docs (one commit, e4c98bfc: the overview''s ''On one machine'' section, two diagrams, and the README''s index line)? Rec: yes, after your read of the diagrams.'
-        type: bool
+        kind: bool
         state: open
       - id: Q2
         prompt: 'A new consumers'' term, ''job sandbox'' (kernel docs/concepts/glossary.md, under Agents): ''A job''s own empty XDG and anfs homes, which agm points your interactive shell at while it is in the job, so you can try the job''s tools without touching your live settings and records; HOME, the services and the bus stay the host''s.'' Avoid: sandbox alone (a harness''s sandbox is another thing). See: agm''s README. Rec: yes.'
-        type: bool
+        kind: bool
         state: open

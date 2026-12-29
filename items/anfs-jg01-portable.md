@@ -4,10 +4,8 @@ id: anfs-jg01
 title: "portable by default: one file per package in `sh/`, per-shell files only where they must be"
 kind: plan
 state: done
-unit: shell-frameworks
-alias: [shell-frameworks/02]
-created: 2026-12-12
-v1_status: "merged"
+unit_id: shell-frameworks
+created_at: "2026-12-12T13:20:34+08:00"
 ---
 
 # Plan 02 — portable by default: one file per package in `sh/`, per-shell files only where they must be

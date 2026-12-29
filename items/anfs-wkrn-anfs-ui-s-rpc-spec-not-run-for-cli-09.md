@@ -4,10 +4,10 @@ id: anfs-wkrn
 title: "anfs-ui's rpc_spec not run for cli/09"
 kind: idea
 state: draft
-unit: cli
+unit_id: cli
 tags: [toolkit]
-alias: [raft]
-created: 2026-12-15
+name: raft
+created_at: "2026-12-15T19:32:15+08:00"
 ---
 
 # anfs-ui's rpc_spec not run for cli/09

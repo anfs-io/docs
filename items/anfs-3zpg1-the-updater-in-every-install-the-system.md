@@ -4,10 +4,10 @@ id: anfs-3zpg1
 title: "The updater in every install: the system stack, linger, a place migrate never moves, arm64 Linux"
 kind: plan
 state: done
-unit: cli
-alias: [linden]
-created: 2026-12-29
-closed: 2026-12-29
+unit_id: cli
+name: linden
+created_at: "2026-12-29T11:08:42+08:00"
+closed_at: "2026-12-29T13:26:02+08:00"
 generated: {by: claude, at: "2026-12-29T11:08:29+08:00"}
 ---
 

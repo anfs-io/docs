@@ -4,12 +4,12 @@ id: anfs-lgdqk
 title: "A developers' package implode keeps: standalone tools for when anfs is gone or broken, sweep first"
 kind: plan
 state: draft
-unit: toolkit-api
-created: 2026-12-24
-after: [anfs-g3v89]
+unit_id: toolkit-api
+created_at: "2026-12-24T11:05:12+08:00"
+after_ids: [anfs-g3v89]
 needs: person
 tags: [fleet]
-alias: [tugboat]
+name: tugboat
 generated: {by: claude-code, at: "2026-12-24T11:03:39+08:00"}
 ---
 

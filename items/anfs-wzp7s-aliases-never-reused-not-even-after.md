@@ -4,10 +4,10 @@ id: anfs-wzp7s
 title: "Aliases never reused, not even after their item closes (FORMAT 2.4 reversed)"
 kind: task
 state: ready
-unit: dsm
-after: [anfs-vpwr0]
-alias: [walnut]
-created: 2026-12-28
+unit_id: dsm
+after_ids: [anfs-vpwr0]
+name: walnut
+created_at: "2026-12-28T18:21:04+08:00"
 generated: {by: claude-code, at: "2026-12-28T18:20:56+08:00"}
 ---
 

@@ -4,10 +4,8 @@ id: anfs-qd2i
 title: "Lib Extraction & Space Removal"
 kind: plan
 state: done
-unit: foundation
-alias: [foundation/01]
-created: 2026-03-21
-v1_status: "complete"
+unit_id: foundation
+created_at: "2026-03-21T06:28:09+08:00"
 ---
 
 # Plan 01 — Lib Extraction & Space Removal

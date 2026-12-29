@@ -4,10 +4,9 @@ id: anfs-f9no
 title: "anfs-bug-report skill documents 'anfs report wait --interval', which the tool rejects"
 kind: bug
 state: done
-unit: report
-report: r-20261024-2
-created: 2026-10-24
-closed: 2026-10-24
+unit_id: report
+created_at: "2026-10-24T14:00:00+08:00"
+closed_at: "2026-10-24T14:00:00+08:00"
 generated: {by: claude-code, at: "2026-12-15T19:56:42+08:00"}
 ---
 

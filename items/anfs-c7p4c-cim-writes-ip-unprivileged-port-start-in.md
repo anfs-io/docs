@@ -4,10 +4,10 @@ id: anfs-c7p4c
 title: "cim writes ip_unprivileged_port_start in two sysctl files: one owner"
 kind: bug
 state: dropped
-unit: deploy
-alias: [fairway]
-created: 2026-12-18
-closed: 2026-12-29
+unit_id: deploy
+name: fairway
+created_at: "2026-12-18T10:40:48+08:00"
+closed_at: "2026-12-29T11:21:59+08:00"
 generated: {by: claude-code, at: "2026-12-18T10:40:31+08:00"}
 ---
 

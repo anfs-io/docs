@@ -4,9 +4,7 @@ id: anfs-lp0r
 title: "stack/oh-my-bash, an enhancement on a bash that already stands alone"
 kind: plan
 state: done
-unit: shell-frameworks
-alias: [shell-frameworks/03]
-v1_status: "merged"
+unit_id: shell-frameworks
 ---
 
 # Plan 03 — stack/oh-my-bash, an enhancement on a bash that already stands alone

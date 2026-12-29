@@ -4,10 +4,10 @@ id: anfs-m8uj0
 title: "ui lifts from Backlog.md on wim's commands: graph, peek, stats, board, search, waiting, overlap"
 kind: plan
 state: ready
-unit: ui
-after: [anfs-2nzpk]
-alias: [elk]
-created: 2026-12-28
+unit_id: ui
+after_ids: [anfs-2nzpk]
+name: elk
+created_at: "2026-12-28T11:26:14+08:00"
 generated: {by: claude-code, at: "2026-12-28T11:26:06+08:00"}
 ---
 

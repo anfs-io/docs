@@ -4,11 +4,11 @@ id: anfs-cjpp8
 title: "quire.yml: a document store's overrides of Quire's defaults, read by wim, never by the store engine"
 kind: plan
 state: dropped
-unit: dsm
-after: [anfs-vpwr0]
-alias: [bluebell]
-created: 2026-12-28
-closed: 2026-12-28
+unit_id: dsm
+after_ids: [anfs-vpwr0]
+name: bluebell
+created_at: "2026-12-28T18:19:58+08:00"
+closed_at: "2026-12-28T19:19:36+08:00"
 generated: {by: claude-code, at: "2026-12-28T18:19:49+08:00"}
 ---
 

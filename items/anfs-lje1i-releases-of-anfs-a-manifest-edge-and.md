@@ -4,9 +4,9 @@ id: anfs-lje1i
 title: "Releases of anfs: a manifest, edge and stable, the release manager's cycle with auditors"
 kind: plan
 state: draft
-unit: audit
-alias: [chisel]
-created: 2026-12-20
+unit_id: audit
+name: chisel
+created_at: "2026-12-20T08:52:02+08:00"
 generated: {by: claude-code, at: "2026-12-20T08:51:55+08:00"}
 refs: [anfs-gvlp, anfs-dd5r, anfs-zzmqe, anfs-2h75h, anfs-hgiui]
 ---

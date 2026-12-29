@@ -4,10 +4,10 @@ id: anfs-l2a6f
 title: "The units' decisions and the glossary's items read through wim, by dsm's declared route"
 kind: task
 state: ready
-unit: dsm
-after: [anfs-1vgw0]
-alias: [island]
-created: 2026-12-28
+unit_id: dsm
+after_ids: [anfs-1vgw0]
+name: island
+created_at: "2026-12-28T19:14:07+08:00"
 generated: {by: claude-code, at: "2026-12-28T19:13:58+08:00"}
 ---
 

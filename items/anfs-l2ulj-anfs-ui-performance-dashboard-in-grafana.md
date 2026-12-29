@@ -4,7 +4,7 @@ id: anfs-l2ulj
 title: "anfs UI performance dashboard in Grafana: span metrics by http.route, provisioned from files"
 kind: task
 state: done
-created: 2026-12-23
+created_at: "2026-12-23T07:24:48+08:00"
 generated: {by: claude-code, at: "2026-12-23T07:19:24+08:00"}
 ---
 

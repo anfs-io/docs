@@ -4,9 +4,9 @@ id: anfs-gc63c
 title: "check.bats timing: a governed check is ~50 ms on a loaded Mac, the 50 ms limit fails on main too"
 kind: bug
 state: dropped
-unit: chorus
-created: 2026-12-20
-closed: 2026-12-24
+unit_id: chorus
+created_at: "2026-12-20T07:59:27+08:00"
+closed_at: "2026-12-24T02:43:10+08:00"
 generated: {by: claude-code, at: "2026-12-20T07:59:19+08:00"}
 ---
 

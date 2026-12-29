@@ -4,10 +4,10 @@ id: anfs-y5g4
 title: "Contracts and consumers: what a resource publishes, who uses it (a catalog 'used by')"
 kind: plan
 state: draft
-unit: catalog
+unit_id: catalog
 needs: person
-alias: [jelly]
-created: 2026-12-17
+name: jelly
+created_at: "2026-12-17T21:35:14+08:00"
 generated: {by: claude-code, at: "2026-12-17T21:35:13+08:00"}
 ---
 

@@ -4,10 +4,10 @@ id: anfs-ug6j
 title: "verify: under load"
 kind: bug
 state: draft
-unit: agents
+unit_id: agents
 tags: [toolkit]
-alias: [rascal]
-created: 2026-10-24
+name: rascal
+created_at: "2026-10-24T14:00:00+08:00"
 generated: {by: claude-code, at: "2026-12-15T19:57:07+08:00"}
 ---
 

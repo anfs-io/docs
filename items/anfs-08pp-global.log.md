@@ -1,7 +1,7 @@
 ---
 plan: agents/06-coordinator (06b2)
 job: coord-06b2
-date: 2026-10-24
+created_at: "2026-10-24T15:21:59-04:00"
 ---
 
 # Log: agents/06b2, the coordinator's hooks in the user's Claude settings

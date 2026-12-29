@@ -1,7 +1,7 @@
 ---
 plan: vsm/04-secret
 job: vsm-secret
-date: 2026-12-12
+created_at: "2026-12-12T21:26:41+08:00"
 summary: the values file is ~/.config/fnox/secrets.toml (rjayroach/fnox 0.1.1, stack/fnox 0.4.5); vsm 0.4.0 (vsm secret add|ls; any command writes stale fnox providers); fnox 0.4.6 (idle_timeout 8h, paired with VSM_CACHE_TTL)
 ---
 

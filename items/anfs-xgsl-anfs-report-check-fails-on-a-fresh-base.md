@@ -4,9 +4,9 @@ id: anfs-xgsl
 title: "anfs report check fails on a fresh base install: gh is not in the base"
 kind: idea
 state: dropped
-unit: report
-created: 2026-12-16
-closed: 2026-12-24
+unit_id: report
+created_at: "2026-12-16T01:55:11+08:00"
+closed_at: "2026-12-24T17:45:47+08:00"
 generated: {by: claude-code, at: "2026-12-16T01:55:11+08:00"}
 ---
 

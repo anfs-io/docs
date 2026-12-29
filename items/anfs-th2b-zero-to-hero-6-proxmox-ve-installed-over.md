@@ -4,12 +4,12 @@ id: anfs-th2b
 title: "Zero to hero 6: Proxmox VE installed over PXE, unattended"
 kind: task
 state: dropped
-unit: machine-images
-after: [anfs-8wr6]
+unit_id: machine-images
+after_ids: [anfs-8wr6]
 tags: [deferred, zero-to-hero]
-alias: [sonnet]
-created: 2026-12-17
-closed: 2026-12-29
+name: sonnet
+created_at: "2026-12-17T19:55:24+08:00"
+closed_at: "2026-12-29T10:05:46+08:00"
 generated: {by: claude-code, at: "2026-12-17T19:54:57+08:00"}
 ---
 

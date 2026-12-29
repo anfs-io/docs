@@ -4,10 +4,10 @@ id: anfs-xqfz8
 title: "Release anfsd v0.10.0 and move core/anfsd's pin; then anfs-dev's notify: person rules"
 kind: task
 state: draft
-unit: agents
+unit_id: agents
 needs: person
-alias: [lamp]
-created: 2026-12-20
+name: lamp
+created_at: "2026-12-20T09:55:08+08:00"
 ---
 
 # Release anfsd v0.10.0 and move core/anfsd's pin; then anfs-dev's notify: person rules

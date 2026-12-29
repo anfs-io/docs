@@ -4,10 +4,10 @@ id: anfs-xhvlj
 title: "Evaluate: changelog, release-notes and docs-drift practice vs our claim, evidence, reconcile process"
 kind: idea
 state: draft
-unit: report
+unit_id: report
 needs: person
-alias: [magic]
-created: 2026-12-20
+name: magic
+created_at: "2026-12-20T17:25:12+08:00"
 generated: {by: claude-code, at: "2026-12-20T17:23:46+08:00"}
 refs: [anfs-2h75h, anfs-lje1i, anfs-dcp1f]
 ---

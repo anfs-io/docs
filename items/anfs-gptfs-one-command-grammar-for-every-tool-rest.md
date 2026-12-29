@@ -4,11 +4,11 @@ id: anfs-gptfs
 title: "One command grammar for every tool: REST methods, standard actions, alike in CLI, RPC, ui and bus"
 kind: plan
 state: ready
-unit: toolkit-api
-created: 2026-12-24
+unit_id: toolkit-api
+created_at: "2026-12-24T11:02:18+08:00"
 generated: {by: claude-code, at: "2026-12-24T10:52:28+08:00"}
 needs: person
-alias: [cowbell]
+name: cowbell
 ---
 
 # One command grammar for every tool: REST methods, standard actions, alike in CLI, RPC, ui and bus

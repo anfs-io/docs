@@ -4,10 +4,10 @@ id: anfs-bjxsp
 title: "Automation never acts as the person: an app per organisation, trusted publishing, break-glass"
 kind: plan
 state: draft
-unit: setup
+unit_id: setup
 needs: person
-alias: [starling]
-created: 2026-12-21
+name: starling
+created_at: "2026-12-21T11:18:34+08:00"
 generated: {by: claude-code, at: "2026-12-21T11:18:27+08:00"}
 ---
 # Automation never acts as the person: an app per organisation, trusted publishing, break-glass

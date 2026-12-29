@@ -4,9 +4,9 @@ id: anfs-3fhvz
 title: "ppm: package categories from a declared list, with did-you-mean (a typo makes a new category today)"
 kind: task
 state: draft
-unit: ppm
-alias: [lodge]
-created: 2026-12-22
+unit_id: ppm
+name: lodge
+created_at: "2026-12-22T16:24:30+08:00"
 generated: {by: claude-code, at: "2026-12-22T16:24:21+08:00"}
 ---
 

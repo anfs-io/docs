@@ -4,9 +4,9 @@ id: anfs-xgekb
 title: "Register notice.* event types in anfs-io/events' type registry"
 kind: task
 state: draft
-unit: dsm
-alias: [snail]
-created: 2026-12-19
+unit_id: dsm
+name: snail
+created_at: "2026-12-19T19:37:11+08:00"
 generated: {by: claude-code, at: "2026-12-19T19:36:28+08:00"}
 ---
 

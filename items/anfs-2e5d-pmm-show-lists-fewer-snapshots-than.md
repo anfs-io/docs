@@ -4,8 +4,8 @@ id: anfs-2e5d
 title: "pmm show lists fewer snapshots than `pmm snapshot ls`"
 kind: bug
 state: done
-created: 2026-12-15
-closed: 2026-12-15
+created_at: "2026-12-15T19:32:15+08:00"
+closed_at: "2026-12-15T19:32:15+08:00"
 ---
 
 # pmm show lists fewer snapshots than `pmm snapshot ls`

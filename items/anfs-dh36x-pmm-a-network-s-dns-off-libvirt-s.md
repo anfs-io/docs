@@ -4,8 +4,8 @@ id: anfs-dh36x
 title: "pmm: a network's DNS off (libvirt's dnsmasq DHCP only), so the site's DNS can hold the gateway's :53"
 kind: task
 state: done
-unit: machines
-created: 2026-12-18
+unit_id: machines
+created_at: "2026-12-18T10:00:33+08:00"
 generated: {by: claude-code, at: "2026-12-18T10:00:11+08:00"}
 ---
 

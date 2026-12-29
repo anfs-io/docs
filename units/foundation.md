@@ -3,7 +3,6 @@ type: unit
 id: foundation
 objective: "It works — ppm script is modular, metadata exists, dependencies resolved from YAML"
 state: active
-v1_status: "complete"
 ---
 
 Foundation tier for package metadata and ppm script modernization.

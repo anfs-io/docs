@@ -4,11 +4,11 @@ id: anfs-j00a
 title: "stack/pmm-installers with the truenas kind; stack/truenas image (27.0.x)"
 kind: task
 state: done
-unit: machine-images
+unit_id: machine-images
 priority: 1
-after: [anfs-3oay]
-created: 2026-12-17
-closed: 2026-12-17
+after_ids: [anfs-3oay]
+created_at: "2026-12-17T20:12:44+08:00"
+closed_at: "2026-12-17T20:39:09+08:00"
 generated: {by: claude-code, at: "2026-12-17T20:12:42+08:00"}
 ---
 

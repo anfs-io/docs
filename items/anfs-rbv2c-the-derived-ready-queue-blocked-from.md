@@ -4,9 +4,9 @@ id: anfs-rbv2c
 title: "The derived ready queue: blocked from after:, chorus next, graph view, cycle lint, cross-store after"
 kind: plan
 state: done
-unit: chorus
-created: 2026-12-19
-closed: 2026-12-19
+unit_id: chorus
+created_at: "2026-12-19T20:50:10+08:00"
+closed_at: "2026-12-19T21:17:52+08:00"
 generated: {by: claude-code, at: "2026-12-19T20:50:08+08:00"}
 ---
 

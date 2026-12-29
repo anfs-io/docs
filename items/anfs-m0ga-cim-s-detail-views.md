@@ -4,10 +4,10 @@ id: anfs-m0ga
 title: "cim's detail views"
 kind: task
 state: done
-unit: cli
+unit_id: cli
 tags: [toolkit]
-created: 2026-12-15
-closed: 2026-12-14
+created_at: "2026-12-15T19:32:15+08:00"
+closed_at: "2026-12-14T14:00:00+08:00"
 ---
 
 # cim's detail views

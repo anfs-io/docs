@@ -4,10 +4,8 @@ id: anfs-zd9m
 title: "Environment Variable Bootstrap"
 kind: plan
 state: done
-unit: platform
-alias: [platform/01]
-created: 2026-03-21
-v1_status: "complete"
+unit_id: platform
+created_at: "2026-03-21T06:28:09+08:00"
 ---
 
 # Plan 01 — Environment Variable Bootstrap

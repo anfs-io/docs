@@ -3,7 +3,6 @@ type: unit
 id: ovm
 objective: "Vaults are a tool's business, not the toolkit's — pvm leaves core as `ovm`, the Obsidian Vault Manager in stack's `obsidian` package, and nothing in anfs knows what a vault is"
 state: active
-v1_status: "01 merged; 03, 04a, 04b, 02 written (order 03 → 04a → 04b → 02); decisions taken 2026-10-21 and 2026-10-22"
 ---
 
 pvm (Personal Vault Manager) came into core from the user source on 2026-10-16 (core 450241b) and

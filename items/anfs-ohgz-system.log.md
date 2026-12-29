@@ -1,7 +1,7 @@
 ---
 plan: stacks/02-system
 job: stacks-02
-date: 2026-10-19
+created_at: "2026-10-19T14:04:11-04:00"
 ---
 
 # Log: items/anfs-ohgz-system.md

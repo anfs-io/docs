@@ -4,9 +4,9 @@ id: anfs-g87qk
 title: "Org splits: a moved item keeps its id; an item's commits in repos another store governs"
 kind: idea
 state: draft
-unit: dsm
-alias: [beagle]
-created: 2026-12-19
+unit_id: dsm
+name: beagle
+created_at: "2026-12-19T20:00:49+08:00"
 generated: {by: claude-code, at: "2026-12-19T19:59:41+08:00"}
 ---
 

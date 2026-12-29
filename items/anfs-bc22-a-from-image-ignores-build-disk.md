@@ -4,9 +4,9 @@ id: anfs-bc22
 title: "a from: image ignores build.disk"
 kind: bug
 state: done
-unit: machines
-created: 2026-12-16
-closed: 2026-12-16
+unit_id: machines
+created_at: "2026-12-16T07:40:51+08:00"
+closed_at: "2026-12-16T08:15:11+08:00"
 generated: {by: claude-code, at: "2026-12-16T07:40:51+08:00"}
 ---
 

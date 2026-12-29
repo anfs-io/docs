@@ -4,9 +4,8 @@ id: anfs-g662
 title: "`lib/anfs/repo.sh`: one clone at one path, for `anfs src` and `wsm repo`"
 kind: plan
 state: done
-unit: wsm-spaces
-alias: [wsm-spaces/02]
-created: 2026-10-21
+unit_id: wsm-spaces
+created_at: "2026-10-21T17:26:48-04:00"
 ---
 
 # Plan 02 — `lib/anfs/repo.sh`: one clone at one path, for `anfs src` and `wsm repo`

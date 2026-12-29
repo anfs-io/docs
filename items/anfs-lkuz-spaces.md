@@ -4,9 +4,8 @@ id: anfs-lkuz
 title: "Spaces by `space.yml`, path ids, no tracker, one root"
 kind: plan
 state: done
-unit: wsm-spaces
-alias: [wsm-spaces/01]
-created: 2026-10-21
+unit_id: wsm-spaces
+created_at: "2026-10-21T17:26:48-04:00"
 ---
 
 # Plan 01 — Spaces by `space.yml`, path ids, no tracker, one root

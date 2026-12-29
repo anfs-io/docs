@@ -4,9 +4,9 @@ id: anfs-rp3dk
 title: "wim: extract the work half of dsm (items, units, the graph) into its own tool, nothing else changed"
 kind: plan
 state: draft
-unit: dsm
-alias: [mambo]
-created: 2026-12-26
+unit_id: dsm
+name: mambo
+created_at: "2026-12-26T08:05:48+08:00"
 generated: {by: claude-code, at: "2026-12-26T08:05:10+08:00"}
 ---
 

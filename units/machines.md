@@ -3,7 +3,6 @@ type: unit
 id: machines
 objective: "A machine is defined in a file anywhere (a project's pmm.yml, found as Vagrant finds a Vagrantfile), started, shown and provisioned by pmm from the command line, on qemu or tart, with a screen when wanted"
 state: active
-v1_status: "decided 2026-12-12 with the person; the pmm plans (2026-12-15): 06, 07 and 08 built, 09's Linux half built, 09's macOS half and 10 decided"
 ---
 
 # machines

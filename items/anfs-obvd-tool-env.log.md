@@ -1,7 +1,7 @@
 ---
 plan: config/01-tool-env
 job: config-01
-date: 2026-10-22
+created_at: "2026-10-22T01:37:11-04:00"
 ---
 
 # Log: items/anfs-obvd-tool-env.md

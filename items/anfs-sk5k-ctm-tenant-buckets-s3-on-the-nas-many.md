@@ -4,11 +4,11 @@ id: anfs-sk5k
 title: "ctm: tenant buckets (S3 on the NAS: many per tenant, keys, within quota)"
 kind: plan
 state: draft
-unit: deploy
-after: [anfs-xwuo, anfs-en8v]
+unit_id: deploy
+after_ids: [anfs-xwuo, anfs-en8v]
 tags: [deferred]
-alias: [tram]
-created: 2026-12-17
+name: tram
+created_at: "2026-12-17T20:43:04+08:00"
 generated: {by: claude-code, at: "2026-12-17T20:43:02+08:00"}
 ---
 

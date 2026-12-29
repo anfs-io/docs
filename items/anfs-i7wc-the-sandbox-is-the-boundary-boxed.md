@@ -4,11 +4,11 @@ id: anfs-i7wc
 title: "The sandbox is the boundary: boxed dispatched runs for every harness"
 kind: plan
 state: draft
-unit: agents
+unit_id: agents
 needs: 
-repos: [runtime, core, anfs-dev, stack]
-alias: [tuna]
-created: 2026-12-17
+repo_names: [runtime, kernel, anfs, extensions]
+name: tuna
+created_at: "2026-12-17T17:02:34+08:00"
 generated: {by: claude-code/2.1.347, at: "2026-12-17T16:58:31+08:00"}
 ---
 

@@ -1,6 +1,6 @@
 ---
 type: research
-date: 2026-12-24
+created_at: "2026-12-24T00:24:53+08:00"
 description: "anfs built the lower half of ans's vision (sources you own, events and the bus, signals, agents under approvals), moved its applications (primitives, the CRM, the app catalog) up to cnfs and the products, and has the autonomous loop still ahead; ans's reading path, per-page guarantees and status, and its concrete examples are worth taking for a story page and the architecture pages, its words and most of its claims are not"
 generated: {by: claude-code, at: "2026-12-24T00:22:11+08:00"}
 ---

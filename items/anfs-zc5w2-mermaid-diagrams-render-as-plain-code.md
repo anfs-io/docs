@@ -4,9 +4,9 @@ id: anfs-zc5w2
 title: "Mermaid diagrams render as plain code blocks in the ui's markdown (core and chorus)"
 kind: bug
 state: done
-unit: ui
-created: 2026-12-19
-closed: 2026-12-19
+unit_id: ui
+created_at: "2026-12-19T08:04:53+08:00"
+closed_at: "2026-12-19T08:04:53+08:00"
 generated: {by: claude-code, at: "2026-12-19T07:33:09+08:00"}
 ---
 

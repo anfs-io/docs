@@ -4,9 +4,9 @@ id: anfs-avta
 title: "Evaluate: OpenBao (and alternatives) as anfs's machine-secrets store (incorporate)"
 kind: plan
 state: done
-unit: secrets
-created: 2026-12-17
-closed: 2026-12-24
+unit_id: secrets
+created_at: "2026-12-17T20:51:32+08:00"
+closed_at: "2026-12-24T17:42:07+08:00"
 generated: {by: claude-code, at: "2026-12-17T20:48:44+08:00"}
 ---
 

@@ -4,9 +4,9 @@ id: anfs-582d5
 title: "Keep in view: wsm moves a space on disk and tells others (Claude Code's per-folder state follows)"
 kind: idea
 state: draft
-unit: wsm-spaces
-alias: [chimney]
-created: 2026-12-22
+unit_id: wsm-spaces
+name: chimney
+created_at: "2026-12-22T03:50:44+08:00"
 generated: {by: claude-code, at: "2026-12-22T03:50:37+08:00"}
 ---
 

@@ -4,9 +4,9 @@ id: anfs-etut4
 title: "The skills CLI from Homebrew, called directly: no npx, no registry lookup per call"
 kind: task
 state: done
-unit: toolkit-api
-created: 2026-12-24
-closed: 2026-12-24
+unit_id: toolkit-api
+created_at: "2026-12-24T10:02:13+08:00"
+closed_at: "2026-12-24T10:02:15+08:00"
 generated: {by: claude-code, at: "2026-12-24T09:40:41+08:00"}
 ---
 

@@ -1,7 +1,7 @@
 ---
 type: review
 title: "The chorus document format: a review, and chorus format v2 (2026-12-15)"
-date: 2026-12-15
+created_at: "2026-12-15T18:34:53+08:00"
 ---
 
 # The chorus document format: a review, and chorus format v2 (2026-12-15)

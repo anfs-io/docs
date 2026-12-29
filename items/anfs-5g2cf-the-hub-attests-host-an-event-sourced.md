@@ -4,10 +4,10 @@ id: anfs-5g2cf
 title: "The hub attests host: an event sourced from a leaf's stream is that leaf's, whatever it says"
 kind: task
 state: draft
-unit: remote-agents
+unit_id: remote-agents
 tags: [fleet]
-alias: [teacher]
-created: 2026-12-24
+name: teacher
+created_at: "2026-12-24T01:29:31+08:00"
 generated: {by: claude-code, at: "2026-12-24T01:22:15+08:00"}
 ---
 

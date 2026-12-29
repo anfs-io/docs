@@ -4,10 +4,10 @@ id: anfs-y6hz
 title: "psm"
 kind: idea
 state: draft
-unit: harnesses
+unit_id: harnesses
 tags: [sources]
-alias: [dazzle]
-created: 2026-10-23
+name: dazzle
+created_at: "2026-10-23T14:00:00+08:00"
 ---
 
 # psm

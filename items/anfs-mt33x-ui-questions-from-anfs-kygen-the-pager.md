@@ -4,10 +4,10 @@ id: anfs-mt33x
 title: "UI questions from anfs-kygen: the pager, the header's counts, Commands' place, the old 'Activity'"
 kind: task
 state: draft
-unit: ui
+unit_id: ui
 needs: person
-alias: [moonlight]
-created: 2026-12-18
+name: moonlight
+created_at: "2026-12-18T16:43:41+08:00"
 generated: {by: claude-code, at: "2026-12-18T16:43:35+08:00"}
 ---
 

@@ -2,11 +2,11 @@
 type: release
 title: anfs 0.51.0
 description: 'anfs 0.51.0: 3 parts tagged v0.51.0; the gate passed, 4 blocking, 9 minor'
-date: "2026-12-23"
+created_at: "2026-12-23T23:28:31+08:00"
 generated:
   by: vrm
   at: "2026-12-23T23:28:31+08:00"
-items:
+item_ids:
   - anfs-0bw53
   - anfs-0hny
   - anfs-1whd

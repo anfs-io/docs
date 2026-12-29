@@ -5,8 +5,8 @@ title: "Periodic reports for the person: a schedule's time apart from its freque
 kind: idea
 state: draft
 tags: [deferred]
-alias: [glider]
-created: 2026-12-24
+name: glider
+created_at: "2026-12-24T16:17:40+08:00"
 generated: {by: claude-code, at: "2026-12-24T16:17:39+08:00"}
 ---
 

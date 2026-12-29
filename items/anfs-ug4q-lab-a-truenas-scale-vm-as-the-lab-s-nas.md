@@ -4,11 +4,11 @@ id: anfs-ug4q
 title: "Lab: a TrueNAS SCALE VM as the lab's NAS (shared storage for migration)"
 kind: plan
 state: ready
-unit: machine-images
+unit_id: machine-images
 priority: 1
-after: [anfs-whxu]
-alias: [hourglass]
-created: 2026-12-17
+after_ids: [anfs-whxu]
+name: hourglass
+created_at: "2026-12-17T19:38:17+08:00"
 generated: {by: claude-code, at: "2026-12-17T19:37:54+08:00"}
 ---
 

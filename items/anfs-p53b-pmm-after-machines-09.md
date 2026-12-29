@@ -4,9 +4,9 @@ id: anfs-p53b
 title: "pmm, after machines/09"
 kind: task
 state: draft
-unit: machines
-alias: [shovel]
-created: 2026-12-15
+unit_id: machines
+name: shovel
+created_at: "2026-12-15T19:32:15+08:00"
 ---
 
 # pmm, after machines/09

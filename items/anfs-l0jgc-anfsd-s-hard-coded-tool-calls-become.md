@@ -4,9 +4,9 @@ id: anfs-l0jgc
 title: "anfsd's hard-coded tool calls become declared callbacks: lander, sink, post-merge, webhook sources"
 kind: plan
 state: ready
-unit: agents
-alias: [ledger]
-created: 2026-12-24
+unit_id: agents
+name: ledger
+created_at: "2026-12-24T11:41:46+08:00"
 generated: {by: claude-code, at: "2026-12-24T11:41:46+08:00"}
 ---
 

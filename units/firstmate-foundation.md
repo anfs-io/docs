@@ -3,7 +3,6 @@ type: unit
 id: firstmate-foundation
 objective: "It works — `ppm install ai/firstmate` gives a working Firstmate-on-herdr on macOS and Debian, and `ppm remove` leaves `$HOME` clean"
 state: active
-v1_status: "complete"
 ---
 
 Packages [Firstmate](https://github.com/kunchenguid/firstmate) as the default ANFS orchestrator

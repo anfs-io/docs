@@ -1,7 +1,7 @@
 ---
 plan: cli/01-one-shape
 job: cli-shape
-date: 2026-10-19
+created_at: "2026-10-19T12:55:47-04:00"
 ---
 
 # Log — items/anfs-gizn-one-shape.md

@@ -4,9 +4,9 @@ id: anfs-2aubg
 title: "anfs event ls in Go: a million lines in seconds, and -f --once without reading the month first"
 kind: plan
 state: draft
-unit: agents
-alias: [heron]
-created: 2026-12-24
+unit_id: agents
+name: heron
+created_at: "2026-12-24T01:29:31+08:00"
 generated: {by: claude-code, at: "2026-12-24T01:22:15+08:00"}
 ---
 

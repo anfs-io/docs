@@ -4,9 +4,9 @@ id: anfs-72pd1
 title: "anfsd's and nats's state read around them: agm, wsm, anfs bug, anfs-bus, the ui, a hook"
 kind: plan
 state: draft
-unit: agents
-alias: [smokestack]
-created: 2026-12-24
+unit_id: agents
+name: smokestack
+created_at: "2026-12-24T05:14:33+08:00"
 generated: {by: claude-code, at: "2026-12-24T05:03:35+08:00"}
 ---
 

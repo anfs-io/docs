@@ -4,9 +4,9 @@ id: anfs-0l2b
 title: "anfs report's file backend writes an item (kind bug), not a BACKLOG.md entry"
 kind: idea
 state: done
-unit: report
-created: 2026-12-15
-closed: 2026-12-20
+unit_id: report
+created_at: "2026-12-15T19:37:20+08:00"
+closed_at: "2026-12-20T09:15:09+08:00"
 generated: {by: claude-code, at: "2026-12-15T19:36:48+08:00"}
 ---
 

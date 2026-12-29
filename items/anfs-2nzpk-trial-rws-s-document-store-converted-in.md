@@ -4,11 +4,11 @@ id: anfs-2nzpk
 title: "Trial: RWS's document store converted, in Backlog.md's app, then through anfs"
 kind: task
 state: dropped
-unit: dsm
-after: [anfs-tm7x2]
-alias: [kelp]
-created: 2026-12-28
-closed: 2026-12-28
+unit_id: dsm
+after_ids: [anfs-tm7x2]
+name: kelp
+created_at: "2026-12-28T11:25:58+08:00"
+closed_at: "2026-12-28T16:39:01+08:00"
 generated: {by: claude-code, at: "2026-12-28T11:25:50+08:00"}
 ---
 

@@ -5,8 +5,8 @@ title: "Commands scoped by directory: inside an organisation's folder, lists sho
 kind: idea
 state: draft
 tags: [christmas-2026]
-alias: [ridge]
-created: 2026-12-23
+name: ridge
+created_at: "2026-12-23T02:53:23+08:00"
 generated: {by: claude-code, at: "2026-12-23T02:53:23+08:00"}
 ---
 

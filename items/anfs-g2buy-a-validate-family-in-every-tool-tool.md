@@ -4,9 +4,9 @@ id: anfs-g2buy
 title: "A validate family in every tool: <tool> validate <kind>|config|installed, one row shape for all"
 kind: plan
 state: draft
-unit: toolkit-api
-alias: [parrot]
-created: 2026-12-24
+unit_id: toolkit-api
+name: parrot
+created_at: "2026-12-24T10:14:51+08:00"
 generated: {by: claude-code, at: "2026-12-24T10:14:24+08:00"}
 ---
 

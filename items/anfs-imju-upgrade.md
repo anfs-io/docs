@@ -4,11 +4,9 @@ id: anfs-imju
 title: "ppm upgrade"
 kind: plan
 state: done
-unit: ppm
-alias: [ppm/01]
-created: 2026-12-14
+unit_id: ppm
+created_at: "2026-12-14T12:52:19+08:00"
 objective: "ppm upgrade [pkg...] brings the software packages declared, and the packages themselves, up to date"
-v1_status: "verified"
 ---
 
 # 01 — ppm upgrade

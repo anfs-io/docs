@@ -6,8 +6,8 @@ kind: plan
 state: ready
 needs: person
 tags: [christmas-2026]
-alias: [nozzle]
-created: 2026-12-25
+name: nozzle
+created_at: "2026-12-25T20:07:03+08:00"
 generated: {by: claude-code, at: "2026-12-25T20:06:59+08:00"}
 ---
 

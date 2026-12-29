@@ -4,10 +4,10 @@ id: anfs-7dl17
 title: "The ui on anfs-model's records, not the SDK's raw results; path(record) made final on them"
 kind: task
 state: draft
-unit: ui
-after: [anfs-j46zc, anfs-ts6zw]
-alias: [cloud]
-created: 2026-12-28
+unit_id: ui
+after_ids: [anfs-j46zc, anfs-ts6zw]
+name: cloud
+created_at: "2026-12-28T19:14:23+08:00"
 generated: {by: claude-code, at: "2026-12-28T19:14:15+08:00"}
 ---
 

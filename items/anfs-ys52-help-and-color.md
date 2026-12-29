@@ -4,11 +4,9 @@ id: anfs-ys52
 title: "Help, colour and output"
 kind: plan
 state: done
-unit: cli
-alias: [cli/03]
-created: 2026-12-14
+unit_id: cli
+created_at: "2026-12-14T13:03:03+08:00"
 objective: "Every tool's help, output, lists, errors and colour follow 06's standard; ppm first, as the reference"
-v1_status: "done"
 ---
 
 # 03 — Help, colour and output

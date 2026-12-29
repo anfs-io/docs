@@ -1,7 +1,7 @@
 ---
 plan: agents/04-inbox (04a)
 job: agents-04a
-date: 2026-10-24
+created_at: "2026-10-24T11:29:00-04:00"
 ---
 
 # Log: agents/04a, the inbox and approvals (CLI and anfsd)

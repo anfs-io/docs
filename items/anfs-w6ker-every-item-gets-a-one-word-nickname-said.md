@@ -4,9 +4,9 @@ id: anfs-w6ker
 title: "Every item gets a one-word alias, said by voice and taken wherever an id is"
 kind: plan
 state: done
-alias: [cabbage]
-created: 2026-12-24
-closed: 2026-12-24
+name: cabbage
+created_at: "2026-12-24T17:49:03+08:00"
+closed_at: "2026-12-24T22:38:35+08:00"
 generated: {by: claude-code, at: "2026-12-24T17:49:03+08:00"}
 ---
 

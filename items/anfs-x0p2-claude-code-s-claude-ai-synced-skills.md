@@ -4,10 +4,10 @@ id: anfs-x0p2
 title: "Claude Code's claude.ai-synced skills land in the shared `~/.agents/skills`"
 kind: idea
 state: draft
-unit: harnesses
+unit_id: harnesses
 tags: [toolkit]
-alias: [tundra]
-created: 2026-12-14
+name: tundra
+created_at: "2026-12-14T14:00:00+08:00"
 ---
 
 # Claude Code's claude.ai-synced skills land in the shared `~/.agents/skills`

@@ -4,10 +4,10 @@ id: anfs-6o1zb
 title: "report.created carries its item, and a report filed in no space reaches the owning space"
 kind: task
 state: draft
-unit: report
-after: [anfs-k3ehi]
-alias: [shutter]
-created: 2026-12-24
+unit_id: report
+after_ids: [anfs-k3ehi]
+name: shutter
+created_at: "2026-12-24T02:38:11+08:00"
 generated: {by: claude-code, at: "2026-12-24T02:37:09+08:00"}
 ---
 

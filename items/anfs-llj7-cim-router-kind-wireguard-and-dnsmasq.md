@@ -4,11 +4,11 @@ id: anfs-llj7
 title: "cim router kind: WireGuard and dnsmasq inputs"
 kind: task
 state: dropped
-unit: deploy
-after: [anfs-ak26]
-alias: [puffer]
-created: 2026-12-17
-closed: 2026-12-29
+unit_id: deploy
+after_ids: [anfs-ak26]
+name: puffer
+created_at: "2026-12-17T20:45:23+08:00"
+closed_at: "2026-12-29T11:25:46+08:00"
 generated: {by: claude-code, at: "2026-12-17T20:45:21+08:00"}
 ---
 

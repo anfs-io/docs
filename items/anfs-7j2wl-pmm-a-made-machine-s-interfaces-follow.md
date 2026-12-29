@@ -4,8 +4,8 @@ id: anfs-7j2wl
 title: "pmm: a made machine's interfaces follow its networks: at up (added, removed, address moved)"
 kind: task
 state: done
-unit: machine-images
-created: 2026-12-17
+unit_id: machine-images
+created_at: "2026-12-17T23:58:29+08:00"
 generated: {by: claude-code, at: "2026-12-17T23:57:49+08:00"}
 ---
 

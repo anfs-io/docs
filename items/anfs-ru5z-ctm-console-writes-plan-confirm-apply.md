@@ -4,10 +4,10 @@ id: anfs-ru5z
 title: "ctm console writes: plan, confirm, apply, quota shown; two tenants and isolation drills"
 kind: plan
 state: ready
-unit: deploy
-after: [anfs-g0fl]
-alias: [hill]
-created: 2026-12-17
+unit_id: deploy
+after_ids: [anfs-g0fl]
+name: hill
+created_at: "2026-12-17T21:26:09+08:00"
 generated: {by: claude-code, at: "2026-12-17T21:26:07+08:00"}
 ---
 

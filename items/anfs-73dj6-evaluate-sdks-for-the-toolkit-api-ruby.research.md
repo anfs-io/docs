@@ -1,6 +1,6 @@
 ---
 type: research
-date: 2026-12-21
+created_at: "2026-12-21T09:41:16+08:00"
 description: "No off-the-shelf generator fits a JSON-lines API over a socket whose verbs packages declare: derive the schema from cli_cmd, publish it as OpenRPC, generate thin typed stubs with our own templates over a hand-written runtime per language"
 generated: {by: claude-code, at: "2026-12-21T09:39:16+08:00"}
 ---

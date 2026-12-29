@@ -4,12 +4,12 @@ id: anfs-ceeb
 title: "Owners on the tailnet and the bus: tags and NATS accounts per owner, a shared agents account"
 kind: plan
 state: draft
-unit: remote-agents
-after: [anfs-j9p7]
+unit_id: remote-agents
+after_ids: [anfs-j9p7]
 needs: person
 tags: [fleet]
-alias: [tango]
-created: 2026-12-16
+name: tango
+created_at: "2026-12-16T16:09:37+08:00"
 generated: {by: claude-code, at: "2026-12-16T16:09:37+08:00"}
 ---
 

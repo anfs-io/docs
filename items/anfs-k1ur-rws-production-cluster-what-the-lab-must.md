@@ -4,11 +4,11 @@ id: anfs-k1ur
 title: "RWS production cluster: what the lab must reach (spec, with the person)"
 kind: task
 state: dropped
-unit: machine-images
+unit_id: machine-images
 needs: person
-alias: [waffle]
-created: 2026-12-17
-closed: 2026-12-29
+name: waffle
+created_at: "2026-12-17T19:55:46+08:00"
+closed_at: "2026-12-29T10:04:01+08:00"
 generated: {by: claude-code, at: "2026-12-17T19:54:53+08:00"}
 ---
 

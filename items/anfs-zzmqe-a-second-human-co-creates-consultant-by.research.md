@@ -1,6 +1,6 @@
 ---
 type: research
-date: 2026-12-20
+created_at: "2026-12-20T07:58:50+08:00"
 description: "Today's bus, ui and space source each give a joining human the person's full reach, so this week's co-creator starts GitHub-only (consultant) and the bus and ui wait on owner accounts and ui auth."
 generated: {by: claude-code, at: "2026-12-20T07:57:02+08:00"}
 ---

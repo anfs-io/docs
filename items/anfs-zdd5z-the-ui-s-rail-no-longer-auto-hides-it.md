@@ -4,10 +4,10 @@ id: anfs-zdd5z
 title: "The ui's rail no longer auto-hides: it should show on hover and slide back"
 kind: bug
 state: done
-unit: ui
-alias: [beige]
-created: 2026-12-28
-closed: 2026-12-28
+unit_id: ui
+name: beige
+created_at: "2026-12-28T18:15:22+08:00"
+closed_at: "2026-12-28T18:42:05+08:00"
 generated: {by: claude-code, at: "2026-12-28T18:15:13+08:00"}
 ---
 

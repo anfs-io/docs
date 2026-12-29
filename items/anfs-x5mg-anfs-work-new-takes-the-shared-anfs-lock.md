@@ -4,9 +4,9 @@ id: anfs-x5mg
 title: "anfs work new takes the shared anfs_lock, not its own"
 kind: bug
 state: done
-unit: cli
-created: 2026-12-17
-closed: 2026-12-24
+unit_id: cli
+created_at: "2026-12-17T16:50:04+08:00"
+closed_at: "2026-12-24T17:56:03+08:00"
 generated: {by: claude-code, at: "2026-12-17T16:49:49+08:00"}
 ---
 

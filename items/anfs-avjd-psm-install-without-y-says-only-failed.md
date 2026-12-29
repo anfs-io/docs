@@ -4,9 +4,9 @@ id: anfs-avjd
 title: "psm install without -y says only failed when it cannot prompt (r-20261025-1)"
 kind: bug
 state: done
-unit: cli
-created: 2026-12-16
-closed: 2026-12-22
+unit_id: cli
+created_at: "2026-12-16T18:08:00+08:00"
+closed_at: "2026-12-22T06:00:28+08:00"
 generated: {by: claude-code, at: "2026-12-16T18:07:21+08:00"}
 ---
 

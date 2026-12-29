@@ -4,8 +4,8 @@ id: anfs-pl69r
 title: "ui: drop Commands, rail icons always shown, tooltips beside the icons"
 kind: task
 state: done
-unit: ui
-created: 2026-12-19
+unit_id: ui
+created_at: "2026-12-19T06:17:48+08:00"
 generated: {by: claude-code, at: "2026-12-19T06:17:41+08:00"}
 ---
 

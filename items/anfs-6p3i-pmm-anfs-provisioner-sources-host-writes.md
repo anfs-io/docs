@@ -4,9 +4,8 @@ id: anfs-6p3i
 title: "pmm anfs provisioner (sources: host) writes user.list as a file; a source's anfs layer shipping…"
 kind: bug
 state: done
-unit: machines
-report: r-20261215-2
-created: 2026-12-15
+unit_id: machines
+created_at: "2026-12-15T19:57:24+08:00"
 generated: {by: claude-code, at: "2026-12-15T19:56:44+08:00"}
 ---
 

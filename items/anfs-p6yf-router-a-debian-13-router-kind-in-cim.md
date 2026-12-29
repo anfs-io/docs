@@ -4,9 +4,9 @@ id: anfs-p6yf
 title: "Router: a Debian 13 router kind in cim instead of VyOS (alternatives evaluated)"
 kind: plan
 state: done
-unit: deploy
-created: 2026-12-17
-closed: 2026-12-24
+unit_id: deploy
+created_at: "2026-12-17T20:28:24+08:00"
+closed_at: "2026-12-24T17:42:30+08:00"
 generated: {by: claude-code, at: "2026-12-17T20:26:27+08:00"}
 ---
 

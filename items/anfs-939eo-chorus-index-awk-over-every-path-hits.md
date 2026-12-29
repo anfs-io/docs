@@ -4,9 +4,9 @@ id: anfs-939eo
 title: "dsm index: awk over every path hits ARG_MAX past ~8k files (links, tasks, needs lost)"
 kind: bug
 state: done
-unit: dsm
-created: 2026-12-19
-closed: 2026-12-24
+unit_id: dsm
+created_at: "2026-12-19T23:22:10+08:00"
+closed_at: "2026-12-24T17:57:25+08:00"
 generated: {by: claude-code, at: "2026-12-19T23:19:34+08:00"}
 ---
 

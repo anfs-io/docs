@@ -1,6 +1,6 @@
 ---
 type: findings
-date: 2026-12-24
+created_at: "2026-12-24T01:32:15+08:00"
 description: "Every path a kernel or extensions tool writes under home outside XDG, with its XDG place or the program it belongs to"
 generated: {by: claude-code, at: "2026-12-24T12:00:00+08:00"}
 ---

@@ -4,9 +4,9 @@ id: anfs-8o1zw
 title: "Push from the ui for a space's repositories: on the space page and the Repositories page"
 kind: plan
 state: done
-unit: ui
-created: 2026-12-19
-closed: 2026-12-19
+unit_id: ui
+created_at: "2026-12-19T21:08:26+08:00"
+closed_at: "2026-12-19T21:22:17+08:00"
 generated: {by: claude-code, at: "2026-12-19T21:08:24+08:00"}
 ---
 

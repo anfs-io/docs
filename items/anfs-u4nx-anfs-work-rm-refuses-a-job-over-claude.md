@@ -4,9 +4,9 @@ id: anfs-u4nx
 title: "anfs work rm refuses a job over Claude Code's empty .claude/.cc-writes"
 kind: bug
 state: done
-unit: dev-source
-created: 2026-12-16
-closed: 2026-12-16
+unit_id: dev-source
+created_at: "2026-12-16T08:18:28+08:00"
+closed_at: "2026-12-16T18:07:50+08:00"
 generated: {by: claude-code, at: "2026-12-16T08:18:28+08:00"}
 ---
 

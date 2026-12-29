@@ -4,9 +4,9 @@ id: anfs-krnm
 title: "Format 2 for a second project: what cnfs's feature lists need"
 kind: idea
 state: done
-unit: chorus
-created: 2026-12-16
-closed: 2026-12-16
+unit_id: chorus
+created_at: "2026-12-16T03:55:13+08:00"
+closed_at: "2026-12-16T06:29:22+08:00"
 generated: {by: claude-code, at: "2026-12-16T03:55:13+08:00"}
 ---
 

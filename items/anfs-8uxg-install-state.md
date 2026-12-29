@@ -4,11 +4,10 @@ id: anfs-8uxg
 title: "Install state: ppm's trackers, psm's record, and who asked"
 kind: plan
 state: ready
-unit: catalog
-alias: [slipper, resources/04]
-created: 2026-12-14
+unit_id: catalog
+name: slipper
+created_at: "2026-12-14T11:23:16+08:00"
 objective: "Decide whether psm should record what it installed the way ppm does, after judging whether ppm records it well"
-v1_status: "review"
 ---
 
 # 04 — Install state: ppm's trackers, psm's record, and who asked

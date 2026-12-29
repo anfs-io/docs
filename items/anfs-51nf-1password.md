@@ -4,10 +4,8 @@ id: anfs-51nf
 title: "the 1Password plugin, in stack/op"
 kind: plan
 state: done
-unit: vsm
-alias: [vsm/02]
-created: 2026-12-12
-v1_status: "built"
+unit_id: vsm
+created_at: "2026-12-12T16:34:25+08:00"
 ---
 
 # Plan 02: the 1Password plugin, in stack/op

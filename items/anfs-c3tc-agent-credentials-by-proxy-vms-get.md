@@ -4,12 +4,12 @@ id: anfs-c3tc
 title: "Agent credentials by proxy: VMs get placeholders, the host injects the real values"
 kind: plan
 state: draft
-unit: secrets
-created: 2026-12-16
+unit_id: secrets
+created_at: "2026-12-16T15:51:57+08:00"
 generated: {by: claude-code, at: "2026-12-16T15:51:56+08:00"}
-after: [anfs-i7wc]
+after_ids: [anfs-i7wc]
 tags: [fleet]
-alias: [crocus]
+name: crocus
 ---
 
 # Agent credentials by proxy: VMs get placeholders, the host injects the real values

@@ -4,9 +4,9 @@ id: anfs-ijkp
 title: "`ppm install stack/chorus` says \"manages no project\" when one is declared"
 kind: idea
 state: done
-unit: chorus
-created: 2026-12-11
-closed: 2026-12-20
+unit_id: chorus
+created_at: "2026-12-11T14:00:00+08:00"
+closed_at: "2026-12-20T07:59:42+08:00"
 ---
 
 # `ppm install stack/chorus` says "manages no project" when one is declared

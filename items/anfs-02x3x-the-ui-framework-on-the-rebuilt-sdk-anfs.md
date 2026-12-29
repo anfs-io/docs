@@ -4,11 +4,11 @@ id: anfs-02x3x
 title: "The ui framework on the rebuilt SDK: anfs-ui, the ui-kit and fleet-ui on its typed results"
 kind: task
 state: draft
-unit: ui
-created: 2026-12-24
+unit_id: ui
+created_at: "2026-12-24T12:27:30+08:00"
 generated: {by: claude-code, at: "2026-12-24T12:27:30+08:00"}
-after: [anfs-ts6zw]
-alias: [passage]
+after_ids: [anfs-ts6zw]
+name: passage
 ---
 
 # The ui framework on the rebuilt SDK: anfs-ui, the ui-kit and fleet-ui on its typed results

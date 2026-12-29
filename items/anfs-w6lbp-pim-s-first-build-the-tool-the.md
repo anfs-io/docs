@@ -4,9 +4,9 @@ id: anfs-w6lbp
 title: "pim's first build: the tool, the blueprints and targets kinds, dns-zone, dns-record, static-site"
 kind: plan
 state: ready
-unit: deploy
-alias: [judo]
-created: 2026-12-22
+unit_id: deploy
+name: judo
+created_at: "2026-12-22T16:45:13+08:00"
 generated: {by: claude-code, at: "2026-12-22T16:44:03+08:00"}
 ---
 

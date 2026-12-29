@@ -1,7 +1,7 @@
 ---
 plan: agents/05-spec (05a)
 job: agents-05a
-date: 2026-10-24
+created_at: "2026-10-24T03:55:47-04:00"
 ---
 
 # Log: agents/05a, the spec repo

@@ -4,10 +4,10 @@ id: anfs-f1fr3
 title: "pim: encrypted remote state, a key per organisation (before the first real saved plan)"
 kind: plan
 state: draft
-unit: deploy
-after: [anfs-w6lbp]
-alias: [sushi]
-created: 2026-12-22
+unit_id: deploy
+after_ids: [anfs-w6lbp]
+name: sushi
+created_at: "2026-12-22T17:15:20+08:00"
 generated: {by: claude-code, at: "2026-12-22T17:14:57+08:00"}
 ---
 

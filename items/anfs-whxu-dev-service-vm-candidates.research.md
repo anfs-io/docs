@@ -1,6 +1,6 @@
 ---
 type: research
-date: 2026-12-17
+created_at: "2026-12-17T11:21:07+08:00"
 ---
 
 # Dev-service VM images that don't containerize well: the research

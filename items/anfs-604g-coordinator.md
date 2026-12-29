@@ -4,10 +4,9 @@ id: anfs-604g
 title: "a coordinator per space: `wsm lease`, `wsm listen`, Claude hooks, notifications"
 kind: plan
 state: done
-unit: agents
-alias: [agents/06]
-created: 2026-10-24
-closed: 2026-12-24
+unit_id: agents
+created_at: "2026-10-24T11:01:12-04:00"
+closed_at: "2026-12-24T17:42:00+08:00"
 ---
 
 # Plan 06 — a coordinator per space: `wsm lease`, `wsm listen`, Claude hooks, notifications

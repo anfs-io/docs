@@ -4,10 +4,10 @@ id: anfs-amrf
 title: "Evaluate: a terminal on the host from the web UI"
 kind: plan
 state: draft
-unit: toolkit-api
+unit_id: toolkit-api
 needs: person
-alias: [giraffe]
-created: 2026-12-17
+name: giraffe
+created_at: "2026-12-17T15:05:30+08:00"
 generated: {by: claude-code, at: "2026-12-17T15:05:29+08:00"}
 ---
 

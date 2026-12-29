@@ -4,9 +4,9 @@ id: anfs-9zcl5
 title: "pcm-telemetry on a site host that is not the backplane: nothing installs pcm for its account"
 kind: task
 state: draft
-unit: deploy
-alias: [mirror]
-created: 2026-12-17
+unit_id: deploy
+name: mirror
+created_at: "2026-12-17T23:35:20+08:00"
 generated: {by: claude-code, at: "2026-12-17T23:26:48+08:00"}
 ---
 

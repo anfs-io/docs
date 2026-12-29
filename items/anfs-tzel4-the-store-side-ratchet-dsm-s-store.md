@@ -4,10 +4,10 @@ id: anfs-tzel4
 title: "The store-side ratchet: dsm's store engine naming another kind's field or place fails"
 kind: task
 state: ready
-unit: dsm
-after: [anfs-vpwr0]
-alias: [resin]
-created: 2026-12-28
+unit_id: dsm
+after_ids: [anfs-vpwr0]
+name: resin
+created_at: "2026-12-28T18:21:52+08:00"
 generated: {by: claude-code, at: "2026-12-28T18:21:44+08:00"}
 ---
 

@@ -4,10 +4,10 @@ id: anfs-xawn
 title: "cim: node names in the hosts layer (hostname, /etc/hosts, pvecm updatecerts) (G5)"
 kind: plan
 state: dropped
-unit: machine-images
-alias: [brook]
-created: 2026-12-17
-closed: 2026-12-29
+unit_id: machine-images
+name: brook
+created_at: "2026-12-17T21:42:00+08:00"
+closed_at: "2026-12-29T11:30:51+08:00"
 generated: {by: claude-code, at: "2026-12-17T21:41:45+08:00"}
 ---
 

@@ -4,10 +4,10 @@ id: anfs-6iad
 title: "Rename the `stack` source"
 kind: idea
 state: draft
-unit: stacks
+unit_id: stacks
 tags: [toolkit]
-alias: [birch]
-created: 2026-10-20
+name: birch
+created_at: "2026-10-20T14:00:00+08:00"
 ---
 
 # Rename the `stack` source

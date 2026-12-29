@@ -4,10 +4,10 @@ id: anfs-vlxf0
 title: "Evaluate: what anfs is before it is packaged: the product, machine management, and content"
 kind: idea
 state: draft
-unit: setup
+unit_id: setup
 needs: person
-alias: [locket]
-created: 2026-12-21
+name: locket
+created_at: "2026-12-21T11:44:48+08:00"
 generated: {by: claude-code, at: "2026-12-21T11:42:34+08:00"}
 ---
 

@@ -4,10 +4,10 @@ id: anfs-k61py
 title: "Three formulas: core (libraries, ppm, stm), anfs and fleet, each with an extensions repo"
 kind: plan
 state: draft
-unit: platform
+unit_id: platform
 tags: [fleet]
-alias: [horn]
-created: 2026-12-23
+name: horn
+created_at: "2026-12-23T11:08:20+08:00"
 generated: {by: claude-code, at: "2026-12-23T11:08:20+08:00"}
 ---
 

@@ -4,11 +4,11 @@ id: anfs-jw4h
 title: "Convert the two Raspberry Pis to YAML source lists, rws the one active user source"
 kind: task
 state: draft
-unit: config
-after: [anfs-3p0x, anfs-d7ro]
+unit_id: config
+after_ids: [anfs-3p0x, anfs-d7ro]
 tags: [fleet]
-alias: [dipper]
-created: 2026-12-16
+name: dipper
+created_at: "2026-12-16T16:50:23+08:00"
 generated: {by: claude-code, at: "2026-12-16T16:50:22+08:00"}
 ---
 

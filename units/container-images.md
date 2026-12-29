@@ -3,7 +3,6 @@ type: unit
 id: container-images
 objective: "pcm and pmm are one API to learn — the same commands for running things, and `pcm image` for container images as `pmm image` is for machine images"
 state: idea
-v1_status: "pending"
 ---
 
 Draft for discussion. The plans are written once the open questions below are settled.

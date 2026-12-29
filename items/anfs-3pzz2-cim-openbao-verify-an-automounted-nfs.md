@@ -4,9 +4,9 @@ id: anfs-3pzz2
 title: "cim openbao verify: an automounted NFS path reads as autofs (findmnt's first line)"
 kind: bug
 state: done
-unit: deploy
-created: 2026-12-19
-closed: 2026-12-24
+unit_id: deploy
+created_at: "2026-12-19T14:45:32+08:00"
+closed_at: "2026-12-24T18:02:27+08:00"
 generated: {by: claude-code, at: "2026-12-19T14:45:30+08:00"}
 ---
 

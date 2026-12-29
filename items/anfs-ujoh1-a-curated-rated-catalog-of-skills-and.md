@@ -4,9 +4,9 @@ id: anfs-ujoh1
 title: "A curated, rated catalog of skills (and other resources) for subscribers: which layer owns it"
 kind: idea
 state: draft
-unit: catalog
-alias: [snipe]
-created: 2026-12-21
+unit_id: catalog
+name: snipe
+created_at: "2026-12-21T08:28:14+08:00"
 generated: {by: claude-code, at: "2026-12-21T08:28:06+08:00"}
 ---
 # A curated, rated catalog of skills (and other resources) for subscribers: which layer owns it

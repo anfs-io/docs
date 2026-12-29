@@ -4,9 +4,9 @@ id: anfs-orvi2
 title: "glitchtip's INTERNAL_DSN host is its web container name (underscores)"
 kind: bug
 state: ready
-unit: pcm
-alias: [gravel]
-created: 2026-12-22
+unit_id: pcm
+name: gravel
+created_at: "2026-12-22T06:00:43+08:00"
 generated: {by: claude-code, at: "2026-12-22T06:00:08+08:00"}
 ---
 

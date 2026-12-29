@@ -4,10 +4,10 @@ id: anfs-ccw7p
 title: "Evaluate: security-audit skills for the policy branch (anfs-m1y4f), psm vs the web"
 kind: plan
 state: draft
-unit: agents
+unit_id: agents
 needs: person
-alias: [rivet]
-created: 2026-12-22
+name: rivet
+created_at: "2026-12-22T18:54:45+08:00"
 generated: {by: claude-code, at: "2026-12-22T18:53:01+08:00"}
 ---
 

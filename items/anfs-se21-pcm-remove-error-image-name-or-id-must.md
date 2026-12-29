@@ -4,10 +4,9 @@ id: anfs-se21
 title: "pcm remove: 'Error: image name or ID must be specified' for a definition with no built images"
 kind: bug
 state: done
-unit: report
-report: r-20261022-3
-created: 2026-10-23
-closed: 2026-10-22
+unit_id: report
+created_at: "2026-10-23T14:00:00+08:00"
+closed_at: "2026-10-22T14:00:00+08:00"
 ---
 
 Status: fixed in core b2656a8 (2026-10-22)

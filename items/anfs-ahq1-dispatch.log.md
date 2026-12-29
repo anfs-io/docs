@@ -1,7 +1,7 @@
 ---
 plan: agents/02b-dispatch
 job: agents-02b
-date: 2026-10-23
+created_at: "2026-10-23T15:05:37-04:00"
 ---
 
 # Log: agents/02b, dispatch, supervision, `access:`, and the report as a view

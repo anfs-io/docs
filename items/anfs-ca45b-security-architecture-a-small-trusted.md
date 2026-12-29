@@ -4,9 +4,9 @@ id: anfs-ca45b
 title: "Security architecture: a small trusted core (ring 0) and userland, enforced by process boundaries"
 kind: plan
 state: draft
-unit: design
-alias: [sand]
-created: 2026-12-22
+unit_id: design
+name: sand
+created_at: "2026-12-22T17:44:25+08:00"
 generated: {by: claude-code, at: "2026-12-22T17:44:16+08:00"}
 ---
 

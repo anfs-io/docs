@@ -4,10 +4,10 @@ id: anfs-7otf
 title: "`install.sh --sources DIR` links the sources it would clone from `DIR/<alias>`; a source whose…"
 kind: task
 state: done
-unit: setup
+unit_id: setup
 tags: [toolkit]
-created: 2026-12-15
-closed: 2026-12-15
+created_at: "2026-12-15T19:32:15+08:00"
+closed_at: "2026-12-15T19:32:15+08:00"
 ---
 
 # `install.sh --sources DIR` links the sources it would clone from `DIR/<alias>`; a source whose…

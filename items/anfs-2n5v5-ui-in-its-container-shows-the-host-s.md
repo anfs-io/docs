@@ -4,9 +4,9 @@ id: anfs-2n5v5
 title: "ui in its container shows the host's home as /Users/..., never ~ (Dir.home is the container's)"
 kind: bug
 state: draft
-unit: ui
-alias: [solstice]
-created: 2026-12-19
+unit_id: ui
+name: solstice
+created_at: "2026-12-19T09:21:48+08:00"
 generated: {by: claude-code, at: "2026-12-19T09:20:44+08:00"}
 ---
 

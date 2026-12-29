@@ -4,9 +4,9 @@ id: anfs-t8fn
 title: "The report's GitHub facts parse issues by the forms' headings, deduped by issue:"
 kind: idea
 state: draft
-unit: report
-alias: [lumber]
-created: 2026-12-15
+unit_id: report
+name: lumber
+created_at: "2026-12-15T19:37:20+08:00"
 generated: {by: claude-code, at: "2026-12-15T19:36:47+08:00"}
 ---
 

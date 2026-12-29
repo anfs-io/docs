@@ -5,8 +5,8 @@ title: "pcm on a Mac VM"
 kind: task
 state: done
 tags: [toolkit]
-created: 2026-12-13
-closed: 2026-12-13
+created_at: "2026-12-13T14:00:00+08:00"
+closed_at: "2026-12-13T14:00:00+08:00"
 ---
 
 # pcm on a Mac VM

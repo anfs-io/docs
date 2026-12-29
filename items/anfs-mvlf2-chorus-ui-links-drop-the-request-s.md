@@ -4,9 +4,9 @@ id: anfs-mvlf2
 title: "chorus ui: links drop the request's project (?repo=), so another project's unit opens the default's"
 kind: bug
 state: done
-unit: ui
-created: 2026-12-18
-closed: 2026-12-18
+unit_id: ui
+created_at: "2026-12-18T14:56:22+08:00"
+closed_at: "2026-12-18T15:02:29+08:00"
 generated: {by: claude-code, at: "2026-12-18T14:56:10+08:00"}
 ---
 

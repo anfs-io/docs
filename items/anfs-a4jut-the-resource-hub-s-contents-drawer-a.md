@@ -4,9 +4,9 @@ id: anfs-a4jut
 title: "The resource hub in the rail: its README sections as its child entries, like Items has"
 kind: plan
 state: done
-unit: ui
-created: 2026-12-19
-closed: 2026-12-19
+unit_id: ui
+created_at: "2026-12-19T13:23:20+08:00"
+closed_at: "2026-12-19T20:28:08+08:00"
 generated: {by: claude-code, at: "2026-12-19T13:23:19+08:00"}
 ---
 

@@ -4,9 +4,9 @@ id: anfs-8ypbp
 title: "Units and env -i tests run with no locale: bash 5.3 segfaults unwinding local LC_ALL=C"
 kind: bug
 state: draft
-unit: cli
-alias: [custard]
-created: 2026-12-29
+unit_id: cli
+name: custard
+created_at: "2026-12-29T11:49:48+08:00"
 generated: {by: claude, at: "2026-12-29T11:49:39+08:00"}
 ---
 

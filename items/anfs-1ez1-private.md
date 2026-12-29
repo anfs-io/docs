@@ -4,10 +4,10 @@ id: anfs-1ez1
 title: "`anfs-admin` (`anfs-io/admin-anfs`, private)"
 kind: idea
 state: draft
-unit: foundation
+unit_id: foundation
 tags: [sources]
-alias: [candle]
-created: 2026-10-13
+name: candle
+created_at: "2026-10-13T14:00:00+08:00"
 ---
 
 # `anfs-admin` (`anfs-io/admin-anfs`, private)

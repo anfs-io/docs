@@ -4,11 +4,11 @@ id: anfs-l9vlw
 title: "anfsd validate checks the severity extension (event spec 1.4.0); anfsd's emitters set it"
 kind: task
 state: draft
-unit: agents
-created: 2026-12-18
-repos: [runtime, core]
-alias: [brownie]
-after: [anfs-krb5q]
+unit_id: agents
+created_at: "2026-12-18T14:44:56+08:00"
+repo_names: [runtime, kernel]
+name: brownie
+after_ids: [anfs-krb5q]
 generated: {by: claude-code, at: "2026-12-18T14:44:09+08:00"}
 ---
 

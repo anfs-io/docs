@@ -1,7 +1,7 @@
 ---
 plan: linker/02-links-and-files
 job: linker-02
-date: 2026-10-22
+created_at: "2026-10-22T00:32:17-04:00"
 ---
 
 # Log: items/anfs-iy80-links-and-files.md

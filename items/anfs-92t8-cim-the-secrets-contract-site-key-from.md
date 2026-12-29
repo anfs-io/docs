@@ -4,10 +4,10 @@ id: anfs-92t8
 title: "cim: the secrets contract (site key from the vault, created credentials recreated and stored) (G7)"
 kind: plan
 state: dropped
-unit: secrets
-alias: [bronze]
-created: 2026-12-17
-closed: 2026-12-29
+unit_id: secrets
+name: bronze
+created_at: "2026-12-17T21:42:00+08:00"
+closed_at: "2026-12-29T11:20:32+08:00"
 generated: {by: claude-code, at: "2026-12-17T21:41:45+08:00"}
 ---
 

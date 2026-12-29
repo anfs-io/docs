@@ -4,10 +4,10 @@ id: anfs-nnl3u
 title: "cim cluster verify fails on one past replication failure, not only a current one"
 kind: bug
 state: dropped
-unit: deploy
-alias: [office]
-created: 2026-12-18
-closed: 2026-12-29
+unit_id: deploy
+name: office
+created_at: "2026-12-18T08:26:57+08:00"
+closed_at: "2026-12-29T11:26:14+08:00"
 generated: {by: claude-code, at: "2026-12-18T08:26:41+08:00"}
 ---
 

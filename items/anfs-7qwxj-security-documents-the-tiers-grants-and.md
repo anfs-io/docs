@@ -4,9 +4,9 @@ id: anfs-7qwxj
 title: "Security documents: the tiers, grants and trust, a consumers' page and a developers' standard"
 kind: plan
 state: draft
-unit: agents
-alias: [eclipse]
-created: 2026-12-27
+unit_id: agents
+name: eclipse
+created_at: "2026-12-27T12:08:05+08:00"
 generated: {by: claude-code, at: "2026-12-27T12:07:57+08:00"}
 ---
 

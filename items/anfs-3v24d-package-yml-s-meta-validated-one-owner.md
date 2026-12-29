@@ -4,9 +4,9 @@ id: anfs-3v24d
 title: "package.yml's meta validated: one owner and schema per key, a package's own data in meta.package"
 kind: plan
 state: ready
-unit: ppm
-alias: [heather]
-created: 2026-12-24
+unit_id: ppm
+name: heather
+created_at: "2026-12-24T15:07:07+08:00"
 generated: {by: claude-code, at: "2026-12-24T15:07:06+08:00"}
 ---
 

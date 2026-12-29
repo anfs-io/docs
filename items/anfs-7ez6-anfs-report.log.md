@@ -1,7 +1,7 @@
 ---
 plan: report/01-anfs-report
 job: anfs-report
-date: 2026-10-22
+created_at: "2026-10-22T12:18:19-04:00"
 ---
 
 # Log: items/anfs-7ez6-anfs-report.md

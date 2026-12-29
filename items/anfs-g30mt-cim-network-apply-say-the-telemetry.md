@@ -4,9 +4,9 @@ id: anfs-g30mt
 title: "cim network apply: say the telemetry needs re-applying when the LAN's node_exporter agents change"
 kind: task
 state: done
-unit: deploy
-created: 2026-12-18
-closed: 2026-12-24
+unit_id: deploy
+created_at: "2026-12-18T02:35:55+08:00"
+closed_at: "2026-12-24T17:42:15+08:00"
 generated: {by: claude-code, at: "2026-12-18T02:09:53+08:00"}
 ---
 

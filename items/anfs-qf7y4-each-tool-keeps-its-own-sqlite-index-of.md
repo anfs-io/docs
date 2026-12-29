@@ -4,9 +4,9 @@ id: anfs-qf7y4
 title: "Each tool keeps its own SQLite index of its records, as dsm does, if a command gets slow"
 kind: idea
 state: draft
-unit: toolkit-api
-alias: [weaver]
-created: 2026-12-24
+unit_id: toolkit-api
+name: weaver
+created_at: "2026-12-24T08:17:21+08:00"
 generated: {by: claude-code, at: "2026-12-24T08:17:21+08:00"}
 ---
 

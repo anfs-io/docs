@@ -1,7 +1,7 @@
 ---
 plan: agents/03-ui (help)
 job: ui-help
-date: 2026-10-25
+created_at: "2026-10-25T14:00:00+08:00"
 ---
 
 # Log: ui-help (status help, package descriptions, packages by source)

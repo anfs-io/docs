@@ -4,11 +4,11 @@ id: anfs-unabz
 title: "A lock of what a machine resolved: each source's commit, to reproduce or roll back a machine"
 kind: plan
 state: ready
-unit: config
-after: [anfs-25m4x]
+unit_id: config
+after_ids: [anfs-25m4x]
 tags: [fleet]
-alias: [meatball]
-created: 2026-12-22
+name: meatball
+created_at: "2026-12-22T12:00:45+08:00"
 generated: {by: claude-code, at: "2026-12-22T12:00:20+08:00"}
 ---
 

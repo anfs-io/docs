@@ -1,6 +1,6 @@
 ---
 type: research
-date: 2026-12-19
+created_at: "2026-12-19T23:22:10+08:00"
 description: "FTS5 stays: the query is 10-30 ms where rg is 20 ms on the real store and 1 s at 100x; chorus's own overhead (startup, freshness, a quadratic hint, a fork per row) is what is slow; rg is worth adding only as a --grep mode for regex and substrings"
 generated: {by: claude-code, at: "2026-12-19T23:19:39+08:00"}
 ---

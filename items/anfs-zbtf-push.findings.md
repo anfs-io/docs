@@ -1,6 +1,6 @@
 ---
 type: findings
-date: 2026-12-14
+created_at: "2026-12-14T13:12:32+08:00"
 description: Where pushing images lives and which repositories it reaches, from the facts (researched 2026-12-14)
 ---
 

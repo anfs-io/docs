@@ -4,10 +4,10 @@ id: anfs-g0fl
 title: "Identity provider evaluation and the console's auth (OIDC login, sessions, tenants, audit)"
 kind: plan
 state: ready
-unit: deploy
-after: [anfs-hky9]
-alias: [rumba]
-created: 2026-12-17
+unit_id: deploy
+after_ids: [anfs-hky9]
+name: rumba
+created_at: "2026-12-17T21:26:09+08:00"
 generated: {by: claude-code, at: "2026-12-17T21:26:07+08:00"}
 ---
 

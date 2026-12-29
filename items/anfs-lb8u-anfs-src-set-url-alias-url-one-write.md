@@ -4,9 +4,9 @@ id: anfs-lb8u
 title: "anfs src set-url <alias> <url>: one write through sources.sh; stack/git onboard publish uses it"
 kind: task
 state: done
-unit: config
-created: 2026-12-16
-closed: 2026-12-16
+unit_id: config
+created_at: "2026-12-16T18:03:39+08:00"
+closed_at: "2026-12-16T18:03:39+08:00"
 generated: {by: claude-code, at: "2026-12-16T17:57:59+08:00"}
 ---
 

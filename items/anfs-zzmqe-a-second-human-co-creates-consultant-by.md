@@ -4,10 +4,10 @@ id: anfs-zzmqe
 title: "A second human co-creates: consultant by default, employee and trusted as presets"
 kind: plan
 state: draft
-unit: agents
+unit_id: agents
 needs: person
-alias: [hinge]
-created: 2026-12-20
+name: hinge
+created_at: "2026-12-20T07:58:50+08:00"
 generated: {by: claude-code, at: "2026-12-20T07:56:59+08:00"}
 ---
 

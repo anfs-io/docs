@@ -4,11 +4,11 @@ id: anfs-vrahl
 title: "kinds: a failed build wrote a register of #watch lines only"
 kind: bug
 state: done
-unit: config
-repos: [kernel]
-alias: [hawthorn]
-created: 2026-12-27
-closed: 2026-12-27
+unit_id: config
+repo_names: [kernel]
+name: hawthorn
+created_at: "2026-12-27T05:10:38+08:00"
+closed_at: "2026-12-27T05:26:30+08:00"
 generated: {by: claude-code, at: "2026-12-27T05:10:30+08:00"}
 ---
 

@@ -4,9 +4,9 @@ id: anfs-g61vs
 title: "Partitia's engine on anfs: cnfs uses anfs's tools through one contract, so a business runs on them"
 kind: idea
 state: draft
-unit: toolkit-api
-alias: [flute]
-created: 2026-12-21
+unit_id: toolkit-api
+name: flute
+created_at: "2026-12-21T08:40:42+08:00"
 generated: {by: claude-code, at: "2026-12-21T08:40:34+08:00"}
 ---
 # Partitia's engine on anfs: cnfs uses anfs's tools through one contract, so a business runs on them

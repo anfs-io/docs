@@ -4,9 +4,9 @@ id: anfs-1kqgu
 title: "core ui's kinds' row actions to the Roda conventions: the verb on the resource, the CSRF token"
 kind: task
 state: done
-unit: ui
-created: 2026-12-18
-repos: [core]
+unit_id: ui
+created_at: "2026-12-18T14:19:30+08:00"
+repo_names: [kernel]
 generated: {by: claude-code, at: "2026-12-18T14:18:45+08:00"}
 ---
 

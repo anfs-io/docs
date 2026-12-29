@@ -4,9 +4,8 @@ id: anfs-y5tw
 title: "psm install without -y says only 'failed' when it cannot prompt"
 kind: bug
 state: dropped
-report: r-20261025-1
-created: 2026-10-25
-closed: 2026-12-16
+created_at: "2026-10-25T14:00:00+08:00"
+closed_at: "2026-12-16T16:14:49+08:00"
 generated: {by: claude-code, at: "2026-12-15T19:56:43+08:00"}
 ---
 

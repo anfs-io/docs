@@ -4,11 +4,11 @@ id: anfs-qddyy
 title: "Run profiles: a space declares what a run may use; a run starts with one, picked never invented"
 kind: plan
 state: draft
-unit: agents
-after: [anfs-t1eky]
-alias: [monkey]
+unit_id: agents
+after_ids: [anfs-t1eky]
+name: monkey
 refs: [anfs-wro23, anfs-5biq8]
-created: 2026-12-24
+created_at: "2026-12-24T15:09:35+08:00"
 generated: {by: claude-code, at: "2026-12-24T15:09:06+08:00"}
 ---
 

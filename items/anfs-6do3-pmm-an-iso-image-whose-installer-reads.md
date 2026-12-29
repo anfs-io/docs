@@ -4,9 +4,9 @@ id: anfs-6do3
 title: "pmm: an ISO image whose installer reads an answer file (Proxmox's auto-install)"
 kind: task
 state: done
-closed: 2026-12-17
-unit: machines
-created: 2026-12-17
+closed_at: "2026-12-17T19:32:59+08:00"
+unit_id: machines
+created_at: "2026-12-17T14:05:30+08:00"
 generated: {by: claude-code, at: "2026-12-17T14:05:18+08:00"}
 ---
 

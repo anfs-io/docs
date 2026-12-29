@@ -4,9 +4,9 @@ id: anfs-cs1r
 title: "pcm: an allowed mount a dependency makes fails validate before the dependency is installed"
 kind: bug
 state: done
-closed: 2026-12-16
-unit: pcm
-created: 2026-12-16
+closed_at: "2026-12-16T22:13:33+08:00"
+unit_id: pcm
+created_at: "2026-12-16T22:13:33+08:00"
 generated: {by: claude-code, at: "2026-12-16T22:10:54+08:00"}
 ---
 

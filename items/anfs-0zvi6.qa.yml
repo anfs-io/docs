@@ -1,38 +1,37 @@
 # The questions of anfs-0zvi6 and their answers (FORMAT.md 2.10). Written by dsm ask and
 # dsm answer (the ui's answer panel is dsm answer): not by hand.
 type: qa
-item: anfs-0zvi6
+record_id: anfs-0zvi6
 rounds:
   - round: 1
-    asked_by:
-      harness: claude-code
-      session: bb8e0cfc-1831-4b46-bed3-4b5fc5cabbe4
+    asked_by: claude-code
+    session_id: bb8e0cfc-1831-4b46-bed3-4b5fc5cabbe4
     asked_at: "2026-12-28T10:22:36+08:00"
     questions:
       - id: Q1
         prompt: 'Q1. One resolver in core (scope.sh''s, grown) gives the active space to every tool that acts on a space; the twelve copies in tools go, and dsm keeps only its mapping of a space or a governed repository to its store. Rec: yes.'
-        type: bool
+        kind: bool
         state: answered
         answered_by: human:robertroach
         answered_at: "2026-12-28T11:44:26+08:00"
         value: true
       - id: Q2
         prompt: 'Q2. The order: the command line (--space, or the command''s SPACE argument), then ANFS_SPACE, then the directory, then none; no configured default (a person who wants one exports ANFS_SPACE in their shell profile). With none, the command says what it needs. Rec: yes.'
-        type: bool
+        kind: bool
         state: answered
         answered_by: human:robertroach
         answered_at: "2026-12-28T11:48:38+08:00"
         value: true
       - id: Q3
         prompt: 'Q3. The environment wins over the directory (an agent pinned to its space stays there whatever directory it reads), and when the two differ the command says so in one stderr line. No: the directory wins, the environment applies only outside every space. Rec: yes.'
-        type: bool
+        kind: bool
         state: answered
         answered_by: human:robertroach
         answered_at: "2026-12-28T11:48:39+08:00"
         value: true
       - id: Q4
         prompt: 'Q4. The variables: (a) one, ANFS_SPACE, a space path (anfs or anfs/technical), the organisation its first segment, so ANFS_SPACE=anfs sets the organisation alone; (b) three: ANFS_ORGANIZATION, ANFS_SPACE within it (technical), and the full path derived; (c) two: ANFS_ORGANIZATION and ANFS_SPACE (the full path), a mismatch refused. Rec: a (one value cannot disagree with itself; the variable wsm exec and the event log already use).'
-        type: select
+        kind: select
         options:
           - a
           - b
@@ -44,7 +43,7 @@ rounds:
         value: a
       - id: Q5
         prompt: 'Q5. ANFS_SPACE holds a space path, never a bare name (a bare name is the flag''s, resolved from the directory once); a space id (the ten characters) is accepted and resolved to its path. Rec: yes.'
-        type: bool
+        kind: bool
         state: answered
         answered_by: human:robertroach
         answered_at: "2026-12-28T16:32:25+08:00"
@@ -52,7 +51,7 @@ rounds:
         value: true
       - id: Q6
         prompt: 'Q6. wsm space use <space> sets ANFS_SPACE in the shell (a shell function, as wsm cd; use is core''s verb already); wsm space use alone prints the active space and where it came from; wsm space use - clears it. Rec: yes.'
-        type: bool
+        kind: bool
         state: answered
         answered_by: human:robertroach
         answered_at: "2026-12-28T16:34:06+08:00"
@@ -60,49 +59,49 @@ rounds:
         value: true
       - id: Q7
         prompt: 'Q7. Lists: a space named (flag or ANFS_SPACE) narrows the typed command''s lists whatever ANFS_SCOPE says; ANFS_SCOPE keeps governing the directory alone; a tool another tool runs is never narrowed by the environment, while a command acting on one space follows it in any process (as an event does today). Rec: yes.'
-        type: bool
+        kind: bool
         state: answered
         answered_by: human:robertroach
         answered_at: "2026-12-28T11:48:40+08:00"
         value: true
       - id: Q8
         prompt: 'Q8. The directory is one walk in every tool: the logical path first (a source link inside a space is in that space), then the canonical; dsm''s repository lookup stays as the store step. Today wsm path, wsm exec, agm''s hooks and cxm fail in technical/kernel. Rec: yes.'
-        type: bool
+        kind: bool
         state: answered
         answered_by: human:robertroach
         answered_at: "2026-12-28T11:48:40+08:00"
         value: true
       - id: Q9
         prompt: 'Q9. A record id with a store''s prefix is read from that store from anywhere (dsm show anfs-pdmzq, wim show, agm job create --item from ~), before an active space is needed; an alias still needs one. Rec: yes.'
-        type: bool
+        kind: bool
         state: answered
         answered_by: human:robertroach
         answered_at: "2026-12-28T11:48:41+08:00"
         value: true
       - id: Q10
         prompt: 'Q10. Organisation-level commands (jobs, machines, containers, ppm''s, psm''s and pcm''s lists, fleet''s nodes) take the active space''s organisation by the same resolver, and --organization ORG where one must be named; pmm''s PMM_ORG goes. Rec: yes.'
-        type: bool
+        kind: bool
         state: answered
         answered_by: human:robertroach
         answered_at: "2026-12-28T11:48:42+08:00"
         value: true
       - id: Q11
         prompt: 'Q11. A job pins its space: agm job create writes space: in .job.yml (the active space, or with --item the item''s store''s space), and agm job env, agm job run, the sandbox and a headless session export ANFS_SPACE. Rec: yes.'
-        type: bool
+        kind: bool
         state: answered
         answered_by: human:robertroach
         answered_at: "2026-12-28T11:48:43+08:00"
         value: true
       - id: Q12
         prompt: 'Q12. RPC: the runner clears ANFS_SPACE and no method resolves from anfsd''s directory; every method acting on one space takes space as a param, and those lacking it gain it (agm coordinator claim|release, agm session create). Rec: yes.'
-        type: bool
+        kind: bool
         state: answered
         answered_by: human:robertroach
         answered_at: "2026-12-28T11:48:44+08:00"
         value: true
       - id: Q13
         prompt: 'Q13. Each package declares its scope in package.yml (space, organisation or machine, with a why for machine), every space-scoped command takes --space through one cli.sh option, and anfs tool validate gains a row for it. Rec: yes.'
-        type: bool
+        kind: bool
         state: answered
         answered_by: human:robertroach
         answered_at: "2026-12-28T16:32:25+08:00"
@@ -110,7 +109,7 @@ rounds:
         note: 'reviewed again (2026-12-28): b, a command''s scope is declared on the command, by the shared --space or --organization option it declares; nothing in package.yml; anfs tool validate checks that a command resolving a space declares it. package.yml is for the package''s operations and configuration (what it is, needs, installs and provides, its settings'' defaults), never runtime behaviour such as a command''s scope'
       - id: Q14
         prompt: 'Q14. A domain-modeling session with the person on the words: space-aware (a tool or command taking the active space by this rule) and the word for one rightly not; and the word for anfs/technical, which the code calls a space path, dsm''s and wim''s help an id, while the glossary''s space id is the ten-character one. Rec: yes.'
-        type: bool
+        kind: bool
         state: answered
         answered_by: human:robertroach
         answered_at: "2026-12-28T16:34:07+08:00"

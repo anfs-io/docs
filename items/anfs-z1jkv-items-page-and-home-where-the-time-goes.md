@@ -4,9 +4,9 @@ id: anfs-z1jkv
 title: "Items page and Home: where the time goes (RPC spawns, uncached wsm show, not facet counts)"
 kind: task
 state: draft
-unit: ui
-alias: [felt]
-created: 2026-12-23
+unit_id: ui
+name: felt
+created_at: "2026-12-23T06:53:06+08:00"
 generated: {by: claude-code, at: "2026-12-23T06:51:34+08:00"}
 ---
 

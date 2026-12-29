@@ -4,9 +4,9 @@ id: anfs-9rxb
 title: "Telemetry for an RWS site: Proxmox, TrueNAS, router into pcm's telemetry (metrics, logs, alerts)"
 kind: plan
 state: done
-unit: operations
-created: 2026-12-17
-closed: 2026-12-24
+unit_id: operations
+created_at: "2026-12-17T21:55:35+08:00"
+closed_at: "2026-12-24T17:42:05+08:00"
 generated: {by: claude-code, at: "2026-12-17T21:52:23+08:00"}
 ---
 

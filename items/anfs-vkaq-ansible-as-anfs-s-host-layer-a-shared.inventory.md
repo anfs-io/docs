@@ -1,6 +1,6 @@
 ---
 type: findings
-date: 2026-12-17
+created_at: "2026-12-17T17:44:42+08:00"
 ---
 
 # anfs-vkaq: inventory of the vocabulary (2026-12-17)

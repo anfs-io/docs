@@ -4,9 +4,9 @@ id: anfs-2ois
 title: "Re-run ponytail-audit package by package: core, then stack"
 kind: task
 state: ready
-unit: audit
-alias: [upland]
-created: 2026-12-17
+unit_id: audit
+name: upland
+created_at: "2026-12-17T16:50:04+08:00"
 generated: {by: claude-code, at: "2026-12-17T16:49:52+08:00"}
 ---
 

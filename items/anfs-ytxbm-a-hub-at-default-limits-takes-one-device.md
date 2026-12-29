@@ -4,10 +4,10 @@ id: anfs-ytxbm
 title: "A hub at default limits takes one device: each staging stream reserves 1 GiB of JetStream's 2 GiB"
 kind: bug
 state: draft
-unit: remote-agents
+unit_id: remote-agents
 tags: [fleet]
-alias: [pizza]
-created: 2026-12-24
+name: pizza
+created_at: "2026-12-24T01:29:31+08:00"
 generated: {by: claude-code, at: "2026-12-24T01:22:14+08:00"}
 ---
 

@@ -1,6 +1,6 @@
 ---
 type: research
-date: 2026-12-28
+created_at: "2026-12-28T12:02:25+08:00"
 description: "Every environment variable anfs reads or sets, by class, and one naming rule: ANFS_ for what is set from outside, _HOME only for the paths register"
 generated: {by: claude-code, at: "2026-12-28T11:57:45+08:00"}
 ---

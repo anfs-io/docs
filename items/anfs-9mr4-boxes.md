@@ -4,9 +4,9 @@ id: anfs-9mr4
 title: "Boxes: a stack applied to a container or a VM"
 kind: plan
 state: ready
-unit: stacks
-alias: [barrel, stacks/04]
-created: 2026-10-19
+unit_id: stacks
+name: barrel
+created_at: "2026-10-19T13:33:27-04:00"
 ---
 
 # Plan 04 — Boxes: a stack applied to a container or a VM

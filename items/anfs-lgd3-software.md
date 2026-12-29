@@ -4,11 +4,9 @@ id: anfs-lgd3
 title: "ppm software list; ppm upgrade -n as lists"
 kind: plan
 state: done
-unit: ppm
-alias: [ppm/02]
-created: 2026-12-14
+unit_id: ppm
+created_at: "2026-12-14T18:58:48+08:00"
 objective: "The software packages bring in is a first-class list (ppm software list), and ppm upgrade -n is that list and ppm list, as tables"
-v1_status: "built"
 ---
 
 # 02 — ppm software list; ppm upgrade -n as lists

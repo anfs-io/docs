@@ -4,9 +4,9 @@ id: anfs-v19zc
 title: "Chorus documents: one typed class beside work (ADRs, standards, reviews, research), a format 2.1"
 kind: plan
 state: done
-unit: chorus
-created: 2026-12-18
-closed: 2026-12-18
+unit_id: chorus
+created_at: "2026-12-18T12:23:12+08:00"
+closed_at: "2026-12-18T14:01:17+08:00"
 generated: {by: claude-code, at: "2026-12-18T12:20:04+08:00"}
 ---
 

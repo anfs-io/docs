@@ -4,10 +4,10 @@ id: anfs-7gf9c
 title: "cim and ctm as anfs UI plugins: the single operator's console (infrastructure, one tenant)"
 kind: plan
 state: dropped
-unit: ui
-alias: [eagle]
-created: 2026-12-18
-closed: 2026-12-29
+unit_id: ui
+name: eagle
+created_at: "2026-12-18T12:07:16+08:00"
+closed_at: "2026-12-29T11:20:01+08:00"
 generated: {by: claude-code, at: "2026-12-18T12:07:11+08:00"}
 ---
 

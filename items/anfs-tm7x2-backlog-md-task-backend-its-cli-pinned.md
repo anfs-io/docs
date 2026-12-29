@@ -4,11 +4,11 @@ id: anfs-tm7x2
 title: "Backlog.md task backend (its CLI pinned to 2.1.x) and wim export|import"
 kind: plan
 state: dropped
-unit: dsm
-after: [anfs-akuyt, anfs-3bcqh]
-alias: [spectrum]
-created: 2026-12-28
-closed: 2026-12-28
+unit_id: dsm
+after_ids: [anfs-akuyt, anfs-3bcqh]
+name: spectrum
+created_at: "2026-12-28T11:25:43+08:00"
+closed_at: "2026-12-28T16:38:45+08:00"
 generated: {by: claude-code, at: "2026-12-28T11:25:35+08:00"}
 ---
 

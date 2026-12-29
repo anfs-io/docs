@@ -4,9 +4,9 @@ id: anfs-jba9g
 title: "Guided user onboarding: a first conversation that sets up a non-technical user's work"
 kind: idea
 state: draft
-unit: setup
-alias: [narwhal]
-created: 2026-12-27
+unit_id: setup
+name: narwhal
+created_at: "2026-12-27T11:40:05+08:00"
 generated: {by: claude-code, at: "2026-12-27T11:39:56+08:00"}
 ---
 

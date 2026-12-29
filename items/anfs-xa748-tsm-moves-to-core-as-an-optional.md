@@ -4,11 +4,11 @@ id: anfs-xa748
 title: "tsm moves to core as an optional extension, with Headscale as a second control server"
 kind: plan
 state: draft
-unit: tsm
+unit_id: tsm
 needs: person
 tags: [fleet]
-alias: [sprinkle]
-created: 2026-12-21
+name: sprinkle
+created_at: "2026-12-21T21:42:50+08:00"
 generated: {by: claude-code, at: "2026-12-21T21:42:43+08:00"}
 ---
 

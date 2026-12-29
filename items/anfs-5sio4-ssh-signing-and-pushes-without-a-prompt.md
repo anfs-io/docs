@@ -4,11 +4,11 @@ id: anfs-5sio4
 title: "SSH signing and pushes without a prompt every few minutes, for the Mac and the dev VM"
 kind: idea
 state: draft
-unit: setup
+unit_id: setup
 needs: person
 tags: [fleet]
-alias: [thunder]
-created: 2026-12-21
+name: thunder
+created_at: "2026-12-21T13:57:47+08:00"
 generated: {by: claude-code, at: "2026-12-21T13:57:39+08:00"}
 ---
 # SSH signing and pushes without a prompt every few minutes, for the Mac and the dev VM

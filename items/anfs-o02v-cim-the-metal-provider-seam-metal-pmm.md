@@ -4,10 +4,10 @@ id: anfs-o02v
 title: "cim: the metal provider seam, metal/pmm its first provider (G2)"
 kind: plan
 state: dropped
-unit: machine-images
-alias: [mansion]
-created: 2026-12-17
-closed: 2026-12-29
+unit_id: machine-images
+name: mansion
+created_at: "2026-12-17T21:42:00+08:00"
+closed_at: "2026-12-29T11:26:41+08:00"
 generated: {by: claude-code, at: "2026-12-17T21:41:44+08:00"}
 ---
 

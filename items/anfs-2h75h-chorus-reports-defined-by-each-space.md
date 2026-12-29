@@ -4,10 +4,10 @@ id: anfs-2h75h
 title: "chorus reports defined by each space: audience, schedule, prompt, and reach into its subspaces"
 kind: plan
 state: dropped
-unit: chorus
-after: [anfs-hgiui]
-created: 2026-12-20
-closed: 2026-12-24
+unit_id: chorus
+after_ids: [anfs-hgiui]
+created_at: "2026-12-20T05:22:02+08:00"
+closed_at: "2026-12-24T02:43:10+08:00"
 generated: {by: claude-code, at: "2026-12-20T05:21:37+08:00"}
 refs: [anfs-dmmqr, anfs-l8leg, anfs-wfuad]
 ---

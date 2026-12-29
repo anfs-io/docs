@@ -4,10 +4,10 @@ id: anfs-omde1
 title: "cim: anfs tool validate fails on site new and device define --help (too long, too wide)"
 kind: bug
 state: dropped
-unit: deploy
-alias: [shelter]
-created: 2026-12-17
-closed: 2026-12-29
+unit_id: deploy
+name: shelter
+created_at: "2026-12-17T23:00:09+08:00"
+closed_at: "2026-12-29T11:18:26+08:00"
 generated: {by: claude-code, at: "2026-12-17T22:59:20+08:00"}
 ---
 

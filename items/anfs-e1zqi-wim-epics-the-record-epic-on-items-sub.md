@@ -4,11 +4,11 @@ id: anfs-e1zqi
 title: "wim epics: the record, epic: on items, sub-epics, their order, derived progress, the commands"
 kind: plan
 state: draft
-unit: dsm
-after: [anfs-s38n0]
+unit_id: dsm
+after_ids: [anfs-s38n0]
 needs: person
-alias: [crag]
-created: 2026-12-27
+name: crag
+created_at: "2026-12-27T13:56:36+08:00"
 generated: {by: claude-code, at: "2026-12-27T13:56:29+08:00"}
 ---
 

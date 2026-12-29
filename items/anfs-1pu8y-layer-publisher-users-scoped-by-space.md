@@ -4,10 +4,10 @@ id: anfs-1pu8y
 title: "Layer publisher users scoped by space: cnfs publishes into cnfs's spaces only, never anfs-dev"
 kind: task
 state: draft
-unit: remote-agents
+unit_id: remote-agents
 tags: [fleet]
-alias: [tofu]
-created: 2026-12-24
+name: tofu
+created_at: "2026-12-24T01:29:31+08:00"
 generated: {by: claude-code, at: "2026-12-24T01:22:21+08:00"}
 ---
 

@@ -1,6 +1,6 @@
 ---
 type: research
-date: 2026-12-17
+created_at: "2026-12-17T14:10:01+08:00"
 ---
 
 # anfs-aq89 research: the Chorus-named agent projects, their close kin, and anfs

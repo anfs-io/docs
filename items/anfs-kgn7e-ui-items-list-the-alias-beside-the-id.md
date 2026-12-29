@@ -4,9 +4,9 @@ id: anfs-kgn7e
 title: "ui Items list: the alias beside the id, and the search matches it"
 kind: task
 state: done
-alias: [lemur]
-created: 2026-12-25
-closed: 2026-12-25
+name: lemur
+created_at: "2026-12-25T19:01:10+08:00"
+closed_at: "2026-12-25T19:09:16+08:00"
 generated: {by: claude-code, at: "2026-12-25T19:01:03+08:00"}
 ---
 

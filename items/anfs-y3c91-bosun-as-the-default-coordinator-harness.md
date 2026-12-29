@@ -5,9 +5,9 @@ title: "bosun as the default coordinator harness: parity with herdr and Claude C
 kind: plan
 state: draft
 needs: person
-alias: [gyro]
+name: gyro
 refs: [anfs-z4jh4, anfs-1yo3j, anfs-qddyy, anfs-t1eky, anfs-1e99h, anfs-gptfs, anfs-6g8un]
-created: 2026-12-25
+created_at: "2026-12-25T09:31:27+08:00"
 generated: {by: claude-code, at: "2026-12-25T09:30:40+08:00"}
 ---
 

@@ -4,9 +4,9 @@ id: anfs-h6hz7
 title: "Benchmark chorus search: the SQLite FTS5 index against ripgrep, for speed and query flexibility"
 kind: idea
 state: done
-unit: chorus
-created: 2026-12-19
-closed: 2026-12-19
+unit_id: chorus
+created_at: "2026-12-19T20:30:36+08:00"
+closed_at: "2026-12-19T23:22:10+08:00"
 generated: {by: claude-code, at: "2026-12-19T20:30:34+08:00"}
 ---
 

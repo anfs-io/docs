@@ -3,7 +3,6 @@ type: unit
 id: tutorial
 objective: "One story, in chapters, that takes a reader through the whole toolkit — from dotfiles to deployment"
 state: idea
-v1_status: "placeholder"
 ---
 
 The last unit of this series. Each tool has a README and a skill; nothing shows them working

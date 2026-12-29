@@ -4,10 +4,10 @@ id: anfs-mwl6
 title: "EVPN zones with the router as the nodes' BGP peer (ctm's later EVPN)"
 kind: idea
 state: draft
-unit: deploy
-after: [anfs-ak26]
-alias: [larkspur]
-created: 2026-12-17
+unit_id: deploy
+after_ids: [anfs-ak26]
+name: larkspur
+created_at: "2026-12-17T20:45:23+08:00"
 generated: {by: claude-code, at: "2026-12-17T20:45:22+08:00"}
 ---
 

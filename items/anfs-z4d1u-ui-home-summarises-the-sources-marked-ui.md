@@ -4,9 +4,9 @@ id: anfs-z4d1u
 title: "ui: Home summarises the sources marked ui: true in sources.yml; a store's pages keep the dropdown"
 kind: idea
 state: draft
-unit: ui
-alias: [cement]
-created: 2026-12-22
+unit_id: ui
+name: cement
+created_at: "2026-12-22T09:20:31+08:00"
 generated: {by: claude-code, at: "2026-12-22T09:20:22+08:00"}
 ---
 

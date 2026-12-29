@@ -4,8 +4,8 @@ id: anfs-0bw53
 title: "Completion of catalog resources: one kernel walk (anfs_complete_kind) for every tool"
 kind: plan
 state: done
-unit: cli
-created: 2026-12-22
+unit_id: cli
+created_at: "2026-12-22T17:34:18+08:00"
 generated: {by: claude-code, at: "2026-12-22T17:33:40+08:00"}
 ---
 

@@ -4,10 +4,10 @@ id: anfs-0326r
 title: "An item's page and its questions scroll together: each pane should scroll on its own"
 kind: bug
 state: done
-unit: ui
-alias: [wayside]
-created: 2026-12-28
-closed: 2026-12-28
+unit_id: ui
+name: wayside
+created_at: "2026-12-28T18:15:42+08:00"
+closed_at: "2026-12-28T18:42:22+08:00"
 generated: {by: claude-code, at: "2026-12-28T18:15:30+08:00"}
 ---
 

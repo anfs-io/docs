@@ -4,9 +4,9 @@ id: anfs-zpilh
 title: "ui: a Restart button on the stale banner, run on the host detached from the request"
 kind: task
 state: done
-unit: ui
-created: 2026-12-20
-closed: 2026-12-20
+unit_id: ui
+created_at: "2026-12-20T08:23:47+08:00"
+closed_at: "2026-12-20T08:23:47+08:00"
 generated: {by: claude-code, at: "2026-12-20T08:13:18+08:00"}
 ---
 

@@ -4,10 +4,10 @@ id: anfs-49dn
 title: "pcm projects: what 07 left"
 kind: idea
 state: draft
-unit: machines
+unit_id: machines
 tags: [toolkit]
-alias: [spaniel]
-created: 2026-12-15
+name: spaniel
+created_at: "2026-12-15T19:32:15+08:00"
 ---
 
 # pcm projects: what 07 left

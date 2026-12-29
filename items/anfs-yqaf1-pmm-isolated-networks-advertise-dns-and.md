@@ -4,9 +4,9 @@ id: anfs-yqaf1
 title: "pmm: isolated networks advertise DNS and a gateway; guests with DHCP on every NIC take them"
 kind: bug
 state: draft
-unit: machine-images
-alias: [cave]
-created: 2026-12-18
+unit_id: machine-images
+name: cave
+created_at: "2026-12-18T00:03:04+08:00"
 generated: {by: claude-code, at: "2026-12-18T00:02:41+08:00"}
 ---
 

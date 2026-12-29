@@ -4,9 +4,9 @@ id: anfs-mwjl
 title: "A project-eval skill: review a project X and compare it to ours, one consistent shape"
 kind: task
 state: done
-unit: harnesses
-created: 2026-12-17
-closed: 2026-12-17
+unit_id: harnesses
+created_at: "2026-12-17T17:54:42+08:00"
+closed_at: "2026-12-17T17:54:42+08:00"
 generated: {by: claude-code, at: "2026-12-17T17:48:46+08:00"}
 ---
 

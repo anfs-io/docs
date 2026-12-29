@@ -1,6 +1,6 @@
 ---
 type: research
-date: 2026-12-17
+created_at: "2026-12-17T20:02:00+08:00"
 ---
 
 # anfs-wvhe research: driving an installer with no answer file (2026-12-17)

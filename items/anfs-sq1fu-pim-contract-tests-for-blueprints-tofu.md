@@ -4,10 +4,10 @@ id: anfs-sq1fu
 title: "pim: contract tests for blueprints (tofu test, mock providers, a suite per contract)"
 kind: plan
 state: draft
-unit: deploy
-after: [anfs-w6lbp]
-alias: [porthole]
-created: 2026-12-22
+unit_id: deploy
+after_ids: [anfs-w6lbp]
+name: porthole
+created_at: "2026-12-22T17:15:20+08:00"
 generated: {by: claude-code, at: "2026-12-22T17:15:00+08:00"}
 ---
 

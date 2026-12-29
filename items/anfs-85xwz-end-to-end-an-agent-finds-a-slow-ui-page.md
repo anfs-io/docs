@@ -4,10 +4,10 @@ id: anfs-85xwz
 title: "End to end: an agent finds a slow ui page from telemetry and fixes it, unprompted"
 kind: plan
 state: draft
-unit: operations
-after: [anfs-rlvxb]
-alias: [poet]
-created: 2026-12-22
+unit_id: operations
+after_ids: [anfs-rlvxb]
+name: poet
+created_at: "2026-12-22T19:25:09+08:00"
 generated: {by: claude-code, at: "2026-12-22T19:25:00+08:00"}
 ---
 

@@ -4,12 +4,11 @@ id: anfs-1sw5
 title: "simplify, or keep flexible (a review)"
 kind: plan
 state: draft
-unit: secrets
+unit_id: secrets
 tags: [fleet]
-alias: [polo, secrets/04]
-created: 2026-12-12
+name: polo
+created_at: "2026-12-12T21:51:08+08:00"
 objective: "A sanity check, with real use behind it, on whether the fnox config chain is simplified (a static config, fewer generated files) or kept flexible as built"
-v1_status: "draft 2026-12-12 (asked by the person); consider only after Bitwarden (vsm/05), tsm and remote-agents (herdr) are built and in use"
 ---
 
 # Plan 04: simplify, or keep flexible (a review)

@@ -4,9 +4,9 @@ id: anfs-s9ddq
 title: "telemetry: Grafana's database is not on a volume, so a recreate drops tokens and alert state"
 kind: bug
 state: draft
-unit: operations
-alias: [mouse]
-created: 2026-12-22
+unit_id: operations
+name: mouse
+created_at: "2026-12-22T22:11:35+08:00"
 generated: {by: claude-code, at: "2026-12-22T22:11:27+08:00"}
 ---
 

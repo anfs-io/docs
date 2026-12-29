@@ -3,7 +3,6 @@ type: unit
 id: factory-vm
 objective: "Day-to-day factory work runs Firstmate on herdr inside a VM, attached from the host — not on the host and not in a container"
 state: idea
-v1_status: "pending"
 ---
 
 Outline only. Write the plans after `factory-e2e` is complete, since that unit will show what

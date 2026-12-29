@@ -4,11 +4,11 @@ id: anfs-ux9b
 title: "cim: remove kinds/vyos after the router kind's lab run"
 kind: idea
 state: dropped
-unit: deploy
-after: [anfs-ak26]
-alias: [pond]
-created: 2026-12-17
-closed: 2026-12-29
+unit_id: deploy
+after_ids: [anfs-ak26]
+name: pond
+created_at: "2026-12-17T20:45:23+08:00"
+closed_at: "2026-12-29T11:28:58+08:00"
 generated: {by: claude-code, at: "2026-12-17T20:45:22+08:00"}
 ---
 

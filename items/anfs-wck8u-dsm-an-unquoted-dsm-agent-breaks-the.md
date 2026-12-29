@@ -4,9 +4,9 @@ id: anfs-wck8u
 title: "dsm: an unquoted DSM_AGENT breaks the generated: line of the front matter it writes"
 kind: bug
 state: done
-unit: dsm
-created: 2026-12-24
-closed: 2026-12-24
+unit_id: dsm
+created_at: "2026-12-24T05:40:29+08:00"
+closed_at: "2026-12-24T05:57:54+08:00"
 generated: {by: claude-code, at: "2026-12-24T05:40:06+08:00"}
 ---
 

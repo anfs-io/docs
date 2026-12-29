@@ -4,9 +4,9 @@ id: anfs-tq2dn
 title: "The resource standard: typed folders, priority, from:, install by address; psm's engine shared"
 kind: plan
 state: draft
-unit: catalog
-alias: [maroon]
-created: 2026-12-21
+unit_id: catalog
+name: maroon
+created_at: "2026-12-21T05:30:02+08:00"
 generated: {by: claude-code, at: "2026-12-21T05:29:49+08:00"}
 ---
 # The resource standard: typed folders, priority, from:, install by address; psm's engine shared

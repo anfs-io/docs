@@ -1,6 +1,6 @@
 ---
 type: research
-date: 2026-12-19
+created_at: "2026-12-19T20:36:41+08:00"
 description: "Format 2.3 still holds every tool's data and needs no redesign, but two of the tools changed their formats in four days (Backlog.md 2.0, beads 1.4) and chorus is now behind on one thing all the local tools have: a ready queue and a dependency view derived from after:. Build that; keep the adapters on demand."
 generated: {by: claude-code, at: "2026-12-19T20:34:09+08:00"}
 ---

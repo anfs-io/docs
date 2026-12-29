@@ -4,11 +4,11 @@ id: anfs-4tfzx
 title: "A core forge tool: one interface over GitHub and GitLab, app tokens through a git credential helper"
 kind: plan
 state: draft
-unit: setup
+unit_id: setup
 needs: person
-alias: [silo]
+name: silo
 refs: [anfs-bjxsp, anfs-pydub, anfs-5sio4, anfs-c3tc]
-created: 2026-12-22
+created_at: "2026-12-22T03:25:36+08:00"
 generated: {by: claude-code, at: "2026-12-22T03:23:25+08:00"}
 ---
 

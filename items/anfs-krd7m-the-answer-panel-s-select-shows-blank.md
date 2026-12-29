@@ -4,9 +4,9 @@ id: anfs-krd7m
 title: "The answer panel's select shows blank options: a block's it shadowed the choice"
 kind: bug
 state: done
-unit: chorus
-created: 2026-12-19
-closed: 2026-12-24
+unit_id: chorus
+created_at: "2026-12-19T13:35:10+08:00"
+closed_at: "2026-12-24T02:43:10+08:00"
 generated: {by: claude-code, at: "2026-12-19T13:35:08+08:00"}
 ---
 

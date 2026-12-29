@@ -3,7 +3,6 @@ type: unit
 id: deploy
 objective: "What the toolkit provisions outside this machine, from blueprints: a target is a place, a deployment a blueprint applied to it, pim the tool"
 state: active
-v1_status: "pim's first build (anfs-w6lbp): blueprints, targets, deployments, plan and apply"
 ---
 
 The "deployment" end of "from dotfiles to deployment": infrastructure made outside this host by

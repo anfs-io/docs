@@ -1,7 +1,7 @@
 ---
 plan: config/04-pcm-local-env
 job: config-04
-date: 2026-10-22
+created_at: "2026-10-22T02:05:21-04:00"
 ---
 
 # Log: items/anfs-j4ba-pcm-local-env.md

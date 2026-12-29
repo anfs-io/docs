@@ -4,10 +4,10 @@ id: anfs-kepb
 title: "anfs tool validate over today's tools"
 kind: idea
 state: draft
-unit: cli
+unit_id: cli
 tags: [toolkit]
-alias: [poodle]
-created: 2026-12-14
+name: poodle
+created_at: "2026-12-14T14:00:00+08:00"
 ---
 
 # anfs tool validate over today's tools

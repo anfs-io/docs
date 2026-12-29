@@ -4,9 +4,9 @@ id: anfs-kb4x
 title: "Nothing parses a package's `package.yml` before ppm does"
 kind: idea
 state: draft
-unit: ppm
-alias: [ballot]
-created: 2026-12-11
+unit_id: ppm
+name: ballot
+created_at: "2026-12-11T14:00:00+08:00"
 ---
 
 # Nothing parses a package's `package.yml` before ppm does

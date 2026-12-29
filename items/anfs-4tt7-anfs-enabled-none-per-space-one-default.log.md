@@ -1,7 +1,7 @@
 ---
 plan: agents/06-coordinator (anfs-key)
 job: anfs-key
-date: 2026-10-28
+created_at: "2026-10-28T14:00:00+08:00"
 ---
 
 # Log: `anfs: enabled|none` per space, `ANFS_ENABLED` for the machine

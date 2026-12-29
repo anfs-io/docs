@@ -1,6 +1,6 @@
 ---
 type: research
-date: 2026-12-19
+created_at: "2026-12-19T16:57:17+08:00"
 description: "Upstream maintains fitting dashboards for node_exporter, VictoriaMetrics/Logs, postgres_exporter, redis_exporter (Valkey), NATS exporter and authentik; none for Proxmox's OTel push, TrueNAS Graphite or our logs, which stay ours; mixins need a render with our job labels."
 generated: {by: claude-code, at: "2026-12-19T16:55:25+08:00"}
 ---

@@ -4,9 +4,9 @@ id: anfs-f73n
 title: "pmm: a guest paused on io-error (host disk full) hangs provision and ssh silently"
 kind: bug
 state: draft
-unit: machines
-alias: [camp]
-created: 2026-12-16
+unit_id: machines
+name: camp
+created_at: "2026-12-16T07:14:12+08:00"
 generated: {by: claude-code, at: "2026-12-16T07:14:04+08:00"}
 ---
 

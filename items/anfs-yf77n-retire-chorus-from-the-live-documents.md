@@ -4,9 +4,9 @@ id: anfs-yf77n
 title: "Retire chorus from the live documents"
 kind: task
 state: done
-unit: docs-cleanup
-created: 2026-12-24
-closed: 2026-12-24
+unit_id: docs-cleanup
+created_at: "2026-12-24T11:19:00+08:00"
+closed_at: "2026-12-24T11:19:08+08:00"
 generated: {by: claude-code, at: "2026-12-24T11:05:56+08:00"}
 ---
 

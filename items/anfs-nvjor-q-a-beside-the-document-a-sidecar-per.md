@@ -4,9 +4,9 @@ id: anfs-nvjor
 title: "Q&A beside the document: a sidecar per item, chorus ask/answer/wait, the ui's answer panel and inbox"
 kind: plan
 state: done
-unit: chorus
-created: 2026-12-19
-closed: 2026-12-19
+unit_id: chorus
+created_at: "2026-12-19T12:46:16+08:00"
+closed_at: "2026-12-19T13:24:01+08:00"
 generated: {by: claude-code, at: "2026-12-19T12:42:50+08:00"}
 ---
 

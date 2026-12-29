@@ -4,9 +4,9 @@ id: anfs-2zvbq
 title: "Phone: typing in the filter sidebar's search closes the sheet; no clear (x) button"
 kind: bug
 state: done
-unit: ui
-created: 2026-12-20
-closed: 2026-12-20
+unit_id: ui
+created_at: "2026-12-20T08:51:35+08:00"
+closed_at: "2026-12-20T08:51:35+08:00"
 generated: {by: claude-code, at: "2026-12-20T08:39:34+08:00"}
 ---
 

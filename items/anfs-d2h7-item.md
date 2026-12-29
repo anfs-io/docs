@@ -4,11 +4,9 @@ id: anfs-d2h7
 title: "vsm item, and 01/02's open questions"
 kind: plan
 state: done
-unit: vsm
-alias: [vsm/03]
-created: 2026-12-12
+unit_id: vsm
+created_at: "2026-12-12T19:48:11+08:00"
 objective: "`vsm item` lists, adds and moves the items in the person's declared vaults, each beside the fnox references that use it; vsm status catches references to undeclared vaults; and vsm 01/02's open questions are closed"
-v1_status: "built 2026-12-12"
 ---
 
 # Plan 03: vsm item, and 01/02's open questions

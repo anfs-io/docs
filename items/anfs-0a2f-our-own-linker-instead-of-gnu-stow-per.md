@@ -4,10 +4,10 @@ id: anfs-0a2f
 title: "Our own linker instead of GNU stow; per-platform files under `stow:`; `anfs mv`"
 kind: task
 state: draft
-unit: linker
+unit_id: linker
 tags: [now-units]
-alias: [breeze]
-created: 2026-10-14
+name: breeze
+created_at: "2026-10-14T14:00:00+08:00"
 ---
 
 # Our own linker instead of GNU stow; per-platform files under `stow:`; `anfs mv`

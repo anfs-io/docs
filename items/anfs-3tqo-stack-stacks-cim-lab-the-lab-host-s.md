@@ -4,9 +4,9 @@ id: anfs-3tqo
 title: "stack: stacks/cim-lab, the lab host's software (G9)"
 kind: task
 state: done
-closed: 2026-12-17
-unit: machine-images
-created: 2026-12-17
+closed_at: "2026-12-17T22:36:32+08:00"
+unit_id: machine-images
+created_at: "2026-12-17T21:42:00+08:00"
 generated: {by: claude-code, at: "2026-12-17T21:41:59+08:00"}
 ---
 

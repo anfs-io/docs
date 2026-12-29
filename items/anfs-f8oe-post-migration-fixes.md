@@ -4,10 +4,8 @@ id: anfs-f8oe
 title: "Post-Migration Fixes"
 kind: plan
 state: done
-unit: foundation
-alias: [foundation/04a]
-created: 2026-03-21
-v1_status: "complete"
+unit_id: foundation
+created_at: "2026-03-21T06:28:09+08:00"
 ---
 
 # Plan 04a — Post-Migration Fixes

@@ -4,11 +4,11 @@ id: anfs-k0ski
 title: "Framework and content: generic packages set up drop-in folders, opinions move to an example source"
 kind: plan
 state: ready
-unit: shell-frameworks
-after: [anfs-k61py]
+unit_id: shell-frameworks
+after_ids: [anfs-k61py]
 needs: person
-alias: [buffet]
-created: 2026-12-23
+name: buffet
+created_at: "2026-12-23T22:29:42+08:00"
 generated: {by: claude-code, at: "2026-12-23T22:29:28+08:00"}
 ---
 

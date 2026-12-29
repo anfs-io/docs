@@ -4,10 +4,10 @@ id: anfs-1cmao
 title: "Revisit the workflow once agm lands: the guard, skip, reports, the skill"
 kind: idea
 state: done
-unit: chorus
+unit_id: chorus
 tags: [christmas-2026]
-created: 2026-12-23
-closed: 2026-12-24
+created_at: "2026-12-23T04:45:40+08:00"
+closed_at: "2026-12-24T02:43:10+08:00"
 generated: {by: claude-code, at: "2026-12-23T04:45:40+08:00"}
 ---
 

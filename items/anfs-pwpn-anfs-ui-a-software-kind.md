@@ -4,10 +4,10 @@ id: anfs-pwpn
 title: "anfs-ui: a Software kind"
 kind: idea
 state: draft
-unit: ppm
+unit_id: ppm
 tags: [toolkit]
-alias: [frog]
-created: 2026-12-14
+name: frog
+created_at: "2026-12-14T14:00:00+08:00"
 ---
 
 # anfs-ui: a Software kind

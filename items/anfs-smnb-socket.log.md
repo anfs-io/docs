@@ -1,7 +1,7 @@
 ---
 plan: toolkit-api/02-socket
 job: socket
-date: 2026-10-19
+created_at: "2026-10-19T15:23:32-04:00"
 ---
 
 # Log — items/anfs-smnb-socket.md

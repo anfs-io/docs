@@ -4,9 +4,9 @@ id: anfs-k3ehi
 title: "The coordinator fixes bug reports: its tools, its instructions, the bug-fix skill's brief"
 kind: task
 state: done
-unit: agents
-created: 2026-12-24
-closed: 2026-12-24
+unit_id: agents
+created_at: "2026-12-24T02:38:11+08:00"
+closed_at: "2026-12-24T12:54:28+08:00"
 generated: {by: claude-code, at: "2026-12-24T02:36:24+08:00"}
 ---
 

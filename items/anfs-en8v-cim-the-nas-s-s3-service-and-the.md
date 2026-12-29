@@ -4,12 +4,12 @@ id: anfs-en8v
 title: "cim: the NAS's S3 service and the operator's buckets (cim's and ctm's tofu state)"
 kind: plan
 state: dropped
-unit: deploy
-after: [anfs-xd44]
+unit_id: deploy
+after_ids: [anfs-xd44]
 tags: [deferred]
-alias: [gateway]
-created: 2026-12-17
-closed: 2026-12-29
+name: gateway
+created_at: "2026-12-17T20:43:04+08:00"
+closed_at: "2026-12-29T11:22:55+08:00"
 generated: {by: claude-code, at: "2026-12-17T20:43:03+08:00"}
 ---
 

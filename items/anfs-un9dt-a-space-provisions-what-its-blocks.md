@@ -4,11 +4,11 @@ id: anfs-un9dt
 title: "A space provisions what its blocks declare: owners apply and remove, record who asked, prune orphans"
 kind: plan
 state: ready
-unit: wsm-spaces
-created: 2026-12-24
+unit_id: wsm-spaces
+created_at: "2026-12-24T12:43:30+08:00"
 generated: {by: claude-code, at: "2026-12-24T12:43:30+08:00"}
-after: [anfs-98gdy, anfs-gptfs]
-alias: [igloo]
+after_ids: [anfs-98gdy, anfs-gptfs]
+name: igloo
 ---
 
 # A space provisions what its blocks declare: owners apply and remove, record who asked, prune orphans

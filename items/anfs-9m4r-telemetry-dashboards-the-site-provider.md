@@ -4,9 +4,9 @@ id: anfs-9m4r
 title: "telemetry dashboards: the site provider, vendored and pinned dashboards"
 kind: task
 state: done
-unit: operations
-created: 2026-12-17
-closed: 2026-12-18
+unit_id: operations
+created_at: "2026-12-17T22:17:29+08:00"
+closed_at: "2026-12-18T01:56:22+08:00"
 generated: {by: claude-code, at: "2026-12-17T22:17:27+08:00"}
 ---
 

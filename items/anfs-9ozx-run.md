@@ -4,9 +4,8 @@ id: anfs-9ozx
 title: "`pcm run <service> [--] <cmd...>`: a one-off container from a service's definition"
 kind: plan
 state: done
-unit: pcm
-alias: [pcm/01]
-created: 2026-10-22
+unit_id: pcm
+created_at: "2026-10-22T12:03:06-04:00"
 ---
 
 # Plan 01 — `pcm run <service> [--] <cmd...>`: a one-off container from a service's definition

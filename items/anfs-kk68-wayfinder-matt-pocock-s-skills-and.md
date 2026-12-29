@@ -4,11 +4,11 @@ id: anfs-kk68
 title: "Wayfinder (Matt Pocock's skills) and dsm: integrate, take inspiration, import"
 kind: idea
 state: draft
-unit: dsm
+unit_id: dsm
 needs: person
 tags: [ref/mattpocock-skills, lgat]
-alias: [waiter]
-created: 2026-12-16
+name: waiter
+created_at: "2026-12-16T06:07:34+08:00"
 generated: {by: claude-code, at: "2026-12-16T06:04:51+08:00"}
 ---
 

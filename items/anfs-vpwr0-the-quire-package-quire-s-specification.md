@@ -4,12 +4,12 @@ id: anfs-vpwr0
 title: "The quire package: Quire's specification, JSON Schema and standard document types"
 kind: plan
 state: ready
-unit: dsm
-after: [anfs-0zvi6, anfs-3bcqh, anfs-5q0ek, anfs-gzh5w, anfs-stvz8, anfs-59uxm, anfs-lafvf]
+unit_id: dsm
+after_ids: [anfs-0zvi6, anfs-3bcqh, anfs-5q0ek, anfs-gzh5w, anfs-stvz8, anfs-59uxm, anfs-lafvf]
 needs: person
 tags: [kiv]
-alias: [hearth]
-created: 2026-12-28
+name: hearth
+created_at: "2026-12-28T18:19:36+08:00"
 generated: {by: claude-code, at: "2026-12-28T18:19:27+08:00"}
 ---
 

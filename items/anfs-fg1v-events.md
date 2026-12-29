@@ -4,9 +4,8 @@ id: anfs-fg1v
 title: "events: space ids, the log, `events ls`, and the report's events"
 kind: plan
 state: done
-unit: agents
-alias: [agents/01]
-created: 2026-10-23
+unit_id: agents
+created_at: "2026-10-23T12:59:53-04:00"
 ---
 
 # Plan 01 — events: space ids, the log, `events ls`, and the report's events

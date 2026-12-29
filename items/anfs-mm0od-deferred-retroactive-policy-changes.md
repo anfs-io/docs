@@ -4,9 +4,9 @@ id: anfs-mm0od
 title: "Deferred: retroactive policy changes (redacting what was already readable)"
 kind: idea
 state: draft
-unit: agents
-alias: [saffron]
-created: 2026-12-19
+unit_id: agents
+name: saffron
+created_at: "2026-12-19T15:52:44+08:00"
 generated: {by: claude-code, at: "2026-12-19T15:52:43+08:00"}
 ---
 

@@ -4,9 +4,9 @@ id: anfs-toju
 title: "fixtures"
 kind: plan
 state: ready
-unit: factory-e2e
-alias: [heath, factory-e2e/02]
-created: 2026-10-10
+unit_id: factory-e2e
+name: heath
+created_at: "2026-10-10T22:42:36-04:00"
 ---
 
 # Plan 02: fixtures

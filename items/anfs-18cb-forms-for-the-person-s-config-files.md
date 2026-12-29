@@ -4,9 +4,9 @@ id: anfs-18cb
 title: "Forms for the person's config files: space.yml first, from a schema that validates and asks"
 kind: plan
 state: draft
-unit: wsm-spaces
-alias: [laurel]
-created: 2026-12-17
+unit_id: wsm-spaces
+name: laurel
+created_at: "2026-12-17T11:09:00+08:00"
 generated: {by: claude-code, at: "2026-12-17T11:07:25+08:00"}
 ---
 

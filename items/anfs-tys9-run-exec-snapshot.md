@@ -4,10 +4,9 @@ id: anfs-tys9
 title: "`pcm run`, and snapshots as a group"
 kind: plan
 state: done
-unit: container-images
-alias: [container-images/01]
-created: 2026-10-13
-closed: 2026-12-24
+unit_id: container-images
+created_at: "2026-10-13T09:36:35-04:00"
+closed_at: "2026-12-24T17:42:34+08:00"
 ---
 
 # Plan 01 — `pcm run`, and snapshots as a group

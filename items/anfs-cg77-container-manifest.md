@@ -4,9 +4,8 @@ id: anfs-cg77
 title: "`container.yml`, the hook for every resource, pcm's memory"
 kind: plan
 state: done
-unit: stacks
-alias: [stacks/03]
-created: 2026-10-19
+unit_id: stacks
+created_at: "2026-10-19T13:33:27-04:00"
 ---
 
 # Plan 03 — `container.yml`, the hook for every resource, pcm's memory

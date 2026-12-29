@@ -4,10 +4,10 @@ id: anfs-wvjlo
 title: "ppm list: a SOURCE column, the label of the source a package comes from"
 kind: task
 state: draft
-unit: ppm
+unit_id: ppm
 tags: [christmas-2026]
-alias: [cafe]
-created: 2026-12-23
+name: cafe
+created_at: "2026-12-23T02:51:05+08:00"
 generated: {by: claude-code, at: "2026-12-23T02:51:04+08:00"}
 ---
 

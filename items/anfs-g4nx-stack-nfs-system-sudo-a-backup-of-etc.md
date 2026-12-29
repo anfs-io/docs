@@ -4,9 +4,9 @@ id: anfs-g4nx
 title: "stack/nfs: _system_sudo, a backup of /etc/exports, remove hooks, the file names"
 kind: bug
 state: done
-unit: ppm
-created: 2026-12-17
-closed: 2026-12-24
+unit_id: ppm
+created_at: "2026-12-17T16:50:04+08:00"
+closed_at: "2026-12-24T17:46:24+08:00"
 generated: {by: claude-code, at: "2026-12-17T16:49:51+08:00"}
 ---
 

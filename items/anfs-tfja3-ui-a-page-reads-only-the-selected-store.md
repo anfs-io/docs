@@ -4,9 +4,9 @@ id: anfs-tfja3
 title: "ui: a page reads only the selected store; the rail's counts come from one dsm call, not every list"
 kind: plan
 state: done
-unit: ui
-created: 2026-12-22
-closed: 2026-12-22
+unit_id: ui
+created_at: "2026-12-22T08:44:27+08:00"
+closed_at: "2026-12-22T15:15:07+08:00"
 generated: {by: claude-code, at: "2026-12-22T08:43:48+08:00"}
 ---
 

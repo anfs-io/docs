@@ -4,10 +4,10 @@ id: anfs-flywa
 title: "ppm: when a package needs a newer anfs, offer the upgrade and do it (-y: no question)"
 kind: plan
 state: draft
-unit: ppm
+unit_id: ppm
 tags: [fleet]
-alias: [butte]
-created: 2026-12-22
+name: butte
+created_at: "2026-12-22T18:24:13+08:00"
 generated: {by: claude-code, at: "2026-12-22T18:24:04+08:00"}
 ---
 

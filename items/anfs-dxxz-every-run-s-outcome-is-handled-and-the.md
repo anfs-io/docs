@@ -4,10 +4,10 @@ id: anfs-dxxz
 title: "Every run's outcome is handled, and the person is not the bottleneck"
 kind: plan
 state: done
-unit: agents
-alias: [units/agents/04-inbox/outcomes.md, outcomes]
-created: 2026-10-24
-closed: 2026-10-24
+unit_id: agents
+name: outcomes
+created_at: "2026-10-24T14:00:00+08:00"
+closed_at: "2026-10-24T14:00:00+08:00"
 generated: {by: claude-code, at: "2026-12-15T19:54:11+08:00"}
 ---
 

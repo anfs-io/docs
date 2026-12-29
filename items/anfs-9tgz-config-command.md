@@ -4,9 +4,8 @@ id: anfs-9tgz
 title: "`<tool> config`: one command group from `lib/anfs/config.sh`, in every tool with settings"
 kind: plan
 state: done
-unit: config
-alias: [config/02]
-created: 2026-10-21
+unit_id: config
+created_at: "2026-10-21T21:49:21-04:00"
 ---
 
 # Plan 02 — `<tool> config`: one command group from `lib/anfs/config.sh`, in every tool with settings

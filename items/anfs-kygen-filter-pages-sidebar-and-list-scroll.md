@@ -4,10 +4,10 @@ id: anfs-kygen
 title: "Filter pages: sidebar and list scroll independently in a fixed page"
 kind: task
 state: done
-unit: ui
-repos: [core]
-after: [anfs-oyg9s]
-created: 2026-12-18
+unit_id: ui
+repo_names: [kernel]
+after_ids: [anfs-oyg9s]
+created_at: "2026-12-18T16:01:26+08:00"
 generated: {by: claude-code, at: "2026-12-18T16:01:13+08:00"}
 ---
 

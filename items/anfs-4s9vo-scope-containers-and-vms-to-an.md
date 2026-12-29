@@ -5,8 +5,8 @@ title: "Scope containers and VMs to an organisation or space: one shared instanc
 kind: idea
 state: draft
 tags: [christmas-2026]
-alias: [goat]
-created: 2026-12-23
+name: goat
+created_at: "2026-12-23T02:27:12+08:00"
 generated: {by: claude-code, at: "2026-12-23T02:27:12+08:00"}
 ---
 

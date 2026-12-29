@@ -4,8 +4,8 @@ id: anfs-ng4d3
 title: "pcm-dnsmasq: the site's DNS from stack's dnsmasq container, names from the inventory"
 kind: plan
 state: done
-unit: deploy
-created: 2026-12-18
+unit_id: deploy
+created_at: "2026-12-18T09:41:57+08:00"
 generated: {by: claude-code, at: "2026-12-18T09:41:53+08:00"}
 ---
 

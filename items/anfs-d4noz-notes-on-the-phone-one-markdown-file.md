@@ -4,10 +4,10 @@ id: anfs-d4noz
 title: "Deferred: Notes on the phone: one markdown file, edited in the ui, voice through the keyboard"
 kind: plan
 state: draft
-unit: ui
+unit_id: ui
 needs: person
-alias: [potter]
-created: 2026-12-19
+name: potter
+created_at: "2026-12-19T20:43:56+08:00"
 generated: {by: claude-code, at: "2026-12-19T20:42:59+08:00"}
 ---
 

@@ -1,7 +1,7 @@
 ---
 plan: vsm/02-1password
 job: vsm
-date: 2026-12-12
+created_at: "2026-12-12T17:02:41+08:00"
 summary: stack/op 0.2.0 ships vsm's 1password plugin (~/.local/lib/vsm.d/op/1password.sh); vsm's whole suite passes against it with op stubbed; opm deprecated for the user scope, unchanged
 ---
 

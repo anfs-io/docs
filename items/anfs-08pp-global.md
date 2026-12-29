@@ -4,9 +4,8 @@ id: anfs-08pp
 title: "the coordinator's hooks in the user's Claude settings"
 kind: plan
 state: done
-unit: agents
-alias: [agents/06b2]
-created: 2026-10-24
+unit_id: agents
+created_at: "2026-10-24T15:21:59-04:00"
 ---
 
 Part of [anfs-604g](anfs-604g-coordinator.md).

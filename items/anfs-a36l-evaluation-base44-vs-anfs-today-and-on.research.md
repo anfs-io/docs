@@ -1,6 +1,6 @@
 ---
 type: research
-date: 2026-12-17
+created_at: "2026-12-17T01:16:05+08:00"
 ---
 
 # Base44 vs anfs, today and on the roadmap: the research

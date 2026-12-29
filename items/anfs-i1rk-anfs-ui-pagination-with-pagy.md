@@ -4,9 +4,9 @@ id: anfs-i1rk
 title: "anfs-ui: pagination with pagy"
 kind: plan
 state: done
-unit: toolkit-api
-created: 2026-12-16
-closed: 2026-12-16
+unit_id: toolkit-api
+created_at: "2026-12-16T09:05:17+08:00"
+closed_at: "2026-12-16T09:05:18+08:00"
 generated: {by: claude-code, at: "2026-12-16T08:43:56+08:00"}
 ---
 

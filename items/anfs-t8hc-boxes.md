@@ -4,10 +4,9 @@ id: anfs-t8hc
 title: "Trying a job in a box: `anfs work install|shell|reset`"
 kind: plan
 state: dropped
-unit: dev-source
-alias: [dev-source/03]
-created: 2026-10-13
-closed: 2026-12-24
+unit_id: dev-source
+created_at: "2026-10-13T15:56:02-04:00"
+closed_at: "2026-12-24T17:45:44+08:00"
 ---
 
 > **Superseded 2026-10-19 by the `stacks` unit (`units/stacks.md`).** Kept for the record.

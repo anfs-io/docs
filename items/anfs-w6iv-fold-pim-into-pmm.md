@@ -4,10 +4,8 @@ id: anfs-w6iv
 title: "Fold pim into pmm"
 kind: plan
 state: done
-unit: machine-images
-alias: [machine-images/01]
-created: 2026-10-13
-v1_status: "complete"
+unit_id: machine-images
+created_at: "2026-10-13T09:25:07-04:00"
 ---
 
 # Plan 01 — Fold pim into pmm

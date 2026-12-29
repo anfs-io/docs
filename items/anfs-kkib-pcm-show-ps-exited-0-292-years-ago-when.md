@@ -4,10 +4,9 @@ id: anfs-kkib
 title: "pcm show/ps: 'Exited (0) 292 years ago' when podman has no FinishedAt"
 kind: bug
 state: done
-unit: report
-report: r-20261022-1
-created: 2026-10-23
-closed: 2026-10-22
+unit_id: report
+created_at: "2026-10-23T14:00:00+08:00"
+closed_at: "2026-10-22T14:00:00+08:00"
 ---
 
 Status: fixed in core 0c3fe35 (2026-10-22)

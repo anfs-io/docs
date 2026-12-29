@@ -4,10 +4,10 @@ id: anfs-xd44
 title: "cim on node2's lab: the lab as a cim site, the cluster layer adopting rws-lab"
 kind: plan
 state: dropped
-unit: deploy
-alias: [kingdom]
-created: 2026-12-17
-closed: 2026-12-29
+unit_id: deploy
+name: kingdom
+created_at: "2026-12-17T19:57:08+08:00"
+closed_at: "2026-12-29T11:31:20+08:00"
 generated: {by: claude-code, at: "2026-12-17T19:57:05+08:00"}
 ---
 

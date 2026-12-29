@@ -4,9 +4,9 @@ id: anfs-lih5
 title: "run hygiene"
 kind: plan
 state: ready
-unit: factory-e2e
-alias: [sauce, factory-e2e/05]
-created: 2026-10-10
+unit_id: factory-e2e
+name: sauce
+created_at: "2026-10-10T22:42:36-04:00"
 ---
 
 # Plan 05: run hygiene

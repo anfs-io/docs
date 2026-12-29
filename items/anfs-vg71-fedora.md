@@ -4,9 +4,9 @@ id: anfs-vg71
 title: "Fedora"
 kind: plan
 state: ready
-unit: distros
-alias: [radish, distros/01]
-created: 2026-10-10
+unit_id: distros
+name: radish
+created_at: "2026-10-10T22:42:36-04:00"
 ---
 
 # Plan 01 — Fedora

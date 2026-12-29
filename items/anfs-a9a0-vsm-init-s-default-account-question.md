@@ -4,8 +4,8 @@ id: anfs-a9a0
 title: "vsm init's default-account question"
 kind: task
 state: done
-created: 2026-12-15
-closed: 2026-12-15
+created_at: "2026-12-15T19:32:15+08:00"
+closed_at: "2026-12-15T19:32:15+08:00"
 ---
 
 # vsm init's default-account question

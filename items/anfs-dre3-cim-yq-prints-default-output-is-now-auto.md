@@ -4,9 +4,9 @@ id: anfs-dre3
 title: "cim: yq prints 'default output is now auto' 4x per run; pass -oy"
 kind: task
 state: done
-unit: machine-images
-created: 2026-12-17
-closed: 2026-12-24
+unit_id: machine-images
+created_at: "2026-12-17T22:08:23+08:00"
+closed_at: "2026-12-24T18:02:31+08:00"
 generated: {by: claude-code, at: "2026-12-17T22:08:22+08:00"}
 ---
 

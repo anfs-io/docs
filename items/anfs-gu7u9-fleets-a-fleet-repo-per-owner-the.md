@@ -4,10 +4,10 @@ id: anfs-gu7u9
 title: "Fleets: a .fleet repo per owner, the machines an organisation owns and what anfs runs on each"
 kind: plan
 state: draft
-unit: platform
+unit_id: platform
 tags: [fleet]
-alias: [badger]
-created: 2026-12-23
+name: badger
+created_at: "2026-12-23T10:29:56+08:00"
 generated: {by: claude-code, at: "2026-12-23T10:29:56+08:00"}
 ---
 

@@ -4,9 +4,9 @@ id: anfs-87kfs
 title: "Minitest everywhere: convert the ui's and its plugins' RSpec suites, and remove RSpec"
 kind: task
 state: draft
-unit: ui
-alias: [feather]
-created: 2026-12-21
+unit_id: ui
+name: feather
+created_at: "2026-12-21T10:47:20+08:00"
 generated: {by: claude-code, at: "2026-12-21T10:47:12+08:00"}
 ---
 # Minitest everywhere: convert the ui's and its plugins' RSpec suites, and remove RSpec

@@ -4,10 +4,10 @@ id: anfs-j0v8
 title: "cim lab: a lab is a cim site on virtual metal, restored from its git repo on a bare amd64 box"
 kind: plan
 state: dropped
-unit: machine-images
-alias: [decade]
-created: 2026-12-17
-closed: 2026-12-29
+unit_id: machine-images
+name: decade
+created_at: "2026-12-17T21:12:37+08:00"
+closed_at: "2026-12-29T10:04:26+08:00"
 generated: {by: claude-code, at: "2026-12-17T21:09:03+08:00"}
 ---
 

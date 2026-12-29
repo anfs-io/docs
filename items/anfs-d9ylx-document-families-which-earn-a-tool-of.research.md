@@ -2,7 +2,7 @@
 type: research
 title: "The document families: an inventory, their conventions, the test, the platform"
 description: "Decisions and terminology earn tools of their own beside wim, rsm, vrm and cxm, the register at its next change; every other family stays a plain document type under dsm; states alone are a document type's data"
-date: 2026-12-28
+created_at: "2026-12-28T11:34:41+08:00"
 generated: {by: claude-code, at: "2026-12-28T11:33:02+08:00"}
 ---
 

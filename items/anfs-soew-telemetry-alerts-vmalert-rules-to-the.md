@@ -4,10 +4,10 @@ id: anfs-soew
 title: "telemetry alerts: vmalert rules to the bus for the operations agent (deferred)"
 kind: plan
 state: draft
-unit: operations
+unit_id: operations
 tags: [deferred]
-alias: [rook]
-created: 2026-12-17
+name: rook
+created_at: "2026-12-17T22:17:29+08:00"
 generated: {by: claude-code, at: "2026-12-17T22:17:26+08:00"}
 ---
 

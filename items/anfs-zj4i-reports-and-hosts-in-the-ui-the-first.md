@@ -4,9 +4,9 @@ id: anfs-zj4i
 title: "Reports and hosts in the ui: the first operational views"
 kind: idea
 state: draft
-unit: toolkit-api
-alias: [thrush]
-created: 2026-12-16
+unit_id: toolkit-api
+name: thrush
+created_at: "2026-12-16T01:37:49+08:00"
 generated: {by: claude-code, at: "2026-12-16T01:37:37+08:00"}
 ---
 

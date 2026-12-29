@@ -4,9 +4,9 @@ id: anfs-3ba3w
 title: "The git hooks run nowhere: core.hooksPath names core's runner at sources/core, gone since anfs-mku3m"
 kind: bug
 state: done
-unit: toolkit-api
-created: 2026-12-24
-closed: 2026-12-24
+unit_id: toolkit-api
+created_at: "2026-12-24T08:35:56+08:00"
+closed_at: "2026-12-24T08:36:11+08:00"
 generated: {by: claude-code, at: "2026-12-24T08:29:15+08:00"}
 ---
 

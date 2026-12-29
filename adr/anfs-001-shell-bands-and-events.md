@@ -1,9 +1,9 @@
 ---
 type: adr
 title: "ADR anfs-001: Shell load-order bands and in-shell events"
-date: 2026-12-11
+created_at: "2026-12-11T13:35:43+08:00"
 status: accepted
-decision-makers: ["Roberto, with Claude"]
+decision_makers: ["Roberto, with Claude"]
 ---
 
 # ADR anfs-001: Shell load-order bands and in-shell events

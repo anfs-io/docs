@@ -3,7 +3,6 @@ type: unit
 id: metal
 objective: "An image resource installs onto hardware over the network as it builds into a qcow2 — one image resource for a host, rehearsed in VMs, proven on a real machine"
 state: idea
-v1_status: "pending"
 ---
 
 Outline only. Write the plans after `machine-images` is complete and `deploy` has its proxmox

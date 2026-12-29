@@ -4,12 +4,12 @@ id: anfs-8wr6
 title: "Zero to hero 3: answer server, per-node installer answers by MAC"
 kind: task
 state: dropped
-unit: machine-images
-after: [anfs-1o1r]
+unit_id: machine-images
+after_ids: [anfs-1o1r]
 tags: [deferred, zero-to-hero]
-alias: [goulash]
-created: 2026-12-17
-closed: 2026-12-29
+name: goulash
+created_at: "2026-12-17T19:55:22+08:00"
+closed_at: "2026-12-29T10:00:34+08:00"
 generated: {by: claude-code, at: "2026-12-17T19:54:55+08:00"}
 ---
 

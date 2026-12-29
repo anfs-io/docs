@@ -4,10 +4,8 @@ id: anfs-n2t5
 title: "herdr via brew on Linux"
 kind: plan
 state: done
-unit: firstmate-foundation
-alias: [firstmate-foundation/01]
-created: 2026-10-10
-v1_status: "complete"
+unit_id: firstmate-foundation
+created_at: "2026-10-10T22:42:36-04:00"
 ---
 
 # Plan 01: herdr via brew on Linux

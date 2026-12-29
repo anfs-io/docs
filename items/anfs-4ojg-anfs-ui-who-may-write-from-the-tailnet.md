@@ -4,10 +4,10 @@ id: anfs-4ojg
 title: "anfs-ui: who may write from the tailnet (phone read-only?)"
 kind: idea
 state: draft
-unit: toolkit-api
+unit_id: toolkit-api
 needs: person
-alias: [ladder]
-created: 2026-12-16
+name: ladder
+created_at: "2026-12-16T08:50:39+08:00"
 generated: {by: claude-code, at: "2026-12-16T08:50:39+08:00"}
 ---
 

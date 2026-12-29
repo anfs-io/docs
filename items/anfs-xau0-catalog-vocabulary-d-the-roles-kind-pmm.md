@@ -4,10 +4,10 @@ id: anfs-xau0
 title: "Catalog vocabulary (d): the roles/ kind, pmm's .yml Ansible provisioner, cim's roles moved"
 kind: plan
 state: draft
-unit: machines
-after: [anfs-fxou]
-alias: [cello]
-created: 2026-12-17
+unit_id: machines
+after_ids: [anfs-fxou]
+name: cello
+created_at: "2026-12-17T17:44:42+08:00"
 generated: {by: claude-code, at: "2026-12-17T17:41:16+08:00"}
 ---
 

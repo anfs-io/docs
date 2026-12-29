@@ -4,9 +4,9 @@ id: anfs-tbopc
 title: "chorus search: the one-phrase hint is quadratic in the output (25 s at 768 rows, 2.5 s at 200)"
 kind: bug
 state: done
-unit: chorus
-created: 2026-12-19
-closed: 2026-12-20
+unit_id: chorus
+created_at: "2026-12-19T23:22:10+08:00"
+closed_at: "2026-12-20T06:52:39+08:00"
 generated: {by: claude-code, at: "2026-12-19T23:19:33+08:00"}
 ---
 

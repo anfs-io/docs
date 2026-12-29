@@ -4,11 +4,11 @@ id: anfs-pfjaa
 title: "The docs store's layout: a section per kind of document, each written by one tool (format 3)"
 kind: plan
 state: dropped
-unit: dsm
-after: [anfs-rp3dk]
-alias: [venture]
-created: 2026-12-25
-closed: 2026-12-28
+unit_id: dsm
+after_ids: [anfs-rp3dk]
+name: venture
+created_at: "2026-12-25T20:31:43+08:00"
+closed_at: "2026-12-28T17:34:35+08:00"
 generated: {by: claude-code, at: "2026-12-25T20:31:24+08:00"}
 ---
 

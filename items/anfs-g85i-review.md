@@ -4,11 +4,10 @@ id: anfs-g85i
 title: "Review of space management (2026-12-14)"
 kind: plan
 state: ready
-unit: wsm-spaces
-alias: [nettle, wsm-spaces/06]
-created: 2026-12-14
+unit_id: wsm-spaces
+name: nettle
+created_at: "2026-12-14T11:23:51+08:00"
 objective: "How spaces work today, everything wsm (and psm, vsm) puts into a space directory and whether it can reach git, where a space's fnox.toml goes, the doc/code mismatches, and the decisions for the person"
-v1_status: "review"
 ---
 
 # 06 — Review of space management (2026-12-14)

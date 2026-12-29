@@ -3,7 +3,6 @@ type: unit
 id: prompts
 objective: "The prompt has the same polish in bash as p10k gives zsh, and one package owns it in each shell, so a framework's theme and a cross-shell prompt never fight"
 state: idea
-v1_status: "idea 2026-12-12; bash's default theme done (powerbash10k, stack/oh-my-bash 0.1.2); the rest to come back to"
 ---
 
 # prompts

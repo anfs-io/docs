@@ -4,11 +4,11 @@ id: anfs-z5jx6
 title: "Linear task backend: remote, its token in vsm, built when a project or partnership asks"
 kind: idea
 state: dropped
-unit: dsm
-after: [anfs-m8uj0]
-alias: [jasmine]
-created: 2026-12-28
-closed: 2026-12-28
+unit_id: dsm
+after_ids: [anfs-m8uj0]
+name: jasmine
+created_at: "2026-12-28T11:26:30+08:00"
+closed_at: "2026-12-28T16:39:17+08:00"
 generated: {by: claude-code, at: "2026-12-28T11:26:22+08:00"}
 ---
 

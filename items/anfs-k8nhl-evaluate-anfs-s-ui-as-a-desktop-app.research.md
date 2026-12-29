@@ -1,6 +1,6 @@
 ---
 type: research
-date: 2026-12-24
+created_at: "2026-12-24T15:31:47+08:00"
 description: "A desktop shell adds a second runtime, signing and an updater for gains a finished PWA mostly gives; stay a web app, finish the PWA, a native shell only for tray and hotkey"
 generated: {by: claude-code, at: "2026-12-24T15:29:19+08:00"}
 ---

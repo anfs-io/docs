@@ -4,10 +4,10 @@ id: anfs-8f6o
 title: "ppm: a resource handler's seed counts as installed"
 kind: idea
 state: dropped
-unit: catalog
+unit_id: catalog
 tags: [toolkit]
-created: 2026-12-14
-closed: 2026-12-17
+created_at: "2026-12-14T14:00:00+08:00"
+closed_at: "2026-12-17T18:18:24+08:00"
 ---
 
 # ppm: a resource handler's seed counts as installed

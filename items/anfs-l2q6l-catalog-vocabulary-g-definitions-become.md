@@ -4,9 +4,9 @@ id: anfs-l2q6l
 title: "Catalog vocabulary (g): definitions become resources, the resources kind becomes blueprints"
 kind: plan
 state: done
-unit: catalog
-created: 2026-12-22
-closed: 2026-12-22
+unit_id: catalog
+created_at: "2026-12-22T02:45:05+08:00"
+closed_at: "2026-12-22T02:59:27+08:00"
 generated: {by: claude-code, at: "2026-12-22T02:44:35+08:00"}
 ---
 

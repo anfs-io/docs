@@ -4,10 +4,9 @@ id: anfs-orrt
 title: "the spec: our CloudEvents 1.0 profile, standalone, with conformance"
 kind: plan
 state: done
-unit: agents
-alias: [agents/05]
-created: 2026-10-23
-closed: 2026-12-24
+unit_id: agents
+created_at: "2026-10-23T16:07:13-04:00"
+closed_at: "2026-12-24T17:42:27+08:00"
 ---
 
 # Plan 05 — the spec: our CloudEvents 1.0 profile, standalone, with conformance

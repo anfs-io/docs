@@ -4,10 +4,10 @@ id: anfs-wvhe
 title: "pmm: drive an interactive installer (keys plus screen/serial matching)"
 kind: plan
 state: ready
-unit: machine-images
+unit_id: machine-images
 priority: 1
-alias: [gosling]
-created: 2026-12-17
+name: gosling
+created_at: "2026-12-17T19:38:17+08:00"
 generated: {by: claude-code, at: "2026-12-17T19:37:55+08:00"}
 ---
 

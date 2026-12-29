@@ -4,9 +4,9 @@ id: anfs-tt0e
 title: "GitLab as a pcm container in stack (containers/gitlab, GitLab's official image)"
 kind: idea
 state: ready
-unit: pcm
-alias: [pilgrim]
-created: 2026-12-17
+unit_id: pcm
+name: pilgrim
+created_at: "2026-12-17T10:27:08+08:00"
 generated: {by: claude-code, at: "2026-12-17T10:26:16+08:00"}
 ---
 

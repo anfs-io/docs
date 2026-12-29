@@ -4,9 +4,9 @@ id: anfs-dlj3o
 title: "check.bats: 'the cache: found again' fails on main (no #w user.list line)"
 kind: bug
 state: done
-unit: chorus
-created: 2026-12-18
-closed: 2026-12-20
+unit_id: chorus
+created_at: "2026-12-18T14:01:32+08:00"
+closed_at: "2026-12-20T07:59:37+08:00"
 generated: {by: claude-code, at: "2026-12-18T14:01:22+08:00"}
 ---
 

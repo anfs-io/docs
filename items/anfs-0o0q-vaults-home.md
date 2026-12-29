@@ -4,9 +4,8 @@ id: anfs-0o0q
 title: "`~/vaults` is where vaults are; no registry, no scan"
 kind: plan
 state: done
-unit: ovm
-alias: [ovm/03]
-created: 2026-10-21
+unit_id: ovm
+created_at: "2026-10-21T23:13:41-04:00"
 ---
 
 # Plan 03 — `~/vaults` is where vaults are; no registry, no scan

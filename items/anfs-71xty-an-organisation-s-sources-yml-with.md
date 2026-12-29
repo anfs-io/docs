@@ -4,10 +4,10 @@ id: anfs-71xty
 title: "An organisation's sources.yml with repositories:, read in place (no links in ~/.config/anfs)"
 kind: plan
 state: dropped
-unit: config
-alias: [myrtle]
-created: 2026-12-27
-closed: 2026-12-27
+unit_id: config
+name: myrtle
+created_at: "2026-12-27T02:31:40+08:00"
+closed_at: "2026-12-27T02:49:41+08:00"
 generated: {by: claude-code, at: "2026-12-27T02:31:33+08:00"}
 ---
 

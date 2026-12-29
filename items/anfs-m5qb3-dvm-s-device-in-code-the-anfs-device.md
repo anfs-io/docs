@@ -4,11 +4,11 @@ id: anfs-m5qb3
 title: "dvm's device in code: the anfs device command, the devices/ kind, DEVICE_<device> accounts, keys"
 kind: task
 state: draft
-unit: remote-agents
-after: [anfs-udzpy]
+unit_id: remote-agents
+after_ids: [anfs-udzpy]
 tags: [fleet]
-alias: [millpond]
-created: 2026-12-24
+name: millpond
+created_at: "2026-12-24T02:03:42+08:00"
 generated: {by: claude-code, at: "2026-12-24T02:02:37+08:00"}
 ---
 

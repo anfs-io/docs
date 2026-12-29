@@ -4,8 +4,8 @@ id: anfs-i198n
 title: "psm scope.bats: ls inside an organisation's folder fails on main"
 kind: task
 state: draft
-alias: [truffle]
-created: 2026-12-23
+name: truffle
+created_at: "2026-12-23T07:43:27+08:00"
 generated: {by: claude-code, at: "2026-12-23T07:43:27+08:00"}
 ---
 

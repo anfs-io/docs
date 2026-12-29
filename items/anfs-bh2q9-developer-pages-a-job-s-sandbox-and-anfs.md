@@ -4,10 +4,10 @@ id: anfs-bh2q9
 title: "Developer pages: a job's sandbox, and anfs on one machine, each with a diagram"
 kind: task
 state: done
-unit: agm
-alias: [rebel]
-created: 2026-12-29
-closed: 2026-12-29
+unit_id: agm
+name: rebel
+created_at: "2026-12-29T09:26:09+08:00"
+closed_at: "2026-12-29T09:58:50+08:00"
 generated: {by: claude, at: "2026-12-29T09:26:01+08:00"}
 ---
 

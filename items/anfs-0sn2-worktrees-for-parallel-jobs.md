@@ -4,10 +4,10 @@ id: anfs-0sn2
 title: "Worktrees for parallel jobs (`~/work`, `anfs work`)"
 kind: task
 state: draft
-unit: dev-source
+unit_id: dev-source
 tags: [now-units]
-alias: [pheasant]
-created: 2026-10-14
+name: pheasant
+created_at: "2026-10-14T14:00:00+08:00"
 ---
 
 # Worktrees for parallel jobs (`~/work`, `anfs work`)

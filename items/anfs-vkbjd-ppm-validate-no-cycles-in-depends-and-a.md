@@ -4,11 +4,11 @@ id: anfs-vkbjd
 title: "ppm validate: no cycles in depends, and a tool calls only the packages it declares"
 kind: task
 state: draft
-unit: ppm
-created: 2026-12-24
+unit_id: ppm
+created_at: "2026-12-24T11:41:46+08:00"
 generated: {by: claude-code, at: "2026-12-24T11:41:46+08:00"}
 needs: person
-alias: [snow]
+name: snow
 ---
 
 # ppm validate: no cycles in depends, and a tool calls only the packages it declares

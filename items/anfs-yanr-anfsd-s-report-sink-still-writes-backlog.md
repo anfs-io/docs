@@ -4,11 +4,11 @@ id: anfs-yanr
 title: "anfsd's report sink still writes BACKLOG.md (format 1) into the docs repo"
 kind: bug
 state: dropped
-unit: remote-agents
+unit_id: remote-agents
 needs: person
-repos: [core, runtime]
-created: 2026-12-15
-closed: 2026-12-24
+repo_names: [kernel, runtime]
+created_at: "2026-12-15T21:07:53+08:00"
+closed_at: "2026-12-24T17:45:48+08:00"
 generated: {by: claude-code, at: "2026-12-15T21:07:53+08:00"}
 ---
 

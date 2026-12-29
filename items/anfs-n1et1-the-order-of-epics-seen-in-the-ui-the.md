@@ -4,10 +4,10 @@ id: anfs-n1et1
 title: "The order of epics, seen in the ui: the person's roadmap by epic, not by item"
 kind: idea
 state: draft
-unit: ui
-after: [anfs-s38n0]
-alias: [shale]
-created: 2026-12-27
+unit_id: ui
+after_ids: [anfs-s38n0]
+name: shale
+created_at: "2026-12-27T11:35:56+08:00"
 generated: {by: claude-code, at: "2026-12-27T11:35:48+08:00"}
 ---
 

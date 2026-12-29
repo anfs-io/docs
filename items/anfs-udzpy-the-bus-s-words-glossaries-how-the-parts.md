@@ -4,9 +4,9 @@ id: anfs-udzpy
 title: "The bus's words: glossaries, How the parts talk, and the renames they ask for"
 kind: task
 state: draft
-unit: agents
-alias: [ermine]
-created: 2026-12-24
+unit_id: agents
+name: ermine
+created_at: "2026-12-24T01:46:52+08:00"
 generated: {by: claude-code, at: "2026-12-24T01:43:02+08:00"}
 ---
 

@@ -4,10 +4,10 @@ id: anfs-c0gi
 title: "Zero-touch joining: the tailnet, the bus, and onboarding at package install"
 kind: idea
 state: draft
-unit: setup
+unit_id: setup
 tags: [fleet]
-alias: [cotton]
-created: 2026-12-16
+name: cotton
+created_at: "2026-12-16T01:59:07+08:00"
 generated: {by: claude-code, at: "2026-12-16T01:59:07+08:00"}
 ---
 

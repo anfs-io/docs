@@ -1,6 +1,6 @@
 ---
 type: research
-date: 2026-12-21
+created_at: "2026-12-21T09:45:30+08:00"
 description: "Survey: Tailscale invites vs shares, roles, posture; GitHub collaborators and Apps; NATS accounts; offboarding; bootstraps"
 generated: {by: claude-code, at: "2026-12-21T09:43:52+08:00"}
 ---

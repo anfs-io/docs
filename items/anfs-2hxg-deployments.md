@@ -4,10 +4,9 @@ id: anfs-2hxg
 title: "Deployments over OpenTofu"
 kind: plan
 state: dropped
-unit: deploy
-alias: [deploy/03]
-created: 2026-10-13
-closed: 2026-12-24
+unit_id: deploy
+created_at: "2026-10-13T09:25:07-04:00"
+closed_at: "2026-12-24T17:45:36+08:00"
 ---
 
 # Plan 03 — Deployments over OpenTofu

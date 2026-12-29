@@ -4,9 +4,9 @@ id: anfs-nqfrx
 title: "pcm container for Headscale: a self-hosted control server for tsm, later on a cloud host"
 kind: plan
 state: done
-unit: tsm
-created: 2026-12-22
-closed: 2026-12-22
+unit_id: tsm
+created_at: "2026-12-22T02:45:05+08:00"
+closed_at: "2026-12-22T02:48:47+08:00"
 generated: {by: claude-code, at: "2026-12-22T02:44:36+08:00"}
 ---
 

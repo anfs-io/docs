@@ -4,11 +4,9 @@ id: anfs-rut0
 title: "declared wraps"
 kind: plan
 state: done
-unit: secrets
-alias: [secrets/02]
-created: 2026-12-12
+unit_id: secrets
+created_at: "2026-12-12T18:35:51+08:00"
 objective: "A package declares the variables its command reads in package.yml, and stack/fnox wraps every declared command at shell start from one generated file; no package ships a *-secrets.sh"
-v1_status: "built 2026-12-12, merged (core 5061984 and stack)"
 ---
 
 # Plan 02: declared wraps

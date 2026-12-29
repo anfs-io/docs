@@ -4,9 +4,9 @@ id: anfs-mtsyn
 title: "Space repositories as sources: source: on a repository entry; links: and stores.also removed"
 kind: plan
 state: done
-unit: wsm-spaces
-created: 2026-12-22
-closed: 2026-12-22
+unit_id: wsm-spaces
+created_at: "2026-12-22T05:34:48+08:00"
+closed_at: "2026-12-22T06:09:49+08:00"
 generated: {by: claude-code, at: "2026-12-22T05:34:40+08:00"}
 ---
 

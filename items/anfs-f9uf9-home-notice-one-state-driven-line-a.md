@@ -4,9 +4,9 @@ id: anfs-f9uf9
 title: "Home notice: one state-driven line, a button, a session dismiss; plugins add theirs"
 kind: task
 state: done
-unit: ui
-created: 2026-12-19
-closed: 2026-12-19
+unit_id: ui
+created_at: "2026-12-19T07:03:56+08:00"
+closed_at: "2026-12-19T07:03:56+08:00"
 generated: {by: claude-code, at: "2026-12-19T06:57:44+08:00"}
 ---
 

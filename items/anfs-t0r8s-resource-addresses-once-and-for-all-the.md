@@ -4,9 +4,9 @@ id: anfs-t0r8s
 title: "Resource addresses once and for all: the organisation as the namespace, repos as storage"
 kind: idea
 state: done
-unit: config
-created: 2026-12-22
-closed: 2026-12-22
+unit_id: config
+created_at: "2026-12-22T10:23:15+08:00"
+closed_at: "2026-12-22T15:15:11+08:00"
 generated: {by: claude-code, at: "2026-12-22T10:22:50+08:00"}
 ---
 

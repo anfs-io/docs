@@ -4,10 +4,10 @@ id: anfs-dmmqr
 title: "Digests: chorus digest writes a periodic roll-up per unit and space, an agent's starting point"
 kind: plan
 state: dropped
-unit: chorus
-after: [anfs-adru2]
-created: 2026-12-19
-closed: 2026-12-20
+unit_id: chorus
+after_ids: [anfs-adru2]
+created_at: "2026-12-19T12:46:16+08:00"
+closed_at: "2026-12-20T06:13:33+08:00"
 generated: {by: claude-code, at: "2026-12-19T12:42:51+08:00"}
 ---
 

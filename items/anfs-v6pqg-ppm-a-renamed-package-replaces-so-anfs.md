@@ -4,9 +4,9 @@ id: anfs-v6pqg
 title: "ppm: a renamed package (replaces:), so anfs/tailscale becomes anfs/tsm without losing its cask"
 kind: plan
 state: draft
-unit: ppm
-alias: [hummus]
-created: 2026-12-22
+unit_id: ppm
+name: hummus
+created_at: "2026-12-22T17:25:40+08:00"
 generated: {by: claude-code, at: "2026-12-22T17:25:32+08:00"}
 ---
 

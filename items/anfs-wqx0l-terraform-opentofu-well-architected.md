@@ -5,9 +5,9 @@ title: "Terraform/OpenTofu well-architected auditor: scanners, a pillar review, 
 kind: plan
 state: draft
 needs: person
-alias: [jukebox]
-unit: audit
-created: 2026-12-20
+name: jukebox
+unit_id: audit
+created_at: "2026-12-20T09:16:34+08:00"
 ---
 
 # Terraform/OpenTofu well-architected auditor: scanners, a pillar review, mapped controls (eval)

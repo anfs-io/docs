@@ -1,7 +1,7 @@
 ---
 plan: agents/06-coordinator (06b)
 job: agents-06b
-date: 2026-10-24
+created_at: "2026-10-24T12:30:32-04:00"
 ---
 
 # Log: agents/06b, the Claude adapter, settings ownership, the inbox line

@@ -4,10 +4,10 @@ id: anfs-fz216
 title: "The anfs space's report flow on the coordinator: fix rules, maintainer, prompts/, post_merge removed"
 kind: task
 state: draft
-unit: agents
-after: [anfs-0y7yr]
-alias: [zipper]
-created: 2026-12-24
+unit_id: agents
+after_ids: [anfs-0y7yr]
+name: zipper
+created_at: "2026-12-24T02:38:12+08:00"
 generated: {by: claude-code, at: "2026-12-24T02:37:35+08:00"}
 ---
 

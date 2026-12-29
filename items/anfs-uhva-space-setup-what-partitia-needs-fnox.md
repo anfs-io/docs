@@ -4,10 +4,9 @@ id: anfs-uhva
 title: "space setup: what partitia needs (fnox 1Password provider per space, non-interactive, shell…"
 kind: bug
 state: ready
-unit: report
-alias: [oven]
-report: r-20261022-4
-created: 2026-10-23
+unit_id: report
+name: oven
+created_at: "2026-10-23T14:00:00+08:00"
 ---
 
 Status: open

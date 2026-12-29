@@ -4,9 +4,9 @@ id: anfs-knykc
 title: "coordinate written down and versioned: what holding a space's coordinator means"
 kind: task
 state: draft
-unit: agents
-alias: [lookout]
-created: 2026-12-28
+unit_id: agents
+name: lookout
+created_at: "2026-12-28T11:07:13+08:00"
 generated: {by: claude-code, at: "2026-12-28T11:07:05+08:00"}
 ---
 

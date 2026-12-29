@@ -3,7 +3,6 @@ type: unit
 id: cli
 objective: "Every tool's command line reads the same — the same groups, and every list in one shape"
 state: idea
-v1_status: "pending; 03–05 added 2026-12-12 (help and colour, summary and next, -i), before setup/06"
 ---
 
 The tools grew one at a time, and their command lines show it. psm puts its main kind in a

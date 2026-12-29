@@ -4,9 +4,9 @@ id: anfs-xuaax
 title: "pcm cannot say where a service's data is (PCM_VOLUMES_HOME): cim computes it from XDG"
 kind: idea
 state: draft
-unit: pcm
-alias: [curlew]
-created: 2026-12-17
+unit_id: pcm
+name: curlew
+created_at: "2026-12-17T23:35:20+08:00"
 generated: {by: claude-code, at: "2026-12-17T23:26:47+08:00"}
 ---
 

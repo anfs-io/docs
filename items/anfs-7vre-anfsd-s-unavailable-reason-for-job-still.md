@@ -4,9 +4,9 @@ id: anfs-7vre
 title: "anfsd's unavailable reason for job: still names anfs-dev/dev"
 kind: bug
 state: draft
-unit: agents
-alias: [fudge]
-created: 2026-12-17
+unit_id: agents
+name: fudge
+created_at: "2026-12-17T00:59:41+08:00"
 generated: {by: claude-code, at: "2026-12-17T00:59:17+08:00"}
 ---
 

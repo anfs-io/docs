@@ -4,10 +4,8 @@ id: anfs-ejzr
 title: "Installed Package Tracking with Stale File Cleanup"
 kind: plan
 state: done
-unit: foundation
-alias: [foundation/06]
-created: 2026-03-21
-v1_status: "complete"
+unit_id: foundation
+created_at: "2026-03-21T06:28:09+08:00"
 ---
 
 # Plan 06 — Installed Package Tracking with Stale File Cleanup

@@ -4,10 +4,10 @@ id: anfs-d31t
 title: "anfs-dev after linker/02"
 kind: task
 state: draft
-unit: linker
+unit_id: linker
 tags: [sources]
-alias: [soup]
-created: 2026-10-22
+name: soup
+created_at: "2026-10-22T14:00:00+08:00"
 ---
 
 # anfs-dev after linker/02

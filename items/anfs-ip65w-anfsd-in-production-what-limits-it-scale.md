@@ -4,10 +4,10 @@ id: anfs-ip65w
 title: "anfsd in production: what limits it (scale, security, operations) and the items to make it ready"
 kind: task
 state: draft
-unit: agents
+unit_id: agents
 tags: [fleet]
-alias: [candy]
-created: 2026-12-24
+name: candy
+created_at: "2026-12-24T00:51:57+08:00"
 generated: {by: claude-code, at: "2026-12-24T00:51:56+08:00"}
 ---
 

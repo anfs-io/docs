@@ -4,11 +4,11 @@ id: anfs-4ekph
 title: "claude-port: import a project's Claude Code sessions from another Mac, as a claude package tool"
 kind: task
 state: done
-unit: harnesses
+unit_id: harnesses
 needs: person
-alias: [jigsaw]
-created: 2026-12-25
-closed: 2026-12-25
+name: jigsaw
+created_at: "2026-12-25T15:33:47+08:00"
+closed_at: "2026-12-25T15:50:59+08:00"
 generated: {by: claude-code, at: "2026-12-25T15:32:51+08:00"}
 ---
 

@@ -4,11 +4,11 @@ id: anfs-xhlj
 title: "anfs-ui UX review: critique and questions for the person"
 kind: plan
 state: done
-unit: toolkit-api
+unit_id: toolkit-api
 priority: 1
-repos: [core, stack]
-created: 2026-12-16
-closed: 2026-12-16
+repo_names: [kernel, extensions]
+created_at: "2026-12-16T07:53:24+08:00"
+closed_at: "2026-12-16T08:36:30+08:00"
 generated: {by: claude-code, at: "2026-12-16T07:49:59+08:00"}
 ---
 

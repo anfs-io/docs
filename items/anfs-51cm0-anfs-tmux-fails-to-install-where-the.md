@@ -4,9 +4,9 @@ id: anfs-51cm0
 title: "anfs/tmux fails to install where the package root is not the home: tpm finds no tmux.conf"
 kind: bug
 state: draft
-unit: setup
-alias: [frigate]
-created: 2026-12-22
+unit_id: setup
+name: frigate
+created_at: "2026-12-22T22:49:42+08:00"
 generated: {by: claude-code, at: "2026-12-22T22:49:33+08:00"}
 ---
 

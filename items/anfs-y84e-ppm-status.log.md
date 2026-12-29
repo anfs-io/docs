@@ -1,7 +1,7 @@
 ---
 plan: cli/02-ppm-status
 job: ppm-status
-date: 2026-10-19
+created_at: "2026-10-19T14:00:30-04:00"
 ---
 
 # Log — items/anfs-y84e-ppm-status.md

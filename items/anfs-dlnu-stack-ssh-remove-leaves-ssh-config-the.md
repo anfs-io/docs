@@ -4,8 +4,8 @@ id: anfs-dlnu
 title: "stack/ssh: remove leaves ~/.ssh/config, the Include line it added"
 kind: bug
 state: done
-unit: audit
-created: 2026-12-16
+unit_id: audit
+created_at: "2026-12-16T20:13:32+08:00"
 generated: {by: claude-code, at: "2026-12-16T20:10:55+08:00"}
 ---
 

@@ -4,10 +4,10 @@ id: anfs-g5i69
 title: "Evaluate: NVIDIA OpenShell vs our command policy, pmm VMs and pcm boxes (incorporate, lift)"
 kind: plan
 state: draft
-unit: design
+unit_id: design
 needs: person
-alias: [bonfire]
-created: 2026-12-22
+name: bonfire
+created_at: "2026-12-22T22:24:23+08:00"
 generated: {by: claude-code, at: "2026-12-22T22:22:31+08:00"}
 ---
 

@@ -4,10 +4,10 @@ id: anfs-krb5q
 title: "Activity: filter events by domain, level, source and time; events carry a severity"
 kind: task
 state: done
-unit: ui
-after: [anfs-n5llj]
-created: 2026-12-18
-repos: [core, stack]
+unit_id: ui
+after_ids: [anfs-n5llj]
+created_at: "2026-12-18T14:15:44+08:00"
+repo_names: [kernel, extensions]
 generated: {by: claude-code, at: "2026-12-18T14:15:38+08:00"}
 ---
 

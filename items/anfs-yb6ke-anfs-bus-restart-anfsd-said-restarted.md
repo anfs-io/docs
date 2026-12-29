@@ -4,10 +4,10 @@ id: anfs-yb6ke
 title: "anfs bus restart anfsd said restarted, but anfsd stayed stopped until anfs bus start"
 kind: bug
 state: draft
-unit: operations
+unit_id: operations
 tags: [fleet]
-alias: [theta]
-created: 2026-12-23
+name: theta
+created_at: "2026-12-23T10:44:05+08:00"
 generated: {by: claude-code, at: "2026-12-23T10:44:05+08:00"}
 ---
 

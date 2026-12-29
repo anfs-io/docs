@@ -4,9 +4,9 @@ id: anfs-gnla6
 title: "anfs setup runs stm, but the formula does not install stm: a fresh brew install's setup fails"
 kind: bug
 state: done
-unit: setup
-created: 2026-12-23
-closed: 2026-12-23
+unit_id: setup
+created_at: "2026-12-23T11:32:13+08:00"
+closed_at: "2026-12-23T11:48:31+08:00"
 generated: {by: claude-code, at: "2026-12-23T11:32:13+08:00"}
 ---
 

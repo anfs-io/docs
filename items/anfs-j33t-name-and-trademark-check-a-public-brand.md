@@ -4,9 +4,9 @@ id: anfs-j33t
 title: "Name and trademark check: a public brand from the chorus family, before registering a domain"
 kind: task
 state: dropped
-unit: website
-created: 2026-12-17
-closed: 2026-12-24
+unit_id: website
+created_at: "2026-12-17T11:28:29+08:00"
+closed_at: "2026-12-24T17:45:42+08:00"
 generated: {by: claude-code, at: "2026-12-17T11:28:28+08:00"}
 ---
 

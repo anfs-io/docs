@@ -4,10 +4,9 @@ id: anfs-lyx1
 title: "tsm.bats test 25 expects --yes to be rejected; core accepts -y/--yes on every command now"
 kind: bug
 state: done
-unit: tsm
-report: r-20261025-2
-created: 2026-10-25
-closed: 2026-10-29
+unit_id: tsm
+created_at: "2026-10-25T14:00:00+08:00"
+closed_at: "2026-10-29T14:00:00+08:00"
 generated: {by: claude-code, at: "2026-12-15T19:56:43+08:00"}
 ---
 

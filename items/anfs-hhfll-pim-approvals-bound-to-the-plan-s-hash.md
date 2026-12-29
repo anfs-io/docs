@@ -4,10 +4,10 @@ id: anfs-hhfll
 title: "pim: approvals bound to the plan's hash, with expiry; destroy and replace always the person's"
 kind: plan
 state: draft
-unit: deploy
-after: [anfs-w6lbp]
-alias: [crescent]
-created: 2026-12-22
+unit_id: deploy
+after_ids: [anfs-w6lbp]
+name: crescent
+created_at: "2026-12-22T17:15:20+08:00"
 generated: {by: claude-code, at: "2026-12-22T17:14:58+08:00"}
 ---
 

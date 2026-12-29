@@ -4,10 +4,10 @@ id: anfs-f8109
 title: "Settings: never checked reads Up to date: say Not checked yet until the first check"
 kind: bug
 state: draft
-unit: ui
-after: [anfs-x3638]
-alias: [encore]
-created: 2026-12-29
+unit_id: ui
+after_ids: [anfs-x3638]
+name: encore
+created_at: "2026-12-29T13:31:26+08:00"
 generated: {by: claude, at: "2026-12-29T13:31:17+08:00"}
 ---
 

@@ -3,7 +3,6 @@ type: unit
 id: distros
 objective: "It works on more Linux — ppm bootstraps and installs packages on Fedora, then Arch, with the cross-platform model unchanged"
 state: idea
-v1_status: "pending"
 ---
 
 Distros tier. Adds Linux distributions beyond Debian by extending the platform adapters, not by adding new install paths. Because brew and mise carry most software, each distro needs only: detection, brew's prerequisites, a `system` package adapter, `system.<distro>` entries in packages whose names differ from the `linux` fallback, and a VM test path.

@@ -4,9 +4,9 @@ id: anfs-rre5u
 title: "chorus: say store, not project, in check and skip (--project to --store, 'a repo project X governs')"
 kind: idea
 state: done
-unit: chorus
-created: 2026-12-19
-closed: 2026-12-20
+unit_id: chorus
+created_at: "2026-12-19T18:05:52+08:00"
+closed_at: "2026-12-20T07:59:40+08:00"
 generated: {by: claude-code, at: "2026-12-19T18:05:42+08:00"}
 ---
 

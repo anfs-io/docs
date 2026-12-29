@@ -1,6 +1,6 @@
 ---
 type: research
-date: 2026-12-16
+created_at: "2026-12-16T09:36:05+08:00"
 ---
 
 # anfs-1fws research: design tools, the handoff layer, and how teams work (2026-12-16)

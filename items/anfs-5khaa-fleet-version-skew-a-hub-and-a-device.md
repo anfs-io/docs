@@ -4,10 +4,10 @@ id: anfs-5khaa
 title: "Fleet version skew: a hub and a leaf one release apart, tested; an incompatible join refused"
 kind: task
 state: draft
-unit: remote-agents
+unit_id: remote-agents
 tags: [fleet]
-alias: [drawer]
-created: 2026-12-24
+name: drawer
+created_at: "2026-12-24T01:29:31+08:00"
 generated: {by: claude-code, at: "2026-12-24T01:22:18+08:00"}
 ---
 

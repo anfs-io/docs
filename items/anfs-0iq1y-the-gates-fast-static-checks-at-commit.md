@@ -4,9 +4,9 @@ id: anfs-0iq1y
 title: "The gates: fast static checks at commit, the whole at release; versions bumped at release only"
 kind: plan
 state: done
-unit: toolkit-api
-created: 2026-12-24
-closed: 2026-12-24
+unit_id: toolkit-api
+created_at: "2026-12-24T08:51:44+08:00"
+closed_at: "2026-12-24T17:41:58+08:00"
 generated: {by: claude-code, at: "2026-12-24T08:51:44+08:00"}
 ---
 

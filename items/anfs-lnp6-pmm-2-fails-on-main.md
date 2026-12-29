@@ -5,8 +5,8 @@ title: "pmm `image-validate.bats` 2 fails on main"
 kind: bug
 state: done
 tags: [toolkit]
-created: 2026-12-15
-closed: 2026-12-15
+created_at: "2026-12-15T19:32:15+08:00"
+closed_at: "2026-12-15T19:32:15+08:00"
 ---
 
 # pmm `image-validate.bats` 2 fails on main

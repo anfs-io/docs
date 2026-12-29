@@ -3,7 +3,6 @@ type: unit
 id: pcm
 objective: "pcm's own commands, one plan at a time, where no larger unit owns them"
 state: active
-v1_status: "01-run written 2026-10-22"
 ---
 
 pcm (podman compose services from anfs sources) changes mostly inside larger units (`stacks`,

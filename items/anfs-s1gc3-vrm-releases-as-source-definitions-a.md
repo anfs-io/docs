@@ -4,9 +4,9 @@ id: anfs-s1gc3
 title: "vrm: releases as source resources, a reconciled freeze in stages, plugins for the steps after it"
 kind: plan
 state: draft
-unit: audit
-alias: [lime]
-created: 2026-12-21
+unit_id: audit
+name: lime
+created_at: "2026-12-21T06:23:28+08:00"
 generated: {by: claude-code, at: "2026-12-21T06:23:20+08:00"}
 ---
 # vrm: releases as source resources, a reconciled freeze in stages, plugins for the steps after it

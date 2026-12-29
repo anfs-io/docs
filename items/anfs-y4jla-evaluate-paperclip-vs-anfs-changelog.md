@@ -4,11 +4,11 @@ id: anfs-y4jla
 title: "Evaluate: Paperclip vs anfs (changelog, approach, audience, extensions): a peer, lift its mechanisms"
 kind: idea
 state: draft
-unit: agents
+unit_id: agents
 needs: person
 tags: [ecosystem]
-alias: [bunny]
-created: 2026-12-26
+name: bunny
+created_at: "2026-12-26T09:47:44+08:00"
 generated: {by: claude-code, at: "2026-12-26T09:43:52+08:00"}
 ---
 

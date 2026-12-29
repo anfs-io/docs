@@ -4,9 +4,9 @@ id: anfs-r353
 title: "Catalog vocabulary (a): core and stack AGENTS.md say catalog, definition, kind"
 kind: plan
 state: done
-unit: catalog
-created: 2026-12-17
-closed: 2026-12-17
+unit_id: catalog
+created_at: "2026-12-17T17:44:42+08:00"
+closed_at: "2026-12-17T18:12:43+08:00"
 generated: {by: claude-code, at: "2026-12-17T17:41:09+08:00"}
 ---
 

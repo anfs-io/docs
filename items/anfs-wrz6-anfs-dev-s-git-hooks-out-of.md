@@ -4,10 +4,10 @@ id: anfs-wrz6
 title: "anfs-dev's git hooks out of `~/.config`"
 kind: idea
 state: draft
-unit: config
+unit_id: config
 tags: [toolkit]
-alias: [condor]
-created: 2026-10-22
+name: condor
+created_at: "2026-10-22T14:00:00+08:00"
 ---
 
 # anfs-dev's git hooks out of `~/.config`

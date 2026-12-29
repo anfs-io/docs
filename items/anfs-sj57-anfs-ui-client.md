@@ -4,9 +4,8 @@ id: anfs-sj57
 title: "anfs-ui talks to the toolkit API (reduced)"
 kind: plan
 state: done
-unit: toolkit-api
-alias: [toolkit-api/04]
-created: 2026-10-19
+unit_id: toolkit-api
+created_at: "2026-10-19T15:25:00-04:00"
 ---
 
 # Plan 04 — anfs-ui talks to the toolkit API (reduced)

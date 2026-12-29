@@ -4,9 +4,9 @@ id: anfs-3corl
 title: "wsm ls: a declared space never installed here shows '- - no id'; say 'not installed'"
 kind: task
 state: done
-unit: wsm-spaces
-created: 2026-12-23
-closed: 2026-12-23
+unit_id: wsm-spaces
+created_at: "2026-12-23T04:09:52+08:00"
+closed_at: "2026-12-23T05:57:31+08:00"
 generated: {by: claude-code, at: "2026-12-23T04:09:40+08:00"}
 ---
 

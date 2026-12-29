@@ -1,6 +1,6 @@
 ---
 type: research
-date: 2026-12-17
+created_at: "2026-12-17T20:08:32+08:00"
 ---
 
 # anfs-8om8 research: ctm, the tenant manager, against Proxmox VE and its tools

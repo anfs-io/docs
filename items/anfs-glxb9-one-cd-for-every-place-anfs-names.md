@@ -4,10 +4,10 @@ id: anfs-glxb9
 title: "One cd for every place anfs names: wrappers generated from the declarations, the gaps filled"
 kind: plan
 state: done
-unit: cli
-alias: [tycoon]
-created: 2026-12-29
-closed: 2026-12-29
+unit_id: cli
+name: tycoon
+created_at: "2026-12-29T08:18:28+08:00"
+closed_at: "2026-12-29T11:25:41+08:00"
 generated: {by: claude, at: "2026-12-29T08:18:20+08:00"}
 ---
 

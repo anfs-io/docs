@@ -4,10 +4,10 @@ id: anfs-q0464
 title: "The dashboard's job becomes task in the ui: Anfs::Jobs, its pages, labels and the old /jobs routes"
 kind: task
 state: draft
-unit: ui
-after: [anfs-udzpy]
-alias: [muskrat]
-created: 2026-12-24
+unit_id: ui
+after_ids: [anfs-udzpy]
+name: muskrat
+created_at: "2026-12-24T02:03:42+08:00"
 generated: {by: claude-code, at: "2026-12-24T02:02:38+08:00"}
 ---
 

@@ -4,9 +4,9 @@ id: anfs-hcn1g
 title: "ui dev reload: an edit to views/events.rb breaks pages until a restart (no Views::FilterSidebar)"
 kind: bug
 state: draft
-unit: ui
-alias: [buckle]
-created: 2026-12-18
+unit_id: ui
+name: buckle
+created_at: "2026-12-18T16:18:06+08:00"
 generated: {by: claude-code, at: "2026-12-18T16:17:43+08:00"}
 ---
 

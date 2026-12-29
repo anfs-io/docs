@@ -4,11 +4,11 @@ id: anfs-vkl9
 title: "cim network leg add|rm|list: router legs as cim's own interface (ctm calls it)"
 kind: task
 state: dropped
-unit: deploy
-after: [anfs-xd44]
-alias: [puma]
-created: 2026-12-17
-closed: 2026-12-29
+unit_id: deploy
+after_ids: [anfs-xd44]
+name: puma
+created_at: "2026-12-17T20:43:04+08:00"
+closed_at: "2026-12-29T11:29:27+08:00"
 generated: {by: claude-code, at: "2026-12-17T20:43:02+08:00"}
 ---
 

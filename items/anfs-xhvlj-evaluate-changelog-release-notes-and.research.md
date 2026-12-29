@@ -1,6 +1,6 @@
 ---
 type: research
-date: 2026-12-20
+created_at: "2026-12-20T17:25:12+08:00"
 description: "Nobody reconciles claims against shipped work end to end; keep deriving from items and trailers, lift authored notes, early trailer checks, evidence snapshots, doc tests"
 generated: {by: claude-code, at: "2026-12-20T17:23:50+08:00"}
 ---

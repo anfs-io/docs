@@ -4,9 +4,9 @@ id: anfs-lwwy7
 title: "Fix the tests failing on main in core and stack, at their cause"
 kind: task
 state: done
-unit: stacks
-created: 2026-12-21
-closed: 2026-12-21
+unit_id: stacks
+created_at: "2026-12-21T22:26:58+08:00"
+closed_at: "2026-12-21T22:26:58+08:00"
 generated: {by: claude-code, at: "2026-12-21T22:10:14+08:00"}
 ---
 

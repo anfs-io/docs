@@ -4,10 +4,10 @@ id: anfs-7hf2x
 title: "The ui answers 404 for a document's images: elk's screenshots do not show"
 kind: bug
 state: done
-unit: ui
-alias: [peacock]
-created: 2026-12-28
-closed: 2026-12-28
+unit_id: ui
+name: peacock
+created_at: "2026-12-28T17:31:36+08:00"
+closed_at: "2026-12-28T19:51:09+08:00"
 generated: {by: claude-code, at: "2026-12-28T17:31:28+08:00"}
 ---
 

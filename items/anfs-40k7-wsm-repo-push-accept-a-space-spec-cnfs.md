@@ -4,10 +4,9 @@ id: anfs-40k7
 title: "wsm repo push: accept a space spec (cnfs/) like repo list; hint for a bare id with no repositories"
 kind: bug
 state: done
-unit: report
-report: r-20261023-1
-created: 2026-10-23
-closed: 2026-10-23
+unit_id: report
+created_at: "2026-10-23T14:00:00+08:00"
+closed_at: "2026-10-23T14:00:00+08:00"
 ---
 
 Status: fixed in core 589bacf (2026-10-23)

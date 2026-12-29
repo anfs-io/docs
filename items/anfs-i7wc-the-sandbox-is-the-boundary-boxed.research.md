@@ -1,6 +1,6 @@
 ---
 type: research
-date: 2026-12-17
+created_at: "2026-12-17T17:02:34+08:00"
 ---
 
 # anfs-i7wc research: today's isolation, the subscription, two box shapes

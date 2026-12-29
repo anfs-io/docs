@@ -1,6 +1,6 @@
 ---
 type: review
-date: 2026-12-14
+created_at: "2026-12-14T13:19:45+08:00"
 description: The design for one anfs view of every host on the phone over the tailnet. Each UI stays on localhost, and one aggregating host gathers the others with `ssh host anfs connect` over Tailscale SSH, tagged hosts listed by tag. Also what tsm must provide, and the plans in order
 ---
 

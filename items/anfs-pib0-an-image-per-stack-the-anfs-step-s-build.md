@@ -4,9 +4,9 @@ id: anfs-pib0
 title: "an image per stack: the anfs step's build key follows its packages, not every source's commit"
 kind: idea
 state: draft
-unit: machines
-alias: [wolf]
-created: 2026-12-16
+unit_id: machines
+name: wolf
+created_at: "2026-12-16T08:15:58+08:00"
 generated: {by: claude-code, at: "2026-12-16T08:15:48+08:00"}
 ---
 

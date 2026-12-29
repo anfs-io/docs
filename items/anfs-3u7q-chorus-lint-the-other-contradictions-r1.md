@@ -4,9 +4,9 @@ id: anfs-3u7q
 title: "dsm lint: the other contradictions R1 names (commits for a draft item; merged, no log)"
 kind: idea
 state: draft
-unit: dsm
-alias: [fig]
-created: 2026-12-15
+unit_id: dsm
+name: fig
+created_at: "2026-12-15T19:37:20+08:00"
 generated: {by: claude-code, at: "2026-12-15T19:36:49+08:00"}
 ---
 

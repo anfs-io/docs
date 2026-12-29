@@ -4,9 +4,9 @@ id: anfs-772j
 title: "Extract anfs-web: the shared Roda base gem and base image target in core (anfs-ui unchanged)"
 kind: plan
 state: dropped
-unit: toolkit-api
-created: 2026-12-17
-closed: 2026-12-24
+unit_id: toolkit-api
+created_at: "2026-12-17T21:26:09+08:00"
+closed_at: "2026-12-24T17:45:38+08:00"
 generated: {by: claude-code, at: "2026-12-17T21:26:05+08:00"}
 ---
 

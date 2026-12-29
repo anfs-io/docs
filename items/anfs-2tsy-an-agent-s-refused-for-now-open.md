@@ -4,9 +4,9 @@ id: anfs-2tsy
 title: "An agent's `chorus skip`: refused for now, open"
 kind: idea
 state: done
-unit: chorus
-created: 2026-12-11
-closed: 2026-12-24
+unit_id: chorus
+created_at: "2026-12-11T14:00:00+08:00"
+closed_at: "2026-12-24T02:43:10+08:00"
 ---
 
 # An agent's `chorus skip`: refused for now, open

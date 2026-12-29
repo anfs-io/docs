@@ -4,9 +4,9 @@ id: anfs-khyn
 title: "Test implode and onboarding loops on a VM: install, implode, reinstall, upgrade from old"
 kind: task
 state: done
-unit: audit
-created: 2026-12-16
-closed: 2026-12-17
+unit_id: audit
+created_at: "2026-12-16T17:23:51+08:00"
+closed_at: "2026-12-17T14:21:36+08:00"
 generated: {by: claude-code, at: "2026-12-16T17:23:51+08:00"}
 ---
 

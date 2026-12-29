@@ -4,10 +4,10 @@ id: anfs-05xr
 title: "anfs tool validate's detail-json and detail-text always skip"
 kind: idea
 state: draft
-unit: cli
+unit_id: cli
 tags: [toolkit]
-alias: [scallop]
-created: 2026-12-14
+name: scallop
+created_at: "2026-12-14T14:00:00+08:00"
 ---
 
 # anfs tool validate's detail-json and detail-text always skip

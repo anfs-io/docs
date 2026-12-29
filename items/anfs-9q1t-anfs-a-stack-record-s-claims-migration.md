@@ -4,9 +4,9 @@ id: anfs-9q1t
 title: "anfs: a stack record's claims migration fails forever on a package no source has any more"
 kind: bug
 state: done
-unit: config
-created: 2026-12-16
-closed: 2026-12-16
+unit_id: config
+created_at: "2026-12-16T17:23:25+08:00"
+closed_at: "2026-12-16T17:44:27+08:00"
 generated: {by: claude-code, at: "2026-12-16T17:23:25+08:00"}
 ---
 

@@ -4,11 +4,11 @@ id: anfs-9oniv
 title: "ui items list: the Title column squeezed to a character or a few at desktop widths"
 kind: bug
 state: done
-unit: ui
-repos: [anfs/kernel, anfs/sdk]
-alias: [dimple]
-created: 2026-12-26
-closed: 2026-12-27
+unit_id: ui
+repo_names: [kernel, sdk]
+name: dimple
+created_at: "2026-12-26T23:59:30+08:00"
+closed_at: "2026-12-27T00:12:00+08:00"
 generated: {by: claude-code, at: "2026-12-26T23:59:22+08:00"}
 ---
 

@@ -4,11 +4,11 @@ id: anfs-d95zx
 title: "Clean install on node2 (the throwaway) through its own agent: implode, install, prove"
 kind: plan
 state: draft
-unit: setup
-after: [anfs-g3v89]
+unit_id: setup
+after_ids: [anfs-g3v89]
 tags: [fleet]
-alias: [sundial]
-created: 2026-12-22
+name: sundial
+created_at: "2026-12-22T19:28:35+08:00"
 generated: {by: claude-code, at: "2026-12-22T19:28:26+08:00"}
 ---
 

@@ -4,11 +4,11 @@ id: anfs-skck
 title: "A Linear-style ui over chorus items, for people who don't work in chat"
 kind: plan
 state: done
-unit: toolkit-api
+unit_id: toolkit-api
 priority: 0
-repos: [stack, core]
-created: 2026-12-16
-closed: 2026-12-16
+repo_names: [extensions, kernel]
+created_at: "2026-12-16T03:02:26+08:00"
+closed_at: "2026-12-16T04:03:17+08:00"
 generated: {by: claude-code, at: "2026-12-16T03:02:26+08:00"}
 ---
 

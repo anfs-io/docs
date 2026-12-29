@@ -1,7 +1,7 @@
 ---
 plan: notes/dev-speed (decision 7, option b)
 job: sink-commit
-date: 2026-10-24
+created_at: "2026-10-24T14:00:00+08:00"
 ---
 
 # Log: the report sink commits its own write

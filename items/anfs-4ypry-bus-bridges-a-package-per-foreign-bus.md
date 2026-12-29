@@ -4,9 +4,9 @@ id: anfs-4ypry
 title: "Bus bridges: a package per foreign bus (Kafka first) through CloudEvents' bindings, events only"
 kind: idea
 state: draft
-unit: agents
-alias: [duck]
-created: 2026-12-28
+unit_id: agents
+name: duck
+created_at: "2026-12-28T11:07:28+08:00"
 generated: {by: claude-code, at: "2026-12-28T11:07:20+08:00"}
 ---
 

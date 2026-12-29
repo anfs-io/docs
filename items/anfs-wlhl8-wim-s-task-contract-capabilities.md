@@ -4,10 +4,10 @@ id: anfs-wlhl8
 title: "wim's task contract: capabilities, conformance suite, Quire's native items behind it"
 kind: plan
 state: dropped
-unit: dsm
-alias: [river]
-created: 2026-12-28
-closed: 2026-12-28
+unit_id: dsm
+name: river
+created_at: "2026-12-28T11:24:53+08:00"
+closed_at: "2026-12-28T16:38:13+08:00"
 generated: {by: claude-code, at: "2026-12-28T13:30:00+08:00"}
 ---
 

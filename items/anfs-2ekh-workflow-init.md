@@ -4,9 +4,8 @@ id: anfs-2ekh
 title: "`ovm init` makes a vault workflow ready: pinned plugins, their settings, our templates"
 kind: plan
 state: done
-unit: ovm
-alias: [ovm/04b]
-created: 2026-10-22
+unit_id: ovm
+created_at: "2026-10-22T01:31:58-04:00"
 ---
 
 # Plan 04b — `ovm init` makes a vault workflow ready: pinned plugins, their settings, our templates

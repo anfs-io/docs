@@ -1,6 +1,6 @@
 ---
 type: research
-date: 2026-12-24
+created_at: "2026-12-24T01:24:08+08:00"
 description: "Of anfsd's 17 jobs, 12 are the bus's (moving events in, recording them, delivering them, keeping their receivers alive); 5 are the report-fixing work (event runs, the verdict, landing, approvals, the post-merge suite), which leaves anfsd for the coordinator and agm, ppm, dsm and anfs bug"
 generated: {by: claude-code, at: "2026-12-24T01:20:38+08:00"}
 ---

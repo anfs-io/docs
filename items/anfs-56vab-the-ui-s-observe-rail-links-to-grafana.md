@@ -4,10 +4,10 @@ id: anfs-56vab
 title: "The ui's Observe: rail links to Grafana, deep links from hosts, events and traces, Home tiles"
 kind: plan
 state: draft
-unit: ui
-after: [anfs-wt5vv]
-alias: [plow]
-created: 2026-12-19
+unit_id: ui
+after_ids: [anfs-wt5vv]
+name: plow
+created_at: "2026-12-19T12:46:16+08:00"
 generated: {by: claude-code, at: "2026-12-19T12:42:54+08:00"}
 ---
 

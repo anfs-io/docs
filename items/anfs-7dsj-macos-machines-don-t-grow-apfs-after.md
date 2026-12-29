@@ -4,9 +4,9 @@ id: anfs-7dsj
 title: "macOS machines don't grow APFS after disk: grows the tart disk"
 kind: bug
 state: done
-unit: machines
-created: 2026-12-15
-closed: 2026-12-24
+unit_id: machines
+created_at: "2026-12-15T20:24:26+08:00"
+closed_at: "2026-12-24T18:02:31+08:00"
 generated: {by: claude-code, at: "2026-12-15T20:24:26+08:00"}
 ---
 

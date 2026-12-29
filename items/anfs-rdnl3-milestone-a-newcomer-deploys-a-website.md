@@ -4,10 +4,10 @@ id: anfs-rdnl3
 title: "Epic: a newcomer deploys a website from the ui (docs, org pages, pim, one Deploy button)"
 kind: plan
 state: draft
-unit: deploy
+unit_id: deploy
 needs: person
-alias: [garlic]
-created: 2026-12-22
+name: garlic
+created_at: "2026-12-22T16:51:40+08:00"
 generated: {by: claude-code, at: "2026-12-22T16:51:32+08:00"}
 ---
 

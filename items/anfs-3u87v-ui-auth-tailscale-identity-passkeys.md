@@ -4,10 +4,10 @@ id: anfs-3u87v
 title: "ui auth (Tailscale identity, passkeys later) and a browser CLI for agents (chrome-devtools-axi)"
 kind: idea
 state: draft
-unit: ui
+unit_id: ui
 needs: person
-alias: [guppy]
-created: 2026-12-19
+name: guppy
+created_at: "2026-12-19T06:29:25+08:00"
 generated: {by: claude-code, at: "2026-12-19T06:28:22+08:00"}
 ---
 

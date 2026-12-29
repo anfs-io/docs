@@ -1,7 +1,7 @@
 ---
 plan: agents/06-coordinator (06c)
 job: agents-06c
-date: 2026-10-24
+created_at: "2026-10-24T15:48:34-04:00"
 ---
 
 # Log: agents/06c, OS notifications from anfsd, and each space's coordinator in the ui

@@ -4,10 +4,10 @@ id: anfs-5q0ek
 title: "Environment variables: one naming rule, ANFS_ for every public one and _HOME for the paths register"
 kind: plan
 state: draft
-unit: config
+unit_id: config
 needs: person
-alias: [pug]
-created: 2026-12-28
+name: pug
+created_at: "2026-12-28T12:02:25+08:00"
 generated: {by: claude-code, at: "2026-12-28T11:57:39+08:00"}
 ---
 

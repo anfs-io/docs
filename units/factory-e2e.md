@@ -3,7 +3,6 @@ type: unit
 id: factory-e2e
 objective: "You can trust it — a repeatable, outcome-checked test proves spec/PRD → Firstmate → herdr → Claude worker → merged code, inside a container"
 state: idea
-v1_status: "pending"
 ---
 
 The end-to-end proof for the factory path. A test feeds a markdown task spec (Tier 1) or a

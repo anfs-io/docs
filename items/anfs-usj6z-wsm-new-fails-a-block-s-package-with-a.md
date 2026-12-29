@@ -4,10 +4,10 @@ id: anfs-usj6z
 title: "wsm new fails: a block's package with a command but no section command is called"
 kind: bug
 state: done
-repos: [kernel]
-alias: [cobra]
-created: 2026-12-27
-closed: 2026-12-27
+repo_names: [kernel]
+name: cobra
+created_at: "2026-12-27T04:50:40+08:00"
+closed_at: "2026-12-27T05:03:57+08:00"
 generated: {by: claude-code, at: "2026-12-27T04:50:33+08:00"}
 ---
 

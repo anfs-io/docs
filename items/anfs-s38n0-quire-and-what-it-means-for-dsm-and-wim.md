@@ -4,9 +4,9 @@ id: anfs-s38n0
 title: "Quire: anfs's document types, their package and overrides, and the document layers"
 kind: plan
 state: ready
-unit: dsm
-alias: [pasture]
-created: 2026-12-28
+unit_id: dsm
+name: pasture
+created_at: "2026-12-28T16:48:09+08:00"
 generated: {by: claude-code, at: "2026-12-28T16:48:00+08:00"}
 ---
 

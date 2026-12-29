@@ -4,9 +4,9 @@ id: anfs-fpf99
 title: "dsm's blocked lint reads words in a linked item's slug as ids"
 kind: bug
 state: draft
-unit: dsm
-alias: [iris]
-created: 2026-12-28
+unit_id: dsm
+name: iris
+created_at: "2026-12-28T17:37:12+08:00"
 generated: {by: claude-code, at: "2026-12-28T17:37:04+08:00"}
 ---
 

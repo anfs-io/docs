@@ -3,7 +3,6 @@ type: unit
 id: secrets
 objective: "A tool's secrets reach it by convention. stack/fnox owns the provider and the wrapping, a package declares what its tool reads, and the person's source holds only the values"
 state: active
-v1_status: "built 2026-12-12 with the person (01, 02, 03; 03 not merged); after vsm/01 and vsm/02"
 ---
 
 # secrets

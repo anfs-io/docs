@@ -4,10 +4,10 @@ id: anfs-42ka
 title: "The pre-commit hook and a pathspec commit"
 kind: idea
 state: draft
-unit: workflow
+unit_id: workflow
 tags: [toolkit]
-alias: [brooch]
-created: 2026-10-19
+name: brooch
+created_at: "2026-10-19T14:00:00+08:00"
 ---
 
 # The pre-commit hook and a pathspec commit

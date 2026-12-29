@@ -4,12 +4,10 @@ id: anfs-zbtf
 title: "Push: exploration"
 kind: plan
 state: done
-unit: machines
-alias: [machines/05]
-created: 2026-12-14
-closed: 2026-12-24
+unit_id: machines
+created_at: "2026-12-14T09:52:10+08:00"
+closed_at: "2026-12-24T17:42:40+08:00"
 objective: "Where pushing images lives, and to which kinds of repository, for pmm and pcm"
-v1_status: "decided"
 ---
 
 # 05 — Push: exploration

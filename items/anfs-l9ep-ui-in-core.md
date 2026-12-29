@@ -4,9 +4,8 @@ id: anfs-l9ep
 title: "ui-in-core — log"
 kind: plan
 state: done
-unit: toolkit-api
-alias: [toolkit-api/00]
-created: 2026-10-19
+unit_id: toolkit-api
+created_at: "2026-10-19T14:00:00+08:00"
 ---
 
 # ui-in-core — log

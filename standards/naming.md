@@ -3,8 +3,8 @@ type: standard
 title: "Naming: front matter and metadata, Rails conventions"
 description: "One naming standard for a document store's front matter and dsm's index: Rails' conventions, OKF's fields as OKF names them, and the named exceptions"
 status: stable
-unit: dsm
-items: [anfs-gzh5w]
+unit_id: dsm
+item_ids: [anfs-gzh5w]
 generated: {by: claude-code, at: "2026-12-29T11:40:00+08:00"}
 ---
 

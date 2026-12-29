@@ -4,9 +4,9 @@ id: anfs-2vms6
 title: "Each tool's README says whether it owns, wraps or plugs what is under it"
 kind: task
 state: draft
-unit: platform
-alias: [herald]
-created: 2026-12-28
+unit_id: platform
+name: herald
+created_at: "2026-12-28T11:07:59+08:00"
 generated: {by: claude-code, at: "2026-12-28T11:07:51+08:00"}
 ---
 

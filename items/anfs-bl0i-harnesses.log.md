@@ -1,7 +1,7 @@
 ---
 plan: chorus/02-harnesses
 job: chorus-harnesses
-date: 2026-12-11
+created_at: "2026-12-11T18:45:45+08:00"
 summary: stack/chorus 0.2.0 with the OpenCode plugin and the Pi extension (the brief, every edit checked, CHORUS_AGENT in the agent's shell) and chorus hooks for three harnesses; tested by loading each adapter under Node with a fake API
 ---
 

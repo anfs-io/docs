@@ -4,10 +4,10 @@ id: anfs-edgwk
 title: "Retire the relocation: rename.sh, source update's flat move, the keepers' __relocate"
 kind: idea
 state: draft
-unit: deploy
+unit_id: deploy
 needs: person
-alias: [railway]
-created: 2026-12-24
+name: railway
+created_at: "2026-12-24T18:01:31+08:00"
 generated: {by: claude-code, at: "2026-12-24T18:00:49+08:00"}
 ---
 

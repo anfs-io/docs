@@ -4,10 +4,10 @@ id: anfs-0pj3
 title: "fnox on OpenBao: the vault provider with bao, AppRole login, cim's Proxmox token moved in"
 kind: plan
 state: ready
-unit: secrets
-after: [anfs-dnae]
-alias: [syrup]
-created: 2026-12-17
+unit_id: secrets
+after_ids: [anfs-dnae]
+name: syrup
+created_at: "2026-12-17T21:21:10+08:00"
 generated: {by: claude-code, at: "2026-12-17T21:21:07+08:00"}
 ---
 

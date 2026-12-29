@@ -1,6 +1,6 @@
 ---
 type: research
-date: 2026-12-19
+created_at: "2026-12-19T15:13:20+08:00"
 description: "TSDProxy does not close anfs-sakp8 and carries an unfixed admin bypass; tsbridge is the better of the two (unix-socket backends, no dashboard); the gap closes best with Tailscale's own serve to a unix socket or in the service's network namespace"
 generated: {by: claude-code, at: "2026-12-19T15:10:19+08:00"}
 ---

@@ -4,10 +4,10 @@ id: anfs-a173
 title: "stack ventoy.bats 3 and 4 fail on main"
 kind: idea
 state: draft
-unit: cli
+unit_id: cli
 tags: [toolkit]
-alias: [stonewall]
-created: 2026-12-14
+name: stonewall
+created_at: "2026-12-14T14:00:00+08:00"
 ---
 
 # stack ventoy.bats 3 and 4 fail on main

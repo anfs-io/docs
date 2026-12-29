@@ -4,9 +4,9 @@ id: anfs-01el
 title: "dsm list: an updated date (the item file's last commit), for the ui's Updated column"
 kind: idea
 state: draft
-unit: dsm
-alias: [scarf]
-created: 2026-12-16
+unit_id: dsm
+name: scarf
+created_at: "2026-12-16T09:46:39+08:00"
 generated: {by: claude-code, at: "2026-12-16T09:46:31+08:00"}
 ---
 

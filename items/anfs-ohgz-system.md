@@ -4,9 +4,8 @@ id: anfs-ohgz
 title: "`system`: the toolkit is a stack"
 kind: plan
 state: done
-unit: stacks
-alias: [stacks/02]
-created: 2026-10-19
+unit_id: stacks
+created_at: "2026-10-19T13:33:27-04:00"
 ---
 
 # Plan 02 — `system`: the toolkit is a stack

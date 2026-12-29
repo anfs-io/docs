@@ -3,7 +3,6 @@ type: unit
 id: shell-frameworks
 objective: "oh-my-zsh and oh-my-bash are packages of their own, each on its shell's package, so a shell can be installed plain and the framework added or removed on its own"
 state: active
-v1_status: "done 2026-12-12: 01, 02 and 03 merged and installed"
 ---
 
 # shell-frameworks

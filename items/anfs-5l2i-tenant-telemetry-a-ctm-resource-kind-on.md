@@ -4,10 +4,10 @@ id: anfs-5l2i
 title: "tenant telemetry: a ctm resource kind on its own instance"
 kind: idea
 state: draft
-unit: deploy
+unit_id: deploy
 tags: [deferred]
-alias: [slope]
-created: 2026-12-17
+name: slope
+created_at: "2026-12-17T22:17:29+08:00"
 generated: {by: claude-code, at: "2026-12-17T22:17:28+08:00"}
 ---
 

@@ -4,9 +4,9 @@ id: anfs-hwm1
 title: "Fresh Debian install fails on a held dpkg lock, said as psm not installed"
 kind: bug
 state: done
-closed: 2026-12-17
-unit: ppm
-created: 2026-12-17
+closed_at: "2026-12-17T01:07:06+08:00"
+unit_id: ppm
+created_at: "2026-12-17T01:07:06+08:00"
 generated: {by: claude-code, at: "2026-12-17T01:02:42+08:00"}
 ---
 

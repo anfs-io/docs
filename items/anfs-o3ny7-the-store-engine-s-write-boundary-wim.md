@@ -4,10 +4,10 @@ id: anfs-o3ny7
 title: "The store engine's write boundary: wim hands it values, not text (write.sh's writer goes)"
 kind: task
 state: ready
-unit: dsm
-after: [anfs-ucbxp]
-alias: [zinc]
-created: 2026-12-28
+unit_id: dsm
+after_ids: [anfs-ucbxp]
+name: zinc
+created_at: "2026-12-28T18:20:32+08:00"
 generated: {by: claude-code, at: "2026-12-28T18:20:23+08:00"}
 ---
 

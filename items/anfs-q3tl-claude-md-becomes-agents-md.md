@@ -4,10 +4,10 @@ id: anfs-q3tl
 title: "CLAUDE.md becomes AGENTS.md"
 kind: idea
 state: draft
-unit: harnesses
+unit_id: harnesses
 tags: [toolkit]
-alias: [ketchup]
-created: 2026-10-13
+name: ketchup
+created_at: "2026-10-13T14:00:00+08:00"
 ---
 
 # CLAUDE.md becomes AGENTS.md

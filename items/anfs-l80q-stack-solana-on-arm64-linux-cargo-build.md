@@ -4,9 +4,9 @@ id: anfs-l80q
 title: "stack/solana on arm64 Linux: cargo-build-sbf, anchor via avm on a source-built Agave, txtx"
 kind: task
 state: done
-unit: machines
-created: 2026-12-16
-closed: 2026-12-16
+unit_id: machines
+created_at: "2026-12-16T07:41:04+08:00"
+closed_at: "2026-12-16T08:15:12+08:00"
 generated: {by: claude-code, at: "2026-12-16T07:41:04+08:00"}
 ---
 

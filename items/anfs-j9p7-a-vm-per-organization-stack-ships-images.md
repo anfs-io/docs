@@ -5,10 +5,10 @@ title: "A VM per organization: stack ships images, an organization's source ship
 kind: plan
 state: done
 needs: person
-unit: machines
-after: [anfs-xe2c]
-created: 2026-12-16
-closed: 2026-12-16
+unit_id: machines
+after_ids: [anfs-xe2c]
+created_at: "2026-12-16T15:47:34+08:00"
+closed_at: "2026-12-16T18:13:20+08:00"
 generated: {by: claude-code, at: "2026-12-16T15:47:34+08:00"}
 ---
 

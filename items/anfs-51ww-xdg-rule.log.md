@@ -1,7 +1,7 @@
 ---
 plan: config/05-xdg-rule
 job: config-05
-date: 2026-10-22
+created_at: "2026-10-22T02:45:55-04:00"
 ---
 
 # Log: items/anfs-51ww-xdg-rule.md

@@ -4,9 +4,9 @@ id: anfs-49apq
 title: "Org step 1: docs-store ids, repository roles in space.yml, chorus reads spaces (no projects)"
 kind: plan
 state: done
-unit: chorus
-created: 2026-12-19
-closed: 2026-12-19
+unit_id: chorus
+created_at: "2026-12-19T17:13:36+08:00"
+closed_at: "2026-12-19T18:05:55+08:00"
 generated: {by: claude-code, at: "2026-12-19T17:13:33+08:00"}
 ---
 

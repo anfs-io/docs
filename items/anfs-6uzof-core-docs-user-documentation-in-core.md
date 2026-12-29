@@ -4,10 +4,10 @@ id: anfs-6uzof
 title: "core/docs: consumers' docs in core, always current; architecture, concepts, guides, reference"
 kind: plan
 state: ready
-unit: docs-cleanup
-created: 2026-12-18
-repos: [core, stack]
-alias: [rowan]
+unit_id: docs-cleanup
+created_at: "2026-12-18T11:53:16+08:00"
+repo_names: [kernel, extensions]
+name: rowan
 needs: [person]
 generated: {by: claude-code, at: "2026-12-18T11:45:48+08:00"}
 ---

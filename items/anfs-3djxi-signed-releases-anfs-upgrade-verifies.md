@@ -4,10 +4,10 @@ id: anfs-3djxi
 title: "Signed releases: anfs upgrade verifies the tags of core and of the sources a fleet pulls"
 kind: plan
 state: draft
-unit: setup
+unit_id: setup
 tags: [fleet]
-alias: [crown]
-created: 2026-12-24
+name: crown
+created_at: "2026-12-24T01:29:31+08:00"
 generated: {by: claude-code, at: "2026-12-24T01:22:22+08:00"}
 ---
 

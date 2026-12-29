@@ -4,10 +4,10 @@ id: anfs-t11yo
 title: "Architecture review: how every tool fits, and where anfs wraps, plugs or owns what is under it"
 kind: plan
 state: draft
-unit: design
+unit_id: design
 needs: person
-alias: [silver]
-created: 2026-12-28
+name: silver
+created_at: "2026-12-28T09:59:42+08:00"
 generated: {by: claude-code, at: "2026-12-28T09:59:34+08:00"}
 ---
 

@@ -4,9 +4,9 @@ id: anfs-ibu0
 title: "rsm's facts: the migration's day lists every item as added"
 kind: idea
 state: draft
-unit: report
-alias: [hermit]
-created: 2026-12-15
+unit_id: report
+name: hermit
+created_at: "2026-12-15T19:37:20+08:00"
 generated: {by: claude-code, at: "2026-12-15T19:36:49+08:00"}
 ---
 

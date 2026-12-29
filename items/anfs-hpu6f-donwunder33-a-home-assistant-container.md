@@ -4,11 +4,11 @@ id: anfs-hpu6f
 title: "donwunder33: a Home Assistant container (HomeKit Bridge to Apple Home)"
 kind: task
 state: draft
-unit: pcm
-after: [anfs-fdmwe]
+unit_id: pcm
+after_ids: [anfs-fdmwe]
 needs: person
-alias: [lion]
-created: 2026-12-22
+name: lion
+created_at: "2026-12-22T12:40:02+08:00"
 generated: {by: claude-code, at: "2026-12-22T12:39:53+08:00"}
 ---
 

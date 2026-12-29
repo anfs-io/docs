@@ -4,9 +4,9 @@ id: anfs-3cvx
 title: "Survey: off-the-shelf agent message-bus frameworks; adopt, or lift best practices"
 kind: plan
 state: done
-unit: agents
-created: 2026-12-16
-closed: 2026-12-16
+unit_id: agents
+created_at: "2026-12-16T23:04:19+08:00"
+closed_at: "2026-12-16T23:23:12+08:00"
 generated: {by: claude-code, at: "2026-12-16T23:04:18+08:00"}
 ---
 

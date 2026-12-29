@@ -4,10 +4,8 @@ id: anfs-za0p
 title: "Meta Library & Depends from YAML"
 kind: plan
 state: done
-unit: foundation
-alias: [foundation/05]
-created: 2026-03-21
-v1_status: "complete"
+unit_id: foundation
+created_at: "2026-03-21T06:28:09+08:00"
 ---
 
 # Plan 05 — Meta Library & Depends from YAML

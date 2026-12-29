@@ -4,10 +4,10 @@ id: anfs-2nyqr
 title: "dsm show (3.4 s), notice list (1.9 s), questions (0.6 s): read from the index and the store cache"
 kind: plan
 state: done
-unit: dsm
-after: [anfs-lpqdz]
-created: 2026-12-22
-closed: 2026-12-24
+unit_id: dsm
+after_ids: [anfs-lpqdz]
+created_at: "2026-12-22T09:37:18+08:00"
+closed_at: "2026-12-24T18:12:37+08:00"
 generated: {by: claude-code, at: "2026-12-22T09:37:10+08:00"}
 ---
 

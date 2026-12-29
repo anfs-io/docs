@@ -4,10 +4,10 @@ id: anfs-25m4x
 title: "anfs src: layered sources.yml (tool default, orgs' files, machine's) replaces user.yml, system.yml"
 kind: plan
 state: done
-unit: config
-after: [anfs-29jki]
-created: 2026-12-22
-closed: 2026-12-22
+unit_id: config
+after_ids: [anfs-29jki]
+created_at: "2026-12-22T09:33:18+08:00"
+closed_at: "2026-12-22T15:15:00+08:00"
 generated: {by: claude-code, at: "2026-12-22T09:32:42+08:00"}
 ---
 

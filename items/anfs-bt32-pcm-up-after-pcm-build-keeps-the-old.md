@@ -4,9 +4,9 @@ id: anfs-bt32
 title: "pcm up after pcm build keeps the old container on the old image"
 kind: bug
 state: done
-unit: pcm
-created: 2026-12-16
-closed: 2026-12-16
+unit_id: pcm
+created_at: "2026-12-16T04:59:41+08:00"
+closed_at: "2026-12-16T07:14:28+08:00"
 generated: {by: claude-code, at: "2026-12-16T04:59:41+08:00"}
 ---
 

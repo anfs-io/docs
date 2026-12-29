@@ -4,10 +4,10 @@ id: anfs-3fgrt
 title: "cim writes a site's README.md: what is deployed, in prose and Mermaid, from the site's assets"
 kind: idea
 state: dropped
-unit: deploy
-alias: [chess]
-created: 2026-12-18
-closed: 2026-12-29
+unit_id: deploy
+name: chess
+created_at: "2026-12-18T09:24:29+08:00"
+closed_at: "2026-12-29T11:18:57+08:00"
 generated: {by: claude-code, at: "2026-12-18T09:24:24+08:00"}
 ---
 

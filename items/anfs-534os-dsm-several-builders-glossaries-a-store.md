@@ -5,8 +5,8 @@ title: "dsm: several builders' glossaries a store, each with a scope (cnfs: one 
 kind: plan
 state: draft
 needs: person
-alias: [fern]
-created: 2026-12-25
+name: fern
+created_at: "2026-12-25T20:12:17+08:00"
 generated: {by: claude-code, at: "2026-12-25T20:12:08+08:00"}
 ---
 

@@ -4,9 +4,9 @@ id: anfs-jj5e3
 title: "cnfs runs wsm migrate: its space.yml files are two YAML documents and the old shape"
 kind: task
 state: done
-unit: wsm-spaces
-created: 2026-12-19
-closed: 2026-12-24
+unit_id: wsm-spaces
+created_at: "2026-12-19T18:05:52+08:00"
+closed_at: "2026-12-24T14:59:17+08:00"
 generated: {by: claude-code, at: "2026-12-19T18:05:40+08:00"}
 ---
 

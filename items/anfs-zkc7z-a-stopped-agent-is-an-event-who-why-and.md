@@ -4,9 +4,9 @@ id: anfs-zkc7z
 title: "A stopped agent is an event: who, why, and what it was doing; a stall seen before the stop"
 kind: plan
 state: draft
-unit: agm
-alias: [latte]
-created: 2026-12-27
+unit_id: agm
+name: latte
+created_at: "2026-12-27T12:06:51+08:00"
 generated: {by: claude-code, at: "2026-12-27T12:06:42+08:00"}
 ---
 

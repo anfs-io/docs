@@ -4,11 +4,11 @@ id: anfs-74cd8
 title: "A bus link across two fleets: LGAT's Mac a leaf of Roteoh's hub, scoped to the organisation lgat"
 kind: plan
 state: ready
-unit: remote-agents
+unit_id: remote-agents
 tags: [fleet]
 refs: [anfs-rrwzu, anfs-ceeb, anfs-tbur1, anfs-u8krt, anfs-c0gi, anfs-gu7u9, anfs-5g2cf]
-alias: [dresser]
-created: 2026-12-28
+name: dresser
+created_at: "2026-12-28T17:07:16+08:00"
 generated: {by: claude-code, at: "2026-12-28T17:03:37+08:00"}
 ---
 

@@ -4,9 +4,8 @@ id: anfs-k51h
 title: "Log: pcm/05-remove-when-down"
 kind: plan
 state: done
-unit: pcm
-alias: [pcm/05]
-created: 2026-10-22
+unit_id: pcm
+created_at: "2026-10-22T14:00:00+08:00"
 ---
 
 # Log: items/anfs-k51h-remove-when-down.md

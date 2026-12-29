@@ -4,9 +4,9 @@ id: anfs-r8v6b
 title: "Deferred: hosted/remote/replicated SQLite (D1, Turso, rqlite, LiteFS, Litestream) vs snapshots"
 kind: idea
 state: draft
-unit: ui
-alias: [stream]
-created: 2026-12-22
+unit_id: ui
+name: stream
+created_at: "2026-12-22T09:06:04+08:00"
 generated: {by: claude-code, at: "2026-12-22T09:04:36+08:00"}
 ---
 

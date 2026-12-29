@@ -4,10 +4,10 @@ id: anfs-iu9f
 title: "space.yml's `skills:` map form: still used, so kept by machines/08"
 kind: idea
 state: draft
-unit: machines
+unit_id: machines
 tags: [toolkit]
-alias: [stirrup]
-created: 2026-12-15
+name: stirrup
+created_at: "2026-12-15T19:32:15+08:00"
 ---
 
 # space.yml's `skills:` map form: still used, so kept by machines/08

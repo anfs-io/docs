@@ -4,9 +4,9 @@ id: anfs-tm7e
 title: "A pmm-machines skill: define and run VMs (pmm.yml), beside pmm-images"
 kind: idea
 state: draft
-unit: machines
-alias: [skating]
-created: 2026-12-17
+unit_id: machines
+name: skating
+created_at: "2026-12-17T10:27:08+08:00"
 generated: {by: claude-code, at: "2026-12-17T10:26:14+08:00"}
 ---
 

@@ -4,11 +4,11 @@ id: anfs-31njv
 title: "The Q&A on items: one question noun, every ask a question, in the ui and onboarding"
 kind: plan
 state: draft
-unit: dsm
+unit_id: dsm
 needs: person
 tags: [ui, onboarding]
-alias: [funnel]
-created: 2026-12-27
+name: funnel
+created_at: "2026-12-27T14:05:25+08:00"
 generated: {by: claude-code, at: "2026-12-27T14:05:17+08:00"}
 ---
 

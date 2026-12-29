@@ -4,10 +4,10 @@ id: anfs-rrwzu
 title: "Use cases across organisations: a consultancy on a client's bus, and a hosted monitoring service"
 kind: idea
 state: draft
-unit: tsm
+unit_id: tsm
 tags: [fleet]
-alias: [gravy]
-created: 2026-12-22
+name: gravy
+created_at: "2026-12-22T04:37:43+08:00"
 generated: {by: claude-code, at: "2026-12-22T04:37:35+08:00"}
 ---
 

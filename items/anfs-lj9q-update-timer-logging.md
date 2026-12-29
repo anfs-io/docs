@@ -4,10 +4,8 @@ id: anfs-lj9q
 title: "Update Timer, Debug Logging & User Messages"
 kind: plan
 state: done
-unit: foundation
-alias: [foundation/03]
-created: 2026-03-21
-v1_status: "complete"
+unit_id: foundation
+created_at: "2026-03-21T06:28:09+08:00"
 ---
 
 # Plan 03 — Update Timer, Debug Logging & User Messages

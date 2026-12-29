@@ -4,11 +4,11 @@ id: anfs-j9ru
 title: "anfs.io content: what anfs is today, and how to install it"
 kind: plan
 state: ready
-unit: website
-created: 2026-12-16
+unit_id: website
+created_at: "2026-12-16T08:21:50+08:00"
 generated: {by: claude-code, at: "2026-12-16T08:21:50+08:00"}
 needs: person
-alias: [twilight]
+name: twilight
 ---
 
 # anfs.io content: what anfs is today, and how to install it

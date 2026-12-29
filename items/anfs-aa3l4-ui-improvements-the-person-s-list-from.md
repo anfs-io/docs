@@ -4,9 +4,9 @@ id: anfs-aa3l4
 title: "UI improvements: the person's list from using the app (collected as found)"
 kind: plan
 state: draft
-unit: ui
-alias: [songbird]
-created: 2026-12-22
+unit_id: ui
+name: songbird
+created_at: "2026-12-22T19:30:23+08:00"
 generated: {by: claude-code, at: "2026-12-22T19:30:14+08:00"}
 ---
 

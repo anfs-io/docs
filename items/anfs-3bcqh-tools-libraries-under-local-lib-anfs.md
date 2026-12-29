@@ -4,10 +4,10 @@ id: anfs-3bcqh
 title: "Tools' libraries under ~/.local/lib/anfs/tools/<tool>: ANFS_LIB_HOME, lib.tools, adapters' new path"
 kind: task
 state: draft
-unit: config
-alias: [weasel]
+unit_id: config
+name: weasel
 needs: person
-created: 2026-12-28
+created_at: "2026-12-28T11:06:36+08:00"
 generated: {by: claude-code, at: "2026-12-28T11:06:28+08:00"}
 ---
 

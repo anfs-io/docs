@@ -4,9 +4,8 @@ id: anfs-7ez6
 title: "`anfs report`: an issue with its diagnostics, filed where the machine says"
 kind: plan
 state: done
-unit: report
-alias: [report/01]
-created: 2026-10-22
+unit_id: report
+created_at: "2026-10-22T12:02:01-04:00"
 ---
 
 # Plan 01 — `anfs report`: an issue with its diagnostics, filed where the machine says

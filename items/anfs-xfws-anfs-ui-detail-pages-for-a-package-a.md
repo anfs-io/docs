@@ -4,9 +4,9 @@ id: anfs-xfws
 title: "anfs-ui: detail pages for a package, a container, a machine, an event (with breadcrumbs)"
 kind: idea
 state: draft
-unit: toolkit-api
-alias: [satchel]
-created: 2026-12-16
+unit_id: toolkit-api
+name: satchel
+created_at: "2026-12-16T09:46:39+08:00"
 generated: {by: claude-code, at: "2026-12-16T09:46:31+08:00"}
 ---
 

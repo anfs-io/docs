@@ -4,10 +4,9 @@ id: anfs-nrjj
 title: "Targets, the tool, the provider contract"
 kind: plan
 state: dropped
-unit: deploy
-alias: [deploy/01]
-created: 2026-10-13
-closed: 2026-12-24
+unit_id: deploy
+created_at: "2026-10-13T09:25:07-04:00"
+closed_at: "2026-12-24T17:45:43+08:00"
 ---
 
 # Plan 01 — Targets, the tool, the provider contract

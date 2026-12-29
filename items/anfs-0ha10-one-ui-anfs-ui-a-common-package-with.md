@@ -4,11 +4,11 @@ id: anfs-0ha10
 title: "One ui: anfs/ui a common package with core's pages; anfs, fleet, pcm and pmm add plugins"
 kind: plan
 state: ready
-unit: ui
-after: [anfs-k61py]
+unit_id: ui
+after_ids: [anfs-k61py]
 needs: person
-alias: [dream]
-created: 2026-12-23
+name: dream
+created_at: "2026-12-23T22:53:42+08:00"
 generated: {by: claude-code, at: "2026-12-23T22:53:42+08:00"}
 ---
 

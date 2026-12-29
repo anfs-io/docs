@@ -4,10 +4,10 @@ id: anfs-koj0a
 title: "Evaluate: LLM-as-a-judge practice and tools, Jev included, for scoring our reports (lift, integrate)"
 kind: idea
 state: draft
-unit: report
+unit_id: report
 needs: person
-alias: [soda]
-created: 2026-12-20
+name: soda
+created_at: "2026-12-20T17:41:29+08:00"
 generated: {by: claude-code, at: "2026-12-20T17:39:07+08:00"}
 refs: [anfs-2h75h, anfs-xhvlj, anfs-j0ud]
 ---

@@ -4,12 +4,12 @@ id: anfs-3uoq
 title: "cim in the virtual lab: real discovery, a qemu out-of-band adapter, answers by MAC"
 kind: plan
 state: dropped
-unit: machine-images
-after: [anfs-k1ur]
+unit_id: machine-images
+after_ids: [anfs-k1ur]
 tags: [deferred, zero-to-hero]
-alias: [landmark]
-created: 2026-12-17
-closed: 2026-12-29
+name: landmark
+created_at: "2026-12-17T19:43:40+08:00"
+closed_at: "2026-12-29T10:03:35+08:00"
 generated: {by: claude-code, at: "2026-12-17T19:43:27+08:00"}
 ---
 

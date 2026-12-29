@@ -4,9 +4,9 @@ id: anfs-mhofg
 title: "Evaluate: the phone with anfs (Shortcuts, Siri, push, the PWA, Remote Control; AppleScript)"
 kind: idea
 state: draft
-unit: ui
-alias: [pocket]
-created: 2026-12-27
+unit_id: ui
+name: pocket
+created_at: "2026-12-27T10:50:33+08:00"
 generated: {by: claude-code, at: "2026-12-27T10:50:25+08:00"}
 ---
 

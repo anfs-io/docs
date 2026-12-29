@@ -4,9 +4,8 @@ id: anfs-8cgg
 title: "`push`: `anfs src push` and `wsm repo push` on `lib/anfs/repo.sh`"
 kind: plan
 state: done
-unit: wsm-spaces
-alias: [wsm-spaces/04]
-created: 2026-10-22
+unit_id: wsm-spaces
+created_at: "2026-10-22T12:59:48-04:00"
 ---
 
 # Plan 04 — `push`: `anfs src push` and `wsm repo push` on `lib/anfs/repo.sh`

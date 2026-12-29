@@ -4,11 +4,9 @@ id: anfs-6jk9
 title: "Skills: live source skills, npx for the rest"
 kind: plan
 state: done
-unit: catalog
-alias: [resources/03]
-created: 2026-12-14
+unit_id: catalog
+created_at: "2026-12-14T09:26:39+08:00"
 objective: "One model for skills: a source's skills are live links, everything else is npx, and whoever asks for a skill sets its scope; psm records every install"
-v1_status: "done"
 ---
 
 # 03 — Skills: live source skills, npx for the rest

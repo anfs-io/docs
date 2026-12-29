@@ -1,6 +1,6 @@
 ---
 plan: workflow/01-report
-date: 2026-12-15
+created_at: "2026-12-15T15:04:52+08:00"
 status: done
 summary: chorus report (tech, summary, direction), report facts, report check, report list, chorus timer; stack 95f45f6, chorus 0.5.0; the first real tech and summary reports
 ---

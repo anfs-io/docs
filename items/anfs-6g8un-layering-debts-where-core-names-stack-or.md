@@ -4,9 +4,9 @@ id: anfs-6g8un
 title: "Layering debts: where core names stack or a harness, each with the core contract and stack adapter"
 kind: plan
 state: draft
-unit: agents
-alias: [footpath]
-created: 2026-12-20
+unit_id: agents
+name: footpath
+created_at: "2026-12-20T08:52:56+08:00"
 refs: [anfs-umsto, anfs-hgiui, anfs-0l2b, anfs-2erw]
 generated: {by: claude-code, at: "2026-12-20T08:47:29+08:00"}
 ---

@@ -4,10 +4,10 @@ id: anfs-rbutu
 title: "Fenced headless work through agm: a job's agent in the adapter's turn, the 02d fence kept"
 kind: idea
 state: draft
-unit: agents
-after: [anfs-k3ehi]
-alias: [gavel]
-created: 2026-12-24
+unit_id: agents
+after_ids: [anfs-k3ehi]
+name: gavel
+created_at: "2026-12-24T02:38:12+08:00"
 generated: {by: claude-code, at: "2026-12-24T02:37:35+08:00"}
 ---
 

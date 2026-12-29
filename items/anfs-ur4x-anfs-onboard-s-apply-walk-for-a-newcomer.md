@@ -4,10 +4,10 @@ id: anfs-ur4x
 title: "anfs onboard's apply walk, for a newcomer"
 kind: idea
 state: draft
-unit: setup
+unit_id: setup
 tags: [toolkit, fleet]
-alias: [garland]
-created: 2026-12-14
+name: garland
+created_at: "2026-12-14T14:00:00+08:00"
 ---
 
 # anfs onboard's apply walk, for a newcomer

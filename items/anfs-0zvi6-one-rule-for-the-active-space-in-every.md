@@ -4,10 +4,10 @@ id: anfs-0zvi6
 title: "One rule for the active space in every tool: --space, then ANFS_SPACE, then the directory"
 kind: plan
 state: draft
-unit: cli
+unit_id: cli
 needs: person
-alias: [pigeon]
-created: 2026-12-28
+name: pigeon
+created_at: "2026-12-28T10:22:20+08:00"
 generated: {by: claude-code, at: "2026-12-28T10:21:00+08:00"}
 ---
 

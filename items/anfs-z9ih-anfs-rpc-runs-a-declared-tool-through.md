@@ -4,10 +4,10 @@ id: anfs-z9ih
 title: "anfs rpc runs a declared tool through fnox exec (its meta.fnox.wrap)"
 kind: task
 state: ready
-unit: toolkit-api
-after: [anfs-0pj3]
-alias: [doodle]
-created: 2026-12-17
+unit_id: toolkit-api
+after_ids: [anfs-0pj3]
+name: doodle
+created_at: "2026-12-17T21:21:10+08:00"
 generated: {by: claude-code, at: "2026-12-17T21:21:08+08:00"}
 ---
 

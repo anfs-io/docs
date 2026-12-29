@@ -4,9 +4,9 @@ id: anfs-3p0x
 title: "anfs src rename: renaming a source leaves its packages' links and ppm records behind"
 kind: bug
 state: done
-unit: ppm
-created: 2026-12-16
-closed: 2026-12-16
+unit_id: ppm
+created_at: "2026-12-16T16:39:24+08:00"
+closed_at: "2026-12-16T17:09:05+08:00"
 generated: {by: claude-code, at: "2026-12-16T16:39:23+08:00"}
 ---
 

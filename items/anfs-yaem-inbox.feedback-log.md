@@ -1,7 +1,7 @@
 ---
 plan: agents/04-inbox (feedback after the first real approval)
 job: inbox-feedback
-date: 2026-10-24
+created_at: "2026-10-24T14:00:00+08:00"
 ---
 
 # Log: inbox feedback, the outcome of an answer and the coordinator's wake

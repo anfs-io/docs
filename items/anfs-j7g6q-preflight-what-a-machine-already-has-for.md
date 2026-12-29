@@ -4,10 +4,10 @@ id: anfs-j7g6q
 title: "Preflight: what a machine already has, for developers, novices and the installer"
 kind: idea
 state: draft
-unit: setup
+unit_id: setup
 tags: [fleet]
-alias: [dusk]
-created: 2026-12-21
+name: dusk
+created_at: "2026-12-21T10:44:10+08:00"
 generated: {by: claude-code, at: "2026-12-21T10:44:03+08:00"}
 ---
 # Preflight: what a machine already has, for developers, novices and the installer

@@ -4,9 +4,9 @@ id: anfs-p1yzv
 title: "core's cd.bats fails on main: its probe sources packages/anfs/, where _anfs_cd is not"
 kind: bug
 state: draft
-unit: shell-frameworks
-alias: [onion]
-created: 2026-12-24
+unit_id: shell-frameworks
+name: onion
+created_at: "2026-12-24T04:57:35+08:00"
 generated: {by: claude-code, at: "2026-12-24T04:56:52+08:00"}
 ---
 

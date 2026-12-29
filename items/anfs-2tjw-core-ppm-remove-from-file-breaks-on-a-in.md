@@ -4,9 +4,9 @@ id: anfs-2tjw
 title: "core/ppm: remove_from_file breaks on a / in the line under GNU sed"
 kind: bug
 state: done
-unit: ppm
-created: 2026-12-16
-closed: 2026-12-16
+unit_id: ppm
+created_at: "2026-12-16T20:13:32+08:00"
+closed_at: "2026-12-16T20:26:58+08:00"
 generated: {by: claude-code, at: "2026-12-16T20:10:56+08:00"}
 ---
 

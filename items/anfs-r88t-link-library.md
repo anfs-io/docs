@@ -4,9 +4,8 @@ id: anfs-r88t
 title: "`lib/anfs/link.sh`, and stow out of ppm, wsm and the bootstrap"
 kind: plan
 state: done
-unit: linker
-alias: [linker/01]
-created: 2026-10-13
+unit_id: linker
+created_at: "2026-10-13T13:14:01-04:00"
 ---
 
 # Plan 01 — `lib/anfs/link.sh`, and stow out of ppm, wsm and the bootstrap

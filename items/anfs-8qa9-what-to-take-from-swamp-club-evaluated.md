@@ -4,9 +4,9 @@ id: anfs-8qa9
 title: "What to take from swamp-club (evaluated 2026-12-16)"
 kind: idea
 state: draft
-unit: agents
-alias: [inlet]
-created: 2026-12-16
+unit_id: agents
+name: inlet
+created_at: "2026-12-16T02:36:56+08:00"
 generated: {by: claude-code, at: "2026-12-16T02:36:56+08:00"}
 ---
 

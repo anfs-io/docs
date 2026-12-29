@@ -4,10 +4,10 @@ id: anfs-q58r
 title: "cim site benchmark: fio for disks and pools, iperf3 between nodes on each network, one report"
 kind: plan
 state: dropped
-unit: machine-images
-alias: [sandbar]
-created: 2026-12-17
-closed: 2026-12-29
+unit_id: machine-images
+name: sandbar
+created_at: "2026-12-17T21:58:41+08:00"
+closed_at: "2026-12-29T11:28:00+08:00"
 generated: {by: claude-code, at: "2026-12-17T21:58:40+08:00"}
 ---
 

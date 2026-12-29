@@ -4,8 +4,8 @@ id: anfs-eobx
 title: "stack/fnox: remove leaves $XDG_STATE_HOME/fnox, the state it wrote"
 kind: bug
 state: done
-unit: audit
-created: 2026-12-16
+unit_id: audit
+created_at: "2026-12-16T20:13:32+08:00"
 generated: {by: claude-code, at: "2026-12-16T20:10:56+08:00"}
 ---
 

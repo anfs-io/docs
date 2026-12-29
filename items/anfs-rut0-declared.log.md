@@ -1,7 +1,7 @@
 ---
 plan: secrets/02-declared
 branch: secrets-02 (stack, core, docs), on secrets-01 (unmerged)
-date: 2026-12-12
+created_at: "2026-12-12T19:13:50+08:00"
 ---
 
 # Log: items/anfs-rut0-declared.md

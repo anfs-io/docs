@@ -4,10 +4,10 @@ id: anfs-f2jt
 title: "pmm out of the default install (pcm stays, for the dashboard)"
 kind: task
 state: dropped
-unit: machine-images
+unit_id: machine-images
 tags: [now-units]
-created: 2026-10-14
-closed: 2026-12-17
+created_at: "2026-10-14T14:00:00+08:00"
+closed_at: "2026-12-17T00:21:42+08:00"
 ---
 
 # pmm out of the default install (pcm stays, for the dashboard)

@@ -4,9 +4,9 @@ id: anfs-atrus
 title: "anfs_mask: one way for every tool to keep a secret out of what it prints"
 kind: plan
 state: done
-unit: cli
-created: 2026-12-19
-closed: 2026-12-19
+unit_id: cli
+created_at: "2026-12-19T14:39:15+08:00"
+closed_at: "2026-12-19T14:55:45+08:00"
 generated: {by: claude-code, at: "2026-12-19T14:39:14+08:00"}
 ---
 

@@ -4,9 +4,9 @@ id: anfs-is1v
 title: "pmm hides tart list's failure: snapshots vanish while a tart machine runs"
 kind: bug
 state: done
-unit: machines
-created: 2026-12-16
-closed: 2026-12-24
+unit_id: machines
+created_at: "2026-12-16T01:55:11+08:00"
+closed_at: "2026-12-24T18:02:25+08:00"
 generated: {by: claude-code, at: "2026-12-16T01:55:10+08:00"}
 ---
 

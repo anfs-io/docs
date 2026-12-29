@@ -4,10 +4,10 @@ id: anfs-r569a
 title: "A docs store per space by convention, so ui links need no ?repo= (/anfs/items)"
 kind: idea
 state: draft
-unit: ui
+unit_id: ui
 tags: [christmas-2026]
-alias: [auburn]
-created: 2026-12-23
+name: auburn
+created_at: "2026-12-23T03:58:48+08:00"
 generated: {by: claude-code, at: "2026-12-23T03:58:48+08:00"}
 ---
 

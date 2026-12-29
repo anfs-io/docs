@@ -4,10 +4,10 @@ id: anfs-gx0n
 title: "pcm's run, logs and provision say an unknown service is 64"
 kind: idea
 state: draft
-unit: pcm
+unit_id: pcm
 tags: [toolkit]
-alias: [axis]
-created: 2026-12-14
+name: axis
+created_at: "2026-12-14T14:00:00+08:00"
 ---
 
 # pcm's run, logs and provision say an unknown service is 64

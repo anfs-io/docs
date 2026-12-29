@@ -1,7 +1,7 @@
 ---
 plan: agents/06-coordinator (06a)
 job: agents-06a
-date: 2026-10-24
+created_at: "2026-10-24T11:50:35-04:00"
 ---
 
 # Log: agents/06a, the mechanism: leases, `wsm listen`, cursors

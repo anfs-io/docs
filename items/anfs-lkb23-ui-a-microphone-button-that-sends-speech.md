@@ -5,8 +5,8 @@ title: "UI: a microphone button that sends speech to a transcription model (Mac 
 kind: idea
 state: draft
 tags: [christmas-2026]
-alias: [threshold]
-created: 2026-12-23
+name: threshold
+created_at: "2026-12-23T02:57:32+08:00"
 generated: {by: claude-code, at: "2026-12-23T02:57:32+08:00"}
 ---
 

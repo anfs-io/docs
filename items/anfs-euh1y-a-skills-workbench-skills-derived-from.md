@@ -5,8 +5,8 @@ title: "A skills workbench: skills derived from others record their upstream; ps
 kind: idea
 state: draft
 tags: [christmas-2026]
-alias: [album]
-created: 2026-12-23
+name: album
+created_at: "2026-12-23T05:04:57+08:00"
 generated: {by: claude-code, at: "2026-12-23T05:04:57+08:00"}
 ---
 

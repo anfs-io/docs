@@ -4,9 +4,9 @@ id: anfs-9v6kv
 title: "dsm at scale: show answers from the index, lint reads it; the curve at 1k, 5k and 20k items"
 kind: task
 state: done
-unit: dsm
-created: 2026-12-24
-closed: 2026-12-24
+unit_id: dsm
+created_at: "2026-12-24T05:34:44+08:00"
+closed_at: "2026-12-24T05:34:44+08:00"
 generated: {by: claude-code, at: "2026-12-24T04:55:42+08:00"}
 ---
 

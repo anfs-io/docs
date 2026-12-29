@@ -4,10 +4,10 @@ id: anfs-1hip3
 title: "Glossary: the words of updates (updates, upgrade, the window, a release found)"
 kind: task
 state: draft
-unit: setup
-after: [anfs-x3638]
-alias: [beta]
-created: 2026-12-29
+unit_id: setup
+after_ids: [anfs-x3638]
+name: beta
+created_at: "2026-12-29T13:11:31+08:00"
 generated: {by: claude, at: "2026-12-29T13:11:23+08:00"}
 ---
 

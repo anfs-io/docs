@@ -4,10 +4,10 @@ id: anfs-yn1ip
 title: "anfs src new: source templates and a wizard that sets up a whole organisation (spaces, repos)"
 kind: plan
 state: draft
-unit: wsm-spaces
-after: [anfs-hgiui]
-alias: [homestead]
-created: 2026-12-20
+unit_id: wsm-spaces
+after_ids: [anfs-hgiui]
+name: homestead
+created_at: "2026-12-20T09:00:50+08:00"
 generated: {by: claude-code, at: "2026-12-20T09:00:43+08:00"}
 refs: [anfs-hgiui, anfs-pvkbg, anfs-2h75h, anfs-kkeka, anfs-ici0c, anfs-zpilh, anfs-zzmqe]
 ---

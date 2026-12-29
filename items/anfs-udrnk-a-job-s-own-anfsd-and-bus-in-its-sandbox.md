@@ -4,9 +4,9 @@ id: anfs-udrnk
 title: "A job's own anfsd and bus in its sandbox, so a trial ui or an RPC test never meets the live one"
 kind: task
 state: draft
-unit: agm
-alias: [chestnut]
-created: 2026-12-28
+unit_id: agm
+name: chestnut
+created_at: "2026-12-28T22:51:07+08:00"
 generated: {by: claude-code, at: "2026-12-28T22:50:58+08:00"}
 ---
 

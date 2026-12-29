@@ -4,10 +4,8 @@ id: anfs-2kv5
 title: "Declarative Dependencies"
 kind: plan
 state: done
-unit: cross-platform
-alias: [cross-platform/03]
-created: 2026-10-10
-v1_status: "complete"
+unit_id: cross-platform
+created_at: "2026-10-10T22:42:36-04:00"
 ---
 
 # Plan 03 — Declarative Dependencies

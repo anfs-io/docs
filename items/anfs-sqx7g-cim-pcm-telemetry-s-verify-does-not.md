@@ -4,9 +4,9 @@ id: anfs-sqx7g
 title: "cim: pcm-telemetry's verify does not expect node_* from a router's members (lan_agents)"
 kind: idea
 state: done
-unit: deploy
-created: 2026-12-18
-closed: 2026-12-18
+unit_id: deploy
+created_at: "2026-12-18T00:28:08+08:00"
+closed_at: "2026-12-18T01:56:22+08:00"
 generated: {by: claude-code, at: "2026-12-18T00:18:43+08:00"}
 ---
 

@@ -4,8 +4,8 @@ id: anfs-ycgo
 title: "The ppm command link vanished on mbp2 while ppm stays recorded as installed"
 kind: bug
 state: done
-unit: ppm
-created: 2026-12-17
+unit_id: ppm
+created_at: "2026-12-17T00:29:01+08:00"
 generated: {by: claude-code, at: "2026-12-17T00:29:00+08:00"}
 ---
 

@@ -4,9 +4,9 @@ id: anfs-zr85
 title: "chorus promote and chorus state: an item's lifecycle in one command"
 kind: idea
 state: done
-unit: workflow
-created: 2026-12-16
-closed: 2026-12-16
+unit_id: workflow
+created_at: "2026-12-16T02:49:56+08:00"
+closed_at: "2026-12-16T03:32:36+08:00"
 generated: {by: claude-code, at: "2026-12-16T02:49:56+08:00"}
 ---
 

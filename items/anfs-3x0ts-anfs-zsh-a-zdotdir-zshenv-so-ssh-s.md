@@ -4,10 +4,10 @@ id: anfs-3x0ts
 title: "anfs/zsh: a $ZDOTDIR/.zshenv, so ssh's remote commands find Homebrew and ~/.local/bin"
 kind: task
 state: dropped
-unit: cross-platform
-alias: [butter]
-created: 2026-12-28
-closed: 2026-12-28
+unit_id: cross-platform
+name: butter
+created_at: "2026-12-28T10:18:53+08:00"
+closed_at: "2026-12-28T16:09:44+08:00"
 generated: {by: claude-code, at: "2026-12-28T10:18:11+08:00"}
 ---
 

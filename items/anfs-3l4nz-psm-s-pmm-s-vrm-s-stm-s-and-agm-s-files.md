@@ -4,9 +4,9 @@ id: anfs-3l4nz
 title: "psm's, pmm's, vrm's, stm's and agm's files read around them: core, wsm, fleet, rsm, rpi-imager"
 kind: plan
 state: draft
-unit: catalog
-alias: [lightning]
-created: 2026-12-24
+unit_id: catalog
+name: lightning
+created_at: "2026-12-24T05:14:33+08:00"
 generated: {by: claude-code, at: "2026-12-24T05:03:31+08:00"}
 ---
 

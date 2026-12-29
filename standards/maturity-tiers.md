@@ -3,7 +3,7 @@ type: standard
 title: "Maturity tiers: foundation, production, platform"
 description: "Most projects grow through three units in order: foundation (it works), production (you can trust it), platform (you can build on it)"
 status: stable
-unit: foundation
+unit_id: foundation
 generated: {by: claude-code, at: "2026-12-18T14:05:31+08:00"}
 ---
 

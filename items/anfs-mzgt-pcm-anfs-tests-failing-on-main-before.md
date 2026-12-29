@@ -4,10 +4,10 @@ id: anfs-mzgt
 title: "pcm/anfs tests failing on main before machines/03"
 kind: bug
 state: done
-unit: setup
+unit_id: setup
 tags: [toolkit]
-created: 2026-12-15
-closed: 2026-12-14
+created_at: "2026-12-15T19:32:15+08:00"
+closed_at: "2026-12-14T14:00:00+08:00"
 ---
 
 # pcm/anfs tests failing on main before machines/03

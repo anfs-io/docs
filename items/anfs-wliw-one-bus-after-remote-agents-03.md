@@ -4,11 +4,11 @@ id: anfs-wliw
 title: "One bus, after remote-agents/03"
 kind: task
 state: draft
-unit: remote-agents
+unit_id: remote-agents
 needs: person
 tags: [fleet]
-alias: [junction]
-created: 2026-12-15
+name: junction
+created_at: "2026-12-15T19:32:15+08:00"
 ---
 
 # One bus, after remote-agents/03

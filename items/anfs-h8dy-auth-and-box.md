@@ -4,9 +4,9 @@ id: anfs-h8dy
 title: "auth and the e2e box"
 kind: plan
 state: ready
-unit: factory-e2e
-alias: [rocker, factory-e2e/01]
-created: 2026-10-10
+unit_id: factory-e2e
+name: rocker
+created_at: "2026-10-10T22:42:36-04:00"
 ---
 
 # Plan 01: auth and the e2e box

@@ -4,10 +4,10 @@ id: anfs-oyg9s
 title: "Activity sidebar: checkboxes and rail toggle do nothing; fold arrow; shared sidebar for Work's items"
 kind: bug
 state: done
-unit: ui
-repos: [core, stack]
-after: [anfs-wcnh2]
-created: 2026-12-18
+unit_id: ui
+repo_names: [kernel, extensions]
+after_ids: [anfs-wcnh2]
+created_at: "2026-12-18T15:26:48+08:00"
 generated: {by: claude-code, at: "2026-12-18T15:26:33+08:00"}
 ---
 

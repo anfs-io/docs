@@ -3,7 +3,6 @@ type: unit
 id: cross-platform
 objective: "It works everywhere — ppm bootstraps macOS and Debian 13 the same way with brew + mise, minimal sudo, and multiple users per machine"
 state: active
-v1_status: "in_progress"
 ---
 
 Cross-platform tier. Replaces the apt-on-Linux / brew-on-macOS split with one model on both platforms, and replaces the imperative `install_dep` helper with dependencies declared in `package.yml`.

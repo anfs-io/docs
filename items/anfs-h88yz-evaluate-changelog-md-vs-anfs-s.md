@@ -4,11 +4,11 @@ id: anfs-h88yz
 title: "Evaluate: changelog.md vs anfs's changelogs and release notes (incorporate, lift)"
 kind: plan
 state: draft
-unit: report
+unit_id: report
 needs: person
 tags: [kiv]
-alias: [gazette]
-created: 2026-12-28
+name: gazette
+created_at: "2026-12-28T11:30:12+08:00"
 generated: {by: claude-code, at: "2026-12-28T11:28:17+08:00"}
 ---
 

@@ -4,10 +4,10 @@ id: anfs-n6t6q
 title: "Audit: an off-host, append-only copy of each host's event log; a rewritten month file detected"
 kind: plan
 state: draft
-unit: agents
+unit_id: agents
 tags: [fleet]
-alias: [yogurt]
-created: 2026-12-24
+name: yogurt
+created_at: "2026-12-24T01:29:31+08:00"
 generated: {by: claude-code, at: "2026-12-24T01:22:21+08:00"}
 ---
 

@@ -4,9 +4,9 @@ id: anfs-49rxo
 title: "Skills cascade: a skill installed in a space reaches its subspaces, as a setting"
 kind: task
 state: done
-unit: wsm-spaces
-created: 2026-12-24
-closed: 2026-12-24
+unit_id: wsm-spaces
+created_at: "2026-12-24T02:38:12+08:00"
+closed_at: "2026-12-24T04:57:38+08:00"
 generated: {by: claude-code, at: "2026-12-24T02:37:36+08:00"}
 ---
 

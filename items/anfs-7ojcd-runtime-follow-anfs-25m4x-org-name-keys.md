@@ -4,10 +4,10 @@ id: anfs-7ojcd
 title: "runtime: follow anfs-25m4x (org/name keys, sources by label, anfs source update)"
 kind: bug
 state: done
-unit: agents
-after: [anfs-25m4x]
-created: 2026-12-22
-closed: 2026-12-22
+unit_id: agents
+after_ids: [anfs-25m4x]
+created_at: "2026-12-22T13:35:58+08:00"
+closed_at: "2026-12-22T15:15:04+08:00"
 generated: {by: claude-code, at: "2026-12-22T13:35:50+08:00"}
 ---
 

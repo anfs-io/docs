@@ -4,10 +4,10 @@ id: anfs-vuxkp
 title: "cim: a cim upgrade alone marks every host changed, blocking the cluster layer"
 kind: bug
 state: dropped
-unit: deploy
-alias: [toast]
-created: 2026-12-18
-closed: 2026-12-29
+unit_id: deploy
+name: toast
+created_at: "2026-12-18T00:31:41+08:00"
+closed_at: "2026-12-29T11:30:23+08:00"
 generated: {by: claude-code, at: "2026-12-18T00:31:40+08:00"}
 ---
 

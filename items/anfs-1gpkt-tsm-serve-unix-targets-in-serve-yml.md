@@ -4,9 +4,9 @@ id: anfs-1gpkt
 title: "tsm serve: unix: targets in serve.yml (tailscale >= 1.104.4; anfs-cbis5 slice b)"
 kind: task
 state: done
-unit: tsm
-created: 2026-12-19
-closed: 2026-12-19
+unit_id: tsm
+created_at: "2026-12-19T15:52:44+08:00"
+closed_at: "2026-12-19T15:59:20+08:00"
 generated: {by: claude-code, at: "2026-12-19T15:52:23+08:00"}
 ---
 

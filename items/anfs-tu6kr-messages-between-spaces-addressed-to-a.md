@@ -4,10 +4,10 @@ id: anfs-tu6kr
 title: "Messages between spaces: addressed to a space's coordinator, routed by package; a bug one type"
 kind: plan
 state: draft
-unit: agents
-after: [anfs-9h15d]
-alias: [baobab]
-created: 2026-12-24
+unit_id: agents
+after_ids: [anfs-9h15d]
+name: baobab
+created_at: "2026-12-24T02:38:12+08:00"
 generated: {by: claude-code, at: "2026-12-24T02:37:33+08:00"}
 ---
 

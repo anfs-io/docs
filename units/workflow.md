@@ -3,7 +3,6 @@ type: unit
 id: workflow
 objective: "The workflow package is anfs-dev's way of working, installable globally or for a space: units, plans and logs, the roadmap and backlog, findings written down, work off the default branch, jobs, and reports of what was done; skills plus rules as data, with no hook code and no bus"
 state: idea
-v1_status: "placeholder 2026-12-15 (chorus decision 20): holds the report plan moved from chorus/09; its own design is chorus plan 04 (04-workflow); its name is chorus open question 6"
 ---
 
 # workflow (name open)

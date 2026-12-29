@@ -4,10 +4,10 @@ id: anfs-zzez3
 title: "Reminder: the home folder cleanup and ~/apex (from the untracked-projects audit, 2026-12-22)"
 kind: task
 state: draft
-unit: deploy
+unit_id: deploy
 needs: person
-alias: [lily]
-created: 2026-12-22
+name: lily
+created_at: "2026-12-22T15:03:57+08:00"
 generated: {by: claude-code, at: "2026-12-22T15:03:48+08:00"}
 ---
 

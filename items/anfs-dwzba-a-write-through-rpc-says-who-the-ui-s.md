@@ -4,10 +4,10 @@ id: anfs-dwzba
 title: "A write through RPC says who: the ui's viewer in each call, and in approval.given's actor"
 kind: task
 state: draft
-unit: toolkit-api
-after: [anfs-qu9s8]
-alias: [bittern]
-created: 2026-12-24
+unit_id: toolkit-api
+after_ids: [anfs-qu9s8]
+name: bittern
+created_at: "2026-12-24T01:29:31+08:00"
 generated: {by: claude-code, at: "2026-12-24T01:22:07+08:00"}
 ---
 

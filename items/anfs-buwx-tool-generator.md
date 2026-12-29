@@ -4,11 +4,9 @@ id: anfs-buwx
 title: "The tool generator, the checker and the skill"
 kind: plan
 state: done
-unit: cli
-alias: [cli/07]
-created: 2026-12-14
+unit_id: cli
+created_at: "2026-12-14T15:10:39+08:00"
 objective: "`anfs tool new` writes a conforming tool that installs and passes its tests at once; `anfs tool check` tests the mechanical rules; the anfs-tool skill says the rest"
-v1_status: "done"
 ---
 
 # 07 — The tool generator, the checker and the skill

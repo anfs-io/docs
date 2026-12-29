@@ -4,9 +4,9 @@ id: anfs-xe2c
 title: "Sources as YAML: every source cloned, only the active ones installed"
 kind: plan
 state: done
-unit: machines
-created: 2026-12-16
-closed: 2026-12-16
+unit_id: machines
+created_at: "2026-12-16T15:47:35+08:00"
+closed_at: "2026-12-16T17:09:13+08:00"
 generated: {by: claude-code, at: "2026-12-16T15:47:33+08:00"}
 ---
 

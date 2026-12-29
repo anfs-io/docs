@@ -4,9 +4,9 @@ id: anfs-bk802
 title: "psm search: find skills with their descriptions, repo facts and audits; and psm's ui plugin"
 kind: plan
 state: draft
-unit: agents
-alias: [herring]
-created: 2026-12-22
+unit_id: agents
+name: herring
+created_at: "2026-12-22T19:02:17+08:00"
 generated: {by: claude-code, at: "2026-12-22T19:02:08+08:00"}
 ---
 

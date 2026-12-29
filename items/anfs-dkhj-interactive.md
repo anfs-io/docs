@@ -4,9 +4,8 @@ id: anfs-dkhj
 title: "`-i, --interactive` on every command"
 kind: plan
 state: done
-unit: setup
-alias: [setup/01]
-created: 2026-10-19
+unit_id: setup
+created_at: "2026-10-19T20:56:18-04:00"
 ---
 
 # Plan 01 — `-i, --interactive` on every command

@@ -4,10 +4,10 @@ id: anfs-9lut
 title: "Export items to beads and Linear (FORMAT.md 6's mapping)"
 kind: idea
 state: dropped
-unit: dsm
-alias: [sprout]
-created: 2026-12-15
-closed: 2026-12-28
+unit_id: dsm
+name: sprout
+created_at: "2026-12-15T19:37:20+08:00"
+closed_at: "2026-12-28T11:28:13+08:00"
 generated: {by: claude-code, at: "2026-12-15T19:36:46+08:00"}
 ---
 

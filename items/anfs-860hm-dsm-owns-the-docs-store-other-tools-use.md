@@ -4,9 +4,9 @@ id: anfs-860hm
 title: "dsm owns the docs store: other tools use its commands, never its files; anfs tool validate holds it"
 kind: plan
 state: draft
-unit: dsm
-alias: [concert]
-created: 2026-12-24
+unit_id: dsm
+name: concert
+created_at: "2026-12-24T04:36:20+08:00"
 generated: {by: claude-code, at: "2026-12-24T04:31:09+08:00"}
 needs: person
 ---

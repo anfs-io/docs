@@ -3,8 +3,8 @@ type: note
 tags: [proposal]
 title: "Architecture: core, anfs and fleet"
 description: "The proposed layout: a small core that installs things, everything else a package, anfs and fleet two ways in over it"
-unit: platform
-items: [anfs-k61py, anfs-gu7u9, anfs-1msga]
+unit_id: platform
+item_ids: [anfs-k61py, anfs-gu7u9, anfs-1msga]
 generated: {by: claude-code, at: "2026-12-23T11:50:11+08:00"}
 ---
 

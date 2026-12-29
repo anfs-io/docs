@@ -1,6 +1,6 @@
 ---
 type: research
-date: 2026-12-17
+created_at: "2026-12-17T20:28:24+08:00"
 ---
 
 # anfs-p6yf: the router, alternatives to VyOS (research)

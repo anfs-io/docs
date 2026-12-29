@@ -4,9 +4,9 @@ id: anfs-pu32
 title: "News: what the podcasts say, gathered once, shown in the ui"
 kind: idea
 state: draft
-unit: toolkit-api
-alias: [almond]
-created: 2026-12-16
+unit_id: toolkit-api
+name: almond
+created_at: "2026-12-16T02:34:44+08:00"
 generated: {by: claude-code, at: "2026-12-16T02:34:44+08:00"}
 ---
 

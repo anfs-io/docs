@@ -4,9 +4,9 @@ id: anfs-2nyfh
 title: "pcm: bind for a host app prints the network's host, valkey has no unbind, stale edge and help text"
 kind: bug
 state: ready
-unit: pcm
-alias: [storm]
-created: 2026-12-24
+unit_id: pcm
+name: storm
+created_at: "2026-12-24T18:20:21+08:00"
 generated: {by: claude-code, at: "2026-12-24T18:19:58+08:00"}
 ---
 

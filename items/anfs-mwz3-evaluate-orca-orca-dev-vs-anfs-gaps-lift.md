@@ -4,10 +4,10 @@ id: anfs-mwz3
 title: "Evaluate: Orca (orca.dev) vs anfs (gaps, lift, incorporate)"
 kind: plan
 state: draft
-unit: agm
+unit_id: agm
 needs: 
-alias: [fox]
-created: 2026-12-17
+name: fox
+created_at: "2026-12-17T17:54:06+08:00"
 generated: {by: claude-code, at: "2026-12-17T17:52:38+08:00"}
 ---
 

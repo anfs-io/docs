@@ -4,8 +4,8 @@ id: anfs-qalpi
 title: "authentik production-ready: 2026.11, Base URL, confidential clients, MFA setting"
 kind: plan
 state: done
-unit: catalog
-created: 2026-12-17
+unit_id: catalog
+created_at: "2026-12-17T22:19:40+08:00"
 generated: {by: claude-code, at: "2026-12-17T22:19:39+08:00"}
 ---
 

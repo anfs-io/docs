@@ -3,7 +3,6 @@ type: unit
 id: config
 objective: "Each tool owns its settings — a shipped `<tool>.env` and a machine's `<tool>.local.env` beside its other config, read through one loader and one `config` command in every tool; `ANFS_WORK=<job>` runs a job's code on live data; pcm's per-container settings sit beside the definition; the XDG rule is written down and held to"
 state: active
-v1_status: "plans 01–05 written 2026-10-21; decisions taken with the person 2026-10-21, revised after review the same day"
 ---
 
 One file, `~/.config/anfs/anfs.conf`, holds every tool's settings. It is shipped by `core/anfs`,

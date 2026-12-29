@@ -4,10 +4,10 @@ id: anfs-54g1f
 title: "One path helper in the ui-kit: path(record) from ActiveModel's route key, as Rails has"
 kind: task
 state: done
-unit: ui
-alias: [nectar]
-created: 2026-12-28
-closed: 2026-12-28
+unit_id: ui
+name: nectar
+created_at: "2026-12-28T17:44:53+08:00"
+closed_at: "2026-12-28T20:21:39+08:00"
 generated: {by: claude-code, at: "2026-12-28T17:44:44+08:00"}
 ---
 

@@ -4,10 +4,8 @@ id: anfs-08jy
 title: "plain zsh stands alone; oh-my-zsh and p10k become stack/oh-my-zsh"
 kind: plan
 state: done
-unit: shell-frameworks
-alias: [shell-frameworks/01]
-created: 2026-12-11
-v1_status: "merged"
+unit_id: shell-frameworks
+created_at: "2026-12-11T19:40:14+08:00"
 ---
 
 # Plan 01 — plain zsh stands alone; oh-my-zsh and p10k become stack/oh-my-zsh

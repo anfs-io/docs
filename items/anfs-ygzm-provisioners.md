@@ -4,10 +4,8 @@ id: anfs-ygzm
 title: "Provisioners"
 kind: plan
 state: done
-unit: machine-images
-alias: [machine-images/03]
-created: 2026-10-13
-v1_status: "complete"
+unit_id: machine-images
+created_at: "2026-10-13T09:25:07-04:00"
 ---
 
 # Plan 03 — Provisioners

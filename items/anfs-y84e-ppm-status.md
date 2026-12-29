@@ -4,9 +4,8 @@ id: anfs-y84e
 title: "Log — cli/02-ppm-status"
 kind: plan
 state: done
-unit: cli
-alias: [cli/02]
-created: 2026-10-19
+unit_id: cli
+created_at: "2026-10-19T14:00:00+08:00"
 ---
 
 # Log — items/anfs-y84e-ppm-status.md

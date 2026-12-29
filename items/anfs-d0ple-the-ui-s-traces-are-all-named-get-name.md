@@ -4,7 +4,7 @@ id: anfs-d0ple
 title: "The ui's traces are all named GET: name root spans by route"
 kind: task
 state: done
-created: 2026-12-23
+created_at: "2026-12-23T06:28:59+08:00"
 generated: {by: claude-code, at: "2026-12-23T06:28:59+08:00"}
 ---
 

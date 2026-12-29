@@ -4,9 +4,9 @@ id: anfs-5hi9
 title: "Review pjm: what it is, where it lives (rjayroach's source), keep, move or remove"
 kind: task
 state: draft
-unit: ovm
-alias: [comet]
-created: 2026-12-16
+unit_id: ovm
+name: comet
+created_at: "2026-12-16T16:42:24+08:00"
 generated: {by: claude-code, at: "2026-12-16T16:42:15+08:00"}
 ---
 

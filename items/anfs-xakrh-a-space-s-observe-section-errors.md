@@ -4,9 +4,9 @@ id: anfs-xakrh
 title: "A space's observe: section: errors, telemetry and alerts for its services, wired by their owners"
 kind: plan
 state: ready
-unit: wsm-spaces
-alias: [olive]
-created: 2026-12-24
+unit_id: wsm-spaces
+name: olive
+created_at: "2026-12-24T11:41:47+08:00"
 generated: {by: claude-code, at: "2026-12-24T11:41:47+08:00"}
 ---
 

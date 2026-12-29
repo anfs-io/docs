@@ -4,10 +4,10 @@ id: anfs-gmomz
 title: "cim's Linux bench has no pip or ensurepip: the tests that need Ansible always skip there"
 kind: task
 state: dropped
-unit: deploy
-alias: [limestone]
-created: 2026-12-17
-closed: 2026-12-29
+unit_id: deploy
+name: limestone
+created_at: "2026-12-17T23:00:09+08:00"
+closed_at: "2026-12-29T11:17:58+08:00"
 generated: {by: claude-code, at: "2026-12-17T22:59:20+08:00"}
 ---
 

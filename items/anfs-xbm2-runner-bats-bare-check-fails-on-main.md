@@ -4,10 +4,10 @@ id: anfs-xbm2
 title: "runner.bats' bare `!` check fails on main"
 kind: bug
 state: draft
-unit: ppm
+unit_id: ppm
 tags: [toolkit]
-alias: [minstrel]
-created: 2026-12-14
+name: minstrel
+created_at: "2026-12-14T14:00:00+08:00"
 ---
 
 # runner.bats' bare `!` check fails on main

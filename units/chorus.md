@@ -3,7 +3,6 @@ type: unit
 id: chorus
 objective: "Chorus is anfs's opt-in agent layer: at the user scope it manages every installed harness's hooks and tooling, sees every agent session and puts it on the bus, gates changes by the rules of whatever workflow a scope installed, and carries the agent tooling anfs used to ship (dispatch, the inbox and approvals, the coordinator)"
 state: dropped
-v1_status: "01 and 02 merged 2026-12-11; revised 2026-12-15 with the person (decisions 12-19: chorus the agent layer, the workflow a separate package, anfs's agent tooling moves in; decision 20: the base and the chorus stack, built 2026-12-15); waits at the end of the roadmap"
 ---
 
 # chorus

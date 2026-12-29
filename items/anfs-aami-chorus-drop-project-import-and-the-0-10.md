@@ -4,9 +4,9 @@ id: anfs-aami
 title: "chorus: drop project import and the 0.10 projects/ warning"
 kind: plan
 state: done
-unit: chorus
-created: 2026-12-16
-closed: 2026-12-16
+unit_id: chorus
+created_at: "2026-12-16T08:47:30+08:00"
+closed_at: "2026-12-16T08:47:32+08:00"
 generated: {by: claude-code, at: "2026-12-16T08:47:30+08:00"}
 ---
 

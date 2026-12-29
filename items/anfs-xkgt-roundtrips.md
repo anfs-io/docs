@@ -4,9 +4,9 @@ id: anfs-xkgt
 title: "The round trips as \"a stack onto a target\""
 kind: plan
 state: ready
-unit: stacks
-alias: [wrench, stacks/05]
-created: 2026-10-19
+unit_id: stacks
+name: wrench
+created_at: "2026-10-19T13:33:27-04:00"
 ---
 
 # Plan 05 — The round trips as "a stack onto a target"

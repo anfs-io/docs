@@ -4,10 +4,10 @@ id: anfs-vtxz
 title: "Partly done"
 kind: idea
 state: dropped
-unit: stacks
+unit_id: stacks
 tags: [toolkit]
-created: 2026-12-14
-closed: 2026-12-17
+created_at: "2026-12-14T14:00:00+08:00"
+closed_at: "2026-12-17T00:21:43+08:00"
 ---
 
 # Partly done

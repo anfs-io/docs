@@ -5,9 +5,9 @@ title: "wsm: move a repository between spaces, its clone and local work with it 
 kind: task
 state: ready
 needs: person
-alias: [marlin]
-unit: wsm-spaces
-created: 2026-12-23
+name: marlin
+unit_id: wsm-spaces
+created_at: "2026-12-23T04:09:52+08:00"
 generated: {by: claude-code, at: "2026-12-23T04:09:41+08:00"}
 ---
 

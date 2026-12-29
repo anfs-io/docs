@@ -4,10 +4,8 @@ id: anfs-tasl
 title: "Dependency Resolution & Deduplication"
 kind: plan
 state: done
-unit: production
-alias: [production/01]
-created: 2026-03-21
-v1_status: "complete"
+unit_id: production
+created_at: "2026-03-21T06:28:09+08:00"
 ---
 
 # Plan 01 — Dependency Resolution & Deduplication

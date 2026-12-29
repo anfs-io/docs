@@ -1,7 +1,7 @@
 ---
 plan: wsm-spaces/03-skills-and-links
 job: wsm-03
-date: 2026-10-21
+created_at: "2026-10-21T21:44:59-04:00"
 ---
 
 # Log: items/anfs-w4gw-skills-and-links.md

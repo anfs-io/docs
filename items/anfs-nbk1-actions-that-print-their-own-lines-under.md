@@ -4,10 +4,10 @@ id: anfs-nbk1
 title: "Actions that print their own lines under --json"
 kind: idea
 state: draft
-unit: cli
+unit_id: cli
 tags: [toolkit]
-alias: [bouquet]
-created: 2026-12-15
+name: bouquet
+created_at: "2026-12-15T19:32:15+08:00"
 ---
 
 # Actions that print their own lines under --json

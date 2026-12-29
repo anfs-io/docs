@@ -4,9 +4,9 @@ id: anfs-zrmp0
 title: "anfs source path and cd: a source's clone directory, and the shell's cd into it"
 kind: task
 state: done
-alias: [zebra]
-created: 2026-12-25
-closed: 2026-12-25
+name: zebra
+created_at: "2026-12-25T18:04:28+08:00"
+closed_at: "2026-12-25T18:10:49+08:00"
 generated: {by: claude-code, at: "2026-12-25T18:04:24+08:00"}
 ---
 

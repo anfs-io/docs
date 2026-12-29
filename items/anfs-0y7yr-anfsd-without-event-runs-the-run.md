@@ -4,10 +4,10 @@ id: anfs-0y7yr
 title: "anfsd without event runs: the run supervisor, outcomes, landing and harnesses removed"
 kind: plan
 state: draft
-unit: agents
-after: [anfs-k3ehi, anfs-591ku, anfs-cmkek, anfs-iwpr3, anfs-9h15d, anfs-zf3vi, anfs-d3bd6, anfs-6o1zb]
-alias: [noodle]
-created: 2026-12-24
+unit_id: agents
+after_ids: [anfs-k3ehi, anfs-591ku, anfs-cmkek, anfs-iwpr3, anfs-9h15d, anfs-zf3vi, anfs-d3bd6, anfs-6o1zb]
+name: noodle
+created_at: "2026-12-24T02:38:12+08:00"
 generated: {by: claude-code, at: "2026-12-24T02:37:34+08:00"}
 ---
 

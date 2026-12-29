@@ -4,9 +4,8 @@ id: anfs-7mfd
 title: "Log: toolkit-api/06-watch-loop"
 kind: plan
 state: done
-unit: toolkit-api
-alias: [toolkit-api/06]
-created: 2026-10-23
+unit_id: toolkit-api
+created_at: "2026-10-23T14:00:00+08:00"
 ---
 
 # Log: items/anfs-7mfd-watch-loop.md

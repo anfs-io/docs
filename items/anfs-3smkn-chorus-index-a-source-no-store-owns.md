@@ -4,9 +4,9 @@ id: anfs-3smkn
 title: "chorus index: a source no store owns fails (index.sh:77 ${#FMT_SRC##*/}: bad substitution)"
 kind: bug
 state: done
-unit: chorus
-created: 2026-12-19
-closed: 2026-12-20
+unit_id: chorus
+created_at: "2026-12-19T23:22:10+08:00"
+closed_at: "2026-12-20T06:52:42+08:00"
 generated: {by: claude-code, at: "2026-12-19T23:19:29+08:00"}
 ---
 

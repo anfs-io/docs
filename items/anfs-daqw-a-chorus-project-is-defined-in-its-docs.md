@@ -4,9 +4,9 @@ id: anfs-daqw
 title: "A chorus project is defined in its docs repo, not a hand-written file per machine"
 kind: plan
 state: done
-unit: chorus
-created: 2026-12-16
-closed: 2026-12-16
+unit_id: chorus
+created_at: "2026-12-16T03:41:16+08:00"
+closed_at: "2026-12-16T04:32:36+08:00"
 generated: {by: claude-code, at: "2026-12-16T03:41:16+08:00"}
 ---
 

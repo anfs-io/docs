@@ -4,12 +4,12 @@ id: anfs-qu9s8
 title: "tsm in core: the tailnet's serves from the CLI and a ui plugin, a secure configuration checked"
 kind: plan
 state: ready
-unit: tsm
-created: 2026-12-23
+unit_id: tsm
+created_at: "2026-12-23T23:31:42+08:00"
 generated: {by: claude-code, at: "2026-12-23T23:31:42+08:00"}
-after: [anfs-0ha10, anfs-02x3x]
+after_ids: [anfs-0ha10, anfs-02x3x]
 tags: [fleet]
-alias: [onyx]
+name: onyx
 ---
 
 # tsm in core: the tailnet's serves from the CLI and a ui plugin, a secure configuration checked

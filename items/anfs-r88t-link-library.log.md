@@ -1,7 +1,7 @@
 ---
 plan: linker/01-link-library
 job: linker-01
-date: 2026-10-21
+created_at: "2026-10-21T16:23:56-04:00"
 ---
 
 # Log: items/anfs-r88t-link-library.md

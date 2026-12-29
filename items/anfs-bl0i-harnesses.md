@@ -4,10 +4,8 @@ id: anfs-bl0i
 title: "OpenCode and Pi: the same guard and brief in two more harnesses"
 kind: plan
 state: done
-unit: chorus
-alias: [chorus/02]
-created: 2026-12-11
-v1_status: "merged"
+unit_id: chorus
+created_at: "2026-12-11T18:29:11+08:00"
 ---
 
 # Plan 02 — OpenCode and Pi: the same guard and brief in two more harnesses

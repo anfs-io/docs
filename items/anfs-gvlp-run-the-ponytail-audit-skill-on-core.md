@@ -5,10 +5,10 @@ title: "Run the ponytail-audit skill on core, then stack, from the anfs-dev spac
 kind: task
 state: draft
 needs: 
-repos: [anfs-dev]
-alias: [kale]
-unit: audit
-created: 2026-12-17
+repo_names: [anfs]
+name: kale
+unit_id: audit
+created_at: "2026-12-17T15:05:30+08:00"
 generated: {by: claude-code, at: "2026-12-17T15:05:29+08:00"}
 ---
 

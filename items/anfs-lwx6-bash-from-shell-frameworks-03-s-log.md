@@ -4,10 +4,10 @@ id: anfs-lwx6
 title: "bash, from shell-frameworks/03's log"
 kind: idea
 state: draft
-unit: shell-frameworks
+unit_id: shell-frameworks
 tags: [toolkit]
-alias: [quiver]
-created: 2026-12-12
+name: quiver
+created_at: "2026-12-12T14:00:00+08:00"
 ---
 
 # bash, from shell-frameworks/03's log

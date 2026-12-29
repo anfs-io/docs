@@ -4,10 +4,10 @@ id: anfs-1tf4r
 title: "One declaration for every adapter: meta.<tool>.<contract> with name, wraps, speaks, priority"
 kind: plan
 state: draft
-unit: toolkit-api
-after: [anfs-3bcqh]
-alias: [roadway]
-created: 2026-12-28
+unit_id: toolkit-api
+after_ids: [anfs-3bcqh]
+name: roadway
+created_at: "2026-12-28T11:06:58+08:00"
 generated: {by: claude-code, at: "2026-12-28T11:06:50+08:00"}
 ---
 

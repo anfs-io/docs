@@ -4,11 +4,10 @@ id: anfs-p295
 title: "Review — cli/06: what a person sees"
 kind: plan
 state: ready
-unit: cli
-alias: [circus, cli/06]
-created: 2026-12-14
+unit_id: cli
+name: circus
+created_at: "2026-12-14T12:35:36+08:00"
 objective: "What a person at a terminal sees from each anfs tool, measured, and a standard for help, action output, lists, errors and colour that the tool skill and generator can take"
-v1_status: "review"
 ---
 
 # Review — cli/06: what a person sees

@@ -4,9 +4,9 @@ id: anfs-ox8c
 title: "Guard against syncing away unpushed work"
 kind: task
 state: ready
-unit: remote-agents
-alias: [tunnel]
-created: 2026-12-15
+unit_id: remote-agents
+name: tunnel
+created_at: "2026-12-15T20:04:21+08:00"
 generated: {by: claude-code, at: "2026-12-15T20:04:08+08:00"}
 ---
 

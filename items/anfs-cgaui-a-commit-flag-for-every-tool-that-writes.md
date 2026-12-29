@@ -5,8 +5,8 @@ title: "A --commit flag for every tool that writes into a source"
 kind: idea
 state: done
 tags: [christmas-2026]
-created: 2026-12-23
-closed: 2026-12-23
+created_at: "2026-12-23T05:55:04+08:00"
+closed_at: "2026-12-23T06:34:36+08:00"
 generated: {by: claude-code, at: "2026-12-23T05:54:54+08:00"}
 ---
 

@@ -4,10 +4,10 @@ id: anfs-yglr7
 title: "dsm doc create --attach ignores --dry-run, --from and --replace"
 kind: bug
 state: done
-unit: dsm
-alias: [cyan]
-created: 2026-12-27
-closed: 2026-12-27
+unit_id: dsm
+name: cyan
+created_at: "2026-12-27T10:54:04+08:00"
+closed_at: "2026-12-27T11:07:52+08:00"
 generated: {by: claude-code, at: "2026-12-27T10:53:57+08:00"}
 ---
 

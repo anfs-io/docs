@@ -4,9 +4,9 @@ id: anfs-ugcc
 title: "stack/zsh sets PATH only in .zshrc: a login non-interactive zsh finds no anfs"
 kind: bug
 state: done
-unit: shell-frameworks
-created: 2026-12-16
-closed: 2026-12-24
+unit_id: shell-frameworks
+created_at: "2026-12-16T01:55:11+08:00"
+closed_at: "2026-12-24T17:54:24+08:00"
 generated: {by: claude-code, at: "2026-12-16T01:55:10+08:00"}
 ---
 

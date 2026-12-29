@@ -4,8 +4,8 @@ id: anfs-vg36
 title: "ctm's tenant console: its own app, not an anfs ui plugin; a shared Roda base (proposal)"
 kind: plan
 state: dropped
-unit: deploy
-created: 2026-12-17
+unit_id: deploy
+created_at: "2026-12-17T20:51:36+08:00"
 generated: {by: claude-code, at: "2026-12-17T20:49:22+08:00"}
 ---
 

@@ -5,8 +5,8 @@ title: "anfs tool check's onboard rule takes a product's name for a tool's"
 kind: task
 state: done
 tags: [toolkit]
-created: 2026-12-15
-closed: 2026-12-15
+created_at: "2026-12-15T19:32:15+08:00"
+closed_at: "2026-12-15T19:32:15+08:00"
 ---
 
 # anfs tool check's onboard rule takes a product's name for a tool's

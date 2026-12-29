@@ -4,9 +4,9 @@ id: anfs-eosq3
 title: "ui-kit: a form posted without JavaScript gets a 403 (Origin null under no-referrer)"
 kind: bug
 state: draft
-unit: ui
-alias: [lockbox]
-created: 2026-12-29
+unit_id: ui
+name: lockbox
+created_at: "2026-12-29T13:10:40+08:00"
 generated: {by: claude, at: "2026-12-29T13:10:31+08:00"}
 ---
 

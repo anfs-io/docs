@@ -4,8 +4,8 @@ id: anfs-ncal
 title: "vsm's Bitwarden providers need fnox ≥ 1.53.0"
 kind: task
 state: done
-created: 2026-12-15
-closed: 2026-12-15
+created_at: "2026-12-15T19:32:15+08:00"
+closed_at: "2026-12-15T19:32:15+08:00"
 ---
 
 # vsm's Bitwarden providers need fnox ≥ 1.53.0

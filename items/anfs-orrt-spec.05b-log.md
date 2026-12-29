@@ -1,7 +1,7 @@
 ---
 plan: agents/05-spec (05b)
 job: agents-05b
-date: 2026-10-24
+created_at: "2026-10-24T04:33:04-04:00"
 ---
 
 # Log: agents/05b, the implementations conform to the spec

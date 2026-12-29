@@ -4,10 +4,10 @@ id: anfs-1v8a2
 title: "Job sandboxes: one mise.toml at the jobs' root isolates a job that opted in"
 kind: plan
 state: done
-unit: agm
-alias: [dowel]
-created: 2026-12-27
-closed: 2026-12-27
+unit_id: agm
+name: dowel
+created_at: "2026-12-27T11:11:05+08:00"
+closed_at: "2026-12-27T11:49:46+08:00"
 generated: {by: claude-code, at: "2026-12-27T11:10:58+08:00"}
 ---
 

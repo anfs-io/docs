@@ -4,10 +4,10 @@ id: anfs-zm2r
 title: "Review sudo for organization users on their own machines (passwordless, scoped, or none)"
 kind: idea
 state: draft
-unit: config
+unit_id: config
 tags: [fleet]
-alias: [stool]
-created: 2026-12-16
+name: stool
+created_at: "2026-12-16T17:26:13+08:00"
 generated: {by: claude-code, at: "2026-12-16T17:26:12+08:00"}
 ---
 

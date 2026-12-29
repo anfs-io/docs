@@ -5,8 +5,8 @@ title: "UI home pages as dashboards: each organisation or space picks its widget
 kind: idea
 state: draft
 tags: [christmas-2026]
-alias: [vineyard]
-created: 2026-12-23
+name: vineyard
+created_at: "2026-12-23T02:45:31+08:00"
 generated: {by: claude-code, at: "2026-12-23T02:45:46+08:00"}
 ---
 

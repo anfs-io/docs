@@ -4,10 +4,10 @@ id: anfs-ncdo
 title: "stack/zsh's `30-ui` aliases for bash"
 kind: idea
 state: draft
-unit: shell-frameworks
+unit_id: shell-frameworks
 tags: [toolkit]
-alias: [pilot]
-created: 2026-12-12
+name: pilot
+created_at: "2026-12-12T14:00:00+08:00"
 ---
 
 # stack/zsh's `30-ui` aliases for bash

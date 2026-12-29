@@ -4,9 +4,8 @@ id: anfs-ca1h
 title: "`ANFS_WORK=<job>`: a job's code on live data"
 kind: plan
 state: done
-unit: config
-alias: [config/03]
-created: 2026-10-21
+unit_id: config
+created_at: "2026-10-21T21:49:21-04:00"
 ---
 
 # Plan 03 — `ANFS_WORK=<job>`: a job's code on live data

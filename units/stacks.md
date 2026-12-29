@@ -3,7 +3,6 @@ type: unit
 id: stacks
 objective: "anfs manages stacks — manifests of resources from the catalog applied to a target — so every non-trivial install, the toolkit's own included, is declared, repeatable and reversible"
 state: active
-v1_status: "plans written"
 ---
 
 ANFS is the Agent Native Full Stack: what anfs manages is stacks of resources from the

@@ -3,11 +3,11 @@ type: item
 id: anfs-vkaq
 title: "anfs's catalog: sources, resources and kinds, once and for all"
 needs: 
-alias: [signet]
+name: signet
 kind: plan
 state: draft
-unit: catalog
-created: 2026-12-17
+unit_id: catalog
+created_at: "2026-12-17T17:17:46+08:00"
 generated: {by: claude-code, at: "2026-12-17T17:17:45+08:00"}
 ---
 

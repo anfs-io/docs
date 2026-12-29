@@ -1,7 +1,7 @@
 ---
 plan: chorus/01-guard
 job: chorus-guard
-date: 2026-12-11
+created_at: "2026-12-11T18:02:24+08:00"
 summary: stack/chorus 0.1.0 with projects, chorus check, brief, skip, hooks and the Claude Code adapter; the chorus skill; obsidian 0.8.0 without chorus
 ---
 

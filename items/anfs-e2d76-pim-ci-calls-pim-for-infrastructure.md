@@ -4,10 +4,10 @@ id: anfs-e2d76
 title: "pim: CI calls pim for infrastructure, later, on a runner of ours in an isolated VM"
 kind: plan
 state: draft
-unit: deploy
-after: [anfs-w6lbp]
-alias: [kestrel]
-created: 2026-12-22
+unit_id: deploy
+after_ids: [anfs-w6lbp]
+name: kestrel
+created_at: "2026-12-22T17:15:20+08:00"
 generated: {by: claude-code, at: "2026-12-22T17:15:01+08:00"}
 ---
 

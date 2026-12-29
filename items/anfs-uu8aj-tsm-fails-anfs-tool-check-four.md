@@ -4,9 +4,9 @@ id: anfs-uu8aj
 title: "tsm fails anfs tool validate: four undocumented settings, serve list wider than 80"
 kind: task
 state: draft
-unit: cli
-alias: [helmet]
-created: 2026-12-19
+unit_id: cli
+name: helmet
+created_at: "2026-12-19T14:55:57+08:00"
 generated: {by: claude-code, at: "2026-12-19T14:55:03+08:00"}
 ---
 

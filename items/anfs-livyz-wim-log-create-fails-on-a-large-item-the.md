@@ -4,10 +4,10 @@ id: anfs-livyz
 title: "wim log create fails on a large item: the front matter read through a pipe gets SIGPIPE"
 kind: bug
 state: done
-unit: dsm
-alias: [parsley]
-created: 2026-12-27
-closed: 2026-12-28
+unit_id: dsm
+name: parsley
+created_at: "2026-12-27T15:02:23+08:00"
+closed_at: "2026-12-28T10:56:13+08:00"
 generated: {by: claude-code, at: "2026-12-27T15:02:15+08:00"}
 ---
 

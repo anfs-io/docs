@@ -4,9 +4,9 @@ id: anfs-eoeiy
 title: "dsm search: check the code repos only when commits are read; a prefix index if needed"
 kind: task
 state: draft
-unit: dsm
-alias: [scarecrow]
-created: 2026-12-20
+unit_id: dsm
+name: scarecrow
+created_at: "2026-12-20T06:52:36+08:00"
 generated: {by: claude-code, at: "2026-12-20T06:52:01+08:00"}
 ---
 

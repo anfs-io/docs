@@ -4,10 +4,10 @@ id: anfs-ucbxp
 title: "A store's workflow in quire.yml: tools bind to a state's category, never its name"
 kind: plan
 state: ready
-unit: dsm
-after: [anfs-tzel4, anfs-wzp7s]
-alias: [egret]
-created: 2026-12-28
+unit_id: dsm
+after_ids: [anfs-tzel4, anfs-wzp7s]
+name: egret
+created_at: "2026-12-28T18:20:15+08:00"
 generated: {by: claude-code, at: "2026-12-28T18:20:06+08:00"}
 ---
 

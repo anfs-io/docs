@@ -4,9 +4,9 @@ id: anfs-bfq9
 title: "Enable systemd linger during install, not by hand (polkit, then sudo -n, else print)"
 kind: task
 state: done
-unit: config
-created: 2026-12-16
-closed: 2026-12-16
+unit_id: config
+created_at: "2026-12-16T21:50:23+08:00"
+closed_at: "2026-12-16T21:56:51+08:00"
 generated: {by: claude-code, at: "2026-12-16T21:50:22+08:00"}
 ---
 

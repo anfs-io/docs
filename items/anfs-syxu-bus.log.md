@@ -1,7 +1,7 @@
 ---
 plan: agents/02a-bus
 job: agents-02a
-date: 2026-10-23
+created_at: "2026-10-23T14:14:03-04:00"
 ---
 
 # Log: agents/02a, the bus

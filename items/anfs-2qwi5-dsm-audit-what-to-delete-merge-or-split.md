@@ -4,10 +4,10 @@ id: anfs-2qwi5
 title: "dsm audit: what to delete, merge or split (ponytail-audit, 2026-12-24)"
 kind: task
 state: draft
-unit: dsm
+unit_id: dsm
 needs: person
-alias: [pickle]
-created: 2026-12-24
+name: pickle
+created_at: "2026-12-24T04:17:28+08:00"
 generated: {by: claude-code, at: "2026-12-24T04:13:30+08:00"}
 ---
 

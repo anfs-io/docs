@@ -4,9 +4,9 @@ id: anfs-njkz
 title: "pmm push from macOS copies AppleDouble ._ files into the guest"
 kind: bug
 state: done
-unit: machines
-created: 2026-12-16
-closed: 2026-12-16
+unit_id: machines
+created_at: "2026-12-16T05:39:29+08:00"
+closed_at: "2026-12-16T07:14:32+08:00"
 generated: {by: claude-code, at: "2026-12-16T05:28:59+08:00"}
 ---
 

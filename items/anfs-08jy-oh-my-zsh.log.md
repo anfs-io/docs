@@ -1,7 +1,7 @@
 ---
 plan: shell-frameworks/01-oh-my-zsh
 job: shell-frameworks
-date: 2026-12-11
+created_at: "2026-12-11T20:02:26+08:00"
 summary: stack/zsh 0.2.0 is plain zsh that stands alone (completion, history in XDG state, options, keys, aliases, a prompt); stack/oh-my-zsh 0.1.0 holds oh-my-zsh, powerlevel10k and the instant prompt at pinned commits
 ---
 

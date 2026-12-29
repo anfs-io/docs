@@ -4,9 +4,9 @@ id: anfs-27ucm
 title: "dsm's plugin test: Admin's Home links a question at /items/<id>, not /admin/items/<id>"
 kind: bug
 state: draft
-unit: ui
-alias: [map]
-created: 2026-12-28
+unit_id: ui
+name: map
+created_at: "2026-12-28T19:50:19+08:00"
 generated: {by: claude-code, at: "2026-12-28T19:50:11+08:00"}
 ---
 

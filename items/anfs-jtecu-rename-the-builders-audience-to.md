@@ -4,9 +4,9 @@ id: anfs-jtecu
 title: "Rename the builders audience to developers"
 kind: task
 state: done
-unit: docs-cleanup
-created: 2026-12-24
-closed: 2026-12-24
+unit_id: docs-cleanup
+created_at: "2026-12-24T09:29:20+08:00"
+closed_at: "2026-12-24T09:33:11+08:00"
 generated: {by: claude-code, at: "2026-12-24T09:26:44+08:00"}
 ---
 

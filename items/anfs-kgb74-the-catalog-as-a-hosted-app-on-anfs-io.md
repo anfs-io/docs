@@ -4,9 +4,9 @@ id: anfs-kgb74
 title: "The catalog as a hosted app on anfs.io, released by vrm and deployed by pdm: dogfooding both"
 kind: idea
 state: draft
-unit: catalog
-alias: [towpath]
-created: 2026-12-21
+unit_id: catalog
+name: towpath
+created_at: "2026-12-21T08:32:51+08:00"
 generated: {by: claude-code, at: "2026-12-21T08:32:43+08:00"}
 ---
 # The catalog as a hosted app on anfs.io, released by vrm and deployed by pdm: dogfooding both

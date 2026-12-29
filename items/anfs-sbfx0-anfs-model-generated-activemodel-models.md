@@ -4,10 +4,10 @@ id: anfs-sbfx0
 title: "anfs-model: generated ActiveModel models over the SDK, apps keep only routes and permissions"
 kind: plan
 state: done
-unit: toolkit-api
-alias: [milestone]
-created: 2026-12-27
-closed: 2026-12-27
+unit_id: toolkit-api
+name: milestone
+created_at: "2026-12-27T00:05:38+08:00"
+closed_at: "2026-12-27T05:42:29+08:00"
 generated: {by: claude-code, at: "2026-12-27T00:05:30+08:00"}
 ---
 

@@ -4,11 +4,11 @@ id: anfs-6t7b
 title: "A ctm plugin for the anfs ui: a tenant operator's pages"
 kind: idea
 state: draft
-unit: deploy
+unit_id: deploy
 priority: 4
-after: [anfs-4wig, anfs-bb2n]
-alias: [hiking]
-created: 2026-12-17
+after_ids: [anfs-4wig, anfs-bb2n]
+name: hiking
+created_at: "2026-12-17T10:27:08+08:00"
 generated: {by: claude-code, at: "2026-12-17T10:26:13+08:00"}
 ---
 

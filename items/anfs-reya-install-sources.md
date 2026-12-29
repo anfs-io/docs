@@ -4,11 +4,9 @@ id: anfs-reya
 title: "install.sh --sources"
 kind: plan
 state: done
-unit: setup
-alias: [setup/07]
-created: 2026-12-13
+unit_id: setup
+created_at: "2026-12-13T05:32:05+08:00"
 objective: "install.sh takes local checkouts for its sources (--sources DIR), so a test or a person installs an unpushed anfs on a fresh machine with install.sh's own options and nothing invented around it"
-v1_status: "done 2026-12-15 (reviewed against machines/06-08 and the 2026-12-15 cleanup; built: core 73fe8e0, anfs-dev e16c6c6; log.md)"
 ---
 
 # Plan 07: install.sh --sources

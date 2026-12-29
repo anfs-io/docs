@@ -4,9 +4,9 @@ id: anfs-c55mm
 title: "tmuxinator back (anfs/tmuxinator); one tmux session of coordinators across the spaces"
 kind: plan
 state: ready
-unit: agm
-alias: [basalt]
-created: 2026-12-27
+unit_id: agm
+name: basalt
+created_at: "2026-12-27T02:17:14+08:00"
 generated: {by: claude-code, at: "2026-12-27T02:13:05+08:00"}
 ---
 

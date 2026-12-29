@@ -1,7 +1,7 @@
 ---
 plan: toolkit-api/01-rpc
 job: rpc
-date: 2026-10-19
+created_at: "2026-10-19T15:10:17-04:00"
 ---
 
 # Log — items/anfs-tz42-rpc.md

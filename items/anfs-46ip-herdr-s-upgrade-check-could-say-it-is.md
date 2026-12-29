@@ -4,10 +4,10 @@ id: anfs-46ip
 title: "herdr's upgrade_check could say it is current"
 kind: idea
 state: draft
-unit: ppm
+unit_id: ppm
 tags: [toolkit]
-alias: [jazz]
-created: 2026-12-14
+name: jazz
+created_at: "2026-12-14T14:00:00+08:00"
 ---
 
 # herdr's upgrade_check could say it is current

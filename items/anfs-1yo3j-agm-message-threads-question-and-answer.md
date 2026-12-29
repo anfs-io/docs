@@ -4,8 +4,8 @@ id: anfs-1yo3j
 title: "agm message: threads, question and answer kinds, waiting as a session state, headless never prompts"
 kind: plan
 state: draft
-alias: [bay]
-created: 2026-12-24
+name: bay
+created_at: "2026-12-24T17:18:29+08:00"
 generated: {by: claude-code, at: "2026-12-24T17:18:29+08:00"}
 ---
 

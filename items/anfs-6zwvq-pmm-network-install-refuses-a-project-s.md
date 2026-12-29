@@ -4,9 +4,9 @@ id: anfs-6zwvq
 title: "pmm network install refuses a project's own network: a dns change needs a machine started"
 kind: bug
 state: draft
-unit: machines
-alias: [fog]
-created: 2026-12-18
+unit_id: machines
+name: fog
+created_at: "2026-12-18T10:40:48+08:00"
 generated: {by: claude-code, at: "2026-12-18T10:40:30+08:00"}
 ---
 

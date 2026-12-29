@@ -1,7 +1,7 @@
 ---
 plan: config/03-work-switch
 job: config-03
-date: 2026-10-22
+created_at: "2026-10-22T02:19:08-04:00"
 ---
 
 # Log: items/anfs-ca1h-work-switch.md

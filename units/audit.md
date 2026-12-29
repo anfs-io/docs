@@ -3,7 +3,6 @@ type: unit
 id: audit
 objective: "An unbiased read of the whole toolkit by agents who have seen none of our reasoning — what is good, what is confusing, what should be cut"
 state: idea
-v1_status: "placeholder"
 ---
 
 Everyone who has judged anfs so far helped build it, the agents included: each one read the

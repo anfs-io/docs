@@ -4,10 +4,10 @@ id: anfs-1fouv
 title: "ui: a skill for building a ui page with the shared list-page components"
 kind: task
 state: done
-unit: ui
-after: [anfs-8fdma]
-created: 2026-12-19
-closed: 2026-12-19
+unit_id: ui
+after_ids: [anfs-8fdma]
+created_at: "2026-12-19T06:30:50+08:00"
+closed_at: "2026-12-19T07:19:21+08:00"
 generated: {by: claude-code, at: "2026-12-19T06:30:42+08:00"}
 ---
 

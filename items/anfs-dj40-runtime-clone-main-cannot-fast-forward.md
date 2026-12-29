@@ -4,10 +4,10 @@ id: anfs-dj40
 title: "runtime clone: main cannot fast-forward to the rebased anfsd-050; stale v0.4.0 tag"
 kind: task
 state: draft
-unit: remote-agents
+unit_id: remote-agents
 needs: person
-alias: [golf]
-created: 2026-12-15
+name: golf
+created_at: "2026-12-15T19:46:31+08:00"
 generated: {by: claude-code, at: "2026-12-15T19:45:43+08:00"}
 ---
 

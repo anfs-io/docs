@@ -4,10 +4,10 @@ id: anfs-r161v
 title: "anfs service down --all --save and up --saved: services and agents' sessions round an upgrade"
 kind: task
 state: done
-unit: cli
-alias: [alpha]
-created: 2026-12-28
-closed: 2026-12-28
+unit_id: cli
+name: alpha
+created_at: "2026-12-28T22:36:36+08:00"
+closed_at: "2026-12-28T22:57:02+08:00"
 generated: {by: claude-code, at: "2026-12-28T22:36:28+08:00"}
 ---
 

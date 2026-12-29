@@ -4,10 +4,10 @@ id: anfs-30w1u
 title: "anfsd reads each space's own approvals only: inherit them, tightening only, as the policy rule says"
 kind: bug
 state: draft
-unit: agents
-after: [anfs-r43pk]
-alias: [shelf]
-created: 2026-12-24
+unit_id: agents
+after_ids: [anfs-r43pk]
+name: shelf
+created_at: "2026-12-24T01:10:44+08:00"
 generated: {by: claude-code, at: "2026-12-24T01:10:44+08:00"}
 ---
 

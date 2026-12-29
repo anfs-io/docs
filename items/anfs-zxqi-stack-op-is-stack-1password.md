@@ -4,10 +4,10 @@ id: anfs-zxqi
 title: "stack/op is stack/1password"
 kind: idea
 state: draft
-unit: stacks
+unit_id: stacks
 tags: [toolkit]
-alias: [tassel]
-created: 2026-12-14
+name: tassel
+created_at: "2026-12-14T14:00:00+08:00"
 ---
 
 # stack/op is stack/1password

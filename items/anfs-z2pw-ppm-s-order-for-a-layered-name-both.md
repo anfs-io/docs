@@ -4,10 +4,10 @@ id: anfs-z2pw
 title: "ppm's order for a layered name both named and depended on"
 kind: idea
 state: draft
-unit: ppm
+unit_id: ppm
 tags: [toolkit]
-alias: [palace]
-created: 2026-12-13
+name: palace
+created_at: "2026-12-13T14:00:00+08:00"
 ---
 
 # ppm's order for a layered name both named and depended on

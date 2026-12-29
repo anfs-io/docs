@@ -4,11 +4,10 @@ id: anfs-qcky
 title: "cloud-init"
 kind: plan
 state: ready
-unit: machines
-alias: [whistle, machines/09]
-created: 2026-12-15
+unit_id: machines
+name: whistle
+created_at: "2026-12-15T08:39:29+08:00"
 objective: "A machine's first boot described in cloud-init (`user_data:`), run natively by qemu guests (a NoCloud seed) and as a documented subset over ssh on macOS guests; images become plain and the test specifics move to the test machines' files"
-v1_status: "Linux half done 2026-12-15 (core 86e17ae, pmm 0.9.0, qemu 0.1.3; log.md); macOS half built 2026-12-24 (kernel 837a0479, anfs c4ea171), its real tart run the person's"
 needs: person
 ---
 

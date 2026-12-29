@@ -3,7 +3,6 @@ type: unit
 id: platform
 objective: "You can build on it — ppm is a configurable engine that supports multiple asset backends"
 state: active
-v1_status: "complete"
 ---
 
 Platform tier for PPM engine extraction. Refactors the ppm script and libraries to be domain-agnostic, driven by environment variables rather than hardcoded package/stow assumptions. After this tier, ppm can manage packages (stow-based dotfiles) or services (compose-based containers) depending on how it is invoked.

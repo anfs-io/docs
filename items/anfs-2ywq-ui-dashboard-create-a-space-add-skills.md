@@ -4,9 +4,9 @@ id: anfs-2ywq
 title: "ui dashboard: create a space, add skills, see the agents working"
 kind: plan
 state: draft
-unit: toolkit-api
-alias: [hobby]
-created: 2026-12-17
+unit_id: toolkit-api
+name: hobby
+created_at: "2026-12-17T10:27:08+08:00"
 generated: {by: claude-code, at: "2026-12-17T10:26:13+08:00"}
 ---
 

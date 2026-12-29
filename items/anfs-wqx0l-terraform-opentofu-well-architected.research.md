@@ -1,6 +1,6 @@
 ---
 type: research
-date: 2026-12-20
+created_at: "2026-12-20T09:16:34+08:00"
 description: "No product does a provider-neutral, offline, HIPAA-mapped review of Terraform code: adopt open scanners, write the Proxmox and control-mapping rules in Rego, and put an LLM pillar review on top"
 ---
 

@@ -4,9 +4,9 @@ id: anfs-c662z
 title: "Items page: stop counting the facets; measure the ui's speed before and after"
 kind: task
 state: done
-repos: [kernel, sdk]
-created: 2026-12-24
-closed: 2026-12-24
+repo_names: [kernel, sdk]
+created_at: "2026-12-24T21:46:58+08:00"
+closed_at: "2026-12-24T22:20:16+08:00"
 generated: {by: claude-code, at: "2026-12-24T21:46:54+08:00"}
 ---
 

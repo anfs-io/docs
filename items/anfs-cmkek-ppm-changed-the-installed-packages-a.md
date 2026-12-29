@@ -4,10 +4,10 @@ id: anfs-cmkek
 title: "ppm changed: the installed packages a commit range touches, for the install after a merge"
 kind: task
 state: draft
-unit: ppm
-after: [anfs-k3ehi]
-alias: [warbler]
-created: 2026-12-24
+unit_id: ppm
+after_ids: [anfs-k3ehi]
+name: warbler
+created_at: "2026-12-24T02:38:11+08:00"
 generated: {by: claude-code, at: "2026-12-24T02:37:06+08:00"}
 ---
 

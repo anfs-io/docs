@@ -3,7 +3,6 @@ type: unit
 id: report
 objective: "A bug in an anfs tool becomes a report in one command, filed where this machine says, so an agent that hits one never has to know where reports go"
 state: active
-v1_status: "plan 01 written and built 2026-10-22 (job anfs-report)"
 ---
 
 An agent that hits a bug in core or stack today writes it up by hand, guesses at the repo, and

@@ -4,9 +4,9 @@ id: anfs-gibtt
 title: "cim resolvers: pve1 and pve3's DNS drifted after a restart; node_exporter not running"
 kind: bug
 state: done
-unit: deploy
-created: 2026-12-18
-closed: 2026-12-24
+unit_id: deploy
+created_at: "2026-12-18T00:50:22+08:00"
+closed_at: "2026-12-24T17:42:19+08:00"
 generated: {by: claude-code, at: "2026-12-18T00:50:21+08:00"}
 ---
 

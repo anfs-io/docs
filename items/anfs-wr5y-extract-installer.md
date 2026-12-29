@@ -4,10 +4,8 @@ id: anfs-wr5y
 title: "Extract Installer and Stow Backend"
 kind: plan
 state: done
-unit: platform
-alias: [platform/02]
-created: 2026-03-21
-v1_status: "complete"
+unit_id: platform
+created_at: "2026-03-21T06:28:09+08:00"
 ---
 
 # Plan 02 — Extract Installer and Stow Backend

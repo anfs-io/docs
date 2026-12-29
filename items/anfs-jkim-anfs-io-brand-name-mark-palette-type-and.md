@@ -4,9 +4,9 @@ id: anfs-jkim
 title: "anfs.io: brand: name mark, palette, type and tone"
 kind: idea
 state: draft
-unit: website
-alias: [fossil]
-created: 2026-12-16
+unit_id: website
+name: fossil
+created_at: "2026-12-16T08:24:43+08:00"
 generated: {by: claude-code, at: "2026-12-16T08:24:43+08:00"}
 ---
 

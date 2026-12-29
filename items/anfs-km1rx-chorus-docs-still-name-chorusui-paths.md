@@ -4,9 +4,9 @@ id: anfs-km1rx
 title: "chorus docs still name ChorusUi::Paths and ROUTE_* (gone, anfs-n5llj); ui needs core/ui 0.16"
 kind: task
 state: done
-unit: chorus
-created: 2026-12-18
-repos: [stack]
+unit_id: chorus
+created_at: "2026-12-18T14:19:30+08:00"
+repo_names: [extensions]
 generated: {by: claude-code, at: "2026-12-18T14:18:47+08:00"}
 ---
 

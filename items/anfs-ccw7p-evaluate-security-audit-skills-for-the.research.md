@@ -1,6 +1,6 @@
 ---
 type: research
-date: 2026-12-22
+created_at: "2026-12-22T18:54:45+08:00"
 description: "psm cannot search; npx skills find (16 queries, ~1.7 s each) and the web find the same top skills, the web adds bash-specific ones and audits"
 generated: {by: claude-code, at: "2026-12-22T18:53:08+08:00"}
 ---

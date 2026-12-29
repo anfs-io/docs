@@ -4,9 +4,9 @@ id: anfs-nbnay
 title: "Event log retention: month files archived past a window, runs/ and anfsd's records pruned (F8)"
 kind: plan
 state: draft
-unit: agents
-alias: [rainfall]
-created: 2026-12-24
+unit_id: agents
+name: rainfall
+created_at: "2026-12-24T01:29:31+08:00"
 generated: {by: claude-code, at: "2026-12-24T01:22:20+08:00"}
 ---
 

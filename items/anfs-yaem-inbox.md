@@ -4,10 +4,9 @@ id: anfs-yaem
 title: "the inbox: approvals as events, `anfs inbox`, per-space `approvals:`"
 kind: plan
 state: done
-unit: agents
-alias: [agents/04]
-created: 2026-10-23
-closed: 2026-12-24
+unit_id: agents
+created_at: "2026-10-23T16:07:04-04:00"
+closed_at: "2026-12-24T17:42:36+08:00"
 ---
 
 # Plan 04 — the inbox: approvals as events, `anfs inbox`, per-space `approvals:`

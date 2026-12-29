@@ -1,6 +1,6 @@
 ---
 type: research
-date: 2026-12-17
+created_at: "2026-12-17T21:39:53+08:00"
 ---
 
 # anfs-y5g4 research: contracts and consumers (2026-12-17)

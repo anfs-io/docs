@@ -4,9 +4,9 @@ id: anfs-a36l
 title: "Evaluation: Base44 vs anfs today and on the roadmap (a sanity check, not a product plan)"
 kind: plan
 state: done
-unit: platform
-created: 2026-12-17
-closed: 2026-12-17
+unit_id: platform
+created_at: "2026-12-17T01:09:10+08:00"
+closed_at: "2026-12-17T01:22:38+08:00"
 generated: {by: claude-code, at: "2026-12-17T01:09:09+08:00"}
 ---
 

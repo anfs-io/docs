@@ -4,10 +4,10 @@ id: anfs-t7toz
 title: "anfsd's report sink commits with Chorus-Item:, which dsm does not read: Dsm-Item:"
 kind: bug
 state: done
-unit: agents
+unit_id: agents
 refs: [anfs-dcp1f]
-created: 2026-12-20
-closed: 2026-12-20
+created_at: "2026-12-20T10:43:54+08:00"
+closed_at: "2026-12-20T21:42:30+08:00"
 generated: {by: claude-code, at: "2026-12-20T10:42:29+08:00"}
 ---
 

@@ -1,7 +1,7 @@
 ---
 plan: vsm/05-bitwarden
 job: vsm-05
-date: 2026-12-15
+created_at: "2026-12-15T06:31:28+08:00"
 summary: stack 12c839b (vsm 0.8.0, 1password 0.7.2: a fnox provider per vault, vault record) and 5aa601f (bitwarden 0.3.0, git 0.4.1: vsm's bitwarden plugin, the bitwarden tool, the session in the keychain and its agent); live login and unlock left to the person
 ---
 

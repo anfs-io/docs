@@ -4,9 +4,9 @@ id: anfs-rgori
 title: "Resident RPC in anfsd: one server, method table from the OpenRPC schema, persistent connections"
 kind: task
 state: draft
-unit: ui
-alias: [spearmint]
-created: 2026-12-23
+unit_id: ui
+name: spearmint
+created_at: "2026-12-23T07:14:15+08:00"
 refs: [anfs-z1jkv]
 generated: {by: claude-code, at: "2026-12-23T07:08:30+08:00"}
 ---

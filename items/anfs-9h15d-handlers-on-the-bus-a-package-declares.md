@@ -4,10 +4,10 @@ id: anfs-9h15d
 title: "Handlers on the bus: a package declares the events or clock it takes; anfsd runs its command"
 kind: plan
 state: draft
-unit: agents
-after: [anfs-591ku, anfs-cmkek, anfs-iwpr3, anfs-zf3vi, anfs-6o1zb]
-alias: [swallow]
-created: 2026-12-24
+unit_id: agents
+after_ids: [anfs-591ku, anfs-cmkek, anfs-iwpr3, anfs-zf3vi, anfs-6o1zb]
+name: swallow
+created_at: "2026-12-24T02:38:12+08:00"
 generated: {by: claude-code, at: "2026-12-24T02:37:32+08:00"}
 ---
 

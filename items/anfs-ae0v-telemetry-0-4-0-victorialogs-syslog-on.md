@@ -4,10 +4,10 @@ id: anfs-ae0v
 title: "telemetry 0.4.0: VictoriaLogs, syslog on 1514, the journald endpoint"
 kind: plan
 state: done
-unit: operations
-after: [anfs-wesi]
-created: 2026-12-17
-closed: 2026-12-17
+unit_id: operations
+after_ids: [anfs-wesi]
+created_at: "2026-12-17T22:17:29+08:00"
+closed_at: "2026-12-17T22:41:50+08:00"
 generated: {by: claude-code, at: "2026-12-17T22:17:25+08:00"}
 ---
 

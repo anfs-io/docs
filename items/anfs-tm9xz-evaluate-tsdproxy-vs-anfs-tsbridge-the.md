@@ -4,11 +4,11 @@ id: anfs-tm9xz
 title: "Evaluate: TSDProxy vs anfs, tsbridge the alternative (incorporate)"
 kind: plan
 state: draft
-unit: operations
+unit_id: operations
 needs: person
 tags: [fleet]
-alias: [maple]
-created: 2026-12-19
+name: maple
+created_at: "2026-12-19T15:13:20+08:00"
 generated: {by: claude-code, at: "2026-12-19T15:10:15+08:00"}
 ---
 

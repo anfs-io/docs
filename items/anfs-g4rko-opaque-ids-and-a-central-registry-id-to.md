@@ -4,9 +4,9 @@ id: anfs-g4rko
 title: "Opaque ids and a central registry: id to store to path, kept in memory by dsmd"
 kind: idea
 state: draft
-unit: dsm
-alias: [quill]
-created: 2026-12-28
+unit_id: dsm
+name: quill
+created_at: "2026-12-28T20:14:50+08:00"
 generated: {by: claude-code, at: "2026-12-28T20:14:39+08:00"}
 ---
 

@@ -4,10 +4,10 @@ id: anfs-g5v2
 title: "`anfs report status` for a GitHub issue closed without a `Fixed in` comment says `fixed`; `closed`…"
 kind: idea
 state: draft
-unit: report
+unit_id: report
 tags: [sources]
-alias: [phantom]
-created: 2026-10-23
+name: phantom
+created_at: "2026-10-23T14:00:00+08:00"
 ---
 
 # `anfs report status` for a GitHub issue closed without a `Fixed in` comment says `fixed`; `closed`…

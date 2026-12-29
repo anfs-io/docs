@@ -4,10 +4,10 @@ id: anfs-yntw1
 title: "Search and orientation: chorus search over the index, the ui's search, an orient skill"
 kind: plan
 state: done
-unit: chorus
-after: [anfs-adru2]
-created: 2026-12-19
-closed: 2026-12-19
+unit_id: chorus
+after_ids: [anfs-adru2]
+created_at: "2026-12-19T12:46:16+08:00"
+closed_at: "2026-12-19T18:35:09+08:00"
 generated: {by: claude-code, at: "2026-12-19T12:42:52+08:00"}
 ---
 

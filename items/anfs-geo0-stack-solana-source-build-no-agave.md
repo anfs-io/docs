@@ -4,9 +4,9 @@ id: anfs-geo0
 title: "stack/solana source build: no agave-install config.yml, so agave-install list fails"
 kind: bug
 state: done
-unit: stacks
-created: 2026-12-16
-closed: 2026-12-24
+unit_id: stacks
+created_at: "2026-12-16T08:50:05+08:00"
+closed_at: "2026-12-24T17:42:17+08:00"
 generated: {by: claude-code, at: "2026-12-16T08:50:05+08:00"}
 ---
 

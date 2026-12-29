@@ -4,9 +4,8 @@ id: anfs-r0hj
 title: "`vault.yml`, vault spaces, `links.yml`: `ovm space` replaces `ovm link`"
 kind: plan
 state: done
-unit: ovm
-alias: [ovm/04a]
-created: 2026-10-22
+unit_id: ovm
+created_at: "2026-10-22T01:31:58-04:00"
 ---
 
 # Plan 04a — `vault.yml`, vault spaces, `links.yml`: `ovm space` replaces `ovm link`

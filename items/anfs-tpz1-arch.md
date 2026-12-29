@@ -4,9 +4,9 @@ id: anfs-tpz1
 title: "Arch"
 kind: plan
 state: ready
-unit: distros
-alias: [radar, distros/02]
-created: 2026-10-10
+unit_id: distros
+name: radar
+created_at: "2026-10-10T22:42:36-04:00"
 ---
 
 # Plan 02 — Arch

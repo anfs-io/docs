@@ -4,9 +4,8 @@ id: anfs-gizn
 title: "One shape: the same groups, and every list alike"
 kind: plan
 state: done
-unit: cli
-alias: [cli/01]
-created: 2026-10-19
+unit_id: cli
+created_at: "2026-10-19T10:20:48-04:00"
 ---
 
 # Plan 01 — One shape: the same groups, and every list alike

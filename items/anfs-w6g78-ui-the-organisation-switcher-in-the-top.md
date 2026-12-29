@@ -5,8 +5,8 @@ title: "UI: the organisation switcher in the top left, with its spaces beneath (
 kind: idea
 state: draft
 tags: [christmas-2026]
-alias: [pretzel]
-created: 2026-12-23
+name: pretzel
+created_at: "2026-12-23T02:40:39+08:00"
 generated: {by: claude-code, at: "2026-12-23T02:40:39+08:00"}
 ---
 
