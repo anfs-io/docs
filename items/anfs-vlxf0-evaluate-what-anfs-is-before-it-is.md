@@ -6,6 +6,7 @@ kind: idea
 state: draft
 unit_id: setup
 needs: person
+tags: [opening-night]
 name: locket
 created_at: "2026-12-21T11:44:48+08:00"
 generated: {by: claude-code, at: "2026-12-21T11:42:34+08:00"}
