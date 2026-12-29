@@ -3,10 +3,11 @@ type: item
 id: anfs-glxb9
 title: "One cd for every place anfs names: wrappers generated from the declarations, the gaps filled"
 kind: plan
-state: ready
+state: done
 unit: cli
 alias: [tycoon]
 created: 2026-12-29
+closed: 2026-12-29
 generated: {by: claude, at: "2026-12-29T08:18:20+08:00"}
 ---
 
@@ -198,6 +199,7 @@ prints the fallback line and exits 69.
 
 ### 2026-12-29
 
+- state: ready → done (claude)
 - Built: the declared cd, core's shell init, every cd and object argument completing (Q1-Q8); branch guards, not merged (the live shell)
   Built on branch guards (kernel 401fa423..33061a36, 7 commits; extensions a89ee02, dfbeef6, rebased on main), not merged: it changes the person's live shell, so the merge waits for the person's go.
 
