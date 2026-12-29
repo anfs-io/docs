@@ -6,6 +6,7 @@ kind: plan
 state: ready
 unit_id: deploy
 blocked_by_ids: [anfs-ty6n]
+tags: [security]
 name: honey
 created_at: "2026-12-17T21:26:09+08:00"
 generated: {by: claude-code, at: "2026-12-17T21:26:06+08:00"}
