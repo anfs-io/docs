@@ -6,7 +6,7 @@ kind: plan
 state: ready
 unit_id: config
 blocked_by_ids: [anfs-25m4x]
-tags: [fleet]
+tags: [fleet, security]
 name: meatball
 created_at: "2026-12-22T12:00:45+08:00"
 generated: {by: claude-code, at: "2026-12-22T12:00:20+08:00"}
