@@ -1,0 +1,15 @@
+---
+type: item
+id: anfs-wbk1o
+title: "pmm finds no installer a package ships in the package root; cim-lab lacks podman and pcm"
+kind: bug
+state: draft
+unit_id: stacks
+name: wingspan
+created_at: "2026-12-30T02:14:06+08:00"
+generated: {by: claude, at: "2026-12-30T02:14:06+08:00"}
+---
+
+# pmm finds no installer a package ships in the package root; cim-lab lacks podman and pcm
+
+Report 3b5848eb from rws/technical (2026-12-29T18:13Z, node3, fresh Debian 13, 0.52.0): with packages in the package root (the default on a new machine, ~/.local/share/anfs/extensions), `pmm image build anfs/truenas` fails: nothing provides the 'truenas' installer. pmm's install.sh:61 looks in $ANFS_PMM_CONFIG_HOME/installers and $ANFS_PMM_LIB_HOME/installers, but ppm links anfs/pmm-installers' truenas at ~/.local/share/anfs/extensions/.config/anfs/tools/pmm/installers/truenas. It blocks rws's NAS in its lab. Also: the cim-lab stack (anfs/extensions) lacks anfs/podman (the proxmox image's build needs it) and anfs/pcm (cim's pcm kinds). The class: every tool that finds resources a package ships (pmm's installers and images, pcm's containers, others) must look in the package root too; same family as anfs-u2r9o and anfs-59reh.

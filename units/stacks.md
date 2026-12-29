@@ -111,6 +111,7 @@ Later: the `stack` source is renamed, so `stack/...` and `stacks/` do not read a
 - [anfs-zxqi](../items/anfs-zxqi-stack-op-is-stack-1password.md) idea, draft: stack/op is stack/1password
 - [anfs-u7vhm](../items/anfs-u7vhm-telemetry-the-collector-s-spanmetrics.md) task, draft: telemetry: the collector's spanmetrics connector (request rate, errors, latency from traces)
 - [anfs-x5367](../items/anfs-x5367-stm-install-anfs-cim-lab-stack-anfs.md) bug, draft: stm install anfs/cim-lab: stack anfs/system not found from extensions
+- [anfs-wbk1o](../items/anfs-wbk1o-pmm-finds-no-installer-a-package-ships.md) bug, draft: pmm finds no installer a package ships in the package root; cim-lab lacks podman and pcm
 - [anfs-cg77](../items/anfs-cg77-container-manifest.md) plan, done: `container.yml`, the hook for every resource, pcm's memory
 - [anfs-ohgz](../items/anfs-ohgz-system.md) plan, done: `system`: the toolkit is a stack
 - [anfs-x74c](../items/anfs-x74c-stacks.md) plan, done: Stacks: the manifest and anfs's commands on the host
