@@ -3,10 +3,11 @@ type: item
 id: anfs-xxi1y
 title: "cim host apply counts a restart handler and a retrying journal-upload as changes"
 kind: bug
-state: ready
+state: dropped
 unit: deploy
 alias: [willow]
 created: 2026-12-18
+closed: 2026-12-29
 generated: {by: claude-code, at: "2026-12-18T02:09:52+08:00"}
 ---
 
@@ -21,6 +22,7 @@ different should say changed=0.
 
 ### 2026-12-29
 
+- state: ready → dropped (claude)
 - Moved to rws/technical as rws-4hqs (the person, 2026-12-29: rws/technical owns cim); closed here as moved.
 
 ### 2026-12-18
