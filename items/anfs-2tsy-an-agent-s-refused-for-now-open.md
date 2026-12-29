@@ -19,6 +19,10 @@ the variable gets past it).
 
 ## Log
 
+### 2026-12-29
+
+- Dropped before 0.52.0 (the person, 2026-12-29: old history, not worth carrying): chorus is retired
+
 ### 2026-12-24
 
 - state: draft → done (claude-code): agm skip is the person's: its terminal grant refuses an agent (anfs-1cmao question 5); chorus skip is gone (anfs-ov2uo)
