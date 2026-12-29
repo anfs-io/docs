@@ -51,89 +51,73 @@ leaves open are Q1-Q16 at the end.
 R renamed (or dropped), K kept. The fields from FORMAT 2.1-2.12, wim's `WM_ITEM_FIELDS` and
 `WM_UNIT_FIELDS` (`wim.sh:31-32`), dsm's `FMT_DOC_FIELDS` (`format/docs.sh:27`) and the qa and
 notice shapes. In use: files with the key in the anfs / rws / cnfs stores (front matter only).
+The table follows the Decided line (section 5), which settles every question: where an earlier
+proposal differed, the Decided line won (the first rule: OKF's fields keep OKF's names and shapes,
+Rails for the rest).
 
-| Record | Now | Proposed | | In use | Note |
+| Record | Now | FORMAT 3 | | In use | Note |
 |---|---|---|---|---|---|
-| every | `type` | `type` | K | all | the record's class: STI's meaning exactly (Q8) |
-| every | `generated: {by, at}` | `generated_by`, `generated_at` | R | 863 / 23 / 124 | flattened (Q6); OKF's map becomes a mapping in FORMAT 6 |
-| every | `verified: [{by, at}]` | `verified_by`, `verified_at` | R | 0 / 0 / 0 | the latest review; earlier ones are `record_changes` (Q6) |
-| every | `tags` | `tags` | K | 197 / 11 / 27 | a list of names, not references |
+| every | `type` | `type` | K | all | OKF's one required key (Q8a, OKF 1) |
+| every | `generated: {by, at}` | `generated: {by, at}` | K | 863 / 23 / 124 | OKF's map, a named exception (OKF 2); `at` the last meaningful change (OKF 3) |
+| every | `verified: [{by, at}]` | `verified: [{by, at}]` | K | 0 / 0 / 0 | OKF's list of events (OKF 2) |
+| every | `tags` | `tags` | K | 197 / 11 / 27 | OKF's (Q8e) |
 | every | `status` | `status` | K | 47 / 3 / 21 | OKF's settledness |
-| unit | `id` | `id` | K | | |
-| unit | `title` | `title` | K | | |
-| unit | `objective` | `objective` | K | | |
-| unit | `state` | `state` | K | | Rails' enum name |
-| unit | `milestones` | (dropped) | R | 0 / 0 / 0 | epics replace them (crag); `milestone_ids` if kept (Q9) |
-| unit | `v1_status` | (dropped) | R | 41 units | format 1's, "kept for one release" (Q9) |
+| every | `x-<name>` | `x-<name>` | K | 0 / 0 / 0 | OKF's reserved prefix; `x-anfs-<name>` for a shared key (OKF 4) |
+| unit | `id`, `title`, `objective`, `state` | the same | K | | |
+| unit | `milestones` | (dropped) | R | 0 / 0 / 0 | epics replace them (Q9) |
+| unit | `v1_status` | (dropped) | R | 41 units | format 1's (Q9) |
 | unit | `refs` | `refs` | K | | entries as items' |
-| item | `id` | `id` | K | | |
-| item | `title` | `title` | K | | |
-| item | `kind` | `kind` | K | | |
-| item | `state` | `state` | K | | |
+| item | `id`, `title`, `kind`, `state`, `objective`, `priority` | the same | K | | |
 | item | `unit` | `unit_id` | R | 975 / 22 / 153 | |
 | item | `after` | `after_ids` | R | 189 / 5 / 14 | not `after_item_ids` (Q3); entries `<store id>:<id>` unchanged |
 | item | `needs: person` | `needs: person` | K | 113 / 2 / 17 | an enum, not a boolean (Q4) |
-| item | `created` (date) | `created_on` | R | 1032 / 20 / 167 | a date; the exact time is metadata (Q2) |
-| item | `closed` (date) | `closed_on` | R | 330 / 2 / 63 | the same (Q2) |
-| item | `repos` | `repos` | K | 23 / 0 / 34 | repo names, not store records' ids (Q8) |
-| item | `report` | (dropped, into `aliases`) | R | 22 / 0 / 0 | already read as an alias (FORMAT 2.5) (Q9) |
-| item | `issue` | `issue` | K | 0 / 0 / 0 | an outside reference, `<owner>/<repo>#<n>` (Q8) |
-| item | `alias` | `aliases` | R | 732 / 20 / 111 | a list is plural; `alias` is a Ruby keyword (Q5) |
-| item | `objective` | `objective` | K | 84 / 6 / 21 | |
-| item | `priority` | `priority` | K | 9 / 0 / 6 | |
-| item | `assignee` | `assignee` | K | 0 / 0 / 0 | an actor, never a record (Q8) |
+| item | `created` (date) | `created_at` (datetime) | R | 1032 / 20 / 167 | ISO 8601 with offset, quoted; past times from git (Q2) |
+| item | `closed` (date) | `closed_at` (datetime) | R | 330 / 2 / 63 | the first commit that set done or dropped (Q2) |
+| item | `repos` | `repo_names` | R | 23 / 0 / 34 | old names rewritten to today's labels (Q8d) |
+| item | `report` | (dropped) | R | 22 / 0 / 0 | an old name: kept in git only (Q5, Q9) |
+| item | `issue` | (dropped) | R | 0 / 0 / 0 | no file uses it (Q8f) |
+| item | `alias` (a list) | `name` (one word, a string) | R | 732 / 20 / 111 | its word; the old names dropped, kept in git (Q5) |
+| item | `assignee` | (dropped) | R | 0 / 0 / 0 | no file uses it (Q8g) |
 | item | `v1_status` | (dropped) | R | 71 items | (Q9) |
-| item | `refs` | `refs` | K | 25 / 0 / 0 | a composite reference keeps its name (Q7) |
+| item | `refs` | `refs` | K | 25 / 0 / 0 | a list of references keeps its name (Q7) |
 | item (seaside) | `epic` (spike only) | `epic_id` | R | spike | comes with crag; named now so the spike agrees |
-| refs entry | `{store, id}` | `{store_id, record_id}` | R | 25 / 0 / 0 | the string forms stay (Q7) |
-| document | `title` | `title` | K | | |
-| document | `description` | `description` | K | 82 / 0 / 2 | |
-| document | `date` | `created_on` | R | 181 / 3 / 16 | one name for every dated type (Q2) |
-| document | `status` | `status` | K | | by type |
+| refs entry | `{store, id}` | `{store_id, record_id}` | R | 25 / 0 / 0 | an array of maps; the string form `<store id>:<id>` still read (Q7) |
+| document | `title`, `description`, `status` | the same | K | | |
+| document | `date` | `created_at` | R | 181 / 3 / 16 | one name for every dated type, a time from git (Q2) |
 | document | `unit` | `unit_id` | R | (with items') | |
 | document | `items` | `item_ids` | R | 7 / 0 / 0 | |
 | document | `decisions` | `decision_ids` | R | 0 / 0 / 0 | paths and unit anchors as ids (Q10) |
-| document | `supersedes` | `superseded_ids` | R | 0 / 0 / 0 | (Q10) |
-| document | `superseded_by` | (dropped) | R | 0 / 0 / 0 | derived: metadata, never written (Q9) |
-| document | `decision-makers` | `decision_makers` | R | 2 / 3 / 5 | snake_case |
-| document | `x-<name>` | `x_<name>` | R | 0 / 0 / 0 | OKF's prefix a mapping (Q10) |
-| report, release, context | their tools' keys | (their tools') | K | | the shared keys above apply; theirs are Q14's |
-| attachment | `type`, `description`, `created_on`, `generated_*` | as documents' | | | `dsm doc create --attach` writes them |
-| qa file | `type: qa` | `type: qa` | K | 12 / 0 / 1 | |
+| document | `supersedes` | `superseded_ids` | R | 0 / 0 / 0 | on the newer document (Q10) |
+| document | `superseded_by` | `superseded_by` | K | 0 / 0 / 0 | OKF's, on the older (OKF 5) |
+| document | `decision-makers` | `decision_makers` | R | 2 / 3 / 5 | snake_case (Q10) |
+| report, release, context | their tools' keys | (their tools') | K | | the shared keys above apply; theirs are Q14's follow-ups |
+| attachment | `type`, `description`, `created_at`, `generated` | as documents' | | | `dsm doc create --attach` writes them |
+| qa file | `type: qa`, `rounds` | the same | K | 12 / 0 / 1 | |
 | qa file | `item` | `record_id` | R | | an item's or a notice's: polymorphic |
-| qa file | `rounds` | `rounds` | K | | |
-| qa round | `round` | `round` | K | | its place, from 1 |
-| qa round | `asked_by: {harness, session}` | `asked_by`, `session_id` | R | | flattened (Q6) |
-| qa round | `asked_at` | `asked_at` | K | | |
-| question | `id` (`Q1`) | `id` | K | | unique in its file |
-| question | `prompt` | `prompt` | K | | |
-| question | `type` | `kind` | R | | not STI (Q8) |
-| question | `options` | `options` | K | | |
-| question | `state` | `state` | K | | |
-| question | `value` | `value` | K | | |
-| question | `note` | `note` | K | | |
-| question | `answered_by` | `answered_by` | K | | an actor: `<verb>_by` |
-| question | `answered_at` | `answered_at` | K | | |
+| qa round | `round`, `asked_at` | the same | K | | |
+| qa round | `asked_by: {harness, session}` | `asked_by`, `session_id` | R | | our own map flattened (Q6) |
+| question | `id`, `prompt`, `options`, `state`, `value`, `note`, `answered_by`, `answered_at` | the same | K | | `_by` an actor, OKF's strings (Q8c) |
+| question | `type` | `kind` | R | | not a record's class |
 | notice response | `space` | `space_id` | R | 0 notices anywhere | |
 | notice response | `role` | `role` | K | | |
-| notice | `type`, `id`, `title`, `summary` | the same | K | 0 | |
+| notice | `type`, `id`, `title`, `summary`, `posted_at`, `posted_by`, `state`, `audience`, `final_at` | the same | K | 0 | `audience` kept (Q8h) |
 | notice | `poster` | `poster_id` | R | 0 | a space's id |
-| notice | `posted_at` | `posted_at` | K | 0 | |
-| notice | `posted_by` | `posted_by` | K | 0 | an actor |
-| notice | `state` | `state` | K | 0 | |
-| notice | `document: {store, id}` | `document: {store_id, record_id}` | K | 0 | entries as refs' (Q7) |
-| notice | `audience` | `audience` | K | 0 | `all` or spaces |
+| notice | `document: {store, id}` | `document: {store_id, record_id}` | R | 0 | entries as refs' (Q7) |
 | notice | `raci: {responsible, ...}` | `responsible_ids`, `accountable_ids`, `consulted_ids`, `informed_ids` | R | 0 | flattened (Q6) |
 | notice | `comment_by` (date) | `comments_due_on` | R | 0 | `_by` is an actor's suffix |
 | notice | `supersedes` | `superseded_id` | R | 0 | |
 | notice | `expires` (date) | `expires_on` | R | 0 | |
-| notice | `final_at` | `final_at` | K | 0 | |
 | notice | `withdrawn: {at, by, space, reason}` | `withdrawn_at`, `withdrawn_by`, `withdrawn_space_id`, `withdrawn_reason` | R | 0 | flattened (Q6) |
 
-Counted: 77 rows, 32 renamed or dropped, 45 kept. Out of the standard's reach, unchanged:
-`.anfs/store.yml`'s keys (`format`, `prefix`, `planned`, `priorities`, `docs`, `glossary`: settings,
-already snake_case), space.yml's `dsm:` block, the glossaries' `- Avoid:` lines (body labels), and
-the values (`<store id>:<id>`, `human:<id>`, `Q<n>`).
+Out of the standard's reach, unchanged: `.anfs/store.yml`'s keys (`format`, `prefix`, `planned`,
+`priorities`, `docs`, `glossary`: settings, already snake_case), space.yml's `dsm:` block, the
+glossaries' `- Avoid:` lines (body labels), and the values (`<store id>:<id>`, `human:<id>`, `Q<n>`).
+A store's root `index.md` (OKF's bundle fields: `okf_version`, `title`, `description`) is written
+by the migration when the store has none; `index.md` and `log.md` are reserved names (OKF 7).
+
+The one name map (Q12) is a file of dsm's (`format/names3.tsv`): the renames, the drops and the
+repos' old labels, read by `dsm migrate --to 3` and by the history indexer (elk's step 3), never
+copied.
 
 ### The index (schema 17 to 18)
 
@@ -156,7 +140,7 @@ Every table and column of `IDX_SCHEMA_SQL` (index/index.sh:128-175).
 | `events` | `id`, `time`, `type`, `subject`, `source`, `actor`, `spacepath`, `severity`, `data` | | CloudEvents' names, an outside standard's (an extension name has no `_`) (Q8) |
 | `links` | `path`, `line`, `via` | `store` to `store_id`; `target` to `target_id` | |
 | `ref_bad`, then `bad_refs` | `path`, `line`, `text` | | plural noun |
-| `records` | `path`, `type`, `id`, `title`, `word`, `markers`, `body` | `n` to the rowid; `aliases_json` to `aliases` (the text form goes unless a reader needs it); `fields` to `front_matter`; `tasks_done` to `done_tasks_count`; `tasks_total` to `tasks_count`; `ids` to `names` (the FTS column of id and aliases); `blob` to `blob_sha`; `"commit"` to `commit_sha` | `id` is the record's own id, as in its file (Q11) |
+| `records` | `path`, `type`, `id`, `title`, `markers`, `body` | `n` to the rowid; `word` to `name` (the item's one name, Q5); `aliases` and `aliases_json` dropped (no list of names any more); `fields` to `front_matter`; `tasks_done` to `done_tasks_count`; `tasks_total` to `tasks_count`; `ids` to `names` (the FTS column of id and name); `blob` to `blob_sha`; `"commit"` to `commit_sha` | `id` is the record's own id, as in its file (Q11) |
 | `record_links` | `path`, `field` | `k` to `position`; `target` to `target_id` | |
 | `records_fts`, `docs_fts`, `questions_fts`, `notices_fts`, `commits_fts` | their names, the columns of their tables | follow their tables' renames | |
 | (new) `record_changes` | | `id`, `record_id`, `commit_id`, `field`, `old_value`, `new_value`, `changed_at` | elk's Q16 c, built by elk's step 3 on these names; `commit_id` is `commits.id` (Q12) |
@@ -170,10 +154,11 @@ Counted: 17 tables (and 5 FTS) plus `record_changes`; 4 tables renamed, 13 kept.
 
 `--json`'s `fields` carry the new keys by construction. The derived keys follow the same rule:
 `blocked_by` becomes `blocked_by_ids`, elk's `ready_next` `ready_next_ids`, `unblocks` (a count)
-`unblocks_count`, and `alias` (the word) `word`, with `aliases` as is. rsm's `aka` becomes
-`aliases`. `wim set` and `dsm update` keys, and `--where` and `--keys`, take the fields' names
-(`wim set <id> unit_id=dsm`). The flags and the ui's query words stay words (`--unit`, `--needs`,
-`?unit=`).
+`unblocks_count`, and `alias` (the word) `name`; `aliases` goes (one name, Q5). The CLI's word
+follows: the lists' ALIAS column is NAME, `--alias` is `--name`, "alias" in help and messages is
+"name". `wim set` and `dsm update` keys, and `--where` and `--keys`, take the fields' names
+(`wim set <id> unit_id=dsm`, `name=falcon`). The other flags and the ui's query words stay words
+(`--unit`, `--needs`, `?unit=`). rsm's own `aka` is its follow-up's (anfs-stvz8, Q14).
 
 ## 2. The inventory
 
@@ -239,13 +224,18 @@ hearth, whose schema starts on the new names.
    store. Undo: a revert of its commit.
 1. **Merge A, kernel**, a job of its own (`agm job path <job> kernel`), live at once on merge
    (the tools are links):
-   - FORMAT.md 3: 2.1-2.12's tables on the new names, a 3 entry in 11, and 6's OKF and beads rows
-     mapped (OKF's `generated: {by, at}` and `x-`).
-   - dsm: `format/migrate.sh` gains `--to 3`, the map as one table in that file. It rewrites the
-     front matter of every record, document, attachment, `.qa.yml` and notice, sets `format: "3"`,
-     and makes one commit with `--commit --item <id>`. `-n` lists each file's renames. A second
-     run reports "already 3" and exits 0. A key the map does not name is left alone (`[lint:
-     field]` reports it).
+   - FORMAT.md 3: 2.1-2.12's tables on the new names, a 3 entry in 11, and 6's one section of the
+     departures from OKF (OKF 8: an ADR's MADR status, an item's `state`, our bare keys,
+     `decision_makers`, no per-directory `index.md`); `index.md` and `log.md` reserved (OKF 7).
+   - The standard (`standards/naming.md`) and the developer page (part 4), in the document store.
+   - dsm: `format/migrate.sh` gains `--to 3`, the map one file beside it (`format/names3.tsv`,
+     read by the history indexer too: Q12). It rewrites the front matter of every record,
+     document, attachment, `.qa.yml` and notice, takes `created_at`/`closed_at` from git (the commit
+     that added the file; the first that set done or dropped) with 14:00 local on the recorded day
+     where git has none (its log counts them), rewrites `repo_names`' old labels to today's, writes
+     a root `index.md` when there is none, sets `format: "3"`, and makes one commit per store with
+     `--commit --item <id>`. `-n` lists each file's renames. A second run reports "already 3" and
+     exits 0. A key the map does not name is left alone (`[lint: field]` reports it).
    - The readers: the rest of dsm (`format/*.sh`, `refs.sh`, `qa.sh`, `notice.sh`, `docs.sh`,
      `records.sh`, `index/*.sh` at schema 18), wim (`WM_ITEM_FIELDS`, `WM_UNIT_FIELDS`,
      `WM_KEY_ORDER`, items.sh's jq, write.sh, lint.sh, graph.sh, `package.yml`'s
@@ -278,8 +268,8 @@ hearth, whose schema starts on the new names.
    second Mac's stores are the person's (another host). Undo: a revert of the migration commit,
    in their store, by them.
 6. **The spike** (sdk branch `quire-orm`, never merged): `schema/items.schema.json` on the new
-   names (`unit_id`, `after_ids`, `epic_id`, `created_on`, `aliases`, `generated_by`/`_at`, refs'
-   `{store_id, record_id}`). The attributes keep the keys' names, which are now Rails' (seaside
+   names (`unit_id`, `after_ids`, `epic_id`, `created_at`, `closed_at`, `name`, `repo_names`,
+   `generated: {by, at}` as OKF's map, refs' `{store_id, record_id}`). The attributes keep the keys' names, which are now Rails' (seaside
    Q4); the associations keep theirs (`item.unit`, `after_items`). Then `index.rb` on the index's
    18 names, `test/*.rb`, and the sandbox rebuilt: its anfs-docs and rws-docs copies re-cloned
    from the migrated stores, `bin/seed`, `bin/sandbox` (`agm job path quire-orm scratch -p`).
@@ -294,7 +284,8 @@ hearth, whose schema starts on the new names.
 the commit then current, in hearth's `pinned.sh` isolation (a temp HOME, the stubs, events off):
 the front matter of twenty items saved; `dsm migrate --to 3 -n`, then the migration, then again
 (nothing); every file's body hashed before and after (equal); the twenty diffed against the map
-(only its renames); `wim create`, `wim update state=ready`, `wim log create` (new keys only),
+(only its renames); OKF's validator once on the copy, from a local checkout if it runs offline
+with no install (OKF 10); `wim create`, `wim update state=ready`, `wim log create` (new keys only),
 `wim validate` and `dsm validate` (no fail, main's warns); `wim show`, `wim list --json` and `dsm
 show --json` of three items against main's on the unmigrated clone, the names mapped (equal). The
 same on rws's and cnfs's clones before their go.
