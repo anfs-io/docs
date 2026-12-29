@@ -7,7 +7,7 @@ state: draft
 unit_id: setup
 blocked_by_ids: [anfs-g3v89]
 needs: person
-tags: [fleet]
+tags: [fleet, opening-night]
 name: siskin
 created_at: "2026-12-24T02:52:58+08:00"
 generated: {by: claude-code, at: "2026-12-24T02:52:58+08:00"}
