@@ -3,10 +3,10 @@ type: item
 id: anfs-pcvv
 title: "stack/txtx: the linux-arm64 source build fails on the supervisor_ui feature"
 kind: bug
-state: done
+state: dropped
 unit_id: stacks
 created_at: "2026-12-16T13:13:39+08:00"
-closed_at: "2026-12-24T17:42:32+08:00"
+closed_at: "2026-12-29T15:43:25+08:00"
 generated: {by: claude-code, at: "2026-12-16T13:13:39+08:00"}
 ---
 
@@ -26,6 +26,7 @@ Closed done by the coordinator (2026-12-24, triage of the ready items): Done: ex
 
 ### 2026-12-29
 
+- state: done → dropped (claude)
 - Dropped before 0.52.0 (the person, 2026-12-29: old history, not worth carrying): done by commits without its trailer (the close note names them)
 
 ### 2026-12-24

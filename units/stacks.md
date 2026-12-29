@@ -114,10 +114,10 @@ Later: the `stack` source is renamed, so `stack/...` and `stacks/` do not read a
 - [anfs-ohgz](../items/anfs-ohgz-system.md) plan, done: `system`: the toolkit is a stack
 - [anfs-x74c](../items/anfs-x74c-stacks.md) plan, done: Stacks: the manifest and anfs's commands on the host
 - [anfs-1uv3](../items/anfs-1uv3-tests-failing-on-main-2026-10-22.md) bug, done: Tests failing on main (2026-10-22)
-- [anfs-pcvv](../items/anfs-pcvv-stack-txtx-the-linux-arm64-source-build.md) bug, done: stack/txtx: the linux-arm64 source build fails on the supervisor_ui feature
 - [anfs-lwwy7](../items/anfs-lwwy7-fix-the-tests-failing-on-main-in-core.md) task, done: Fix the tests failing on main in core and stack, at their cause
 - [anfs-vtxz](../items/anfs-vtxz-partly-done.md) idea, dropped: Partly done
 - [anfs-bmyo](../items/anfs-bmyo-path-set-outside-the-env-band-bash-lc.md) bug, dropped: PATH set outside the env band: bash -lc has no solana, cargo-build-sbf or local gems
 - [anfs-geo0](../items/anfs-geo0-stack-solana-source-build-no-agave.md) bug, dropped: stack/solana source build: no agave-install config.yml, so agave-install list fails
+- [anfs-pcvv](../items/anfs-pcvv-stack-txtx-the-linux-arm64-source-build.md) bug, dropped: stack/txtx: the linux-arm64 source build fails on the supervisor_ui feature
 - [anfs-9zu7](../items/anfs-9zu7-anfs-list-right-after-anfs-install-or.md) bug, dropped: anfs list right after anfs install or implode misses a source's rows until later
 <!-- /dsm:items -->
