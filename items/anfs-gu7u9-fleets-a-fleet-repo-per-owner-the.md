@@ -337,6 +337,7 @@ any host changes.
 
 ### 2026-12-30
 
+- Q1 a (the person, 2026-12-30): a fleet's nodes ship in the owner's .anfs, to keep it simple while in development; the case against (the access boundary, a node hosting several organisations) is reviewed after fleet as a security item of its own, before the first public release.
 - The publisher rule (anfs-xd0jk, decided 2026-12-30): .anfs holds an organisation's operation and may be private; published package repositories are public and stand alone, named after their publisher. Read this item against it.
 - Read against talc (the coordinator, 2026-12-30): Q1 laid out as a case, a against b, with the
   facts each rests on; Rec now a (the organisation's private `.anfs`), b where another organisation
