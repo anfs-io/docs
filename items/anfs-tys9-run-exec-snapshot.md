@@ -315,6 +315,10 @@ Closed done by the coordinator (2026-12-24, triage of the ready items): pcm snap
 
 ## Log
 
+### 2026-12-29
+
+- Dropped before 0.52.0 (the person, 2026-12-29: old history, not worth carrying): done by commits without its trailer (the close note names them)
+
 ### 2026-12-24
 
 - state: ready → done (claude-code)
