@@ -57,3 +57,9 @@ Read-only views first (status, shows, events) need nothing new in cim; actions n
    backplane: does the plugin run in the ui on that host only, or does a laptop's ui reach it
    (over the tailnet, anfs-n9lr)?
 2. Apply from the ui: allowed at first, or read-only plus plan until anfs-4ojg settles who may write?
+
+## Log
+
+### 2026-12-29
+
+- Moved to rws/technical as rws-cdzl (the person, 2026-12-29: rws/technical owns cim); closed here as moved.
