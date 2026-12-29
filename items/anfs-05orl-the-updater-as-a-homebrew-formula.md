@@ -39,4 +39,5 @@ How macOS behaves: a launchd service never shows anything by itself, and macOS a
 
 ### 2026-12-29
 
+- Dropped (the person, 2026-12-29): no Homebrew formula; the updater stays a ppm package (anfs/updater), installed with every anfs by the system stack in the productionizing job; its notify ideas (on/off, a notice on release and at an upgrade's end, the drain) move to lizard (anfs-x3638), built in the same job.
 - From the rename upgrade (2026-12-29): anfs service up says a service is up as soon as it runs, so a check right after it fails (the ui boots in seconds). service up, or the updater's verify, should wait for each service to be ready: the ui has /up (200 OK); anfsd and nats their own.
