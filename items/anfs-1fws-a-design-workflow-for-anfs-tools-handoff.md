@@ -181,6 +181,7 @@ tokens, kit, attachments and checks stay.
 canvas is the tool the person learns now, so the pilot runs through it (phase 3's Penpot container
 moves ahead of the pilot); Stitch and Claude Design stay optional for quick exploration. 3 (Stitch's
 MCP key) is moot for now.
+**Decided:** (the person, 2026-12-30, reversing 2 and 4's tool) **Google Stitch first**: the design tools' integration starts with Stitch (exploring directions, its MCP or export, into the handoff layer: DTCG tokens, DESIGN.md, mockups committed); Penpot later, maybe (the person: "Stitch first and then Penpot if maybe"), no longer ahead of the pilot. The precursor to topsoil (anfs-s6o0e), the home pages.
 **Decided:** (the person, 2026-12-16) 6: mockups committed, as recommended.
 **Decided:** (the person, 2026-12-16) 11: the references as suggested (Linear, Plane, GitHub
 Projects, Vercel's dashboard); the person does not assess them further.
