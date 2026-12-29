@@ -3,12 +3,13 @@ type: item
 id: anfs-1o1r
 title: "Zero to hero 2: backplane VM with proxy DHCP and netboot.xyz"
 kind: task
-state: draft
+state: dropped
 unit: machine-images
 after: [anfs-k4dd]
 tags: [deferred, zero-to-hero]
 alias: [voyage]
 created: 2026-12-17
+closed: 2026-12-29
 generated: {by: claude-code, at: "2026-12-17T19:54:55+08:00"}
 ---
 
@@ -24,4 +25,5 @@ serving, rehearsal).
 
 ### 2026-12-29
 
+- state: draft → dropped (claude)
 - Moved to rws/technical as rws-vvs7 (the person, 2026-12-29: RWS manages the PXE work on its own board); closed here as moved.
