@@ -43,7 +43,9 @@ changed, no value read.
 
 ## Needs the person
 
-**Needs the person:** the review's Q1 to Q11 (its part 5), the frontier first:
+**Decided:** (the person, 2026-12-30, "yes to all") Q1: four holders (the person, an organisation, a host; an agent uses its organisation's identity), an organisation's secret never in a person's vault; Q2 d: layered (SOPS/age for every organisation, OpenBao where tools write or mint, minted credentials where offered); Q3: a fleet node's bootstrap credential is its own age key, made at `fleet join`; Q4: tools name `<org>/<name>`, resolved through the organisation's secrets map (in the repository that holds it: wombat anfs-imyze's holds:, not a space's name); Q5 a: vsm with an organisation scope; Q6: the space scope retired (opm, `kind: space` vaults, op-001's forwarding, oven's per-space service account); Q7: the first move (Cloudflare, the tailnet's clients, GAM, the seal key's copy) out of the person's account and rotated, after Q2-Q5 are built, each its own tier-3 go; Q8: rotation and audit in the map, validate warns when due; Q9: unattended runs read only their organisation's secrets; Q10: this is sardine's (anfs-ftkl4) review step, sardine keeps the build, blocked by this item; Q11: *organisation secret*, *secrets map*, *secrets manager*, *manager account*.
+
+The questions as asked:
 
 1. The rule: four holders (the person, an organisation, a host; an agent uses its organisation's identity); an organisation's secret never in a person's vault. Rec: yes.
 2. The organisation's store: a hosted manager, OpenBao, SOPS/age, or layered. Rec: d, layered (SOPS/age for every organisation, OpenBao where tools write or mint, minted credentials where offered).
