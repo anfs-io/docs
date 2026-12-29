@@ -18,7 +18,6 @@ Its open items came here from the units they were filed under before dsm had its
 - [anfs-wfuad](../items/anfs-wfuad-supersedes-items-and-docs-say-what-they.md) plan, ready: supersedes: items and docs say what they replace, lint holds both ends, the ui links them
 - [anfs-akuyt](../items/anfs-akuyt-dsm-s-readers-as-consumers-of-wim-s.md) plan, ready: dsm's readers as consumers of wim's contract: index, Q&A, refs, attachments, validate
 - [anfs-s38n0](../items/anfs-s38n0-quire-and-what-it-means-for-dsm-and-wim.md) plan, ready: Quire: anfs's document types, their package and overrides, and the document layers
-- [anfs-vpwr0](../items/anfs-vpwr0-the-quire-package-quire-s-specification.md) plan, ready: The quire package: Quire's specification, JSON Schema and standard document types
 - [anfs-ucbxp](../items/anfs-ucbxp-tools-bind-to-a-workflow-state-s.md) plan, ready: A store's workflow in quire.yml: tools bind to a state's category, never its name
 - [anfs-o3ny7](../items/anfs-o3ny7-the-store-engine-s-write-boundary-wim.md) task, ready: The store engine's write boundary: wim hands it values, not text (write.sh's writer goes)
 - [anfs-wzp7s](../items/anfs-wzp7s-aliases-never-reused-not-even-after.md) task, ready: Aliases never reused, not even after their item closes (FORMAT 2.4 reversed)
@@ -76,6 +75,7 @@ Its open items came here from the units they were filed under before dsm had its
 - [anfs-qqh1n](../items/anfs-qqh1n-dsm-s-stores-cache-never-sees-a-store.md) bug, done: dsm's stores cache never sees a store that appears after it was built (a space moved or installed)
 - [anfs-yglr7](../items/anfs-yglr7-dsm-doc-create-attach-ignores-dry-run.md) bug, done: dsm doc create --attach ignores --dry-run, --from and --replace
 - [anfs-livyz](../items/anfs-livyz-wim-log-create-fails-on-a-large-item-the.md) bug, done: wim log create fails on a large item: the front matter read through a pipe gets SIGPIPE
+- [anfs-vpwr0](../items/anfs-vpwr0-the-quire-package-quire-s-specification.md) plan, done: The quire package: Quire's specification, JSON Schema and standard document types
 - [anfs-2zt2u](../items/anfs-2zt2u-after-becomes-blocked-by-blocks.md) task, done: after becomes blocked by / blocks everywhere: data, schema, commands, ui, sdk
 - [anfs-rg1oy](../items/anfs-rg1oy-one-store-flag-names-a-store-its-id.md) task, done: One --store flag names a store (its id, repository id or label); --repo goes
 - [anfs-941c](../items/anfs-941c-chorus-export-import-tool-adapters-for.md) idea, dropped: dsm export|import <tool>: adapters for beads, spec-kit, Backlog.md, Linear

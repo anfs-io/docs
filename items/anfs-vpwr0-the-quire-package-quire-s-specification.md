@@ -3,10 +3,11 @@ type: item
 id: anfs-vpwr0
 title: "The quire package: Quire's specification, JSON Schema and standard document types"
 kind: plan
-state: ready
+state: done
 unit_id: dsm
 name: hearth
 created_at: "2026-12-28T18:19:36+08:00"
+closed_at: "2026-12-30T01:46:05+08:00"
 generated: {by: claude-code, at: "2026-12-28T18:19:27+08:00"}
 ---
 
@@ -371,6 +372,7 @@ pre-commit check); the rest of hearth is built, its first merge landed and quire
 
 ### 2026-12-30
 
+- state: ready → done (claude): landed: kernel 963584c5..220fde7e, sdk a5369f2..09f8c69, quire installed; the ui restarted and measured
 - The ui restarted on the landed code (anfs ui restart, 2026-12-30): /anfs/technical/items 15.7 s cold, 0.22 s warm; this item's page 7.0 s cold, 0.11 s warm; no errors in ui.log. The cold times are the ui's other calls (lifeboat's baseline 8.6-16.1 s); keel (anfs-klmu0) takes them down.
 - Kernel main a70257de..220fde7e: item-type show typed (schema{} open); the SDK vendored again (sdk@09f8c69) and wim's ui plugin reads fields typed (objective, to_h, generated.by). sdk main a5369f2..09f8c69: export-schema leaves out quire (NOT_EXPORTED, drift_test), fields a Result, wim.item_type.show. sdk 97 runs, model 32: 0 fails (RuboCop's 2 on fake.rb are main's); wim plugin 117 runs, ui suite 413: only main's fails. Smoke on docs c22d618: clean (24 warns as main's, dsm 0 fails, 20 items unchanged). Live ui not restarted: the ui's item pages' timings wait on its next start.
 - Merge 2 on kernel main (76502aa8..01a13556, rebased on lifeboat's views, no conflict): --detail-schema, wim reads Quire, wim item-type show (Q5 a, wim.item_type.show). wim's 13 files, rsm's 5, detail, detail-schema, quire's 2 pass; live checks clean (list, show, create --help, item validate --staged, validate, item-type show, dsm validate).
