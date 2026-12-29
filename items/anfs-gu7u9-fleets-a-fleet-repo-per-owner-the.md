@@ -300,6 +300,7 @@ any host changes.
 
 ### 2026-12-30
 
+- The publisher rule (anfs-xd0jk, decided 2026-12-30): .anfs holds an organisation's operation and may be private; published package repositories are public and stand alone, named after their publisher. Read this item against it.
 - Rewritten into one current plan (the person, 2026-12-30): the shipped fleet 0.52.0, rooster,
   horn, this week's decisions (lifeboat, seaside, keel, summit), the hosts now, the related items
   and a first milestone; the old text's last commit is 5a6ce22. Title from ".fleet repo per
