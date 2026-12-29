@@ -3,10 +3,11 @@ type: item
 id: anfs-3zpg1
 title: "The updater in every install: the system stack, linger, a place migrate never moves, arm64 Linux"
 kind: plan
-state: ready
+state: done
 unit: cli
 alias: [linden]
 created: 2026-12-29
+closed: 2026-12-29
 generated: {by: claude, at: "2026-12-29T11:08:29+08:00"}
 ---
 
@@ -63,6 +64,7 @@ loginctl or sudo there, the user manager starting the units at boot, and a real 
 
 ### 2026-12-29
 
+- state: ready → done (claude)
 - Q1 built (kernel 6ec46e0f, ff to main): anfs setup's base (step 3) installs anfs/ppm, anfs/core, anfs/linger, anfs/updater, anfs/updates (linger first; nothing on macOS), so the fleet door and --core have them; the system stack still names them (agents door unchanged). Docs: setup.sh, anfs help setup, AGENTS.md, README.md, core README, docs/guides/core-alone.md, docs/architecture/overview.md, the stack's comment. Tests: setup.bats 21/21 (the two base tests fail without the change), system.bats 6 and registry 41-43,52,75,77,78 fail on main too; ownership, layering, calls, anfs tool validate packages/core: ok. Not run on Linux: linger before the updater there is only proved on BP1.
 - The person, 2026-12-29: Q1 yes (the updater, linger and updates in anfs setup's base, every door and --core); Q2 yes (tag 1: this merged, the tap's mku3m merged, 0.52.0 released with vrm, the person's push, then BP1). Merged: kernel updater-prod ff to main (58c51733); homebrew-tap mku3m ff to main (144767d), its tests 7/7.
 - Built on the branch updater-prod (kernel dfe6599d, not merged: it changes the live installs): steps 1-4 as planned. Tests: updater.bats 8, migrate.bats 12, path.bats 12, install-brew.bats 10, upgrade.bats, updates.bats, linger.bats; system.bats 'anfs setup: the last step is stm install system' fails on main too. Smoke in a temp HOME with fakes: stm install anfs/system -n lists anfs/linger and anfs/updater; ppm install anfs/updater (Linux) writes anfs-updater.service and .path naming ~/.local/lib/anfs/updater/anfs-updater, the services' PATH, removes the spike's copy. ownership, layering, calls, anfs tool validate: ok.
