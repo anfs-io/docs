@@ -342,8 +342,9 @@ wim's.
 
 ### wim
 
-The work item manager, anfs/wim: a document store's items and units, their catalogs, the `after_ids`
-graph and their progress, read from the commits whose trailer names them; dsm keeps their files.
+The work item manager, anfs/wim: a document store's items and units, their catalogs, the
+`blocked_by_ids` graph and their progress, read from the commits whose trailer names them; dsm
+keeps their files.
 
 - Decided: anfs-rp3dk
 
@@ -407,7 +408,10 @@ spaces below it with no document store of their own.
 ### marker
 
 One of the three bold labels allowed at a line's start in an item or a unit: Needs the person,
-Blocked by, Decided.
+Waiting on (a wait on something that is no item, in words), Decided.
+
+- Old names: Blocked by (the marker Waiting on, FORMAT 3.1)
+- Decided: anfs-2zt2u
 
 ### attachment
 
