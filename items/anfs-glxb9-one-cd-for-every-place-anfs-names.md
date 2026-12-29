@@ -105,7 +105,7 @@ What the person runs today: `agm job cd quire-orm` (the function is in the live 
 hook turns the sandbox on), or anywhere `cd "$(agm job path quire-orm)"`
 (`~/.local/share/anfs/organizations/anfs/jobs/quire-orm`; `agm job cd quire-orm sdk` the worktree).
 
-**Needs the person:** the questions below (Q1-Q6).
+**Needs the person:** the questions below (Q1-Q7).
 
 ## Questions
 
@@ -125,3 +125,9 @@ hook turns the sandbox on), or anywhere `cd "$(agm job path quire-orm)"`
    sandbox in bash as in zsh. Rec: yes.
 6. **A validate row** (`cd`): every directory `path` has its `cd` and the reverse; a hand-rolled
    `builtin cd` in a `20-tools/` file fails. Rec: yes.
+7. **Every cd completes its arguments** (the person asked, 2026-12-29): a cd's arguments
+   are its `path`'s, with their completion kinds; checked today with `<tool> __complete`: ppm, wsm,
+   dsm store, anfs source, pmm and pmm image complete; `pcm cd [CONTAINER]` completes nothing
+   (no kind declared), and `agm job cd <job> [REPO]` completes the sources, not the job's repos
+   (kernel, sdk, scratch, vms). Both fixed with a test each, and Q6's validate row also fails a
+   cd or path argument with no completion kind. Rec: yes.
