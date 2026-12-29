@@ -1,0 +1,36 @@
+# lifeboat (anfs-sujq3): its measurements, a row per run (Q11: vrm perf's row shape, with the commit and a label).
+# host mac-arm64 (this Mac, other agents working); commit: the kernel's; label: before (step 0), views (step 1), after.
+# benchmark: "wim <read>" and "dsm <read>" (bench/run, best of 3, on synthetic stores of size items);
+# "ui <page> <when>" a GET of the ui (127.0.0.1:9292) on anfs/technical/docs (size its items): after-change the first
+# GET after another agent's commit, warm the best of 3 GETs then; "ui <page> calls <when>" the tool calls the ui ran for it (a count).
+date	host	commit	label	benchmark	size	ms
+2026-12-29T20:25	mac-arm64	79f480f7	before	wim show	1000	548
+2026-12-29T20:25	mac-arm64	79f480f7	before	wim list	1000	281
+2026-12-29T20:25	mac-arm64	79f480f7	before	wim list.page	1000	264
+2026-12-29T20:25	mac-arm64	79f480f7	before	wim validate	1000	853
+2026-12-29T20:25	mac-arm64	79f480f7	before	wim show	5000	648
+2026-12-29T20:25	mac-arm64	79f480f7	before	wim list	5000	401
+2026-12-29T20:25	mac-arm64	79f480f7	before	wim list.page	5000	312
+2026-12-29T20:25	mac-arm64	79f480f7	before	wim validate	5000	2543
+2026-12-29T20:25	mac-arm64	79f480f7	before	dsm show	1000	365
+2026-12-29T20:25	mac-arm64	79f480f7	before	dsm list	1000	377
+2026-12-29T20:25	mac-arm64	79f480f7	before	dsm list.page	1000	347
+2026-12-29T20:25	mac-arm64	79f480f7	before	dsm search	1000	427
+2026-12-29T20:25	mac-arm64	79f480f7	before	dsm validate	1000	1799
+2026-12-29T20:25	mac-arm64	79f480f7	before	dsm show	5000	400
+2026-12-29T20:25	mac-arm64	79f480f7	before	dsm list	5000	1276
+2026-12-29T20:25	mac-arm64	79f480f7	before	dsm list.page	5000	1183
+2026-12-29T20:25	mac-arm64	79f480f7	before	dsm search	5000	2597
+2026-12-29T20:25	mac-arm64	79f480f7	before	dsm validate	5000	10054
+2026-12-29T20:43	mac-arm64	4c9eaba3	before	ui items after-change	1074	8640
+2026-12-29T20:43	mac-arm64	4c9eaba3	before	ui items warm	1074	49
+2026-12-29T20:43	mac-arm64	4c9eaba3	before	ui item after-change	1074	2712
+2026-12-29T20:43	mac-arm64	4c9eaba3	before	ui item warm	1074	17
+2026-12-29T21:06	mac-arm64	4c9eaba3	before	ui items after-change	1074	16148
+2026-12-29T21:06	mac-arm64	4c9eaba3	before	ui item after-change	1074	9957
+2026-12-29T21:08	mac-arm64	4c9eaba3	before	ui items calls warm	1074	10
+2026-12-29T21:08	mac-arm64	4c9eaba3	before	ui item calls warm	1074	9
+2026-12-29T21:55	mac-arm64	4c9eaba3	before	ui items after-change	1074	10966
+2026-12-29T21:55	mac-arm64	4c9eaba3	before	ui items calls after-change	1074	24
+2026-12-29T21:56	mac-arm64	4c9eaba3	before	ui item after-change	1074	6396
+2026-12-29T21:56	mac-arm64	4c9eaba3	before	ui item calls after-change	1074	15
