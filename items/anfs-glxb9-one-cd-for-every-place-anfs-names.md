@@ -105,7 +105,9 @@ What the person runs today: `agm job cd quire-orm` (the function is in the live 
 hook turns the sandbox on), or anywhere `cd "$(agm job path quire-orm)"`
 (`~/.local/share/anfs/organizations/anfs/jobs/quire-orm`; `agm job cd quire-orm sdk` the worktree).
 
-**Needs the person:** the questions below (Q1-Q7).
+**Decided:** (the person, 2026-12-29) Q1-Q7 yes (y all), Q7 added at their asking that every cd complete.
+
+**Needs the person:** Q8.
 
 ## Questions
 
@@ -131,3 +133,14 @@ hook turns the sandbox on), or anywhere `cd "$(agm job path quire-orm)"`
    (no kind declared), and `agm job cd <job> [REPO]` completes the sources, not the job's repos
    (kernel, sdk, scratch, vms). Both fixed with a test each, and Q6's validate row also fails a
    cd or path argument with no completion kind. Rec: yes.
+8. **Every argument naming an object completes, not only cd's** (the person, 2026-12-29: ls,
+   show, edit and the rest). Probed with `<tool> __complete` (on 2026-12-29): ppm show/remove, pmm
+   show/up, agm job show and harness show, wsm show, psm skill show, anfs organization and source
+   show, tsm config show, rsm report show complete; pcm (every container argument), agm session
+   show, dsm doc show, wim show and unit show (every item and unit reference), anfs service
+   show/restart complete nothing. No tool has an `edit` command today; one added later falls under
+   the rule. The rule: an argument that names an existing object declares its completion kind
+   (the tool's `complete_<kind>` lists them, fast, from the tool's own index); `__schema` carries
+   the kind (`x-anfs-kind`, today missing on every argument), so the generated cd and the ui read
+   it; Q6's validate row fails an object argument with none. The gaps fixed with a test each, in
+   this item's job. Rec: yes.
