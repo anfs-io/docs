@@ -6,7 +6,7 @@ kind: plan
 state: draft
 unit_id: catalog
 needs: person
-tags: [fleet]
+tags: [fleet, security, opening-night]
 name: valve
 created_at: "2026-12-22T04:07:22+08:00"
 generated: {by: claude-code, at: "2026-12-22T04:06:52+08:00"}
