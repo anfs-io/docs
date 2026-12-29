@@ -63,6 +63,8 @@ Read only: no code changed.
 
 **Decided:** (the person, 2026-12-30, "go") Quire's types are stored as JSON: `item.schema.json` (converted from item.schema.yml, its comments moved into `description`, maintainers' notes into `$comment`), `item.json` for its values, `report.schema.json` and `report.json` new; the principle into QUIRE.md: each file in its ecosystem's native format (HCL for OpenTofu, YAML for what people edit, JSON for contracts between programs); the toolkit's settings schemas (`section.schema.yml`, `space.schema.yml`) stay YAML. The reports build goes: cowboy, Quire 2's report type, rsm's report list and show in the toolkit API, rsm's views for dsmd, anfs-model's Report, the 7 reports migrated to ids and `reports/<id>-<slug>.md`; the ui's report pages after dill.
 
+**Decided:** (the person, 2026-12-30, reversing the JSON line above) Quire's types stay YAML (JSON Schema 2020-12 written in YAML): item.schema.yml and item.yml as they are, report.schema.yml and report.yml new; the JSON question is left to revisit one day. QUIRE.md keeps the file rule, without the format principle.
+
 Q3, Q5-Q9 wait with Q2 (deferred). (Q3, Q5-Q9 wait with Q2). The questions as asked:
 
 1. Reports next: the space's report first, a person's once hrm's people and seats are filled.
