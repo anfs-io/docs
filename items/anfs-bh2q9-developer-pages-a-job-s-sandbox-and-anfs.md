@@ -5,6 +5,7 @@ title: "Developer pages: a job's sandbox, and anfs on one machine, each with a d
 kind: task
 state: draft
 unit: agm
+needs: person
 alias: [rebel]
 created: 2026-12-29
 generated: {by: claude, at: "2026-12-29T09:26:01+08:00"}
@@ -27,3 +28,17 @@ Two developer pages the person asked for (2026-12-29), each with a Mermaid diagr
    person's review.
 
 The developers' glossary gets `- See:` lines to them from its terms that exist (agm, core).
+
+## Where they went
+
+- **A job's sandbox, for developers**: [notes/job-sandbox-for-developers.md](../notes/job-sandbox-for-developers.md)
+  (811cd71). Its diagram: the host's zone (the live XDG homes, HOME outside XDG, the services,
+  podman/tart/the tailnet) and the sandbox's zone inside it, each edge allowed, refused by a
+  named guard, or crossing (doorway's planned refusals marked).
+- **anfs on one machine**: kernel `docs/architecture/overview.md`, a new section "On one machine"
+  with two diagrams (what is in HOME; what runs), job `rebel-sandbox-docs`, e4c98bfc, not merged.
+  Both rendered offline with the cached mermaid-cli 12.2 (mermaid 12.4; the ui ships 13.0).
+- The developers' glossary: `See:` on `agm` (the note) and `core` (the overview). Sandbox, job,
+  anfsd, the bus and host are consumers' terms; "sandbox" is in neither glossary (Q2).
+
+**Needs the person:** Q1 (merge the kernel job), Q2 (the term "job sandbox").
