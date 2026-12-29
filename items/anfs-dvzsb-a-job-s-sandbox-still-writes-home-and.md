@@ -3,9 +3,8 @@ type: item
 id: anfs-dvzsb
 title: "A job's sandbox still writes HOME and launchd: agm apply, psm, anfs-updater are unguarded"
 kind: bug
-state: draft
+state: ready
 unit: agm
-needs: person
 alias: [doorway]
 created: 2026-12-29
 generated: {by: claude, at: "2026-12-29T08:21:56+08:00"}
@@ -63,9 +62,7 @@ first on PATH (`probe.bats` in the auditing agent's scratch, not kept).
 
 ## Questions
 
-**Decided:** (the person, 2026-12-29) Q1 yes, after asking what --host and --bus do: they are labels in a command's declaration, not options a person types; Q2 yes, all (agm apply, psm's seven, anfs migrate --host; wsm projection apply, agm message send --bus); Q3 yes.
-
-**Needs the person:** Q4.
+**Decided:** (the person, 2026-12-29) Q1 yes, after asking what --host and --bus do: they are labels in a command's declaration, not options a person types; Q2 yes, all (agm apply, psm's seven, anfs migrate --host; wsm projection apply, agm message send --bus); Q3 yes; Q4 a (accepted and documented in agm help sandboxes and the sandbox page: the sandbox isolates anfs's tools, not the commands a person types; no shims, which would shadow system commands; revisited only as an item of its own). Closed once Q1-Q3 are built.
 
 1. **One declaration, checked by cli.sh.** A command that changes the host says so in its
    table, `cli_cmd ... --host` (HOME outside the XDG homes, launchd, systemd, the keychain, an
@@ -89,3 +86,9 @@ first on PATH (`probe.bats` in the auditing agent's scratch, not kept).
    `bin/` of shims first on the sandbox's PATH refusing launchctl's and systemctl's changing
    verbs only. (c) Shims for all of them. Rec: a; b only if a tool outside anfs is found to
    call launchctl on anfs's labels.
+
+## Log
+
+### 2026-12-29
+
+- state: draft → ready (claude)
