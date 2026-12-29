@@ -6,6 +6,7 @@ kind: plan
 state: draft
 unit_id: agents
 needs: person
+tags: [security]
 name: rivet
 created_at: "2026-12-22T18:54:45+08:00"
 generated: {by: claude-code, at: "2026-12-22T18:53:01+08:00"}
