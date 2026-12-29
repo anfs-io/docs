@@ -7,6 +7,7 @@ state: ready
 unit_id: docs-cleanup
 created_at: "2026-12-18T11:53:16+08:00"
 repo_names: [kernel, extensions]
+tags: [opening-night]
 name: rowan
 needs: [person]
 generated: {by: claude-code, at: "2026-12-18T11:45:48+08:00"}
