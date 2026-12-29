@@ -4,7 +4,7 @@ id: anfs-x11ls
 title: "Audit anfs's top-level commands: whole-of-anfs stays, the rest moves to its kind's tool"
 kind: idea
 state: draft
-tags: [christmas-2026]
+tags: [christmas-2026, opening-night]
 name: clover
 created_at: "2026-12-23T05:29:46+08:00"
 generated: {by: claude-code, at: "2026-12-23T05:29:46+08:00"}
