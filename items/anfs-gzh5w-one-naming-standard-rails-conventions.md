@@ -344,6 +344,8 @@ Q14 yes, the split: the shared keys (type, title, description, created_at, gener
 
 **Decided:** (the person, 2026-12-29) the go for the migrations of rws/technical's and cnfs/technical's stores: rws/technical's session is suspended; as soon as Merge A lands and this store is migrated, the coordinator migrates both (`dsm migrate --to 3`, validated), then tells the person, who brings rws/technical back up.
 
+**Decided:** (the person, 2026-12-29) Merge A pre-approved: the coordinator merges it as soon as the agent reports, unless its report shows a bug, a failing test that is not a known fail on main, or a trial migration that does not validate; then it is the person's.
+
 1. **The version.** Renaming fields breaks every reader of 2.x, so FORMAT 3, not 2.7. Quire 1
    (hearth) encodes 3. Rec: yes.
 2. **Dates or times.** `created`, `closed` and documents' `date` are whole days today. a) They
