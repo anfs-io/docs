@@ -38,3 +38,9 @@ The test for anything new: what something is: a source; this one, here: a space'
 6. **pim's deployments and the fleet's tailnet** (badger's later sections) both in the operations space's repository, fleet writing the tailnet deployment's values there.
 
 **Decided:** (the person, 2026-12-30, "yes to all") the rule as written; 1: the fleet (nodes, services, fleet devices, the tailnet's values) goes in an operations space's repository, reversing badger Q1 a; 2: a person's record stays in `.anfs`, a fleet device is `fleet/devices/<person>/<name>.yml` in the operations repository, `kind:` inside; 3: rooster's setting names the operations repository, fleet learns a space's repository as its home; 4: an agent audits every organisation's `.anfs` against the rule and proposes what moves, moving nothing; 5: the rule in the consumers' sources page, new words through the glossary; 6: pim's tailnet deployment in the same operations repository, its values written by fleet.
+
+## Log
+
+### 2026-12-30
+
+- Operations repositories (the person, 2026-12-30, badger anfs-gu7u9 Q1 a): roteoh's made, the space roteoh/operations with maxcole/roteoh-operations (private; not on GitHub yet: badger's log); anfs's is anfs/technical's `infra` (anfs-io/infra), standing in, nothing moved or renamed: today `cloudflare/` (the anfs.io zone in OpenTofu, the get.anfs.io Worker), no pim deployment (none on this Mac), the website's deploy not yet in it (anfs-mu2l); fleet finds it by `ANFS_FLEET_REPOSITORY=anfs/technical/infra`. rws's waits on rws/technical.
