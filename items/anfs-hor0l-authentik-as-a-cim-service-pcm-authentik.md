@@ -18,3 +18,9 @@ isn't in services.yml, and the site's DNS (pcm-dnsmasq, names from services.yml)
 `authentik.lab.internal`. **Do:** a `pcm-authentik` kind like pcm-openbao and pcm-dnsmasq
 (listen, names, its postgres, restart `always` per anfs-m8dwu, verify the OIDC issuer); node2's
 running one plans as no change.
+
+## Log
+
+### 2026-12-29
+
+- Moved to rws/technical as rws-empe (the person, 2026-12-29: rws/technical owns cim); closed here as moved.
