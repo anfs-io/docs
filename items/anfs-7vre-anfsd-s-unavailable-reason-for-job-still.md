@@ -5,6 +5,7 @@ title: "anfsd's unavailable reason for job: still names anfs-dev/dev"
 kind: bug
 state: draft
 unit_id: agents
+tags: [opening-night]
 name: fudge
 created_at: "2026-12-17T00:59:41+08:00"
 generated: {by: claude-code, at: "2026-12-17T00:59:17+08:00"}
