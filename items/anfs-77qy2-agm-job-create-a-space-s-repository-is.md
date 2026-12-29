@@ -19,3 +19,9 @@ generated: {by: claude, at: "2026-12-30T05:12:17+08:00"}
 Fix: the wsm id names one repository (exact `repository` match first), and a bare name several spaces clone is narrowed to the job's space (`--space`, else the item's store's, else the current directory's) when one of them is its; the worktree is named for the directory (`infra`). Refused, the message names the ids to choose from. A test in packages/agm/tests/job.bats (two spaces cloning one name).
 
 Done when the command above makes the job with `infra`'s worktree, and job.bats passes.
+
+## Log
+
+### 2026-12-30
+
+- Fixed (kernel f4fced95): _aj_space_repo takes the wsm id (exact repository match, the worktree named for its directory) and narrows a bare name several spaces clone to the current space's (--space, ANFS_SPACE, the directory's); refused, the ids listed. Test in packages/agm/tests/job.bats (fails before the fix); job.bats 48 of 48 ok in a temp HOME.
