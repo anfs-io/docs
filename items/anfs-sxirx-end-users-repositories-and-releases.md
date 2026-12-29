@@ -37,3 +37,8 @@ Questions to settle:
 4. How a user's repository says the format it is in (`.anfs/store.yml format:`, a package's
    `format:`), and what `anfs validate` reports when it is behind.
 5. Rollback: a release rolled back on a host whose repositories were migrated.
+6. anfs/anfs (anfs-io/.anfs: the organisation anfs's organization.yml, its spaces' space.yml, its
+   containers, images and machines): tagged with each release, released on a cadence of its own,
+   or not tagged at all. Today it has no tags, so a host off the development branch keeps it where
+   its install cloned it (the updater's hold, kernel 5fa31404); 0.52.0 ships it that way (the
+   person, 2026-12-29: decided here, later).

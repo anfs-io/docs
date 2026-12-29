@@ -34,7 +34,7 @@ and the packages' READMEs against what changed since the last release.
 
 **Decided:** (the person, 2026-12-29) extensions joins the release from 0.52.0, reversing "Stack stays out for now": vrm tags it in lockstep with the other parts (v0.52.0, even when unchanged; its packages keep their own versions), and the updater, on a host off the development branch, holds every anfs source at its release tag, extensions included (organisations' own sources stay on their main). The manifest, edge and stable, and the auditors stay this item's, for later.
 
-**Decided:** (the person, 2026-12-29) anfs/anfs (rjayroach/anfs) stays out of the 0.52.0 release: an end user's own source follows its main; how end user repositories keep up with a release that changes a format is its own item.
+**Decided:** (the person, 2026-12-29) rjayroach/anfs (rjayroach/.anfs) stays out of the release: an end user's own source follows its main; how end users' repositories keep up with a release that changes a format is anfs-sxirx. Whether anfs/anfs (anfs-io/.anfs, the organisation anfs's own repository) is tagged with releases at all is open there too; untagged, a host off the development branch keeps it where its install cloned it.
 
 ## Where the rules live: one truth, three readers
 
