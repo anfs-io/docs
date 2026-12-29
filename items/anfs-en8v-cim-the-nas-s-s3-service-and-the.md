@@ -28,6 +28,10 @@ tofu state is in Postgres; backups go to an NFS dataset on the NAS).
 
 ## Log
 
+### 2026-12-29
+
+- Moved to rws/technical as rws-nhdi (the person, 2026-12-29: rws/technical owns cim); closed here as moved.
+
 ### 2026-12-17
 
 - state: ready → draft (claude-code)
