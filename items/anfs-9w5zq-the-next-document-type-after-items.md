@@ -90,6 +90,132 @@ Q3, Q5-Q9 wait with Q2 (deferred). (Q3, Q5-Q9 wait with Q2). The questions as as
 12. After reports: releases, then contexts once a space keeps one, fleet's after badger's first
     piece; agm's messages stay the events spec's. Rec: yes.
 
+## Plan
+
+Written 2026-12-30 before any code, against kernel main 0006b966, sdk main d04b918, runtime main
+3bc3584 and this store at 5cb0caa. Job `scholar-reports` (`agm job path scholar-reports
+kernel|sdk`); runtime joins it only if dsmd's code must change (it should not: dsmd runs any
+package's declared view). Paths are kernel's unless named.
+
+**What follows from the decisions** (the agent's reading, said here so it can be reversed):
+
+- A written report becomes a record type of rsm's, kept by dsm as wim's items are: rsm's
+  `package.yml` declares the kind `reports` (`class: record`, `store: dsm`, `files:
+  ["reports/*.md"]`, `place: "reports/{id}-{slug}.md"`, `id: prefix`), its first kind, so `rsm
+  list` and `rsm show` are the written reports (`rsm report list`, `rsm report show`). dsm's
+  document types lose `report` (FORMAT 2.9.1's row; `docs.sh`'s types, home and tool-written
+  lists; the docs kind's `reports/*.md` glob).
+- The kinds register keys a kind by its name, and a resource kind's name is its folder in a
+  source, so the report definitions' kind cannot stay `reports`: it becomes `report-definitions`
+  (noun `definition`, manifest `report.md`), core's four move from `reports/<name>/` to
+  `report-definitions/<name>/`, and their commands are `rsm definition list|show|validate`
+  (scholar Q11's term). `rsm output list|validate` go: `rsm report list|validate`.
+- The models read the report type through rsm, never quire (hearth Q1 d's way): `rsm
+  report-type show` (kind `report-types`, class state; `rsm.report_type.show`).
+- The slug is the derived name's (`release-notes-2026-12-29`); the name ("Release notes,
+  2026-12-29": the definition's title and `generated.at`'s date) is in `rsm report list|show`,
+  never stored. `title` stays the definition's title.
+
+**The record's keys** (cowboy, under acorn's standard; FORMAT 3.1's shared keys unchanged):
+`type id title description created_at generated item_ids report_definition entry space_id
+store_id audience window_from_at window_from_commits window_to_at window_to_commits
+done_item_ids dropped_item_ids added_item_ids decisions_count claims_count backed_count
+commits_count trailered_count blocking_count minor_count findings missed_findings
+claim_accuracy docs_accuracy coverage misses_count docs_checked subspace_report_ids`. Renamed:
+`report` to `report_definition` (`<source>/<name>`, `anfs/release-notes`), `space`/`store` to
+`space_id`/`store_id` (the store's id, `vl3fvukzbv`, as 2.11's `store_id`), `window: {from, to}`
+flattened, `claims: {done, dropped, added, decisions}` to the `_item_ids` lists and
+`decisions_count`, `counts` to `<x>_count`, `findings: {blocking, minor, missed, list}` to
+`blocking_count`, `minor_count`, `missed_findings` and `findings` (the list), `scores` flattened
+(`misses` to `misses_count`), a rollup's `subspaces` to `subspace_report_ids` (external refs).
+Associations: `item_ids` `{class_name: item, inverse_of: reports}`; `done_item_ids`,
+`dropped_item_ids`, `added_item_ids` `{class_name: item}`; `subspace_report_ids` `{class_name:
+report, external: true}`. `report_definition`, `entry`, `space_id`, `store_id`, `audience` are
+plain values (no record of a store holds them). Required: `type id title`; rsm writes every key.
+The window's commit maps (`{repo: sha}`) stay maps: values, not a pair of our own.
+
+1. **Quire's types as JSON** (kernel, `packages/quire`). `item.schema.yml` to `item.schema.json`
+   (the file's notes into a top-level `$comment`; no field has a comment of its own; `$id`
+   kept), `item.yml` to `item.json` (its notes into `$comment`); `quire` reads
+   `<type>.schema.json` and `<type>.json` with one jq (no yq); QUIRE.md gains the format
+   principle (each file in its ecosystem's native format: HCL for OpenTofu, YAML for what people
+   edit, JSON for contracts between programs) and the file rule (every record a Quire type keeps
+   in git is `<type's plural>/<id>-<slug>.md`; tools go by the front matter's `id`); README and
+   package.yml say JSON. The toolkit's settings schemas stay YAML. Check: `quire type show item
+   --json` and `quire show item` before and after, equal byte for byte but the schema's new
+   `$comment`. Tests: `packages/quire/tests/data.bats`, `type.bats` (their reads by jq).
+2. **Quire 2: reports.** `report.schema.json` (2020-12, `additionalProperties: true`, the keys
+   above, each described) and `report.json` (no kinds, no workflow: a snapshot; `$comment` on
+   why). `quire type show report`; its unknown-type message lists both. QUIRE.md's "Quire 2:
+   reports" part (the record's table, its associations, what is derived: its name, an item's
+   reports). FORMAT.md 2.9.1: `report` leaves the documents (a record of rsm's, Quire's type).
+   Tests: data.bats gains the report's (the schema reads in `anfs_schema_check`, descriptions,
+   associations' keys, QUIRE.md's table names exactly its fields), type.bats `quire type show
+   report`.
+3. **rsm** (`packages/rsm`). `package.yml`: `depends` adds quire; `rpc: true`; kinds `reports`
+   (record, first), `report-definitions` (resource), `report-types`, `entry`, `fact`,
+   `activity` (state; `report-outputs` gone); `meta.dsm.view: {sql:
+   home/.local/lib/anfs/tools/rsm/views.sql, rows: rsm_report_list_json}`. `rsm report list`
+   (`--cache store`; its rows `dsm record list --view rsm --json`'s, the one implementation, which
+   dsmd answers through anfsd's forward of `dsm.record.list {view: rsm}`), `rsm report show <id>`
+   (`--json`: the record's fields, its name, path, url), `rsm report validate` (output
+   validate's rules), `rsm report-type show` (quire's report type passed through), `rsm
+   definition list|show|validate` (today's `list|show|validate`). rsm reads the type once a
+   process through `quire type show report --json` (the front matter's key order, the findings'
+   checks and severities), never its file; missing: 69 with `ppm install anfs/quire`. The writer:
+   `dsm record create --type reports --from <file> --slug <slug> [--commit]` (the store gives the
+   id); the readers (`_rs_written`, `entry list`, a rollup's subspaces, `report validate`) read
+   `dsm record list --type reports --json`'s fields. Kernel's `reports/` moved to
+   `report-definitions/`. Tests: `bats packages/rsm/tests` (rsm, run, facts, rollup, validate)
+   updated, and a new `packages/rsm/tests/records.bats` (the id given by the store, the file
+   `reports/<id>-<slug>.md`, the keys and their order from Quire, `report list`'s rows equal to
+   `--view rsm`'s, `report show`, `report-type show`, no quire: 69); `anfs tool validate rsm` and
+   `quire`.
+4. **Its readers.** vrm (`rsm report list --json`: `window_to_at`, `path`; its release record's
+   `notes:`), cxm (its context's reports), core's `tests/source.bats` (the kinds' lines),
+   kernel `docs/guides/reports.md`, AGENTS.md, `packages/rsm/README.md`, `skills/dsm/SKILL.md`.
+   The consumers' glossary (`docs/concepts/glossary.md`): `report definition` (scholar Q11), and
+   `report` said as the written one with its id; `document type` checked (it is a term already:
+   "schema" its Avoid). Tests: `bats packages/vrm/tests/vrm.bats`, `packages/cxm/tests`, dsm's
+   `docs.bats` and `views.bats`, wim's `records.bats` and `quire.bats`, `tests/calls.sh`,
+   `tests/layering.sh`, `tests/ownership.sh`, the kernel's changed set (a fail counts only if
+   main lacks it: anfs-78f4t).
+5. **The sdk.** After the kernel merge: `bin/export-schema && bin/generate` (rsm's methods, the
+   typed client); anfs-model: the Registry builds from every type it is given (the item type
+   through `wim.item_type.show`, the report type through `rsm.report_type.show`), `Report` with
+   `items` (and `item.reports`, its inverse), read through `dsm.record.list {view: rsm}`, no
+   writes (rsm writes a report once). Tests: `model/test/*` and `ruby/test/*` (RUBYLIB unset,
+   ANFS_SDK_LIVE=0), RuboCop; a new `model/test/report_test.rb`.
+6. **The migration** (this store's 7 reports; cnfs and rws hold none: `dsm store list`, their
+   `reports/` empty): a one-off step in the job's scratch, run after the kernel merge, each file
+   given an id by the store's rule (`dsm record create`'s, no meaning in it), its keys renamed as
+   above, renamed `reports/<id>-<slug>.md`; the links to them (`releases/anfs-0.51.0.md` and
+   `anfs-0.52.0.md`, their `notes:` and links; pfjaa, 8xxb and its log, h88yz's research, the
+   1502 tech report) updated; one commit, `Dsm-Item: anfs-stvz8` and `anfs-9w5zq`. The five hand-
+   written reports of 2026-12-15 (chorus's samples) keep what they have, with an id.
+7. **The glossary** (developers', this store): nothing new; the consumers' terms go with step 4's
+   kernel commit (domain-modeling's rule: with the docs change that uses the word).
+
+**Landing.** Kernel: rebased on main just before, `git merge --ff-only`, its exit checked (live at
+once: the tools are links; anfsd's 15-minute `rsm run --due -a` finds no entry in any space, so
+nothing is written). Then the migration (step 6), then the sdk (rebased; regenerated after the
+rebase, dill-1 and cupboard-fix touch it too), then the live checks: `quire type show report
+--json`, `rsm report list`, `dsm.record.list {view: rsm}` and `rsm.report.list` through anfsd.
+dsmd: no code change, so no rebuild; anfsd's method table gains rsm's methods only at its next
+start (the person's: never restarted here).
+
+**Undo**, newest first: the sdk commits reverted; the store's migration commit reverted (the
+7 files back under their old names and keys); kernel main's merge reverted (`git revert --no-edit
+<before>..<after>`: quire back on YAML, rsm on dsm's documents and `rsm output list`).
+
+**Done when:** `quire type show item --json` equal to before (but `$comment`) from JSON files;
+`quire type show report --json` from `report.schema.json` and `report.json`; rsm writes
+`reports/<id>-<slug>.md` with the keys above in Quire's order; `rsm report list|show` (`--json`)
+and `rsm report-type show` in the toolkit API; `dsm record list --view rsm` equal to `rsm report
+list --json`; the sdk's Rsm methods generated and `Report` with `items`; this store's 7 reports
+migrated and `dsm validate`/`wim validate` 0 fails; cowboy done; the tests above pass but main's
+known fails.
+
 ## Bears on
 
 hearth (anfs-vpwr0), seaside (anfs-2ie2u), keel (anfs-klmu0), lifeboat (anfs-sujq3), pasture
