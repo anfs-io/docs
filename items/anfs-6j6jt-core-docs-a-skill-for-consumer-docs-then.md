@@ -6,6 +6,7 @@ kind: plan
 state: draft
 unit_id: docs-cleanup
 blocked_by_ids: [anfs-2l8z9]
+tags: [opening-night]
 name: grapevine
 created_at: "2026-12-22T15:03:57+08:00"
 generated: {by: claude-code, at: "2026-12-22T15:03:47+08:00"}
