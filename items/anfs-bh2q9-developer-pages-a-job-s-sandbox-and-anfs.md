@@ -42,3 +42,9 @@ The developers' glossary gets `- See:` lines to them from its terms that exist (
   anfsd, the bus and host are consumers' terms; "sandbox" is in neither glossary (Q2).
 
 **Needs the person:** Q1 (merge the kernel job), Q2 (the term "job sandbox").
+
+## Log
+
+### 2026-12-29
+
+- Both pages written and their diagrams rendered offline; the note committed (811cd71) with doorway Q1-Q4 as decided; kernel overview on job rebel-sandbox-docs (e4c98bfc), not merged: Q1, Q2 asked (claude-code, 2026-12-29)
