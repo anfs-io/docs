@@ -3,10 +3,11 @@ type: item
 id: anfs-iar5
 title: "cim lab: create, restore, up, down, reset, verify, status; lab.yml (G1)"
 kind: plan
-state: ready
+state: dropped
 unit: machine-images
 alias: [mitten]
 created: 2026-12-17
+closed: 2026-12-29
 generated: {by: claude-code, at: "2026-12-17T21:41:43+08:00"}
 ---
 
@@ -20,4 +21,5 @@ tenants/ (the answers there). G3, G6 and G8 landed in cim 0.6.0 (anfs-xd44).
 
 ### 2026-12-29
 
+- state: ready → dropped (claude)
 - Moved to rws/technical as rws-a3la (the person, 2026-12-29: rws/technical owns cim); closed here as moved.
