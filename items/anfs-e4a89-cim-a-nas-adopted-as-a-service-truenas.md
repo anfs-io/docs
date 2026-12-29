@@ -20,3 +20,9 @@ contact in the web UI) though the service already manages it.
 
 The truenas playbook can write `lan_hosts.yml` from `interface.query` (the API port's MAC and
 address, the storage port's), and `cim_lan_hosts` can read `runs/*/*/lan_hosts.yml` too.
+
+## Log
+
+### 2026-12-29
+
+- Moved to rws/technical as rws-5wh0 (the person, 2026-12-29: rws/technical owns cim); closed here as moved.
