@@ -25,3 +25,9 @@ keel (anfs-klmu0) put the ui's items list and item page on the models. On the li
 ## Ways to look at
 
 dsmd could serve the units through a wim view (one `dsm.record.list` with view wim for units). dsmd could tell anfsd when a version moves (a blocking watch method, not a poll), so that the background re-runs come before the next page. `dsm.store.show` could be declared `--cache store`.
+
+## Log
+
+### 2026-12-30
+
+- Merged: wim.units (kernel 6b5c847e: wim's view of its units, read by dsmd), anfs-model reading the units through it (sdk 6f9ceca; ui d6446001), dsm.index.watch and anfsd's watch (runtime 4fc4b66): anfsd reruns the recent reads as a version moves. dsmd and anfsd rebuilt and restarted.
