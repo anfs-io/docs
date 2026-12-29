@@ -120,6 +120,143 @@ dsmd (~1 ms), else runs `dsm record list --view wim --json` (dsmd down or the st
 slower, never wrong; lifeboat its 8). The answer is the same all three ways: the down test. The ui
 never opens a file, a socket of dsmd's or the SQLite index (the document layers; seaside Q12).
 
+### Diagrams
+
+For the person's reading of Q2 and Q3 (2026-12-30). Solid arrows are calls; dotted ones are what
+a part reads to stay current.
+
+**The layers.** Top to bottom: who asks, the one door (anfsd), what answers, what is stored. Git
+is the truth; the SQLite index is a cache of it on disk; dsmd's snapshot is that cache in memory.
+
+```mermaid
+flowchart TB
+  subgraph clients["Clients"]
+    ui["the ui (container): wim's ui plugin, items list and item page"]
+    models["anfs-model: Item, Unit, Store; associations, preload, strict_loading"]
+    sdk["anfs-sdk: the typed RPC client"]
+    shell["a person or an agent in a shell: wim, dsm"]
+    ui --> models --> sdk
+  end
+  subgraph api["Toolkit API"]
+    anfsd["anfsd (Go): grants, the method table, the forward, the cache by store version"]
+  end
+  subgraph answer["What answers"]
+    dsmd["dsmd (Go service): each store's snapshot, the index in memory, wim's views on it"]
+    wim["wim (bash): items' rules, Quire's checks, views.sql"]
+    quire["quire: the item type and its schema"]
+    dsm["dsm (bash): the store engine: records, the index, commits"]
+  end
+  subgraph stored["What is stored"]
+    index[("dsm's SQLite index, ~/.cache/anfs/tools/dsm/<store>.sqlite3: a cache")]
+    repo[("the docs store: a git repo of Markdown files with front matter: the truth")]
+    counted[("the counted repos' .git: commits and their Dsm-Item trailers")]
+  end
+  remote[("GitHub: the store's remote; push and pull are the person's")]
+
+  sdk -->|"one socket, one token"| anfsd
+  shell --> wim
+  shell --> dsm
+  anfsd -->|"a read: forwarded"| dsmd
+  anfsd -->|"dsmd down, or a write: runs the tool"| wim
+  anfsd --> dsm
+  wim --> quire
+  wim --> dsm
+  dsm --> index
+  dsm -->|"reads files, writes and commits"| repo
+  dsm -.->|"trailers"| counted
+  dsmd -.->|"warm start"| index
+  dsmd -.->|"watches files and .git"| repo
+  dsmd -.-> counted
+  repo <-->|"push, pull"| remote
+```
+
+**Q2: one adapter, not two.** The spike's models had two ways out: one to dsmd's socket, one to
+the tools through anfsd, and the client chose. In keel the models have one, to anfsd, which
+chooses per call; the ui's container reaches nothing but anfsd anyway.
+
+```mermaid
+flowchart LR
+  subgraph spike["The spike: two adapters, the client chooses"]
+    m1["models"] -->|"dsmd adapter"| d1["dsmd's socket"]
+    m1 -->|"tools adapter, when dsmd is down"| a1["anfsd"] --> t1["wim, dsm"]
+  end
+  subgraph keel["keel: one RPC adapter, anfsd chooses"]
+    m2["models"] -->|"RPC adapter"| a2["anfsd"]
+    a2 -->|"up"| d2["dsmd"]
+    a2 -->|"down or not loaded"| t2["dsm record list --view wim"]
+  end
+```
+
+**A read** (the items list: `Item.where(state: "ready").preload(:unit)`), its three paths. The
+answer is the same on each; only the time differs.
+
+```mermaid
+sequenceDiagram
+  participant UI as the ui
+  participant M as anfs-model
+  participant A as anfsd
+  participant D as dsmd
+  participant T as dsm, wim
+  participant G as the git repo and index
+  UI->>M: Item.where(state: ready).preload(:unit)
+  M->>A: dsm.record.list {view: wim, where, then the units' ids}
+  alt the cache: the store's version unchanged
+    A-->>M: the rows kept at that version (~1 ms)
+  else dsmd up and the store loaded
+    A->>D: forward the call
+    D->>D: wim's views over the snapshot in memory
+    D-->>A: rows and the store's version (~1-20 ms)
+    A-->>M: rows, kept by version
+  else dsmd down or the store not loaded
+    A->>T: dsm record list --view wim --json
+    T->>G: the views over the index on disk
+    T-->>A: rows (~250-450 ms)
+    A-->>M: rows
+  end
+  M-->>UI: Item records, each with its unit
+```
+
+**A write** in keel's read-only start (Q4): always through the tool, as today; dsmd only sees it.
+
+```mermaid
+sequenceDiagram
+  participant UI as the ui
+  participant M as anfs-model
+  participant A as anfsd
+  participant W as wim
+  participant Q as quire
+  participant S as dsm
+  participant G as the git repo
+  participant D as dsmd
+  UI->>M: item.update(state: "active")
+  M->>A: wim.item.update {id, state, if: the version read}
+  A->>W: wim update anfs-xxxxx state=active --if ...
+  W->>Q: the item type: is the state allowed, the fields valid
+  W->>S: dsm record update
+  S->>G: write the file, commit with its trailers
+  S-->>A: done; the event on the bus
+  A-->>M: the item as saved
+  G-->>D: a file event
+  D->>D: reload that store's snapshot; its version moves
+  Note over A,D: the next read misses anfsd's cache and gets the new rows (under 1 s)
+```
+
+**Q3, the two ways the models read items.** (a) is the spike's measured path: the rules are SQL
+that runs wherever the index is. (b) keeps today's commands and leans on anfsd's cache.
+
+```mermaid
+flowchart LR
+  subgraph a["a) wim's views over the index (Rec)"]
+    ma["models"] --> aa["anfsd"]
+    aa --> da["dsmd: views.sql in memory, 19 ms warm, 80 ms after a change"]
+    aa -.->|"down"| ta["dsm record list --view wim: views.sql on disk"]
+  end
+  subgraph b["b) wim's own commands, cached"]
+    mb["models"] --> ab["anfsd's cache"]
+    ab -->|"miss: after any change"| wb["wim item list, wim item show: bash, 250-450 ms a call"]
+  end
+```
+
 ### Left out, and where it goes
 
 - dsmd's writes and the save's budget: after zinc (a follow-up filed when this lands).
