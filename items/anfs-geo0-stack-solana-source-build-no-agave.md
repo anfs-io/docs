@@ -3,10 +3,10 @@ type: item
 id: anfs-geo0
 title: "stack/solana source build: no agave-install config.yml, so agave-install list fails"
 kind: bug
-state: done
+state: dropped
 unit_id: stacks
 created_at: "2026-12-16T08:50:05+08:00"
-closed_at: "2026-12-24T17:42:17+08:00"
+closed_at: "2026-12-29T15:43:01+08:00"
 generated: {by: claude-code, at: "2026-12-16T08:50:05+08:00"}
 ---
 
@@ -24,6 +24,7 @@ Closed done by the coordinator (2026-12-24, triage of the ready items): no agave
 
 ### 2026-12-29
 
+- state: done → dropped (claude)
 - Dropped before 0.52.0 (the person, 2026-12-29: old history, not worth carrying): done by commits without its trailer (the close note names them)
 
 ### 2026-12-24
