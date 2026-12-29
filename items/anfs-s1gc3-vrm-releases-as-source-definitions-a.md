@@ -5,6 +5,7 @@ title: "vrm: releases as source resources, a reconciled freeze in stages, plugin
 kind: plan
 state: draft
 unit_id: audit
+tags: [opening-night]
 name: lime
 created_at: "2026-12-21T06:23:28+08:00"
 generated: {by: claude-code, at: "2026-12-21T06:23:20+08:00"}
