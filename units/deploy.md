@@ -133,6 +133,7 @@ deployment's own `main.tf`, and `.env.schema` for targets and blueprints.
 - [anfs-ilpsg](../items/anfs-ilpsg-pim-targets-in-an-operations-repository.md) plan, ready: pim: targets in an operations repository, and static rows for targets and deployments
 - [anfs-cifms](../items/anfs-cifms-pim-import-what-exists-the-anfs-io-zone.md) plan, ready: pim: import what exists (the anfs.io zone and its records), never create it
 - [anfs-vnej2](../items/anfs-vnej2-pim-a-deployment-s-state-in-r2-anfs-tofu.md) plan, ready: pim: a deployment's state in R2 (anfs-tofu-state), the backend set on the target
+- [anfs-w1k16](../items/anfs-w1k16-pim-a-resolver-for-anfs-s-1password.md) task, ready: pim: a resolver for anfs's 1Password references, so a plan gets past validated
 - [anfs-6t7b](../items/anfs-6t7b-a-ctm-plugin-for-the-anfs-ui-a-tenant.md) idea, draft: A ctm plugin for the anfs ui: a tenant operator's pages
 - [anfs-7f58](../items/anfs-7f58-kubernetes-on-rws-s-proxmox-cluster-wrap.md) idea, draft: Kubernetes on RWS's Proxmox cluster: wrap it (as anfs does) or use Helm and kubectl as they are
 - [anfs-mnbg](../items/anfs-mnbg-catalog-vocabulary-e-the-resources-kind.md) plan, draft: Catalog vocabulary (e): the blueprints/ kind and its tool (design only)
