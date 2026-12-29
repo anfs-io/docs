@@ -5,7 +5,7 @@ title: "Agents ssh to fleet hosts with their own key and a narrow account, not t
 kind: plan
 state: draft
 needs: person
-tags: [fleet]
+tags: [fleet, security]
 name: sailor
 created_at: "2026-12-26T08:03:02+08:00"
 generated: {by: claude-code, at: "2026-12-26T08:03:02+08:00"}
