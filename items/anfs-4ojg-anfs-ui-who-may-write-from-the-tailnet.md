@@ -6,6 +6,7 @@ kind: idea
 state: draft
 unit_id: toolkit-api
 needs: person
+tags: [security, opening-night]
 name: ladder
 created_at: "2026-12-16T08:50:39+08:00"
 generated: {by: claude-code, at: "2026-12-16T08:50:39+08:00"}
