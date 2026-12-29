@@ -3,10 +3,11 @@ type: item
 id: anfs-omde1
 title: "cim: anfs tool validate fails on site new and device define --help (too long, too wide)"
 kind: bug
-state: draft
+state: dropped
 unit: deploy
 alias: [shelter]
 created: 2026-12-17
+closed: 2026-12-29
 generated: {by: claude-code, at: "2026-12-17T22:59:20+08:00"}
 ---
 
@@ -21,4 +22,5 @@ needs trimming (core's limits).
 
 ### 2026-12-29
 
+- state: draft → dropped (claude)
 - Moved to rws/technical as rws-zu8c (merged) (the person, 2026-12-29: rws/technical owns cim); closed here as moved.

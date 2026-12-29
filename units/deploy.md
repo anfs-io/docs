@@ -150,7 +150,6 @@ deployment's own `main.tf`, and `.env.schema` for targets and blueprints.
 - [anfs-llj7](../items/anfs-llj7-cim-router-kind-wireguard-and-dnsmasq.md) task, draft: cim router kind: WireGuard and dnsmasq inputs
 - [anfs-mnbg](../items/anfs-mnbg-catalog-vocabulary-e-the-resources-kind.md) plan, draft: Catalog vocabulary (e): the blueprints/ kind and its tool (design only)
 - [anfs-mwl6](../items/anfs-mwl6-evpn-zones-with-the-router-as-the-nodes.md) idea, draft: EVPN zones with the router as the nodes' BGP peer (ctm's later EVPN)
-- [anfs-omde1](../items/anfs-omde1-cim-anfs-tool-check-fails-on-site-new.md) bug, draft: cim: anfs tool validate fails on site new and device define --help (too long, too wide)
 - [anfs-sk5k](../items/anfs-sk5k-ctm-tenant-buckets-s3-on-the-nas-many.md) plan, draft: ctm: tenant buckets (S3 on the NAS: many per tenant, keys, within quota)
 - [anfs-trf70](../items/anfs-trf70-cim-the-vyos-kind-s-disks-default-to.md) bug, draft: cim: the vyos kind's disks default to local-lvm; a ZFS node has local-zfs, and replication needs ZFS
 - [anfs-ux9b](../items/anfs-ux9b-cim-remove-kinds-vyos-after-the-router.md) idea, draft: cim: remove kinds/vyos after the router kind's lab run
@@ -194,5 +193,6 @@ deployment's own `main.tf`, and `.env.schema` for targets and blueprints.
 - [anfs-2hxg](../items/anfs-2hxg-deployments.md) plan, dropped: Deployments over OpenTofu
 - [anfs-gmomz](../items/anfs-gmomz-cim-s-linux-bench-has-no-pip-or.md) task, dropped: cim's Linux bench has no pip or ensurepip: the tests that need Ansible always skip there
 - [anfs-i2m5](../items/anfs-i2m5-ctm-slice-6-the-ui-plugin-a-poc-meta-rpc.md) plan, dropped: ctm slice 6: the ui plugin, a POC (meta.rpc, operator's ui, --tenant)
+- [anfs-omde1](../items/anfs-omde1-cim-anfs-tool-check-fails-on-site-new.md) bug, dropped: cim: anfs tool validate fails on site new and device define --help (too long, too wide)
 - [anfs-vg36](../items/anfs-vg36-ctm-s-tenant-console-its-own-app-not-an.md) plan, dropped: ctm's tenant console: its own app, not an anfs ui plugin; a shared Roda base (proposal)
 <!-- /dsm:items -->
