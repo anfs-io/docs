@@ -281,6 +281,7 @@ its unit's list over 1,259 items); the branch is measured the same way, so the c
 
 ### 2026-12-29
 
+- Q1-Q3 shelved by the person (2026-12-29, tired), to pick up first thing next session, with pasture. Read against seaside (anfs-2ie2u) they were put as: Q1 c for the methods schema, plus quire rpc: true so the models read quire.type.show once at load (seaside Q2: models built from the schema at load); Q2 as written; Q3 the storage declarations stay in wim package.yml, links leave for x-quire-association in Quire schema (seaside Q1, Step A).
 - The Rails naming plan filed: acorn (anfs-gzh5w), one naming standard for front matter and dsm's index (FORMAT 3, dsm migrate --to 3). Its Q15 Rec: it lands before hearth, hearth's after: gains it, and item.schema.yml carries the new names from its first version (unit_id, after_ids, created_on, closed_on, aliases, generated_by/_at); the Plan's 23 names of WM_ITEM_FIELDS are read from FORMAT 3.
 - Q1-Q3 deferred (kiv) by the person, 2026-12-29: after they explore the quire-orm spike's sandbox by hand
 - Plan written in full before code (padlock Q12): six steps (the package; QUIRE.md and FORMAT 2.3-2.5 as its encoding; the schema and the standard type as data; the read command quire type show item; wim through it; wim.item.show's fields from Quire), the bats files by name, landing in two merges, undo, smoke and timings; the baseline on main taken (bench sets, the pinned set at 3c21598, the live reads); Q1-Q3 for the person, needs: person. Found: dsm's bench fails on main (anfs-f6vqn).
