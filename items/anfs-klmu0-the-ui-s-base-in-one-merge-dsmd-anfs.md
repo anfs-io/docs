@@ -279,3 +279,7 @@ working throughout. The merge writes no document-store data but this item's own 
 Size: large (four repos, two services, the models, two pages); one job, its merges in order.
 
 ## Log
+
+### 2026-12-30
+
+- Filed (the person, 2026-12-30): the chain from the quire-orm spike to the real ui re-planned around one merge (runtime, kernel's tools, sdk, kernel's ui); Spec, the chain's fold table, proposed blocked_by changes, Q1-Q9 (needs: person), Plan. Read: lifeboat, seaside, hearth (main 01a13556), zinc, optic, cabbage, flicker and its five, robin, cloud, piglet, dill, leapfrog; the spike at ff10ba9.
