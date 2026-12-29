@@ -3,11 +3,12 @@ type: item
 id: anfs-8a2g5
 title: "Seaside Step B: anfs-model associations on the quire-record seam"
 kind: task
-state: draft
+state: done
 unit_id: ui
 blocked_by_ids: [anfs-ts6zw, anfs-wh6md]
 name: robin
 created_at: "2026-12-29T18:57:54+08:00"
+closed_at: "2026-12-30T07:56:33+08:00"
 generated: {by: claude, at: "2026-12-29T18:57:55+08:00"}
 ---
 
@@ -35,6 +36,7 @@ Minitest against `Transport::Fake`.
 
 ### 2026-12-30
 
+- state: draft → done (claude): the spike tagged; keel landed its results
 - the spike branch quire-orm tagged spike-quire-orm (sdk a7ce88f) and removed with its job (the person, 2026-12-30); its results landed on main in keel.
 - Not closed: 1 of its commits is on sdk's spike branch quire-orm, kept unmerged by design; the person's choice is on lifeboat (anfs-sujq3, its Needs the person).
 - Closed with keel (anfs-klmu0, its Q8): anfs-model's models (sdk 6f9ceca, vendored into the ui at kernel d6446001) carry the ui's items list and item page within keel's budgets (keel's log, 2026-12-30); the generated Unit model now reads its rows through wim.units.
