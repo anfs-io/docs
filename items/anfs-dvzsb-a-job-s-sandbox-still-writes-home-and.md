@@ -63,9 +63,9 @@ first on PATH (`probe.bats` in the auditing agent's scratch, not kept).
 
 ## Questions
 
-**Decided:** (the person, 2026-12-29) Q1 yes, after asking what --host and --bus do: they are labels in a command's declaration, not options a person types.
+**Decided:** (the person, 2026-12-29) Q1 yes, after asking what --host and --bus do: they are labels in a command's declaration, not options a person types; Q2 yes, all (agm apply, psm's seven, anfs migrate --host; wsm projection apply, agm message send --bus).
 
-**Needs the person:** Q2-Q4.
+**Needs the person:** Q3-Q4.
 
 1. **One declaration, checked by cli.sh.** A command that changes the host says so in its
    table, `cli_cmd ... --host` (HOME outside the XDG homes, launchd, systemd, the keychain, an
