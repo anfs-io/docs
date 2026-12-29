@@ -3,10 +3,11 @@ type: item
 id: anfs-gmomz
 title: "cim's Linux bench has no pip or ensurepip: the tests that need Ansible always skip there"
 kind: task
-state: draft
+state: dropped
 unit: deploy
 alias: [limestone]
 created: 2026-12-17
+closed: 2026-12-29
 generated: {by: claude-code, at: "2026-12-17T22:59:20+08:00"}
 ---
 
@@ -26,4 +27,5 @@ venv and collections once (cached in a volume) and sets `CIM_TEST_VENV`.
 
 ### 2026-12-29
 
+- state: draft → dropped (claude)
 - Moved to rws/technical as rws-zu8c (merged) (the person, 2026-12-29: rws/technical owns cim); closed here as moved.

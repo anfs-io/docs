@@ -147,7 +147,6 @@ deployment's own `main.tf`, and `.env.schema` for targets and blueprints.
 - [anfs-bb2n](../items/anfs-bb2n-a-cim-plugin-for-the-anfs-ui-the-first.md) idea, draft: A cim plugin for the anfs ui, the first operator ui: a site's cloud, metal to services
 - [anfs-e4a89](../items/anfs-e4a89-cim-a-nas-adopted-as-a-service-truenas.md) task, draft: cim: a NAS adopted as a service (truenas) is an unknown device in cim device list
 - [anfs-en8v](../items/anfs-en8v-cim-the-nas-s-s3-service-and-the.md) plan, draft: cim: the NAS's S3 service and the operator's buckets (cim's and ctm's tofu state)
-- [anfs-gmomz](../items/anfs-gmomz-cim-s-linux-bench-has-no-pip-or.md) task, draft: cim's Linux bench has no pip or ensurepip: the tests that need Ansible always skip there
 - [anfs-llj7](../items/anfs-llj7-cim-router-kind-wireguard-and-dnsmasq.md) task, draft: cim router kind: WireGuard and dnsmasq inputs
 - [anfs-mnbg](../items/anfs-mnbg-catalog-vocabulary-e-the-resources-kind.md) plan, draft: Catalog vocabulary (e): the blueprints/ kind and its tool (design only)
 - [anfs-mwl6](../items/anfs-mwl6-evpn-zones-with-the-router-as-the-nodes.md) idea, draft: EVPN zones with the router as the nodes' BGP peer (ctm's later EVPN)
@@ -193,6 +192,7 @@ deployment's own `main.tf`, and `.env.schema` for targets and blueprints.
 - [anfs-nrjj](../items/anfs-nrjj-targets.md) plan, dropped: Targets, the tool, the provider contract
 - [anfs-cajq](../items/anfs-cajq-proxmox-publish.md) plan, dropped: The proxmox provider
 - [anfs-2hxg](../items/anfs-2hxg-deployments.md) plan, dropped: Deployments over OpenTofu
+- [anfs-gmomz](../items/anfs-gmomz-cim-s-linux-bench-has-no-pip-or.md) task, dropped: cim's Linux bench has no pip or ensurepip: the tests that need Ansible always skip there
 - [anfs-i2m5](../items/anfs-i2m5-ctm-slice-6-the-ui-plugin-a-poc-meta-rpc.md) plan, dropped: ctm slice 6: the ui plugin, a POC (meta.rpc, operator's ui, --tenant)
 - [anfs-vg36](../items/anfs-vg36-ctm-s-tenant-console-its-own-app-not-an.md) plan, dropped: ctm's tenant console: its own app, not an anfs ui plugin; a shared Roda base (proposal)
 <!-- /dsm:items -->
