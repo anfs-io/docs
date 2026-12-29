@@ -282,5 +282,6 @@ Size: large (four repos, two services, the models, two pages); one job, its merg
 
 ### 2026-12-30
 
+- Q1 yes (the person, 2026-12-30). Q2 and Q3 wait on diagrams in the item: a layered one (where dsmd, anfsd, the tools, the index and the git repo sit) and sequences (a read, a write, dsmd down).
 - The person (2026-12-30): dsmd's core lands in keel with the sdk's models and the ui's two pages (the point of keel); dsmd's optimisation is independent and blocks nothing: the memory budget and tuning (anfs-z8pas), warm tool workers (lifeboat Q9), dsmd's writes after zinc, the bench fix (anfs-lxe87), the stale indexes (chalet, anfs-ose59).
 - Filed (the person, 2026-12-30): the chain from the quire-orm spike to the real ui re-planned around one merge (runtime, kernel's tools, sdk, kernel's ui); Spec, the chain's fold table, proposed blocked_by changes, Q1-Q9 (needs: person), Plan. Read: lifeboat, seaside, hearth (main 01a13556), zinc, optic, cabbage, flicker and its five, robin, cloud, piglet, dill, leapfrog; the spike at ff10ba9.
