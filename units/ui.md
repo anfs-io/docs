@@ -67,6 +67,7 @@ reached on localhost and the tailnet only; never outside-facing. Its conventions
 - [anfs-eosq3](../items/anfs-eosq3-ui-kit-a-form-posted-without-javascript.md) bug, draft: ui-kit: a form posted without JavaScript gets a 403 (Origin null under no-referrer)
 - [anfs-f8109](../items/anfs-f8109-settings-never-checked-reads-up-to-date.md) bug, draft: Settings: never checked reads Up to date: say Not checked yet until the first check
 - [anfs-8a2g5](../items/anfs-8a2g5-seaside-step-b-anfs-model-associations.md) task, draft: Seaside Step B: anfs-model associations on the quire-record seam
+- [anfs-klmu0](../items/anfs-klmu0-the-ui-s-base-in-one-merge-dsmd-anfs.md) plan, draft: The ui's base in one merge: dsmd, anfs-model's models, the items list and an item's page
 - [anfs-1nui0](../items/anfs-1nui0-chorus-ui-item-pages-404-for-5-character.md) bug, done: chorus UI: item pages 404 for 5-character ids (the id route allows 4 only)
 - [anfs-37q5x](../items/anfs-37q5x-anfs-ui-and-the-tenant-console.md) idea, done: anfs-ui and the tenant console: OpenTelemetry to pcm's telemetry stack (evaluation)
 - [anfs-n5llj](../items/anfs-n5llj-chorus-ui-routes-to-the-roda-conventions.md) task, done: chorus ui routes to the Roda conventions: /units/:unit a show page, matchers, path, PATCH
