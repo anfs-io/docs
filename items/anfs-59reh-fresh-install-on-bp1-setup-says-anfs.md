@@ -5,6 +5,7 @@ title: "Fresh install on BP1: setup says anfs-agents is not brewed, tag read as 
 kind: bug
 state: draft
 unit_id: setup
+tags: [opening-night]
 name: wren
 created_at: "2026-12-29T17:30:44+08:00"
 generated: {by: claude, at: "2026-12-29T17:30:44+08:00"}
