@@ -330,6 +330,8 @@ two items and the extraction.
 
 **Decided:** (the person, 2026-12-29) an association's macro is never declared: it comes from the field's shape (an id: `belongs_to`; an array of ids: has many by ids; their inverses `has_many` and has many by who lists me), and `quire models dump` shows it. A `has_one` key (the inverse of a `belongs_to` when one record at most points at each) is added only when a real case is named.
 
+**Decided:** (the person, 2026-12-29, the domain-modeling session) the value of an external association is a **GlobalID**, the `globalid` gem itself (rails/globalid): `gid://<store_id>/<Kind>/<record_id>`, built from the `{store_id, record_id}` on disk (unchanged), resolved by `GlobalID::Locator` (a locator for the store ids, through the `Store` model); `Reference` is not a word (the consumers' glossary has "reference config"). The error when a store cannot be reached is **`StoreNotReachable`**, beside `RecordNotFound`. The gem's name: open (below).
+
 ## Plan
 
 Once the questions are answered:
