@@ -6,6 +6,7 @@ kind: idea
 state: draft
 unit: agm
 after: [anfs-gu7u9, anfs-05orl, anfs-y3c91]
+needs: person
 alias: [skiing]
 created: 2026-12-29
 generated: {by: claude, at: "2026-12-29T10:36:24+08:00"}
@@ -32,3 +33,5 @@ and where anfs could use it, and compare the other harnesses anfs supports.
   each one an item when the person accepts it.
 
 Not before the main kit lands: the review is of what to change in a working whole, not a redesign.
+
+**Needs the person:** Q1, which item is "the launcher" the person named beside the updater and fleet (b5z1z, a button that starts a coordinator; c55mm, tmuxinator; or one not filed yet), so this item waits on it too.
