@@ -6,7 +6,7 @@ kind: task
 state: draft
 unit_id: remote-agents
 blocked_by_ids: [anfs-udzpy]
-tags: [fleet]
+tags: [fleet, security]
 name: millpond
 created_at: "2026-12-24T02:03:42+08:00"
 generated: {by: claude-code, at: "2026-12-24T02:02:37+08:00"}
