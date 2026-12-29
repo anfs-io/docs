@@ -6,6 +6,7 @@ kind: plan
 state: draft
 unit_id: ovm
 needs: person
+tags: [opening-night]
 name: postcard
 created_at: "2026-12-25T16:48:08+08:00"
 generated: {by: claude-code, at: "2026-12-25T16:47:43+08:00"}
