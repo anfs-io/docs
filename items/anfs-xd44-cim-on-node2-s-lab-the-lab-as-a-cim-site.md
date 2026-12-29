@@ -3,10 +3,11 @@ type: item
 id: anfs-xd44
 title: "cim on node2's lab: the lab as a cim site, the cluster layer adopting rws-lab"
 kind: plan
-state: ready
+state: dropped
 unit: deploy
 alias: [kingdom]
 created: 2026-12-17
+closed: 2026-12-29
 generated: {by: claude-code, at: "2026-12-17T19:57:05+08:00"}
 ---
 
@@ -53,6 +54,7 @@ is built.
 
 ### 2026-12-29
 
+- state: ready → dropped (claude)
 - Moved to rws/technical as rws-nk3v (the person, 2026-12-29: rws/technical owns cim); closed here as moved.
 
 - 2026-12-17, node2 first pass (cim 0.5.0, as it is): `cim setup` ok (uv, OpenTofu 1.13.9,

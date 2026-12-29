@@ -128,7 +128,6 @@ deployment's own `main.tf`, and `.env.schema` for targets and blueprints.
 - [anfs-ru5z](../items/anfs-ru5z-ctm-console-writes-plan-confirm-apply.md) plan, ready: ctm console writes: plan, confirm, apply, quota shown; two tenants and isolation drills
 - [anfs-sizg](../items/anfs-sizg-telemetry-on-the-lab-pve1-3-and-node2.md) task, ready: telemetry on the lab: pve1-3 and node2 into node2's telemetry, proven
 - [anfs-ty6n](../items/anfs-ty6n-ctm-slice-4-vms-behind-the-quota-vm-new.md) plan, ready: ctm slice 4: VMs behind the quota (vm new/list/show/rm, plan/apply, power)
-- [anfs-xd44](../items/anfs-xd44-cim-on-node2-s-lab-the-lab-as-a-cim-site.md) plan, ready: cim on node2's lab: the lab as a cim site, the cluster layer adopting rws-lab
 - [anfs-xwuo](../items/anfs-xwuo-ctm-slice-3-a-tenant-on-the-cluster-pool.md) plan, ready: ctm slice 3: a tenant on the cluster (pool, user, token, ACLs, VNet, VMID block)
 - [anfs-xxi1y](../items/anfs-xxi1y-cim-host-apply-counts-a-restart-handler.md) bug, ready: cim host apply counts a restart handler and a retrying journal-upload as changes
 - [anfs-3q9b4](../items/anfs-3q9b4-other-hosts-a-clean-install-on-the-new.md) plan, ready: Other hosts: a clean install on the new layout, then anfs organization migrate goes
@@ -189,6 +188,7 @@ deployment's own `main.tf`, and `.env.schema` for targets and blueprints.
 - [anfs-vg36](../items/anfs-vg36-ctm-s-tenant-console-its-own-app-not-an.md) plan, dropped: ctm's tenant console: its own app, not an anfs ui plugin; a shared Roda base (proposal)
 - [anfs-vkl9](../items/anfs-vkl9-cim-network-leg-add-rm-list-router-legs.md) task, dropped: cim network leg add|rm|list: router legs as cim's own interface (ctm calls it)
 - [anfs-vmjje](../items/anfs-vmjje-cim-a-guest-a-network-or-service-apply.md) idea, dropped: cim: a guest a network or service apply makes is replicated only at the next cim cluster apply
+- [anfs-xd44](../items/anfs-xd44-cim-on-node2-s-lab-the-lab-as-a-cim-site.md) plan, dropped: cim on node2's lab: the lab as a cim site, the cluster layer adopting rws-lab
 - [anfs-3fgrt](../items/anfs-3fgrt-cim-writes-a-site-s-readme-md-what-is.md) idea, dropped: cim writes a site's README.md: what is deployed, in prose and Mermaid, from the site's assets
 - [anfs-c7p4c](../items/anfs-c7p4c-cim-writes-ip-unprivileged-port-start-in.md) bug, dropped: cim writes ip_unprivileged_port_start in two sysctl files: one owner
 - [anfs-gdchr](../items/anfs-gdchr-cim-no-layer-gives-storage-local-the.md) task, dropped: cim: no layer gives storage local the snippets and import content the kinds need
