@@ -3,11 +3,12 @@ type: item
 id: anfs-k1ur
 title: "RWS production cluster: what the lab must reach (spec, with the person)"
 kind: task
-state: draft
+state: dropped
 unit: machine-images
 needs: person
 alias: [waffle]
 created: 2026-12-17
+closed: 2026-12-29
 generated: {by: claude-code, at: "2026-12-17T19:54:53+08:00"}
 ---
 
@@ -98,6 +99,7 @@ reboot, quorum checked, next); the lab rehearses them first.
 
 ### 2026-12-29
 
+- state: draft → dropped (claude)
 - Moved to rws/technical as rws-7gk9 (the person, 2026-12-29: rws/technical takes over the PXE, zero-to-hero and lab work); closed here as moved.
 
 ### 2026-12-17
