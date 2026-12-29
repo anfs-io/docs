@@ -33,6 +33,9 @@ person, and so:
 - the public repositories hold no secret, personal data or internal name, and carry a licence,
   a SECURITY.md and a CONTRIBUTING;
 - the consumers' docs and the site say what anfs is today (rowan, bison, twilight);
+- the gaps filed with this epic are done: arrow (anfs-c1lgf), dowel (anfs-ujktl), squid (anfs-92lxs),
+  silk (anfs-z6pyj), gerbil (anfs-pmb5y), tuba (anfs-ro9so), washboard (anfs-gglym), hawk
+  (anfs-k3rmw), clipper (anfs-5crka);
 - bellows (anfs-30gku), the case against a fleet's nodes in the owner's `.anfs`, is reviewed.
 
 ## Why
