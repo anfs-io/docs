@@ -5,7 +5,6 @@ title: "tsm after pim: the host's Tailscale client only; the tailnet's control t
 kind: plan
 state: draft
 unit_id: tsm
-needs: person
 tags: [fleet]
 name: soccer
 created_at: "2026-12-30T05:57:22+08:00"
