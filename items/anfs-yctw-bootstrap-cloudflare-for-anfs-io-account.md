@@ -29,3 +29,9 @@ The person (2026-12-30): before the first apply, anfs's Cloudflare is pim's, not
 **Needs the person:** step 1 (the dashboard, the account id in the target), then, once arch, waxwing, bubble and cheese are in, the go for `pim deployment apply anfs/technical/anfs-io`.
 
 Done when `pim deployment apply -n anfs/technical/anfs-io` and each record deployment's plan say no changes against the live zone, and a record deployment added reaches the zone with one apply.
+
+## Log
+
+### 2026-12-30
+
+- Rewritten as pim deployments (the person, 2026-12-30; infra b40395b, ff-merged, not pushed): target anfs/cloudflare (targets/cloudflare/target.yml: account id once at an anchor, CLOUDFLARE_API_TOKEN by op:// reference), deployments anfs/technical/anfs-io (dns-zone) and anfs/technical/website (static-site); cloudflare/tofu removed (never applied, no state); mise.toml keeps node and wrangler, reads the account id from the target; fnox.toml only the token, for wrangler; README: the dashboard steps, then pim's plan and apply, and the gaps. Checked offline in a temp HOME (infra standing in as a source of anfs's, providers from an empty mirror): pim target ls, deployment ls and show read them; deployment apply -n writes each root module and tfvars and stops at tofu init (the cloudflare provider is not on this Mac); without the website's build it stops at assets (not a directory). pim validate passes on dns-zone, dns-record, static-site; --strict fails on main (account_id, an extra the target gives: arch); pim target validate has no rules (skip). Gaps filed (tag opening-night): arch anfs-ilpsg, waxwing anfs-cifms, bubble anfs-vnej2, cheese anfs-w1k16 (block this), donut anfs-zbxir, hornet anfs-8ryaj, blossom anfs-sui8l. Found on the way: agm job create could not name infra (several spaces clone one), kite anfs-77qy2, fixed (kernel f4fced95).
