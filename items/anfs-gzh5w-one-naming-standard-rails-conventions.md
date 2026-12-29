@@ -425,7 +425,7 @@ Q14 yes, the split: the shared keys (type, title, description, created_at, gener
     store's root (OKF recommendation 7, decided): any other `index.md` is a `reserved` fail of
     `dsm validate`. cnfs's experts unit keeps each engagement's register as
     `experts/<engagement>/index.md` (one today, `experts/e1-marketing/index.md`, named in
-    `experts/README.md`, its `brief.internal.md`, `units/experts.md` and cnfs-oryu). Migrated,
+    `experts/README.md`, its `brief.internal.md`, the experts unit and cnfs-oryu). Migrated,
     cnfs's store fails validate on it. a) The coordinator renames it `register.md` in cnfs's
     migration step (one commit after the migration's, its four mentions changed with it, the
     experts unit's convention with them); b) `reserved` becomes a warn, and cnfs renames it when
