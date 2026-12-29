@@ -6,6 +6,7 @@ kind: idea
 state: draft
 unit_id: setup
 blocked_by_ids: [anfs-nvjor]
+tags: [opening-night]
 name: ember
 created_at: "2026-12-17T10:27:08+08:00"
 generated: {by: claude-code, at: "2026-12-17T10:26:13+08:00"}
