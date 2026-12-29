@@ -39,5 +39,6 @@ A private source of the owner's own (`fleet`, rooster's setting names it): only 
 
 ### 2026-12-30
 
+- Mostly answered by oboe (anfs-mh1cm, the person, 2026-12-30): the fleet goes in an operations space's repository, not the owner's .anfs (badger rewritten, 7108003), so the .anfs write boundary, every host cloning every node, a node's several organisations recorded in one .anfs, and the shared lifecycle go. Left for this review after the joins: who may write the operations repository (it says what each node pulls), a node's credential for it (yoga: now two private repositories a node), and the public check where that repository is public.
 - Read against the repository scope rule (oboe, anfs-mh1cm, 2026-12-30): .anfs the organisation, sources definitions, a space's repository instances.
 - Sweep applied (the person's yes, 2026-12-30): security added to 80 items, opening-night to 63 (119 items changed, 24 gaining both; bellows had both already; none skipped, none done or dropped). Gaps filed, all opening-night, security on all but squid and hawk: arrow (anfs-c1lgf), dowel (anfs-ujktl), squid (anfs-92lxs), silk (anfs-z6pyj), gerbil (anfs-pmb5y), tuba (anfs-ro9so), washboard (anfs-gglym), hawk (anfs-k3rmw), clipper (anfs-5crka); the epic cuckoo (anfs-hqw4w, a plan titled Epic: until wim has an epic kind, anfs-e1zqi).
