@@ -342,6 +342,8 @@ Q14 yes, the split: the shared keys (type, title, description, created_at, gener
 
 **Decided:** (the person, 2026-12-29) Q15 amended: anfs/technical's coordinator migrates rws/technical's and cnfs/technical's stores itself, not their coordinators: the person takes rws/technical's session offline for the migration (cnfs/technical's has none running), the coordinator runs `dsm migrate --to 3` on each store here (each a tier-3 write in their repos, its own go at the time), the person restarts rws/technical, and a note tells it what changed only if its work needs it. Two tags (the person): tag 1 when the updater and lizard land (BP1's fresh install); tag 2 with this, its migrations, the spike and the ui on the models, which BP1 takes through its updater.
 
+**Decided:** (the person, 2026-12-29) the go for the migrations of rws/technical's and cnfs/technical's stores: rws/technical's session is suspended; as soon as Merge A lands and this store is migrated, the coordinator migrates both (`dsm migrate --to 3`, validated), then tells the person, who brings rws/technical back up.
+
 1. **The version.** Renaming fields breaks every reader of 2.x, so FORMAT 3, not 2.7. Quire 1
    (hearth) encodes 3. Rec: yes.
 2. **Dates or times.** `created`, `closed` and documents' `date` are whole days today. a) They
