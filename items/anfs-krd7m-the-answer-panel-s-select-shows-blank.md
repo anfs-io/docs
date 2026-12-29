@@ -20,6 +20,10 @@ named block parameter; the spec now checks the option's text, not only its value
 
 ## Log
 
+### 2026-12-29
+
+- Dropped before 0.52.0 (the person, 2026-12-29: old history, not worth carrying): chorus is retired
+
 ### 2026-12-24
 
 - state: ready → done (claude-code): fixed in chorus 0.24.1 and kept in dsm's ui (items_questions.rb names the block's parameter, choice); the chorus unit closed (anfs-ov2uo)
