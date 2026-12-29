@@ -6,7 +6,6 @@ kind: plan
 state: ready
 unit: ui
 after: [anfs-2nzpk]
-needs: person
 alias: [elk]
 created: 2026-12-28
 generated: {by: claude-code, at: "2026-12-28T11:26:06+08:00"}
@@ -388,8 +387,7 @@ the window's counting, and rsm reads `wim stats --json` (Q8's "shared with `rsm 
 would be a cycle); padlock Q18: the chart scales (Q6) go with the charts (Q11), in phase 2b;
 padlock Q19: the screenshots stay in the store for now, 2a's brief pointing at `~/elk`.
 
-**Needs the person:** (phase 1, job dill-1, 2026-12-29) Q15-Q18, asked beside this item; Q15 and
-Q16 before step 3, Q17 before step 6, Q18 before Merge A's timings are judged.
+**Decided:** (the person, 2026-12-29, phase 1) Q15 yes; Q16 c, a third option the person asked for: dsm's index records each change to a record's fields as it indexes a commit (record, field, old and new value, the commit's time), metadata in SQLite only, never front matter; wim says what done and dropped mean; wim stats show and rsm both count from it, exact and fast. Its names follow Rails conventions (record_changes, changed_at, <table>_id), the one naming standard for front matter and metadata alike (the Rails naming plan, filed the same day): step 3 is built after that rename, on the new names. Q17 yes; Q18 yes.
 
 15. `wim stats` is `wim stats show` (RPC `wim.stats.show`): the grammar (anfs-gptfs) ends every
     command in a verb and `stats` is none; a state kind `stats`, its own plural as `dispatch` and
