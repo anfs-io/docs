@@ -110,13 +110,13 @@ Later: the `stack` source is renamed, so `stack/...` and `stacks/` do not read a
 - [anfs-hoy9](../items/anfs-hoy9-stack-obsidian-sync-test-failed-once-in.md) bug, draft: stack obsidian `init.bats`' sync test failed once in a full ovm-02 run (passed alone and in two…
 - [anfs-zxqi](../items/anfs-zxqi-stack-op-is-stack-1password.md) idea, draft: stack/op is stack/1password
 - [anfs-u7vhm](../items/anfs-u7vhm-telemetry-the-collector-s-spanmetrics.md) task, draft: telemetry: the collector's spanmetrics connector (request rate, errors, latency from traces)
-- [anfs-x5367](../items/anfs-x5367-stm-install-anfs-cim-lab-stack-anfs.md) bug, draft: stm install anfs/cim-lab: stack anfs/system not found from extensions
 - [anfs-wbk1o](../items/anfs-wbk1o-pmm-finds-no-installer-a-package-ships.md) bug, draft: pmm finds no installer a package ships in the package root; cim-lab lacks podman and pcm
 - [anfs-cg77](../items/anfs-cg77-container-manifest.md) plan, done: `container.yml`, the hook for every resource, pcm's memory
 - [anfs-ohgz](../items/anfs-ohgz-system.md) plan, done: `system`: the toolkit is a stack
 - [anfs-x74c](../items/anfs-x74c-stacks.md) plan, done: Stacks: the manifest and anfs's commands on the host
 - [anfs-1uv3](../items/anfs-1uv3-tests-failing-on-main-2026-10-22.md) bug, done: Tests failing on main (2026-10-22)
 - [anfs-lwwy7](../items/anfs-lwwy7-fix-the-tests-failing-on-main-in-core.md) task, done: Fix the tests failing on main in core and stack, at their cause
+- [anfs-x5367](../items/anfs-x5367-stm-install-anfs-cim-lab-stack-anfs.md) bug, done: stm install anfs/cim-lab: stack anfs/system not found from extensions
 - [anfs-vtxz](../items/anfs-vtxz-partly-done.md) idea, dropped: Partly done
 - [anfs-bmyo](../items/anfs-bmyo-path-set-outside-the-env-band-bash-lc.md) bug, dropped: PATH set outside the env band: bash -lc has no solana, cargo-build-sbf or local gems
 - [anfs-geo0](../items/anfs-geo0-stack-solana-source-build-no-agave.md) bug, dropped: stack/solana source build: no agave-install config.yml, so agave-install list fails
