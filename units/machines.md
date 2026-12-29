@@ -95,6 +95,7 @@ project networks); cloud-init; agents driving machines; `space.yml` `containers:
 - [anfs-qcky](../items/anfs-qcky-cloud-init.md) plan, ready: cloud-init
 - [anfs-e1qgw](../items/anfs-e1qgw-the-fleet-in-the-organisation-s-sources.md) plan, ready: The fleet in the organisation's sources: .anfs by default, nodes a kind, private sources
 - [anfs-ewjz8](../items/anfs-ewjz8-fleet-upgrades-a-release-on-the-bus.md) plan, ready: Fleet upgrades: a release on the bus, staggered across nodes, each node's state in the fleet ui
+- [anfs-ydvw](../items/anfs-ydvw-review.md) plan, draft: review pmm
 - [anfs-49dn](../items/anfs-49dn-pcm-projects-what-07-left.md) idea, draft: pcm projects: what 07 left
 - [anfs-iu9f](../items/anfs-iu9f-space-yml-s-map-form-still-used-so-kept.md) idea, draft: space.yml's `skills:` map form: still used, so kept by machines/08
 - [anfs-p53b](../items/anfs-p53b-pmm-after-machines-09.md) task, draft: pmm, after machines/09
@@ -107,7 +108,6 @@ project networks); cloud-init; agents driving machines; `space.yml` `containers:
 - [anfs-6zwvq](../items/anfs-6zwvq-pmm-network-install-refuses-a-project-s.md) bug, draft: pmm network install refuses a project's own network: a dns change needs a machine started
 - [anfs-1n1n1](../items/anfs-1n1n1-pmm-s-hypervisor-seam-a-driver-per.md) task, draft: pmm's hypervisor seam: a driver per engine (QEMU, tart) inside pmm, at its next engine change
 - [anfs-kwfi](../items/anfs-kwfi-machine-files.md) plan, done: machine files
-- [anfs-ydvw](../items/anfs-ydvw-review.md) plan, done: review pmm
 - [anfs-sx8k](../items/anfs-sx8k-cli-parity.md) plan, done: pcm and pmm: the commands they share
 - [anfs-zbtf](../items/anfs-zbtf-push.md) plan, done: Push: exploration
 - [anfs-1il8](../items/anfs-1il8-lookup.md) plan, done: One lookup library

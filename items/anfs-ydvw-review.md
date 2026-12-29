@@ -3,10 +3,10 @@ type: item
 id: anfs-ydvw
 title: "review pmm"
 kind: plan
-state: done
+state: draft
 unit_id: machines
+name: glade
 created_at: "2026-12-13T05:04:48+08:00"
-closed_at: "2026-12-24T17:42:38+08:00"
 objective: "Re-evaluate pmm's place in anfs now that it is a general tool, not the test boxes' engine — what it is for, a machine file in a format a dev/ops person already knows, test-only assumptions moved out of images and pmm, and ppm vm/ppm container retired for pmm.yml and compose.yml"
 ---
 
@@ -164,6 +164,8 @@ Closed done by the coordinator (2026-12-24, triage of the ready items): Decided 
 
 ### 2026-12-29
 
+- name: none → glade
+- state: done → draft (claude)
 - Reopened before 0.52.0 (the person, 2026-12-29): closed with no reason; pmm's test-era assumptions still matter for fleet.
 
 ### 2026-12-24
