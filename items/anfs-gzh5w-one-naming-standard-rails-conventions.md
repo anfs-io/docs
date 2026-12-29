@@ -1,0 +1,411 @@
+---
+type: item
+id: anfs-gzh5w
+title: "One naming standard, Rails conventions, for front matter and dsm's index: mapping, migration, order"
+kind: plan
+state: draft
+unit: dsm
+needs: person
+alias: [acorn]
+created: 2026-12-29
+generated: {by: claude, at: "2026-12-29T10:04:37+08:00"}
+---
+
+# One naming standard, Rails conventions, for front matter and dsm's index: mapping, migration, order
+
+The person's decision (2026-12-29): one naming standard, Rails conventions, for both a document
+store's front matter (Quire's format: FORMAT.md, kernel `packages/dsm/FORMAT.md`) and the metadata
+dsm derives into its index (`~/.cache/anfs/tools/dsm/<store id>.sqlite3`). Front matter is what a
+person writes, the truth (Quire's); metadata is derived from the files and git, dsm's, in SQLite
+only, never written to a file. The rules: snake_case; a record's key is `id`; a reference
+`<singular>_id`, a list of them `<singular>_ids`; datetimes `_at`, dates `_on`; booleans without
+`is_`; tables plural; join tables named for both sides. The first new table under the rule is elk's
+(anfs-m8uj0) Q16 c, `record_changes`. The change goes to main; the stores of anfs, rws and cnfs are
+migrated after it; the quire-orm spike (sdk branch `quire-orm`, `spikes/quire-orm/`, its sandbox)
+must not diverge.
+
+Read against kernel main 520008cf, sdk main e35bfb4 and quire-orm 83f91ae, the document store at
+00c77f2, the live index (schema 17). Plan only: no code, no store data changed. The decisions it
+leaves open are Q1-Q15 at the end.
+
+## Spec
+
+1. **The mapping** below is the one table of old and new names. It becomes the standard (part 4)
+   and the migration's map, the only place an old name lives once FORMAT 3 lands.
+2. **`dsm migrate --to 3`** rewrites a store's front matter (records, documents, attachments,
+   `.qa.yml`, notices) by the map in one commit, and sets `format: "3"` in `.anfs/store.yml`. It
+   is idempotent: a second run finds nothing and says so. `-n` lists every change, and bodies stay
+   byte for byte.
+3. **The readers** read only the new names. A store below format 3 is refused, an error naming
+   `dsm migrate --to 3`, as `[lint: migrate]` refuses an unmigrated store today: never a silent
+   wrong read, never a reader of both names (nothing is in production: no shims).
+4. **The index** moves to schema 18 with the new tables and columns. A schema change rebuilds it
+   (`_idx_state`, index.sh:203), so no index data migrates.
+5. When it is done, every front-matter key and index column follows the standard or is a named
+   exception of it. `dsm validate` and `wim validate` pass on the three migrated stores, and the
+   spike's schema, attributes and sandbox carry the same names.
+
+## 1. The mapping
+
+### Front matter
+
+R renamed (or dropped), K kept. The fields from FORMAT 2.1-2.12, wim's `WM_ITEM_FIELDS` and
+`WM_UNIT_FIELDS` (`wim.sh:31-32`), dsm's `FMT_DOC_FIELDS` (`format/docs.sh:27`) and the qa and
+notice shapes. In use: files with the key in the anfs / rws / cnfs stores (front matter only).
+
+| Record | Now | Proposed | | In use | Note |
+|---|---|---|---|---|---|
+| every | `type` | `type` | K | all | the record's class: STI's meaning exactly (Q8) |
+| every | `generated: {by, at}` | `generated_by`, `generated_at` | R | 863 / 23 / 124 | flattened (Q6); OKF's map becomes a mapping in FORMAT 6 |
+| every | `verified: [{by, at}]` | `verified_by`, `verified_at` | R | 0 / 0 / 0 | the latest review; earlier ones are `record_changes` (Q6) |
+| every | `tags` | `tags` | K | 197 / 11 / 27 | a list of names, not references |
+| every | `status` | `status` | K | 47 / 3 / 21 | OKF's settledness |
+| unit | `id` | `id` | K | | |
+| unit | `title` | `title` | K | | |
+| unit | `objective` | `objective` | K | | |
+| unit | `state` | `state` | K | | Rails' enum name |
+| unit | `milestones` | (dropped) | R | 0 / 0 / 0 | epics replace them (crag); `milestone_ids` if kept (Q9) |
+| unit | `v1_status` | (dropped) | R | 41 units | format 1's, "kept for one release" (Q9) |
+| unit | `refs` | `refs` | K | | entries as items' |
+| item | `id` | `id` | K | | |
+| item | `title` | `title` | K | | |
+| item | `kind` | `kind` | K | | |
+| item | `state` | `state` | K | | |
+| item | `unit` | `unit_id` | R | 975 / 22 / 153 | |
+| item | `after` | `after_ids` | R | 189 / 5 / 14 | not `after_item_ids` (Q3); entries `<store id>:<id>` unchanged |
+| item | `needs: person` | `needs: person` | K | 113 / 2 / 17 | an enum, not a boolean (Q4) |
+| item | `created` (date) | `created_on` | R | 1032 / 20 / 167 | a date; the exact time is metadata (Q2) |
+| item | `closed` (date) | `closed_on` | R | 330 / 2 / 63 | the same (Q2) |
+| item | `repos` | `repos` | K | 23 / 0 / 34 | repo names, not store records' ids (Q8) |
+| item | `report` | (dropped, into `aliases`) | R | 22 / 0 / 0 | already read as an alias (FORMAT 2.5) (Q9) |
+| item | `issue` | `issue` | K | 0 / 0 / 0 | an outside reference, `<owner>/<repo>#<n>` (Q8) |
+| item | `alias` | `aliases` | R | 732 / 20 / 111 | a list is plural; `alias` is a Ruby keyword (Q5) |
+| item | `objective` | `objective` | K | 84 / 6 / 21 | |
+| item | `priority` | `priority` | K | 9 / 0 / 6 | |
+| item | `assignee` | `assignee` | K | 0 / 0 / 0 | an actor, never a record (Q8) |
+| item | `v1_status` | (dropped) | R | 71 items | (Q9) |
+| item | `refs` | `refs` | K | 25 / 0 / 0 | a composite reference keeps its name (Q7) |
+| item (seaside) | `epic` (spike only) | `epic_id` | R | spike | comes with crag; named now so the spike agrees |
+| refs entry | `{store, id}` | `{store_id, record_id}` | R | 25 / 0 / 0 | the string forms stay (Q7) |
+| document | `title` | `title` | K | | |
+| document | `description` | `description` | K | 82 / 0 / 2 | |
+| document | `date` | `created_on` | R | 181 / 3 / 16 | one name for every dated type (Q2) |
+| document | `status` | `status` | K | | by type |
+| document | `unit` | `unit_id` | R | (with items') | |
+| document | `items` | `item_ids` | R | 7 / 0 / 0 | |
+| document | `decisions` | `decision_ids` | R | 0 / 0 / 0 | paths and unit anchors as ids (Q10) |
+| document | `supersedes` | `superseded_ids` | R | 0 / 0 / 0 | (Q10) |
+| document | `superseded_by` | (dropped) | R | 0 / 0 / 0 | derived: metadata, never written (Q9) |
+| document | `decision-makers` | `decision_makers` | R | 2 / 3 / 5 | snake_case |
+| document | `x-<name>` | `x_<name>` | R | 0 / 0 / 0 | OKF's prefix a mapping (Q10) |
+| report, release, context | their tools' keys | (their tools') | K | | the shared keys above apply; theirs are Q14's |
+| attachment | `type`, `description`, `created_on`, `generated_*` | as documents' | | | `dsm doc create --attach` writes them |
+| qa file | `type: qa` | `type: qa` | K | 12 / 0 / 1 | |
+| qa file | `item` | `record_id` | R | | an item's or a notice's: polymorphic |
+| qa file | `rounds` | `rounds` | K | | |
+| qa round | `round` | `round` | K | | its place, from 1 |
+| qa round | `asked_by: {harness, session}` | `asked_by`, `session_id` | R | | flattened (Q6) |
+| qa round | `asked_at` | `asked_at` | K | | |
+| question | `id` (`Q1`) | `id` | K | | unique in its file |
+| question | `prompt` | `prompt` | K | | |
+| question | `type` | `kind` | R | | not STI (Q8) |
+| question | `options` | `options` | K | | |
+| question | `state` | `state` | K | | |
+| question | `value` | `value` | K | | |
+| question | `note` | `note` | K | | |
+| question | `answered_by` | `answered_by` | K | | an actor: `<verb>_by` |
+| question | `answered_at` | `answered_at` | K | | |
+| notice response | `space` | `space_id` | R | 0 notices anywhere | |
+| notice response | `role` | `role` | K | | |
+| notice | `type`, `id`, `title`, `summary` | the same | K | 0 | |
+| notice | `poster` | `poster_id` | R | 0 | a space's id |
+| notice | `posted_at` | `posted_at` | K | 0 | |
+| notice | `posted_by` | `posted_by` | K | 0 | an actor |
+| notice | `state` | `state` | K | 0 | |
+| notice | `document: {store, id}` | `document: {store_id, record_id}` | K | 0 | entries as refs' (Q7) |
+| notice | `audience` | `audience` | K | 0 | `all` or spaces |
+| notice | `raci: {responsible, ...}` | `responsible_ids`, `accountable_ids`, `consulted_ids`, `informed_ids` | R | 0 | flattened (Q6) |
+| notice | `comment_by` (date) | `comments_due_on` | R | 0 | `_by` is an actor's suffix |
+| notice | `supersedes` | `superseded_id` | R | 0 | |
+| notice | `expires` (date) | `expires_on` | R | 0 | |
+| notice | `final_at` | `final_at` | K | 0 | |
+| notice | `withdrawn: {at, by, space, reason}` | `withdrawn_at`, `withdrawn_by`, `withdrawn_space_id`, `withdrawn_reason` | R | 0 | flattened (Q6) |
+
+Counted: 77 rows, 32 renamed or dropped, 45 kept. Out of the standard's reach, unchanged:
+`.anfs/store.yml`'s keys (`format`, `prefix`, `planned`, `priorities`, `docs`, `glossary`: settings,
+already snake_case), space.yml's `dsm:` block, the glossaries' `- Avoid:` lines (body labels), and
+the values (`<store id>:<id>`, `human:<id>`, `Q<n>`).
+
+### The index (schema 17 to 18)
+
+Every table and column of `IDX_SCHEMA_SQL` (index/index.sh:128-175).
+
+| Table now, then | Kept | Renamed (old to new) | Note |
+|---|---|---|---|
+| `meta`, then `internal_metadata` | `key`, `value` | | Rails' own name for it, without `ar_`. Its keys: `schema` to `schema_version`, `src_head` to `source_head`, `src_dirty` to `source_dirty`, `gen` to `generation`; `built`, `indexed_at` and `build_at` (epoch) are one instant, so one `built_at`; the rest kept (`top`, `repos_key`, `repo_paths`, `repo_list`, `scopes`, `event_cursor`, `prefixes`, `map`, `types`, `build_ms`, `build_kind`) |
+| `docs` | `path`, `type`, `title`, `description`, `body` | `n` to `id`; `item` to `record_id` (what it is attached to, an item or a unit); `blob` to `blob_sha`; `"commit"` to `commit_sha`; `fm_unit` to `unit_id`; `fm_items` to `item_ids` | a document's identity is its path (FORMAT 2.9) |
+| `attachments` | `path`, `part`, `type` | `item` to `record_id`; `blob` to `blob_sha`; `"commit"` to `commit_sha` | |
+| `questions` | `path`, `round`, `prompt`, `options`, `state`, `value`, `note`, `asked_by`, `asked_at`, `answered_by`, `answered_at` | `n` to `id`; `k` to `position`; `item` to `record_id`; `qid` to `label` (`Q1`); `type` to `kind`; `session` to `session_id`; `blob` to `blob_sha`; `"commit"` to `commit_sha` | (Q11) |
+| `notices` | `path`, `id`, `title`, `summary`, `state`, `posted_at` | `n` to the rowid; `poster` to `poster_id`; `supersedes` to `superseded_id`; `expires` to `expires_on`; `doc` to `data`; `blob` to `blob_sha`; `"commit"` to `commit_sha` | |
+| `notice_qa`, then `notice_responses` | `path` | `id` to `notice_id`; `doc` to `data`; `blob` to `blob_sha`; `"commit"` to `commit_sha` | |
+| `repos` | `path` | `ord` to `position`; `label` to `name`; `common` to `common_dir`; `counts` to `counted`; `def` to `default_branch`; `def_sha` to `default_branch_sha`; `refs` to `git_refs` | keyed by its path (Q11) |
+| `commits` | `sha`, `merged`, `author`, `subject` | `n` to `id`; `repo` to `repo_path`; `short` to `short_sha`; `pos` to `position`; `time` to `committed_at` | its value stays epoch seconds: a name, not a type change |
+| `commit_items` | `kind` | `repo` to `repo_path`; `sha` to `commit_sha`; `k` to `position`; `ref` to `record_id` (an item's id, or a catalog row's slug) | a join of commits and records, named for both |
+| `commit_trailers` | `key`, `value`, `final` | `repo` to `repo_path`; `sha` to `commit_sha`; `k` to `position` | |
+| `branches` | `name`, `sha` | `repo` to `repo_path`; `ord` to `position` | |
+| `branch_ids`, then `branch_records` | | `repo` to `repo_path`; `name` to `branch_name`; `k` to `position`; `id` to `record_id` | a join, named for both sides |
+| `events` | `id`, `time`, `type`, `subject`, `source`, `actor`, `spacepath`, `severity`, `data` | | CloudEvents' names, an outside standard's (an extension name has no `_`) (Q8) |
+| `links` | `path`, `line`, `via` | `store` to `store_id`; `target` to `target_id` | |
+| `ref_bad`, then `bad_refs` | `path`, `line`, `text` | | plural noun |
+| `records` | `path`, `type`, `id`, `title`, `word`, `markers`, `body` | `n` to the rowid; `aliases_json` to `aliases` (the text form goes unless a reader needs it); `fields` to `front_matter`; `tasks_done` to `done_tasks_count`; `tasks_total` to `tasks_count`; `ids` to `names` (the FTS column of id and aliases); `blob` to `blob_sha`; `"commit"` to `commit_sha` | `id` is the record's own id, as in its file (Q11) |
+| `record_links` | `path`, `field` | `k` to `position`; `target` to `target_id` | |
+| `records_fts`, `docs_fts`, `questions_fts`, `notices_fts`, `commits_fts` | their names, the columns of their tables | follow their tables' renames | |
+| (new) `record_changes` | | `id`, `record_id`, `commit_id`, `field`, `old_value`, `new_value`, `changed_at` | elk's Q16 c, built by elk's step 3 on these names; `commit_id` is `commits.id` (Q12) |
+
+The indexes become Rails' `index_<table>_on_<columns>` (`records_id` becomes `index_records_on_id_and_path`).
+
+Counted: 17 tables (and 5 FTS) plus `record_changes`; 4 tables renamed, 13 kept. 129 columns:
+67 renamed, 62 kept; 7 new.
+
+### The commands' names, which follow (Q13)
+
+`--json`'s `fields` carry the new keys by construction. The derived keys follow the same rule:
+`blocked_by` becomes `blocked_by_ids`, elk's `ready_next` `ready_next_ids`, `unblocks` (a count)
+`unblocks_count`, and `alias` (the word) `word`, with `aliases` as is. rsm's `aka` becomes
+`aliases`. `wim set` and `dsm update` keys, and `--where` and `--keys`, take the fields' names
+(`wim set <id> unit_id=dsm`). The flags and the ui's query words stay words (`--unit`, `--needs`,
+`?unit=`).
+
+## 2. The inventory
+
+What reads or writes the names. The method: lines naming a renamed field as a key (`unit:`), an
+access (`.unit`, `.fields.unit`, `I_UNIT`, `:unit`), or a quoted key; and, for the index,
+dsm's column and table names. `rg -L` from the space's root, 2026-12-29. The figures are upper
+bounds: the paging cursor `after:` in the sdk and the ui (about 370 lines), `"commit"` and `date:`
+of other things, and core's events (`spacepath`, kept) are in them.
+
+| Place | Files | Field lines | Index lines |
+|---|---|---|---|
+| dsm lib and bin (`format/*.sh`, `index/*.sh`, `bin/dsm`) | 12 | 163 | 109 |
+| dsm tests (and `synth.bash`, the bench's fixture generator) | 9 | 27 | 18 |
+| dsm ui plugin (views, fixtures) | 23 | 1079 | 6 |
+| dsm FORMAT.md | 1 | 66 | 0 |
+| dsm README, package.yml | 2 | 3 | 1 |
+| wim lib and bin | 6 | 107 | 5 |
+| wim tests | 9 | 39 | 3 |
+| wim ui plugin | 27 | 233 | 36 |
+| wim README, package.yml (`fields: [state, needs, alias, closed]`, `alias:`, `links: [after]`) | 2 | 9 | 0 |
+| rsm (`aka`, its items' lists) | 6 | 17 | 1 |
+| cxm | 2 | 9 | 0 |
+| vrm | 2 | 3 | 0 |
+| agm (its ui plugin, hooks) | 18 | 47 | 10 |
+| core (lib, bin, tests; most are events' `spacepath`, kept) | 77 | 87 | 65 |
+| anfsd, wsm, pcm, pmm, hrm, fleet, tsm | 27 | 60 | 4 |
+| core ui (`containers/ui`, its vendored sdk aside) | 74 | 697 | 95 |
+| core ui's vendored sdk (regenerated, never edited) | 57 | 660 | 87 |
+| kernel docs | 3 | 8 | 0 |
+| kernel skills, psm installs them (wim, dsm, orient, ...) | 2 | 2 | 0 |
+| extensions skills | 3 | 3 | 0 |
+| extensions packages | 50 | 76 | 5 |
+| the space's `.claude/skills` (security-audit aside, its own words) | 33 | 147 | 27 |
+| sdk `schema/anfs.openrpc.json` (exported) | 1 | 351 | 131 |
+| sdk ruby (`generated/`, its tests) | 20 | 611 | 82 |
+| sdk model | 16 | 40 | 21 |
+| sdk ui-kit | 42 | 61 | 5 |
+| the quire-orm spike (`git grep` on its branch: schema, `front_matter.rb`, `index.rb`, tests) | 11 | 48 | 4 |
+| the docs store's notes, guides, standards, GLOSSARY.md | 19 | 62 | 2 |
+| hearth's plan (anfs-vpwr0: the 23 field names of `WM_ITEM_FIELDS`, its item.schema.yml) | 1 | 5 | 0 |
+| seaside (anfs-2ie2u: Q4's names) | 1 | 22 | 0 |
+| elk and dill-1's plan (anfs-m8uj0, its research) | 2 | 11 | 0 |
+| cnfs `testbed/anfs-console` (a Rails app on anfs's commands: read only) | 27 | 65 | 1 |
+| cnfs `partitia/anfs` (notes: read only) | 7 | 8 | 0 |
+| rws (no tool of its reads a store; its infra's matches are other words) | 0 | 0 | 0 |
+| **Total** | **588** | **4788** | **718** |
+
+The data the migration rewrites (front matter only): the anfs store, 1222 of 1359 `.md` files
+(with `v1_status` in 112), and 12 `.qa.yml`; rws, 23 of 30; cnfs, 192 of 275, and 1 `.qa.yml`;
+notices, none anywhere. The spike's sandbox copies: anfs-docs 1208 and rws-docs 17 (clones at
+a19a935). The bench makes its stores from `dsm/tests/synth.bash`, so the fixtures change with it.
+Item bodies are not rewritten: a done item's prose is history, and an open plan that names a field
+is brought up to date by its own agent when it is built (hearth, elk, seaside, pasture).
+
+## 3. The order
+
+In one line: the standard and FORMAT 3 decided here, then one kernel merge (migration, readers,
+index 18, ui plugins), the anfs store migrated straight after it, then the sdk regenerated and
+vendored, then rws's and cnfs's stores by their coordinators, then the spike. All of it before
+hearth, whose schema starts on the new names.
+
+0. **The decisions** (this item's Q1-Q15). The standard (part 4) written from the mapping, in the docs
+   store. Undo: a revert of its commit.
+1. **Merge A, kernel**, a job of its own (`agm job path <job> kernel`), live at once on merge
+   (the tools are links):
+   - FORMAT.md 3: 2.1-2.12's tables on the new names, a 3 entry in 11, and 6's OKF and beads rows
+     mapped (OKF's `generated: {by, at}` and `x-`).
+   - dsm: `format/migrate.sh` gains `--to 3`, the map as one table in that file. It rewrites the
+     front matter of every record, document, attachment, `.qa.yml` and notice, sets `format: "3"`,
+     and makes one commit with `--commit --item <id>`. `-n` lists each file's renames. A second
+     run reports "already 3" and exits 0. A key the map does not name is left alone (`[lint:
+     field]` reports it).
+   - The readers: the rest of dsm (`format/*.sh`, `refs.sh`, `qa.sh`, `notice.sh`, `docs.sh`,
+     `records.sh`, `index/*.sh` at schema 18), wim (`WM_ITEM_FIELDS`, `WM_UNIT_FIELDS`,
+     `WM_KEY_ORDER`, items.sh's jq, write.sh, lint.sh, graph.sh, `package.yml`'s
+     `fields`/`alias`/`links`), rsm, cxm, vrm, agm, the dsm, wim and agm ui plugins and core ui
+     (on the RPC's JSON, before the sdk), the kernel skills and docs, and every test and fixture.
+   - A store below 3 is refused by dsm's store resolution, one error naming `dsm migrate --to 3`.
+   - Checks: the named bats files, `bats packages/dsm/tests`, `bats packages/wim/tests` and `bats
+     packages/rsm/tests` (small), `tests/calls.sh`, `tests/layering.sh`, `tests/ownership.sh`,
+     `anfs tool validate`, the plugins' `bin/plugin-test` and the ui's suite in its dev image
+     (brief rules). New: `packages/dsm/tests/migrate3.bats`, covering every row of the map, a
+     second run's no-op, bodies byte for byte, `-n` writing nothing, and a 2.6 store refused by
+     `wim list` and `dsm show` with the command named.
+2. **The anfs store, straight after Merge A**: `dsm migrate --to 3 --commit --item <id>` in the
+   docs store (one commit, `Dsm-Item:`), then `dsm index` (schema 18 rebuilds), `dsm validate`,
+   `wim validate`. Until it runs, every wim and dsm call there is refused, the coordinator's hooks
+   included: minutes, and said in the brief. Undo: `git revert` the migration commit, then Merge
+   A's revert on kernel main (`git revert --no-edit <before>..<after>`), back to back; the index
+   rebuilds at schema 17 by itself.
+3. **Merge B, sdk** (after A, whose RPC `bin/export-schema` reads): `bin/export-schema &&
+   bin/generate`, the ui-kit's readers, then `cd ruby && bundle exec rake`, `cd model && bundle
+   exec rake`. Undo: a revert on sdk main.
+4. **Merge C, kernel**: `containers/ui/bin/vendor-sdk <sdk> main`, the ui's suite, the plugins'
+   tests. The live ui is restarted only after C (the person's or the coordinator's, never the
+   job's). Undo: a revert of C, then the ui restarted.
+5. **rws's store, then cnfs's**, each its own tier-3 go (a write in rws-io's or cnfs's repo beyond
+   `.anfs`). Each space's coordinator runs `dsm migrate --to 3 --commit` on its own store; a
+   register notice names rws/technical and cnfs/technical Responsible (Q15). cnfs's
+   `testbed/anfs-console` (27 files) is cnfs's own item. Their tools refuse their stores between
+   Merge A and their migration, so A's merge waits until both coordinators have the command. The
+   second Mac's stores are the person's (another host). Undo: a revert of the migration commit,
+   in their store, by them.
+6. **The spike** (sdk branch `quire-orm`, never merged): `schema/items.schema.json` on the new
+   names (`unit_id`, `after_ids`, `epic_id`, `created_on`, `aliases`, `generated_by`/`_at`, refs'
+   `{store_id, record_id}`). The attributes keep the keys' names, which are now Rails' (seaside
+   Q4); the associations keep theirs (`item.unit`, `after_items`). Then `index.rb` on the index's
+   18 names, `test/*.rb`, and the sandbox rebuilt: its anfs-docs and rws-docs copies re-cloned
+   from the migrated stores, `bin/seed`, `bin/sandbox` (`agm job path quire-orm scratch -p`).
+   Undo: the branch's commit reverted, the old clones re-cloned at a19a935.
+7. **Then hearth** (anfs-vpwr0): its `item.schema.yml` written on the new names from its first
+   version; its Plan's "23 names of `WM_ITEM_FIELDS`" read from FORMAT 3. elk's step 3 (`wim stats
+   show`, `record_changes`) is built on the new names; dill-1's steps 1-2 may land before or after
+   this, and their new keys (`ready_next`, `in_scope`, `recommended`, `reason`) are named by the
+   standard either way.
+
+**The smoke** (padlock, anfs-60e8g, Q16), after A and before 2, on a scratch clone of the store at
+the commit then current, in hearth's `pinned.sh` isolation (a temp HOME, the stubs, events off):
+the front matter of twenty items saved; `dsm migrate --to 3 -n`, then the migration, then again
+(nothing); every file's body hashed before and after (equal); the twenty diffed against the map
+(only its renames); `wim create`, `wim update state=ready`, `wim log create` (new keys only),
+`wim validate` and `dsm validate` (no fail, main's warns); `wim show`, `wim list --json` and `dsm
+show --json` of three items against main's on the unmigrated clone, the names mapped (equal). The
+same on rws's and cnfs's clones before their go.
+
+**The timings** (padlock Q17), best of 3, the raw rows in the job's scratch `timings/`:
+(a) `packages/wim/bench/run -r 3` at 1k and 5k, and dsm's `bench/scale` (its `run` fails on main:
+anfs-f6vqn); (b) the pinned set (hearth's, on a pinned clone): main's checkout on the 2.6 clone
+against the branch's on the same clone migrated, the reads, the three writes and `wim item
+validate --staged`; (c) the live set under `ANFS_JOB` after A, reads only, and the ui's pages warm
+after C. New: the migration's own time on the pinned clone (1222 files: a budget of 60 s) and the
+index's full rebuild at schema 18 against 17's (within 25%). A read over 25% slower stops that
+merge for the person.
+
+## 4. The developer page, and the standard's place
+
+The standard: `standards/naming.md`, type `standard`, unit dsm (`dsm doc create --type
+standard --unit dsm "Naming: front matter and metadata, Rails conventions"`; the store keeps two
+standards there today). It opens "For developers of anfs's document stores, their tools and every
+reader of them." It holds the rules, the exceptions this item settles (CloudEvents' names, actors'
+`_by`, composite references, `type`), and the mapping as its reference table. `decisions:` names
+this item's log. Written once Q1-Q15 are answered, before Merge A.
+
+The page: a sibling of `notes/job-sandbox-for-developers.md`, at
+`notes/document-store-internals-for-developers.md`, type `guide` (FORMAT 2.9.1: "how something
+works inside"), unit dsm. Its outline:
+
+1. In one line: a store is files in git, and dsm's index is a cache of what they and git say.
+2. Front matter and metadata: what a person writes (the truth, Quire's types; wim's and dsm's
+   fields) against what is derived (progress, blocked, depth, backlinks, the successor, a field's
+   history), which tool owns each, and why derived data never goes in a file. Examples:
+   `state`/progress, `created_on`/`record_changes.changed_at`, `superseded_ids`/the successor.
+3. The files: a store's layout, a record's file and its sidecars, what is generated and committed
+   (a unit's list), the trailer.
+4. The index: where it is (`~/.cache/anfs/tools/dsm/<store id>.sqlite3`); its tables in groups
+   (records and documents; git's repos, commits, trailers and branches; references; questions and
+   notices; events; full text; history); how it is built (a full build against an update from what
+   changed, `internal_metadata`'s keys) and rebuilt (a schema version, `dsm index --rebuild`); read
+   across stores (ATTACH); read by dsm only, every other tool through its commands (anfs-860hm
+   Q5).
+5. The naming standard, a summary linking `standards/naming.md`.
+6. Changing a field: Quire's schema, FORMAT, the migration's map, the readers, the index's schema
+   version, what lint checks.
+7. Its limits today, and the code to read first (`format/*.sh`, `index/index.sh`, wim's
+   `wim.sh`).
+
+Written by Merge A's job once A lands, in the docs store, with this item's trailer.
+
+## 5. Questions
+
+**Needs the person:** Q1-Q15 below, before any code (a batch; `y all` takes every Rec).
+
+1. **The version.** Renaming fields breaks every reader of 2.x, so FORMAT 3, not 2.7. Quire 1
+   (hearth) encodes 3. Rec: yes.
+2. **Dates or times.** `created`, `closed` and documents' `date` are whole days today. a) They
+   become dates, `created_on` and `closed_on` (one name for every dated document), and the exact
+   instant is metadata (`record_changes.changed_at`; the index may derive `created_at` and
+   `closed_at` from git). b) They become datetimes, `created_at`, with times the migration would
+   have to invent for 1,400 files. Rec: a.
+3. **`after` becomes `after_ids`.** Rails would derive `after_item_ids` from `has_many
+   :after_items`; `after_ids` keeps the format's word (FORMAT 7.1) and is the brief's own example.
+   seaside's association stays `after_items` (the paging cursor is `after`). Rec: `after_ids`.
+4. **`needs: person` is kept**, an enum (Rails' `enum` attribute takes a plain noun), its list form
+   still open to a second need. The alternative is `needs_person: true`, a boolean that touches the
+   flag, the marker's lint and the ui. Rec: keep.
+5. **`alias` becomes `aliases`.** It is a list, and `alias` is a Ruby keyword, so no model can have
+   an `alias` attribute. The derived word is `word` (the index has it already), and `--json`'s
+   `alias` becomes `word`. Rec: yes.
+6. **No nested maps for pairs.** `generated: {by, at}` becomes `generated_by` and `generated_at`;
+   `verified` becomes `verified_by` and `verified_at`, the latest review, with earlier ones in
+   `record_changes`; qa's `asked_by: {harness, session}` becomes `asked_by` and `session_id`;
+   notices' `raci` and `withdrawn` flatten too. OKF's `generated` map becomes a mapping (FORMAT 6),
+   and no adapter is built. Rec: yes.
+7. **Composite references across stores.** Rails has no rule for a reference that is a pair. `refs`
+   and a notice's `document` keep their names; their entries' `{store, id}` become `{store_id,
+   record_id}`; the one-string forms (`<store id>:<id>`) stay. Rec: yes.
+8. **Kept on purpose, as the standard's exceptions.** `type` (a record's or a document's class,
+   STI's own meaning; a question's `type` is not one, so it becomes `kind`); the events table's
+   CloudEvents names (`type`, `time`, `spacepath`: an outside standard's); `_by` for an actor
+   (`posted_by`, `answered_by`), never `_id`, since an actor is no record; and `repos`, `tags`,
+   `issue`, `assignee`, `audience`, which hold names, actors or outside references, not store
+   records' ids. Rec: yes.
+9. **Dropped by the migration.** `report` (its value moves into `aliases`, where it is read
+   already), `v1_status` (112 anfs files; the values stay in git), `milestones` (no store uses it;
+   epics replace it) and `superseded_by` (derived, so metadata; no store writes it). Rec: yes.
+10. **Documents' references.** `decisions` becomes `decision_ids` and `supersedes` `superseded_ids`
+    (a document's id is its path; a unit decision's its anchor), a notice's `supersedes`
+    `superseded_id`, `decision-makers` `decision_makers`, and OKF's `x-<name>` becomes `x_<name>`
+    (no store uses one). Rec: yes.
+11. **The index's keys.** A table's `id` is a record's own id where it has one (`records`,
+    `notices`: text, as in its file, so `unit_id` in a file and in the index hold the same value);
+    the integer `n` there becomes SQLite's rowid (the FTS tables' `content_rowid`). A table with
+    no id of its own gets `id INTEGER PRIMARY KEY` in place of `n` (`docs`, `questions`,
+    `commits`). A column naming a table keyed otherwise is `<singular>_<key>` (`repo_path`,
+    `commit_sha`, as Rails' `foreign_key:`/`primary_key:` allow). `k`, `ord` and `pos` become
+    `position`, counts take `_count`, `meta` becomes `internal_metadata`, and a question's `Q1` is
+    `label`. Rec: yes.
+12. **A field's history across the rename.** The migration commit changes every key, so
+    `record_changes` would record 1,222 false changes. The indexer reads the commits before a
+    store's FORMAT 3 commit through the migration's map: one map in one file, read by `migrate`
+    and by the history indexer only. The migration commit records no change. Rec: yes.
+13. **The commands' names follow** (1, "The commands' names"): `--json`'s derived keys
+    (`blocked_by_ids`, `ready_next_ids`, `unblocks_count`, `word`), rsm's `aka`, and `wim set`'s,
+    `dsm update`'s, `--where`'s and `--keys`' field names, in the same merge, so the sdk's
+    attributes have one name each. The flags and the ui's query words stay. Rec: yes.
+14. **Reports', releases' and contexts' own keys.** Their shared keys (`created_on`,
+    `generated_*`, `item_ids`) follow in FORMAT 3. Their tools' own keys (rsm's `window: {from,
+    to}`, `counts`, `scores`; vrm's `steps`, `parts`; cxm's) are a follow-up item for each tool, as
+    Quire takes their families (hearth Q2). Rec: yes.
+15. **The order and who migrates.** This lands before hearth (hearth's `after:` gains this item)
+    and before elk's step 3. It goes as one kernel merge, with the anfs store migrated straight
+    after it. rws's and cnfs's coordinators each run the migration on their own store, each under
+    its own tier-3 go, told by a register notice that names both Responsible. The merge waits until
+    both have the command. Rec: yes.

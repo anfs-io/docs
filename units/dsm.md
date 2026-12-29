@@ -50,6 +50,7 @@ Its open items came here from the units they were filed under before dsm had its
 - [anfs-d9ylx](../items/anfs-d9ylx-document-families-which-earn-a-tool-of.md) plan, draft: Document families: which earn a tool of their own, as items have wim; the rest stay types under dsm
 - [anfs-fpf99](../items/anfs-fpf99-dsm-s-blocked-lint-reads-words-in-a.md) bug, draft: dsm's blocked lint reads words in a linked item's slug as ids
 - [anfs-g4rko](../items/anfs-g4rko-opaque-ids-and-a-central-registry-id-to.md) idea, draft: Opaque ids and a central registry: id to store to path, kept in memory by dsmd
+- [anfs-gzh5w](../items/anfs-gzh5w-one-naming-standard-rails-conventions.md) plan, draft: One naming standard, Rails conventions, for front matter and dsm's index: mapping, migration, order
 - [anfs-939eo](../items/anfs-939eo-chorus-index-awk-over-every-path-hits.md) bug, done: dsm index: awk over every path hits ARG_MAX past ~8k files (links, tasks, needs lost)
 - [anfs-yka2u](../items/anfs-yka2u-cnfs-run-wsm-migrate-and-dsm-migrate-on.md) task, done: cnfs: run wsm migrate and dsm migrate on its spaces and docs stores (dsm 0.1.0)
 - [anfs-2nyqr](../items/anfs-2nyqr-dsm-show-3-4-s-notice-list-1-9-s.md) plan, done: dsm show (3.4 s), notice list (1.9 s), questions (0.6 s): read from the index and the store cache
