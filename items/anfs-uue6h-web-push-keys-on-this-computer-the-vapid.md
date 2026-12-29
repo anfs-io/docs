@@ -7,7 +7,7 @@ state: draft
 unit_id: ui
 blocked_by_ids: [anfs-mhofg]
 needs: person
-tags: [fleet]
+tags: [fleet, security]
 name: orbit
 created_at: "2026-12-27T11:45:35+08:00"
 generated: {by: claude-code, at: "2026-12-27T11:45:27+08:00"}
