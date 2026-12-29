@@ -7,6 +7,7 @@ state: ready
 unit: dsm
 after: [anfs-0zvi6, anfs-3bcqh, anfs-5q0ek]
 needs: person
+tags: [kiv]
 alias: [hearth]
 created: 2026-12-28
 generated: {by: claude-code, at: "2026-12-28T18:19:27+08:00"}
