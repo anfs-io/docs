@@ -52,6 +52,29 @@ pre-commit `wim item validate --staged`), on main first and then the branch's un
 and the ui's item pages cold and warm; the before and after in its log and its merge. A regression
 over 25% on a live read stops that merge for the person.
 
+## Plan
+
+Built in dill's phase 1 (job dill-1), step 5 of its Plan (anfs-l3ntf, "Phase 1: the build",
+written and logged 2026-12-30 before any code): Merge C, kernel's wim ui plugin.
+
+- `lib/workflow.rb`, `WimUi::Workflow`: a store's states, its closed ones (a state whose category
+  is done or dropped: egret's rule, a category never a name) and its priorities (the priority
+  field's enum, else its range) read from its item type's schema (`wim.item_type.show`, which the
+  models read once per store: `WimUi::Models.build` learns it, `Workflow.read!` reads the page's
+  stores first), kept by repo; the pages ask across the stores read.
+- `wim_ui.rb`'s STATES, PRIORITIES, CLOSED and ITEM_FILE go; `filters.rb` (the state and
+  priority facets' choices, the closed items hidden), `views/items.rb` (the state and priority
+  menus), `views/items_list.rb`, `plugin.rb`'s two writes (a state or a priority of the store's
+  only), `graph.rb`, `space.rb` and `waiting` take the store's.
+- Not here: the board's columns and the list's groups (`COLUMNS`, `GROUP_ORDER`, the state icons)
+  still name states, as the views lay them out (phase 2's board); the id pattern (sagebrush's
+  third, anfs-89xei).
+- Tests: `packages/wim/ui/test/items_test.rb`'s `WimWorkflowTest` (a fixture item type with a
+  state of its own, `shipped` its done, `done` open, priorities 1 to 3: the menus offer its
+  states and priorities, its closed one hidden and `done` listed; a write of a state or priority
+  the type lacks refused); the plugin's suite (`bin/plugin-test packages/wim/ui`) and RuboCop.
+  Undo: a `git revert` of Merge C on kernel main, `anfs ui restart`.
+
 ## Log
 
 ### 2026-12-28
