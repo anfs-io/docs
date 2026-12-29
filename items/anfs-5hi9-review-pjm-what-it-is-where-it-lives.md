@@ -5,6 +5,7 @@ title: "Review pjm: what it is, where it lives (rjayroach's source), keep, move 
 kind: task
 state: draft
 unit_id: ovm
+tags: [opening-night]
 name: comet
 created_at: "2026-12-16T16:42:24+08:00"
 generated: {by: claude-code, at: "2026-12-16T16:42:15+08:00"}
