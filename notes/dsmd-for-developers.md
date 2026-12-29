@@ -3,7 +3,7 @@ type: note
 title: "dsmd, for developers"
 description: "What dsmd is and is not, where it sits, how a read and a write flow, how its index in memory stays true, anfsd's forward and version cache, the gateway, the budgets and the numbers, and what is left out."
 unit_id: dsm
-item_ids: [anfs-sujq3, anfs-klmu0, anfs-z8pas]
+item_ids: [anfs-sujq3, anfs-klmu0, anfs-z8pas, anfs-550zy]
 ---
 
 # dsmd, for developers
@@ -149,6 +149,7 @@ sequenceDiagram
   W-->>A: the item as saved, its event logged
   A-->>C: the result
   G-->>D: file events, gathered for 100 ms
+  D->>D: the fingerprint differs from the loaded one
   D->>S: dsm index
   D->>D: the index loaded again, the version moves
   Note over A,D: the next read finds a moved version, misses, and reads the new rows
@@ -202,16 +203,23 @@ when no dsmd answers); `dsmd call rpc.discover` lists the methods.
 ## 6. Keeping it true
 
 - **File events** (fsnotify: kqueue on macOS, inotify on Linux) on the store's tree
-  (every directory but `.git` and `node_modules`) and on the git directory of the store and of
-  each counted repo (`HEAD`, `packed-refs`, `refs/heads/`), gathered for 100 ms, then a refresh:
-  `dsm index`, then the index loaded again. Every writer is caught this way: the tools, a hand
-  edit, a pull, a commit in a counted repo, a branch made.
+  (every directory but `.git` and `node_modules`), on the git directory of the store and of
+  each counted repo (`HEAD`, `packed-refs`, `refs/heads/`) and on the kinds register's cache
+  (`$ANFS_STATE_HOME/kinds/declared`: the record types dsm keeps), gathered for 100 ms (a burst
+  at most 1 s), then the reconcile's fingerprint compared with the loaded one: only a difference
+  is a refresh, `dsm index`, then the index loaded again. Every writer is caught this way: the
+  tools, a hand edit, a pull, a commit in a counted repo, a branch made, a package's kinds.
+- **What changes no content reloads nothing.** A Chmod alone is no event: kqueue reports a
+  read's access as one, so `dsm index`'s own reads (`git hash-object` of
+  `.anfs/commits-map.tsv`) were a refresh each, a loop (chive, anfs-550zy). A touch, or the same
+  bytes written again, leaves the fingerprint as it was. A mode change is the reconcile's.
 - **A lost event** (an overflow, a watcher's error) marks the store unknown and rescans it;
   until the rescan is done the store answers 69 and the tool answers for it.
 - **The reconcile**, every 30 s per loaded store, compares a fingerprint with the one the loaded
-  index was built from: the store's HEAD, `git status --porcelain` with every changed file's blob
-  (never its mtime or size: an edit of the same size in the same tick is a change), and each
-  counted repo's HEAD and branches. A difference is a change no event told of, and refreshes.
+  index was built from (taken before its `dsm index`, so a change during it is seen next): the
+  store's HEAD, `git status --porcelain` with every changed file's blob (never its mtime or size:
+  an edit of the same size in the same tick is a change), each counted repo's HEAD and branches,
+  and the kinds register's blob. A difference is a change no event told of, and refreshes.
 - **`fresh: true`** on a read runs the reconcile's check first and refreshes before answering
   when it differs, for a caller that must be sure (a validate, a release gate).
 - **A fault** in one store's load or refresh (a panic, a failed `dsm index`) marks that store
