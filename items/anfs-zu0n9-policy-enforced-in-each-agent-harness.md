@@ -6,6 +6,7 @@ kind: plan
 state: draft
 unit_id: agents
 blocked_by_ids: [anfs-m1y4f]
+tags: [security, opening-night]
 name: terrier
 created_at: "2026-12-22T18:44:54+08:00"
 generated: {by: claude-code, at: "2026-12-22T18:44:45+08:00"}
