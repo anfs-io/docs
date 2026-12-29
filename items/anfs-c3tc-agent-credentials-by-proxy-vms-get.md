@@ -8,7 +8,7 @@ unit_id: secrets
 created_at: "2026-12-16T15:51:57+08:00"
 generated: {by: claude-code, at: "2026-12-16T15:51:56+08:00"}
 blocked_by_ids: [anfs-i7wc]
-tags: [fleet]
+tags: [fleet, security]
 name: crocus
 ---
 
