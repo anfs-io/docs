@@ -162,6 +162,10 @@ Closed done by the coordinator (2026-12-24, triage of the ready items): Decided 
 
 ## Log
 
+### 2026-12-29
+
+- Reopened before 0.52.0 (the person, 2026-12-29): closed with no reason; pmm's test-era assumptions still matter for fleet.
+
 ### 2026-12-24
 
 - state: ready → done (claude-code)
