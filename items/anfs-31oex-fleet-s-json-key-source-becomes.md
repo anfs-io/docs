@@ -6,6 +6,7 @@ kind: task
 state: draft
 unit_id: platform
 blocked_by_ids: [anfs-ts6zw]
+tags: [fleet]
 name: rebel
 created_at: "2026-12-30T05:12:41+08:00"
 generated: {by: claude, at: "2026-12-30T05:12:41+08:00"}
