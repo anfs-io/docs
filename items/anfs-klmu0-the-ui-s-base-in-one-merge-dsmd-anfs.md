@@ -6,7 +6,6 @@ kind: plan
 state: draft
 unit_id: ui
 blocked_by_ids: [anfs-vpwr0]
-needs: person
 name: keel
 created_at: "2026-12-30T01:41:48+08:00"
 generated: {by: claude, at: "2026-12-30T01:41:49+08:00"}
