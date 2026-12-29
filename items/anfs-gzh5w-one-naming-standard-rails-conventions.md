@@ -26,7 +26,7 @@ must not diverge.
 
 Read against kernel main 520008cf, sdk main e35bfb4 and quire-orm 83f91ae, the document store at
 00c77f2, the live index (schema 17). Plan only: no code, no store data changed. The decisions it
-leaves open are Q1-Q15 at the end.
+leaves open are Q1-Q16 at the end.
 
 ## Spec
 
@@ -213,7 +213,7 @@ of other things, and core's events (`spacepath`, kept) are in them.
 | sdk model | 16 | 40 | 21 |
 | sdk ui-kit | 42 | 61 | 5 |
 | the quire-orm spike (`git grep` on its branch: schema, `front_matter.rb`, `index.rb`, tests) | 11 | 48 | 4 |
-| the docs store's notes, guides, standards, GLOSSARY.md | 19 | 62 | 2 |
+| the document store's notes, guides, standards, GLOSSARY.md | 19 | 62 | 2 |
 | hearth's plan (anfs-vpwr0: the 23 field names of `WM_ITEM_FIELDS`, its item.schema.yml) | 1 | 5 | 0 |
 | seaside (anfs-2ie2u: Q4's names) | 1 | 22 | 0 |
 | elk and dill-1's plan (anfs-m8uj0, its research) | 2 | 11 | 0 |
@@ -236,7 +236,7 @@ index 18, ui plugins), the anfs store migrated straight after it, then the sdk r
 vendored, then rws's and cnfs's stores by their coordinators, then the spike. All of it before
 hearth, whose schema starts on the new names.
 
-0. **The decisions** (this item's Q1-Q15). The standard (part 4) written from the mapping, in the docs
+0. **The decisions** (this item's Q1-Q16). The standard (part 4) written from the mapping, in the document
    store. Undo: a revert of its commit.
 1. **Merge A, kernel**, a job of its own (`agm job path <job> kernel`), live at once on merge
    (the tools are links):
@@ -259,8 +259,8 @@ hearth, whose schema starts on the new names.
      (brief rules). New: `packages/dsm/tests/migrate3.bats`, covering every row of the map, a
      second run's no-op, bodies byte for byte, `-n` writing nothing, and a 2.6 store refused by
      `wim list` and `dsm show` with the command named.
-2. **The anfs store, straight after Merge A**: `dsm migrate --to 3 --commit --item <id>` in the
-   docs store (one commit, `Dsm-Item:`), then `dsm index` (schema 18 rebuilds), `dsm validate`,
+2. **The anfs store, straight after Merge A**: `dsm migrate --to 3 --commit --item anfs-gzh5w` in the
+   document store (one commit, `Dsm-Item:`), then `dsm index` (schema 18 rebuilds), `dsm validate`,
    `wim validate`. Until it runs, every wim and dsm call there is refused, the coordinator's hooks
    included: minutes, and said in the brief. Undo: `git revert` the migration commit, then Merge
    A's revert on kernel main (`git revert --no-edit <before>..<after>`), back to back; the index
@@ -316,7 +316,7 @@ standard --unit dsm "Naming: front matter and metadata, Rails conventions"`; the
 standards there today). It opens "For developers of anfs's document stores, their tools and every
 reader of them." It holds the rules, the exceptions this item settles (CloudEvents' names, actors'
 `_by`, composite references, `type`), and the mapping as its reference table. `decisions:` names
-this item's log. Written once Q1-Q15 are answered, before Merge A.
+this item's log. Written once Q1-Q16 are answered, before Merge A.
 
 The page: a sibling of `notes/job-sandbox-for-developers.md`, at
 `notes/document-store-internals-for-developers.md`, type `guide` (FORMAT 2.9.1: "how something
@@ -341,11 +341,11 @@ works inside"), unit dsm. Its outline:
 7. Its limits today, and the code to read first (`format/*.sh`, `index/index.sh`, wim's
    `wim.sh`).
 
-Written by Merge A's job once A lands, in the docs store, with this item's trailer.
+Written by Merge A's job once A lands, in the document store, with this item's trailer.
 
 ## 5. Questions
 
-**Needs the person:** Q1-Q15 below, before any code (a batch; `y all` takes every Rec).
+**Needs the person:** Q1-Q16 below, before any code (a batch; `y all` takes every Rec).
 
 1. **The version.** Renaming fields breaks every reader of 2.x, so FORMAT 3, not 2.7. Quire 1
    (hearth) encodes 3. Rec: yes.
@@ -409,3 +409,11 @@ Written by Merge A's job once A lands, in the docs store, with this item's trail
     after it. rws's and cnfs's coordinators each run the migration on their own store, each under
     its own tier-3 go, told by a register notice that names both Responsible. The merge waits until
     both have the command. Rec: yes.
+16. **The word "metadata".** The developers' glossary avoids it: there it is a wrong word for
+    `meta`, the `meta:` part of a package's `package.yml` (anfs-pfjaa Q37). The decision uses
+    "metadata" for what dsm derives from the files and git into its index. a) "metadata" becomes a
+    developers' term with that meaning, beside a new "front matter" term (what a person writes,
+    Quire's), and `meta` keeps "manifest" under its Avoid. b) Another word for the derived data
+    ("derived data", "the index's data"), so "metadata" stays avoided. Each term goes in the
+    developers' `GLOSSARY.md`, written once you answer (domain-modeling). Rec: a, since it is your
+    word and Rails' (`internal_metadata`).
