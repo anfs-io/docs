@@ -51,6 +51,10 @@ is built.
 
 ## Log
 
+### 2026-12-29
+
+- Moved to rws/technical as rws-nk3v (the person, 2026-12-29: rws/technical owns cim); closed here as moved.
+
 - 2026-12-17, node2 first pass (cim 0.5.0, as it is): `cim setup` ok (uv, OpenTofu 1.13.9,
   ansible-core 2.22, no sudo). Site `lab` (`CIM_SITES_DIR=~/lab/cim`, index 42, lan 10.40.0.0/24,
   storage 10.41.0.0/24, domain lab.internal); hosts pve1-3 by MAC; ip_blocks edited (nodes .10-.19);
