@@ -25,3 +25,9 @@ still exit 1 for not found: wsm, cxm and rsm define `EX_NOTFOUND=1` of their own
 - wsm, cxm and rsm take core's `ANFS_EX_NOTFOUND` (and `ANFS_EX_NOSTORE` where they say no
   store), their tests with them; then the ui's `missing?` reads 66 (`Anfs::SDK::NotFound`).
 - Any other tool's not-found `anfs_die` moves as it is touched.
+
+## Log
+
+### 2026-12-30
+
+- cnfs (report 0b6bfbdd, 2026-12-30): a space with no document store still exits 1, not 68: dsm.doc.list, dsm.question.list, dsm.record.show, wim.item.list, wim.item.show with space=cnfs/marketing ('none of its repositories here is a document store') raise CallFailed; only a named store that is missing (dsm store show nonesuch) is 68. The space-resolving path needs ANFS_EX_NOSTORE too.
