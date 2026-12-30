@@ -5,7 +5,6 @@ title: "Every machine brings anfs/gitleaks, so its pre-commit piece runs everywh
 kind: task
 state: draft
 unit_id: secrets
-needs: person
 name: bunting
 created_at: "2026-12-30T18:23:18+08:00"
 generated: {by: claude, at: "2026-12-30T18:23:19+08:00"}
@@ -22,4 +21,3 @@ squash (anfs-vjo8e) put gitleaks in the pre-commit hook as anfs/gitleaks's own p
 On this machine anfs/gitleaks is installed, but its new link (`~/.local/lib/anfs.d/gitleaks`) is made only by `ppm install anfs/gitleaks`, which turns the scan on for every repository here: the person's go (it changes every commit on the machine).
 
 **Decided:** (the person, 2026-12-30) Q1 a: anfs/git depends on anfs/gitleaks, so every machine with git anfs's way gets the scan ("then everybody gets it"), this Mac on its next install.
-
