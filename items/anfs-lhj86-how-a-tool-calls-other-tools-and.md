@@ -189,6 +189,8 @@ through a space's `psm.skills`; anfs-tool has no `skill.yml` yet.
 
 **Decided:** (the person, 2026-12-30, given in cnfs/technical: message 026cd381) Q1 c: a layer that consumes anfs (cnfs, products, another organisation's tools) calls anfs's tools through RPC; anfs's own tools go on calling each other's commands. RPC's gaps are fixed in anfs, never worked around in a consumer (report 7764e3b0): a run's settings as a declared param, a per-call time limit for a non-streaming call, how a secret in a bind result travels. Q2-Q6 open.
 
+**Decided:** (the person, 2026-12-30, given in cnfs/technical: message f8947ab0) Q2-Q6 a, each the Rec: events per completed change in the calling package's organisation's namespace (Q2); into another's container only through pcm bind and its hook, telemetry's bind taking dashboards= and any --as pcm accepts (Q3); pcm exec for a person and the container's own hooks (Q4); container.yml's `bind:` schema, shown by pcm show --json, undeclared keys refused (Q5); anfs-tool and pcm-containers carry it, the rules in the kernel's AGENTS.md (Q6). cnfs gets a note as each lands.
+
 ## Log
 
 ### 2026-12-30
