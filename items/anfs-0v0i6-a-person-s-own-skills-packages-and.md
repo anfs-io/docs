@@ -7,6 +7,7 @@ state: draft
 unit_id: operations
 name: spider
 created_at: "2026-12-30T15:32:46+08:00"
+tags: [fleet]
 generated: {by: claude, at: "2026-12-30T15:32:46+08:00"}
 ---
 
