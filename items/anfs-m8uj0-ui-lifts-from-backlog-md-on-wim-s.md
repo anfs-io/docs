@@ -407,6 +407,10 @@ padlock Q19: the screenshots stay in the store for now, 2a's brief pointing at `
 
 ## Log
 
+### 2026-12-30
+
+- Phase 1 built and merged in dill's (anfs-l3ntf) job dill-1: Q2, Q3 (wim graph show --all and its four keys), Q8 and Q15 (wim stats show, rsm reading it), Q16 c (dsm's record_changes), the plain /items/graph and /items/stats under Items (Q17), within Q18's budgets; results, timings and undo in dill's log
+
 ### 2026-12-29
 
 - The Rails naming plan filed: acorn (anfs-gzh5w). record_changes (id, record_id, commit_id, field, old_value, new_value, changed_at) is in its mapping, commit_id being commits.id at index schema 18; its Q12 Rec: history before a store's FORMAT 3 commit is read through the migration's map. Step 3 (wim stats show) is built after it; dill-1's new keys follow the standard (ready_next becomes ready_next_ids, unblocks unblocks_count: acorn Q13).
