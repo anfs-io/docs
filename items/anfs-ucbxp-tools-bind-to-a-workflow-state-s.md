@@ -7,6 +7,7 @@ state: ready
 unit_id: dsm
 blocked_by_ids: [anfs-tzel4, anfs-wzp7s]
 name: egret
+needs: person
 created_at: "2026-12-28T18:20:15+08:00"
 generated: {by: claude-code, at: "2026-12-28T18:20:06+08:00"}
 ---
@@ -77,6 +78,38 @@ show --json`, agm's prompt hook; the writes `wim create`, `wim update`, `wim log
 pre-commit `wim item validate --staged`), on main first and then the branch's under `ANFS_JOB`,
 and the ui's item pages cold and warm; the before and after in its log and its merge. A regression
 over 25% on a live read stops that merge for the person.
+
+## Questions
+
+Found 2026-12-30 writing this item's Plan (kernel main 22c886cf, walnut beside it): the spec says
+what `quire.yml` overrides, not its shape, the moves' shape, or how the engine gets the store's
+values. Today the ui already binds to categories through wim's type read (`packages/wim/ui/lib/
+workflow.rb`), so a store's states reach it once wim's read is the store's; its other state names
+are the ui's own (dill's phase 2a).
+
+1. **The file's shape.** `quire.yml` at the store's root, one key per document type it overrides,
+   its lists those of the type's file (`item.yml`): `item: {states: [{name, category}],
+   default_state, moves, tags}`, and `words:` at the top (a file of the store's, one word a line, in
+   place of core's list). No `kinds:` (padlock Q13); QUIRE.md's "its kinds" corrected to say so.
+   Rec: yes.
+2. **The moves.** `moves: {<state>: [<state>...]}`, the states each may move to; no `moves:`, any
+   move (Quire 1's). Given, a move not listed is refused by `wim update` (64, naming the moves
+   allowed), and `wim validate` fails a move naming no state. Done stays refused while the item's
+   commits are unmerged (wim's rule of the done category, not a move). Rec: yes.
+3. **The engine's enum check** (pasture Q5's "may check", Q6 a's "given the values by the tool"):
+   dsm checks no item value today, and its reads of `state` are optic's (anfs-akuyt) debts. Not
+   built here: wim checks the state on write and in validate against the store's values; the
+   engine's check comes when a tool needs the engine to hold it. Rec: yes.
+4. **The words reach the engine.** dsm gives a name and never reads `quire.yml`, so wim hands it the
+   store's list: `dsm record create|update --words <file>` (the engine draws from it and checks none
+   is had, as now). Against: wim choosing the word and passing `--name` (the engine's giving then
+   in two places). Rec: `--words`.
+5. **The tag vocabulary.** A store's `tags:` replaces the type's list (`area/<x>`: any `<x>`); with
+   it declared, a tag matching none is a `wim validate` warning (a misspelling caught); with none,
+   nothing (Quire's list stays open: pasture section 7). Rec: yes.
+
+**Needs the person:** Q1-Q5 above (a batch; `y all` takes every Rec). The venture-workflow job's
+removal, after this merges, is the person's go too (its branch holds unmerged work).
 
 ## Log
 
