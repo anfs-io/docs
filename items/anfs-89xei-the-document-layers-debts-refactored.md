@@ -164,6 +164,33 @@ main's; the smoke on a scratch clone passes; the item closed.
 
 ### 2026-12-30
 
+- Q5 d built and merged: dsm declares the store's rules, the SDK's Store applies them, the ui holds no id grammar
+  Q5 d built (job sagebrush-q5), all merged to main, not pushed:
+
+  - kernel 16144552: dsm declares the store's rules (each kind's place and the ERE of its paths, the
+    id and name grammars, id_kind, a version from their content), given out by `dsm index --json`,
+    `dsm store list --json` and `dsm store show --json` (each row's `rules`, and `format`); dsm's own
+    ref check reads the same places. rsm's facts and dsm index pass JSON to jq on stdin.
+  - kernel a0795ed5: the anfs-ui-page skill, "A store's rules: declarations, never copies".
+  - sdk bf8ad8e, 50845b8: anfs-model's Store object (Store.load(row), record_for, path_for, ref?,
+    kinds, states, fields; Store.for(path) finds the store; reloaded when the rules' version moves);
+    the SDK generated again (store list and show carry format and rules).
+  - kernel be3989a9..66325e83: dsm's ui plugin and the events page read the rules through the Store
+    object (Anfs::Stores in the ui); ID_PATTERN, ITEM_FILE, UNIT_FILE and the events ITEM regex are
+    gone, .store-side-allow holds no line. The SDK and model vendored at sdk@9755e3f; wim's plugin
+    tests answer rsm's report type as not installed (method not found).
+
+  Tests: dsm 129, wim 97 (write.bats 92 flaky under load, passes alone), rsm 36: ok. The kernel's
+  changed suite: its failures were timeouts under a load of 150-290, or fail on main too
+  (settings, system, rpc-declared); wsm list.bats passes alone. anfs-model 146 runs, sdk 98 runs:
+  0 failures (sdk RuboCop's 2 offenses are on main). The ui's suite: 4 fails, all on main too; the dsm
+  and wim plugins: 1 fail each, the same as on main. store-side, ownership, layering, calls: 0.
+
+  Timings (ms, best of 3, the job's tools on live data; before -> after): dsm index 402 -> 417
+  (+4%), dsm validate 7025 -> 7547 (+7%), wim list 584 -> 585, wim show 1554 -> 1710 (+10%): within
+  25%. Not budgeted: dsm store list 158 -> 230, store show 178 -> 241, loading the kinds register.
+
+  The live ui runs main's code once restarted (`anfs ui restart`): not restarted here.
 - Decided (the person, 2026-12-30): the SDK gets one Store object per store, built from its declarations (kinds, fields with their roles and states, the id and name rules, the places, the store's facts; later each field's schema), the only place the ui and other Ruby clients learn a store's rules; the resolver its instance methods (record_for(path), path_for(id)); Store.for(path) only finds which store.
 - Fix merged (kernel f8dc157c): wim's grammar from its store show, not dsm index (item validate --staged 846 to 446 ms; island's 372). Writes, best of 3 (ms): create 2525, update 5104, log create 3025 (island's 3179, 6424, 3705).
 - Built and merged (kernel f9b0b99b, ff over 5bb159af): roles: in the kinds register (wim's items {state, closed: closed_at, unit: unit_id}, units {state}, dsm's notices {state}); dsm reads by them (loader, search, question list, completion by the meaning's categories, refs) and the declared record directories (loader, lint, bodies' and refs' walks, index, docs, renames), a store by .anfs/store.yml; dsm index --json gives id_pattern, wim and rsm read it (refs from dsm.sh's shape); migrate --to 3 and migrate3.bats gone. Departure: the docs kind does not declare unit_id (ownership.sh then reads wim's unit_id as dsm's docs'); the doc's unit is read as D_UNIT. Not ratchet hits, left: write.sh's FMT_KEY_ORDER and update's completion name wim's fields (writes). Tests: dsm 22 files, wim, rsm, quire, store-side.bats 297 ok, only kinds-cache 9-11 (main's); ownership, store-side, layering, calls ok; tool validate dsm, wim, rsm as main. Live main/after (ms): wim validate 2005/1788, dsm validate 7111/6805, wim show 1900/1892, dsm show 1453/1291, wim list 551/511, search 426/419, graph 552/528; ui /items 54/53. dsm validate 0 fails, wim validate 0 fails, ui 200. Smoke: writes ok; the sandbox's dsm validate 4 fails (reports' links) because runtime's sandbox.sh seeds no rsm kinds (reports/ are documents there), 0 with rsm seeded. Allow-list: dsm_ui.rb and events.rb left: Q5.
