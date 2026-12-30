@@ -102,10 +102,47 @@ the person before any code.
 
 **Decided:** (the person, 2026-12-30) Q1 a (dsm reads the declared fields, their meaning wim's), Q2 a (the format-3 migration goes), Q3 a (wim_ui.rb's id pattern is dill phase 2a's), Q4 a (links across stores go to seaside's Step A).
 
+## Plan
+
+**The steps** (written 2026-12-30, job sagebrush-build, on kernel main 33389362: optic, bangle and
+island merged; Q1-Q4 a), before any code (padlock Q12). The ratchet's hits on main: 33 (tests/
+store-side.sh --print): dsm's item fields (6 of 7 files) and places (items/, units/, reports/: 50
+lines), the id grammar's copies (refs.sh, wim, rsm, the ui's three).
+
+1. **The declared fields** (Q1 a): a record kind's `roles:` names the fields the store reads for
+   what they are (the kinds register's `ANFS_KIND_ROLES`): wim's items `roles: {state: state,
+   closed: closed_at, unit: unit_id}`; the alias field is `alias:`'s. dsm reads those by the
+   declared names (records.sh's `REC_ROLE`) and none by a literal: the loader's `I_STATE`, `I_UNIT`
+   and `I_NAME`; search's state, unit and `--since`; the Q&A list's item state and unit;
+   completion's open items (by the meaning's categories, never `done|dropped`). The loader's
+   reads nothing uses go (needs, blocked_by_ids, closed_at, a unit's state). dsm's documents kind
+   declares `unit_id`, its own field (FORMAT.md 2.9).
+2. **The declared places**: the items' directory (optic's `REC_IDIR`), the units' (`REC_UDIR`:
+   the store's record type of `id: name`) and every record type's (the documents' walk and refs'
+   prune each, not `reports/` by name) wherever dsm says `items/` or `units/`: the loader, the
+   lint, refs, the index, docs, the renames' history, the store's own test (`.anfs/store.yml`, or
+   a declared items' directory).
+3. **The format-3 migration goes** (Q2 a): `dsm migrate --to 3` and its tests.
+4. **The id grammar read, not copied**: refs.sh from dsm's one definition; wim and rsm from `dsm
+   index --json`'s `id_pattern` (wim already asks it the store's version once a run); the ui's two
+   (`containers/ui/views/events.rb`, `packages/dsm/ui/lib/dsm_ui.rb`) from what the ui reads of
+   dsm. `packages/wim/ui/lib/wim_ui.rb`'s line is retagged dill's (anfs-l3ntf, Q3 a).
+5. **Links across stores** stay seaside's Step A (Q4 a): nothing here.
+
+**Bats files**: dsm's suites (records, format, refs, index, search, qa, docs, glossary, migrate's
+removed), wim's and rsm's, quire's; core `kinds-cache.bats`; tests/ownership.sh, store-side.sh,
+layering.sh, calls.sh; `anfs tool validate` dsm, wim, rsm; the ui's suite in its dev image and
+bin/plugin-test if its files change (the ui restarted after the merge).
+
+**Done when**: `tests/store-side.sh --print` gives only wim_ui.rb's line (dill's), the allow-list
+holds that line alone; the suites pass or fail only as main does; the live set within 25% of
+main's; the smoke on a scratch clone passes; the item closed.
+
 ## Log
 
 ### 2026-12-30
 
+- Steps written (job sagebrush-build, kernel 33389362): the declared fields (roles:), the declared places, the format-3 migration gone, the id grammar read from dsm (wim, rsm, the ui), wim_ui.rb's line dill's
 - Questions Q1-Q4 written (kernel main 99f2f2cd: optic, bangle, island merged): how dsm reads an item's fields (Rec a, by the declarations), the format-3 migration (Rec a, it goes), wim_ui.rb's id copy in dill phase 2a's files (Rec a, phase 2a's), links across stores (Rec a, seaside's Step A). No code before the answers.
 
 ### 2026-12-28
