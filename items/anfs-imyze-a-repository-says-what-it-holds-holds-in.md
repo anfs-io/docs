@@ -3,12 +3,11 @@ type: item
 id: anfs-imyze
 title: "A repository holds a kind by having its directory: instances: true, no space-name convention"
 kind: plan
-state: done
+state: ready
 unit_id: wsm-spaces
 name: wombat
 needs: person
 created_at: "2026-12-30T05:28:14+08:00"
-closed_at: "2026-12-30T07:52:58+08:00"
 generated: {by: claude, at: "2026-12-30T05:28:15+08:00"}
 ---
 
@@ -94,6 +93,7 @@ verbs: `wsm repo find <directory> [--space S] [--write]`). Rec: yes.
 
 ### 2026-12-30
 
+- state: done → ready (claude): Q6-Q11 decided; the spike next
 - state: ready → done (claude)
 - Built (job wombat-build, merged ff-only, not pushed): kernel b44250e0 wsm (instances: true in the schema; wsm repo list --instances, DIRECTORIES; wsm repo find <directory> [--space S] [--write], the verb find wsm's own in core's verbs, a read in the toolkit API as wsm.repo.find; wsm validate: organization.yml or spaces/ in any repository but an organisation's .anfs an error, two flagged repositories of one space holding one directory a warning; tests/instances.bats 8; README, the consumers' spaces page and glossary's instances), 67217456 hrm (meta.instances: people, holder .anfs), f7c8e1d3 fleet (its home through wsm repo find; <org>/operations and ANFS_FLEET_REPOSITORY removed, no alias; --repository a flagged repository or a space with one names the first; reads the union, a node in two an error; fleet.bats rewritten on a fake wsm that lists and finds, 24 of 24; README), 7b82f5b0 (find's directory column dropped: the toolkit API's param is directory); extensions 3521495 pim (meta.instances: deployments). The flags: roteoh's .anfs 456c431 (roteoh-operations), anfs's .anfs d54dbcd (anfs/technical/infra); the developers' glossary's instance directory (docs e3747f9a). Tests: bats packages/wsm/tests 282 of 285 after two expectations updated (repo ls's new key directories, validate's key list), the 3 left fail on main too (migrate.bats 2, run.bats wsm cd); fleet 24/24; hrm 28/28; pim 20 of 21, its 12 failing on main too; core verbs.bats 8/8; tool.bats 29/29; anfs tool validate wsm (with the job's library), fleet, hrm: no fail but wsm's grammar space.completed, on main too; tests/ownership.sh, layering.sh, calls.sh exit 0; fleet's ui plugin-test 4 runs 0 failures. Live: wsm repo list --instances lists roteoh/operations/roteoh-operations (holding nothing yet) and anfs/technical/infra (deployments); wsm repo find fleet --write --space roteoh/operations: none (no fleet/ yet: the first join names it); fleet show roteoh: 0 nodes, none holding fleet/. Follow-up: pim and hrm read through the helper, pinwheel (anfs-bk7mp). Open: Q5, the names.
 - state: draft → ready (claude): Q1-Q4 decided
