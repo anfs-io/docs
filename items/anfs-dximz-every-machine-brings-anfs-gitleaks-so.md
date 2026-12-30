@@ -3,10 +3,11 @@ type: item
 id: anfs-dximz
 title: "Every machine brings anfs/gitleaks, so its pre-commit piece runs everywhere"
 kind: task
-state: draft
+state: done
 unit_id: secrets
 name: bunting
 created_at: "2026-12-30T18:23:18+08:00"
+closed_at: "2026-12-30T18:36:14+08:00"
 generated: {by: claude, at: "2026-12-30T18:23:19+08:00"}
 ---
 
@@ -26,4 +27,5 @@ On this machine anfs/gitleaks is installed, but its new link (`~/.local/lib/anfs
 
 ### 2026-12-30
 
+- state: draft → done (claude): built: extensions 963ea87
 - Done: anfs/git depends on gitleaks (extensions 963ea87, merged, not pushed); this Mac reinstalled anfs/git and anfs/gitleaks: the pre-commit scan is live here; this commit went through it.
