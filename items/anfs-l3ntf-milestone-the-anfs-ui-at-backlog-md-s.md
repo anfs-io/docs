@@ -335,10 +335,70 @@ sagebrush: dsm and wim internals) and merges meanwhile; this job touches none of
 the headless checks clean; the timings within budget; the screenshots attached; the job's ui left
 running on 9293 for the person; phase 2a logged here and on elk; nothing merged.
 
+### Phase 2b: the build (job dill-phase-2b, 2026-12-30)
+
+Written before any code (padlock Q12), on kernel main 5bb159af and sdk main 9a57e38 (2a merged,
+accent A), from step 4 above and elk's decided Q6, Q10-Q14 and steps 3-8. Not merged: the person
+reviews it on the job's own ui (port 9303, 9292 + the job's number 11; never the live bus, its
+header says so), the screenshots attached to this item's review.
+
+**Merge S** (the sdk's `ui-kit/`, vendored into kernel's `containers/ui/vendor/anfs-ui-kit`):
+
+1. **The fonts** (Q10): Geist and Geist Mono (variable woff2, Backlog.md 2.1.1's copies) in
+   `public/fonts/` with their `OFL.txt`; `@font-face` and the base tokens' `type.sans` and
+   `type.mono`; mono (tabular) for ids, counts and dates.
+2. **`Anfs::Scales`** (Q6, with the charts): a port of Backlog.md's `charts/scales.ts` with its MIT
+   notice: nice axis ticks, the chart number format, the smooth line and area paths; no donut arc
+   (Q11). Minitest.
+3. **`Views::ChartFrame`** (Q11): the caption, the legend (a swatch and words, never colour
+   alone), Show data as a table (a `<details>`, no script), the chart in its slot.
+4. **The charts**, Phlex SVG on the server, each with its table: `Charts::StackedBar` (a store's
+   states as parts), `Charts::Sparkline`, `Charts::Histogram` (lead time, WIP age),
+   `Charts::Trend` (the weeks' created and done as bars, open scope as a line; one axis each:
+   two panels). The series palette validated by the dataviz validator on the light and dark
+   surfaces; the states' bars on the state tokens.
+5. **Search or jump to** (Q12): `Views::Jump`, a `<dialog>` in the Shell opened by ⌘K anywhere, its
+   field's words fetched into a Turbo frame (`jump`) from the search plugin's page (dsm's
+   `/docs/search?q=`, which answers the frame with its results grouped by kind, arrows and
+   Enter); a page's own commands (wim's palette for the selected row) as its first group; its
+   last row "All results" to the search page. `/` stays the page's filter.
+
+**Merge K** (kernel; after S, `bin/vendor-ui-kit`):
+
+6. **The Stats tab** (elk step 4): `/items/stats` as Pulse and Bottlenecks (a Segmented,
+   `?view=`), per store and per unit (`?unit=`), the window (14d, 30d, 90d): NOW tiles (waiting on
+   you, blocked, ready now, active), each a link to the list filtered; the period's figures and the
+   states' stacked bar; throughput and open scope (Trend); the unblockers with their bars; waiting
+   on human input; lead time and WIP age (Histogram). All from `wim stats show --json`.
+7. **Home's tiles**: the Items tile on Home reads `wim stats show`'s NOW (waiting on you, blocked,
+   ready now, active), each a link.
+8. **The board** (elk step 5, Q14): the card's anatomy (id and priority, the title in two lines,
+   chips, a meta row), the column's well and count chip, lanes by unit as a view (`?lanes=unit`),
+   a `?` count of open questions; no drag. **The peek's state buttons**: the item's next states as
+   buttons in the peek (PATCH `state=`: `wim update` over RPC, as the item page's).
+9. **Waiting on you** (elk step 7): proposed decisions (`dsm decision list`) and drafts older than a
+   week, beside the messages and the questions.
+10. **Overlap** (elk step 8): `agm job overlap [--json]` from git only (each job's branch against
+    main, per repo: the paths changed; a row per path two or more jobs touch, their items), bats;
+    the ui's Waiting on you warns of it, Stats' Bottlenecks lists the hotspots. The command first,
+    then its ui.
+
+**Proven**: as 2a's (the ui-kit's Minitest and RuboCop, `node --test test/js`, the ui's suite in its
+dev image, `bin/plugin-test` for wim and dsm, agm's bats under timeout); the headless check on the
+job's ui at 1440x900 and 390x844, light and dark (no console errors, no overflow; ⌘K, the tabs,
+the board's lanes, the peek's buttons present); screenshots in the job's scratch, attached to the
+review. **Timings**: `/items`, `/items/board`, `/items/stats`, Home and a ⌘K search, warm, on the
+job's ui before and after; a page over 25% slower stops it for the person.
+
+**Undo**: nothing lands until the person's review (`agm job remove dill-phase-2b`); once merged, a
+`git revert` of each range and `anfs ui restart`.
+
 ## Log
 
 ### 2026-12-30
 
+- Phase 2b planned (job dill-phase-2b, on kernel 5bb159af and sdk 9a57e38; not merged: the person reviews it on port 9303): Merge S (fonts, Anfs::Scales, ChartFrame, the charts, Search or jump to), Merge K (the Stats tab, Home's tiles, the board and the peek's state buttons, Waiting on you's decisions and old drafts, agm job overlap and its ui)
+- Phase 2a merged (the person's go, accent A): sdk 54b48f9..9a57e38, kernel bed1685e..5bb159af, ff-only, live on 9292, not pushed; sagebrush Q3 taken (wim_ui.rb's id grammar copy gone, a ref resolved by the store; plover's two-word names); the peek's Loading for good fixed (Turbo's hover prefetch answered the peek's frame with the whole page: a peek's link is never prefetched). Live warm: list 337 ms, graph 269 ms, peek 97-226 ms.
 - Phase 2a built on the job dill-phase-2a, not merged (sdk 6 commits, kernel 4, rebased on main 3198c094): the graph map, the peek, the DTCG tokens, Segmented, Empty. Suites as on main; headless 114 checks all ok (1440x900, 390x844, light, dark); pages within 25% of main. Review: items/anfs-l3ntf-milestone-the-anfs-ui-at-backlog-md-s.review.md (16 screens). The job's ui runs on 9293. Waits on the person: the review, the merge (agm job merge dill-phase-2a), the accent's hue.
 - Phase 2a's build planned (job dill-phase-2a, on kernel e3b8b0ab and sdk 54b48f9; not merged: the person reviews it): Merge S (the ui-kit: DTCG tokens and Q9's roles, caption, radii, motion, Segmented, Empty, GraphLayout, GraphMap, Peek), Merge K (wim's Graph tab on the list's facets, the peek on List, Board and the graph); no command missing; proven, timings and undo in the Plan; baseline taken on the job's ui (timings/ui.tsv)
 - Phase 1 built and merged (job dill-1): Merges A, B and C, the timings within budget, the pages live; anfs-jwm19 (the no-priority sort) needs the person
