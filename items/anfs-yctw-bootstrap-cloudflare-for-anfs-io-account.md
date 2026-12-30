@@ -34,6 +34,7 @@ Done when `pim deployment apply -n anfs/technical/anfs-io` and each record deplo
 
 ### 2026-12-30
 
+- waxwing (anfs-cifms) in: pim 0.1.5 imports what a deployment names, refuses a plan that would replace it; infra's anfs-io imports cloudflare_zone.this (extensions 8bb1bcb, infra a967f1a; not pushed). First apply now waits on the person: the account id (anchor and R2 endpoint), the zone id (anfs-io.yml imports:), bubble Q1, then apply -n (1 to import, 0 to add) and the go; arch (anfs-ilpsg) still stops pim finding infra's target
 - cheese (anfs-w1k16) in: pim 0.1.4 resolves the token and the R2 keys through fnox by default (op://, one call, Touch ID once a run); nothing to set (extensions 82f41d2, infra 35081cf; not pushed)
 - bubble (anfs-vnej2) in: pim 0.1.3 keeps state in the target's backend; infra's anfs/cloudflare now names R2 anfs-tofu-state (extensions 2fff0b7, infra b4d7527; not pushed). The person: the R2 endpoint's account id with the anchor's (README step 4), and bubble Q1 (encryption) before the first apply
 - incident (2026-12-30): the pim agent's temp HOME did not take (zsh), and it overwrote the real ~/.config/anfs/machine.yml and the kinds cache; it restored machine.yml from the sources view, which lost its updates: block (install tonight, check daily) and dsmd.scope; the coordinator restored both from keel's backup. The brief rules now check HOME moved before any write.
