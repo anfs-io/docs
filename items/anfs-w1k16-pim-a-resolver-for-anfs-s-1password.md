@@ -3,11 +3,13 @@ type: item
 id: anfs-w1k16
 title: "pim: a resolver for anfs's 1Password references, so a plan gets past validated"
 kind: task
-state: ready
+state: done
 unit_id: deploy
+needs: person
 tags: [opening-night]
 name: cheese
 created_at: "2026-12-30T05:23:32+08:00"
+closed_at: "2026-12-30T10:31:41+08:00"
 generated: {by: claude, at: "2026-12-30T05:23:33+08:00"}
 ---
 
@@ -38,4 +40,11 @@ Undo: `git revert` of the job's commits (no secret read; nothing applied).
 
 ### 2026-12-30
 
+- state: ready → done (claude)
 - Plan written: fnox as pim's default resolver (one fnox export per plan, a private config of references by scheme, op:// the 1password provider); ANFS_PIM_RESOLVER kept as the seam; tests on a fake fnox; Q1 the wrapper to the person
+
+## Built
+
+extensions 82f41d2 (pim 0.1.4), infra 35081cf, ff-merged, not pushed. With `ANFS_PIM_RESOLVER` empty, fnox resolves every reference of one plan or apply in one call (`fnox -c <config> export -f json`, Touch ID once): a private config of references only (`op://` through fnox's 1password provider; `PIM_FNOX_MANAGERS` one word a manager), removed after; no fnox, a reference no manager takes or one not plain text: stopped before planning, why said; `ANFS_PIM_RESOLVER` stays the seam. Spec 2 (the R2 keys) is the same call (bubble). Tests: pim.bats 24/25 (#12 fails on main too), a fake fnox first on PATH in every test (the real fnox and op never run); anfs tool validate pim, ownership, calls clean. Not run: a real `fnox`/`op` read (the person's first `pim deployment apply -n anfs/technical/anfs-io` is the check; fnox's account-less 1password provider reads the account signed in last, parade's note).
+
+**Needs the person:** Q1 (the wrapper instead: Rec a, keep the resolver until sardine).
