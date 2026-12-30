@@ -103,6 +103,10 @@ the person before any code.
 
 ## Log
 
+### 2026-12-30
+
+- Questions Q1-Q4 written (kernel main 99f2f2cd: optic, bangle, island merged): how dsm reads an item's fields (Rec a, by the declarations), the format-3 migration (Rec a, it goes), wim_ui.rb's id copy in dill phase 2a's files (Rec a, phase 2a's), links across stores (Rec a, seaside's Step A). No code before the answers.
+
 ### 2026-12-28
 
 - padlock (anfs-60e8g) applied: split in three (Q12), bangle (anfs-1vgw0) and island (anfs-l2a6f) filed, this item the third, what optic left, with the timings again; the ui's and the other tools' id copies, pendant's (Q3); resin's allow-list empty when it lands (Q11); after island (was after turnip); the standard paragraph (Q12, Q16, Q17). Title changed; file name kept.
