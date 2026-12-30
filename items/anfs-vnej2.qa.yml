@@ -1,0 +1,17 @@
+# The questions of anfs-vnej2 and their answers (FORMAT.md 2.10). Written by dsm ask and
+# dsm answer (the ui's answer panel is dsm answer): not by hand.
+type: qa
+record_id: anfs-vnej2
+rounds:
+  - round: 1
+    asked_by: claude
+    session_id: bb8e0cfc
+    asked_at: "2026-12-30T10:16:53+08:00"
+    questions:
+      - id: Q1
+        prompt: 'Q1 Encryption of the state in R2 before the first real saved plan: (a) R2''s access boundary (the bucket''s own R2 token, nothing secret in the zone''s, records'' or website''s state) until sushi (anfs-f1fr3) brings OpenTofu''s state encryption with a key per organisation; (b) sushi first, the first apply waits for it. Rec: a.'
+        kind: select
+        options:
+          - a
+          - b
+        state: open
