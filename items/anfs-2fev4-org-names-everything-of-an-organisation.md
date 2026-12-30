@@ -27,3 +27,5 @@ The person (2026-12-30, via cnfs/technical, report 3b4db168): a convention acros
 2. Actions that take several objects (push, pull, install, remove, update...): `<org>/` takes every object of that organisation; the plan is shown and asked first unless `-y` (as wsm's and install's do); push takes only what is ahead (as `--all`).
 3. Completion offers `<org>/` itself.
 4. Documented in the cli conventions; tests per rule.
+
+**Decided:** (the person, 2026-12-30, "y all", widening this item) an action on several objects (install, remove, push, pull, update...) selects exactly as its list does, then acts on the result: the same patterns (`<org>/`, `<org>/*`, globs) and the same `--<key> <value>` filters on any field; a resource's metadata (`meta.*`: audience, category, any future key) exposed as filterable fields; a negation (`--audience '!developer'`; the list code's "no NOT" ends); the plan shown first and asked unless `-y`. Stacks stay as named, reviewed selections. The old `ppm install @ai` returns as `ppm install anfs/ --category ai`. Built right after anfs-0dy7o (the same list code); mountain's held steps and spider build on it.
