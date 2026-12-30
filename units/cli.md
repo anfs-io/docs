@@ -109,6 +109,7 @@ Order now: records (resources/05) lands; `03-help-and-color` (ppm first); `06-ux
 - [anfs-0zvi6](../items/anfs-0zvi6-one-rule-for-the-active-space-in-every.md) plan, draft: One rule for the active space in every tool: --space, then ANFS_SPACE, then the directory
 - [anfs-8ypbp](../items/anfs-8ypbp-units-and-env-i-tests-run-with-no-locale.md) bug, draft: Units and env -i tests run with no locale: bash 5.3 segfaults unwinding local LC_ALL=C
 - [anfs-0dy7o](../items/anfs-0dy7o-a-default-sort-and-columns-for-every.md) task, draft: A default sort and columns for every list command: <TOOL>_<COMMAND>_SORT and _COLUMNS settings
+- [anfs-2fev4](../items/anfs-2fev4-org-names-everything-of-an-organisation.md) task, draft: <org>/ names everything of an organisation, in every list and every action on several objects
 - [anfs-gizn](../items/anfs-gizn-one-shape.md) plan, done: One shape: the same groups, and every list alike
 - [anfs-y84e](../items/anfs-y84e-ppm-status.md) plan, done: Log — cli/02-ppm-status
 - [anfs-ys52](../items/anfs-ys52-help-and-color.md) plan, done: Help, colour and output
