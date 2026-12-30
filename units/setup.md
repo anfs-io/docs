@@ -148,6 +148,7 @@ The install is now a base (`core/system`, no background process) and, for scalin
 - [anfs-59reh](../items/anfs-59reh-fresh-install-on-bp1-setup-says-anfs.md) bug, draft: Fresh install on BP1: setup says anfs-agents is not brewed, tag read as a commit, ppm check named
 - [anfs-0mi2s](../items/anfs-0mi2s-bp1-pulls-rws-anfs-unattended-watch-the.md) task, draft: BP1 pulls rws/anfs unattended: watch the updater with it unpullable, then the GitHub App
 - [anfs-pmb5y](../items/anfs-pmb5y-the-public-tap-formulas-install-from.md) task, draft: The public tap: formulas install from released, signed tarballs only, no private source named
+- [anfs-11wbv](../items/anfs-11wbv-first-onboarding-our-first-internal.md) plan, draft: First onboarding: our first internal person on her own laptop, Friday 2027-01-01
 - [anfs-dkhj](../items/anfs-dkhj-interactive.md) plan, done: `-i, --interactive` on every command
 - [anfs-1ha4](../items/anfs-1ha4-git-account.md) plan, done: `git account` and `ssh-key`: the first onboarding step as commands
 - [anfs-eysi](../items/anfs-eysi-revisit.md) plan, done: onboarding, revisited
