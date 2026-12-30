@@ -108,8 +108,7 @@ Order now: records (resources/05) lands; `03-help-and-color` (ppm first); `06-ux
 - [anfs-uu8aj](../items/anfs-uu8aj-tsm-fails-anfs-tool-check-four.md) task, draft: tsm fails anfs tool validate: four undocumented settings, serve list wider than 80
 - [anfs-0zvi6](../items/anfs-0zvi6-one-rule-for-the-active-space-in-every.md) plan, draft: One rule for the active space in every tool: --space, then ANFS_SPACE, then the directory
 - [anfs-8ypbp](../items/anfs-8ypbp-units-and-env-i-tests-run-with-no-locale.md) bug, draft: Units and env -i tests run with no locale: bash 5.3 segfaults unwinding local LC_ALL=C
-- [anfs-0dy7o](../items/anfs-0dy7o-a-default-sort-and-columns-for-every.md) task, draft: A default sort and columns for every list command: <TOOL>_<COMMAND>_SORT and _COLUMNS settings
-- [anfs-2fev4](../items/anfs-2fev4-org-names-everything-of-an-organisation.md) task, draft: <org>/ names everything of an organisation, in every list and every action on several objects
+- [anfs-2fev4](../items/anfs-2fev4-org-names-everything-of-an-organisation.md) task, draft: An action selects as its list does: <org>/, filters on any field and metadata, negation, plan first
 - [anfs-gizn](../items/anfs-gizn-one-shape.md) plan, done: One shape: the same groups, and every list alike
 - [anfs-y84e](../items/anfs-y84e-ppm-status.md) plan, done: Log — cli/02-ppm-status
 - [anfs-ys52](../items/anfs-ys52-help-and-color.md) plan, done: Help, colour and output
@@ -134,5 +133,6 @@ Order now: records (resources/05) lands; `03-help-and-color` (ppm first); `06-ux
 - [anfs-363i6](../items/anfs-363i6-anfs-validate-warns-on-the-run-s-own.md) bug, done: anfs validate warns on the run's own variables (ANFS_SCOPE_RUN, ANFS_ACTOR) as unknown settings
 - [anfs-glxb9](../items/anfs-glxb9-one-cd-for-every-place-anfs-names.md) plan, done: One cd for every place anfs names: wrappers generated from the declarations, the gaps filled
 - [anfs-3zpg1](../items/anfs-3zpg1-the-updater-in-every-install-the-system.md) plan, done: The updater in every install: the system stack, linger, a place migrate never moves, arm64 Linux
+- [anfs-0dy7o](../items/anfs-0dy7o-a-default-sort-and-columns-for-every.md) task, done: A default sort and columns for every list command: <TOOL>_<COMMAND>_SORT and _COLUMNS settings
 - [anfs-05orl](../items/anfs-05orl-the-updater-as-a-homebrew-formula.md) plan, dropped: The updater as a Homebrew formula: release notifications offered, drain then install
 <!-- /dsm:items -->

@@ -3,10 +3,11 @@ type: item
 id: anfs-0dy7o
 title: "A default sort and columns for every list command: <TOOL>_<COMMAND>_SORT and _COLUMNS settings"
 kind: task
-state: draft
+state: done
 unit_id: cli
 name: elder
 created_at: "2026-12-30T14:11:44+08:00"
+closed_at: "2026-12-30T22:09:25+08:00"
 generated: {by: claude, at: "2026-12-30T14:11:45+08:00"}
 ---
 
@@ -58,4 +59,5 @@ is written.
 
 ### 2026-12-30
 
+- state: draft → done (claude)
 - landed in kernel main (8dcc98fa): <PREFIX>_<COMMAND>_SORT and _COLUMNS (ANFS_SOURCE_LIST_SORT=source; anfs config set checks the keys); table.bats and config.bats, 39 suite files the same as main
