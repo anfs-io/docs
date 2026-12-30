@@ -53,3 +53,9 @@ is written.
    environment); `show` reads it.
 5. Docs: cli.sh's LISTS header, table.sh's, kernel AGENTS.md "Lists and --json".
 6. Tests: core's cli and table bats for each Spec 8 line; a list's time before and after.
+
+## Log
+
+### 2026-12-30
+
+- landed in kernel main (8dcc98fa): <PREFIX>_<COMMAND>_SORT and _COLUMNS (ANFS_SOURCE_LIST_SORT=source; anfs config set checks the keys); table.bats and config.bats, 39 suite files the same as main
