@@ -5,7 +5,7 @@ title: "The updater in every install: the system stack, linger, a place migrate 
 kind: plan
 state: done
 unit_id: cli
-name: linden
+name: sausage
 created_at: "2026-12-29T11:08:42+08:00"
 closed_at: "2026-12-29T13:26:02+08:00"
 generated: {by: claude, at: "2026-12-29T11:08:29+08:00"}
