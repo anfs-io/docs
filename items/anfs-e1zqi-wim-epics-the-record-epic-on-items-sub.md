@@ -104,6 +104,8 @@ items: the record and its lint (FORMAT.md), the commands, the migration, then sh
 
 **Decided:** (the person, 2026-12-31) Q5: an epic uses the item workflow's states, no new ones; the person sets intent (draft, ready, dropped); done is derived, never set by hand: an epic is done when every item and child epic under it is done or dropped, its progress (n/m) shown from them; declared as the `rollup` capability on the epic kind (Q10), not coded for epics. Q6 is settled by Q10 (no `wim epic` commands: `wim list --type epic`, `--epic_id`) and Q9 by Q12 and Q15 (cnfs's model: `epic_id: {presence: true, if: open}`).
 
+**Decided:** (the person, 2026-12-31) Q7: the epics' ui is shale's (anfs-n1et1), after yardstick's first slice: the epics in order with their progress, an epic's page with its items by state, an item's page naming its epic, the board filtered by epic; by reflection (Q10) the generic list and show pages over kind epic, with the rollup's progress bar, never pages of their own.
+
 ## Log
 
 ### 2026-12-30
