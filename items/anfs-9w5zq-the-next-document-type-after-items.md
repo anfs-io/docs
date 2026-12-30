@@ -230,6 +230,7 @@ badger (anfs-gu7u9), oboe (anfs-mh1cm), cowbell (anfs-gptfs), whisk (anfs-lafvf)
 
 ### 2026-12-30
 
+- Reports ui built on the job scholar-ui (kernel and sdk branches scholar-ui, not merged): rsm's ui plugin (a space's Reports, a report whole, an item's reports), checks and screens in the review's Reports ui; the merge waits on the coordinator (it vendors the sdk and model again, which main reverted at f6519fe8)
 - Reports landed as Quire 2's second type: kernel, docs and sdk merged (YAML kept, per the person)
   Landed (ff-merged, not pushed):
 
