@@ -114,6 +114,7 @@ and 04. 01 only writes the log and reads it, in the format 02 ships as is.
 - [anfs-gdrxe](../items/anfs-gdrxe-review-the-four-open-security-designs.md) task, draft: Review the four open security designs with eclipse, at the keyboard
 - [anfs-knykc](../items/anfs-knykc-coordinate-written-down-and-versioned.md) task, draft: coordinate written down and versioned: what holding a space's coordinator means
 - [anfs-4ypry](../items/anfs-4ypry-bus-bridges-a-package-per-foreign-bus.md) idea, draft: Bus bridges: a package per foreign bus (Kafka first) through CloudEvents' bindings, events only
+- [anfs-fk39q](../items/anfs-fk39q-skills-every-agent-gets-an-anfs-umbrella.md) plan, draft: Skills every agent gets: an anfs umbrella, kinds and working tools, at the machine level
 - [anfs-fg1v](../items/anfs-fg1v-events.md) plan, done: events: space ids, the log, `events ls`, and the report's events
 - [anfs-6gjf](../items/anfs-6gjf-daemon.md) plan, done: the daemon: NATS, the shipper, dispatch, supervision (index)
 - [anfs-ahq1](../items/anfs-ahq1-dispatch.md) plan, done: dispatch, supervision, `access:`, and the report as a view
