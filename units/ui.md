@@ -70,6 +70,7 @@ reached on localhost and the tailnet only; never outside-facing. Its conventions
 - [anfs-x0dqo](../items/anfs-x0dqo-an-item-s-page-within-2-s-of-a-store.md) task, draft: An item's page within 2 s of a store move: dsm record show runs as a tool (1.7-2 s)
 - [anfs-4wuv7](../items/anfs-4wuv7-two-word-names-in-the-ui-s-items-name.md) task, draft: Two-word names in the ui's /items/<name> route and the sdk's item schema (walnut's grammar)
 - [anfs-dg1wh](../items/anfs-dg1wh-sdk-no-model-for-a-two-argument-show.md) bug, draft: sdk: no model for a two-argument show; create's params left out; errors.message on a non-attribute
+- [anfs-6deiy](../items/anfs-6deiy-a-cold-organisation-home-takes-21-s-the.md) task, draft: A cold organisation Home takes 21 s: the tools' serial calls behind it, made fast at their source
 - [anfs-1nui0](../items/anfs-1nui0-chorus-ui-item-pages-404-for-5-character.md) bug, done: chorus UI: item pages 404 for 5-character ids (the id route allows 4 only)
 - [anfs-37q5x](../items/anfs-37q5x-anfs-ui-and-the-tenant-console.md) idea, done: anfs-ui and the tenant console: OpenTelemetry to pcm's telemetry stack (evaluation)
 - [anfs-n5llj](../items/anfs-n5llj-chorus-ui-routes-to-the-roda-conventions.md) task, done: chorus ui routes to the Roda conventions: /units/:unit a show page, matchers, path, PATCH
