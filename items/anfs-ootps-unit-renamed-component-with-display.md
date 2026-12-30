@@ -7,6 +7,7 @@ state: draft
 unit_id: dsm
 name: siren
 created_at: "2026-12-30T22:50:55+08:00"
+tags: [deferred]
 generated: {by: claude, at: "2026-12-30T22:50:55+08:00"}
 ---
 
