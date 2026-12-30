@@ -1,7 +1,7 @@
 ---
 type: item
 id: anfs-2fev4
-title: "<org>/ names everything of an organisation, in every list and every action on several objects"
+title: "An action selects as its list does: <org>/, filters on any field and metadata, negation, plan first"
 kind: task
 state: draft
 unit_id: cli
@@ -10,7 +10,7 @@ created_at: "2026-12-30T15:05:50+08:00"
 generated: {by: claude, at: "2026-12-30T15:05:51+08:00"}
 ---
 
-# <org>/ names everything of an organisation, in every list and every action on several objects
+# An action selects as its list does: <org>/, filters on any field and metadata, negation, plan first
 
 ## Why
 
