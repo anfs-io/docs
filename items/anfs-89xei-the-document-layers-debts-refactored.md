@@ -3,11 +3,12 @@ type: item
 id: anfs-89xei
 title: "The document layers' debts optic left, refactored, the timings taken again (sagebrush's third)"
 kind: plan
-state: ready
+state: done
 unit_id: dsm
 blocked_by_ids: [anfs-l2a6f]
 name: sagebrush
 created_at: "2026-12-28T18:21:36+08:00"
+closed_at: "2026-12-30T20:04:32+08:00"
 generated: {by: claude-code, at: "2026-12-28T18:21:28+08:00"}
 ---
 
@@ -164,6 +165,7 @@ main's; the smoke on a scratch clone passes; the item closed.
 
 ### 2026-12-30
 
+- state: ready → done (claude)
 - Q5 d built and merged: dsm declares the store's rules, the SDK's Store applies them, the ui holds no id grammar
   Q5 d built (job sagebrush-q5), all merged to main, not pushed:
 
