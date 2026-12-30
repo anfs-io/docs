@@ -23,7 +23,6 @@ there is none, since `podman run --rm` is the tool for a stock image (the person
 - [anfs-fm7r](../items/anfs-fm7r-stack-containers-telemetry-readme-md.md) idea, draft: stack/containers/telemetry/README.md names `~/.config/pcm/registry.yml`
 - [anfs-gx0n](../items/anfs-gx0n-pcm-s-run-logs-and-provision-say-an.md) idea, draft: pcm's run, logs and provision say an unknown service is 64
 - [anfs-r1e2](../items/anfs-r1e2-pcm-bind-bats-bind-stopped-fails-on-main.md) bug, draft: pcm bind.bats 'bind, stopped' fails on main: its compose stub creates no container
-- [anfs-xuaax](../items/anfs-xuaax-pcm-cannot-say-where-a-service-s-data-is.md) idea, draft: pcm cannot say where a service's data is (PCM_VOLUMES_HOME): cim computes it from XDG
 - [anfs-nlio0](../items/anfs-nlio0-pcm-validate-optional-host-checks-a.md) idea, draft: pcm validate: optional host checks a container declares (ports, DNS, TLS), headscale as the case
 - [anfs-hpu6f](../items/anfs-hpu6f-donwunder33-a-home-assistant-container.md) task, draft: donwunder33: a Home Assistant container (HomeKit Bridge to Apple Home)
 - [anfs-9ozx](../items/anfs-9ozx-run.md) plan, done: `pcm run <service> [--] <cmd...>`: a one-off container from a service's definition
@@ -43,4 +42,5 @@ there is none, since `podman run --rm` is the tool for a stock image (the person
 - [anfs-38x8q](../items/anfs-38x8q-pcm-a-dependency-is-not-on-its.md) task, done: pcm: a dependency is not on its dependents' network (found with telemetry)
 - [anfs-cqhf5](../items/anfs-cqhf5-pmm-s-sh-provisioner-forwards-anfs.md) bug, done: pmm's sh provisioner forwards ANFS_MACHINE_*, not the renamed ANFS_PMM_MACHINE_*
 - [anfs-hsf3](../items/anfs-hsf3-pcm-upgrade-shared-services-majors.md) plan, dropped: pcm upgrade: shared services' majors, checked against dependents' ranges, with the data migration
+- [anfs-xuaax](../items/anfs-xuaax-pcm-cannot-say-where-a-service-s-data-is.md) idea, dropped: pcm cannot say where a service's data is (PCM_VOLUMES_HOME): cim computes it from XDG
 <!-- /dsm:items -->

@@ -3,10 +3,11 @@ type: item
 id: anfs-xuaax
 title: "pcm cannot say where a service's data is (PCM_VOLUMES_HOME): cim computes it from XDG"
 kind: idea
-state: draft
+state: dropped
 unit_id: pcm
 name: curlew
 created_at: "2026-12-17T23:35:20+08:00"
+closed_at: "2026-12-30T14:24:08+08:00"
 generated: {by: claude-code, at: "2026-12-17T23:26:47+08:00"}
 ---
 
@@ -21,3 +22,9 @@ is not a pcm setting, `pcm path` gives the resource, not its data. So the playbo
 
 Fix: `pcm path --data <service>` (or `pcm show <service> --json` carrying its data directory),
 and cim asks pcm.
+
+## Log
+
+### 2026-12-30
+
+- state: draft → dropped (claude): moved to rws/technical: rws-5kd7 (talc Q12; ctm and cim are rws's)
