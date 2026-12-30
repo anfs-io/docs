@@ -3,10 +3,11 @@ type: item
 id: anfs-m8dwu
 title: "A site host's reboot brings the lab back: pmm machines, pcm stacks and OpenBao start in order"
 kind: task
-state: draft
+state: dropped
 unit_id: deploy
 name: glen
 created_at: "2026-12-18T08:26:57+08:00"
+closed_at: "2026-12-30T14:23:48+08:00"
 generated: {by: claude-code, at: "2026-12-18T08:26:41+08:00"}
 ---
 
@@ -71,3 +72,9 @@ node2's user journal for the 12-18 boot: podman-restart.service's error for open
 argument" (point 3: 10.40.0.1 not yet up), then "internal libpod error" for openbao_snapshots_1;
 the 90 s hang was dnsmasq's conmon (killed at 18:32:32). Both causes need fixing, the bind order
 first.
+
+## Log
+
+### 2026-12-30
+
+- state: draft → dropped (claude): moved to rws/technical: rws-833w (talc Q12; ctm and cim are rws's)

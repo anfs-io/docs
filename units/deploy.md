@@ -129,7 +129,6 @@ deployment's own `main.tf`, and `.env.schema` for targets and blueprints.
 - [anfs-7f58](../items/anfs-7f58-kubernetes-on-rws-s-proxmox-cluster-wrap.md) idea, draft: Kubernetes on RWS's Proxmox cluster: wrap it (as anfs does) or use Helm and kubectl as they are
 - [anfs-mnbg](../items/anfs-mnbg-catalog-vocabulary-e-the-resources-kind.md) plan, draft: Catalog vocabulary (e): the blueprints/ kind and its tool (design only)
 - [anfs-9zcl5](../items/anfs-9zcl5-pcm-telemetry-on-a-site-host-that-is-not.md) task, draft: pcm-telemetry on a site host that is not the backplane: nothing installs pcm for its account
-- [anfs-m8dwu](../items/anfs-m8dwu-a-site-host-s-reboot-brings-the-lab-back.md) task, draft: A site host's reboot brings the lab back: pmm machines, pcm stacks and OpenBao start in order
 - [anfs-zzez3](../items/anfs-zzez3-reminder-the-home-folder-cleanup-and.md) task, draft: Reminder: the home folder cleanup and ~/apex (from the untracked-projects audit, 2026-12-22)
 - [anfs-rdnl3](../items/anfs-rdnl3-milestone-a-newcomer-deploys-a-website.md) plan, draft: Epic: a newcomer deploys a website from the ui (docs, org pages, pim, one Deploy button)
 - [anfs-10ax8](../items/anfs-10ax8-pim-pinned-blueprints-and-providers-the.md) plan, draft: pim: pinned blueprints and providers; the orchestrator and its Terragrunt tripwire
@@ -199,6 +198,7 @@ deployment's own `main.tf`, and `.env.schema` for targets and blueprints.
 - [anfs-fmeta](../items/anfs-fmeta-cim-pcm-service-kinds-a-new-definition.md) bug, dropped: cim pcm service kinds: a new resource version (compose, files) plans no change, never recreated
 - [anfs-g30mt](../items/anfs-g30mt-cim-network-apply-say-the-telemetry.md) task, dropped: cim network apply: say the telemetry needs re-applying when the LAN's node_exporter agents change
 - [anfs-xxi1y](../items/anfs-xxi1y-cim-host-apply-counts-a-restart-handler.md) bug, dropped: cim host apply counts a restart handler and a retrying journal-upload as changes
+- [anfs-m8dwu](../items/anfs-m8dwu-a-site-host-s-reboot-brings-the-lab-back.md) task, dropped: A site host's reboot brings the lab back: pmm machines, pcm stacks and OpenBao start in order
 - [anfs-nnl3u](../items/anfs-nnl3u-cim-cluster-verify-fails-on-one-past.md) bug, dropped: cim cluster verify fails on one past replication failure, not only a current one
 - [anfs-3fgrt](../items/anfs-3fgrt-cim-writes-a-site-s-readme-md-what-is.md) idea, dropped: cim writes a site's README.md: what is deployed, in prose and Mermaid, from the site's assets
 - [anfs-c7p4c](../items/anfs-c7p4c-cim-writes-ip-unprivileged-port-start-in.md) bug, dropped: cim writes ip_unprivileged_port_start in two sysctl files: one owner
