@@ -165,6 +165,7 @@ main's; the smoke on a scratch clone passes; the item closed.
 
 ### 2026-12-30
 
+- 2026-12-30 20:15: after the ui restart for Q5 d's ui step it seemed to hang (requests timing out; host load ~90 from agents' suites); the ui step reverted on kernel main (30c8c6ac, reverting be3989a9..66325e83) to keep the live ui up for the person's demo. The ui then answered, so load was the likely cause; re-apply after the demo once its boot is timed. Q5 d's dsm side (16144552), the SDK's Store (bf8ad8e) and the skill (a0795ed5) stay.
 - state: ready → done (claude)
 - Q5 d built and merged: dsm declares the store's rules, the SDK's Store applies them, the ui holds no id grammar
   Q5 d built (job sagebrush-q5), all merged to main, not pushed:
