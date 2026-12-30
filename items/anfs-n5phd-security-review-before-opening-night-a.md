@@ -25,3 +25,9 @@ The person (2026-12-30, answering mesa anfs-zud2s): "after the dust settles, but
 4. A sanity check of the release path (vrm, the tap, trusted publishing, signing).
 
 Done when every finding is fixed or accepted by the person in writing, before anything is announced.
+
+## Log
+
+### 2026-12-30
+
+- The person's go (2026-12-30): anfsd's start sweep deletes the 702 leftover $TMPDIR/anfs-rpc.* directories on this Mac (107 non-empty, old call outputs, some with secrets; never opened) once the fix (job turret-rpc) lands.
