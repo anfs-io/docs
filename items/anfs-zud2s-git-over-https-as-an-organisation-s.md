@@ -5,7 +5,6 @@ title: "Git over https as an organisation's GitHub App: a credential helper mint
 kind: plan
 state: draft
 unit_id: secrets
-needs: person
 tags: [security, fleet]
 refs: [anfs-bjxsp, anfs-s4i38, anfs-0mi2s]
 name: mesa
