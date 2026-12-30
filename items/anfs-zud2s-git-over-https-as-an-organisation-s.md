@@ -134,4 +134,5 @@ cache directory); the app itself, the person's in GitHub (uninstall, delete).
 
 ### 2026-12-30
 
+- Plan 1 ff-merged into kernel main (aa20715b, not pushed): git-credential.bats 15/15, path.bats 13/13 (its register lists updated); ownership, layering, calls clean; settings/runner/isolation fails as on main. Job removed. The command waits on Q1
 - Spec and Plan written; built and tested lib/anfs/github-app.sh and git-credential.sh against a fake GitHub API (kernel aa20715b on mesa-build); Q1 to Q3 to the person
