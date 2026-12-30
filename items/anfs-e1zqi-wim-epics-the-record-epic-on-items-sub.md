@@ -98,6 +98,8 @@ items: the record and its lint (FORMAT.md), the commands, the migration, then sh
 
 **Decided:** (the person, 2026-12-31) Q14, "100% yes": two document types, `type: item` (the workflow) and `type: document` (none); every sort is a `kind:` inside one: item kinds task, bug, plan, idea, epic; document kinds component, feature, report, glossary, adr, note. A kind may carry a lifecycle `status` field with declared values (an ADR proposed to accepted, a component active to retired); the workflow (states with their categories, blocking, the queue, done) is the item type's alone. Each kind's fields are declared in Quire's schema; reflection works over (type, kind). Reverses report as a type of its own and unit as a type.
 
+**Decided:** (the person, 2026-12-31) Q12, "100% yes": the extensible store is a plan of its own: Quire's schema with the two types and every kind (Q14), wim's one set of verbs by reflection with capabilities (Q10), a store's `quire.yml` declaring over the schema (what it declares, and its name, in Rails' nomenclature: Q15). crag becomes the epics on top (the epic kind, `epic_id`, the rollup). The first slice, today, for cnfs: the epic kind and `epic_id` in Quire's schema, `quire.yml`'s presence validation, cnfs's store requiring `epic_id` on open items, `wim list --epic_id` and `wim update <id> epic_id=` through the item verbs; reflection and the document kinds after Friday.
+
 ## Log
 
 ### 2026-12-30
