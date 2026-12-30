@@ -7,6 +7,7 @@ state: draft
 unit_id: wsm-spaces
 blocked_by_ids: [anfs-imyze, anfs-gu7u9]
 needs: person
+tags: [fleet]
 name: ledge
 created_at: "2026-12-30T10:24:13+08:00"
 generated: {by: claude, at: "2026-12-30T10:24:14+08:00"}
