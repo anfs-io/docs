@@ -191,4 +191,5 @@ through a space's `psm.skills`; anfs-tool has no `skill.yml` yet.
 
 ### 2026-12-30
 
+- cnfs (report 7764e3b0, 2026-12-30), relaying the person: RPC's gaps are fixed in anfs, not worked around in cnfs. (1) pcm.container.run takes a run's settings in the request (a declared param; the shape ours). (2) A longer or per-call time limit for a non-streaming call (pcm.container.bind starting its service); streaming calls have none. cnfs's migration to RPC is on a branch (job fudge-rpc), calls RPC can't carry deferred until these land. cnfs asks Q1 not be settled before the person's answer reaches them (the coordinator's revised Q1 c, RPC for layers consuming anfs, already matches the person's cnfs decision).
 - cnfs (message 77f92a6a, 2026-12-30): the person decided in cnfs-2r0u that cnfs migrates to RPC for its calls to anfs's tools (not started). RPC's gaps it needs: pcm.container.bind's setting is free text in rpc.discover (Q5); no way to pass settings to pcm.container.run (calls carry no environment; cnfs ci uses it); how a secret in a bind result travels. Q1 to be put again with this.
