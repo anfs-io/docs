@@ -170,4 +170,5 @@ against `git ls-remote` (origin/main was current for every repository).
 
 ### 2026-12-30
 
+- (claude-code) The fresh-Mac path walked on paper and in dry runs (v0.52.0 in a temp HOME, fakes first): The install, step by step, and Gaps before Thursday, 13, most blocking first: she gets v0.52.0 (133 kernel commits behind main, 38 unpushed, the package-root fix 7fe93523 among them) unless 0.53.0 is released; extensions at main skew against core at its tag; Bitwarden and vsm not ready; Claude Code and the umbrella skill not in setup.
 - The person (2026-12-30 21:00): the demo moves to Friday 2027-01-01 19:00 Singapore time, joined with the onboarding: the installation demoed all the way through to the usability, in one go. Thursday afternoon the person's fresh-Mac test stands. Freeze: nothing merged or restarted on Friday after 17:30.
