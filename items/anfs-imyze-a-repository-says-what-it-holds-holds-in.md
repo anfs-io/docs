@@ -95,6 +95,8 @@ verbs: `wsm repo find <directory> [--space S] [--write]`). Rec: yes.
 
 **Decided:** (the person, 2026-12-30) R4, the person's, reversing Q3's "presence, not a declaration": `space.yml` is a manifest of the kinds a space holds: a child space holds a kind only if its `space.yml` declares it (`resources: [people, targets]`), committed and reviewed in git; the root holds every kind without declaring it (R1, R13). A write with `--space S` goes in S exactly, for a kind S declares, the tool creating its directory on the first write (nobody makes it by hand); for a kind S doesn't declare it is refused, naming the spaces that do and how to add it (a line in space.yml, or wsm's command). Writes never walk up; reads and names look up the tree (R9). `wsm validate` reports a kind's directory no declaration covers and a declared kind no tool provides. `--space` replaces `--repository` and `--source`.
 
+**Decided:** (the person, 2026-12-30) R3 closed: the escape hatch (a space's records in a repository of its own, `instances: true`) is taken out of the merge, its code kept on a tag, and moved to its own item, anfs-ct7lo (tagged post-curtain: after release 1.0). Every record lives in the `.anfs`. "Presence still matters, but it's declared, not made" (R4).
+
 ## Log
 
 ### 2026-12-30
