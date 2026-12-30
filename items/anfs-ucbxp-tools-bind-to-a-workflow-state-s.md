@@ -132,8 +132,7 @@ The venture-workflow job and branch are removed (the person, 2026-12-30: "can go
       wrong in the ui's lists until a later item. Against: a store's workflow half-applied.
    Rec: a.
 
-**Needs the person:** Q6 (a choice). The rest of the chain (zinc, optic, bangle, island,
-sagebrush) waits on egret.
+**Decided:** (the person, 2026-12-30) Q6 c: not now. egret builds Q1-Q5 (the store's workflow in `quire.yml`, wim's checks on write and in validate, `--words`, tags); dsmd's view keeps Quire's state names, so a store's own states are right in the CLI and not yet in the ui's lists. The view learning the categories is anfs-fk6i1, tagged customization: after the rest of the functionality, before opening night.
 
 ## Log
 
