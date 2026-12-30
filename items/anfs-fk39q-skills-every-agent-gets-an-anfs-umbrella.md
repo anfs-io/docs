@@ -251,6 +251,8 @@ below inherits them) or in its packages' `skills:`.
 Q1. **Delivery by the package**: build step 5, `package.yml` `skills:` installed and removed with
 the package under the claim `package:<org>/<package>`, at the user scope for every harness. Rec: yes.
 
+**Decided:** (the person, 2026-12-30) Q1 c1: a package asks for its skill through `depends:` (`skills/<name>`), no `skills:` key; skills gain a `skill.yml` beside SKILL.md (euh1y anfs-euh1y's first step, built here, first) with `requires:`, resolved recursively by psm and checked by the validator; every skill requires the umbrella, named `anfs` (not anfs-kernel: it covers all of anfs). The system stack keeps the umbrella and the skills no package owns.
+
 Q2. **One skill per tool, covering the kinds it owns**, not a second set per kind; a resource
 kind names its skill (`meta.kinds[].skill`), so pcm-containers is pcm's and teaches containers.
 Rec: yes.
