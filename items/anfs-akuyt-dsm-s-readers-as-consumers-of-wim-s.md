@@ -3,11 +3,12 @@ type: item
 id: anfs-akuyt
 title: "dsm's readers as consumers of wim's contract: index, Q&A, refs, attachments, validate"
 kind: plan
-state: ready
+state: done
 unit_id: dsm
 blocked_by_ids: [anfs-o3ny7]
 name: optic
 created_at: "2026-12-28T11:25:27+08:00"
+closed_at: "2026-12-30T13:14:49+08:00"
 generated: {by: claude-code, at: "2026-12-28T11:25:20+08:00"}
 ---
 
@@ -136,6 +137,7 @@ and timings logged (a live read over 25% slower stops it for the person), this i
 
 ### 2026-12-30
 
+- state: ready → done (claude): merged in kernel e1a10aaa, 59f7354f
 - Merged ff-only to kernel main e1a10aaa, then 59f7354f. The first merge broke the live dsm validate (222 xref fails): with rsm installed, reports (id: prefix too) come first in the kinds register and became the items' directory; 59f7354f takes the id: prefix kind that declares type: (meaning.bats seeds the register reports first, failing without it); live dsm validate 0 fails since. Built: steps 1-4 (the route: the kinds register's type:, wim's items declare item-type show --json, cached beside the index per store version; categories for validate's name rule, the glossary, notices, migrate; the declared directory for the index, refs, Q&A; the id grammar once, dsm store show --json's id_pattern) and step 5's links (unit_id and blocked_by_ids, quire's data.bats exact). Left to sagebrush's third (anfs-89xei, on .store-side-allow): record_links.store_id and dsm show's refs and backlinks reading record_links (dsmd's view reads record_links too, runtime reads.go:161; the external field's split is seaside's Step A), the loader's second parse of items' fields, units/ in the index and refs, docs.sh's walk, search's and the Q&A list's item fields, completion's open items, refs' token check, rsm's create and update by text. Tests: dsm suites 151 ok (meaning.bats new, 4), wim, rsm, quire suites ok; core kinds-cache.bats 9-11 fail on main too; ownership, store-side (optic's debts paid or moved), layering, calls ok; tool validate wim, dsm, quire main's own fails only. Timings (load average 7-10, other agents running): main/after the merge (docs 2d6c8bb1/2ce270cb) wim validate 1730/1781 ms, dsm validate 5788/7002 (+21%: the type's call and its index check), graph 494/560, wim show 1660/1763, dsm show 1192/1249, wim list 467/540, dsm search 374/434, store show 121/133, agm hook 8028/8703, ui /items warm 54/55, item page warm 55/46; writes create 2434, update 5124, log 3044, validate --staged 316; smoke ok. bangle's 'before dill's phase 2 starts' cannot hold: phase 2a is running (another agent, its own files). No restart (no service's code changed).
 - Steps written (job optic-build, kernel 1ea845ad): the route (wim's meta dsm.type, cached), categories for dsm's state reads, the declared place for the index, refs and Q&A, the id grammar's one definition, links the schema's references with record_links.store_id; what it leaves goes to sagebrush's third
 
