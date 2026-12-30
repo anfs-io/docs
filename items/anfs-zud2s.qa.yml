@@ -1,0 +1,30 @@
+# The questions of anfs-zud2s and their answers (FORMAT.md 2.10). Written by dsm ask and
+# dsm answer (the ui's answer panel is dsm answer): not by hand.
+type: qa
+record_id: anfs-zud2s
+rounds:
+  - round: 1
+    asked_by: claude
+    session_id: bb8e0cfc
+    asked_at: "2026-12-30T15:07:13+08:00"
+    questions:
+      - id: Q1
+        prompt: 'Q1 Where the helper''s command lives (the library is built either way): (a) silo''s (anfs-4tfzx) forge tool, as its first slice, its name silo''s Q1; (b) core''s `anfs source credential ...`, beside `anfs source pull`, its consumer, no new tool; (c) another tool''s. Rec: a (vrm''s forge calls go there too, sbtb7 Q2; b would move later).'
+        kind: select
+        options:
+          - a
+          - b
+          - c
+        state: open
+      - id: Q2
+        prompt: 'Q2 How a node holds its organisation''s secrets before it can pull anything private (the secrets map''s repository is private, pulled with this very credential): (a) `fleet join` puts the node''s encrypted secrets on it beside its age key, updates later by fleet; (b) the map''s repository is public (SOPS keeps values encrypted; names and recipients readable); (c) OpenBao on rws''s lab over the tailnet, the node known by its join. Rec: a (sardine builds it; asked here as its first consumer).'
+        kind: select
+        options:
+          - a
+          - b
+          - c
+        state: open
+      - id: Q3
+        prompt: 'Q3 Where the helper is configured: a node''s global git config, one entry an organisation whose app resolves; on your Mac nothing in your own git config: automation gets it through its environment (silo Q5) and you keep SSH (starling Q3). Rec: yes.'
+        kind: bool
+        state: open
