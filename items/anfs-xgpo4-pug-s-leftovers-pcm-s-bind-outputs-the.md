@@ -22,3 +22,9 @@ Found by arrow's fix (anfs-cqhf5, report f770e4b7, 2026-12-30): three names pug'
 3. **agm's sandbox record** (`ANFS_SANDBOX_WAS_<NAME>`, `ANFS_SANDBOX_IS_<NAME>` in agm.sh and job.sh) keeps an old prefix; the code agrees with itself and works; pug's table names `_ANFS_SANDBOX_IS_ANFS_SANDBOX`, which the code never makes. Renaming changes the person's live shell snippet and drops the record of a sandbox open at that moment. Rec: rename to `_ANFS_SANDBOX_WAS_<NAME>` / `_ANFS_SANDBOX_IS_<NAME>` and correct the table, landed when no job sandbox is open, the snippet's change shown.
 
 Also: pmm's provision.bats test 18 ("nothing in the repository names a PIM_ variable") fails on main: its grep finds renames.tsv:328-330; exclude renames.tsv. nats kv.bats:12 unsets `"${!ANFS_NATS_@}"` twice (harmless).
+
+## Log
+
+### 2026-12-30
+
+- Decided (the person, 2026-12-30, given in cnfs/technical: note aa494e66): Q1 the Rec: every bind output ANFS_PCM_<DEP>_<KEY>, <DEP> the consumer's own name for the dependency, the organisation left out for now (a local name per dependency, db: anfs/postgres, if a consumer ever needs two of one kind). Urgent: cnfs's GlitchTip is down until it lands.
