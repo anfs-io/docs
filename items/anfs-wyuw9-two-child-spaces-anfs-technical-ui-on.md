@@ -23,6 +23,8 @@ The person (2026-12-30): agents are ramping up and the coordinator's chat covers
 
 Made by wsm commands the person runs (the end-to-end test; restructure by command, never by hand); where a command is missing, an item.
 
+**Decided:** (the person, 2026-12-30) the coordinator watches its own load and proposes a child space when it crosses a threshold: one or two major topics are fine; four or five at once, with heavy traffic from other agents, is the signal ("we're getting a lot of ui stuff: let's put someone in charge"). Manual first (the coordinator proposes it to the person, they make it together), automated later. The new space's coordinator reports up through its parent's report (a space's report composes its child spaces': `composition: true`), its reporting line. "Just like how a company actually works." The word for it (the person proposes "hire") is settled through domain-modeling.
+
 ## Questions
 
 1. Whether the ui child space waits for seaside too, or comes first (it needs no link across stores).
