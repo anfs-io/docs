@@ -3,11 +3,12 @@ type: item
 id: anfs-tzel4
 title: "The store-side ratchet: dsm's store engine naming another kind's field or place fails"
 kind: task
-state: ready
+state: done
 unit_id: dsm
 blocked_by_ids: [anfs-vpwr0]
 name: resin
 created_at: "2026-12-28T18:21:52+08:00"
+closed_at: "2026-12-30T09:45:40+08:00"
 generated: {by: claude-code, at: "2026-12-28T18:21:44+08:00"}
 ---
 
@@ -108,6 +109,7 @@ above pass but main's own fails; the smoke; the timings logged; this item done.
 
 ### 2026-12-30
 
+- state: ready → done (claude): merged in kernel 22c886cf
 - Merged ff-only to kernel main 22c886cf (tests/store-side.sh, its allow list of 35 debts each on optic, island or sagebrush, the store-side row of anfs tool validate, dsm's docs kind's fields). Tests: store-side.bats 8/8; ownership.bats 2, 6, 8, 11 fail on main too; tool.bats 29/29; ownership, layering, calls ok; tool validate dsm, wim, rsm, agm ok. Timings: no tool's runtime code changed, so the live and bench sets are main's of e3b8b0ab (wim validate 2086 ms, dsm validate 7209, wim show 2821, ui /items warm 1561, wim create 2595, update 5555, log 3362, item validate --staged 330); the ratchet itself 1.1 s (ownership.sh 3.1 s). Smoke after the merge on a scratch clone: create, update, log, both validates 0 fails, the twenty's front matter unchanged. No restart (no service's code changed).
 - Plan written (job resin-build, kernel e3b8b0ab): the store-side rules from the kinds' declarations in lib/anfs/ownership.sh, tests/store-side.sh and .store-side-allow with today's 35 hits (optic, island, sagebrush), anfs tool validate's store-side row, AGENTS.md's Checked line; tests, undo, timings and done-when in the Plan
 

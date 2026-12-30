@@ -22,7 +22,6 @@ Its open items came here from the units they were filed under before dsm had its
 - [anfs-o3ny7](../items/anfs-o3ny7-the-store-engine-s-write-boundary-wim.md) task, ready: The store engine's write boundary: wim hands it values, not text (write.sh's writer goes)
 - [anfs-wzp7s](../items/anfs-wzp7s-aliases-never-reused-not-even-after.md) task, ready: Aliases never reused, not even after their item closes (FORMAT 2.4 reversed)
 - [anfs-89xei](../items/anfs-89xei-the-document-layers-debts-refactored.md) plan, ready: The document layers' debts optic left, refactored, the timings taken again (sagebrush's third)
-- [anfs-tzel4](../items/anfs-tzel4-the-store-side-ratchet-dsm-s-store.md) task, ready: The store-side ratchet: dsm's store engine naming another kind's field or place fails
 - [anfs-1vgw0](../items/anfs-1vgw0-the-feature-catalog-parsed-once-by-wim.md) task, ready: The feature catalog parsed once, by wim; the store engine's copy goes (sagebrush's first)
 - [anfs-l2a6f](../items/anfs-l2a6f-the-units-decisions-and-the-glossary-s.md) task, ready: The units' decisions and the glossary's items read through wim, by dsm's declared route
 - [anfs-f6vqn](../items/anfs-f6vqn-dsm-bench-scale-search-common-queries.md) bug, ready: dsm bench/scale: search.common queries items_fts, renamed records_fts by mambo; the bench fails
@@ -75,6 +74,7 @@ Its open items came here from the units they were filed under before dsm had its
 - [anfs-yglr7](../items/anfs-yglr7-dsm-doc-create-attach-ignores-dry-run.md) bug, done: dsm doc create --attach ignores --dry-run, --from and --replace
 - [anfs-livyz](../items/anfs-livyz-wim-log-create-fails-on-a-large-item-the.md) bug, done: wim log create fails on a large item: the front matter read through a pipe gets SIGPIPE
 - [anfs-vpwr0](../items/anfs-vpwr0-the-quire-package-quire-s-specification.md) plan, done: The quire package: Quire's specification, JSON Schema and standard document types
+- [anfs-tzel4](../items/anfs-tzel4-the-store-side-ratchet-dsm-s-store.md) task, done: The store-side ratchet: dsm's store engine naming another kind's field or place fails
 - [anfs-2zt2u](../items/anfs-2zt2u-after-becomes-blocked-by-blocks.md) task, done: after becomes blocked by / blocks everywhere: data, schema, commands, ui, sdk
 - [anfs-rg1oy](../items/anfs-rg1oy-one-store-flag-names-a-store-its-id.md) task, done: One --store flag names a store (its id, repository id or label); --repo goes
 - [anfs-sujq3](../items/anfs-sujq3-dsmd-the-store-engine-kept-resident.md) plan, done: dsmd: the store engine kept resident, reads in milliseconds, with wim's rules, grants and events
