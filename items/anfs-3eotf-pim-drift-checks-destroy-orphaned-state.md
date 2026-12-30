@@ -7,7 +7,6 @@ state: draft
 unit_id: deploy
 blocked_by_ids: [anfs-w6lbp]
 name: cobbler
-needs: person
 created_at: "2026-12-22T17:15:20+08:00"
 generated: {by: claude-code, at: "2026-12-22T17:14:59+08:00"}
 ---
@@ -16,7 +15,7 @@ generated: {by: claude-code, at: "2026-12-22T17:14:59+08:00"}
 
 Deferred by the person (2026-12-22): to take up with fresh eyes. From the critical review in anfs-rdnl3 ("Critical review", numbered recommendations) and the first build's open questions in anfs-w6lbp. Nothing here is decided.
 
-**Decided:** (the person, 2026-12-30, relayed by cnfs/technical: note 5cea34cc) destroy is taken up now, apart from drift checks, orphaned state and import (still deferred): `pim deployment destroy <deployment>`, `-n` showing what goes, a deployment's dependents respected (destroyed in reverse order, or refused while a dependent stands), the person's confirmation asked every time (damaging: an agent never runs it for real). Why: cnfs writes a server blueprint of its own (cnfs-x33c), and a server that costs money needs a way to be removed. cnfs gets a note when it lands.
+**Decided:** (the person, 2026-12-30, relayed by cnfs/technical: note 5cea34cc) destroy is taken up now, apart from drift checks, orphaned state and import (still deferred): `pim deployment destroy <deployment>`, `-n` showing what goes, a deployment's dependents respected (destroyed in reverse order, or refused while a dependent stands), the person's confirmation asked every time (damaging; an agent runs it only after the person's go, with `-y --confirm <its exact address>`, never a bare `-y`: Q2 below, replacing "an agent never runs it for real"). Why: cnfs writes a server blueprint of its own (cnfs-x33c), and a server that costs money needs a way to be removed. cnfs gets a note when it lands.
 
 - Review 9: an anfsd rule runs `plan -detailed-exitcode` on a schedule, an event to the inbox; `pim destroy` in reverse order; a list of state with no deployment file; `import` blocks for what exists (the anfs.io zone).
 
@@ -49,26 +48,24 @@ never undone: it is the person's, confirmed every time (Q2), and an agent never 
    of pim's (record, outputs, state as they were; the destroy plan removed), says the log and
    `pim deployment destroy <address>` to retry, and stops the rest (refused: "not destroyed").
 6. Resources that hold data (Q3, `PIM_DESTROY_DATA`): a blueprint names them, per implementation,
-   in blueprint.yml's `data: {<implementation>: [<resource address>...]}` (a disposable one is not
-   named). `keep`: they are left out (`tofu plan -destroy -exclude=`), a `keep` row each; the
-   deployment's state stays with them in it (status `kept`; `--include-data` takes them too).
-   `destroy`: like the rest.
+   in blueprint.yml's `data: {<implementation>: {<resource address>: {description, disposable:
+   true}}}`; one marked `disposable: true` goes with the rest. `keep`: the others are left out
+   (`tofu plan -destroy -exclude=`), a `keep` row each in the plan and again after the run (they
+   may go on costing money); the deployment's state stays with them in it (status `kept`;
+   `--include-data` takes them too). `destroy`: like the rest.
 7. The event: `deployment.destroyed` (anfs_event_log, at the deployment's space), per deployment.
 8. Tests (fake resolver, the lab's built-in provider: no account, no network): the plan, the
    refusal and the cascade's order, the confirmation (77, -y without --confirm, the wrong name, a
    typed answer), a failed destroy leaving the state, the event, data kept. README, the
    pim-blueprints skill's deployment part. cnfs/technical gets a note.
 
-**Needs the person:** three questions, each behind one switch in pim's library (the answer is a
-one-line change; built with the recommendations):
-
-- Q1, dependents: a, destroy dependents first in reverse order, all shown by `-n` and named in
-  the confirmation; b, refuse while one stands, naming them. Rec: a.
-- Q2, who runs it: a, a person's terminal prompt only; b, a person's terminal prompt, or an agent
-  with `-y --confirm <exact address>`, never a bare `-y`. Rec: b.
-- Q3, resources holding data: a, destroyed like the rest; b, kept unless the blueprint leaves
-  them off its `data:` list (disposable) or `--include-data` is given, `-n` saying what is kept.
-  Rec: b.
+**Decided:** (the person, 2026-12-30, via cnfs/technical: note dd552dc9) Q1 a: dependents
+destroyed first, in reverse order, all shown by `-n` and named in the confirmation. Q2 b: a
+person's terminal prompt, or an agent after the person's go with `-y --confirm <its exact
+address>`, never a bare `-y`. Q3 b: what holds data kept unless the blueprint marks it disposable
+or `--include-data` is given; what is kept listed by `-n` and again after the destroy (it can go on
+costing money); how a blueprint marks a resource disposable documented (pim's README, the
+pim-blueprints skill) for cnfs-x33c. Each is a switch in pim's destroy.sh, its other value tested.
 
 ## Log
 
