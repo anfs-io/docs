@@ -1,0 +1,27 @@
+---
+type: item
+id: anfs-6blnc
+title: "The extensible store: Quire's schema, a store's model, wim's verbs by reflection"
+kind: plan
+state: draft
+unit_id: dsm
+name: yardstick
+created_at: "2026-12-31T06:19:16+08:00"
+generated: {by: claude, at: "2026-12-31T06:19:16+08:00"}
+---
+
+# The extensible store: Quire's schema, a store's model, wim's verbs by reflection
+
+## Why
+
+crag (anfs-e1zqi) Q12, the person (2026-12-31): the store is extensible by declaration, never by code. Decided on crag: Q10 (one set of verbs by reflection, behaviour as capabilities), Q13 (`type:` OKF's document type), Q14 (two types, item and document, every sort a kind), Q15 (a store's `quire.yml` is its model over Quire's schema: kinds, enums, defaults, validates with if/unless; never a field, kind or association). Read crag's Decided lines first.
+
+## What
+
+1. **The first slice, today, for cnfs** (crag Q12): the epic kind and `epic_id` (with `parent_id` same-kind, Q2) in Quire's item schema; `quire.yml`'s `validates` (presence with `if:` by category to begin, inclusion, format, length) applied by wim and `Anfs::Model`; `wim list --epic_id` and `wim update <id> epic_id=` through the item verbs. cnfs writes its own `quire.yml`.
+2. Quire's schema: `type: item|document`, every kind declared (item: task, bug, plan, idea, epic; document: component, feature, report, glossary, adr, note), a kind's lifecycle `status`.
+3. wim's verbs by reflection over (type, kind): fields, values, required and references from the schema at run time; capabilities (workflow, log, rollup); the per-type commands go.
+4. The ui and the SDK by the same reflection.
+5. The glossary round: Quire, schema, model, document type, kind, workflow, status, capability, reflection, component, epic.
+
+Steps 2-5 after Friday. The rename unit to component is anfs-ootps (deferred).
