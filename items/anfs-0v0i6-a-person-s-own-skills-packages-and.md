@@ -29,3 +29,5 @@ A person's things are part of their person entry (a resource the organisation ke
 4. Privacy and access: entries in a repository everyone in the organisation can read are fine for choices, never for secrets (those stay vsm's and sardine's, anfs-ftkl4); whether a person's AGENTS.md is private to them.
 5. A person in several organisations (the person: anfs, Roteoh, rws...): one entry where (their home organisation), the others pointing at it.
 6. The words (domain-modeling): no new term if "person" and its fields carry it.
+
+**Decided:** (the person, 2026-12-30, "y all") the way forward: a person's things (their chosen skills and packages, their AGENTS.md) live in their person entry and travel with them to their devices, with no repository per person; an entry holds selectors (anfs-2fev4: `anfs/ --audience user`), not lists of names. Its numbered questions are settled with fleet's devices and hrm's people.
