@@ -25,6 +25,8 @@ Made by wsm commands the person runs (the end-to-end test; restructure by comman
 
 **Decided:** (the person, 2026-12-30) the coordinator watches its own load and proposes a child space when it crosses a threshold: one or two major topics are fine; four or five at once, with heavy traffic from other agents, is the signal ("we're getting a lot of ui stuff: let's put someone in charge"). Manual first (the coordinator proposes it to the person, they make it together), automated later. The new space's coordinator reports up through its parent's report (a space's report composes its child spaces': `composition: true`), its reporting line. "Just like how a company actually works." The word for it (the person proposes "hire") is settled through domain-modeling.
 
+**Decided:** (the person, 2026-12-30) no new glossary term yet: the words come after doing it once; and they are the person's words, human-friendly ("put someone in charge"), never "make a child space" (the technical how). The order: (1) after the demo, the person and the coordinator do it by hand with wsm's commands (`wsm create`, the child space on its parent's store, reporting up: nothing more); (2) then the ui's first write action: a button on a space's page, a dialog asking its name and what it is for (later: which items go with it, whether it gets a store of its own; first only the simple case), calling wsm's command through RPC (a method with its grant; the CLI first, then its ui, the space's rule). "And so then a new coordinator is born."
+
 ## Questions
 
 1. Whether the ui child space waits for seaside too, or comes first (it needs no link across stores).
