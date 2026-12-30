@@ -5,6 +5,7 @@ title: "gam: a command on PATH, written-back credentials kept, profiles (roteoh'
 kind: bug
 state: draft
 unit_id: vsm
+tags: [fleet]
 name: keystone
 created_at: "2026-12-30T11:35:08+08:00"
 generated: {by: claude, at: "2026-12-30T11:35:09+08:00"}
