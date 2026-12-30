@@ -7,6 +7,7 @@ state: draft
 unit_id: operations
 name: flurry
 created_at: "2026-12-30T20:06:37+08:00"
+tags: [security, opening-night]
 generated: {by: claude, at: "2026-12-30T20:06:38+08:00"}
 ---
 
