@@ -3,11 +3,12 @@ type: item
 id: anfs-s8q3a
 title: "The ui holds no part of Quire: its states, priorities and file pattern from wim's commands"
 kind: task
-state: ready
+state: done
 unit_id: ui
 blocked_by_ids: [anfs-vpwr0]
 name: turnip
 created_at: "2026-12-28T18:21:20+08:00"
+closed_at: "2026-12-30T08:33:26+08:00"
 generated: {by: claude-code, at: "2026-12-28T18:21:12+08:00"}
 ---
 
@@ -79,6 +80,7 @@ written and logged 2026-12-30 before any code): Merge C, kernel's wim ui plugin.
 
 ### 2026-12-30
 
+- state: ready → done (claude)
 - Built and merged (kernel 33c4efe4, job dill-1, dill's phase 1 step 5): WimUi::Workflow reads each store's states, closed states and priorities from its item type; STATES, PRIORITIES, CLOSED and ITEM_FILE gone; the board's columns and the list's groups still name states (phase 2's board)
 
 ### 2026-12-28

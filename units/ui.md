@@ -16,7 +16,6 @@ reached on localhost and the tailnet only; never outside-facing. Its conventions
 - [anfs-0ha10](../items/anfs-0ha10-one-ui-anfs-ui-a-common-package-with.md) plan, ready: One ui: anfs/ui a common package with core's pages; anfs, fleet, pcm and pmm add plugins
 - [anfs-k8nhl](../items/anfs-k8nhl-evaluate-anfs-s-ui-as-a-desktop-app.md) idea, ready: Evaluate: anfs's ui as a desktop app (Electron, Tauri, a native shell, a PWA, Herdr mods)
 - [anfs-m8uj0](../items/anfs-m8uj0-ui-lifts-from-backlog-md-on-wim-s.md) plan, ready: ui lifts from Backlog.md on wim's commands: graph, peek, stats, board, search, waiting, overlap
-- [anfs-s8q3a](../items/anfs-s8q3a-the-ui-holds-no-part-of-quire-its-states.md) task, ready: The ui holds no part of Quire: its states, priorities and file pattern from wim's commands
 - [anfs-hcn1g](../items/anfs-hcn1g-ui-dev-reload-an-edit-to-views-events-rb.md) bug, draft: ui dev reload: an edit to views/events.rb breaks pages until a restart (no Views::FilterSidebar)
 - [anfs-mt33x](../items/anfs-mt33x-ui-questions-from-anfs-kygen-the-pager.md) task, draft: UI questions from anfs-kygen: the pager, the header's counts, Commands' place, the old 'Activity'
 - [anfs-3u87v](../items/anfs-3u87v-ui-auth-tailscale-identity-passkeys.md) idea, draft: ui auth (Tailscale identity, passkeys later) and a browser CLI for agents (chrome-devtools-axi)
@@ -105,6 +104,7 @@ reached on localhost and the tailnet only; never outside-facing. Its conventions
 - [anfs-54g1f](../items/anfs-54g1f-one-path-helper-in-the-ui-kit-path.md) task, done: One path helper in the ui-kit: path(record) from ActiveModel's route key, as Rails has
 - [anfs-zdd5z](../items/anfs-zdd5z-the-ui-s-rail-no-longer-auto-hides-it.md) bug, done: The ui's rail no longer auto-hides: it should show on hover and slide back
 - [anfs-0326r](../items/anfs-0326r-an-item-s-page-and-its-questions-scroll.md) bug, done: An item's page and its questions scroll together: each pane should scroll on its own
+- [anfs-s8q3a](../items/anfs-s8q3a-the-ui-holds-no-part-of-quire-its-states.md) task, done: The ui holds no part of Quire: its states, priorities and file pattern from wim's commands
 - [anfs-8a2g5](../items/anfs-8a2g5-seaside-step-b-anfs-model-associations.md) task, done: Seaside Step B: anfs-model associations on the quire-record seam
 - [anfs-klmu0](../items/anfs-klmu0-the-ui-s-base-in-one-merge-dsmd-anfs.md) plan, done: The ui's base in one merge: dsmd, anfs-model's models, the items list and an item's page
 - [anfs-a58qo](../items/anfs-a58qo-the-first-ui-page-after-a-store-commit-3.md) task, done: The first ui page after a store commit: 3.7 s, keel's budget 1 s
