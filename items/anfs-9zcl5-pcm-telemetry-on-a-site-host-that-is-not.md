@@ -3,10 +3,11 @@ type: item
 id: anfs-9zcl5
 title: "pcm-telemetry on a site host that is not the backplane: nothing installs pcm for its account"
 kind: task
-state: draft
+state: dropped
 unit_id: deploy
 name: mirror
 created_at: "2026-12-17T23:35:20+08:00"
+closed_at: "2026-12-30T14:23:58+08:00"
 generated: {by: claude-code, at: "2026-12-17T23:26:48+08:00"}
 ---
 
@@ -21,3 +22,9 @@ rootless setup or `anfs src add stack`; the playbook refuses with what to do ("h
 Fix: a hosts-layer role (the backplane's, or a `site_host` role) that installs anfs for the
 automation user (core's installer, then `ppm install pcm`, `anfs src add stack`), subuids for
 rootless podman, and lingering; or run pcm-telemetry as a named service account the role makes.
+
+## Log
+
+### 2026-12-30
+
+- state: draft → dropped (claude): moved to rws/technical: rws-w4uk (talc Q12; ctm and cim are rws's)

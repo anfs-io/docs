@@ -128,7 +128,6 @@ deployment's own `main.tf`, and `.env.schema` for targets and blueprints.
 - [anfs-sui8l](../items/anfs-sui8l-the-website-s-content-shipped-on-merge.md) plan, ready: The website's content shipped on merge, and static-site's assets from another space
 - [anfs-7f58](../items/anfs-7f58-kubernetes-on-rws-s-proxmox-cluster-wrap.md) idea, draft: Kubernetes on RWS's Proxmox cluster: wrap it (as anfs does) or use Helm and kubectl as they are
 - [anfs-mnbg](../items/anfs-mnbg-catalog-vocabulary-e-the-resources-kind.md) plan, draft: Catalog vocabulary (e): the blueprints/ kind and its tool (design only)
-- [anfs-9zcl5](../items/anfs-9zcl5-pcm-telemetry-on-a-site-host-that-is-not.md) task, draft: pcm-telemetry on a site host that is not the backplane: nothing installs pcm for its account
 - [anfs-zzez3](../items/anfs-zzez3-reminder-the-home-folder-cleanup-and.md) task, draft: Reminder: the home folder cleanup and ~/apex (from the untracked-projects audit, 2026-12-22)
 - [anfs-rdnl3](../items/anfs-rdnl3-milestone-a-newcomer-deploys-a-website.md) plan, draft: Epic: a newcomer deploys a website from the ui (docs, org pages, pim, one Deploy button)
 - [anfs-10ax8](../items/anfs-10ax8-pim-pinned-blueprints-and-providers-the.md) plan, draft: pim: pinned blueprints and providers; the orchestrator and its Terragrunt tripwire
@@ -192,6 +191,7 @@ deployment's own `main.tf`, and `.env.schema` for targets and blueprints.
 - [anfs-omde1](../items/anfs-omde1-cim-anfs-tool-check-fails-on-site-new.md) bug, dropped: cim: anfs tool validate fails on site new and device define --help (too long, too wide)
 - [anfs-trf70](../items/anfs-trf70-cim-the-vyos-kind-s-disks-default-to.md) bug, dropped: cim: the vyos kind's disks default to local-lvm; a ZFS node has local-zfs, and replication needs ZFS
 - [anfs-vmjje](../items/anfs-vmjje-cim-a-guest-a-network-or-service-apply.md) idea, dropped: cim: a guest a network or service apply makes is replicated only at the next cim cluster apply
+- [anfs-9zcl5](../items/anfs-9zcl5-pcm-telemetry-on-a-site-host-that-is-not.md) task, dropped: pcm-telemetry on a site host that is not the backplane: nothing installs pcm for its account
 - [anfs-gdchr](../items/anfs-gdchr-cim-no-layer-gives-storage-local-the.md) task, dropped: cim: no layer gives storage local the snippets and import content the kinds need
 - [anfs-vuxkp](../items/anfs-vuxkp-cim-a-cim-upgrade-alone-marks-every-host.md) bug, dropped: cim: a cim upgrade alone marks every host changed, blocking the cluster layer
 - [anfs-gibtt](../items/anfs-gibtt-cim-resolvers-pve1-and-pve3-s-dns.md) bug, dropped: cim resolvers: pve1 and pve3's DNS drifted after a restart; node_exporter not running
