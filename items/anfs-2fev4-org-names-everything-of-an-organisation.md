@@ -60,3 +60,9 @@ confirms does, as today.
 6. Docs: cli.sh's LISTS, table.sh's header, AGENTS.md. Tests: table.bats (trailing /, `!`,
    meta), a selects tool in table.bats, ppm's and psm's bats for `<org>/`, globs, a filter, `!`,
    -n's plan and the question.
+
+## Log
+
+### 2026-12-31
+
+- landed in kernel main (dd2384f2): actions select as their list does (cli_cmd --selects, cli_select); <org>/, !<glob>, a key's singular, meta: keys (one no row has: 64); ppm and psm install/remove wired; the fix suite's failing files all fail on main
