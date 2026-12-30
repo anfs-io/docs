@@ -290,6 +290,8 @@ Q12. **Others' tools**: once the check lands, a message to cnfs/technical's and
 rws/technical's coordinators (agm message): their tools' skills are theirs (`cnfs`, cim likely);
 rjayroach's three are the person's. Rec: yes.
 
+**Decided:** (the person, 2026-12-30, "y all", revising Q1's delivery, Q3 and Q6's scope) the user scope holds only what the person chooses: their AGENTS.md and their own skills (today through their rjayroach source, later through their person entry, spider anfs-0v0i6), never anfs's tool skills by default. Every space gets the `anfs` umbrella by default and lists the rest in `psm.skills` as selectors (`<org>/`, `<org>/<name>`, with the list's filters: `anfs/ --audience user`, anfs-2fev4). A space skill's `requires:` is met from the user scope when already there (Q13 yes). `skill.yml` gains `audience: user|developer` (open-ended metadata, filterable). A package names its skill for the validator (Q11), never installs it: Q1's `depends: skills/<name>` is dropped (its ppm tracker fix is kept). The held steps resume after anfs-2fev4's selector lands.
+
 ## Log
 
 ### 2026-12-30
