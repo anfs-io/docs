@@ -67,6 +67,7 @@ allow-list, the telemetry stack.
 - [anfs-yj9gd](../items/anfs-yj9gd-each-organisation-s-ssh-hosts-on-a.md) idea, draft: Each organisation's ssh hosts on a machine, from its fleet: not in another's package
 - [anfs-s4i38](../items/anfs-s4i38-a-node-reads-its-organisation-s-private.md) idea, draft: A node reads its organisation's private .anfs without a person's GitHub key
 - [anfs-0v0i6](../items/anfs-0v0i6-a-person-s-own-skills-packages-and.md) idea, draft: A person's own skills, packages and AGENTS.md travel with them: in their person entry
+- [anfs-mpxvm](../items/anfs-mpxvm-who-may-publish-on-my-bus-a-publishers.md) plan, draft: Who may publish on my bus: a publishers list, declared event types, consent by default deny
 - [anfs-9rxb](../items/anfs-9rxb-telemetry-for-an-rws-site-proxmox.md) plan, done: Telemetry for an RWS site: Proxmox, TrueNAS, router into pcm's telemetry (metrics, logs, alerts)
 - [anfs-9m4r](../items/anfs-9m4r-telemetry-dashboards-the-site-provider.md) task, done: telemetry dashboards: the site provider, vendored and pinned dashboards
 - [anfs-ae0v](../items/anfs-ae0v-telemetry-0-4-0-victorialogs-syslog-on.md) plan, done: telemetry 0.4.0: VictoriaLogs, syslog on 1514, the journald endpoint
