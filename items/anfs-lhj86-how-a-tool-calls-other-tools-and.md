@@ -187,6 +187,8 @@ through a space's `psm.skills`; anfs-tool has no `skill.yml` yet.
   mountain's delivery lands. Reverses nothing.
 - Rec: a.
 
+**Decided:** (the person, 2026-12-30, given in cnfs/technical: message 026cd381) Q1 c: a layer that consumes anfs (cnfs, products, another organisation's tools) calls anfs's tools through RPC; anfs's own tools go on calling each other's commands. RPC's gaps are fixed in anfs, never worked around in a consumer (report 7764e3b0): a run's settings as a declared param, a per-call time limit for a non-streaming call, how a secret in a bind result travels. Q2-Q6 open.
+
 ## Log
 
 ### 2026-12-30
