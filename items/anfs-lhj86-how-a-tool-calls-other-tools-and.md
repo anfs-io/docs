@@ -186,3 +186,9 @@ through a space's `psm.skills`; anfs-tool has no `skill.yml` yet.
 - To do (a): the two skills' blocks and anfs-tool's `skill.yml` with `audience: developer` when
   mountain's delivery lands. Reverses nothing.
 - Rec: a.
+
+## Log
+
+### 2026-12-30
+
+- cnfs (message 77f92a6a, 2026-12-30): the person decided in cnfs-2r0u that cnfs migrates to RPC for its calls to anfs's tools (not started). RPC's gaps it needs: pcm.container.bind's setting is free text in rpc.discover (Q5); no way to pass settings to pcm.container.run (calls carry no environment; cnfs ci uses it); how a secret in a bind result travels. Q1 to be put again with this.
