@@ -211,6 +211,41 @@ turnip done; dill's phase 1 logged done.
 
 ### 2026-12-30
 
+- Phase 1 built and merged (job dill-1): Merges A, B and C, the timings within budget, the pages live; anfs-jwm19 (the no-priority sort) needs the person
+  Merged ff-only: kernel 632f78ef, 750d8771, ebb6c724 (Merge A: dsm fills record_changes; wim graph
+  show --all, ready_next_ids, in_scope, recommended, reason; wim stats show; rsm's items added and
+  closed from it), c365c6cb (a fix found by the smoke: an image in items/, its NULs, threw the
+  blob batch's count off and lost 513 of 8578 blobs, so records' first rows; only record files'
+  blobs are read now, a NUL a space; the live, cnfs and rws indexes rebuilt), 33c4efe4 (turnip),
+  9151aa66 (the sdk vendored), c78ca7e1 (the pages); sdk 3c34777 (Merge B). `anfs ui restart`
+  done; both pages answer live on 9292.
+
+  Timings (ms, best of 3; main 2026-12-30 then after; timings/ in the job's scratch): live graph
+  show --json 1044 to 558, --unit ui 577 to 487, wim show 2045 to 1711, list 488 to 510, list
+  --unblocked 791 to 803, dsm question list 314 to 325, rsm activity 14d 138507 to 124026, wim
+  count 59 to 77 (the job's shim: run from the worktree, 61 against 62); new reads: graph show
+  --all 730 (Q18: within 25% of 1044), stats show 912 (under 2000), stats --since all 977; ui
+  warm /items 56 to 45, /items/graph 19, /items/stats 5. Bench 5k: graph show 3765 to 599,
+  --unit 2103 to 1944, list --unblocked 1686 to 1681, stats show 664. The first /items/graph
+  after the ui's restart took 34 s (the restart's cold reads); 0.5 to 1 s cold after.
+
+  Proven: the named bats (graph, stats, index, facts, store-records, counts) and wim's, rsm's
+  and dsm's in the changed set (607 passed; the 15 fails main's too: registry, isolation, wsm
+  list 17-19 under agm job run, rpc-declared 13, settings 1, system 6); tool validate wim rsm
+  dsm as main's; the ratchets; the plugin's suite 136 runs (dimple Q1's fail is main's); the
+  ui's suite as main's (4 fails each); sdk model 129 runs (its fail, wim unit list --unit, is
+  sdk main's too), ruby 98 runs (on ruby 4.0.10: ruby/vendor/bundle is 4.0's, the shell's ruby
+  4.1 lacks minitest 5.27 and json 3.3.1); headless at 1440x900 and 390x844, light and dark, no
+  console errors, no overflow, on the job's ui and live. The smoke on a scratch clone: graph
+  show less its four keys is main's (184 rows), --all is the open items (584), the recommended
+  row is list --unblocked's head, stats' blocked and created agree with wim list's, create,
+  update, log create, wim and dsm validate 0 fails, twenty items' front matter unchanged; rsm
+  activity on 2026-12-16T12:00 to 2026-12-30T12:00: items added 779 to 783, closed 361 to 368,
+  each one an item made or closed after the before (06:22).
+
+  Undo: git revert c78ca7e1 9151aa66 33c4efe4 c365c6cb ebb6c724 750d8771 632f78ef on kernel
+  main, then `anfs ui restart`; sdk: git revert 3c34777. The index's record_changes rows stay
+  (schema 18, unread by main before this).
 - gathered by anfs-s6o0e (the person, 2026-12-30): the organisation's and spaces' home pages redesigned for people after dill, with the design tools' integration (toolbox) as the precursor.
 - Phase 1's build planned (job dill-1, rebased on kernel 7fe93523, sdk 2fb9c4d): Merge A (dsm fills record_changes, elk Q16 c; wim graph show --all, ready_next_ids, in_scope, recommended and reason; wim stats show; rsm's items added and closed from it), Merge B (the sdk), Merge C (turnip; the plain /items/graph and /items/stats pages); undo, smoke and timings in the Plan. Baseline on main being taken (timings/main-2026-12-30). Nothing waits on the person: elk Q15-Q18 are answered.
 
