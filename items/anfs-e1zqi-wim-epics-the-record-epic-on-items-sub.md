@@ -5,7 +5,7 @@ title: "wim epics: the record, epic_id on items, child epics, their order, deriv
 kind: plan
 state: draft
 unit_id: dsm
-blocked_by_ids: [anfs-s38n0]
+blocked_by_ids: [anfs-6blnc]
 needs: person
 name: crag
 created_at: "2026-12-27T13:56:36+08:00"
