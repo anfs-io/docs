@@ -6,6 +6,7 @@ kind: task
 state: ready
 unit_id: dsm
 blocked_by_ids: [anfs-ucbxp]
+tags: [fleet]
 name: zinc
 created_at: "2026-12-28T18:20:32+08:00"
 generated: {by: claude-code, at: "2026-12-28T18:20:23+08:00"}
