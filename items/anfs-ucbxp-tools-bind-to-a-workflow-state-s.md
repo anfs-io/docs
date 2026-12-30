@@ -133,7 +133,66 @@ The venture-workflow job and branch are removed (the person, 2026-12-30: "can go
 
 **Decided:** (the person, 2026-12-30) Q6 c: not now. egret builds Q1-Q5 (the store's workflow in `quire.yml`, wim's checks on write and in validate, `--words`, tags); dsmd's view keeps Quire's state names, so a store's own states are right in the CLI and not yet in the ui's lists. The view learning the categories is anfs-fk6i1, tagged customization: after the rest of the functionality, before opening night.
 
+## Plan
+
+Written 2026-12-30 (job egret-build, on kernel main 3198c094: resin and walnut merged), before any
+code (padlock Q12); Q1-Q6 decided.
+
+1. **Quire** (`packages/quire`): QUIRE.md says the store's `quire.yml` (Q1: at the store's root,
+   `item: {states, default_state, moves, tags}`, `words:`; no `kinds:`, "its kinds" corrected), the
+   moves (Q2) and the tags (Q5). `item.yml` unchanged (no `moves:`: any move).
+2. **wim reads it** (`_wim_quire`, wim.sh): Quire's type, then the store's `quire.yml` over it
+   (`$WM_SRC/quire.yml`; the store resolved when not yet), its problems kept for validate; the
+   type's JSON gains `moves` ({} any) and is the store's, so `wim item-type show` (and the ui's
+   type read, `packages/wim/ui/lib/workflow.rb`, unchanged) gives the store's states.
+3. **Bound to the category, never the name**, in wim: an item open or closed (`_wim_active`, the
+   load's jq, graph.sh's awk and its done-but-blocked rule), list's order by state, a unit's open
+   and done counts, the deferred tag (a state of the open category), the catalog's done mark and
+   the unmerged rule (the done category), `closed_at` written on entering the done or dropped
+   category and taken out on leaving, a new item's state (`default_state`; promote's too), the
+   empty `name:` (walnut's) for an open item. What can start (`--unblocked`, graph's next, stats'
+   ready now) is the store's last open state in its order (Quire's: ready).
+4. **The views** (views.sql): `temp.wim_cat` (each store's states and categories) when wim
+   fills it, else Quire's names (Q6 c: dsmd's view, and so the ui's lists, keep them until rocket,
+   anfs-fk6i1). wim fills it only for a store whose rows carry a state Quire's names lack: the list,
+   show and graph reads say so (`%` rows, as `?` says an unresolved entry) and are read again with
+   it, so a store on Quire's states costs nothing more.
+5. **The moves** (Q2): `wim update <id> state=` refuses a move `moves:` does not list (64, naming
+   the moves allowed); none declared, any move; done still refused while commits are unmerged.
+6. **The words** (Q4): `dsm record create|update --words <file>` (the engine draws from that list,
+   checks none is had); wim passes the store's `words:` file when it has one.
+7. **validate** (wim's, the item kind's rules, `quire` rows): `quire.yml` parses; under `item:`
+   only states, default_state, moves, tags (no field and so no association redeclared, seaside);
+   each state a name and one of the four categories, names unique; default_state one of them;
+   moves naming states only; the words file there, its words of a-z; every item's state one of the
+   store's; a tag matching none of a declared `tags:` a warning (Q5), none declared nothing.
+8. **The words of the docs**: the consumers' glossary's document type says `quire.yml`; FORMAT.md's
+   items section (states, closed_at) names categories; wim's help (state's values, --unblocked).
+
+Known until optic (anfs-akuyt): dsm's own reads of `state` (its active-item-has-no-name warning,
+search's and refs' closed states) keep Quire's names, so a store's own closed state warns there.
+
+Tests: `packages/wim/tests/workflow.bats` (new: a store with its own states, moves, tags and words:
+validate's rows for a good and a bad file, create's default, a move refused and allowed, closed_at
+on a done-category state, a blocked item unblocked by one, `--unblocked`, the unit's counts, list's
+order, `item-type show --json`, the tag warning, the words given); `packages/dsm/tests/
+store-records.bats` (`--words`); then wim's, dsm's and quire's suites; `tests/ownership.sh`,
+`store-side.sh`, `layering.sh`, `calls.sh`; `anfs tool validate` wim, dsm, quire.
+
+Undo: `git revert` of its commit on kernel main; this store has no `quire.yml`, so nothing of the
+store changes.
+
+Smoke and timings: the live set on main and then the branch (ANFS_JOB), the bench sets, the smoke
+on a scratch clone after the merge; a live read over 25% slower stops the merge.
+
+Done when: merged ff-only; the tests pass but main's own fails; the smoke; the timings logged;
+this item done.
+
 ## Log
+
+### 2026-12-30
+
+- Plan written (job egret-build, kernel 3198c094): quire.yml read by wim over Quire's type; wim bound to categories; the views' temp.wim_cat filled only for a store with states Quire lacks (dsmd's view keeps Quire's names: Q6 c, rocket anfs-fk6i1); the moves refused by update; dsm --words; validate's quire rows; tests, undo, smoke and timings in the Plan
 
 ### 2026-12-29
 
