@@ -33,3 +33,9 @@ The person (2026-12-30): onboard the first internal person onto anfs on her own 
 ## Open
 
 - Which organisation she is in, and whether her work is technical or business (decides her space, her skills, how much of the setup she sees).
+
+## Log
+
+### 2026-12-30
+
+- The person (2026-12-30 21:00): the demo moves to Friday 2027-01-01 19:00 Singapore time, joined with the onboarding: the installation demoed all the way through to the usability, in one go. Thursday afternoon the person's fresh-Mac test stands. Freeze: nothing merged or restarted on Friday after 17:30.
