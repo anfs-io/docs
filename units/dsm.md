@@ -61,6 +61,7 @@ Its open items came here from the units they were filed under before dsm had its
 - [anfs-ose59](../items/anfs-ose59-dsm-s-and-wim-s-caches-keep-indexes-of.md) task, draft: dsm's and wim's caches keep indexes of sources gone: ~115 MB of stale SQLite, 250 MB of wim's
 - [anfs-lxe87](../items/anfs-lxe87-dsm-bench-run-fails-at-search-common-it.md) bug, draft: dsm bench/run fails at search.common: it names items_fts, schema 18 has records_fts
 - [anfs-z8pas](../items/anfs-z8pas-dsmd-s-memory-a-budget-as-a-failing-test.md) task, draft: dsmd's memory: a budget as a failing test, and modernc's footprint tuned under it
+- [anfs-fk6i1](../items/anfs-fk6i1-the-ui-s-lists-by-a-store-s-own-state.md) plan, draft: The ui's lists by a store's own state categories: dsmd's views learn the categories
 - [anfs-939eo](../items/anfs-939eo-chorus-index-awk-over-every-path-hits.md) bug, done: dsm index: awk over every path hits ARG_MAX past ~8k files (links, tasks, needs lost)
 - [anfs-2nyqr](../items/anfs-2nyqr-dsm-show-3-4-s-notice-list-1-9-s.md) plan, done: dsm show (3.4 s), notice list (1.9 s), questions (0.6 s): read from the index and the store cache
 - [anfs-9v6kv](../items/anfs-9v6kv-dsm-at-scale-show-answers-from-the-index.md) task, done: dsm at scale: show answers from the index, lint reads it; the curve at 1k, 5k and 20k items
