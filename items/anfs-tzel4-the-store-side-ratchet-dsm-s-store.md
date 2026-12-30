@@ -52,7 +52,63 @@ pre-commit `wim item validate --staged`), on main first and then the branch's un
 and the ui's item pages cold and warm; the before and after in its log and its merge. A regression
 over 25% on a live read stops that merge for the person.
 
+## Plan
+
+Written 2026-12-30 (job resin-build, on kernel main e3b8b0ab, the store at 54f33e9), with the scan
+prototyped in the job to find today's hits, before any commit (padlock Q12).
+
+1. **The rules, from the declarations** (`distro/lib/anfs/ownership.sh`, beside the ownership
+   rules): `anfs_ownership_store_rules` reads every package.yml's `meta.kinds`; for a record kind
+   declared with `store: <tool>` by another package (wim's items and units, rsm's reports, store
+   dsm) the store tool's rules: the kind's place, each `files:` glob's and `place:`'s first directory
+   (`items/`, `units/`, `reports/`), and its fields (`fields:`, `alias:`'s fields, `unless:` keys and
+   `latest:`, `links:`), but a field the store tool declares for a kind of its own (dsm's docs gain
+   `fields: [item_ids, decision_ids, superseded_ids]`, FORMAT 2.9, since a report's `item_ids` is
+   the same word); and one rule for every package, the id grammar's shape (`[a-z][a-z0-9]{0,11}-[0-9a-z]{4,8}`
+   and the looser copies' `[a-z][a-z0-9]*-[a-z0-9]{4,}`, `[a-z][a-z0-9]*-[0-9a-z]+`).
+2. **The scan** (`anfs_ownership_store_scan`): in the store tool's `home/` (its ui plugin is a
+   client, its URLs' words the kinds' names) a place written as a path (`"$src"/items/`, `"items/`,
+   `^items/`, `items/*`, `${rel#items/}`, `-- items`) and a field read as front matter (the reader's
+   `${US}state`, the index's `front_matter`'s `$.state`, the text `^state:`, an awk map's
+   `M["state"]`); in any package's code a regular expression of the grammar's shape, but the store
+   tool's own top-level definition (`FMT_ID_RE=`, `FMT_ID_PAT=`). Never a hit: what ownership skips
+   (comments, messages, docs, tests, fixtures, vendored code) and `<placeholders>`. Beyond it: a
+   field through jq or yq (a notice's state and an item's are one word: `format/notice.sh:91`,
+   sagebrush's spec names it), a place in a variable.
+3. **The ratchet** `tests/store-side.sh [--cached] [--print] [<repo> [<path>...]]`, ownership.sh's
+   shape, and `.store-side-allow`: today's 35 hits, each `<path>:<kind>:<what> <item-id> # why`,
+   with optic (dsm's readers: the loader, the index, Q&A, refs, search, completion, dsm's id copies),
+   island (docs.sh's units' decisions) or sagebrush (the store found by `items/`, the walks pruning
+   `reports/` by name, the format-3 migration's history read, the other tools' id copies, the
+   loader's units with bangle's catalog before it). A stale entry is said, an entry with no item
+   fails.
+4. **`anfs tool validate`'s `store-side` row** (`tool.sh`'s `_tc_store_side`, beside keeps): the
+   package's hits its checkout's `.store-side-allow` lacks fail.
+5. **AGENTS.md**, "The document layers": the Checked line says the ratchet; the id scheme's
+   "`store.yml` setting" (padlock Q3 reversed it) and the dropped pendant's id copies corrected.
+
+Tests: `tests/store-side.bats` (new: a fake repo, a kind kept by a store tool: its place and
+fields fail, each said; an id copy fails anywhere, the store tool's definition does not; the not
+hits; the allow-list, a stale line, a line with no item; `--cached` and paths; this checkout
+passes); `tests/ownership.bats` and `tests/ownership.sh` (dsm's docs' new `fields:`),
+`tests/layering.sh`, `tests/calls.sh`; `anfs tool validate` of dsm, wim and rsm under
+`ANFS_JOB` (the row ok, the debts counted) and with a planted hit (fails);
+`packages/tool/tests/tool.bats`.
+
+Undo: `git revert` of its commits on kernel main; no store data changes but this Plan and the log.
+
+Timings: it changes no tool's run (a test, a library function `anfs tool validate` alone loads, a
+declaration no command reads but ownership's); the live set and the bench sets on main before and
+after the merge, and `anfs tool validate dsm` (the new row's cost).
+
+Done when: merged ff-only; `tests/store-side.sh` passes on main with today's debts; the tests
+above pass but main's own fails; the smoke; the timings logged; this item done.
+
 ## Log
+
+### 2026-12-30
+
+- Plan written (job resin-build, kernel e3b8b0ab): the store-side rules from the kinds' declarations in lib/anfs/ownership.sh, tests/store-side.sh and .store-side-allow with today's 35 hits (optic, island, sagebrush), anfs tool validate's store-side row, AGENTS.md's Checked line; tests, undo, timings and done-when in the Plan
 
 ### 2026-12-28
 
