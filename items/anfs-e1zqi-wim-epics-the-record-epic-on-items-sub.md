@@ -92,6 +92,8 @@ items: the record and its lint (FORMAT.md), the commands, the migration, then sh
 
 **Decided:** (the person, 2026-12-30) Q10, revised from "the standard verbs generated per type": wim has one fixed set of verbs (create, show, list, update, validate, log) for every type, by reflection (Rails' columns_hash and reflect_on_all_associations): the type taken from the record (ids are unique in a store), `--type` only where there is no record yet; fields, allowed values, required fields and references (`<x>_id` checked against its target's type; has-many found through the foreign key) read from the type's schema at run time, for help, completion and validation. Behaviour is declared as capabilities (workflow, log, rollup), never keyed by a type's name: wim's code knows "workflow", never "item", "component" or "epic". The per-type commands (unit, feature, decision, promote, verify) go, no aliases. The ui and the SDK use the same reflection (one list, show and form for any type). So a new type, or a rename, costs a schema, a migration and labels, never commands.
 
+**Decided:** (the person, 2026-12-30) Q4: epics are ordered by their own `blocked_by_ids`, no rank field; the person's rule: the same field across the types ("if that's what we're doing, we should keep doing it"), so the graph, ready now and the board work for epics unchanged.
+
 ## Log
 
 ### 2026-12-30
