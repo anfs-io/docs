@@ -64,6 +64,7 @@ allow-list, the telemetry stack.
 - [anfs-djez2](../items/anfs-djez2-milestone-move-to-production-anfsd.md) plan, draft: Epic: move to production: anfsd running an organisation's hosts
 - [anfs-fa11x](../items/anfs-fa11x-anfsd-s-health-out-of-band-bus-status-on.md) plan, draft: anfsd's health out of band: bus status on a timer, the person told when a node's bus fails
 - [anfs-5crka](../items/anfs-5crka-default-exposure-on-a-stranger-s-machine.md) task, draft: Default exposure on a stranger's machine: every service on loopback until asked, checked in validate
+- [anfs-yj9gd](../items/anfs-yj9gd-each-organisation-s-ssh-hosts-on-a.md) idea, draft: Each organisation's ssh hosts on a machine, from its fleet: not in another's package
 - [anfs-9rxb](../items/anfs-9rxb-telemetry-for-an-rws-site-proxmox.md) plan, done: Telemetry for an RWS site: Proxmox, TrueNAS, router into pcm's telemetry (metrics, logs, alerts)
 - [anfs-9m4r](../items/anfs-9m4r-telemetry-dashboards-the-site-provider.md) task, done: telemetry dashboards: the site provider, vendored and pinned dashboards
 - [anfs-ae0v](../items/anfs-ae0v-telemetry-0-4-0-victorialogs-syslog-on.md) plan, done: telemetry 0.4.0: VictoriaLogs, syslog on 1514, the journald endpoint
