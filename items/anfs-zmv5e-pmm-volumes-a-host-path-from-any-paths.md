@@ -1,0 +1,25 @@
+---
+type: item
+id: anfs-zmv5e
+title: "pmm volumes: a host path from any paths-register variable; an unknown one refused, named"
+kind: bug
+state: draft
+unit_id: machines
+repo_names: [kernel]
+name: bantam
+created_at: "2026-12-30T15:46:15+08:00"
+generated: {by: claude, at: "2026-12-30T15:46:16+08:00"}
+---
+
+# pmm volumes: a host path from any paths-register variable; an unknown one refused, named
+
+lgat's machine commit (after clove, anfs-8hfoj) fails `volumes: '${ANFS_SOURCES_HOME}/lgat/anfs' is a
+named volume`: pmm takes a host path that starts `.`, `/`, `~` or the one variable
+`${ANFS_DATA_SOURCES_HOME}` it hard-codes, and calls anything else a named volume. The old name
+`${ANFS_SOURCES_HOME}` (pug renamed it) is not the register's, so the message misleads.
+
+The fix (the person's go, 2026-12-30): a volume's host side may start with any variable of anfs's
+paths register (`anfs path list`'s VARIABLE: a root's `ANFS_<BASE>_<WORD>_HOME`, or a base's
+`ANFS_<BASE>_HOME`), expanded where pmm resolves host paths (vol_host, as `~`), validated as a host
+path; a `${NAME}` the register has not is refused, naming it. lgat's machine.yml moves to
+`${ANFS_DATA_SOURCES_HOME}` (talc, anfs-xd0jk).
