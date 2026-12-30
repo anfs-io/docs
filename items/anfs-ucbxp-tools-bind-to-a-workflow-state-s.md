@@ -7,7 +7,6 @@ state: ready
 unit_id: dsm
 blocked_by_ids: [anfs-tzel4, anfs-wzp7s]
 name: egret
-needs: person
 created_at: "2026-12-28T18:20:15+08:00"
 generated: {by: claude-code, at: "2026-12-28T18:20:06+08:00"}
 ---
