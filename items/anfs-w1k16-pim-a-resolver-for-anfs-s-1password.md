@@ -5,7 +5,6 @@ title: "pim: a resolver for anfs's 1Password references, so a plan gets past val
 kind: task
 state: done
 unit_id: deploy
-needs: person
 tags: [opening-night]
 name: cheese
 created_at: "2026-12-30T05:23:32+08:00"
