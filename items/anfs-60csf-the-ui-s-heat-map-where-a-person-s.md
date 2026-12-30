@@ -27,3 +27,9 @@ The person (2026-12-31): in our first demos (confetti anfs-11wbv, the first inte
 
 1. For Friday, or after? Rec: after (the freeze is Friday 17:30; for Friday, a screen recording made with her consent gives the same feedback).
 2. rrweb with our own viewer, or a self-hosted product (OpenReplay, PostHog)? Rec: rrweb.
+
+## Log
+
+### 2026-12-31
+
+- Q1 (for Friday or after): after, the Rec, given by the person (2026-12-31: "go ahead"); for Friday a screen recording with her consent.
