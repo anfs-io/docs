@@ -3,11 +3,13 @@ type: item
 id: anfs-cifms
 title: "pim: import what exists (the anfs.io zone and its records), never create it"
 kind: plan
-state: ready
+state: done
 unit_id: deploy
+needs: person
 tags: [opening-night]
 name: waxwing
 created_at: "2026-12-30T05:23:13+08:00"
+closed_at: "2026-12-30T10:39:14+08:00"
 generated: {by: claude, at: "2026-12-30T05:23:14+08:00"}
 ---
 
@@ -41,4 +43,17 @@ Undo: `git revert` of the job's commits (nothing applied, no state written outsi
 
 ### 2026-12-30
 
+- state: ready → done (claude)
 - Plan written: a deployment's imports: written as import blocks; the plan's counts from the saved plan, a replacement of what it imports refused; Q1 (records from the provider's list) to the person
+
+## Built
+
+extensions 8bb1bcb (pim 0.1.5), infra a967f1a, ff-merged, not pushed. A deployment's `imports:` is an import block each in the root module (a no-op once in the state); the plan's row says what its saved plan does (`N to import, N to add, N to change, N to destroy`, from `tofu show -json` in a pipe, never written; record.yml's `changes:`); a plan that would replace what it imports is refused, no plan saved; deployment show lists the imports; dns-zone, dns-record and tailnet say their resources' import ids. infra's anfs-io.yml imports `cloudflare_zone.this` (its zone id to fill in). Checked offline: infra's anfs-io through pim in a temp HOME (fake wsm and fnox, the cloudflare provider from the registry): the root module's import block and R2 backend pass `tofu validate`, stopped before planning. Tests: pim.bats 26/27 (#12 fails on main too): an import planned (1 to import, 0 to add), applied, planned again with no change; a replacement refused; bad addresses refused; all on OpenTofu's built-in provider (tofu test's mock providers cannot import: OpenTofu 1.13 panics, "Importing is not supported in testing context"). anfs tool validate pim, ownership, calls clean; pim validate as on main.
+
+How what exists is adopted (the person's steps, tier 3 each apply):
+
+- The zone: its zone id into infra's `deployments/anfs-io.yml` (`imports:`), then `pim deployment apply -n anfs/technical/anfs-io` must say `1 to import, 0 to add`, then `pim deployment apply anfs/technical/anfs-io` at the person's go.
+- Its records: one `deployments/anfs-io-<name>-<type>.yml` each with `imports: {cloudflare_dns_record.this: <zone id>/<record id>}` (Q1: how they are written), get.anfs.io and the apex left out; each plan `1 to import, 0 to add`, then applied.
+- Today's tailnet policy (badger anfs-gu7u9 Q9, first): `deployments/tailnet.yml` (blueprint anfs/tailnet, the tailnet's target) with today's policy file as `policy` verbatim and `imports: {tailscale_acl.this: acl, tailscale_dns_preferences.this: dns_preferences}` (with the import, `overwrite_existing_policy` stays false); the plan must say `2 to import, 0 to add` and no change to the policy, then applied; every later change a reviewed diff.
+
+**Needs the person:** Q1 (how today's records are written: Rec a, a pim command, its own item after the zone's first apply).
