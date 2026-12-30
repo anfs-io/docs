@@ -99,5 +99,13 @@ the SSH prompts go. (4) To evaluate (an agent): git as a core tool, as pcm wraps
 takes its backends as plugins, with GitHub and GitLab as plugins or configuration behind one
 interface. (5) anfs-io first; the person creates its app in GitHub's web interface.
 
+**Decided:** (the person, 2026-12-30) all five organisations' apps in one sitting (anfs-io, rws-io, roteoh, cnfs-io, lgat-io; rjayroach, the person's own account, has none: it is not automation's), superseding "anfs-io first"; then the credential helper, rws's nodes its first consumer (coast anfs-s4i38, yoga anfs-0mi2s). The recipe, each app the same:
+
+1. In the organisation's Settings, Developer settings, GitHub Apps, New GitHub App: name `<org>-anfs` (e.g. `rws-io-anfs`), homepage the organisation's GitHub page; Webhook: Active unchecked; installable "Only on this account".
+2. Repository permissions: Contents read and write (automation pulls and pushes over https), Metadata read (GitHub's required); nothing else until a job needs it.
+3. Create, then: Generate a private key (a .pem download); note the App ID and Client ID.
+4. Install it on the organisation: All repositories (its `.anfs`, `anfs-extensions`, docs and the rest); note the installation id (the number at the end of the installation's settings URL).
+5. Into 1Password (the person's), one item per app, `<org>-anfs github app`: fields app_id, client_id, installation_id, and the .pem as private_key; then delete the downloaded .pem. Until sardine (anfs-ftkl4) gives each organisation its own store.
+
 Still open: question 2 (agents' identity); proposed, not decided: one bot, the agent named in
 trailers, until a job needs more.
