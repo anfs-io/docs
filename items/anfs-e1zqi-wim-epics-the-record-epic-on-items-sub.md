@@ -102,6 +102,8 @@ items: the record and its lint (FORMAT.md), the commands, the migration, then sh
 
 **Decided:** (the person, 2026-12-31) Q15: a store's `quire.yml` is its **model** over Quire's **schema** (Rails: db/schema.rb and the model's declarations). It declares, in Rails' words, `kinds` (the STI kinds in use), `enums` (a field's named values, each mapped: states to their categories), `defaults`, and `validates` (presence, inclusion, format, length, with `if:`/`unless:` by category); never a field, a kind or an association (no migrations). `Anfs::Model` and wim apply it. cnfs's rule: `item: {validates: {epic_id: {presence: true, if: open}}}`. Schema and model go into the glossary.
 
+**Decided:** (the person, 2026-12-31) Q5: an epic uses the item workflow's states, no new ones; the person sets intent (draft, ready, dropped); done is derived, never set by hand: an epic is done when every item and child epic under it is done or dropped, its progress (n/m) shown from them; declared as the `rollup` capability on the epic kind (Q10), not coded for epics. Q6 is settled by Q10 (no `wim epic` commands: `wim list --type epic`, `--epic_id`) and Q9 by Q12 and Q15 (cnfs's model: `epic_id: {presence: true, if: open}`).
+
 ## Log
 
 ### 2026-12-30
