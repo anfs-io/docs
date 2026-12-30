@@ -97,7 +97,7 @@ through a space's `psm.skills`; anfs-tool has no `skill.yml` yet.
 
 ## Questions
 
-**Needs the person:** Q1-Q6 below, each the best practice and the rule it would become.
+**Needs the person:** Q7 below (Q1-Q6 decided), the best practice and the rule it would become.
 
 **Q1. A command or RPC between tools.** Decides the channel a tool uses to call another.
 - a. **By where the caller runs.** A program on the host (a tool, a hook, a script, an agent
@@ -185,6 +185,30 @@ through a space's `psm.skills`; anfs-tool has no `skill.yml` yet.
 - To do (a): the two skills' blocks and anfs-tool's `skill.yml` with `audience: developer` when
   mountain's delivery lands. Reverses nothing.
 - Rec: a.
+
+**Q7. How a secret a bind hook returns travels to an RPC caller.** Decides where a value such
+as postgres's `PASSWORD` or the `URL` holding it goes when cnfs calls `pcm.container.bind`
+through the toolkit API (Q1 c), instead of a host command's stdout. Today the hook's `KEY=VALUE`
+lines are the result (`{"result":{...}}`, the value in it), over the socket (Linux: its file's
+permissions) or 127.0.0.1 with the write token (macOS); pcm logs only the keys' names; a run's
+output is no longer on disk by name (anfsd: unnamed files; anfs rpc: removed once answered,
+2026-12-30); Q5's `bind.outputs.<KEY>.sensitive` says which keys are secrets. The security review
+(merlin, anfs-n5phd) checks the answer.
+- a. **The value in the result, the transport its guard**: only under the write grant; never
+  logged, cached (anfsd's read cache never holds a write) or written to disk on the way; a key
+  `sensitive` in `bind.outputs` is masked by the SDK's and the ui's logs and display; the caller
+  keeps it in its own secret store at once. What exists today, made a rule.
+- b. **Never in the result: a reference.** The hook's sensitive keys go into the organisation's
+  secrets under a name (`<org>/pcm/<container>/<consumer>/<KEY>`), the result carries
+  `{"PASSWORD":{"secret":"<name>"}}`, and the caller reads the value by name with its own grant
+  (vsm, the organisation's secrets: not serving yet, it waits for fleet).
+- c. A one-time handle: the result carries a handle anfsd serves once (`secret.read`), expiring
+  in a minute. A second secret store, anfsd's, for one purpose.
+- To do (a): the rule in the skills and K's toolkit API block; the SDK's and ui's masking from
+  `bind.outputs`; a test that a bind's result is in no log. Reverses nothing. (b) later: vsm's
+  secrets, pcm writing them, the result's reference form, cnfs reading by name.
+- Rec: a now, b when vsm serves the organisation's secrets (fleet): the value never leaves the
+  host, the grant guards it, and a caller moves to the reference once there is a store to name.
 
 **Decided:** (the person, 2026-12-30, given in cnfs/technical: message 026cd381) Q1 c: a layer that consumes anfs (cnfs, products, another organisation's tools) calls anfs's tools through RPC; anfs's own tools go on calling each other's commands. RPC's gaps are fixed in anfs, never worked around in a consumer (report 7764e3b0): a run's settings as a declared param, a per-call time limit for a non-streaming call, how a secret in a bind result travels. Q2-Q6 open.
 
