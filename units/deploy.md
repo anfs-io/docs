@@ -129,7 +129,6 @@ deployment's own `main.tf`, and `.env.schema` for targets and blueprints.
 - [anfs-sui8l](../items/anfs-sui8l-the-website-s-content-shipped-on-merge.md) plan, ready: The website's content shipped on merge, and static-site's assets from another space
 - [anfs-7f58](../items/anfs-7f58-kubernetes-on-rws-s-proxmox-cluster-wrap.md) idea, draft: Kubernetes on RWS's Proxmox cluster: wrap it (as anfs does) or use Helm and kubectl as they are
 - [anfs-mnbg](../items/anfs-mnbg-catalog-vocabulary-e-the-resources-kind.md) plan, draft: Catalog vocabulary (e): the blueprints/ kind and its tool (design only)
-- [anfs-mwl6](../items/anfs-mwl6-evpn-zones-with-the-router-as-the-nodes.md) idea, draft: EVPN zones with the router as the nodes' BGP peer (ctm's later EVPN)
 - [anfs-9zcl5](../items/anfs-9zcl5-pcm-telemetry-on-a-site-host-that-is-not.md) task, draft: pcm-telemetry on a site host that is not the backplane: nothing installs pcm for its account
 - [anfs-m8dwu](../items/anfs-m8dwu-a-site-host-s-reboot-brings-the-lab-back.md) task, draft: A site host's reboot brings the lab back: pmm machines, pcm stacks and OpenBao start in order
 - [anfs-zzez3](../items/anfs-zzez3-reminder-the-home-folder-cleanup-and.md) task, draft: Reminder: the home folder cleanup and ~/apex (from the untracked-projects audit, 2026-12-22)
@@ -179,6 +178,7 @@ deployment's own `main.tf`, and `.env.schema` for targets and blueprints.
 - [anfs-xwuo](../items/anfs-xwuo-ctm-slice-3-a-tenant-on-the-cluster-pool.md) plan, dropped: ctm slice 3: a tenant on the cluster (pool, user, token, ACLs, VNet, VMID block)
 - [anfs-ak26](../items/anfs-ak26-cim-kinds-router-vyos-s-schema-templates.md) task, dropped: cim kinds/router: vyos's schema, templates, firewall, tests; a lab run on rws-lab
 - [anfs-llj7](../items/anfs-llj7-cim-router-kind-wireguard-and-dnsmasq.md) task, dropped: cim router kind: WireGuard and dnsmasq inputs
+- [anfs-mwl6](../items/anfs-mwl6-evpn-zones-with-the-router-as-the-nodes.md) idea, dropped: EVPN zones with the router as the nodes' BGP peer (ctm's later EVPN)
 - [anfs-ux9b](../items/anfs-ux9b-cim-remove-kinds-vyos-after-the-router.md) idea, dropped: cim: remove kinds/vyos after the router kind's lab run
 - [anfs-vg36](../items/anfs-vg36-ctm-s-tenant-console-its-own-app-not-an.md) plan, dropped: ctm's tenant console: its own app, not an anfs ui plugin; a shared Roda base (proposal)
 - [anfs-k85i](../items/anfs-k85i-pcm-postgres-in-production-backups-to.md) plan, dropped: pcm postgres in production: backups to the NAS (schedule, restore drill, what cim declares)
