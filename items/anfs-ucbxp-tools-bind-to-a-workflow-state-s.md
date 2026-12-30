@@ -7,6 +7,7 @@ state: ready
 unit_id: dsm
 blocked_by_ids: [anfs-tzel4, anfs-wzp7s]
 name: egret
+needs: person
 created_at: "2026-12-28T18:20:15+08:00"
 generated: {by: claude-code, at: "2026-12-28T18:20:06+08:00"}
 ---
@@ -110,6 +111,29 @@ are the ui's own (dill's phase 2a).
 **Decided:** (the person, 2026-12-30, "y all") Q1: `quire.yml` at the store's root, one key per document type it overrides (`item: {states: [{name, category}], default_state, moves, tags}`), `words:` a file of the store's in place of core's list, no `kinds:` (QUIRE.md corrected); Q2: `moves: {<state>: [<state>...]}`, none declared any move, declared a move not listed refused by `wim update` (64, naming the allowed) and a move naming no state failed by `wim validate`, done refused while commits are unmerged; Q3: no engine enum check now, wim checks states on write and in validate; Q4: `dsm record create|update --words <file>`; Q5: a store's `tags:` replaces the type's list, an unknown tag a `wim validate` warning when declared, open when not.
 
 The venture-workflow job and branch are removed (the person, 2026-12-30: "can go whenever"); its one commit, the spike of workflows by category, is kept as the kernel tag `venture-workflow-archive` (0e57b93e).
+
+6. **The store engine's view of the categories** (found 2026-12-30 starting the Plan). The ui reads
+   items through dsmd's `dsm.record.list {view: "wim"}` (the model gateway), which runs wim's
+   `views.sql` over the index with no wim process before it; the view decides `open`, blocked,
+   depth, unblocks and a unit's open and done counts from the state's name (`NOT IN ('done',
+   'dropped')`). With a store's own states it needs their categories, and the engine never reads
+   `quire.yml` (pasture Q6 a). `closed_at` cannot stand in: 145 closed items here have none, and the
+   cnfs and rws stores are theirs to change.
+   a) **A view's params**: a declared view names the params it needs (wim's: `categories`, each
+      state's), the caller passes them (`dsm record list --view wim --param categories=<json>`;
+      `dsm.record.list {view:, params:}`: the ui from the wim item-type read it already makes, wim
+      from its own type), the engine puts them in `temp.dsm_params` as opaque text and refuses a
+      read that lacks one. Reverses nothing; keel's view contract (anfs-klmu0) gains params, dsmd
+      (runtime) the same.
+   b) **The engine keeps `quire.yml`'s bytes**: indexed as JSON (as it encodes front matter), the
+      view reads it; Quire's default states then copied into `views.sql` for a store with none.
+      Against: Q6 a's "never by the store engine" bent, and a copy of Quire's data in wim.
+   c) **Not now**: the view keeps Quire's names, so a store's own states are right in the CLI but
+      wrong in the ui's lists until a later item. Against: a store's workflow half-applied.
+   Rec: a.
+
+**Needs the person:** Q6 (a choice). The rest of the chain (zinc, optic, bangle, island,
+sagebrush) waits on egret.
 
 ## Log
 
