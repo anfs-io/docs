@@ -196,6 +196,8 @@ cache directory); the app itself, the person's in GitHub (uninstall, delete).
    resolves); on the person's Mac nothing in the person's config: automation gets the helper
    through its environment (silo Q5) and the person keeps SSH (starling Q3). Rec: yes.
 
+**Decided:** (the person, 2026-12-30) Q1 a (the command is the forge tool's first slice, anfs-4tfzx), Q2 a (fleet join puts the node's encrypted secrets on it beside its age key), Q3 yes (nodes' global git config only; the person's own git config untouched). "Mostly because I want to get it working": a full security review of this mechanism comes before opening night (anfs-n5phd), the person wary of rolling our own security.
+
 ## Log
 
 ### 2026-12-30
