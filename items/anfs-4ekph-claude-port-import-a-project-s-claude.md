@@ -6,7 +6,7 @@ kind: task
 state: done
 unit_id: harnesses
 needs: person
-name: jigsaw
+name: kerchief
 created_at: "2026-12-25T15:33:47+08:00"
 closed_at: "2026-12-25T15:50:59+08:00"
 generated: {by: claude-code, at: "2026-12-25T15:32:51+08:00"}
