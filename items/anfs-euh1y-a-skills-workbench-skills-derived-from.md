@@ -51,3 +51,9 @@ a metadata file (only SKILL.md's front matter: name, description), and `anfs cat
 knows only blueprints and targets (packages, containers and images are read by their own tools
 too). So: `skill.yml` is added to an existing kind; listing every kind in `anfs catalog list` is
 a separate, small consistency step.
+
+## Log
+
+### 2026-12-30
+
+- skill.yml with requires: is built as mountain's (anfs-fk39q) first step (the person, 2026-12-30, mountain Q1 c1).
