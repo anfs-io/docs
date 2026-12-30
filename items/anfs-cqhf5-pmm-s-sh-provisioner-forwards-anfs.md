@@ -5,7 +5,7 @@ title: "pmm's sh provisioner forwards ANFS_MACHINE_*, not the renamed ANFS_PMM_M
 kind: bug
 state: done
 unit_id: pcm
-name: arrow
+name: pillow
 created_at: "2026-12-30T02:20:10+08:00"
 closed_at: "2026-12-30T02:50:03+08:00"
 generated: {by: claude, at: "2026-12-30T02:20:11+08:00"}
