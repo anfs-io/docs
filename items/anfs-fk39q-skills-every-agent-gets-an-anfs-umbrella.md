@@ -6,7 +6,6 @@ kind: plan
 state: draft
 unit_id: agents
 name: mountain
-needs: person
 created_at: "2026-12-30T14:22:02+08:00"
 generated: {by: claude, at: "2026-12-30T14:22:03+08:00"}
 ---
