@@ -24,6 +24,8 @@ An organisation's `.anfs` does two jobs today, in one `organization.yml`: its op
 
 **Decided:** (the person, 2026-12-30, "tackle that ASAP") each organisation publishes what is its own from a public package repository of its own, apart from its `.anfs`: Roteoh owns gam and whatever comes for Google Workspace; rws owns cim and ctm (it holds their items already, so the code follows); rjayroach owns the end-user packages (nvim and the like); anfs keeps the system (`kernel`) and the stack (`extensions`), public too and special (the tool's layer brings them to every machine). anfs/technical then works only on what is anfs's.
 
+**Decided:** (the person, 2026-12-30) the name is a standard: every organisation's public package repository is `<its GitHub owner>/anfs-extensions`, no dot prefix (the private one stays `.anfs`), so a publisher is onboarded almost automatically from its owner alone (as Homebrew's `homebrew-<tap>`). Q1's naming part is this; its updates and trust (signing, pinning) stay open.
+
 ## What is true now
 
 - `kernel/docs/concepts/sources-and-the-catalog.md`: three layers, merged: the tool's (`machine.yml` inside the installed anfs: the organisation `anfs`, sources `kernel`, `extensions`), an organisation's (`organization.yml` at the top of its `.anfs`, linked as `~/.config/anfs/organizations/<org>.yml`: its sources, complete), this machine's (`~/.config/anfs/machine.yml`: its organisations, sources only it has, overrides).
