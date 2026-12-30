@@ -5,7 +5,6 @@ title: "How a tool calls other tools and containers: the best practice, from cnf
 kind: plan
 state: draft
 unit_id: toolkit-api
-needs: person
 name: turret
 created_at: "2026-12-30T16:50:40+08:00"
 generated: {by: claude, at: "2026-12-30T16:50:40+08:00"}
