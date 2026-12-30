@@ -94,6 +94,8 @@ items: the record and its lint (FORMAT.md), the commands, the migration, then sh
 
 **Decided:** (the person, 2026-12-30) Q4: epics are ordered by their own `blocked_by_ids`, no rank field; the person's rule: the same field across the types ("if that's what we're doing, we should keep doing it"), so the graph, ready now and the board work for epics unchanged.
 
+**Decided:** (the person, 2026-12-31) Q13 a: OKF compliance kept: `type:` is the document type, as OKF names it; the sort of record inside it is `kind:` (STI's role, inside the type). An epic's own record has only `id`; `epic_id` is on the items that belong to it (`belongs_to :epic`), Rails' naming across the board. Also confirmed: Quire ships the schema (the types, every field, kinds, states, capabilities); a store's `quire.yml` configures what Quire offers (which kinds, its state names, tags, an offered field made required, values narrowed), never adds a field, kind or association; cnfs's required epic (Q9) is such configuration. Component is the decided word for unit (anfs-ootps, its rename deferred).
+
 ## Log
 
 ### 2026-12-30
