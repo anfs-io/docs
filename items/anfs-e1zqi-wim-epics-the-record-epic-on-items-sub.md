@@ -94,6 +94,10 @@ items: the record and its lint (FORMAT.md), the commands, the migration, then sh
 
 ## Log
 
+### 2026-12-30
+
+- Q11 (unit renamed component, with display labels) deferred by the person (2026-12-30): its own item anfs-ootps, tagged deferred; the value now is reflection (Q10).
+
 ### 2026-12-29
 
 - Amended to seaside (anfs-2ie2u, section 7 and its Decided lines of 2026-12-29): epic_id, an epic's parent_id and blocked_by_ids declared in hearth's schema with x-quire-association (class_name epic; inverse_of items, children, blocks), macros from the shapes, the models built at load giving item.epic, epic.items, epic.parent, epic.children, the through form Step B's, wim epic show the model's show; the old words renamed in the spec, the questions and the title (epic: to epic_id, parent: to parent_id, after: to blocked_by_ids); Q8 notes FORMAT 3 already dropped milestones:.
