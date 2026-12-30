@@ -3,10 +3,11 @@ type: item
 id: anfs-vjo8e
 title: "gitleaks in every repository's pre-commit hook: staged changes only"
 kind: task
-state: draft
+state: done
 unit_id: secrets
 name: squash
 created_at: "2026-12-30T13:57:10+08:00"
+closed_at: "2026-12-30T18:23:51+08:00"
 generated: {by: claude, at: "2026-12-30T13:57:10+08:00"}
 ---
 
@@ -27,6 +28,7 @@ The person (2026-12-30): gitleaks in every repository's pre-commit hook, so a se
 
 ### 2026-12-30
 
+- state: draft → done (claude)
 - gitleaks's pre-commit piece built in anfs/gitleaks (core may not name it); not linked yet; anfs-dximz for every machine
   Built as anfs/gitleaks's own piece of core's git hook runner, `anfs.d/gitleaks/hooks/pre-commit` (extensions 18b5405), not in core's git.sh: core's layer depends on core only and core never names a stack package (core AGENTS.md, "Layering"; tests/layering.sh takes the stack's package names). The runner already runs every package's piece, so core is unchanged (no kernel suite run: no kernel change).
   - `gitleaks git --pre-commit --staged --redact` (gitleaks 8.30.1), the staged changes only; a finding refuses the commit with each one's file:line, rule and fingerprint, never the value (only those fields read from the JSON report); `.gitleaksignore` and `.gitleaks.toml` read at the repository's root; no gitleaks, or a scan that fails (exit 1, gitleaks' own; findings are 99): one line, the commit goes on. `git config anfs.hook.gitleaks off` turns it off for one repository.

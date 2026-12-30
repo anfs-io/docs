@@ -138,7 +138,6 @@ After the merge, the person: a new shell, then `pi` and `opencode` against Anthr
 - [anfs-ftkl4](../items/anfs-ftkl4-vsm-redesigned-for-three-actors-a-fleet.md) plan, draft: vsm redesigned for three actors: a fleet owner, an individual with a laptop and a phone, an end user
 - [anfs-c1lgf](../items/anfs-c1lgf-secrets-out-of-transcripts-harnesses.md) task, draft: Secrets out of transcripts: harnesses' transcripts, the event log and reports never hold a secret
 - [anfs-y6ptp](../items/anfs-y6ptp-vsm-s-accounts-yml-and-vaults-yml-are.md) bug, draft: vsm's accounts.yml and vaults.yml are tracked in rjayroach's .anfs, against their header
-- [anfs-vjo8e](../items/anfs-vjo8e-gitleaks-in-every-repository-s-pre.md) task, draft: gitleaks in every repository's pre-commit hook: staged changes only
 - [anfs-zud2s](../items/anfs-zud2s-git-over-https-as-an-organisation-s.md) plan, draft: Git over https as an organisation's GitHub App: a credential helper minting installation tokens
 - [anfs-n5phd](../items/anfs-n5phd-security-review-before-opening-night-a.md) task, draft: Security review before opening night: a full audit, our own credential mechanisms above all
 - [anfs-dximz](../items/anfs-dximz-every-machine-brings-anfs-gitleaks-so.md) task, draft: Every machine brings anfs/gitleaks, so its pre-commit piece runs everywhere
@@ -149,5 +148,6 @@ After the merge, the person: a new shell, then `pi` and `opencode` against Anthr
 - [anfs-avta](../items/anfs-avta-evaluate-openbao-and-alternatives-as.md) plan, done: Evaluate: OpenBao (and alternatives) as anfs's machine-secrets store (incorporate)
 - [anfs-dnae](../items/anfs-dnae-openbao-on-node2-stack-openbao-the-pcm.md) plan, done: OpenBao on node2: stack/openbao, the pcm container (Raft, static seal, self-init), TLS
 - [anfs-mrzy0](../items/anfs-mrzy0-secrets-by-whose-they-are-an.md) plan, done: Secrets by whose they are: an organisation's in a store it owns, never the person's vault
+- [anfs-vjo8e](../items/anfs-vjo8e-gitleaks-in-every-repository-s-pre.md) task, done: gitleaks in every repository's pre-commit hook: staged changes only
 - [anfs-92t8](../items/anfs-92t8-cim-the-secrets-contract-site-key-from.md) plan, dropped: cim: the secrets contract (site key from the vault, created credentials recreated and stored) (G7)
 <!-- /dsm:items -->
