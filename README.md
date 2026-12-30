@@ -23,7 +23,7 @@ flowchart LR
 
 Each layer serves the ones above it: ANFS is the foundation, and the organizations and products built on it (Roteoh, RWS, LGAT, cnfs) consume it as spaces and sources of their own.
 
-This repository is for **developers**, the people who build or extend [anfs](https://github.com/anfs-io/system) and [stack](https://github.com/anfs-io/stack): their conventions and standards, internals, and how anfs got here: what is being done now, plans, findings, decisions and why. **Consumers**, who use the toolkit, read core's [docs/](https://github.com/anfs-io/system/tree/main/docs): how it works now and how to get it working, kept current with the code; a change to how something works updates it there.
+This repository is for **developers**, the people who build or extend [anfs](https://github.com/anfs-io/system) and [anfs-extensions](https://github.com/anfs-io/anfs-extensions): their conventions and standards, internals, and how anfs got here: what is being done now, plans, findings, decisions and why. **Consumers**, who use the toolkit, read core's [docs/](https://github.com/anfs-io/system/tree/main/docs): how it works now and how to get it working, kept current with the code; a change to how something works updates it there.
 
 ## Contents
 

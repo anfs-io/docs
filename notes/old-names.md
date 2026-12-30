@@ -18,6 +18,7 @@ Docs written before the repos merged use the old names. Unfinished units have be
 | package `anfs/anfs-temp` (anfs-mku3m) | `anfs/agents`, `packages/agents` |
 | formula `anfs-io/tap/anfs`, `anfs-io/tap/fleet` (anfs-mku3m) | `anfs-io/tap/anfs-agents`, `anfs-io/tap/anfs-fleet` (`formula_renames.json`) |
 | layer marks `anfs`, `anfs-extensions` (anfs-mku3m) | `agents`, `agents-extensions` |
+| repository anfs-io/stack (the source `anfs/extensions`; talc, anfs-xd0jk) | anfs-io/anfs-extensions, the standard name of an organisation's public source |
 | setup file `setup.d/anfs.yml` (anfs-mku3m) | `setup.d/agents.yml` |
 | stack `anfs/agents` (anfs-mku3m) | `anfs/bus`, `stacks/bus` (the package `anfs/agents` keeps its name) |
 | rjayroach's package `agents` (anfs-mku3m) | `rjayroach/agents-conf` |

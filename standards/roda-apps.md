@@ -364,7 +364,7 @@ plugin :common_logger, Logger.new($stdout), method: :info
 | Need | Use |
 | --- | --- |
 | accounts of the app's own (login, password reset, two factors) | [Rodauth](https://rodauth.jeremyevans.net): `plugin :rodauth do enable :login, :logout end` and `r.rodauth` in the route |
-| single sign-on with an organization's identity provider | OpenID Connect against [authentik](https://github.com/anfs-io/stack/blob/main/containers/authentik/README.md) (stack's `authentik` container), for example through Rodauth's external `rodauth-omniauth` feature |
+| single sign-on with an organization's identity provider | OpenID Connect against [authentik](https://github.com/anfs-io/anfs-extensions/blob/main/containers/authentik/README.md) (stack's `authentik` container), for example through Rodauth's external `rodauth-omniauth` feature |
 
 anfs-ui has no login: it answers only its own host names (`host_authorization`), is published on
 `127.0.0.1` unless `ANFS_UI_BIND` says otherwise, and runs actions only for a local viewer.
