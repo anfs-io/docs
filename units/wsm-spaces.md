@@ -260,6 +260,7 @@ None left: the draft's four were answered on 2026-10-21 (decisions 13–17).
 - [anfs-wyuw9](../items/anfs-wyuw9-two-child-spaces-anfs-technical-ui-on.md) plan, draft: Two child spaces: anfs/technical/ui on the parent's store, a second with a store of its own
 - [anfs-jzmi1](../items/anfs-jzmi1-wsm-migrate-maps-a-leftover-dispatch-to.md) bug, draft: wsm migrate maps a leftover dispatch: to anfsd.rules; the schema's key is routes
 - [anfs-ot4qq](../items/anfs-ot4qq-wsm-repo-create-a-repository-at-the.md) plan, draft: wsm repo create: a repository at the organisation's forge, in space.yml, cloned
+- [anfs-ct7lo](../items/anfs-ct7lo-a-space-s-records-in-a-repository-of-its.md) idea, draft: A space's records in a repository of its own (the escape hatch), after 1.0
 - [anfs-g662](../items/anfs-g662-repo-lib.md) plan, done: `lib/anfs/repo.sh`: one clone at one path, for `anfs src` and `wsm repo`
 - [anfs-lkuz](../items/anfs-lkuz-spaces.md) plan, done: Spaces by `space.yml`, path ids, no tracker, one root
 - [anfs-w4gw](../items/anfs-w4gw-skills-and-links.md) plan, done: `lib/anfs/skill.sh`, `wsm skill`, and `skills:` and `links:` in `space.yml`
