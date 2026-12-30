@@ -339,6 +339,7 @@ running on 9293 for the person; phase 2a logged here and on elk; nothing merged.
 
 ### 2026-12-30
 
+- Phase 2a's build planned (job dill-phase-2a, on kernel e3b8b0ab and sdk 54b48f9; not merged: the person reviews it): Merge S (the ui-kit: DTCG tokens and Q9's roles, caption, radii, motion, Segmented, Empty, GraphLayout, GraphMap, Peek), Merge K (wim's Graph tab on the list's facets, the peek on List, Board and the graph); no command missing; proven, timings and undo in the Plan; baseline taken on the job's ui (timings/ui.tsv)
 - Phase 1 built and merged (job dill-1): Merges A, B and C, the timings within budget, the pages live; anfs-jwm19 (the no-priority sort) needs the person
   Merged ff-only: kernel 632f78ef, 750d8771, ebb6c724 (Merge A: dsm fills record_changes; wim graph
   show --all, ready_next_ids, in_scope, recommended, reason; wim stats show; rsm's items added and
