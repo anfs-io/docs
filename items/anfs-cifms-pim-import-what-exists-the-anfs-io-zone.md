@@ -43,6 +43,7 @@ Undo: `git revert` of the job's commits (nothing applied, no state written outsi
 
 ### 2026-12-30
 
+- Built and ff-merged: extensions 8bb1bcb (pim 0.1.5: imports: as import blocks, the plan's counts, a replacement of an import refused), infra a967f1a (anfs-io imports the zone); pim.bats 26/27 (#12 on main too); Q1 (writing the records) waits on the person
 - state: ready → done (claude)
 - Plan written: a deployment's imports: written as import blocks; the plan's counts from the saved plan, a replacement of what it imports refused; Q1 (records from the provider's list) to the person
 
