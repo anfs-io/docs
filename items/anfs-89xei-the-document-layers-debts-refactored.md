@@ -121,7 +121,7 @@ allow-list paid; wim_ui.rb's by dill phase 2a, 4b78e1b7). Two lines are left, bo
       customization).
    Rec: a.
 
-**Needs the person:** Q5.
+**Was needed:** Q5 (decided).
 
 ## Plan
 
@@ -158,6 +158,8 @@ bin/plugin-test if its files change (the ui restarted after the merge).
 **Done when**: `tests/store-side.sh --print` gives only wim_ui.rb's line (dill's), the allow-list
 holds that line alone; the suites pass or fail only as main does; the live set within 25% of
 main's; the smoke on a scratch clone passes; the item closed.
+
+**Decided:** (the person, 2026-12-30) Q5 d, a fourth option of the person's: the store declares its id-to-path rule as data (a template, `items/<id>-<slug>.md`, and its id pattern); the ui loads it once per store version and resolves locally with one shared resolver in the ui-kit/SDK (an instance method of a store's object: each store its own rule), holding no rule of its own. The pattern to adopt everywhere: a store's rules are declarations any client applies, never code a client copies; baked into the anfs-ui-page skill (developer audience).
 
 ## Log
 
