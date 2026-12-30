@@ -20,3 +20,9 @@ rws/technical (report 82a2ab9a, 2026-12-30), building rws-io/console on ctm; nei
 2. anfs-model: `errors.message` raises NoMethodError when the refused field is not an attribute of the model.
 
 Each fixed with a test; after sagebrush-q5 (the SDK's Store object) lands in anfs-model.
+
+## Log
+
+### 2026-12-30
+
+- Joined by cnfs (report d12e0294, 2026-12-30), none blocking: (3) anfs-model's refuse (persistence.rb:134, quire/persistence.rb:63) calls error.field_code.empty? and RemoteError#field_code is nil for a refusal with a field but no code: NoMethodError; (4) the SDK has no table of x-anfs-sensitive params (as it has WRITE_IF), so a consumer can't mask without a lookup per method; (5) not found and no store have no error code of their own (exit 1 both), so a page can't tell them from other failures.
