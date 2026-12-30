@@ -30,4 +30,5 @@ Done when every finding is fixed or accepted by the person in writing, before an
 
 ### 2026-12-30
 
+- RPC output leftovers (cnfs report b178c230 (4)): fixed. anfs rpc (kernel 8369b8e5 on main as 29ab993f's line) clears a call's files once answered and removes its pid-named directory on exit (trap; TERM, INT, HUP too); anfsd keeps a run's output in unnamed files (runtime 23c4a73) and sweeps gone anfs rpc processes' directories at start and every 10 min (cbf15cb). Counts in $TMPDIR, names only, nothing opened: before 4 (/private/tmp 0; cnfs had deleted the 702 and the 5); after the first restart 14 (11 the old anfsd's in-flight calls KILLed by its restart, 2 live); after the second start's sweep (removed 11) 1, of the older form under an hour (a resident anfs rpc started before the merge), which the 10-minute sweep takes once it is an hour old.
 - The person's go (2026-12-30): anfsd's start sweep deletes the 702 leftover $TMPDIR/anfs-rpc.* directories on this Mac (107 non-empty, old call outputs, some with secrets; never opened) once the fix (job turret-rpc) lands.
