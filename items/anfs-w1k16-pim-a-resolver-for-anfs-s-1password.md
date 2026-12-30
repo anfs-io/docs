@@ -40,6 +40,7 @@ Undo: `git revert` of the job's commits (no secret read; nothing applied).
 
 ### 2026-12-30
 
+- Built and ff-merged: extensions 82f41d2 (pim 0.1.4: fnox the default resolver, one export per run, references only), infra 35081cf; pim.bats 24/25 (#12 on main too); Q1 (the wrapper) waits on the person
 - state: ready → done (claude)
 - Plan written: fnox as pim's default resolver (one fnox export per plan, a private config of references by scheme, op:// the 1password provider); ANFS_PIM_RESOLVER kept as the seam; tests on a fake fnox; Q1 the wrapper to the person
 
