@@ -409,6 +409,7 @@ padlock Q19: the screenshots stay in the store for now, 2a's brief pointing at `
 
 ### 2026-12-30
 
+- Q4-Q7 and Q9 built in dill's phase 2a (job dill-phase-2a, not merged): Anfs::GraphLayout (layoutFlow ported, MIT notice kept), Views::GraphMap, the peek, the tokens, Segmented, Empty. See dill's review attachment.
 - Phase 1 built and merged in dill's (anfs-l3ntf) job dill-1: Q2, Q3 (wim graph show --all and its four keys), Q8 and Q15 (wim stats show, rsm reading it), Q16 c (dsm's record_changes), the plain /items/graph and /items/stats under Items (Q17), within Q18's budgets; results, timings and undo in dill's log
 
 ### 2026-12-29
