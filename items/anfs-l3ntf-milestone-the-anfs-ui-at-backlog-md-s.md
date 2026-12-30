@@ -339,6 +339,7 @@ running on 9293 for the person; phase 2a logged here and on elk; nothing merged.
 
 ### 2026-12-30
 
+- Phase 2a built on the job dill-phase-2a, not merged (sdk 6 commits, kernel 4, rebased on main 3198c094): the graph map, the peek, the DTCG tokens, Segmented, Empty. Suites as on main; headless 114 checks all ok (1440x900, 390x844, light, dark); pages within 25% of main. Review: items/anfs-l3ntf-milestone-the-anfs-ui-at-backlog-md-s.review.md (16 screens). The job's ui runs on 9293. Waits on the person: the review, the merge (agm job merge dill-phase-2a), the accent's hue.
 - Phase 2a's build planned (job dill-phase-2a, on kernel e3b8b0ab and sdk 54b48f9; not merged: the person reviews it): Merge S (the ui-kit: DTCG tokens and Q9's roles, caption, radii, motion, Segmented, Empty, GraphLayout, GraphMap, Peek), Merge K (wim's Graph tab on the list's facets, the peek on List, Board and the graph); no command missing; proven, timings and undo in the Plan; baseline taken on the job's ui (timings/ui.tsv)
 - Phase 1 built and merged (job dill-1): Merges A, B and C, the timings within budget, the pages live; anfs-jwm19 (the no-priority sort) needs the person
   Merged ff-only: kernel 632f78ef, 750d8771, ebb6c724 (Merge A: dsm fills record_changes; wim graph
