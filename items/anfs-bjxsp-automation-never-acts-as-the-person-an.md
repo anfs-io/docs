@@ -107,5 +107,7 @@ interface. (5) anfs-io first; the person creates its app in GitHub's web interfa
 4. Install it on the organisation: All repositories (its `.anfs`, `anfs-extensions`, docs and the rest); note the installation id (the number at the end of the installation's settings URL).
 5. Into 1Password (the person's), one item per app, `<org>-anfs github app`: fields app_id, client_id, installation_id, and the .pem as private_key; then delete the downloaded .pem. Until sardine (anfs-ftkl4) gives each organisation its own store.
 
+**Decided:** (the person, 2026-12-30, later) the apps wait for sardine (anfs-ftkl4): each app is created when its organisation has its own store, and its private key goes straight there, never through 1Password (the person's; headless nodes can't read it anyway). Step 5 above is replaced by that. The credential helper is built meanwhile against a fake GitHub API; sardine comes next after it, rws its first consumer.
+
 Still open: question 2 (agents' identity); proposed, not decided: one bot, the agent named in
 trailers, until a job needs more.
