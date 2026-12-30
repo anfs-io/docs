@@ -41,6 +41,7 @@ Undo: `git revert` of the job's commits in extensions and infra (nothing applied
 
 ### 2026-12-30
 
+- Built and ff-merged: extensions 2fff0b7 (pim 0.1.3: target state: s3 backend, key per deployment, -backend=false until resolved, local state never moved), infra b4d7527 (R2 anfs-tofu-state); pim.bats 22/23 (#12 on main too); Q1 encryption waits on the person
 - state: ready → done (claude)
 - Plan written (target state: s3 backend, credentials by reference; key per deployment; init -backend=false when not resolved; local state under a remote backend refused; infra's R2 backend); Q1 encryption to the person
 
