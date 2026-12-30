@@ -51,7 +51,43 @@ pre-commit `wim item validate --staged`), on main first and then the branch's un
 and the ui's item pages cold and warm; the before and after in its log and its merge. A regression
 over 25% on a live read stops that merge for the person.
 
+## Plan
+
+**The steps** (written 2026-12-30, job island-build, on kernel main 2d8f7bf4: bangle merged), before
+any code (padlock Q12). What dsm still reads of wim's here: the units' `### D<n>.` decisions
+(`_doc_decisions`'s units part and its awk, `docs.sh`; only `dsm decision list` calls it, and it
+keeps the ADRs alone) and whether a ref `units/<unit>.md#d<n>` is a decision (`_doc_ref_ok`, a grep
+of the unit's file: documents' `decision_ids` and the glossary's `Decided:`); the glossary's
+vocabulary check choosing items by the state dsm's loader read.
+
+1. **The units' decisions**: `_doc_decisions` keeps the ADRs; its units' parse and
+   `_DOC_AWK_DECISIONS` go. A unit decision's ref is checked against wim's: the units kind
+   declares `decisions: [decision, list, --json]` (the kinds register's `ANFS_KIND_DECISIONS`),
+   asked by bangle's helper (`_fmt_ask`) once per store version, only when a ref is a unit
+   decision's; each answer's `ref`. No tool: the unit's file existing is enough. `_DSM_DECISIONS`
+   (tests) names a JSON file in its place.
+2. **The glossary's items**: the items kind declares `list: [list, --json]` (`ANFS_KIND_LIST`);
+   the vocabulary check reads the items wim gives, each `id` and `state`, and leaves out those
+   whose state's category is done or dropped (optic's meaning); their files are the store's own
+   (`I_FILE`). No tool: every item's file. `_DSM_ITEMS` (tests) in its place.
+3. **The allow-list**: island's line (`docs.sh:units:place`) leaves; what `docs.sh` keeps of
+   `units/` (a document's place, the ref's form) is retagged sagebrush's (anfs-89xei) if it still
+   matches. The ADRs' statuses and numbering stay dsm's (the Spec).
+
+**Bats files**: dsm `docs.bats`, `glossary.bats` (the decision refs through `_DSM_DECISIONS`),
+`meaning.bats` or a new `wim-answers.bats` (both answers through a stub wim, once per store version;
+no tool), the rest of dsm's; wim `commands.bats`, `features.bats`; core `kinds-cache.bats`;
+tests/ownership.sh, store-side.sh, layering.sh, calls.sh; `anfs tool validate` wim, dsm.
+
+**Done when**: dsm parses no unit's decisions (`rg _DOC_AWK_DECISIONS` none) and chooses no item by
+a state it read itself; the suites pass or fail only as main does; the live set within 25% of
+main's; the smoke on a scratch clone passes; the item closed.
+
 ## Log
+
+### 2026-12-30
+
+- Steps written (job island-build, kernel 2d8f7bf4): the units' decisions asked of wim (decisions:, decision list --json), dsm's parse of them gone; the glossary's items and states from wim (list:, list --json); island's allow-list line leaves
 
 ### 2026-12-28
 
