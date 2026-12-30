@@ -56,7 +56,7 @@ Counted 2026-12-25 (`find`, files by kind):
   `.polish-log`, `.time-log`, `.statusline-log`, `.fleet`, `.flows`, `.critique`, `.audit-core`, `.inventory`,
   `.residue`, a `.residue-remove.sh`); 1,124 Markdown files in `items/`: 928 items, 196 attachments.
 - **A release in three places**: vrm's record in the store (`releases/anfs-0.51.0.md`), rsm's release notes
-  as a report (`reports/2026-12-23T2127-release-notes.md`), consumers' "What's new" in kernel
+  as a report (`reports/anfs-86cxh-release-notes-2026-12-23.md`), consumers' "What's new" in kernel
   (`docs/releases/0-51.md`). Reports are one flat directory of every entry's runs.
 - **One glossary a store**, so cnfs cannot say IAM Account and CRM Account; agents' documents (store
   AGENTS.md in cnfs only, the space's AGENTS.md in its source, skills) follow no rule.

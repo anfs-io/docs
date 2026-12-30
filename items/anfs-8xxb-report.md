@@ -25,8 +25,8 @@ CEO on direction and progress toward the deliverable.
 
 | Report | Reader | Cadence | Measured against | Spec |
 |---|---|---|---|---|
-| `tech` | the person | daily, or on demand | commits, plans, backlog | `reports/2026-12-15-tech.md` (the person: "the format is great", with Next) |
-| `summary` | project or product manager | daily | the same facts, as outcomes | `reports/2026-12-15-summary.md` |
+| `tech` | the person | daily, or on demand | commits, plans, backlog | `reports/anfs-z1p4t-report-technical-2026-12-15.md` (the person: "the format is great", with Next) |
+| `summary` | project or product manager | daily | the same facts, as outcomes | `reports/anfs-5cij3-summary-2026-12-15.md` |
 | `direction` | CEO | weekly, or per milestone | `DELIVERABLE.md`'s milestones | to write from DELIVERABLE.md's "How the direction report uses this" |
 
 ## The period (the person, 2026-12-15)

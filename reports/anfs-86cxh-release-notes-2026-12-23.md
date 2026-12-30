@@ -1,5 +1,6 @@
 ---
 type: report
+id: anfs-86cxh
 title: Release notes
 description: 'anfs: 29 done, 906 commits, 13 findings (4 blocking)'
 created_at: "2026-12-23T23:28:31+08:00"
@@ -39,293 +40,286 @@ item_ids:
   - anfs-vbp1v
   - anfs-vib02
   - anfs-z4sd7
-report: release-notes
+report_definition: anfs/release-notes
 entry: release-notes
-space: anfs
-store: anfs/docs
+space_id: anfs
+store_id: vl3fvukzbv
 audience: owner
-window:
-  from:
-    at: "2026-12-20T21:08:49+08:00"
-    commits: {}
-  to:
-    at: "2026-12-23T21:27:00+08:00"
-    commits:
-      runtime: 2c2da14ceb0b
-      events: 2522e7154c22
-      sdk: 80ddc663d3ec
-      homebrew-tap: 2e608d47f7c1
-      infra: ca5bbde918d3
-      website: ce86cfab77a8
-      kernel: 9d3e32c13ed4
-      extensions: 95836adbc75c
-      anfs: 98153525ed79
-      docs: 0d88b668890d
-claims:
-  done:
-    - anfs-0bw53
-    - anfs-0hny
-    - anfs-1whd
-    - anfs-25m4x
-    - anfs-29jki
-    - anfs-2bqah
-    - anfs-2l8z9
-    - anfs-3corl
-    - anfs-4uh9n
-    - anfs-5pzvj
-    - anfs-7lsd
-    - anfs-7ojcd
-    - anfs-anre3
-    - anfs-avjd
-    - anfs-cgaui
-    - anfs-d0ple
-    - anfs-gnla6
-    - anfs-jk1v0
-    - anfs-l2q6l
-    - anfs-l2ulj
-    - anfs-lpqdz
-    - anfs-lwwy7
-    - anfs-mtsyn
-    - anfs-nqfrx
-    - anfs-qn379
-    - anfs-t0r8s
-    - anfs-t7toz
-    - anfs-tfja3
-    - anfs-z4sd7
-  dropped:
-    - anfs-m1y4f
-    - anfs-vbp1v
-    - anfs-vib02
-  added:
-    - anfs-01amm
-    - anfs-0bw53
-    - anfs-0jnf6
-    - anfs-0km6l
-    - anfs-0qri9
-    - anfs-10ax8
-    - anfs-1cmao
-    - anfs-1msga
-    - anfs-25m4x
-    - anfs-29jki
-    - anfs-2a522
-    - anfs-2krrh
-    - anfs-2l8z9
-    - anfs-2nyqr
-    - anfs-3corl
-    - anfs-3cypa
-    - anfs-3eotf
-    - anfs-3fhvz
-    - anfs-3q9b4
-    - anfs-3ykjw
-    - anfs-4s9vo
-    - anfs-4tfzx
-    - anfs-51cm0
-    - anfs-582d5
-    - anfs-5hcvl
-    - anfs-5pzvj
-    - anfs-5sio4
-    - anfs-6blk7
-    - anfs-6j6jt
-    - anfs-6kaf3
-    - anfs-73dj6
-    - anfs-7ojcd
-    - anfs-7pdh3
-    - anfs-85xwz
-    - anfs-87kfs
-    - anfs-9s6kb
-    - anfs-aa3l4
-    - anfs-anre3
-    - anfs-bgaos
-    - anfs-bj4pp
-    - anfs-bjxsp
-    - anfs-bk802
-    - anfs-btd9k
-    - anfs-c5s5e
-    - anfs-ca45b
-    - anfs-cbi9n
-    - anfs-ccw7p
-    - anfs-cgaui
-    - anfs-cpklj
-    - anfs-cxtv9
-    - anfs-d0ple
-    - anfs-d95zx
-    - anfs-e2d76
-    - anfs-eg9ko
-    - anfs-esvxe
-    - anfs-euh1y
-    - anfs-f1fr3
-    - anfs-fdl9a
-    - anfs-fdmwe
-    - anfs-flywa
-    - anfs-g00vb
-    - anfs-g3v89
-    - anfs-g5i69
-    - anfs-g61vs
-    - anfs-gnla6
-    - anfs-gu7u9
-    - anfs-hhfll
-    - anfs-ho7k0
-    - anfs-hpu6f
-    - anfs-hsgz6
-    - anfs-i198n
-    - anfs-iwot6
-    - anfs-ix0ql
-    - anfs-j7g6q
-    - anfs-j9lhn
-    - anfs-jk1v0
-    - anfs-k61py
-    - anfs-kc7ri
-    - anfs-kgb74
-    - anfs-ky0g6
-    - anfs-l2j0l
-    - anfs-l2q6l
-    - anfs-l2ulj
-    - anfs-lkb23
-    - anfs-lpqdz
-    - anfs-lwwy7
-    - anfs-m1y4f
-    - anfs-mszto
-    - anfs-mtsyn
-    - anfs-nlio0
-    - anfs-nqfrx
-    - anfs-o21ss
-    - anfs-of5oc
-    - anfs-orvi2
-    - anfs-ox8dn
-    - anfs-pi1lb
-    - anfs-pkhqf
-    - anfs-pydub
-    - anfs-pz4sy
-    - anfs-qn379
-    - anfs-qprbt
-    - anfs-qxvzc
-    - anfs-r569a
-    - anfs-r8v6b
-    - anfs-rcld0
-    - anfs-rdnl3
-    - anfs-rgori
-    - anfs-rlvxb
-    - anfs-rq978
-    - anfs-rrwzu
-    - anfs-s1gc3
-    - anfs-s9ddq
-    - anfs-sq1fu
-    - anfs-t0r8s
-    - anfs-tb0df
-    - anfs-tbur1
-    - anfs-tfja3
-    - anfs-tq2dn
-    - anfs-trr5c
-    - anfs-u4xd4
-    - anfs-u8krt
-    - anfs-uay60
-    - anfs-ujoh1
-    - anfs-unabz
-    - anfs-v6pqg
-    - anfs-veglg
-    - anfs-vib02
-    - anfs-vkjrc
-    - anfs-vlxf0
-    - anfs-w6g78
-    - anfs-w6knb
-    - anfs-w6lbp
-    - anfs-wvjlo
-    - anfs-x11ls
-    - anfs-xa748
-    - anfs-xk18t
-    - anfs-xt1ee
-    - anfs-y3w6q
-    - anfs-y7ii0
-    - anfs-yb6ke
-    - anfs-z0xaj
-    - anfs-z16l3
-    - anfs-z1jkv
-    - anfs-z4d1u
-    - anfs-z4sd7
-    - anfs-zu0n9
-    - anfs-zx2g6
-    - anfs-zzez3
-  decisions: 13
-counts:
-  claims: 29
-  backed: 25
-  commits: 906
-  trailered: 883
+window_from_at: "2026-12-20T21:08:49+08:00"
+window_from_commits: {}
+window_to_at: "2026-12-23T21:27:00+08:00"
+window_to_commits:
+  runtime: 2c2da14ceb0b
+  events: 2522e7154c22
+  sdk: 80ddc663d3ec
+  homebrew-tap: 2e608d47f7c1
+  infra: ca5bbde918d3
+  website: ce86cfab77a8
+  kernel: 9d3e32c13ed4
+  extensions: 95836adbc75c
+  anfs: 98153525ed79
+  docs: 0d88b668890d
+done_item_ids:
+  - anfs-0bw53
+  - anfs-0hny
+  - anfs-1whd
+  - anfs-25m4x
+  - anfs-29jki
+  - anfs-2bqah
+  - anfs-2l8z9
+  - anfs-3corl
+  - anfs-4uh9n
+  - anfs-5pzvj
+  - anfs-7lsd
+  - anfs-7ojcd
+  - anfs-anre3
+  - anfs-avjd
+  - anfs-cgaui
+  - anfs-d0ple
+  - anfs-gnla6
+  - anfs-jk1v0
+  - anfs-l2q6l
+  - anfs-l2ulj
+  - anfs-lpqdz
+  - anfs-lwwy7
+  - anfs-mtsyn
+  - anfs-nqfrx
+  - anfs-qn379
+  - anfs-t0r8s
+  - anfs-t7toz
+  - anfs-tfja3
+  - anfs-z4sd7
+dropped_item_ids:
+  - anfs-m1y4f
+  - anfs-vbp1v
+  - anfs-vib02
+added_item_ids:
+  - anfs-01amm
+  - anfs-0bw53
+  - anfs-0jnf6
+  - anfs-0km6l
+  - anfs-0qri9
+  - anfs-10ax8
+  - anfs-1cmao
+  - anfs-1msga
+  - anfs-25m4x
+  - anfs-29jki
+  - anfs-2a522
+  - anfs-2krrh
+  - anfs-2l8z9
+  - anfs-2nyqr
+  - anfs-3corl
+  - anfs-3cypa
+  - anfs-3eotf
+  - anfs-3fhvz
+  - anfs-3q9b4
+  - anfs-3ykjw
+  - anfs-4s9vo
+  - anfs-4tfzx
+  - anfs-51cm0
+  - anfs-582d5
+  - anfs-5hcvl
+  - anfs-5pzvj
+  - anfs-5sio4
+  - anfs-6blk7
+  - anfs-6j6jt
+  - anfs-6kaf3
+  - anfs-73dj6
+  - anfs-7ojcd
+  - anfs-7pdh3
+  - anfs-85xwz
+  - anfs-87kfs
+  - anfs-9s6kb
+  - anfs-aa3l4
+  - anfs-anre3
+  - anfs-bgaos
+  - anfs-bj4pp
+  - anfs-bjxsp
+  - anfs-bk802
+  - anfs-btd9k
+  - anfs-c5s5e
+  - anfs-ca45b
+  - anfs-cbi9n
+  - anfs-ccw7p
+  - anfs-cgaui
+  - anfs-cpklj
+  - anfs-cxtv9
+  - anfs-d0ple
+  - anfs-d95zx
+  - anfs-e2d76
+  - anfs-eg9ko
+  - anfs-esvxe
+  - anfs-euh1y
+  - anfs-f1fr3
+  - anfs-fdl9a
+  - anfs-fdmwe
+  - anfs-flywa
+  - anfs-g00vb
+  - anfs-g3v89
+  - anfs-g5i69
+  - anfs-g61vs
+  - anfs-gnla6
+  - anfs-gu7u9
+  - anfs-hhfll
+  - anfs-ho7k0
+  - anfs-hpu6f
+  - anfs-hsgz6
+  - anfs-i198n
+  - anfs-iwot6
+  - anfs-ix0ql
+  - anfs-j7g6q
+  - anfs-j9lhn
+  - anfs-jk1v0
+  - anfs-k61py
+  - anfs-kc7ri
+  - anfs-kgb74
+  - anfs-ky0g6
+  - anfs-l2j0l
+  - anfs-l2q6l
+  - anfs-l2ulj
+  - anfs-lkb23
+  - anfs-lpqdz
+  - anfs-lwwy7
+  - anfs-m1y4f
+  - anfs-mszto
+  - anfs-mtsyn
+  - anfs-nlio0
+  - anfs-nqfrx
+  - anfs-o21ss
+  - anfs-of5oc
+  - anfs-orvi2
+  - anfs-ox8dn
+  - anfs-pi1lb
+  - anfs-pkhqf
+  - anfs-pydub
+  - anfs-pz4sy
+  - anfs-qn379
+  - anfs-qprbt
+  - anfs-qxvzc
+  - anfs-r569a
+  - anfs-r8v6b
+  - anfs-rcld0
+  - anfs-rdnl3
+  - anfs-rgori
+  - anfs-rlvxb
+  - anfs-rq978
+  - anfs-rrwzu
+  - anfs-s1gc3
+  - anfs-s9ddq
+  - anfs-sq1fu
+  - anfs-t0r8s
+  - anfs-tb0df
+  - anfs-tbur1
+  - anfs-tfja3
+  - anfs-tq2dn
+  - anfs-trr5c
+  - anfs-u4xd4
+  - anfs-u8krt
+  - anfs-uay60
+  - anfs-ujoh1
+  - anfs-unabz
+  - anfs-v6pqg
+  - anfs-veglg
+  - anfs-vib02
+  - anfs-vkjrc
+  - anfs-vlxf0
+  - anfs-w6g78
+  - anfs-w6knb
+  - anfs-w6lbp
+  - anfs-wvjlo
+  - anfs-x11ls
+  - anfs-xa748
+  - anfs-xk18t
+  - anfs-xt1ee
+  - anfs-y3w6q
+  - anfs-y7ii0
+  - anfs-yb6ke
+  - anfs-z0xaj
+  - anfs-z16l3
+  - anfs-z1jkv
+  - anfs-z4d1u
+  - anfs-z4sd7
+  - anfs-zu0n9
+  - anfs-zx2g6
+  - anfs-zzez3
+decisions_count: 13
+claims_count: 29
+backed_count: 25
+commits_count: 906
+trailered_count: 883
+blocking_count: 4
+minor_count: 9
 findings:
-  blocking: 4
-  minor: 9
-  missed: []
-  list:
-    - check: claim
-      severity: blocking
-      subject: anfs-anre3
-      detail: 'done in the window, and no commit names it (Dsm-Item: anfs-anre3) beyond its own record'
-      fix: reopen it, or attach its commits (the trailer)
-    - check: claim
-      severity: blocking
-      subject: anfs-gnla6
-      detail: 'done in the window, and no commit names it (Dsm-Item: anfs-gnla6) beyond its own record'
-      fix: reopen it, or attach its commits (the trailer)
-    - check: claim
-      severity: blocking
-      subject: anfs-t0r8s
-      detail: 'done in the window, and no commit names it (Dsm-Item: anfs-t0r8s) beyond its own record'
-      fix: reopen it, or attach its commits (the trailer)
-    - check: claim
-      severity: blocking
-      subject: anfs-z4sd7
-      detail: 'done in the window, and no commit names it (Dsm-Item: anfs-z4sd7) beyond its own record'
-      fix: reopen it, or attach its commits (the trailer)
-    - check: untrailered
-      severity: minor
-      subject: anfs
-      detail: '2 commits with no Dsm-Item: trailer: 88791e8 7493714'
-      fix: attach each to its item, or create the item it was for
-    - check: untrailered
-      severity: minor
-      subject: docs
-      detail: '9 commits with no Dsm-Item: trailer: 0d1a608 9213d18 c15b283 fb776b9 cfee2d0 05584d2 90894bb 0e5b251 5fc5400'
-      fix: attach each to its item, or create the item it was for
-    - check: untrailered
-      severity: minor
-      subject: extensions
-      detail: '4 commits with no Dsm-Item: trailer: bec110e 18a9b12 1342270 6b3c1a4'
-      fix: attach each to its item, or create the item it was for
-    - check: untrailered
-      severity: minor
-      subject: kernel
-      detail: '8 commits with no Dsm-Item: trailer: bf43288b 2de628fb e2eaefd7 50c6a11f f093f60a 20c78235 d90c17ff 899dfe89'
-      fix: attach each to its item, or create the item it was for
-    - check: undocumented
-      severity: minor
-      subject: anfs-1whd
-      detail: shipped (extensions e9f9cc5) with no change to any document
-      fix: check the docs that describe it, and update them or say why not
-    - check: undocumented
-      severity: minor
-      subject: anfs-2bqah
-      detail: shipped (extensions 48bbe28) with no change to any document
-      fix: check the docs that describe it, and update them or say why not
-    - check: undocumented
-      severity: minor
-      subject: anfs-4uh9n
-      detail: shipped (extensions 48bbe28) with no change to any document
-      fix: check the docs that describe it, and update them or say why not
-    - check: undocumented
-      severity: minor
-      subject: anfs-avjd
-      detail: shipped (kernel b629e7b5) with no change to any document
-      fix: check the docs that describe it, and update them or say why not
-    - check: undocumented
-      severity: minor
-      subject: anfs-lwwy7
-      detail: shipped (kernel 6130788c, kernel 6fbde024, kernel 6aaee9e3, kernel 0ccfd287, extensions 61426bf, extensions d38f5eb, extensions a0984bd, extensions 0351f46) with no change to any document
-      fix: check the docs that describe it, and update them or say why not
-scores:
-  claim_accuracy: 0.86
-  docs_accuracy: null
-  coverage: 0.97
-  misses: 0
+  - check: claim
+    severity: blocking
+    subject: anfs-anre3
+    detail: 'done in the window, and no commit names it (Dsm-Item: anfs-anre3) beyond its own record'
+    fix: reopen it, or attach its commits (the trailer)
+  - check: claim
+    severity: blocking
+    subject: anfs-gnla6
+    detail: 'done in the window, and no commit names it (Dsm-Item: anfs-gnla6) beyond its own record'
+    fix: reopen it, or attach its commits (the trailer)
+  - check: claim
+    severity: blocking
+    subject: anfs-t0r8s
+    detail: 'done in the window, and no commit names it (Dsm-Item: anfs-t0r8s) beyond its own record'
+    fix: reopen it, or attach its commits (the trailer)
+  - check: claim
+    severity: blocking
+    subject: anfs-z4sd7
+    detail: 'done in the window, and no commit names it (Dsm-Item: anfs-z4sd7) beyond its own record'
+    fix: reopen it, or attach its commits (the trailer)
+  - check: untrailered
+    severity: minor
+    subject: anfs
+    detail: '2 commits with no Dsm-Item: trailer: 88791e8 7493714'
+    fix: attach each to its item, or create the item it was for
+  - check: untrailered
+    severity: minor
+    subject: docs
+    detail: '9 commits with no Dsm-Item: trailer: 0d1a608 9213d18 c15b283 fb776b9 cfee2d0 05584d2 90894bb 0e5b251 5fc5400'
+    fix: attach each to its item, or create the item it was for
+  - check: untrailered
+    severity: minor
+    subject: extensions
+    detail: '4 commits with no Dsm-Item: trailer: bec110e 18a9b12 1342270 6b3c1a4'
+    fix: attach each to its item, or create the item it was for
+  - check: untrailered
+    severity: minor
+    subject: kernel
+    detail: '8 commits with no Dsm-Item: trailer: bf43288b 2de628fb e2eaefd7 50c6a11f f093f60a 20c78235 d90c17ff 899dfe89'
+    fix: attach each to its item, or create the item it was for
+  - check: undocumented
+    severity: minor
+    subject: anfs-1whd
+    detail: shipped (extensions e9f9cc5) with no change to any document
+    fix: check the docs that describe it, and update them or say why not
+  - check: undocumented
+    severity: minor
+    subject: anfs-2bqah
+    detail: shipped (extensions 48bbe28) with no change to any document
+    fix: check the docs that describe it, and update them or say why not
+  - check: undocumented
+    severity: minor
+    subject: anfs-4uh9n
+    detail: shipped (extensions 48bbe28) with no change to any document
+    fix: check the docs that describe it, and update them or say why not
+  - check: undocumented
+    severity: minor
+    subject: anfs-avjd
+    detail: shipped (kernel b629e7b5) with no change to any document
+    fix: check the docs that describe it, and update them or say why not
+  - check: undocumented
+    severity: minor
+    subject: anfs-lwwy7
+    detail: shipped (kernel 6130788c, kernel 6fbde024, kernel 6aaee9e3, kernel 0ccfd287, extensions 61426bf, extensions d38f5eb, extensions a0984bd, extensions 0351f46) with no change to any document
+    fix: check the docs that describe it, and update them or say why not
+missed_findings: []
+claim_accuracy: 0.86
+docs_accuracy: null
+coverage: 0.97
+misses_count: 0
 docs_checked: []
 ---
 

@@ -150,7 +150,7 @@ gate:
       subject: anfs-lwwy7
       detail: shipped (kernel 6130788c, kernel 6fbde024, kernel 6aaee9e3, kernel 0ccfd287, extensions 61426bf, extensions d38f5eb, extensions a0984bd, extensions 0351f46) with no change to any document
       fix: check the docs that describe it, and update them or say why not
-  notes: reports/2026-12-23T2127-release-notes.md
+  notes: reports/anfs-86cxh-release-notes-2026-12-23.md
 artifacts:
   runtime:
     anfsd-v0.51.0-darwin-amd64.tar.gz: 2236211ddc11ef88dabdac297525f377bcf6bcf04b93a99569e03815c8670141
@@ -271,4 +271,4 @@ Frozen 2026-12-23T23:27:16+08:00: events, runtime, core, each tagged `v0.51.0`. 
 
 ## Notes
 
-The release notes: [2026-12-23T2127-release-notes.md](../reports/2026-12-23T2127-release-notes.md).
+The release notes: [anfs-86cxh-release-notes-2026-12-23.md](../reports/anfs-86cxh-release-notes-2026-12-23.md).

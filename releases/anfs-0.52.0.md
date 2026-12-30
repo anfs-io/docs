@@ -422,7 +422,7 @@ gate:
       subject: anfs-zpbb
       detail: shipped (kernel 16ee82be) with no change to any document
       fix: check the docs that describe it, and update them or say why not
-  notes: reports/2026-12-29T1545-release-notes.md
+  notes: reports/anfs-ekk2k-release-notes-2026-12-29.md
 artifacts:
   runtime:
     anfsd-v0.52.0-darwin-amd64.tar.gz: 587948901d012121ae1c63003e2552aec64817c581a11e454bcd36e93604c245
@@ -646,4 +646,4 @@ The benchmark set (anfs tool bench's), timed on mac-arm64 against 0.52.0-dev: wa
 
 ## Notes
 
-The release notes: [2026-12-29T1545-release-notes.md](../reports/2026-12-29T1545-release-notes.md).
+The release notes: [anfs-ekk2k-release-notes-2026-12-29.md](../reports/anfs-ekk2k-release-notes-2026-12-29.md).

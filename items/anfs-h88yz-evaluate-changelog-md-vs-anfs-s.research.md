@@ -149,4 +149,4 @@ the common selling point. None derives the changelog from what shipped.
   `packages/vrm/README.md`, `packages/vrm/home/.local/lib/vrm/freeze.sh`, `docs/releases/0-50.md`,
   `0-51.md`, `docs/architecture/own-wrap-plug.md`; runtime and events `CHANGELOG.md`; the store's
   anfs-xhvlj (and its research), anfs-esvxe, anfs-pfjaa, anfs-gbdqc, anfs-s1gc3, anfs-z8v5,
-  anfs-n1et1, `reports/2026-12-23T2127-release-notes.md`
+  anfs-n1et1, `reports/anfs-86cxh-release-notes-2026-12-23.md`

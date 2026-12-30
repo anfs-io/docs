@@ -1,6 +1,7 @@
 ---
 type: report
-title: "Report, technical"
+id: anfs-b9br6
+title: Report, technical
 created_at: "2026-12-15T15:04:52+08:00"
 ---
 
@@ -82,7 +83,7 @@ created_at: "2026-12-15T15:04:52+08:00"
 
 ## Reviewed (notes, no code)
 
-- `reports/2026-12-15-tech.md` and `-summary.md`: sample reports written by hand to shape `chorus report`, with the period as their first line (docs 4dcdce1 14c2849).
+- `reports/anfs-z1p4t-report-technical-2026-12-15.md` and `reports/anfs-5cij3-summary-2026-12-15.md`: sample reports written by hand to shape `chorus report`, with the period as their first line (docs 4dcdce1 14c2849).
 - workflow/01 (then chorus/09-report): plan draft covering three reports, the period, facts gathered without AI and then the narrative, a no-internals check, and delivery (docs 03fcaf0).
 
 ## Running

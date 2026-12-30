@@ -43,7 +43,7 @@ settled open points are in anfs-8xxb-report.md ("Settled"); the package's README
   commits; 11 version bumps; runtime `missing` (not cloned on this Mac).
 - `chorus report tech`, then `chorus report summary --until "2026-12-15 15:02 +08"` (the same
   period), `CHORUS_REPORT_RETRIES=0` (one narrative run each, as approved), Claude Code `claude
-  -p`: `reports/2026-12-15T1502-tech.md` and `reports/2026-12-15T1502-summary.md`, both **0
+  -p`: `reports/anfs-b9br6-report-technical-2026-12-15.md` and `reports/anfs-qwydf-summary-2026-12-15.md`, both **0
   findings** (`chorus report check` again: none). Recorded in `~/.local/state/chorus/reports.jsonl`:
   the next of each starts at 15 Dec 2026, 15:02 (+08). chorus 0.5.0's own commit (15:02:14) is
   just after the end: the next report has it.
@@ -87,7 +87,7 @@ and branch removed; nothing pushed.
 
 ## The first direction report
 
-`reports/2026-12-15T1632-direction.md`, `--since "2026-12-08 00:00 +08"`, the default
+`reports/anfs-0zdh2-direction-2026-12-15.md`, `--since "2026-12-08 00:00 +08"`, the default
 narrative: one run, one retry (the first draft had 1 finding), 0 findings left; `report check`
 again: none. Read by hand: every milestone, no internals, each says what moved since 8 Dec. One
 weakness the checks cannot see: it says secrets and machine-file work is "still on unmerged
