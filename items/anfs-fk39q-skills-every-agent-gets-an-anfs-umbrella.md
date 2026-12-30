@@ -27,7 +27,7 @@ The person (2026-12-30): every agent working in our context should know what anf
 
 ## First: an evaluation and a proposal (the person: check in before any skill is written)
 
-**Needs the person:** the proposal below, Q1-Q12 (a batch: `mountain y all`); no skill is written before the go.
+**Decided:** (the person, 2026-12-30, "mountain y all") Q2-Q12 as recommended (Q1 c1 above).
 
 ## Evaluation (2026-12-30, read-only)
 
