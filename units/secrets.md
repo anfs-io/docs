@@ -139,6 +139,7 @@ After the merge, the person: a new shell, then `pi` and `opencode` against Anthr
 - [anfs-c1lgf](../items/anfs-c1lgf-secrets-out-of-transcripts-harnesses.md) task, draft: Secrets out of transcripts: harnesses' transcripts, the event log and reports never hold a secret
 - [anfs-y6ptp](../items/anfs-y6ptp-vsm-s-accounts-yml-and-vaults-yml-are.md) bug, draft: vsm's accounts.yml and vaults.yml are tracked in rjayroach's .anfs, against their header
 - [anfs-vjo8e](../items/anfs-vjo8e-gitleaks-in-every-repository-s-pre.md) task, draft: gitleaks in every repository's pre-commit hook: staged changes only
+- [anfs-zud2s](../items/anfs-zud2s-git-over-https-as-an-organisation-s.md) plan, draft: Git over https as an organisation's GitHub App: a credential helper minting installation tokens
 - [anfs-ebue](../items/anfs-ebue-contract.md) plan, done: fnox's precedence, written down, and `fnox_wrap` with a per-command prefix
 - [anfs-rut0](../items/anfs-rut0-declared.md) plan, done: declared wraps
 - [anfs-u8k0](../items/anfs-u8k0-values.md) plan, done: one values file per source
