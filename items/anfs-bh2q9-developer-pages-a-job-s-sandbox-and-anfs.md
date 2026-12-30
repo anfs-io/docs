@@ -5,7 +5,7 @@ title: "Developer pages: a job's sandbox, and anfs on one machine, each with a d
 kind: task
 state: done
 unit_id: agm
-name: rebel
+name: bamboo
 created_at: "2026-12-29T09:26:09+08:00"
 closed_at: "2026-12-29T09:58:50+08:00"
 generated: {by: claude, at: "2026-12-29T09:26:01+08:00"}
