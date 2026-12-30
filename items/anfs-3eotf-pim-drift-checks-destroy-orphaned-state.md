@@ -71,4 +71,5 @@ pim-blueprints skill) for cnfs-x33c. Each is a switch in pim's destroy.sh, its o
 
 ### 2026-12-30
 
+- Destroy built: pim 0.2.0, pim deployment destroy (extensions 2ee7d6e, merged, not pushed): -n the plan (dependents first, the last first; each resource; what is kept), the person's confirmation (address typed; no terminal 77; -y only with --confirm <exact address>), state cleaned only after tofu's destroy succeeds, deployment.destroyed; blueprint.yml data: with disposable, kept listed after the run too. Tests: pim.bats 34, 33 ok (12 fails on main too: its summary line); anfs tool validate pim: help-time warn only (main too). Drift checks, orphaned state and import stay deferred.
 - Decided (the person, 2026-12-30, given in cnfs/technical: note dd552dc9): y all. Q1 a: dependents destroyed first, in reverse order, all shown by -n and named in the confirmation. Q2 b: an agent may run it after the person's go, with --confirm <the deployment's exact name>, never a bare -y. Q3 b: resources holding data kept unless the blueprint marks them disposable or --include-data; -n says what is kept.
