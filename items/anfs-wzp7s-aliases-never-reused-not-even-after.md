@@ -3,11 +3,12 @@ type: item
 id: anfs-wzp7s
 title: "Aliases never reused, not even after their item closes (FORMAT 2.4 reversed)"
 kind: task
-state: ready
+state: done
 unit_id: dsm
 blocked_by_ids: [anfs-vpwr0]
 name: walnut
 created_at: "2026-12-28T18:21:04+08:00"
+closed_at: "2026-12-30T10:04:23+08:00"
 generated: {by: claude-code, at: "2026-12-28T18:20:56+08:00"}
 ---
 
@@ -123,6 +124,7 @@ smoke; the timings logged; this item done.
 
 ### 2026-12-30
 
+- state: ready → done (claude): merged in kernel 3198c094
 - Merged ff-only to kernel main 3198c094. Store: twelve closed items' duplicate names renamed first (docs 5eb7f465..2ca2fefb). Tests: wim, dsm, quire suites 232 ok, 0 fail (36 files; names.bats rewritten, a test of the words spent); ownership, store-side, layering, calls ok; tool validate wim and quire ok, dsm's five fails main's too. Timings, main then branch (ANFS_JOB, docs 639082a1): wim validate 1717/1898 ms, dsm validate 5738/6203, graph 528/600, wim show 1727/1855, dsm show 1231/1305, wim list 481/532, dsm search 398/430, store show 125/152, agm hook 8706/9302 (all under 25%; ANFS_JOB's own cost shows on reads walnut does not touch); bench 5k: wim validate 2960/2782, dsm validate 9912/10754, dsm list.page 1182/1387. After the merge: the index rebuilt once (types key: 23 s first read); writes on the scratch clone create 2486, update 5655, log 3333, item validate --staged 333 (main 2595/5555/3362/330); smoke ok (both validates 0 fails, the twenty unchanged); ui /items/banquet and /items/chipmunk resolve. No restart (no service's code changed). Follow-up: plover (anfs-4wuv7), the ui's name route and the sdk's schema take one word.
 - Plan written (job walnut-build, kernel 22c886cf): the engine's alias rule gone (no unless: or latest:; a name its record's for ever, an empty name: field asked for), the namespace grown to two words then three, the readers' notes and wim's checks, the grammar and lint, FORMAT 2.4 reversed; twelve closed items' duplicate names renamed in the store first; tests, undo, smoke and timings in the Plan
 - Seen 2026-12-30: wim gave a done item's alias to a new one, twice: arrow (anfs-cqhf5, done) and anfs-c1lgf; hawk (anfs-2zt2u, done) and anfs-k3rmw. A name then means two items in the chat and the store.
