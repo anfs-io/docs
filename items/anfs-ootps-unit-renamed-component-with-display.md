@@ -24,3 +24,9 @@ crag (anfs-e1zqi) Q11, the person (2026-12-30): "unit" is ours alone; the indust
 - The glossaries: both.
 
 After crag Q10's reflection lands: with no per-type commands, the rename is a schema, a migration and labels.
+
+## Log
+
+### 2026-12-31
+
+- The person (2026-12-31): the word is decided, component (the industry's, Jira's); only the rename is deferred, a maintenance chore in its own job.
