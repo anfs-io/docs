@@ -7,6 +7,7 @@ state: draft
 unit_id: operations
 name: coast
 created_at: "2026-12-30T14:08:04+08:00"
+tags: [fleet]
 generated: {by: claude, at: "2026-12-30T14:08:05+08:00"}
 ---
 
