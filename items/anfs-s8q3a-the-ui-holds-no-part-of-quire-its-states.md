@@ -77,6 +77,10 @@ written and logged 2026-12-30 before any code): Merge C, kernel's wim ui plugin.
 
 ## Log
 
+### 2026-12-30
+
+- Built and merged (kernel 33c4efe4, job dill-1, dill's phase 1 step 5): WimUi::Workflow reads each store's states, closed states and priorities from its item type; STATES, PRIORITIES, CLOSED and ITEM_FILE gone; the board's columns and the list's groups still name states (phase 2's board)
+
 ### 2026-12-28
 
 - padlock (anfs-60e8g) applied: after hearth only (Q13; was after walnut); its id-pattern line moved to sagebrush's third, pendant dropped (Q3); proven as dill's Plan says (Q5 amended); the standard paragraph (Q12, Q16, Q17).
