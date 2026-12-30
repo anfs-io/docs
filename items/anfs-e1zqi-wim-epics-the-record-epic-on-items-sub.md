@@ -96,6 +96,8 @@ items: the record and its lint (FORMAT.md), the commands, the migration, then sh
 
 **Decided:** (the person, 2026-12-31) Q13 a: OKF compliance kept: `type:` is the document type, as OKF names it; the sort of record inside it is `kind:` (STI's role, inside the type). An epic's own record has only `id`; `epic_id` is on the items that belong to it (`belongs_to :epic`), Rails' naming across the board. Also confirmed: Quire ships the schema (the types, every field, kinds, states, capabilities); a store's `quire.yml` configures what Quire offers (which kinds, its state names, tags, an offered field made required, values narrowed), never adds a field, kind or association; cnfs's required epic (Q9) is such configuration. Component is the decided word for unit (anfs-ootps, its rename deferred).
 
+**Decided:** (the person, 2026-12-31) Q14, "100% yes": two document types, `type: item` (the workflow) and `type: document` (none); every sort is a `kind:` inside one: item kinds task, bug, plan, idea, epic; document kinds component, feature, report, glossary, adr, note. A kind may carry a lifecycle `status` field with declared values (an ADR proposed to accepted, a component active to retired); the workflow (states with their categories, blocking, the queue, done) is the item type's alone. Each kind's fields are declared in Quire's schema; reflection works over (type, kind). Reverses report as a type of its own and unit as a type.
+
 ## Log
 
 ### 2026-12-30
