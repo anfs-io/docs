@@ -88,6 +88,8 @@ items: the record and its lint (FORMAT.md), the commands, the migration, then sh
 
 **Decided:** (the person, 2026-12-30) Q1, reversing its Rec (a): an epic is an item kind, `kind: epic` in Quire's `item.yml` beside plan, bug, idea and task; in `items/` with OKF front matter (`type: item`, `kind: epic`), an id and a name; its own rules per kind in the item schema (no unit: it crosses units; state as intent, done derived: Q5); items point at it with `epic_id`. Why: an epic moves through the work's workflow (the graph, blocking, waiting on you, stats); documents have none. The rule for Quire: a new sort of record is an item kind when it moves through the workflow, a document type when it doesn't; neither costs code (Q10).
 
+**Decided:** (the person, 2026-12-30) Q2 a, with Q3 folded in: `parent_id` always points at an item of the same kind (a child epic, a subtask, a sub-plan), the Rails self-reference; belonging to another kind is an association named for it (`<kind>_id`), declared per kind in the item schema: plan, bug, idea and task may have `epic_id`. `epic_id` names the narrowest epic; progress rolls up through the epics' `parent_id`; a subtask inherits its parent's epic; cycles refused. Weighed against Jira's and Azure DevOps's one parent across kinds (b). The rule for Quire: `parent_id` for the same kind, `<kind>_id` for another, each declared.
+
 ## Log
 
 ### 2026-12-29
