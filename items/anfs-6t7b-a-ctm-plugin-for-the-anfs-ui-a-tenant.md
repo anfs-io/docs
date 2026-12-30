@@ -3,12 +3,13 @@ type: item
 id: anfs-6t7b
 title: "A ctm plugin for the anfs ui: a tenant operator's pages"
 kind: idea
-state: draft
+state: dropped
 unit_id: deploy
 priority: 4
 blocked_by_ids: [anfs-4wig, anfs-bb2n]
 name: hiking
 created_at: "2026-12-17T10:27:08+08:00"
+closed_at: "2026-12-30T14:22:49+08:00"
 generated: {by: claude-code, at: "2026-12-17T10:26:13+08:00"}
 ---
 
@@ -41,6 +42,10 @@ network, quotas, deployments) read from ctm's `--json` lists, and its actions ct
    [anfs-n9lr](anfs-n9lr-tailnet-ui.md), and who may act from it ([anfs-4ojg](anfs-4ojg-anfs-ui-who-may-write-from-the-tailnet.md))?
 
 ## Log
+
+### 2026-12-30
+
+- state: draft → dropped (claude): moved to rws/technical: rws-um8t (talc Q12; ctm and cim are rws's)
 
 ### 2026-12-17
 

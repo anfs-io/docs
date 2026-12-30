@@ -130,7 +130,6 @@ deployment's own `main.tf`, and `.env.schema` for targets and blueprints.
 - [anfs-zbxir](../items/anfs-zbxir-dns-zone-zone-settings-https-hsts-tls.md) plan, ready: dns-zone: zone settings (HTTPS, HSTS, TLS) and DNSSEC with its DS record
 - [anfs-8ryaj](../items/anfs-8ryaj-a-redirect-blueprint-www-anfs-io-to-the.md) plan, ready: A redirect blueprint: www.anfs.io to the apex
 - [anfs-sui8l](../items/anfs-sui8l-the-website-s-content-shipped-on-merge.md) plan, ready: The website's content shipped on merge, and static-site's assets from another space
-- [anfs-6t7b](../items/anfs-6t7b-a-ctm-plugin-for-the-anfs-ui-a-tenant.md) idea, draft: A ctm plugin for the anfs ui: a tenant operator's pages
 - [anfs-7f58](../items/anfs-7f58-kubernetes-on-rws-s-proxmox-cluster-wrap.md) idea, draft: Kubernetes on RWS's Proxmox cluster: wrap it (as anfs does) or use Helm and kubectl as they are
 - [anfs-mnbg](../items/anfs-mnbg-catalog-vocabulary-e-the-resources-kind.md) plan, draft: Catalog vocabulary (e): the blueprints/ kind and its tool (design only)
 - [anfs-mwl6](../items/anfs-mwl6-evpn-zones-with-the-router-as-the-nodes.md) idea, draft: EVPN zones with the router as the nodes' BGP peer (ctm's later EVPN)
@@ -169,6 +168,7 @@ deployment's own `main.tf`, and `.env.schema` for targets and blueprints.
 - [anfs-cajq](../items/anfs-cajq-proxmox-publish.md) plan, dropped: The proxmox provider
 - [anfs-nrjj](../items/anfs-nrjj-targets.md) plan, dropped: Targets, the tool, the provider contract
 - [anfs-4wig](../items/anfs-4wig-ctm-s-contract-with-cim-what-a-tenant.md) plan, dropped: ctm's contract with cim: what a tenant operator gets from a site's cloud
+- [anfs-6t7b](../items/anfs-6t7b-a-ctm-plugin-for-the-anfs-ui-a-tenant.md) idea, dropped: A ctm plugin for the anfs ui: a tenant operator's pages
 - [anfs-bb2n](../items/anfs-bb2n-a-cim-plugin-for-the-anfs-ui-the-first.md) idea, dropped: A cim plugin for the anfs ui, the first operator ui: a site's cloud, metal to services
 - [anfs-xd44](../items/anfs-xd44-cim-on-node2-s-lab-the-lab-as-a-cim-site.md) plan, dropped: cim on node2's lab: the lab as a cim site, the cluster layer adopting rws-lab
 - [anfs-8om8](../items/anfs-8om8-ctm-the-anfs-tenant-manager-tenants-on-a.md) plan, dropped: ctm, the anfs tenant manager: tenants on a Proxmox cluster via OpenTofu (proposal)
