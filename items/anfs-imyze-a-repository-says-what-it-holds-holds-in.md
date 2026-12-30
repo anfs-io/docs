@@ -89,6 +89,8 @@ verbs: `wsm repo find <directory> [--space S] [--write]`). Rec: yes.
 
 **Needs the person:** the spike's review, when it's built.
 
+**Decided:** (the person, 2026-12-30) R13, the person's: every organisation has a root space: its `.anfs` always has `spaces/space.yml` with a document store (and whatever else a root requires); `anfs setup` and creating an organisation make it; installing any space installs the spaces above it, the root at least; `wsm validate` fails without one. Reverses anfs-g85i's "a file in spaces/ belongs to the root space if there is one" and "installing a space never installs the spaces above it". Fixes a child space looking up to a parent that isn't there, and makes R1's "always a place" hold.
+
 ## Log
 
 ### 2026-12-30
