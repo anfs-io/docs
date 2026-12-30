@@ -95,7 +95,48 @@ done-when here before code (the paragraph above).
 
 Size (*unsure*, lamb): medium.
 
+**The steps** (written 2026-12-30, job optic-build, on kernel main 1ea845ad: zinc merged), before
+any code (padlock Q12):
+
+1. **The route** (Q1 b): wim's `package.yml` declares the command that answers a store's item
+   type, `meta: {dsm: {type: "item-type show --json"}}`; dsm finds the kind's tool in the kinds
+   register (`ANFS_KIND_TOOL`) and that command by `ppm list --meta dsm.type`, cached as core's git
+   hook runner caches its checkers (`#watch` lines, `_anfs_kinds_fresh`), and runs it once per store
+   version (cached in the store's index directory, keyed by the store's version). `_DSM_ITEM_TYPE`
+   (tests) names a JSON file in its place. No tool answering: dsm knows no meaning, and the rules
+   that need it are not run.
+2. **The meaning, from it**: a state's category (open, active, done, dropped) replaces dsm's own
+   `done|dropped` and `draft|ready` reads: validate's "no name: an active item" (`_fmt_active`,
+   `format.sh:194`, `:1086`), the glossary's open items (`glossary.sh:208`), a notice's status from
+   its items (`notice.sh:90`: done, acting), migrate's closed_at from history (`migrate.sh:286`).
+3. **The declared place**: the index, refs and Q&A tell an item's own file, its attachments and its
+   sidecar apart by the type's declared directory (the kinds register's `place:`, dsm's
+   `REC_DIR`), not a hard-coded `items/` (`index.sh:509-523`, `:744-771`, `refs.sh:146-167`,
+   `:284-292`, `qa.sh:478-490`).
+4. **The id grammar, one definition**: the store engine's, given out by `dsm store show --json`
+   (`id_pattern`), and dsm's copies read it (`bin/dsm:652`, `dsm.sh:364`, `refs.sh:28`, `:61`,
+   `migrate.sh:34`, `:160`).
+5. **The index's links are the schema's references** (seaside Q1): wim's `links:` names every
+   non-external association (`unit_id`, `blocked_by_ids`), quire's `data.bats` holding it exactly
+   equal; `record_links` gains `store_id`, filled for an entry naming another store (`<store
+   id>:<id>`, `{store_id, record_id}`); `dsm show`'s refs and backlinks read `record_links` too.
+
+What it leaves (format.sh's v1 loader, `docs.sh`'s item attachments, rsm's and the ui's copies):
+sagebrush's third (anfs-89xei), named in the log at the merge.
+
+Tests: `packages/dsm/tests/meaning.bats` (new: the route, the cache, no tool, the stub), `index.bats`,
+`refs.bats`, `qa.bats`, `notices.bats`, `glossary.bats`, `store-records.bats`, `migrate31.bats`,
+`stores.bats`; wim's `quire.bats`; quire's `data.bats`; then wim's, dsm's and quire's suites;
+`tests/ownership.sh`, `store-side.sh` (its debts of optic's taken off), `layering.sh`, `calls.sh`;
+`anfs tool validate` wim, dsm, quire. Undo: `git revert` of its commit; an index rebuild (`dsm
+index --rebuild`) after. Done when: merged ff-only, the tests pass but main's own fails, the smoke
+and timings logged (a live read over 25% slower stops it for the person), this item done.
+
 ## Log
+
+### 2026-12-30
+
+- Steps written (job optic-build, kernel 1ea845ad): the route (wim's meta dsm.type, cached), categories for dsm's state reads, the declared place for the index, refs and Q&A, the id grammar's one definition, links the schema's references with record_links.store_id; what it leaves goes to sagebrush's third
 
 ### 2026-12-29
 
