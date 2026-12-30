@@ -230,4 +230,31 @@ badger (anfs-gu7u9), oboe (anfs-mh1cm), cowbell (anfs-gptfs), whisk (anfs-lafvf)
 
 ### 2026-12-30
 
+- Reports landed as Quire 2's second type: kernel, docs and sdk merged (YAML kept, per the person)
+  Landed (ff-merged, not pushed):
+
+  - kernel c9896916: Quire 2's report type, `report.schema.yml` and `report.yml` (JSON Schema
+    2020-12 in YAML, as the item's: the person's change of 2026-12-30, the JSON move dropped);
+    the item's files and `quire type show item --json` as before (byte-equal); QUIRE.md keeps the
+    file rule (`<type's plural>/<id>-<slug>.md`), no format principle.
+  - kernel f5e850e5: rsm writes reports as records (`dsm record create --type reports`,
+    `reports/<id>-<slug>.md`), the keys flat (cowboy); `rsm report list|show` (`--json`) through
+    its `views.sql` (`dsm record list --view rsm`), `rsm report-type show`, `rsm definition
+    list|show`, `rsm report validate`; rpc: true. The resource kind is `report-definitions`; FORMAT
+    3.1 drops the report doc type; vrm and cxm read the new keys. `anfs source show`: a kind's `-`
+    is its key's `_` (it broke vrm's gate). Glossary: report, report definition, document type.
+  - kernel e3b8b0ab: report validate read a null event subject (a jq stop on every window with
+    one); a report written by hand is a skip.
+  - docs 96be03ee: the store's seven reports migrated to ids (`anfs-5cij3`, `anfs-z1p4t`,
+    `anfs-qwydf`, `anfs-b9br6`, `anfs-0zdh2`, `anfs-86cxh`, `anfs-ekk2k`), links updated; the cnfs
+    and rws stores have no reports.
+  - sdk 54b48f9: anfs-model's Report from the store's report type, `items` (and done, dropped,
+    added) by `item_ids`, `item.reports` the inverse, read only; the schema and typed client
+    regenerated (rsm in the SDK).
+
+  Checked: the packages' suites (quire, rsm, dsm, wim, vrm, cxm, core source), the changed set (its
+  failures all main's too), tool validate, the ratchets, dsm and wim validate; live: `quire type
+  show report --json`, `rsm list`, the SDK's models over the toolkit API (the last report's 176
+  items; an item's reports). rsm reinstalled so the API's tool table has it; anfsd not restarted
+  (the API is served by the pipe here). The ui's report pages wait for dill.
 - Plan written before code (job scholar-reports, kernel and sdk): Quire's types as JSON, Quire 2's report type, rsm's reports a record type (reports/<id>-<slug>.md, rsm report list|show|report-type show in the toolkit API, views.sql for dsmd), definitions as report-definitions (rsm definition ...), cowboy's keys, the sdk's Report, the 7 reports migrated; its undo and done-when
