@@ -36,3 +36,21 @@ Landed in anfs/extensions (pim 0.3.0 e33b918, pim-blueprints 0.2.0 ecb8dab): poi
 **Needs the person:** Q1-Q4 (`dsm question list anfs-s1y2f`): a deployment's own disposable
 (Rec: yes), the checks' runner for another source (Rec: a, `pim validate --tofu`), `pim tofu`
 (Rec: no), `apply -n --include-data` (Rec: yes).
+
+## Log
+
+### 2026-12-31
+
+- Landed pim 0.3.0 (e33b918) and pim-blueprints 0.2.0 (ecb8dab), point by point below; Q1-Q4 asked
+  - 1 (data: and a server's disk): skill: name the data on a volume of its own, the server only when its disk is the data.
+  - 2 (what is kept around it): confirmed with tofu -exclude (what it depends on kept, what depends on it or stands beside goes); skill says so; destroy's rows now say it (5).
+  - 3 (disposable per deployment): the person's, Q1 (Rec: yes, `disposable: [...]` in the deployment's file).
+  - 4 (a plan replacing data:): reproduced (saved on main); pim refuses a plan that would replace or destroy a data: resource (not disposable), no plan saved, naming the ways (ignore_changes, disposable, destroy --include-data). Test "data: a plan that would replace or destroy...". A way through at plan time: Q4 (Rec: yes).
+  - 5 (destroy's "they hold data" for all): reproduced (2 kept said to hold data); kept rows now "holds data" or "kept: what holds data depends on it", the counts too. Test "destroy keeps what holds data and what it depends on...".
+  - 6 (what must not be replaced): skill: most_recent lookups, ignore_changes; 4 refuses the rest.
+  - 7 (no checks runner for another source): the person's, Q2 (Rec: a, `pim validate --tofu`); skill says to carry a bats file meanwhile.
+  - 8 (tofu not on PATH): skill gives `mise x opentofu@1.13.9 -- tofu` and where the pin is; `pim tofu` is Q3 (Rec: no).
+  - 9 (tofu test vs terraform test, mocks): skill: no state_key (checked: OpenTofu refuses it), mock_data / override_data / override_resource example (override_data and override_resource checked with tofu 1.13.9).
+  - 10 (state credentials, an AWS target): reproduced (a state credential named as the provider's refused). The state's keys now reach tofu as PIM_STATE_<NAME>, read by the s3 backend through a profile (aws-state.config in the run folder, a credential_process: lib/anfs/tools/pim/state-credentials; no value in a file; OpenTofu refuses sensitive backend arguments and stores them in plan files, so not those). Test with a fake S3: every request signed by the state's key, never the provider's. Skill: an AWS target example, state on R2.
+  - 11 (categories across sources): checked: a blueprint names its source's and those below it (anfs's), not a sibling organisation's; skill says so; test "categories: a blueprint names...".
+  - pim's suite: 37 of 38; the one failure (apply -n, no credentials: the summary line) fails on main too, not this work.
