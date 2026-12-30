@@ -100,6 +100,8 @@ items: the record and its lint (FORMAT.md), the commands, the migration, then sh
 
 **Decided:** (the person, 2026-12-31) Q12, "100% yes": the extensible store is a plan of its own: Quire's schema with the two types and every kind (Q14), wim's one set of verbs by reflection with capabilities (Q10), a store's `quire.yml` declaring over the schema (what it declares, and its name, in Rails' nomenclature: Q15). crag becomes the epics on top (the epic kind, `epic_id`, the rollup). The first slice, today, for cnfs: the epic kind and `epic_id` in Quire's schema, `quire.yml`'s presence validation, cnfs's store requiring `epic_id` on open items, `wim list --epic_id` and `wim update <id> epic_id=` through the item verbs; reflection and the document kinds after Friday.
 
+**Decided:** (the person, 2026-12-31) Q15: a store's `quire.yml` is its **model** over Quire's **schema** (Rails: db/schema.rb and the model's declarations). It declares, in Rails' words, `kinds` (the STI kinds in use), `enums` (a field's named values, each mapped: states to their categories), `defaults`, and `validates` (presence, inclusion, format, length, with `if:`/`unless:` by category); never a field, a kind or an association (no migrations). `Anfs::Model` and wim apply it. cnfs's rule: `item: {validates: {epic_id: {presence: true, if: open}}}`. Schema and model go into the glossary.
+
 ## Log
 
 ### 2026-12-30
