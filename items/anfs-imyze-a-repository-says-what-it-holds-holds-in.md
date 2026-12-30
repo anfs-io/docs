@@ -84,7 +84,11 @@ an organisation runs and keeps a record of ... in the repositories its spaces ma
 true`"), the developers' *instance directory*; the helper's verb `find` (wsm's own, in core's
 verbs: `wsm repo find <directory> [--space S] [--write]`). Rec: yes.
 
-**Needs the person:** Q5 (the names only; the build stands either way).
+**Decided:** (the person, 2026-12-30, "yes to all"; Q5 superseded by Q10) Q6: an organisation's resources live beside a space's `space.yml` in its `.anfs`, under `resources/<kind>/` (`spaces/<path>/resources/fleet/`, `.../deployments/`, `.../targets/`, `.../people/`), linked into the space's directory as `space.yml` is; a write goes to the nearest `resources/<kind>/` up the space tree, a read takes the union down a subtree. Q7: the root space's `resources/` (`spaces/resources/`) is the organisation's own, created by its first write; people move there from `.anfs/people/`; only `organization.yml` and `spaces/` stay at `.anfs`'s top. Q8: the escape hatch: a space keeps its `resources/` in one of its own repositories marked `resources: true` (renamed from `instances: true`), same layout, when it needs its own access (git's access is the boundary). Q9: a policy of which kinds may sit in which spaces comes later, off by default. Q10: the words: *resource definition* (what a source defines: today's "resource"; a blueprint, a container, an image) and *resource* (what an organisation keeps a record of, made from a definition, in a space's `resources/`: a node, a person, a target, a deployment); *resource kind* the sort, shared by both; packages and skills are definitions only; the key `meta.resources: [{directory}]`; the verb `wsm repo find`; the rename sweep of today's "resource" is its own item, after the layout lands. Q11: an organisation may rename the directory and the ui's label in `organization.yml` (default `resources`); commands, flags, the toolkit API, `package.yml`'s key and the docs keep the word "resources"; every tool resolves the directory through `wsm repo find`.
+
+**The process** (the person, 2026-12-30): built as a spike first, on branches, not merged; the person browses the directories, then reviews every question and answer of this item against what was built (what we want, and nothing we don't), before it merges.
+
+**Needs the person:** the spike's review, when it's built.
 
 ## Log
 
