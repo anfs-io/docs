@@ -81,6 +81,72 @@ made straight into its organisation's own store, never 1Password. This item is t
    has it. One thing stands in the way, Q2: the organisation's secrets map is to live in its
    operations repository, private, which the node would pull with this very credential.
 
+## How it comes together (diagrams)
+
+**The pieces.** Built (kernel aa20715b): the two libraries. Not built: the command (Q1), sardine's store, fleet join's part (Q2).
+
+```mermaid
+flowchart LR
+  subgraph machine["A machine: node3, BP1, or this Mac"]
+    git["git fetch / push"]
+    helper["credential helper\n(git-credential.sh, built)"]
+    cache[("token cache\n0600, about 1 hour")]
+    cmd["the command (Q1)\ncredential install rws-io\nwrites git config"]
+    gcfg["git config (Q3)\ncredential.https://github.com/rws-io.helper"]
+    secrets["secrets command\nget rws/github-app-private-key"]
+    store[("sardine's store\nrws's secrets, age-encrypted")]
+    age["the node's age key\n(made at fleet join)"]
+  end
+  gh["GitHub API\nrws-io-anfs app"]
+  repo["rws-io private repos\n.anfs, anfs-extensions"]
+
+  cmd --> gcfg
+  gcfg -.->|tells git to ask| helper
+  git -->|needs a password| helper
+  helper -->|token still fresh?| cache
+  helper -->|else: the key| secrets
+  secrets --> store
+  age -.->|decrypts| store
+  helper -->|signed JWT, then installation token| gh
+  git -->|https with the token| repo
+```
+
+**One fetch, step by step.**
+
+```mermaid
+sequenceDiagram
+  participant G as git
+  participant H as helper
+  participant C as cache
+  participant S as secrets command
+  participant A as GitHub API
+  G->>H: get, host github.com, path rws-io
+  H->>C: a fresh token for rws-io?
+  alt cached and more than 10 minutes left
+    C-->>H: token
+  else none or expiring
+    H->>S: get rws/github-app-client-id and private key
+    S-->>H: client id and key, key kept only in a temp file
+    H->>H: sign a JWT valid 9 minutes
+    H->>A: find rws-io installation, then ask a token for contents read
+    A-->>H: installation token, 1 hour
+    H->>C: keep the token, never the key
+  end
+  H-->>G: username x-access-token and the token
+  G->>G: fetch over https
+```
+
+**Q2, the chicken and the egg.** The node needs rws's secrets to pull anything private, but the secrets would sit in a private repo it can only pull with them. Rec a: fleet join brings both along.
+
+```mermaid
+flowchart TB
+  join["fleet join rws/node3\n(the person, at the node)"] --> agekey["node's age key, made on the node"]
+  join --> blob["rws's secrets for this node,\nencrypted to that key, copied on"]
+  agekey --> ready["helper can resolve the app key"]
+  blob --> ready
+  ready --> pull["anfs source pull: private repos over https"]
+```
+
 ## Plan
 
 On the job mesa-build (kernel).
