@@ -25,3 +25,6 @@ crag (anfs-e1zqi) Q12, the person (2026-12-31): the store is extensible by decla
 5. The glossary round: Quire, schema, model, document type, kind, workflow, status, capability, reflection, component, epic.
 
 Steps 2-5 after Friday. The rename unit to component is anfs-ootps (deferred).
+
+**Decided:** (the person, 2026-12-31) Q1, required for every tool, "so everybody does it exactly the same way": every tool that keeps records in a store (wim, rsm, dsm, vrm, cxm) declares its kinds in Quire's schema and the store's model applies to all; records are read and written through one reflection library (core for the CLI, the SDK for the ui); wim's generic verbs serve `type: item`, dsm's serve `type: document`; the specialist tools keep only their behaviour's verbs (rsm generates, vrm cuts, cxm gathers); a kind its tool writes carries the `generated` capability (the generic update refuses it, naming the tool). Reverses dsm's package.yml kinds as the definition.
+
