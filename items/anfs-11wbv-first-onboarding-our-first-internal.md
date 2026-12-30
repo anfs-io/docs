@@ -5,7 +5,7 @@ title: "First onboarding: our first internal person on her own laptop, Friday 20
 kind: plan
 state: draft
 unit_id: setup
-name: homespun
+name: confetti
 created_at: "2026-12-30T18:59:11+08:00"
 generated: {by: claude, at: "2026-12-30T18:59:13+08:00"}
 ---
