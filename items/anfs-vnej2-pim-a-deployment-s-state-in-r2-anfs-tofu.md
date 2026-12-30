@@ -5,7 +5,6 @@ title: "pim: a deployment's state in R2 (anfs-tofu-state), the backend set on th
 kind: plan
 state: done
 unit_id: deploy
-needs: person
 tags: [opening-night]
 name: bubble
 created_at: "2026-12-30T05:23:22+08:00"
