@@ -19,3 +19,9 @@ The ui agent (dill phase 2c, 2026-12-30): an organisation's Home takes about 21 
 ## What
 
 The tools' own speed, not the ui's cache: time each call in the chain, make the slow ones fast at their source (a test each, timings against main), and run what is independent in parallel. Done when a cold Home is under 3 s on a fresh install.
+
+## Log
+
+### 2026-12-30
+
+- Also cold: /<org>/<space>/reports 15.4 s cold, 0.009 s warm (scholar-ui merged, 2026-12-30); waiting 4-9 s, docs 3.9 s, jobs ~4 s cold (dill 2c's timings). The same cause: tool calls slow at their source on a first read.
