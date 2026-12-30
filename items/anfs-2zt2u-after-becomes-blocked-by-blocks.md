@@ -6,7 +6,7 @@ kind: task
 state: done
 unit_id: dsm
 blocked_by_ids: [anfs-gzh5w]
-name: hawk
+name: quasar
 created_at: "2026-12-29T16:33:42+08:00"
 closed_at: "2026-12-29T18:27:55+08:00"
 generated: {by: claude, at: "2026-12-29T16:33:42+08:00"}
