@@ -97,6 +97,7 @@ verbs: `wsm repo find <directory> [--space S] [--write]`). Rec: yes.
 
 ### 2026-12-30
 
+- R3 deferred (the person, 2026-12-30, kiv): where kinds sit inside a flagged repository; 'maybe we'll need it in the future, but we definitely don't need that now. We need to keep it simple.'
 - Spike built (job wombat-spike, branches only, not merged or pushed): kernel 3b149b55..1694b2c4, extensions db1dc9d, anfs 2711e03, infra 56d32cc, docs 6d558de3, roteoh scratch 130e48a; the review R1-R12 beside it
 - state: done → ready (claude): Q6-Q11 decided; the spike next
 - state: ready → done (claude)
