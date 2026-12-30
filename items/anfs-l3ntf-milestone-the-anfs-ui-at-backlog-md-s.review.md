@@ -1,6 +1,6 @@
 ---
 type: review
-description: "Phase 2a is built on the branch dill-phase-2a (sdk 7 commits, kernel 6), not merged: the item graph's map (Anfs::GraphLayout, Backlog.md's layoutFlow ported; Views::GraphMap), the peek, the DTCG tokens, Segmented and Empty; every suite as on main, the headless check all ok at both sizes and themes, the pages within 25% of main; colour added after (an accent of its own, A the logo's indigo set, B teal and C blue shown; the states' roles, AA in both themes); the review, the merge and the accent's choice wait on the person."
+description: "Phase 2a is built on the branch dill-phase-2a (sdk 7 commits, kernel 6), not merged: the item graph's map (Anfs::GraphLayout, Backlog.md's layoutFlow ported; Views::GraphMap), the peek, the DTCG tokens, Segmented and Empty; every suite as on main, the headless check all ok at both sizes and themes, the pages within 25% of main; colour added after (an accent of its own, A the logo's indigo set, B teal and C blue shown; the states' roles, AA in both themes); the review, the merge and the accent's choice wait on the person. Phase 2b so far (job dill-phase-2b, port 9303, not merged): the faces, the board's card and lanes, the peek's state buttons, Search or jump to (⌘K), the Stats tab drawn; the first load's fix merged on main."
 created_at: "2026-12-30T10:08:13+08:00"
 ---
 
@@ -111,3 +111,58 @@ ui; to make one the default, the resolver's `"default"` in `design/tokens/anfs.r
   a "Loading…" meanwhile; the live ui's anfsd cache is faster); a dependency that skips steps is a
   long horizontal line (Backlog.md's routing); the unfiltered map of this store is 149 cards.
 - Fonts and the charts are phase 2b.
+
+## Phase 2b, as built so far (job dill-phase-2b, preview on 9303, not merged)
+
+Built in the coordinator's order for the person's showing (2026-12-30): the first load, the board,
+Search or jump to, Stats; each working before the next. On the job's branches (sdk 6 commits past
+main, kernel 4), **not merged**: the person reviews it on the job's own ui, port 9303 (its header
+says "Preview: not on the live bus").
+
+- **The first load** (merged on main, its own small job `dill-warm`: kernel b1e9e7f6, sdk
+  a80f09a; not pushed): the list's 10-12 s was each tool read in turn, after a restart and again
+  after ten quiet minutes, when the cache let its reads go. `Anfs::Warmup` draws the Home and each
+  organisation's home once after start; the ui-kit's `Anfs::ReadCache` serves a read up to a day
+  old while it reads it again (writes, a command's end and the bus's events still clear it). The
+  live ui takes it at its next `anfs ui restart`.
+- **The faces**: Geist and Geist Mono, self-hosted with their OFL; mono for ids, counts and dates.
+- **The board** (elk Q14): Backlog.md's card (the id, its name and priority, its tasks; the title in
+  two lines; the marks and tags as chips; a foot with its unit, `?n` open questions and progress),
+  each column's count a chip, **Lanes by unit** as a view (`?lanes=unit`); no drag: the peek has
+  the item's other states as buttons (a PATCH of `state=`, wim update over RPC; pressing one
+  changes the store).
+- **Search or jump to** (elk Q12): ⌘K on any page opens a dialog over dsm search (its page answers
+  the `jump` frame: the results by kind, five each, then All results); arrows and Enter; with a
+  list row selected, wim's commands are its first group; `/` stays the page's filter.
+- **Stats** (elk Q8, Q11, Q15): Pulse (four tiles, each the list filtered; the window's figures with
+  the weekly pace's sparkline and the open items' bar by state; the weeks' throughput and open
+  scope) and Bottlenecks (what unblocks most with a bar each, what waits on human input, lead
+  time's and work in progress's histograms, the times); every chart with its table (Show data), on
+  `Anfs::Scales` and the Phlex SVG charts in `ChartFrame`.
+
+**Proven**: the ui-kit's suite and RuboCop (main's 5 failures and 1 error, main's offenses only),
+`node --test test/js` 83 pass, the ui's suite in its dev image (428 runs, main's 4 failures and 1
+error), `bin/plugin-test` for wim (145 runs, main's dimple_Q1 failure only) and dsm (44 runs, main's
+inbox failure only); the headless check on 9303 at 1440x900 and 390x844, light and dark (the list,
+board, lanes, graph, waiting, both Stats views, the peek's buttons, ⌘K: open, results, Enter,
+commands, Esc) all ok, no console error, no overflow. **Timings** (warm, best of 3, ms; main
+5bb159af then 2b): Home 2941/2913, list 1289/1332, board 73/78, stats 5/5, search 7/8, waiting
+28/30; none over 25%.
+
+**Screens**:
+[the board](anfs-l3ntf-milestone-the-anfs-ui-at-backlog-md-s.review/2b-01-items-board-1440-light.png),
+[on a phone](anfs-l3ntf-milestone-the-anfs-ui-at-backlog-md-s.review/2b-02-items-board-390-dark.png),
+[lanes by unit](anfs-l3ntf-milestone-the-anfs-ui-at-backlog-md-s.review/2b-03-items-board-lanes-unit-1440-light.png),
+[the peek's state buttons](anfs-l3ntf-milestone-the-anfs-ui-at-backlog-md-s.review/2b-04-board-peek-1440-dark.png),
+[⌘K](anfs-l3ntf-milestone-the-anfs-ui-at-backlog-md-s.review/2b-05-jump-board-1440-light.png),
+[⌘K with a row selected](anfs-l3ntf-milestone-the-anfs-ui-at-backlog-md-s.review/2b-06-jump-commands-1440-dark.png),
+[⌘K on a phone](anfs-l3ntf-milestone-the-anfs-ui-at-backlog-md-s.review/2b-07-jump-board-390-light.png),
+[Stats, Pulse](anfs-l3ntf-milestone-the-anfs-ui-at-backlog-md-s.review/2b-08-items-stats-1440-light.png),
+[dark](anfs-l3ntf-milestone-the-anfs-ui-at-backlog-md-s.review/2b-09-items-stats-1440-dark.png),
+[Bottlenecks](anfs-l3ntf-milestone-the-anfs-ui-at-backlog-md-s.review/2b-10-items-stats-view-bottlenecks-1440-light.png),
+[dark](anfs-l3ntf-milestone-the-anfs-ui-at-backlog-md-s.review/2b-11-items-stats-view-bottlenecks-1440-dark.png),
+[Stats on a phone](anfs-l3ntf-milestone-the-anfs-ui-at-backlog-md-s.review/2b-12-items-stats-390-dark.png),
+[the list in Geist](anfs-l3ntf-milestone-the-anfs-ui-at-backlog-md-s.review/2b-13-items-1440-light.png).
+
+**Not yet built** (phase 2b's rest): Home's Items tile from wim stats, Waiting on you's proposed
+decisions and old drafts, `agm job overlap` and its ui.
