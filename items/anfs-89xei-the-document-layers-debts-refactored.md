@@ -8,6 +8,7 @@ unit_id: dsm
 blocked_by_ids: [anfs-l2a6f]
 name: sagebrush
 created_at: "2026-12-28T18:21:36+08:00"
+needs: person
 generated: {by: claude-code, at: "2026-12-28T18:21:28+08:00"}
 ---
 
@@ -57,6 +58,48 @@ show --json`, agm's prompt hook; the writes `wim create`, `wim update`, `wim log
 pre-commit `wim item validate --staged`), on main first and then the branch's under `ANFS_JOB`,
 and the ui's item pages cold and warm; the before and after in its log and its merge. A regression
 over 25% on a live read stops that merge for the person.
+
+## Questions
+
+Found 2026-12-30 writing this item's Plan (kernel main 2d8f7bf4 with bangle, island beside it):
+the allow-list keeps 33 lines after island, across dsm (its loader's item fields, the index's
+places, search, the Q&A list, completion, refs, migrate), wim, rsm and the ui. Four of them need
+the person before any code.
+
+1. **How dsm reads an item's fields** (`_fmt_load`'s `I_STATE`, `I_NAME` and the alias rule,
+   `I_NEEDS`, `I_CLOSED`, `I_BLOCKED_BY`, `I_UNIT`; search's, the Q&A list's and completion's).
+   a) **By the declarations**: the kinds register already says which fields the engine keeps
+      (`fields: [state, needs, closed_at]`, `alias: {fields: [name]}`, `links: [unit_id,
+      blocked_by_ids]`); dsm reads those, by the declared names, as bytes (the index has them), and
+      their meaning stays wim's (optic's categories). No field named in dsm's code; one parse, the
+      index's. Reverses nothing.
+   b) **Asked of wim**: every reader takes `wim list --json` (island's `list:`), about 0.5-1 s
+      once per store version; dsm keeps no item field. Against: the alias lookup and completion
+      then wait on wim.
+   c) **The rules move to wim**: the alias rule ([lint: name]), "an active item has a name",
+      search's and the Q&A list's item columns become wim's commands. Against: dsm's `show`,
+      `search` and `question list` lose what they print today.
+   Rec: a.
+2. **The format-3 migration** (`migrate.sh`'s read of `items/`'s history of `state:` for
+   `closed_at`, `dsm migrate --to 3`): every store here is at 3.1 (anfs, cnfs, roteoh, rws).
+   a) **It goes** with its tests (nothing in production: no store left to migrate).
+   b) **It stays**, reading the declared place and optic's closed states.
+   Rec: a.
+3. **wim's ui plugin's copy of the id grammar** (`packages/wim/ui/lib/wim_ui.rb:15`, the routes'
+   `ID_PATTERN`) is in dill's phase 2a's files, built now by another agent (job dill-phase-2a; the
+   Spec has sagebrush before phase 2 starts).
+   a) **Phase 2a's**: sagebrush lands the rest; that line is retagged to dill (anfs-l3ntf) and the
+      allow-list is empty when phase 2a merges.
+   b) **Sagebrush waits** for phase 2a's merge, then takes every line.
+   c) **Sagebrush takes it now**, phase 2a rebasing over it.
+   Rec: a.
+4. **Links across stores** (optic left them): `record_links` has no `store_id`, and `dsm show`'s
+   refs and backlinks and dsmd's view (runtime `go/internal/dsmd/reads.go:161`) read its
+   `target_id`; an external reference is still a string in `blocked_by_ids`.
+   a) **Seaside's Step A's**: they go with the external field's split (wim's references), not here.
+   b) **Here**: `record_links.store_id`, `dsm show` and dsmd's reader together (runtime too, dsmd
+      restarted).
+   Rec: a.
 
 ## Log
 
