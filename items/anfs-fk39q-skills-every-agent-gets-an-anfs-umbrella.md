@@ -296,4 +296,5 @@ rjayroach's three are the person's. Rec: yes.
 
 ### 2026-12-30
 
+- cnfs (note fabf4e1f, 2026-12-30, from the person): when mountain is done, send cnfs/technical a note with how to install the skills into its spaces (the per-space selectors: psm.skills).
 - Step 1 merged to kernel main (33389362: skill.yml, its schema, requires resolved recursively by psm, psm validate's skill rows). On branch mountain-build, held for the delivery decision (coordinator, 2026-12-30): step 2 (ppm depends skills/<name>), the umbrella anfs and every skill's skill.yml requires: [anfs] (kernel, extensions), psm pointer show (Q6), and the skills written: psm-skills, ppm-packages, wsm-spaces, rsm-reports, vsm; pmm-images and pim-blueprints extended. Not started: stacks (Q3/Q4), agm's start hook, meta.no_skill, the validator (Q11), the reinstall, Q12's messages. Q7: kernel AGENTS.md says --setting-sources= still loads ~/.claude/skills; the harness docs do not settle it (only --bare is documented to drop skills): an empirical run is the person's.
