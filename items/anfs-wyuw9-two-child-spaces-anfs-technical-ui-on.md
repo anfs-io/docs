@@ -1,0 +1,30 @@
+---
+type: item
+id: anfs-wyuw9
+title: "Two child spaces: anfs/technical/ui on the parent's store, a second with a store of its own"
+kind: plan
+state: draft
+unit_id: wsm-spaces
+name: kebab
+created_at: "2026-12-30T17:08:52+08:00"
+generated: {by: claude, at: "2026-12-30T17:08:52+08:00"}
+---
+
+# Two child spaces: anfs/technical/ui on the parent's store, a second with a store of its own
+
+## Why
+
+The person (2026-12-30): agents are ramping up and the coordinator's chat covers all of anfs (the domain, the CLI, the kernel, extensions, the ui). Segment it, the anfs way, and test child spaces by using them (dogfooding: day one of real use, "3 degrees north and you're in Canada").
+
+**Decided:** (the person, 2026-12-30) a part of anfs gets a child space of its own when its decisions and its traffic need a chat of their own (not by repository); a second session in the same space does not fit (one coordinator a space: it would be deaf to its own events and messages). Two child spaces, as variations that test different things:
+
+1. **`anfs/technical/ui`, no store of its own**: its records resolve up to anfs/technical's store (the ui unit's items, dill anfs-l3ntf, elk anfs-m8uj0 stay where they are); its own coordinator, address (cnfs's ui notes go there), AGENTS.md and skills (psm.skills: the ui's: ux-design, ruby-ui, anfs-ui-page, dataviz; mountain anfs-fk39q). Tests: a child space working through its parent's store; two coordinators in one store and the same repositories (jobs, the guard).
+2. **A second child space with a store of its own**: tests ids and links across stores (global ids; record_links' store, sagebrush anfs-89xei Q4). After seaside (anfs-2ie2u) has landed.
+
+Made by wsm commands the person runs (the end-to-end test; restructure by command, never by hand); where a command is missing, an item.
+
+## Questions
+
+1. Whether the ui child space waits for seaside too, or comes first (it needs no link across stores).
+2. Which part is the second child space (fleet is the likeliest next with its own decisions).
+3. What the parent's coordinator keeps: cross-cutting work and routing; the ui space's notes to and from it.
