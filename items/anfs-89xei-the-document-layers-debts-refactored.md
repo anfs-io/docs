@@ -8,6 +8,7 @@ unit_id: dsm
 blocked_by_ids: [anfs-l2a6f]
 name: sagebrush
 created_at: "2026-12-28T18:21:36+08:00"
+needs: person
 generated: {by: claude-code, at: "2026-12-28T18:21:28+08:00"}
 ---
 
