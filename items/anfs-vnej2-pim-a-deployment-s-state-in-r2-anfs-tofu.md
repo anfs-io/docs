@@ -3,11 +3,13 @@ type: item
 id: anfs-vnej2
 title: "pim: a deployment's state in R2 (anfs-tofu-state), the backend set on the target"
 kind: plan
-state: ready
+state: done
 unit_id: deploy
+needs: person
 tags: [opening-night]
 name: bubble
 created_at: "2026-12-30T05:23:22+08:00"
+closed_at: "2026-12-30T10:26:04+08:00"
 generated: {by: claude, at: "2026-12-30T05:23:23+08:00"}
 ---
 
@@ -39,4 +41,11 @@ Undo: `git revert` of the job's commits in extensions and infra (nothing applied
 
 ### 2026-12-30
 
+- state: ready → done (claude)
 - Plan written (target state: s3 backend, credentials by reference; key per deployment; init -backend=false when not resolved; local state under a remote backend refused; infra's R2 backend); Q1 encryption to the person
+
+## Built
+
+extensions 2fff0b7 (pim 0.1.3), infra b4d7527, ff-merged, not pushed. A target's `state:` (backend s3, config, credentials by reference) is each deployment's backend, key `<org>/<space path>/<name>/terraform.tfstate`; the plan validates with `-backend=false` and inits with the backend once the references resolve; a local state under it is refused, never moved; apply and its outputs read it with the same credentials; target show and deployment show say where state is kept. infra's `anfs/cloudflare` keeps every deployment's state in R2 `anfs-tofu-state` (the endpoint needs the account id, README step 4). Tests: pim.bats 22/23 (#12 fails on main too), the two new ones offline (a closed loopback port, a tofu spy for the environment's names); anfs tool validate pim, ownership, calls clean.
+
+**Needs the person:** Q1 (encryption before the first real saved plan: Rec a, R2's access boundary until sushi).

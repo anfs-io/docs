@@ -128,7 +128,6 @@ deployment's own `main.tf`, and `.env.schema` for targets and blueprints.
 - [anfs-w6lbp](../items/anfs-w6lbp-pim-s-first-build-the-tool-the.md) plan, ready: pim's first build: the tool, the blueprints and targets kinds, dns-zone, dns-record, static-site
 - [anfs-ilpsg](../items/anfs-ilpsg-pim-targets-in-an-operations-repository.md) plan, ready: pim: targets in an operations repository, and static rows for targets and deployments
 - [anfs-cifms](../items/anfs-cifms-pim-import-what-exists-the-anfs-io-zone.md) plan, ready: pim: import what exists (the anfs.io zone and its records), never create it
-- [anfs-vnej2](../items/anfs-vnej2-pim-a-deployment-s-state-in-r2-anfs-tofu.md) plan, ready: pim: a deployment's state in R2 (anfs-tofu-state), the backend set on the target
 - [anfs-w1k16](../items/anfs-w1k16-pim-a-resolver-for-anfs-s-1password.md) task, ready: pim: a resolver for anfs's 1Password references, so a plan gets past validated
 - [anfs-zbxir](../items/anfs-zbxir-dns-zone-zone-settings-https-hsts-tls.md) plan, ready: dns-zone: zone settings (HTTPS, HSTS, TLS) and DNSSEC with its DS record
 - [anfs-8ryaj](../items/anfs-8ryaj-a-redirect-blueprint-www-anfs-io-to-the.md) plan, ready: A redirect blueprint: www.anfs.io to the apex
@@ -167,6 +166,7 @@ deployment's own `main.tf`, and `.env.schema` for targets and blueprints.
 - [anfs-hjbae](../items/anfs-hjbae-cim-list-show-and-status-rewrite-run.md) bug, done: cim list, show and status rewrite run directories without the site lock, racing apply
 - [anfs-s8v6a](../items/anfs-s8v6a-cim-plan-writes-records-applies.md) bug, done: cim plan writes: records applies, discovers, and keeps its logs and run directories in the state
 - [anfs-boxs0](../items/anfs-boxs0-pim-the-anfs-tailnet-blueprint-tailscale.md) task, done: pim: the anfs/tailnet blueprint (Tailscale's policy, DNS, device tags)
+- [anfs-vnej2](../items/anfs-vnej2-pim-a-deployment-s-state-in-r2-anfs-tofu.md) plan, done: pim: a deployment's state in R2 (anfs-tofu-state), the backend set on the target
 - [anfs-2hxg](../items/anfs-2hxg-deployments.md) plan, dropped: Deployments over OpenTofu
 - [anfs-cajq](../items/anfs-cajq-proxmox-publish.md) plan, dropped: The proxmox provider
 - [anfs-nrjj](../items/anfs-nrjj-targets.md) plan, dropped: Targets, the tool, the provider contract
