@@ -7,6 +7,7 @@ state: draft
 unit_id: dsm
 blocked_by_ids: [anfs-ucbxp]
 needs: person
+tags: [customization, opening-night]
 name: rocket
 created_at: "2026-12-30T10:27:38+08:00"
 generated: {by: claude, at: "2026-12-30T10:27:39+08:00"}
