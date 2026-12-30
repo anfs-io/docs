@@ -43,6 +43,10 @@ To do: the review and its questions, when the fleet epic is laid out.
 
 ## Log
 
+### 2026-12-30
+
+- Next after the GitHub App credential helper (the person, 2026-12-30): the organisations' GitHub Apps wait for this store; each app's private key is created straight into its organisation's store; rws's nodes the first consumer (coast anfs-s4i38, yoga anfs-0mi2s).
+
 ### 2026-12-28
 
 - Keeps its alias sardine; the closed anfs-qqh1n, which had it first, is now buzzard (pasture Q13's note, walnut anfs-wzp7s: aliases never reused).
