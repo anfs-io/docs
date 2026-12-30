@@ -97,6 +97,8 @@ verbs: `wsm repo find <directory> [--space S] [--write]`). Rec: yes.
 
 **Decided:** (the person, 2026-12-30) R3 closed: the escape hatch (a space's records in a repository of its own, `instances: true`) is taken out of the merge, its code kept on a tag, and moved to its own item, anfs-ct7lo (tagged post-curtain: after release 1.0). Every record lives in the `.anfs`. "Presence still matters, but it's declared, not made" (R4).
 
+**Decided:** (the person, 2026-12-30) R5 yes, built in tonight's fixes (wsm validate reports a space's missing `resources/` link; wsm install fixes it). R6 yes, built tonight, and generic (the person asked about nodes and devices): the pre-commit check validates every kind the kinds register declares, in any space's declared `resources/<kind>/`, not a list of kinds: fleet's nodes, hrm's people and pim's targets today, fleet's devices the day badger (anfs-gu7u9) declares that kind.
+
 ## Log
 
 ### 2026-12-30
