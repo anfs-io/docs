@@ -207,6 +207,134 @@ main just before.
 pages render live; the timings recorded and within budget; turnip and elk's phase 1 logged and
 turnip done; dill's phase 1 logged done.
 
+### Phase 2a: the build (job dill-phase-2a, 2026-12-30)
+
+Written before any code (padlock Q12), against kernel main e3b8b0ab and sdk main 54b48f9, the
+store at 087c242e. Elk Q4-Q7 and Q9 (Q1 amended, Q14 reworded): its steps 1-3's phase 2a column.
+Built on the branch `dill-phase-2a` in both repos and **not merged**: the person reviews it first.
+Scratch `agm job path dill-phase-2a scratch -p` (`ui/`, `timings/`, `headless/`, `shots/`).
+
+**No command is missing.** The pages read what phase 1 built and what was there: `wim graph show
+--all` (depth, blocked_by_ids, unblocks_count, ready_next_ids, recommended, reason), the items
+list on the models (the facets' fields: needs, kind, tags, unit), `wim item show` and dsm's
+record and questions (the item page's reads, for the peek). No CLI change, so no bats and no
+CLI timings; nothing writes.
+
+**Merge S** (sdk `ui-kit/`, then vendored into kernel's `containers/ui/vendor/anfs-ui-kit`):
+
+1. **The tokens as data** (toolbox Q8: DTCG is the source of truth; elk Q9). `ui-kit/design/
+   tokens/`: `base.tokens.json` (radii, motion, the type's sizes), `light.tokens.json` and
+   `dark.tokens.json` (the colours, oklch), `anfs.resolver.json` (DTCG 2025.10's resolver: the
+   base set, the theme modifier light and dark). `bin/tokens` (Ruby, no Node) writes
+   `public/tokens.css`, each colour `light-dark(<light>, <dark>)`; `public/styles.css` imports it
+   into the app layer before app.css, whose hand-written `:root` values go (its old names stay
+   aliases). Today's values carried over as they are, plus elk Q9's roles on our shadcn names:
+   `--paper` (a level under the panels), `--ink-2` and `--ink-3` (three inks with the
+   foreground), `--line-soft`, `--you` and `--you-surface` (waits on a person), `--accent-strong`
+   (selection, focus, a lit path: our near-black primary until the hue is chosen from variants
+   side by side, Q9); mapped in `app.tailwind.css` (`bg-paper`, `text-ink-3`, `border-line-soft`,
+   `text-you`). Test `test/anfs/tokens_test.rb`: every colour has a light and a dark value in
+   DTCG's shape; `public/tokens.css` is the build's (drift); the text roles 4.5:1 and the marks
+   3:1 on paper, surface and muted, light and dark (their rule, computed from oklch).
+2. **The caption, radii, motion** (Q9): `.caption` (mono 11px, uppercase, 0.08em, ink-3) and
+   `.chip` in `app.tailwind.css`; `--radius-panel` 12, `--radius-control` 8, `--radius-chip` 5;
+   `--motion-ease-enter` (out-expo), `--motion-ease-exit` (in-quart) and the durations by kind
+   (popover 140/100, dialog 185/135, sheet 240/170, backdrop 200/170; exits shorter), the
+   reduced-motion block covering them. The fonts are 2b's (Q10): ui-monospace until then.
+3. **`Views::Segmented`** (the items' views): links, one `aria-current`, the thumb drawn by CSS on
+   the current segment; `Views::PageTabs` stays for the pages that use it. Test
+   `test/views/segmented_test.rb`.
+4. **`Views::Empty`** on ruby_ui's Empty (title, what to do next, an action), adopted in
+   `Views::ListTable`'s "nothing matches" (Clear the filters its action) and in wim's plugin
+   (below). `test/views/list_page_test.rb`'s none case asserts it.
+5. **`Anfs::GraphLayout`** (elk Q6), a port of Backlog.md 2.1.1's `layoutFlow`
+   (`src/web/lib/flow-layout.ts`) with its MIT notice in the file's header and a line in the
+   README: columns by `depth`, a band per chain (connected components both ways, the
+   recommended one's first), forks given rows, cubic edges from a card's right to the next's
+   left, an edge that skips a column and would cross a card routed under the chain; independent
+   items and the unresolved (a cycle, a depth with no edge in the map) apart; `path(id)` the
+   item, its ancestors and its descendants, each way alone. Test `test/anfs/graph_layout_test.rb`:
+   positions of a chain, a fork's rows, two chains apart, the recommended chain first, a straight
+   and a routed long edge, independent and unresolved, the path without siblings.
+6. **`Views::GraphMap`** (elk Q4, Q5): the cards as `<button>`s over an SVG of the edges, in a
+   scroller; column heads "Now", "1 step away" (a count chip each); a card its state icon
+   (drafts dashed), mono id, P0/P1, the you mark, two lines of title, "outside the filter" for a
+   prerequisite pulled in; the independent items as a dense list under the map, then Unresolved;
+   the legend (ready, active, waiting) `aria-live`; a sticky detail bar for the selection (with
+   none, the recommended item): its link (opens the peek), the reasons (wim's recommendation
+   reason, "Blocked by …", "Makes … ready", "Holds N downstream"), Show blocker. Under 38rem of its
+   own width (a container query) a stacked list, the SVG hidden and each card saying "Blocked by
+   …" in text. The `graph` Stimulus controller (`public/controllers/graph_controller.js`): a click
+   or Enter selects, lighting the path from the ids each card carries (`data-up`, `data-down`),
+   the bar rewritten from the card's data, `?at=<id>` replaced in the address; no round trip. The
+   server draws the first selection lit, so the page reads with no script. Test
+   `test/views/graph_map_test.rb` (cards placed, edges, the lit path of `at`, the bar, the
+   narrow list's text, an empty map's Empty).
+7. **`Views::Peek`** (elk Q7): a native `<dialog>` holding a Turbo frame (`peek`), opened by
+   `?item=<id>` or a click on a link marked `data-peek` (not with a modifier key: those still open
+   the page); the frame's `src` the item's page; a panel from the right, `clamp(32rem, 56%,
+   44rem)` wide, full width on a phone, the sheet's motion; Esc and × close it and the focus goes
+   back to its opener, `?item=` leaves the address; Expand goes to the item's page. The `peek`
+   controller. Test `test/views/peek_test.rb`; `test/js` for the controllers' pure parts (the
+   path, the address).
+
+**Merge K** (kernel; after S, `containers/ui/bin/vendor-ui-kit <sdk worktree>`): wim's plugin.
+
+8. **The items' views as a Segmented**: List, Board, Graph, Waiting on you (Q1: the Graph tab;
+   the rail keeps Graph and Stats under Items, Stats a tab in 2b).
+9. **The Graph tab** (`/items/graph`, elk step 1): `Views::Items::GraphPage` in the list's frame
+   (`Views::ListPage`: the header, the count "N of M", Clear, the filter sidebar, which folds;
+   the phone's sheet) with the list's facets (`WimUi::Filters` over the models' items, no counts,
+   as the List): the items the filters show, and the open prerequisites they wait on pulled in
+   and marked outside the filter (never a dangling edge); `?unit=` is the Unit facet, so a unit's
+   page links to its graph so (`?unit=<unit>`); a Ready only toggle (Q4: `state=ready`, the
+   drafts that block a ready item stay, outside the filter); `?at=<id>` the selection (Q5). One
+   read of `wim graph show --all` per store (kept by the plugin's read cache across filters).
+   Admin keeps "open a space's Items", as an Empty.
+10. **The peek on List, Board and the graph** (`?item=<id>`, elk step 2): the title link of a row,
+    a card's, the graph's bar and its independent rows open it; a GET of an item's page with
+    `Turbo-Frame: peek` answers the item's body alone (`Views::Items::Item` with `peek: true`: no
+    crumbs, no pane layout, no row data, one column) in the frame. Its state buttons are 2b's.
+11. **Empty** in wim's pages: the graph's none, the board's empty columns where they say so, Waiting
+    on you with nothing, a unit with no items.
+12. Tests: `packages/wim/ui/test/items_graph_page_test.rb` rewritten (the map from the fixture,
+    the facets filtering, a prerequisite outside the filter, `?unit=`, Ready only, `?at=`, the
+    recommended selection, Admin's), `items_test.rb` (the Segmented's four, the peek's dialog on
+    List and Board, `data-peek` links, `?item=` opening it, the frame request answering the body
+    alone, a 404 in the frame), fixtures recorded from the live commands (`$HOME` as `/home/me`).
+
+**Proven** (padlock Q5, amended): the ui-kit's Minitest and RuboCop in the ui's dev image
+(`localhost/anfs-ui:dev`, a throwaway container, read-only mounts: the ui-kit's `bin/test`), the
+ui's suite in the dev image as README's Test, `bin/plugin-test packages/wim/ui`; `node --test
+test/js`. A failure counts only where main lacks it. The headless check on the job's own ui (its
+own port, 9293; its state in the job's scratch; the bus pointed nowhere; the API through a pipe,
+never the live anfsd) at 1440x900 and 390x844, light and dark: no console errors, no overflow; a
+card selected (the path lit, the bar and `?at=` changed), Show blocker, a facet ticked (the map
+narrows, prerequisites marked), Ready only, the filters folded, the phone's sheet, the stacked
+list; the peek opened from List, Board and the graph, Esc and × (focus back, `?item=` gone),
+Expand, a reload with `?item=`. Screenshots of each new view (list, graph, peek; both themes;
+phone width) in the job's scratch `shots/`, attached to this item (a review attachment) for the
+person.
+
+**The timings**, warm, best of 3, on the job's ui (the same set-up before and after, the
+baseline on main e3b8b0ab taken, `timings/ui.tsv`): `/items`, `/items/board`, `/items/graph`,
+`/items/graph?unit=ui`, `/items/stats`, an item's page, `/items?item=<id>` and the peek's frame
+request. A page over 25% slower stops it for the person; the graph page warm within 25% of
+`/items` warm (elk Q18's rule for the new page). The live ui is not touched: nothing is merged.
+
+**Undo**: nothing lands until the person's review: dropping the job (`agm job remove
+dill-phase-2a`) takes both branches. Once merged: `git revert` of K's range on kernel main and
+`anfs ui restart`, then S's range on sdk main. No step writes the store but this Plan, the logs
+and the review attachment.
+
+**Beside it**: another agent walks dill's step 2 chain (egret, zinc, optic, bangle, island,
+sagebrush: dsm and wim internals) and merges meanwhile; this job touches none of its files
+(wim's `ui/` and the ui-kit only) and rebases onto main as it lands.
+
+**Done when**: both branches built, rebased on main, their suites passing but main's own fails;
+the headless checks clean; the timings within budget; the screenshots attached; the job's ui left
+running on 9293 for the person; phase 2a logged here and on elk; nothing merged.
+
 ## Log
 
 ### 2026-12-30
