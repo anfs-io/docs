@@ -33,7 +33,6 @@ nothing else: it never picks the destination and never calls `gh` itself. Plan 0
 - [anfs-6o1zb](../items/anfs-6o1zb-report-created-carries-its-item-and-a.md) task, draft: report.created carries its item, and a report filed in no space reaches the owning space
 - [anfs-zf3vi](../items/anfs-zf3vi-anfs-bug-sink-commits-what-it-renders.md) task, draft: anfs bug __sink commits what it renders (commit.sh), so anfsd's report sink only delivers
 - [anfs-h88yz](../items/anfs-h88yz-evaluate-changelog-md-vs-anfs-s.md) plan, draft: Evaluate: changelog.md vs anfs's changelogs and release notes (incorporate, lift)
-- [anfs-stvz8](../items/anfs-stvz8-rsm-s-own-front-matter-keys-under-the.md) task, draft: rsm's own front-matter keys under the naming standard (acorn Q14)
 - [anfs-lafvf](../items/anfs-lafvf-cxm-s-own-front-matter-keys-under-the.md) task, draft: cxm's own front-matter keys under the naming standard (acorn Q14)
 - [anfs-6n2kp](../items/anfs-6n2kp-vrm-part-update-before-a-part-is-tagged.md) bug, draft: vrm part update before a part is tagged leaves the cut behind: freeze reads CI at the old commit
 - [anfs-z6pyj](../items/anfs-z6pyj-security-md-how-a-stranger-reports-a.md) task, draft: SECURITY.md: how a stranger reports a vulnerability, the versions supported, our answer time
@@ -48,6 +47,7 @@ nothing else: it never picks the destination and never calls `gh` itself. Plan 0
 - [anfs-f9no](../items/anfs-f9no-anfs-bug-report-skill-documents-anfs.md) bug, done: anfs-bug-report skill documents 'anfs report wait --interval', which the tool rejects
 - [anfs-0l2b](../items/anfs-0l2b-anfs-report-s-file-backend-writes-an.md) idea, done: anfs report's file backend writes an item (kind bug), not a BACKLOG.md entry
 - [anfs-hsj3](../items/anfs-hsj3-anfs-report-status-close-only-look-in.md) bug, done: anfs report status/close only look in reports/host, not an older scope's records
+- [anfs-stvz8](../items/anfs-stvz8-rsm-s-own-front-matter-keys-under-the.md) task, done: rsm's own front-matter keys under the naming standard (acorn Q14)
 - [anfs-sjx2u](../items/anfs-sjx2u-rsm-fact-list-a-release-window-s-facts.md) bug, done: rsm fact list: a release window's facts passed to jq as arguments, past ARG_MAX (vrm gate stops)
 - [anfs-xgsl](../items/anfs-xgsl-anfs-report-check-fails-on-a-fresh-base.md) idea, dropped: anfs report check fails on a fresh base install: gh is not in the base
 <!-- /dsm:items -->
