@@ -3,11 +3,12 @@ type: item
 id: anfs-ucbxp
 title: "A store's workflow in quire.yml: tools bind to a state's category, never its name"
 kind: plan
-state: ready
+state: done
 unit_id: dsm
 blocked_by_ids: [anfs-tzel4, anfs-wzp7s]
 name: egret
 created_at: "2026-12-28T18:20:15+08:00"
+closed_at: "2026-12-30T11:12:08+08:00"
 generated: {by: claude-code, at: "2026-12-28T18:20:06+08:00"}
 ---
 
@@ -192,6 +193,7 @@ this item done.
 
 ### 2026-12-30
 
+- state: ready → done (claude): merged in kernel 942e4b9e
 - Merged ff-only to kernel main 942e4b9e. Tests: wim, dsm, quire suites 240 ok, 0 fail (workflow.bats new, 8; quire.bats's pass-through case gains moves {}); dsmd's package (runtime, CGO_ENABLED=0, a store copy, egret's views.sql) ok, the view equal on 1127 rows; ownership, store-side, layering, calls ok; tool validate wim, dsm, quire: main's own fails only. Timings main/branch (ANFS_JOB, docs a853b90c): wim validate 1654/1825 ms, dsm validate 5760/5851, graph 494/586, wim show 1713/1773, dsm show 1218/1270, wim list 459/508, dsm search 383/396, store show 121/142, agm hook 8141/8159; bench 5k wim validate 2960/2733, dsm validate 9912/9555; after the merge, writes on the scratch clone create 2192, update 4746, log 2742, item validate --staged 280; smoke ok (both validates 0 fails, the twenty unchanged). This store has no quire.yml: nothing of it changed. Known till optic: dsm's own reads of state; till rocket (anfs-fk6i1): dsmd's view, wim count's waiting and another store's item in blocked_by_ids keep Quire's names. No restart (no service's code changed).
 - Plan written (job egret-build, kernel 3198c094): quire.yml read by wim over Quire's type; wim bound to categories; the views' temp.wim_cat filled only for a store with states Quire lacks (dsmd's view keeps Quire's names: Q6 c, rocket anfs-fk6i1); the moves refused by update; dsm --words; validate's quire rows; tests, undo, smoke and timings in the Plan
 
