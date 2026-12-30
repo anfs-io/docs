@@ -61,10 +61,69 @@ pre-commit `wim item validate --staged`), on main first and then the branch's un
 and the ui's item pages cold and warm; the before and after in its log and its merge. A regression
 over 25% on a live read stops that merge for the person.
 
+## Plan
+
+Written 2026-12-30 (job walnut-build, on kernel main 22c886cf, resin merged), with the change made in
+the job before any commit (padlock Q12). The word is **name** (the glossaries'; alias avoided), the
+declaration's key keeps `alias:`.
+
+1. **The engine's rule goes** (padlock Q8): wim's `package.yml` declares `alias: {fields: [name]}`,
+   no `unless:` and no `latest:`; dsm's store layer (`format/records.sh`) loses what applied them
+   (`REC_AHOLD_SQL`, `REC_ALATEST`, `REC_ARULE`, `_REC_JQ_HOLDS`, `_rec_fm_holds`, the holder and
+   latest order in `_rec_find`, its "no record holds it now" note). A name is its record's for ever:
+   `_rec_alias_taken` counts every record of the type, open or closed. The engine reads no other
+   field to give one: `_rec_aliases_fix` gives a word only to a name field written empty (`name:
+   ""`, which wim writes for an active item on create, promote and a reopen with none), never to a
+   record with no such key (425 closed items have none: a write leaves them so); a name the write
+   sets that another record has, or an id, is refused (73), on update too. The index's types key
+   names the name fields (one rebuild of each store's index at its next read).
+2. **The namespace grows** (padlock Q2): `_rec_new_alias` tries the tried words, then 100 at
+   random, then every word against the names held (read once); once all are had, two words joined
+   by `-` (`quiet-otter`), at random then in order, then three; `_DSM_ALIAS_WORDS` (an internal test
+   hook, `dsm.env`) a small list to spend it.
+3. **The readers**: dsm's loader (`format.sh`: `_fmt_alias_claim` the first file's, `_fmt_find` no
+   note) and wim's (`_wim_find`, `items.sh`'s show, no "no active item has it" note); wim's checks
+   (`write.sh`: create's `--name` and update's `name=` refused when any item has it; a reopened
+   item keeps its word, one with none given one, logged `- name: none → <word>`).
+4. **The grammar and the lint** (`[lint: name]`, dsm's `_fmt_lint_aliases`): a word of a-z, or two
+   or three joined by `-` (`WM_NAME_RE` in wim, Quire's `item.schema.yml` pattern); a name two items
+   have, open or closed, an error.
+5. **The words**: FORMAT 2.4 reversed (one item's for ever; a rename's word is the person's to give
+   up, dsm reads no history), QUIRE.md's table and its "Not yet", dsm's and wim's help, the
+   consumers' glossary's **name** ("it passes to another item" goes). quire.yml's word list stays
+   egret's (Q13).
+6. **The store now** (a data change, before the merge): twelve names two items had, each an open
+   and a closed one, the closed item renamed (`wim update <id> name=`, its log says why): chipmunk
+   (anfs-6koq4, now banquet), bellows (anfs-ucuop, granite), hawk (anfs-2zt2u, quasar), jigsaw
+   (anfs-4ekph, kerchief), sandbar (anfs-q58r, denim), blossom (anfs-u2r9o, fable), arrow
+   (anfs-cqhf5, pillow), bean (anfs-363i6, sunbeam), dowel (anfs-1v8a2, gamma), rebel (anfs-bh2q9,
+   bamboo), cabbage (anfs-w6ker, hedgehog), linden (anfs-3zpg1, sausage). The cnfs and rws stores
+   have none.
+
+Tests: `packages/wim/tests/names.bats` rewritten to the rule (a closed item's word refused on create
+and update, by dsm too; a reopened item keeps its word, one with none given one; a closed item
+with none given none by a write; the words spent: two, then three; validate: a name two items have,
+open or closed, fails, two words pass), `packages/dsm/tests/store-records.bats`; then wim's, dsm's
+and quire's suites (a failure counting only where main has it too), `tests/store-side.sh`,
+`tests/ownership.sh`, `tests/layering.sh`, `tests/calls.sh`, `anfs tool validate wim dsm quire`.
+
+Undo: `git revert` of its commit on kernel main (the engine's rule back; each store's index
+rebuilds once more); the twelve renames reverted in the store (`git revert` of their commits).
+
+Smoke and timings: after the merge, the smoke on a scratch clone (writes, both validates, twenty
+items' front matter), the live set and the bench sets against main's of 2026-12-30 (resin's job).
+
+Not here: the sdk's generated schema (the name's pattern) and the ui's vendored SDK move with the
+sdk's next export (dill's Merge B rule: never by hand).
+
+Done when: merged ff-only; the store has no name twice; the tests pass but main's own fails; the
+smoke; the timings logged; this item done.
+
 ## Log
 
 ### 2026-12-30
 
+- Plan written (job walnut-build, kernel 22c886cf): the engine's alias rule gone (no unless: or latest:; a name its record's for ever, an empty name: field asked for), the namespace grown to two words then three, the readers' notes and wim's checks, the grammar and lint, FORMAT 2.4 reversed; twelve closed items' duplicate names renamed in the store first; tests, undo, smoke and timings in the Plan
 - Seen 2026-12-30: wim gave a done item's alias to a new one, twice: arrow (anfs-cqhf5, done) and anfs-c1lgf; hawk (anfs-2zt2u, done) and anfs-k3rmw. A name then means two items in the chat and the store.
 
 ### 2026-12-28
