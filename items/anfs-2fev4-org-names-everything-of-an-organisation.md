@@ -3,10 +3,11 @@ type: item
 id: anfs-2fev4
 title: "An action selects as its list does: <org>/, filters on any field and metadata, negation, plan first"
 kind: task
-state: draft
+state: done
 unit_id: cli
 name: quantum
 created_at: "2026-12-30T15:05:50+08:00"
+closed_at: "2026-12-31T00:50:49+08:00"
 generated: {by: claude, at: "2026-12-30T15:05:51+08:00"}
 ---
 
@@ -65,4 +66,5 @@ confirms does, as today.
 
 ### 2026-12-31
 
+- state: draft → done (claude)
 - landed in kernel main (dd2384f2): actions select as their list does (cli_cmd --selects, cli_select); <org>/, !<glob>, a key's singular, meta: keys (one no row has: 64); ppm and psm install/remove wired; the fix suite's failing files all fail on main
