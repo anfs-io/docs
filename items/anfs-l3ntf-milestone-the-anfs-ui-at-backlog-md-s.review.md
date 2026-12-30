@@ -1,6 +1,6 @@
 ---
 type: review
-description: "Phase 2a is built on the branch dill-phase-2a (sdk 6 commits, kernel 4), not merged: the item graph's map (Anfs::GraphLayout, Backlog.md's layoutFlow ported; Views::GraphMap), the peek, the DTCG tokens, Segmented and Empty; every suite as on main, the headless check all ok at both sizes and themes, the pages within 25% of main; the review, the merge and the accent's hue wait on the person."
+description: "Phase 2a is built on the branch dill-phase-2a (sdk 7 commits, kernel 6), not merged: the item graph's map (Anfs::GraphLayout, Backlog.md's layoutFlow ported; Views::GraphMap), the peek, the DTCG tokens, Segmented and Empty; every suite as on main, the headless check all ok at both sizes and themes, the pages within 25% of main; colour added after (an accent of its own, A the logo's indigo set, B teal and C blue shown; the states' roles, AA in both themes); the review, the merge and the accent's choice wait on the person."
 created_at: "2026-12-30T10:08:13+08:00"
 ---
 
@@ -74,14 +74,39 @@ reviews it first, on the job's own ui (`agm job cd dill-phase-2a kernel`; it run
 [on a phone](anfs-l3ntf-milestone-the-anfs-ui-at-backlog-md-s.review/2a-15-peek-list-390-dark.png),
 [from the graph, on a phone](anfs-l3ntf-milestone-the-anfs-ui-at-backlog-md-s.review/2a-16-peek-graph-390-light.png).
 
+## Colour (the preview "read like an old newspaper")
+
+Added on the branch after the first review (sdk 048047f, kernel d8895fb8): the primary was the
+theme's near-black, so links, the selected tab, focus and "can move" were grey.
+
+- **An accent of its own**: the tokens' resolver has an accent modifier
+  (`design/tokens/accent/{indigo,teal,blue}.tokens.json`); the themes' `primary`, `ring` and
+  `sidebar-primary` name it. Each is 4.5:1 on paper, background and card in both themes, and a
+  primary button's text 4.5:1 on it (tokens_test).
+- **The states' roles** (`--state-ready` green toward teal, `-active` amber, `-blocked` red,
+  `-waiting` slate, `-done` muted): the map's cards (a 3px left edge, ready tinted), its marks and
+  legend, and the list's state marks. Each 4.5:1 on paper, background, card and muted, light and
+  dark. Ready, active and blocked pass the dataviz validator's CVD (deutan, protan, tritan) and
+  normal-vision checks on both surfaces (the light ΔE 8.1, the dark 10.4 at worst). The shape still
+  says the state (ring, half, bar, dashed, filled), so colour is never alone.
+- **Blocked is its own state on the map** (it was "waiting"): wim graph's own row says it.
+
+The three accents, 1440 wide (the same tokens, only the accent differs):
+
+- **A, indigo** (the logo's `#4338ca`; indigo-400 in the dark), set: [graph, light](anfs-l3ntf-milestone-the-anfs-ui-at-backlog-md-s.review/2a-colour-A-indigo-graph-light.png), [graph, dark](anfs-l3ntf-milestone-the-anfs-ui-at-backlog-md-s.review/2a-colour-A-indigo-graph-dark.png), [list, light](anfs-l3ntf-milestone-the-anfs-ui-at-backlog-md-s.review/2a-colour-A-indigo-list-light.png), [list, dark](anfs-l3ntf-milestone-the-anfs-ui-at-backlog-md-s.review/2a-colour-A-indigo-list-dark.png).
+- **B, teal** (teal-700; teal-400 in the dark): [graph, light](anfs-l3ntf-milestone-the-anfs-ui-at-backlog-md-s.review/2a-colour-B-teal-graph-light.png), [graph, dark](anfs-l3ntf-milestone-the-anfs-ui-at-backlog-md-s.review/2a-colour-B-teal-graph-dark.png), [list, light](anfs-l3ntf-milestone-the-anfs-ui-at-backlog-md-s.review/2a-colour-B-teal-list-light.png), [list, dark](anfs-l3ntf-milestone-the-anfs-ui-at-backlog-md-s.review/2a-colour-B-teal-list-dark.png). Close to ready's green:
+  the selected card and a ready one read alike.
+- **C, blue** (blue-600; blue-400 in the dark), Backlog.md's family: [graph, light](anfs-l3ntf-milestone-the-anfs-ui-at-backlog-md-s.review/2a-colour-C-blue-graph-light.png), [graph, dark](anfs-l3ntf-milestone-the-anfs-ui-at-backlog-md-s.review/2a-colour-C-blue-graph-dark.png), [list, light](anfs-l3ntf-milestone-the-anfs-ui-at-backlog-md-s.review/2a-colour-C-blue-list-light.png), [list, dark](anfs-l3ntf-milestone-the-anfs-ui-at-backlog-md-s.review/2a-colour-C-blue-list-dark.png).
+
+**To switch**: in the sdk worktree, `ui-kit/bin/tokens --accent teal` (or `blue`), then
+`containers/ui/bin/vendor-ui-kit <sdk worktree> --worktree` in the kernel's and restart the job's
+ui; to make one the default, the resolver's `"default"` in `design/tokens/anfs.resolver.json`.
+
 ## What is left, and what waits on the person
 
 - **The review and the merge** (`agm job merge dill-phase-2a`: this space's approvals say the
   person's), then `anfs ui restart`.
-- **The accent's hue**: "can move" (a ready card's tint, the lit path, the selection) is
-  `--accent-strong`, an alias of `--primary`, which is the theme's near-black (white in dark): the
-  map reads in greys. A hue of its own (Backlog.md's is a blue) is one token in
-  `design/tokens/light.tokens.json` and `dark.tokens.json`.
+- **The accent: A, B or C** (Colour, above). A, the logo's indigo, is set and live on 9293.
 - **Seen, not changed**: the peek waits on the item page's reads (about 4 s through the pipe here,
   a "Loading…" meanwhile; the live ui's anfsd cache is faster); a dependency that skips steps is a
   long horizontal line (Backlog.md's routing); the unfiltered map of this store is 149 cards.
