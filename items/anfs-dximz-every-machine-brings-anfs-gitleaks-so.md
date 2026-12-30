@@ -21,3 +21,9 @@ squash (anfs-vjo8e) put gitleaks in the pre-commit hook as anfs/gitleaks's own p
 On this machine anfs/gitleaks is installed, but its new link (`~/.local/lib/anfs.d/gitleaks`) is made only by `ppm install anfs/gitleaks`, which turns the scan on for every repository here: the person's go (it changes every commit on the machine).
 
 **Decided:** (the person, 2026-12-30) Q1 a: anfs/git depends on anfs/gitleaks, so every machine with git anfs's way gets the scan ("then everybody gets it"), this Mac on its next install.
+
+## Log
+
+### 2026-12-30
+
+- Done: anfs/git depends on gitleaks (extensions 963ea87, merged, not pushed); this Mac reinstalled anfs/git and anfs/gitleaks: the pre-commit scan is live here; this commit went through it.
