@@ -40,6 +40,7 @@ upgrade` themselves; `ppm upgrade` now brings it up to date.
 - [anfs-vkbjd](../items/anfs-vkbjd-ppm-validate-no-cycles-in-depends-and-a.md) task, draft: ppm validate: no cycles in depends, and a tool calls only the packages it declares
 - [anfs-1jel4](../items/anfs-1jel4-calls-ratchet-debts-optional-calls-to.md) task, draft: Calls ratchet debts: optional calls to tools when installed, undeclared calls, nats's bus library
 - [anfs-l71mk](../items/anfs-l71mk-review-the-linking-strategy-packages-and.md) idea, draft: Review the linking strategy: packages and extensions link their files, grown from early ppm
+- [anfs-04d2a](../items/anfs-04d2a-ppm-remove-of-a-gone-package-unlinks.md) bug, draft: ppm remove of a gone package unlinks paths another layer records and restores an old backup
 - [anfs-imju](../items/anfs-imju-upgrade.md) plan, done: ppm upgrade
 - [anfs-pf70](../items/anfs-pf70-ppm-upgrade-wants-json-for-anfsd.md) task, done: ppm upgrade wants --json for anfsd
 - [anfs-lgd3](../items/anfs-lgd3-software.md) plan, done: ppm software list; ppm upgrade -n as lists
