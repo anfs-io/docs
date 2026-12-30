@@ -69,7 +69,6 @@ reached on localhost and the tailnet only; never outside-facing. Its conventions
 - [anfs-jwm19](../items/anfs-jwm19-wim-list-unblocked-sorts-an-item-with-no.md) bug, draft: wim list --unblocked sorts an item with no priority before P0 (the recommended item too)
 - [anfs-x0dqo](../items/anfs-x0dqo-an-item-s-page-within-2-s-of-a-store.md) task, draft: An item's page within 2 s of a store move: dsm record show runs as a tool (1.7-2 s)
 - [anfs-4wuv7](../items/anfs-4wuv7-two-word-names-in-the-ui-s-items-name.md) task, draft: Two-word names in the ui's /items/<name> route and the sdk's item schema (walnut's grammar)
-- [anfs-dg1wh](../items/anfs-dg1wh-sdk-no-model-for-a-two-argument-show.md) bug, draft: sdk: no model for a two-argument show; create's params left out; errors.message on a non-attribute
 - [anfs-6deiy](../items/anfs-6deiy-a-cold-organisation-home-takes-21-s-the.md) task, draft: A cold organisation Home takes 21 s: the tools' serial calls behind it, made fast at their source
 - [anfs-1nui0](../items/anfs-1nui0-chorus-ui-item-pages-404-for-5-character.md) bug, done: chorus UI: item pages 404 for 5-character ids (the id route allows 4 only)
 - [anfs-37q5x](../items/anfs-37q5x-anfs-ui-and-the-tenant-console.md) idea, done: anfs-ui and the tenant console: OpenTelemetry to pcm's telemetry stack (evaluation)
@@ -112,4 +111,5 @@ reached on localhost and the tailnet only; never outside-facing. Its conventions
 - [anfs-klmu0](../items/anfs-klmu0-the-ui-s-base-in-one-merge-dsmd-anfs.md) plan, done: The ui's base in one merge: dsmd, anfs-model's models, the items list and an item's page
 - [anfs-a58qo](../items/anfs-a58qo-the-first-ui-page-after-a-store-commit-3.md) task, done: The first ui page after a store commit: 3.7 s, keel's budget 1 s
 - [anfs-q78qb](../items/anfs-q78qb-the-organisation-s-root-pages-ask-dsm.md) bug, done: The organisation's root pages ask dsm.store.show for a space with no store: 2.7-7.7 s each
+- [anfs-dg1wh](../items/anfs-dg1wh-sdk-no-model-for-a-two-argument-show.md) bug, done: sdk: no model for a two-argument show; create's params left out; errors.message on a non-attribute
 - [anfs-7gf9c](../items/anfs-7gf9c-cim-and-ctm-as-anfs-ui-plugins-the.md) plan, dropped: cim and ctm as anfs UI plugins: the single operator's console (infrastructure, one tenant)
