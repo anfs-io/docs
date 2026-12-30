@@ -40,4 +40,5 @@ The first item's **Needs the person** questions.
 - [anfs-t11yo](../items/anfs-t11yo-architecture-review-how-every-tool-fits.md) plan, draft: Architecture review: how every tool fits, and where anfs wraps, plugs or owns what is under it
 - [anfs-pdn0g](../items/anfs-pdn0g-glossary-context-value-internal-variable.md) task, draft: Glossary: context value, internal variable, paths register and root (pug Q19)
 - [anfs-9w5zq](../items/anfs-9w5zq-the-next-document-type-after-items.md) plan, draft: The next document type after items: reports, the space's first, then a person's on hrm's seats
+- [anfs-bdu07](../items/anfs-bdu07-rename-resource-becomes-resource.md) task, draft: Rename: resource becomes resource definition across anfs (wombat Q10)
 <!-- /dsm:items -->
