@@ -69,3 +69,9 @@ one-line change; built with the recommendations):
 - Q3, resources holding data: a, destroyed like the rest; b, kept unless the blueprint leaves
   them off its `data:` list (disposable) or `--include-data` is given, `-n` saying what is kept.
   Rec: b.
+
+## Log
+
+### 2026-12-30
+
+- Decided (the person, 2026-12-30, given in cnfs/technical: note dd552dc9): y all. Q1 a: dependents destroyed first, in reverse order, all shown by -n and named in the confirmation. Q2 b: an agent may run it after the person's go, with --confirm <the deployment's exact name>, never a bare -y. Q3 b: resources holding data kept unless the blueprint marks them disposable or --include-data; -n says what is kept.
