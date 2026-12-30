@@ -26,7 +26,7 @@ The person (2026-12-30): before the first apply, anfs's Cloudflare is pim's, not
 3. **The records**: today's, listed from the zone, each written as a dns-record deployment `deployments/anfs-io-<name>-<type>.yml` (zone_id `anfs-io.zone_id`) and imported (waxwing), leaving out `get.anfs.io` (wrangler's) and the apex (the website's custom domain).
 4. **The zone**: `pim deployment apply -n anfs/technical/anfs-io`, reviewed (an import, no create), then `pim deployment apply anfs/technical/anfs-io`: the person's go (tier 3), as every apply until CI applies (kestrel, anfs-e2d76).
 
-**Needs the person:** step 1 (the dashboard, the account id in the target), then, once arch, waxwing, bubble and cheese are in, the go for `pim deployment apply anfs/technical/anfs-io`.
+**Needs the person:** step 1 (the dashboard; the account id in the target at the anchor and in its R2 endpoint; the zone id in `deployments/anfs-io.yml`'s `imports:`), bubble Q1 (encryption), then, once arch is in (waxwing, bubble and cheese are, 2026-12-30), `pim deployment apply -n anfs/technical/anfs-io` (it must say 1 to import, 0 to add) and the go for `pim deployment apply anfs/technical/anfs-io`.
 
 Done when `pim deployment apply -n anfs/technical/anfs-io` and each record deployment's plan say no changes against the live zone, and a record deployment added reaches the zone with one apply.
 
