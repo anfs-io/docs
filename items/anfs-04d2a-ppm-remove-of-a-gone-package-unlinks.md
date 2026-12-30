@@ -29,4 +29,5 @@ ppm's README says a gone package's path that another installed package records n
 
 ### 2026-12-30
 
+- rws/technical (report 7c7e22a7): anfs/pikvm stays in ppm list as gone on node3 and bp1 after rws/pikvm took over its links: the same leftover.
 - rws/technical (note 28b61390), from node3 and bp1: with a moved package installed in both layers, anfs's layer (installed first) keeps its links and rws's are skipped, so installing the new layer over it is not enough: anfs's had to be removed first (network-tools, ssh, ventoy claimed so they stay). Same family as this bug: a package's move between sources needs ppm to hand its links over.
