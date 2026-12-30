@@ -168,6 +168,10 @@ against `git ls-remote` (origin/main was current for every repository).
 
 ## Log
 
+### 2026-12-31
+
+- Q1 (prepare release 0.53.0) held by the person (2026-12-31 morning): about 12 hours of work first, then the release is cut.
+
 ### 2026-12-30
 
 - (claude-code) The fresh-Mac path walked on paper and in dry runs (v0.52.0 in a temp HOME, fakes first): The install, step by step, and Gaps before Thursday, 13, most blocking first: she gets v0.52.0 (133 kernel commits behind main, 38 unpushed, the package-root fix 7fe93523 among them) unless 0.53.0 is released; extensions at main skew against core at its tag; Bitwarden and vsm not ready; Claude Code and the umbrella skill not in setup.
