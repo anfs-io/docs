@@ -49,7 +49,40 @@ pre-commit `wim item validate --staged`), on main first and then the branch's un
 and the ui's item pages cold and warm; the before and after in its log and its merge. A regression
 over 25% on a live read stops that merge for the person.
 
+## Plan
+
+**The steps** (written 2026-12-30, job bangle-build, on kernel main 59f7354f: optic merged), before
+any code (padlock Q12). What dsm does with its copy of the catalog: it resolves a catalog row's
+`<unit>#<slug>` to the item its Item cell names, for `dsm git history list`'s ITEMS and its ITEM
+filter, `dsm git history show`'s records, `dsm list <ref>` and `dsm show`'s `_fmt_find`; nothing
+else (the index keeps a row's trailer as written; wim counts its progress with its own parse).
+
+1. **The route** (optic's, padlock Q1 b): a record kind declares `rows:`, the command of its tool
+   that gives a store's catalog rows of it; the kinds register carries it (`ANFS_KIND_ROWS`, a
+   `rows=` field). wim's units declare `rows: [feature, list, --json]` (each row's `slug`,
+   `<unit>#<slug>`, and `item`).
+2. **dsm asks**: `_fmt_rows_load` and `_FMT_AWK_CATALOG` (the second parse, `format.sh`) go; dsm
+   runs the declared command once per store version, cached beside the index as optic's meaning
+   is (one helper for both), and only when a ref is a row (`#`): a row names its item, else counts
+   under its own slug; a slug no row has is none. No tool answering: a row ref counts under itself.
+   `_DSM_ROWS` (tests) names a JSON file in its place.
+3. **The allow-list**: resin's line for the second parse leaves `.store-side-allow`; FORMAT.md 2.7
+   and dsm's README say dsm asks wim.
+
+**Bats files**: dsm `meaning.bats` (new tests: a row's item through a stub wim, once per store
+version; no tool, the row under itself), `index.bats`, `store-records.bats`, `commands.bats`, and
+the rest of dsm's; wim `features.bats`, `commands.bats`, `quire.bats`; core `kinds-cache.bats`;
+tests/ownership.sh, store-side.sh, layering.sh, calls.sh; `anfs tool validate` wim, dsm.
+
+**Done when**: dsm has no catalog parse (`rg _FMT_AWK_CATALOG` finds none), its row refs resolve
+through wim, the suites pass or fail only as main does, the live set within 25% of main's, the
+smoke on a scratch clone passes, the item closed.
+
 ## Log
+
+### 2026-12-30
+
+- Steps written (job bangle-build, kernel 59f7354f): the units kind's rows: (wim feature list --json) in the kinds register; dsm's catalog parse goes, its row refs asked of wim once per store version; resin's allow-list line leaves
 
 ### 2026-12-28
 
