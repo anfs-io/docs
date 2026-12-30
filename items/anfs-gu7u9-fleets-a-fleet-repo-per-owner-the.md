@@ -395,6 +395,8 @@ node `fleet leave` (its `machine.yml` a file again, the entry's content), its en
 `wsm remove <org>/operations` (the link) and a commit removing it from its `.anfs`. A GitHub
 repository made for Q1 is deleted only by the person (tier 3). Nothing else on any host changes.
 
+**Decided:** (the person, 2026-12-30) every installation is a fleet from its first setup: a fleet of one (the first `anfs setup` makes the organisation's fleet with this machine its first member, and the person's entry, spider anfs-0v0i6); nothing on a machine is configured by hand outside its fleet (secrets in the organisation's store, sardine anfs-ftkl4; each organisation's GitHub App, mesa anfs-zud2s; the machine's packages from its entry); growing is `fleet join`, never a migration: no file moves or is rewritten when a second member joins. A machine belongs to one fleet, its owner's; other organisations' work on it is hosted spaces, each with its own App (two machines, two owners). "Anyone with ambition wants to become a fleet of more than one."
+
 ## Log
 
 ### 2026-12-30
