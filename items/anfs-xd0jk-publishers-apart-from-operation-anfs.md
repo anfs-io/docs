@@ -16,7 +16,7 @@ generated: {by: claude, at: "2026-12-30T03:35:25+08:00"}
 
 **Decided:** (the person, 2026-12-30, "yes to all") Q3-Q13 as recommended. Also from the person: Roteoh is now the GitHub organisation `roteoh` (its repositories moved from maxcole, origins, spaces and machine.yml updated by the person), so Roteoh's repository is `roteoh/anfs-extensions`; the person created `cnfs-io/anfs-extensions`: cnfs's packages, containers and skills that can be public move there, and the cnfs CLI tool leaves its Rails package for a package of its own, `cnfs/cli` (cnfs's work, its coordinator's).
 
-**Needs the person:** the word (asked 2026-12-30, before anything moves): "extensions" in the repository's name against the glossary's source, resource (definition) and the `resources/` directory.
+**Decided:** (the person, 2026-12-30) the word: keep what we have, no new term: `<owner>/anfs-extensions` is the fixed name of an organisation's public source (kernel glossary 0c08584c); a rename may come with use. The person created `anfs-extensions` (public, empty) for rws-io, roteoh, rjayroach, cnfs-io and lgat-io; anfs-io/stack is not renamed yet.
 
 ## Goal
 
