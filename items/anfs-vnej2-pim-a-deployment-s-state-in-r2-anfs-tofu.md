@@ -22,3 +22,21 @@ The opening-night slice of sushi (anfs-f1fr3). anfs's tofu state was to be in R2
 3. Encryption (sushi's key per organisation) before the first real saved plan, or the person's call that R2's access boundary does until then.
 
 Done when anfs/cloudflare's deployments keep their state in `anfs-tofu-state` and a second machine plans them with no change.
+
+## Plan
+
+On the job bubble-build (extensions, infra). Spec 1 and 2 built; 3 (encryption) is the person's (Q1).
+
+1. A target's `state:` (catalog.sh): `backend: s3` (local, the default, when there is none), `config:` the backend's arguments (never a secret; `key` is pim's), `credentials:` `{NAME: <reference>}` as the provider's. Any other backend, or a `key`, refused with why.
+2. The root module (plan.sh) gets `backend "s3" { <config>, key = "<org>/<space path>/<name>/terraform.tfstate" }`. The plan resolves the provider's and the state's references together: resolved, `tofu init -reconfigure` with the backend, validate, plan; not resolved, `tofu init -backend=false` and validate, status validated (stopped before planning), as today. A local `terraform.tfstate` in the run folder under a remote backend: failed, never migrated by pim (the move is the person's). Apply and its `tofu output` get the state's credentials too.
+3. `pim target show`: Backend and State credentials (names only); `pim deployment show`: Backend (`local`, or `s3 <bucket>/<key>`); record.yml the same. README, pim's skill.
+4. infra's `targets/cloudflare/target.yml`: the R2 backend (bucket `anfs-tofu-state`, the endpoint with the account id, the old versions.tf's skip flags, the two `op://shared/cloudflare-anfs-io/r2_*` references); its README's steps and Gaps.
+5. Tests (pim.bats, offline): the backend block and key written; no credentials, `init -backend=false` and validated; resolved (the fake resolver), init with the backend against a closed loopback port (nothing leaves the machine), the state's names in tofu's environment (a spy); a local state under a remote backend refused; target show's names. `anfs tool validate pim`, layering, ownership, calls.
+
+Undo: `git revert` of the job's commits in extensions and infra (nothing applied, no state moved; a run folder pim wrote is test data under the temp HOME).
+
+## Log
+
+### 2026-12-30
+
+- Plan written (target state: s3 backend, credentials by reference; key per deployment; init -backend=false when not resolved; local state under a remote backend refused; infra's R2 backend); Q1 encryption to the person
