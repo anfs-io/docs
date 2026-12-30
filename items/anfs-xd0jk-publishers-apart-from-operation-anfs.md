@@ -14,7 +14,9 @@ generated: {by: claude, at: "2026-12-30T03:35:25+08:00"}
 
 # Publishers apart from operation: .anfs private, published package repos public, subscribed alone
 
-**Needs the person:** the batch Q3 to Q13 in the Plan (`talc y all`), then the GitHub steps: create rws-io/anfs-extensions, maxcole/anfs-extensions and rjayroach/anfs-extensions (public, empty), push the prepared repositories, rename anfs-io/stack.
+**Decided:** (the person, 2026-12-30, "yes to all") Q3-Q13 as recommended. Also from the person: Roteoh is now the GitHub organisation `roteoh` (its repositories moved from maxcole, origins, spaces and machine.yml updated by the person), so Roteoh's repository is `roteoh/anfs-extensions`; the person created `cnfs-io/anfs-extensions`: cnfs's packages, containers and skills that can be public move there, and the cnfs CLI tool leaves its Rails package for a package of its own, `cnfs/cli` (cnfs's work, its coordinator's).
+
+**Needs the person:** the word (asked 2026-12-30, before anything moves): "extensions" in the repository's name against the glossary's source, resource (definition) and the `resources/` directory.
 
 ## Goal
 
