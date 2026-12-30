@@ -101,6 +101,8 @@ the person before any code.
       restarted).
    Rec: a.
 
+**Decided:** (the person, 2026-12-30) Q1 a (dsm reads the declared fields, their meaning wim's), Q2 a (the format-3 migration goes), Q3 a (wim_ui.rb's id pattern is dill phase 2a's), Q4 a (links across stores go to seaside's Step A).
+
 ## Log
 
 ### 2026-12-30
