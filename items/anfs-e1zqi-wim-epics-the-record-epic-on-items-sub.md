@@ -86,6 +86,8 @@ workflow spike (job venture-workflow, kernel 0e57b93e, never merged).
 When these are answered and the items round has settled the storage, the work is filed as child
 items: the record and its lint (FORMAT.md), the commands, the migration, then shale.
 
+**Decided:** (the person, 2026-12-30) Q1, reversing its Rec (a): an epic is an item kind, `kind: epic` in Quire's `item.yml` beside plan, bug, idea and task; in `items/` with OKF front matter (`type: item`, `kind: epic`), an id and a name; its own rules per kind in the item schema (no unit: it crosses units; state as intent, done derived: Q5); items point at it with `epic_id`. Why: an epic moves through the work's workflow (the graph, blocking, waiting on you, stats); documents have none. The rule for Quire: a new sort of record is an item kind when it moves through the workflow, a document type when it doesn't; neither costs code (Q10).
+
 ## Log
 
 ### 2026-12-29
