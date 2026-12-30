@@ -62,7 +62,51 @@ pre-commit `wim item validate --staged`), on main first and then the branch's un
 and the ui's item pages cold and warm; the before and after in its log and its merge. A regression
 over 25% on a live read stops that merge for the person.
 
+## Plan
+
+Written 2026-12-30 (job zinc-build, on kernel main 942e4b9e: egret merged), before any code
+(padlock Q12).
+
+1. **The engine takes values** (dsm, `format/records.sh`): `dsm record create --type <t>` takes
+   `KEY=VALUE...` and `--body-from` as `update` does (`--from` stays for a whole text): the engine
+   writes the front matter (`type:` first, its id, the keys in the order given, `generated:`
+   last) and the body under it. A value is YAML as `update` takes it; a list or a map (`[`, `{`)
+   is read and written in the engine's flow form (yq), so a reference's `{store_id, record_id}`
+   is a map, FORMAT 2.11's canonical form, never text (seaside Q13); one that is not YAML is
+   refused (65), on create and update.
+2. **wim hands it values** (`wim/lib/.../write.sh`): the front-matter writer goes
+   (`_wim_yaml_scalar`, `_wim_fm_set`'s line editing, `WM_KEY_ORDER`); a change is a value
+   (`_wim_set <key> <value>`, "" takes it out), the body (its `## Log` and a promote's sections)
+   stays wim's text, as the body is the tool's; `_wim_write_item` calls `dsm record update <id>
+   KEY=VALUE... [--body-from -] --if <blob>`; `create` and `promote` (a row) call `dsm record create
+   --type items KEY=VALUE... --body-from -`; `verify` passes `verified=` its list as a value; a
+   unit's generated list and a catalog's row go as the unit's body (`--body-from`). No `--from -`
+   of a whole file is wim's any more.
+3. **What changes in the files** (the engine's order and quoting, named here before the merge): a
+   key wim adds goes before `generated:` (wim put `priority` after `unit_id`, `closed_at` after
+   `created_at`: the latter lands in the same place); a new item's title is quoted only when it
+   needs it (wim quoted every one); a `verified:` list is written in flow form (`[{by: ..., at:
+   ...}]`, wim wrote a block list). Records not written are untouched.
+
+Tests: `packages/dsm/tests/store-records.bats` (create with KEY=VALUE and --body-from; a list and a
+map value written canonically; a value not YAML refused), wim's suites (records, commands, names,
+workflow, verify's and promote's), dsm's and quire's; `tests/ownership.sh`, `store-side.sh`,
+`layering.sh`, `calls.sh`; `anfs tool validate` wim, dsm.
+
+Undo: `git revert` of its commit on kernel main; no store data changes.
+
+Smoke and timings: the live set on main, then the branch (ANFS_JOB), the bench sets, and after the
+merge the smoke on a scratch clone (its twenty items' front matter diffed); a live read over 25%
+slower stops the merge.
+
+Done when: merged ff-only; the tests pass but main's own fails; the smoke, its differences named;
+the timings logged; this item done.
+
 ## Log
+
+### 2026-12-30
+
+- Plan written (job zinc-build, kernel 942e4b9e): dsm record create takes KEY=VALUE and --body-from, list and map values written canonically (a reference a map); wim's front-matter writer goes, every write values plus the body; the files' differences (key order, quoting, verified's flow form) named in the Plan
 
 ### 2026-12-29
 
