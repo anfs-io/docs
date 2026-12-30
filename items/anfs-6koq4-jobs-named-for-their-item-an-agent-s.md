@@ -5,7 +5,7 @@ title: "Jobs named for their item; an agent's presence ends with its session"
 kind: plan
 state: done
 unit_id: agm
-name: chipmunk
+name: banquet
 created_at: "2026-12-27T12:11:20+08:00"
 closed_at: "2026-12-27T13:07:33+08:00"
 generated: {by: claude-code, at: "2026-12-27T12:11:12+08:00"}
