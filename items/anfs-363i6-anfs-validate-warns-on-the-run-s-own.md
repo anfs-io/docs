@@ -5,7 +5,7 @@ title: "anfs validate warns on the run's own variables (ANFS_SCOPE_RUN, ANFS_ACT
 kind: bug
 state: done
 unit_id: cli
-name: bean
+name: sunbeam
 created_at: "2026-12-29T06:24:40+08:00"
 closed_at: "2026-12-29T06:40:19+08:00"
 generated: {by: claude, at: "2026-12-29T06:24:32+08:00"}
