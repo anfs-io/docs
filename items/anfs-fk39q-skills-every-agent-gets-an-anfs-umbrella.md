@@ -289,3 +289,9 @@ Rec: yes.
 Q12. **Others' tools**: once the check lands, a message to cnfs/technical's and
 rws/technical's coordinators (agm message): their tools' skills are theirs (`cnfs`, cim likely);
 rjayroach's three are the person's. Rec: yes.
+
+## Log
+
+### 2026-12-30
+
+- Step 1 merged to kernel main (33389362: skill.yml, its schema, requires resolved recursively by psm, psm validate's skill rows). On branch mountain-build, held for the delivery decision (coordinator, 2026-12-30): step 2 (ppm depends skills/<name>), the umbrella anfs and every skill's skill.yml requires: [anfs] (kernel, extensions), psm pointer show (Q6), and the skills written: psm-skills, ppm-packages, wsm-spaces, rsm-reports, vsm; pmm-images and pim-blueprints extended. Not started: stacks (Q3/Q4), agm's start hook, meta.no_skill, the validator (Q11), the reinstall, Q12's messages. Q7: kernel AGENTS.md says --setting-sources= still loads ~/.claude/skills; the harness docs do not settle it (only --bare is documented to drop skills): an empirical run is the person's.
