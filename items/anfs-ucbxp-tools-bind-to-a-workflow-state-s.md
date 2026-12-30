@@ -109,7 +109,7 @@ are the ui's own (dill's phase 2a).
 
 **Decided:** (the person, 2026-12-30, "y all") Q1: `quire.yml` at the store's root, one key per document type it overrides (`item: {states: [{name, category}], default_state, moves, tags}`), `words:` a file of the store's in place of core's list, no `kinds:` (QUIRE.md corrected); Q2: `moves: {<state>: [<state>...]}`, none declared any move, declared a move not listed refused by `wim update` (64, naming the allowed) and a move naming no state failed by `wim validate`, done refused while commits are unmerged; Q3: no engine enum check now, wim checks states on write and in validate; Q4: `dsm record create|update --words <file>`; Q5: a store's `tags:` replaces the type's list, an unknown tag a `wim validate` warning when declared, open when not.
 
-**Needs the person:** the venture-workflow job's removal, after this merges (its branch holds unmerged work): its own ask then.
+The venture-workflow job and branch are removed (the person, 2026-12-30: "can go whenever"); its one commit, the spike of workflows by category, is kept as the kernel tag `venture-workflow-archive` (0e57b93e).
 
 ## Log
 
