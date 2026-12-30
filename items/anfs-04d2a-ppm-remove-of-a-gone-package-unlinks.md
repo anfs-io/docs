@@ -24,3 +24,9 @@ Remove anfs/solana (no source has it any more: undone from its tracker)
 ```
 
 ppm's README says a gone package's path that another installed package records now is left; the plan unlinks both, and restores a backup of a file from before the shell bands. Not run. Expected: both paths left (lgat/solana's), no restore of a path the package no longer has, and the gone tracker cleared by the next run as the README says.
+
+## Log
+
+### 2026-12-30
+
+- rws/technical (note 28b61390), from node3 and bp1: with a moved package installed in both layers, anfs's layer (installed first) keeps its links and rws's are skipped, so installing the new layer over it is not enough: anfs's had to be removed first (network-tools, ssh, ventoy claimed so they stay). Same family as this bug: a package's move between sources needs ppm to hand its links over.
