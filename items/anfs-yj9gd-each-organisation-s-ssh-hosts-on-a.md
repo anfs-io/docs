@@ -7,6 +7,7 @@ state: draft
 unit_id: operations
 name: inkblot
 created_at: "2026-12-30T14:06:37+08:00"
+tags: [fleet]
 generated: {by: claude, at: "2026-12-30T14:06:38+08:00"}
 ---
 
