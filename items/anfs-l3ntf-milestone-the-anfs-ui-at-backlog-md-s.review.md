@@ -112,7 +112,7 @@ ui; to make one the default, the resolver's `"default"` in `design/tokens/anfs.r
   long horizontal line (Backlog.md's routing); the unfiltered map of this store is 149 cards.
 - Fonts and the charts are phase 2b.
 
-## Phase 2b, as built so far (job dill-phase-2b, preview on 9303, not merged)
+## Phase 2b, as built (job dill-phase-2b, merged)
 
 Built in the coordinator's order for the person's showing (2026-12-30): the first load, the board,
 Search or jump to, Stats; each working before the next. On the job's branches (sdk 6 commits past
@@ -164,5 +164,43 @@ commands, Esc) all ok, no console error, no overflow. **Timings** (warm, best of
 [Stats on a phone](anfs-l3ntf-milestone-the-anfs-ui-at-backlog-md-s.review/2b-12-items-stats-390-dark.png),
 [the list in Geist](anfs-l3ntf-milestone-the-anfs-ui-at-backlog-md-s.review/2b-13-items-1440-light.png).
 
-**Not yet built** (phase 2b's rest): Home's Items tile from wim stats, Waiting on you's proposed
-decisions and old drafts, `agm job overlap` and its ui.
+**Built next** (phase 2b's rest): job dill-phase-2c, below.
+
+## Phase 2c, as built (job dill-phase-2c, merged, live)
+
+2b's rest, each piece merged and the ui restarted as it passed:
+
+- **The organisation's Home** in tens of milliseconds warm (was 3-7 s each load). Timed part by part,
+  the cost was its root space's sections: wim's Work and dsm's Docs store each asked `dsm store
+  show --space <org>`, which for a root with no docs store fails in about 3.5 s, and a failure was
+  never kept. Both plugins keep it now (the ui-kit's `Plugin#cached`, public); the client's cache
+  under anfsd's socket (KeptByVersion) is the ui-kit's ReadCache, served while the ui runs. Cold,
+  just after a boot, it is about 21 s: the tools' serial calls behind it (anfs-6deiy).
+- **Home's Items tiles**: a plugin declares `figures label, path { |org| [Figure] }` (ui-kit); wim's
+  Items are `wim stats show`'s now for the store at the organisation's place: waiting on you,
+  blocked, ready now, active, each a link to the list filtered (needs=person, blocked=yes,
+  state=ready) or Stats.
+- **`agm job overlap`**: the files two or more jobs change (each job's branch since it left main, and
+  its worktree's uncommitted and new files), with the jobs and their items; a read (`overlap` an own
+  verb in lib/anfs/verbs, JOBS a word of columns.yml). The Jobs page lists them by the jobs that
+  share them, the most first.
+- **Waiting on you** adds the decisions proposed (dsm's ADRs and the units', wim decision list), the
+  drafts made more than a week ago, and a warning when jobs overlap; its four reads at once.
+- Not built: Stats' Bottlenecks hotspots from the overlap (the warning on Waiting and the Jobs page
+  carry it for now). The overlap is read by name until the SDK is generated again (its generator
+  stops at `agm.session.wait`: two params named timeout, since the per-call time limit landed).
+
+**Proven**: the ui's suite in its dev image (main's known failures only), `bin/plugin-test` for wim,
+dsm and agm, the ui-kit's Minitest, agm's job.bats (49) and agm.bats, `anfs tool validate agm`
+(columns, grammar and command-help pass but for the events' existing grammar row); the headless
+check on the live ui at 1440x900 and 390x844, light and dark (Home, Waiting, Jobs): no console
+errors, no overflow. **Timings**, live after a restart, warm: /anfs 0.04-0.08 s, items 0.05, graph
+0.07, board 0.10-0.23, stats 0.01, waiting 0.04-0.06, jobs 0.01.
+
+**Screens**:
+[Home's Items tiles](anfs-l3ntf-milestone-the-anfs-ui-at-backlog-md-s.review/2c-01-org-home-figures-1440-light.png),
+[on a phone](anfs-l3ntf-milestone-the-anfs-ui-at-backlog-md-s.review/2c-02-org-home-figures-390-dark.png),
+[Waiting on you, whole](anfs-l3ntf-milestone-the-anfs-ui-at-backlog-md-s.review/2c-03-waiting-full-1440-light.png),
+[on a phone](anfs-l3ntf-milestone-the-anfs-ui-at-backlog-md-s.review/2c-04-waiting-390-dark.png),
+[the Jobs page's overlap](anfs-l3ntf-milestone-the-anfs-ui-at-backlog-md-s.review/2c-05-jobs-overlap-1440-light.png),
+[dark](anfs-l3ntf-milestone-the-anfs-ui-at-backlog-md-s.review/2c-06-jobs-1440-dark.png).
