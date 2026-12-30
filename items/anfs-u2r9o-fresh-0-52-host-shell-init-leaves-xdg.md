@@ -5,7 +5,7 @@ title: "Fresh 0.52 host: shell init leaves XDG unset, so zsh writes /zsh; the rc
 kind: bug
 state: done
 unit_id: setup
-name: blossom
+name: fable
 created_at: "2026-12-29T17:51:56+08:00"
 closed_at: "2026-12-29T18:16:10+08:00"
 generated: {by: claude, at: "2026-12-29T17:51:56+08:00"}
