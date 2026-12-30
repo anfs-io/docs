@@ -3,11 +3,12 @@ type: item
 id: anfs-1vgw0
 title: "The feature catalog parsed once, by wim; the store engine's copy goes (sagebrush's first)"
 kind: task
-state: ready
+state: done
 unit_id: dsm
 blocked_by_ids: [anfs-akuyt, anfs-s8q3a, anfs-7hf2x, anfs-54g1f]
 name: bangle
 created_at: "2026-12-28T19:13:50+08:00"
+closed_at: "2026-12-30T14:32:34+08:00"
 generated: {by: claude-code, at: "2026-12-28T19:13:42+08:00"}
 ---
 
@@ -82,6 +83,7 @@ smoke on a scratch clone passes, the item closed.
 
 ### 2026-12-30
 
+- state: ready → done (claude): merged in kernel 2d8f7bf4
 - Merged ff-only to kernel main 2d8f7bf4 (rebased on 70f3be93). Built: the kinds register's rows: (ANFS_KIND_ROWS), wim's units declare feature list --json; dsm's catalog parse (_fmt_rows_load, its awk) gone, a row's ref (dsm git history's items and filter, dsm list) asked of wim once per store version and only when a ref is a row's, through one helper with optic's meaning (_fmt_ask); no tool: a row's slug counts as itself. FORMAT.md 2.7, README; .store-side-allow's catalog wording gone (the loader's units/ stays sagebrush's). Tests: dsm rows.bats new (2), wim features.bats (dsm's history through the real wim), dsm, wim, rsm, quire suites 292 ok; core kinds-cache.bats 9-11 fail on main too; ownership, store-side, layering, calls ok; tool validate wim, dsm as main. Live (no catalog in this store, so no ask): main/branch wim validate 1843/1840 ms, dsm validate 6131/6451, graph 510/570, wim show 1728/1963, dsm show 1233/1438, wim list 471/593 (alternated five times: 494-513/530-539, the job's own overhead), dsm search 390/457, store show 128/153, agm hook 8963/8331; load average 9-14. Writes after: create 2348, update 4920, log 2859, validate --staged 303; smoke ok. Bench 5k after (vs the chain's base e3b8b0ab, island's suites running alongside): wim validate 2960/3594, show 849/741, list 474/506; dsm validate 9912/10096, search 2589/2579. No restart (no service's code changed).
 - Steps written (job bangle-build, kernel 59f7354f): the units kind's rows: (wim feature list --json) in the kinds register; dsm's catalog parse goes, its row refs asked of wim once per store version; resin's allow-list line leaves
 

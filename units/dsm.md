@@ -18,7 +18,6 @@ Its open items came here from the units they were filed under before dsm had its
 - [anfs-wfuad](../items/anfs-wfuad-supersedes-items-and-docs-say-what-they.md) plan, ready: supersedes: items and docs say what they replace, lint holds both ends, the ui links them
 - [anfs-s38n0](../items/anfs-s38n0-quire-and-what-it-means-for-dsm-and-wim.md) plan, ready: Quire: anfs's document types, their package and overrides, and the document layers
 - [anfs-89xei](../items/anfs-89xei-the-document-layers-debts-refactored.md) plan, ready: The document layers' debts optic left, refactored, the timings taken again (sagebrush's third)
-- [anfs-1vgw0](../items/anfs-1vgw0-the-feature-catalog-parsed-once-by-wim.md) task, ready: The feature catalog parsed once, by wim; the store engine's copy goes (sagebrush's first)
 - [anfs-l2a6f](../items/anfs-l2a6f-the-units-decisions-and-the-glossary-s.md) task, ready: The units' decisions and the glossary's items read through wim, by dsm's declared route
 - [anfs-f6vqn](../items/anfs-f6vqn-dsm-bench-scale-search-common-queries.md) bug, ready: dsm bench/scale: search.common queries items_fts, renamed records_fts by mambo; the bench fails
 - [anfs-gzh5w](../items/anfs-gzh5w-one-naming-standard-rails-conventions.md) plan, ready: One naming standard, Rails conventions, for front matter and dsm's index: mapping, migration, order
@@ -76,6 +75,7 @@ Its open items came here from the units they were filed under before dsm had its
 - [anfs-o3ny7](../items/anfs-o3ny7-the-store-engine-s-write-boundary-wim.md) task, done: The store engine's write boundary: wim hands it values, not text (write.sh's writer goes)
 - [anfs-wzp7s](../items/anfs-wzp7s-aliases-never-reused-not-even-after.md) task, done: Aliases never reused, not even after their item closes (FORMAT 2.4 reversed)
 - [anfs-tzel4](../items/anfs-tzel4-the-store-side-ratchet-dsm-s-store.md) task, done: The store-side ratchet: dsm's store engine naming another kind's field or place fails
+- [anfs-1vgw0](../items/anfs-1vgw0-the-feature-catalog-parsed-once-by-wim.md) task, done: The feature catalog parsed once, by wim; the store engine's copy goes (sagebrush's first)
 - [anfs-2zt2u](../items/anfs-2zt2u-after-becomes-blocked-by-blocks.md) task, done: after becomes blocked by / blocks everywhere: data, schema, commands, ui, sdk
 - [anfs-rg1oy](../items/anfs-rg1oy-one-store-flag-names-a-store-its-id.md) task, done: One --store flag names a store (its id, repository id or label); --repo goes
 - [anfs-sujq3](../items/anfs-sujq3-dsmd-the-store-engine-kept-resident.md) plan, done: dsmd: the store engine kept resident, reads in milliseconds, with wim's rules, grants and events
