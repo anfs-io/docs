@@ -3,10 +3,11 @@ type: item
 id: anfs-mky5c
 title: "Doc drift: four docs name commands or keys that don't exist (quire, dsm, wsm, pmm)"
 kind: bug
-state: draft
+state: done
 unit_id: docs-cleanup
 name: metro
 created_at: "2026-12-30T15:34:29+08:00"
+closed_at: "2026-12-30T18:03:07+08:00"
 generated: {by: claude, at: "2026-12-30T15:34:29+08:00"}
 ---
 
@@ -27,6 +28,7 @@ Each fixed in its README or help text, the command's real name checked against `
 
 ### 2026-12-30
 
+- state: draft → done (claude)
 - Fixed the four against each command's help; dsm's was no drift (its -h flag list omits --type)
   Fixed against each command's help (kernel 53f31c60):
   1. quire: `quire show <type>` everywhere a person reads it (quire's README, QUIRE.md, data headers, its help's example and next hint; wim's and rsm's READMEs, help and package.yml; core AGENTS.md; detail.sh), and wim's and rsm's own calls and their test stubs (the long form still parses). Left: dsm's FORMAT.md:179 (dsm is sagebrush-q5's now) and the sdk's generated descriptions (they follow at its next generate).
