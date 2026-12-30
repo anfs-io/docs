@@ -7,6 +7,7 @@ state: draft
 unit_id: wsm-spaces
 name: coffee
 created_at: "2026-12-30T19:16:41+08:00"
+tags: [post-curtain]
 generated: {by: claude, at: "2026-12-30T19:16:44+08:00"}
 ---
 
