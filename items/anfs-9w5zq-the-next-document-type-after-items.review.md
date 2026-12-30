@@ -316,3 +316,43 @@ Rec: yes.
 Q12. **After reports.** Releases (vrm) next, then contexts (cxm) once a space keeps one, fleet's
 records after badger's first piece; agm's messages stay the events spec's.
 Rec: yes.
+
+## Reports ui
+
+Built 2026-12-30 on the job scholar-ui (`agm job cd scholar-ui kernel`; kernel branch
+`scholar-ui`, sdk branch `scholar-ui`), not merged yet. rsm's ui plugin (`packages/rsm/ui`), on
+dill's parts (ListPage, FilterSidebar, ListTable, Peek, ChartFrame and its charts), reading only
+through the toolkit API: anfs-model's Report (rsm's view's rows, a report's front matter, its
+items' rows), `dsm record show` for its text, and the SDK's Store object for which segment is an id.
+
+- **`/<org>/<space>/reports`**: written day, report definition, window, done, dropped, added and
+  findings (blocking in red); facets Definition and Window; newest first; a row's name opens its
+  peek ([the list](anfs-9w5zq-the-next-document-type-after-items.review/ui-01-reports-list-1440-light.png),
+  [on a phone](anfs-9w5zq-the-next-document-type-after-items.review/ui-02-reports-list-390-dark.png),
+  [its Filters sheet](anfs-9w5zq-the-next-document-type-after-items.review/ui-03-reports-filters-390-light.png),
+  [a hand-written report's peek](anfs-9w5zq-the-next-document-type-after-items.review/ui-04-reports-peek-1440-dark.png)).
+- **`/<org>/<space>/reports/<id>`**: the figures (done, dropped, added, commits, findings,
+  coverage), the charts (its items; commits with and without an item; findings by severity, each
+  with Show data), its markdown, its findings, its properties, its done, dropped and added items
+  linked to their pages and peeks, and child spaces' reports
+  ([a report](anfs-9w5zq-the-next-document-type-after-items.review/ui-05-report-1440-light.png), [on a phone](anfs-9w5zq-the-next-document-type-after-items.review/ui-06-report-390-dark.png),
+  [an item's peek from it](anfs-9w5zq-the-next-document-type-after-items.review/ui-07-report-item-peek-1440-light.png)).
+- **An item's page** lists the reports naming it, newest first (`item.reports`, one more read)
+  ([anfs-0326r's](anfs-9w5zq-the-next-document-type-after-items.review/ui-08-item-reports-1440-dark.png)).
+- **The rail**: Reports under the space's work entries.
+
+Along the way: rsm's list rows now carry `generated_at` and the done, dropped and added ids (the
+view and `report list`, tested in run.bats), and anfs-model kept a field named `store_id` from
+replacing a record's own store (a hand-written report read its items from no store; sdk
+`cbf9e84`, with its test). Until the kernel merges, the live rsm's rows have no `generated_at`, so
+the preview's Written column shows "-" and the list is in the view's order, not newest first.
+
+Checks: rsm's plugin tests 9 runs, 0 failures, RuboCop clean. wim's plugin tests 151 runs, 1 failure
+(dimple Q1's "no id header", which also fails on main). The ui's own suite 430 runs, 3 failures and 1
+error, the same four as main. anfs-model 147 runs, 0 failures. rsm's run.bats and vrm/cxm passed. The
+headless check ran against the preview on 9316 (off the bus) at 1440 and 390, light and dark:
+ticking a definition (2 of 7, Clear), sorting by Done, a row's peek, the report (6 figures, 3 charts, no
+horizontal overflow), an item's peek, an item's reports; no page errors. Warm timings against the
+live ui (main), best of 3 to 10: Items 0.057 s live, 0.047 s preview; an item's page 0.018 s live,
+0.014 s preview; Home 0.030 s live, 0.025 s preview (within the 25% budget). Reports list 0.022 s,
+a report 0.052 s.
