@@ -102,6 +102,26 @@ the person before any code.
 
 **Decided:** (the person, 2026-12-30) Q1 a (dsm reads the declared fields, their meaning wim's), Q2 a (the format-3 migration goes), Q3 a (wim_ui.rb's id pattern is dill phase 2a's), Q4 a (links across stores go to seaside's Step A).
 
+Found 2026-12-30 building the Plan (kernel f9b0b99b merged: every dsm, wim and rsm line of the
+allow-list paid; wim_ui.rb's by dill phase 2a, 4b78e1b7). Two lines are left, both the ui's:
+
+5. **How the ui reads the id grammar** (`packages/dsm/ui/lib/dsm_ui.rb:14`'s `ID_PATTERN`: the
+   route `matcher :record_id`, `ID` for a notice's subject, search's item rows and an
+   attachment's record, `ITEM_FILE` splitting `items/<id>-<slug>.md`; and
+   `containers/ui/views/events.rb:502`'s `ITEM`, which makes an event's values links to items).
+   a) **Phase 2a's way, and asked of dsm**: the route takes a path segment's shape (as wim's
+      `REF`), dsm resolves; what needs the grammar itself (`ITEM_FILE`'s split, which values of an
+      event are ids) reads `id_pattern` from `dsm store list --json` (a field added to its rows),
+      once a boot; an attachment's record by `attached_kind`. The ui suite in its dev image, the ui
+      restarted.
+   b) **The ui holds none**: as a), but `ITEM_FILE` goes (dsm gives a path's record: `dsm show
+      <path>`) and the events page links only `subject` when the event's type names an item.
+   c) **Later**: the two lines stay, moved to an item of their own (the ui's grammar, with
+      customization).
+   Rec: a.
+
+**Needs the person:** Q5.
+
 ## Plan
 
 **The steps** (written 2026-12-30, job sagebrush-build, on kernel main 33389362: optic, bangle and
@@ -142,6 +162,7 @@ main's; the smoke on a scratch clone passes; the item closed.
 
 ### 2026-12-30
 
+- Built and merged (kernel f9b0b99b, ff over 5bb159af): roles: in the kinds register (wim's items {state, closed: closed_at, unit: unit_id}, units {state}, dsm's notices {state}); dsm reads by them (loader, search, question list, completion by the meaning's categories, refs) and the declared record directories (loader, lint, bodies' and refs' walks, index, docs, renames), a store by .anfs/store.yml; dsm index --json gives id_pattern, wim and rsm read it (refs from dsm.sh's shape); migrate --to 3 and migrate3.bats gone. Departure: the docs kind does not declare unit_id (ownership.sh then reads wim's unit_id as dsm's docs'); the doc's unit is read as D_UNIT. Not ratchet hits, left: write.sh's FMT_KEY_ORDER and update's completion name wim's fields (writes). Tests: dsm 22 files, wim, rsm, quire, store-side.bats 297 ok, only kinds-cache 9-11 (main's); ownership, store-side, layering, calls ok; tool validate dsm, wim, rsm as main. Live main/after (ms): wim validate 2005/1788, dsm validate 7111/6805, wim show 1900/1892, dsm show 1453/1291, wim list 551/511, search 426/419, graph 552/528; ui /items 54/53. dsm validate 0 fails, wim validate 0 fails, ui 200. Smoke: writes ok; the sandbox's dsm validate 4 fails (reports' links) because runtime's sandbox.sh seeds no rsm kinds (reports/ are documents there), 0 with rsm seeded. Allow-list: dsm_ui.rb and events.rb left: Q5.
 - Steps written (job sagebrush-build, kernel 33389362): the declared fields (roles:), the declared places, the format-3 migration gone, the id grammar read from dsm (wim, rsm, the ui), wim_ui.rb's line dill's
 - Questions Q1-Q4 written (kernel main 99f2f2cd: optic, bangle, island merged): how dsm reads an item's fields (Rec a, by the declarations), the format-3 migration (Rec a, it goes), wim_ui.rb's id copy in dill phase 2a's files (Rec a, phase 2a's), links across stores (Rec a, seaside's Step A). No code before the answers.
 
