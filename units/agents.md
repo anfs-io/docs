@@ -117,6 +117,7 @@ and 04. 01 only writes the log and reads it, in the format 02 ships as is.
 - [anfs-fk39q](../items/anfs-fk39q-skills-every-agent-gets-an-anfs-umbrella.md) plan, draft: Skills every agent gets: an anfs umbrella, kinds and working tools, at the machine level
 - [anfs-s1y2f](../items/anfs-s1y2f-pim-blueprints-feedback-from-cnfs-server.md) task, draft: pim-blueprints feedback from cnfs/server on AWS: 11 points (data: replaced, state credentials)
 - [anfs-pnvwt](../items/anfs-pnvwt-several-people-on-one-host-each-their.md) plan, draft: Several people on one host: each their own Claude subscription, agent and Remote Control
+- [anfs-dh0fz](../items/anfs-dh0fz-a-coordinator-has-a-role-and-a-name-a.md) plan, draft: A coordinator has a role and a name: a seat held by an agent, messages addressed by role
 - [anfs-fg1v](../items/anfs-fg1v-events.md) plan, done: events: space ids, the log, `events ls`, and the report's events
 - [anfs-6gjf](../items/anfs-6gjf-daemon.md) plan, done: the daemon: NATS, the shipper, dispatch, supervision (index)
 - [anfs-ahq1](../items/anfs-ahq1-dispatch.md) plan, done: dispatch, supervision, `access:`, and the report as a view
