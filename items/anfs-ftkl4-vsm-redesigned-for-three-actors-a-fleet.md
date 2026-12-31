@@ -90,6 +90,10 @@ The first slice's first.
 
 ## Log
 
+### 2026-12-31
+
+- Review written (narrowed to the GitHub Apps first: the store, the contract, the key's way in, rws's first slice); Q1-Q9 to the person
+
 ### 2026-12-30
 
 - Next after the GitHub App credential helper (the person, 2026-12-30): the organisations' GitHub Apps wait for this store; each app's private key is created straight into its organisation's store; rws's nodes the first consumer (coast anfs-s4i38, yoga anfs-0mi2s).
