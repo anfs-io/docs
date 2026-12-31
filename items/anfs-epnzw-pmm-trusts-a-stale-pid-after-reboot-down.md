@@ -3,10 +3,11 @@ type: item
 id: anfs-epnzw
 title: "pmm trusts a stale pid after reboot, down's limits fixed, pcm can't start one service"
 kind: bug
-state: draft
+state: done
 unit_id: machines
 name: cupcake
 created_at: "2026-12-31T17:09:46+08:00"
+closed_at: "2026-12-31T18:44:45+08:00"
 generated: {by: claude, at: "2026-12-31T17:09:47+08:00"}
 ---
 
@@ -27,4 +28,5 @@ Each with a test failing before (fakes; never real VMs or containers on macOS): 
 
 ### 2026-12-31
 
+- state: draft → done (claude): the three reports fixed and landed (anfs/kernel 8e1e8174)
 - Fixed, landed in anfs/kernel (8e1e8174, not pushed). 2638d7e7: pmm takes a recorded pid as the machine only when it is its own process (qemu-system-* with the machine's QMP socket, or tart run of its VM) and the pid file is newer than the host's boot (kern.boottime, /proc/stat btime); otherwise the record is stale, removed, the machine stopped, nothing signalled (336d040e, 8e1e8174). 96acdf06: machine.yml down: {timeout, acpi_timeout}, whole seconds, defaults 60/30 qemu, 120 tart, validated (a666f14c). 2dc7232e: pcm up <container> --service <name>... (-s), and services.<name>.x-pcm.optional: true, started after the others, its failure a warning, its health not waited for; validate's x-pcm.optional rule (e73669e1). Tests: pmm tests/down.bats, pcm tests/optional.bats, each failing before; pmm and pcm related suites, anfs tool validate pmm pcm and the kernel fix suite fail only as main does.
