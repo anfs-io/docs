@@ -24,6 +24,17 @@ The tools' own speed, not the ui's cache: time each call in the chain, make the 
 
 ### 2026-12-31
 
+- rpc.discover served from anfsd's table: warm 8 s to 0.015 s, cold 15.6 to 8 s; not live until anfsd is rebuilt
+  rpc.discover through `anfsd rpc serve --stdio`, built binaries in a temp state dir (ANFS_ANFSD_STATE_HOME; the running anfsd untouched), the real anfs, load ~8 on this Mac:
+
+  | Binary | Cold (start, table load, first answer) | Warm (2nd, 3rd answer) |
+  |---|---|---|
+  | main (21e8135) | 15.7 s, 15.5 s | 7.6-8.7 s each (anfs rpc composed every __schema again) |
+  | this (acabd34) | 7.9 s, 8.2 s | 0.012-0.018 s |
+
+  anfsd's answer is byte-identical to `anfs rpc`'s (1,770,093 bytes, id 1). runtime acabd34 (merged, not pushed): rpc.discover with no params is the table's document (`anfs __rpctable`'s discover, already loaded at boot); kept by the table's stamps (each tool's executable path, mtime and size, ppm's tracker, cli.sh, methods.sh), read again on source.pulled (a linked package's library moves with no stamp change); a discover during a load waits for it (computed once at boot, not again by anfs rpc beside it); a Reload asked mid-load reads once more after. With params (method filter, rpc_timeout, streaming) it stays the CLI's. Tests: internal/rpc discover_test.go (a fake tool counting its __schema calls: 5 before, 1 after for 4 reads), cmd/anfsd TestRunServesTheToolkitAPI (source.pulled reads the table again); fail on main, pass here; go test ./... ok but cmd/anfsd TestRunPostMerge, which fails on main too ("rules: []"); go vet, gofmt, -race on internal/rpc, layering clean.
+
+  Not live until anfsd is rebuilt and restarted (it runs 0.53.0's; not done here). What is left of the cold path: the table's load itself, `anfs __rpctable` (7.5 s at load 7): the kernel's `_rpc_discover` runs each tool's `__schema` one after another (5.6 s of the 7.5: wim 0.6, dsm 0.56, pmm 0.54, agm 0.53, anfs 0.45 ...) then yq twice per tool; running them at once and keeping each tool's schema by its stamp is the kernel's (distro/bin/anfs), not anfsd's, which keeps no logic of its own.
 - Cold Home 21.8 s to 4.8-6.4 s live (load ~7.6); reports 15 to 3.3 s; not under 3 s yet: what is left in the log
   Cold pages, just after `anfs ui restart`, the live ui on this Mac (load ~7.6 from other agents' suites the whole time; no quiet window came):
 
