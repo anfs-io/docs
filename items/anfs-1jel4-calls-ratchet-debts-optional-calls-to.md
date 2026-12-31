@@ -32,6 +32,10 @@ Three kinds:
 
 ## Log
 
+### 2026-12-31
+
+- Two more optional calls: distro/bin/anfs's anfs file show --repo and anfs url call wsm (repo list) and dsm (config list, store list, show --url) when installed (anfs-sgokm)
+
 ### 2026-12-30
 
 - A new optional call (badger anfs-gu7u9 Q2, kernel 2d32fb55): fleet calls wsm repo list for the spaces' repositories, when wsm is installed; fleet's layer may not depend on wsm's (agents), pim's case; listed in kernel .calls-allow under this item. Q1's answer (the inversion or a declared optional dependency) covers it.
