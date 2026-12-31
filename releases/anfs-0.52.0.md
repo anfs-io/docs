@@ -1,5 +1,6 @@
 ---
-type: release
+type: document
+kind: release
 title: anfs 0.52.0
 description: 'anfs 0.52.0: 4 parts tagged v0.52.0; the gate passed, 0 blocking, 37 minor'
 created_at: "2026-12-29T17:15:42+08:00"
