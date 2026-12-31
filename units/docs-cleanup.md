@@ -72,7 +72,6 @@ To write after shell-frameworks. The last plan is always "what anfs is" (decisio
 - [anfs-9s6kb](../items/anfs-9s6kb-eval-starlight-astro-for-core-docs.md) idea, draft: Eval: Starlight (Astro) for core/docs, published at docs.anfs.io and served in the ui under /help
 - [anfs-326d5](../items/anfs-326d5-a-skill-that-reviews-a-repo-s-human.md) task, draft: A skill that reviews a repo's human-facing Markdown before a release: reader, sense, truth, changes
 - [anfs-n69b3](../items/anfs-n69b3-quire-s-schema-for-every-tool-one.md) epic, draft: Quire's schema for every tool: one reflection library, wim, rsm, dsm, vrm, cxm, the ui
-- [anfs-cfjg3](../items/anfs-cfjg3-yardstick-foundation-quire-s-full-schema.md) task, draft: yardstick foundation: Quire's full schema, one core reflection library, its SDK twin, wim on it
 - [anfs-ax51s](../items/anfs-ax51s-yardstick-rsm-wired-into-the-reflection.md) task, draft: yardstick: rsm wired into the reflection library
 - [anfs-blxeo](../items/anfs-blxeo-yardstick-dsm-wired-into-the-reflection.md) task, draft: yardstick: dsm wired into the reflection library
 - [anfs-ithec](../items/anfs-ithec-yardstick-vrm-wired-into-the-reflection.md) task, draft: yardstick: vrm wired into the reflection library
@@ -83,4 +82,5 @@ To write after shell-frameworks. The last plan is always "what anfs is" (decisio
 - [anfs-yf77n](../items/anfs-yf77n-retire-chorus-from-the-live-documents.md) task, done: Retire chorus from the live documents
 - [anfs-mky5c](../items/anfs-mky5c-doc-drift-four-docs-name-commands-or.md) bug, done: Doc drift: four docs name commands or keys that don't exist (quire, dsm, wsm, pmm)
 - [anfs-nwl8r](../items/anfs-nwl8r-dsm-s-stores-cache-stays-stale-when-a.md) bug, done: dsm's stores cache stays stale when a space.yml is a link or a store is added
+- [anfs-cfjg3](../items/anfs-cfjg3-yardstick-foundation-quire-s-full-schema.md) task, done: yardstick foundation: Quire's full schema, one core reflection library, its SDK twin, wim on it
 <!-- /dsm:items -->

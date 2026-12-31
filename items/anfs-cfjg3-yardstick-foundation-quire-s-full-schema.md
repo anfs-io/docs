@@ -3,11 +3,13 @@ type: item
 id: anfs-cfjg3
 title: "yardstick foundation: Quire's full schema, one core reflection library, its SDK twin, wim on it"
 kind: task
-state: draft
+state: done
 unit_id: docs-cleanup
 name: cove
 created_at: "2026-12-31T15:43:05+08:00"
 epic_id: anfs-n69b3
+closed_at: "2026-12-31T19:56:43+08:00"
+needs: person
 generated: {by: claude, at: "2026-12-31T15:43:05+08:00"}
 ---
 
@@ -20,10 +22,16 @@ generated: {by: claude, at: "2026-12-31T15:43:05+08:00"}
 3. Its SDK twin: `Anfs::Model` reading the same schema at load (no regeneration step for data).
 4. Proven on wim: its verbs by reflection; the per-type commands (unit, feature, decision, promote, verify) folded into the verbs or the kinds' capabilities; the type from the record, `--type` only when there is none.
 
+**Needs the person:** answer Q1-Q7 (round 1: what is wim's, part kinds, a unit's lifecycle
+field, where Quire's data lives, the new words, data-only library; round 2: this store's `wim
+migrate`). Rec: yes to each, Q3 later, Q4 a. The words of Q5 go to the developers' glossary
+once settled (domain-modeling).
+
 ## Log
 
 ### 2026-12-31
 
+- state: draft → done (claude)
 - Landed: Quire 3, core's reflection library (lib/anfs/quire.sh), the SDK's models on it, wim on it with its per-type commands folded; merged, not pushed
   Landed (kernel main 0bdcc8c9..60e3f71e, sdk main 2f8bb2d..59eeca1, extensions 3d83c80; not pushed):
 
