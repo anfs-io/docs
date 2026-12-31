@@ -74,6 +74,7 @@ reached on localhost and the tailnet only; never outside-facing. Its conventions
 - [anfs-0pksx](../items/anfs-0pksx-the-ui-s-launch-agent-start-an-agent-in.md) task, draft: The ui's Launch agent: start an agent in a space and talk to it, no terminal
 - [anfs-yjepj](../items/anfs-yjepj-a-user-experience-study-watch-a-person.md) plan, draft: A user experience study: watch a person adopt anfs, find the friction, remove it (marketing's)
 - [anfs-qypns](../items/anfs-qypns-the-ui-s-space-and-item-pages-slowed-to.md) bug, draft: The ui's space and item pages slowed to 7-11 s today
+- [anfs-iwhln](../items/anfs-iwhln-launch-agent-did-nothing-the-ui-s-secret.md) bug, draft: Launch agent did nothing: the ui's secret changes on every restart and its dialogs hide a 403
 - [anfs-1nui0](../items/anfs-1nui0-chorus-ui-item-pages-404-for-5-character.md) bug, done: chorus UI: item pages 404 for 5-character ids (the id route allows 4 only)
 - [anfs-37q5x](../items/anfs-37q5x-anfs-ui-and-the-tenant-console.md) idea, done: anfs-ui and the tenant console: OpenTelemetry to pcm's telemetry stack (evaluation)
 - [anfs-n5llj](../items/anfs-n5llj-chorus-ui-routes-to-the-roda-conventions.md) task, done: chorus ui routes to the Roda conventions: /units/:unit a show page, matchers, path, PATCH
