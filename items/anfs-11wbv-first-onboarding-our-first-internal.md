@@ -171,6 +171,7 @@ against `git ls-remote` (origin/main was current for every repository).
 
 ### 2026-12-31
 
+- Q5 answered by the person (2026-12-31): no pre-release, no ceremony. Fleet (join and the rest) is built first, now the demo moved; Sapphire tests the current code by pulling the sources directly (after a push), feedback, fix, pull again; when it all works, a pre-release tag, tested on the new Mac (likely 2027-01-01).
 - Q1 (release 0.53.0) held by the person (2026-12-31 afternoon): no hurry; 0.53.0 will carry much more; perhaps Saturday or Sunday; the person says when.
 - The person (2026-12-31): the demo moves back from Friday 2027-01-01 if needed, its date open: since talking to Melissa it is nearly a dress rehearsal, so the whole experience must be right rather than rushed ("I'll sell no wine before its time"). Her path: the anfs website, she copies the install link (its use counted: Cloudflare, Wrangler), installs on her Mac, the whole setup, the ui, creates her space, launches her agent, and fleet install. The person runs it all by hand on a clean Mac today first. Q3 (her access to anfs/marketing's repositories) kept in view for tomorrow.
 - The person (2026-12-31): the first person is Melissa, in marketing; the UX study and heat map items (anfs-yjepj, anfs-60csf) came from her; after the demo she gets a marketing agent in anfs/marketing. Claude Code: if she isn't signed in on her laptop, the sign-in must be as seamless as can be (rugby anfs-0pksx's Sign in; the setup may do it at install). She needs a people record (hrm).
