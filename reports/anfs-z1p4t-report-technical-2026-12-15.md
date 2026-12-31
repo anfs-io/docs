@@ -1,8 +1,9 @@
 ---
-type: report
+type: document
 id: anfs-z1p4t
 title: Report, technical
 created_at: "2026-12-15T13:06:05+08:00"
+kind: report
 ---
 
 # Report, technical

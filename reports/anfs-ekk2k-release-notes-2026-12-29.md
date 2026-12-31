@@ -1,9 +1,10 @@
 ---
-type: report
+type: document
 id: anfs-ekk2k
 title: Release notes
 description: 'anfs/technical: 87 done, 2320 commits, 37 findings (0 blocking)'
 created_at: "2026-12-29T15:49:34+08:00"
+kind: report
 generated:
   by: rsm
   at: "2026-12-29T15:49:34+08:00"

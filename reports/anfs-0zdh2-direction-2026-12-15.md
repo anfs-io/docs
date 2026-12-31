@@ -1,8 +1,9 @@
 ---
-type: report
+type: document
 id: anfs-0zdh2
 title: Direction
 created_at: "2026-12-15T16:34:12+08:00"
+kind: report
 ---
 
 # Direction

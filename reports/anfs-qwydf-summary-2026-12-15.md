@@ -1,8 +1,9 @@
 ---
-type: report
+type: document
 id: anfs-qwydf
 title: Summary
 created_at: "2026-12-15T15:04:52+08:00"
+kind: report
 ---
 
 # Summary
