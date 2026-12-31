@@ -72,6 +72,7 @@ To write after shell-frameworks. The last plan is always "what anfs is" (decisio
 - [anfs-9s6kb](../items/anfs-9s6kb-eval-starlight-astro-for-core-docs.md) idea, draft: Eval: Starlight (Astro) for core/docs, published at docs.anfs.io and served in the ui under /help
 - [anfs-326d5](../items/anfs-326d5-a-skill-that-reviews-a-repo-s-human.md) task, draft: A skill that reviews a repo's human-facing Markdown before a release: reader, sense, truth, changes
 - [anfs-n69b3](../items/anfs-n69b3-quire-s-schema-for-every-tool-one.md) epic, draft: Quire's schema for every tool: one reflection library, wim, rsm, dsm, vrm, cxm, the ui
+- [anfs-cfjg3](../items/anfs-cfjg3-yardstick-foundation-quire-s-full-schema.md) task, draft: yardstick foundation: Quire's full schema, one core reflection library, its SDK twin, wim on it
 - [anfs-2l8z9](../items/anfs-2l8z9-how-the-parts-talk-one-word-per-channel.md) plan, done: How the parts talk: one word per channel, noun-then-verb code names, a page in core/docs
 - [anfs-jtecu](../items/anfs-jtecu-rename-the-builders-audience-to.md) task, done: Rename the builders audience to developers
 - [anfs-yf77n](../items/anfs-yf77n-retire-chorus-from-the-live-documents.md) task, done: Retire chorus from the live documents
