@@ -106,6 +106,7 @@ project networks); cloud-init; agents driving machines; `space.yml` `containers:
 - [anfs-xau0](../items/anfs-xau0-catalog-vocabulary-d-the-roles-kind-pmm.md) plan, draft: Catalog vocabulary (d): the roles/ kind, pmm's .yml Ansible provisioner, cim's roles moved
 - [anfs-6zwvq](../items/anfs-6zwvq-pmm-network-install-refuses-a-project-s.md) bug, draft: pmm network install refuses a project's own network: a dns change needs a machine started
 - [anfs-1n1n1](../items/anfs-1n1n1-pmm-s-hypervisor-seam-a-driver-per.md) task, draft: pmm's hypervisor seam: a driver per engine (QEMU, tart) inside pmm, at its next engine change
+- [anfs-epnzw](../items/anfs-epnzw-pmm-trusts-a-stale-pid-after-reboot-down.md) bug, draft: pmm trusts a stale pid after reboot, down's limits fixed, pcm can't start one service
 - [anfs-kwfi](../items/anfs-kwfi-machine-files.md) plan, done: machine files
 - [anfs-sx8k](../items/anfs-sx8k-cli-parity.md) plan, done: pcm and pmm: the commands they share
 - [anfs-zbtf](../items/anfs-zbtf-push.md) plan, done: Push: exploration

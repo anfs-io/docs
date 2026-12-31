@@ -1,0 +1,24 @@
+---
+type: item
+id: anfs-epnzw
+title: "pmm trusts a stale pid after reboot, down's limits fixed, pcm can't start one service"
+kind: bug
+state: draft
+unit_id: machines
+name: cupcake
+created_at: "2026-12-31T17:09:46+08:00"
+generated: {by: claude, at: "2026-12-31T17:09:47+08:00"}
+---
+
+# pmm trusts a stale pid after reboot, down's limits fixed, pcm can't start one service
+
+## Reports
+
+rws/technical, making a lab come back at boot (rws-833w), 2026-12-31:
+1. **2638d7e7** (pmm): after a host's reboot pmm trusts the pid it recorded before (`kill -0` alone). When another process of the same account has that number, the machine reads as running and is not started, and `pmm down` could end that process. Read in the code, not seen happen. Wanted: check the pid is this machine's qemu (its command and the machine's name), or that it was written since this boot.
+2. **96acdf06** (pmm): `pmm down`'s limits (60 s over ssh, 30 s ACPI) cannot be set; a nested Proxmox node or a NAS needs longer to stop cleanly. Wanted: a setting per machine (machine.yml).
+3. **2dc7232e** (pcm): one compose service of a resource cannot be started alone: openbao cannot come up while its snapshots service (on the NAS) cannot. Wanted: an option on `pcm up` (services named), or a service marked optional (x-pcm), started when it can, its failure not failing the resource.
+
+## Fix
+
+Each with a test failing before (fakes; never real VMs or containers on macOS): 1 never signals a pid unless it is the machine's own process (and a pid file older than the boot is stale); 2 `down.timeout` / `down.acpi_timeout` in machine.yml, validated; 3 `pcm up <resource> --service <name>...` and `x-pcm.optional: true` on a service.
