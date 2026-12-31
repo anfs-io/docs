@@ -27,6 +27,8 @@ field, where Quire's data lives, the new words, data-only library; round 2: this
 migrate`). Rec: yes to each, Q3 later, Q4 a. The words of Q5 go to the developers' glossary
 once settled (domain-modeling).
 
+- Decided (the person, 2027-01-01): Q8 (asked in conversation: where a list's default columns are chosen) a: Quire declares each kind's default columns (`x-quire-summary`); a list's stored columns and types come from Quire, computed columns are the tool's. The work is its own item in the epic.
+
 ## Log
 
 ### 2026-12-31
