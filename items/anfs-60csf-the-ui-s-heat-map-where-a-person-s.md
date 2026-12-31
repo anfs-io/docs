@@ -32,4 +32,5 @@ The person (2026-12-31): in our first demos (confetti anfs-11wbv, the first inte
 
 ### 2026-12-31
 
+- The person (2026-12-31, later): for Friday, before the 17:30 freeze: part of the demo. Reverses the earlier reading of "go ahead" as after. Built now: rrweb, local, consent, off by default.
 - Q1 (for Friday or after): after, the Rec, given by the person (2026-12-31: "go ahead"); for Friday a screen recording with her consent.
