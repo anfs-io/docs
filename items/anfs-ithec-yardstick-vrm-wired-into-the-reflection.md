@@ -3,12 +3,13 @@ type: item
 id: anfs-ithec
 title: "yardstick: vrm wired into the reflection library"
 kind: task
-state: draft
+state: done
 unit_id: docs-cleanup
 name: garden
 created_at: "2026-12-31T15:43:34+08:00"
 epic_id: anfs-n69b3
 blocked_by_ids: [anfs-cfjg3]
+closed_at: "2026-12-31T22:28:12+08:00"
 generated: {by: claude, at: "2026-12-31T15:43:34+08:00"}
 ---
 
@@ -22,6 +23,7 @@ vrm reads and writes its records through the core reflection library (and the ui
 
 ### 2026-12-31
 
+- state: draft → done (claude)
 - Landed: vrm's release record is Quire's kind release, through core's reflection library; vrm migrate, vrm validate
   Landed (kernel main 5d8e8d11..53fc218f, not pushed): 6873a3ad (dsm reads Quire 3's `type:
   document` as its kind: daybreak's commit 7d3de190, cherry-picked identical so whichever lands
