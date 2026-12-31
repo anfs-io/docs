@@ -32,3 +32,9 @@ Landed on anfs/kernel main in e43f36f6 (not pushed):
 3. aa9345e9: freeze's `resource` step sets `version:` in a release.yml no part holds, committed in its own repo, never pushed.
 
 **Needs the person:** Q1-Q4 on where "public" lives and what a release's notes and reconcile leave out. Rec: yes to all (as built).
+
+## Log
+
+### 2026-12-31
+
+- e43f36f6 on anfs/kernel main: rsm --repos narrows a release's items to its parts' repos (0baf7c20), notes.items public|all, parts' check: and ci: required (03d3544e), freeze's resource step sets version: outside the parts (aa9345e9); Q1-Q4 for the person
