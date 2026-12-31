@@ -76,3 +76,9 @@ and Remote Control at launch is rugby's (anfs-0pksx).
    another): a config directory per space, `agm session create` setting `CLAUDE_CONFIG_DIR` and
    the claude package's settings writer and `agm apply` following it (today they write only
    `~/.claude`, so the guard would be missing there). Rec: kiv, until a second account is needed.
+
+## Log
+
+### 2026-12-31
+
+- (claude-code) Researched: Claude Code's docs (CLAUDE_CONFIG_DIR, credentials per OS, Remote Control) and the terms, cited in the research attachment; anfs's hrm, agm, herdr, the claude package, the ui, candy, badger and spider read. It can work; Rec: an OS user per person (a), Debian first; Q1 to Q8 asked.
