@@ -34,4 +34,17 @@ Steps 2-5 after Friday. The rename unit to component is anfs-ootps (deferred).
 
 ### 2026-12-31
 
+- Steps 2-3 landed (cove, anfs-cfjg3): Quire 3, core's reflection library, the SDK's models on it, wim on it; the four tools' items unblocked
+  Steps 2-3 landed through cove (anfs-cfjg3; kernel 60e3f71e, sdk 59eeca1): Quire 3 (item and
+  document types, kinds with lifecycles and capabilities), core's `lib/anfs/quire.sh` (what a tool
+  calls: `anfs_quire_load`, then a (type, kind)'s fields, values, required, refs, capabilities, and
+  `anfs_quire_check|assign|record_rules`), `cli_cmd --table-kind` for a list of several kinds'
+  rows, the SDK's models built from both types, and wim on it with its per-type commands folded
+  (no aliases; `wim migrate` moves a store's units). The four tools' items are unblocked: daybreak
+  (cxm), treasure (rsm), okra (dsm: also its `record create --type units` still writes type: unit),
+  garden (vrm), and cumin (the ui's record pages). Each now needs: its kinds' fields and
+  capabilities in Quire's document type where not yet there (report, release, context are
+  declared), its reads and writes through the library (anfs_quire_check before a write,
+  anfs_quire_record_rules in validate), its list's kinds by --table-kind where it lists several,
+  and its callers. Cove's Q1-Q7 wait on the person.
 - Step 1 done (job yardstick-slice, kernel 25cd0b5c 3d11df08, sdk 2f2bbc0; merged, not pushed): Quire's item gains kind epic, epic_id (x-quire-association kind: epic; x-quire-kinds) and parent_id (same_kind, cycles refused); a store's quire.yml item.validates (presence, inclusion, format, length; if/unless a category; only Quire's fields, else refused naming it), applied by wim create/update (1, naming the field) and wim validate (validates rows), and by Anfs::Model as Rails validations; wim list --epic_id, show's items/children and Epic; FORMAT.md and QUIRE.md; SDK regenerated, ui re-vendored and restarted. Not built: a subtask taking its parent's epic, an epic's progress derived from its items.
