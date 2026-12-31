@@ -110,6 +110,7 @@ items: the record and its lint (FORMAT.md), the commands, the migration, then sh
 
 ### 2026-12-31
 
+- Q2, Q5 and Q10's update built (kernel db60e964, sdk 671c946; ui vendored 68f28e74): a subtask with no epic_id is in its parent's epic, derived (Quire's x-quire-inherit: parent_id on epic_id): wim show says it (from its parent), wim list --epic_id matches it (effective_epic_id), a store's validates presence counts it, an own epic other than its parent's a warning. An epic's rollup is Quire's capability (item.yml capabilities.rollup, kinds [epic], under [epic_id, parent_id]): PROGRESS n/m in show and list --kind epic, done derived when all under it are done or dropped (none: not done), state=done refused, a hand-written done a warning. wim update takes kind= (the new kind's rules by reflection; promote by the same rule) and title= (the file renamed by the place rule in the same commit; dsm record update's moved_from). Anfs::Model: inherited_value, rollup, derived_state.
 - Epics are in (yardstick step 1, kernel 25cd0b5c): kind epic, epic_id on plan/bug/idea/task (wim update <id> epic_id=<epic>, wim list --epic_id <epic>, wim show), parent_id for child epics and subtasks (never a cycle, never across kinds). Requiring an epic is a store's quire.yml: item: {validates: {epic_id: {presence: true, if: open}}}.
 
 ### 2026-12-30
