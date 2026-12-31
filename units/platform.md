@@ -36,6 +36,7 @@ See `docs/adr/001-ppm-as-configurable-engine.md` for the full architectural deci
 - [anfs-30gku](../items/anfs-30gku-security-a-fleet-s-nodes-in-the-owner-s.md) plan, draft: Security: a fleet's nodes in the owner's .anfs, the case against reviewed
 - [anfs-31oex](../items/anfs-31oex-fleet-s-json-key-source-becomes.md) task, draft: fleet's --json key source becomes repository, with the SDK's next rebuild and the plugin
 - [anfs-xf24b](../items/anfs-xf24b-runtime-cmd-anfsd-testrunpostmerge-fails.md) bug, draft: runtime: cmd/anfsd TestRunPostMerge fails on main (rules: [])
+- [anfs-az85u](../items/anfs-az85u-fleet-on-sapphire-install-from-main-a.md) epic, draft: Fleet on Sapphire: install from main, a fleet of one at setup, a second machine joins
 - [anfs-wr5y](../items/anfs-wr5y-extract-installer.md) plan, done: Extract Installer and Stow Backend
 - [anfs-xddf](../items/anfs-xddf-psm-package.md) plan, done: PSM Package and Shell Function
 - [anfs-zd9m](../items/anfs-zd9m-env-var-bootstrap.md) plan, done: Environment Variable Bootstrap
