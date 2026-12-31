@@ -40,12 +40,13 @@ See `docs/adr/001-ppm-as-configurable-engine.md` for the full architectural deci
 - [anfs-zc92a](../items/anfs-zc92a-a-fleet-of-one-at-setup-the-first-anfs.md) task, draft: A fleet of one at setup: the first anfs setup makes the organisation's fleet with this machine in it
 - [anfs-3jn85](../items/anfs-3jn85-a-second-machine-joins-an-existing-fleet.md) task, draft: A second machine joins an existing fleet: at setup or fleet join, its entry, its bus link to the hub
 - [anfs-2sdwe](../items/anfs-2sdwe-secrets-in-age-in-git-host-keys-the-org.md) task, draft: Secrets in age-in-git: host keys, the org's secrets.toml, anfs secret, agents' wraps
-- [anfs-ly8tf](../items/anfs-ly8tf-the-installer-writes-its-shell-line.md) bug, draft: The installer writes its shell line itself (marked, reversible) and the prompt takes effect
 - [anfs-01kgg](../items/anfs-01kgg-install-sh-s-packages-reach-anfs-setup.md) bug, draft: install.sh's packages reach anfs setup as steps: none is installed
+- [anfs-6pqzc](../items/anfs-6pqzc-shell-packages-under-a-package-root-what.md) bug, draft: Shell packages under a package root: what their rc files did (compinit, completion) is lost
 - [anfs-wr5y](../items/anfs-wr5y-extract-installer.md) plan, done: Extract Installer and Stow Backend
 - [anfs-xddf](../items/anfs-xddf-psm-package.md) plan, done: PSM Package and Shell Function
 - [anfs-zd9m](../items/anfs-zd9m-env-var-bootstrap.md) plan, done: Environment Variable Bootstrap
 - [anfs-a36l](../items/anfs-a36l-evaluation-base44-vs-anfs-today-and-on.md) plan, done: Evaluation: Base44 vs anfs today and on the roadmap (a sanity check, not a product plan)
 - [anfs-rzsxm](../items/anfs-rzsxm-the-kinds-register-written-empty-when.md) bug, done: The kinds register written empty when ppm answers [] mid-merge: every dsm and wim command fails
 - [anfs-qu6ti](../items/anfs-qu6ti-install-sh-dev-brew-only-for.md) task, done: install.sh --dev: brew only for prerequisites, the kernel at main, tools linked from the clone
+- [anfs-ly8tf](../items/anfs-ly8tf-the-installer-writes-its-shell-line.md) bug, done: The installer writes its shell line itself (marked, reversible) and the prompt takes effect
 <!-- /dsm:items -->

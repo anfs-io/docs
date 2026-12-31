@@ -3,11 +3,12 @@ type: item
 id: anfs-ly8tf
 title: "The installer writes its shell line itself (marked, reversible) and the prompt takes effect"
 kind: bug
-state: draft
+state: done
 unit_id: platform
 name: cactus
 created_at: "2026-12-31T15:29:23+08:00"
 epic_id: anfs-az85u
+closed_at: "2026-12-31T19:00:03+08:00"
 generated: {by: claude, at: "2026-12-31T15:29:23+08:00"}
 ---
 
@@ -31,6 +32,7 @@ Tests with fakes in a temp HOME for bash and zsh, macOS and Linux.
 
 ### 2026-12-31
 
+- state: draft → done (claude)
 - Done: install.sh writes anfs's line in a marked block; anfs/bash no longer moves the home's rc under a package root
   - Q1 built: install.sh (both paths) ends by writing `if [ -x <anfs> ]; then eval "$(<anfs> shell init <shell>)"; fi` in a block marked `# >>> anfs >>>` / `# <<< anfs <<<` at the end of the login shell's rc (account's shell via dscl/getent): zsh `~/.zshrc` (ZDOTDIR's only when inside the home), bash `~/.bashrc` plus the login file (first of .bash_profile, .bash_login, .profile; none: macOS .bash_profile, Linux .profile) sourcing ~/.bashrc when it does not (Debian's .profile does: left). Created when missing, skipped when the rc has the line, never through a link; bootstrap record `rc_blocks`, `rc_created`. `anfs implode --all` takes out exactly the block (and the blank line before it) and deletes a file it made once empty; plain implode and `-n` list it under what the installer added (the block stays with Homebrew, which it loads). `--no-modify-rc` (or `_ANFS_INSTALL_NO_MODIFY_RC=1`) says the line instead. Homebrew's shellenv comes through `anfs shell init` (found at init, loaded only when the shell has no HOMEBREW_PREFIX): tested with a fake prefix. setup's summary no longer says "nothing was written" under install.sh.
   - Q2, the prompt: the person's Debian case is anfs/bash's pre_install under a package root: `ppm install oh-my-bash` brings anfs/bash, whose pre_install moved the home's ~/.bashrc (with the hand-added anfs line) to ~/.bashrc.pre-ppm while the package's own .bashrc went into the root, unread: a new shell had no ~/.bashrc at all (no anfs, no Oh My Bash, the distro's plain prompt). Fixed in anfs/bash 0.3.4: under a root the home's rc stays, and one moved aside earlier is put back (`ppm upgrade` reinstalls it). The block at the rc's end leaves a prompt the rc set (Debian's coloured PS1, a framework's PROMPT_COMMAND theme hook, a zsh PROMPT): tested with `bash -i`, `bash -l -i`, `zsh -i` in a temp home. anfs/zsh's prompt still only gives way to a package that sets ZSH_PROMPT_OWNER (anfs/zsh names no framework: its test). Found beside it: anfs-6pqzc (rc-only steps lost under a package root: zsh's compinit, oh-my-bash's OSH_CUSTOM).
