@@ -23,3 +23,9 @@ One definition of a record's fields: Quire's. Today a tool's list repeats them b
 3. Computed columns (an item's progress, blocks, url, commits; a unit's open, done) are the tool's, declared as computed; `anfs tool validate` fails a tool that declares a field Quire has.
 4. Applied across wim, rsm, dsm, cxm and vrm in one pass, after treasure, okra and daybreak land; cumin (anfs-clelr) reads the same.
 5. Quire's schema carries no extension prefix but `x-quire-`: a quire test holds it (cove Q5, as restated).
+
+## Log
+
+### 2027-01-01
+
+- trinket-ledger (kernel, not merged): Quire's x-quire-summary; cli_cmd --quire takes a list's columns from Quire (wim list, rsm list); anfs tool validate's quire row. wim and rsm lists' tables unchanged, --json gains Quire's fields. Stopped at the SDK: regenerated, the model's 'field the view lacks' tests fail (12); the unit/feature/decision, dsm and cxm lists' keys alias Quire's (unit, item, record): both handed back as questions.
