@@ -397,6 +397,8 @@ repository made for Q1 is deleted only by the person (tier 3). Nothing else on a
 
 **Decided:** (the person, 2026-12-30) every installation is a fleet from its first setup: a fleet of one (the first `anfs setup` makes the organisation's fleet with this machine its first member, and the person's entry, spider anfs-0v0i6); nothing on a machine is configured by hand outside its fleet (secrets in the organisation's store, sardine anfs-ftkl4; each organisation's GitHub App, mesa anfs-zud2s; the machine's packages from its entry); growing is `fleet join`, never a migration: no file moves or is rewritten when a second member joins. A machine belongs to one fleet, its owner's; other organisations' work on it is hosted spaces, each with its own App (two machines, two owners). "Anyone with ambition wants to become a fleet of more than one."
 
+**Decided:** (the person, 2026-12-31) Q10: fleet is built for Sapphire's walkthrough now the demo moved, as an epic, in order: 1. install from main (`install.sh --dev`: brew only for what anfs runs on, no anfs formula or tap, the kernel cloned at main and its tools linked from the clone, setup run from it); 2. a fleet of one at setup; 3. a second machine joining an existing fleet with its bus link. Built here with fakes; Sapphire pulls the sources after each push, no tag or release until it all works (then a pre-release, tested on the new Mac). The later parts (tailnet through pim, services, fleet devices, DNS) wait until these work on Sapphire.
+
 ## Log
 
 ### 2026-12-30
