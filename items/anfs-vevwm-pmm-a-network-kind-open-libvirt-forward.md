@@ -25,6 +25,10 @@ rws/technical (report 82718986, 2026-12-31): pmm has no network kind for libvirt
 
 ## Log
 
+### 2027-01-01
+
+- fixed: job pastel-fix, kernel 6c6a4bc0 (report bc4edf6c): pmm network install <project>_<key> makes a project's network from its pmm.yml before any machine; pmm rm removes only the networks its machines were on. network.bats 20/21 (12 fails on main too), machine.bats remove 6/6, run with ANFS_TESTS_PMM_PCM=1 per file (the person to confirm); fix suite skipped for load
+
 ### 2026-12-31
 
 - state: draft → done (claude): landed in kernel 2c470f6a; reaches hosts with 0.53.0
