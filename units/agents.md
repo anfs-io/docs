@@ -118,7 +118,6 @@ and 04. 01 only writes the log and reads it, in the format 02 ships as is.
 - [anfs-s1y2f](../items/anfs-s1y2f-pim-blueprints-feedback-from-cnfs-server.md) task, draft: pim-blueprints feedback from cnfs/server on AWS: 11 points (data: replaced, state credentials)
 - [anfs-pnvwt](../items/anfs-pnvwt-several-people-on-one-host-each-their.md) plan, draft: Several people on one host: each their own Claude subscription, agent and Remote Control
 - [anfs-dh0fz](../items/anfs-dh0fz-a-coordinator-has-a-role-and-a-name-a.md) plan, draft: A coordinator has a role and a name: a seat held by an agent, messages addressed by role
-- [anfs-ecylx](../items/anfs-ecylx-a-launched-opencode-hangs-fnox-s-wrap.md) bug, draft: A launched OpenCode hangs: fnox's wrap blocks on the secrets backend, unseen by a remote person
 - [anfs-pdky2](../items/anfs-pdky2-agm-guard-s-cache-can-miss-a-change-made.md) bug, draft: agm guard's cache can miss a change made while it is rebuilt (nurse's race)
 - [anfs-fg1v](../items/anfs-fg1v-events.md) plan, done: events: space ids, the log, `events ls`, and the report's events
 - [anfs-6gjf](../items/anfs-6gjf-daemon.md) plan, done: the daemon: NATS, the shipper, dispatch, supervision (index)
@@ -148,6 +147,7 @@ and 04. 01 only writes the log and reads it, in the format 02 ships as is.
 - [anfs-7ojcd](../items/anfs-7ojcd-runtime-follow-anfs-25m4x-org-name-keys.md) bug, done: runtime: follow anfs-25m4x (org/name keys, sources by label, anfs source update)
 - [anfs-k3ehi](../items/anfs-k3ehi-the-coordinator-fixes-bug-reports-its.md) task, done: The coordinator fixes bug reports: its tools, its instructions, the bug-fix skill's brief
 - [anfs-5biq8](../items/anfs-5biq8-retire-roles-one-coordinator-per-space.md) task, done: Retire roles: one coordinator per space (definitions, agm.agents, per-role leases and commands)
+- [anfs-ecylx](../items/anfs-ecylx-a-launched-opencode-hangs-fnox-s-wrap.md) bug, done: A launched OpenCode hangs: fnox's wrap blocks on the secrets backend, unseen by a remote person
 - [anfs-vbp1v](../items/anfs-vbp1v-people-and-roles-as-records-in-a-source.md) plan, dropped: People and roles as records in a source, so who decided and who answered is first-class
 - [anfs-m1y4f](../items/anfs-m1y4f-policy-what-agents-may-do-at-four-layers.md) plan, dropped: Policy: what agents may do, at four layers (kernel, machine, organisation, space), with tests
 <!-- /dsm:items -->

@@ -3,10 +3,11 @@ type: item
 id: anfs-ecylx
 title: "A launched OpenCode hangs: fnox's wrap blocks on the secrets backend, unseen by a remote person"
 kind: bug
-state: draft
+state: done
 unit_id: agents
 name: newt
 created_at: "2026-12-31T14:48:28+08:00"
+closed_at: "2026-12-31T16:12:06+08:00"
 generated: {by: claude, at: "2026-12-31T14:48:29+08:00"}
 ---
 
@@ -28,6 +29,7 @@ Tests with fakes (a fnox that never answers; agents never run real fnox or op).
 
 ### 2026-12-31
 
+- state: draft → done (claude)
 - Fixed: a launched session never waits on the secrets store; its start stays off its screen; the ui says Starting
   - 1, fnox (extensions 625df05): in a session agm started (ANFS_AGM_SESSION_NAME) the wrapper's fnox calls are bounded (ANFS_FNOX_WRAP_TIMEOUT, default 10s; `--non-interactive`, `get --timeout`, a watcher that ends a fnox 2s past it); a store that does not answer is one line in the pane ("did not answer within 10s; opencode starts without ..."), the rest not asked, and the harness starts. wrap.bats: a fnox that never answers (get, list), one that fails fast.
   - 2, `meta.fnox.own: [<command>]` (fnox's install.sh, `fnox_wrap <cmd> --own`): only `<CMD>__<VAR>` is fetched for it; anfs/opencode declares it. Claude Code declares no wrap: it asks for no key already.
