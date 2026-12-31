@@ -90,6 +90,8 @@ The first slice's first.
 
 **Decided:** (the person, 2026-12-31) Q10, short and sweet: age-in-git is the backend (one `secrets/secrets.toml` per organisation in its `.anfs`, a fnox config with the age provider, values inline as ciphertext; found through anfs's contract, never a path in a space; a bare name the person's own). OpenBao deferred completely, till much later. A recovery reader deferred too (Q8 stands: no break-glass reader yet).
 
+**Decided:** (the person, 2026-12-31, "y all") Q1 a: fnox's age provider, one `secrets/secrets.toml` per organisation; Q2 a: in its `.anfs`; Q3 a: one host age key per host, a 0600 file made by `vsm key create`, recorded at fleet join, an `age` package; Q4: the contract (`anfs secret get|exec|set`, `anfs secret reader add`; exits 0, 1 not found, 69 unavailable, 77 locked, 64 usage; `<org>/<name>` the organisation's, a bare name the person's); Q9: this secrets slice joins the Fleet on Sapphire epic (anfs-az85u) and is built now; the GitHub App (Q5-Q8) is the next slice.
+
 ## Log
 
 ### 2026-12-31
