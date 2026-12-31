@@ -3,10 +3,11 @@ type: item
 id: anfs-qypns
 title: "The ui's space and item pages slowed to 7-11 s today"
 kind: bug
-state: draft
+state: done
 unit_id: ui
 name: harvest
 created_at: "2026-12-31T13:09:30+08:00"
+closed_at: "2026-12-31T14:41:50+08:00"
 generated: {by: claude, at: "2026-12-31T13:09:30+08:00"}
 ---
 
@@ -24,6 +25,7 @@ Find the cause by measuring each RPC call the two pages make (anfs-ui's timing l
 
 ### 2026-12-31
 
+- state: draft → done (claude)
 - Fixed: the ui's one read cache no longer wiped by a store's new version; organisations and a missing register not read per page; spaces warmed after a restart; a timed-out list keeps its last rows
   Measured (each RPC call the pages make, timed in a trial ui on 9393 with an SDK hook; `anfs rpc` calls one by one): warm, both pages were already fast (space 0.15-0.4 s, item 0.02-0.3 s). The person's 10.9 s and 7.2 s were cold draws: the first visits after the live ui's 12:58 restart, and every draw after the ui's one read cache was wiped. A cold space page fans out ~20 tool calls (wsm space show 1.3 s alone at load 9, 7-9 s at load 28; agm hook list 2-13 s; agm guard show 0.7-7 s); 31 s cold at load 28. Today's merges were not it: crag's rollup is set-based SQL in wim's views (dsm record list --view wim 0.5 s, kept by anfsd), piston's and rugby's reads are one each per page, jersey's table cache only after a tool changes.
 
