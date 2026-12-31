@@ -3,13 +3,14 @@ type: item
 id: anfs-blxeo
 title: "yardstick: dsm wired into the reflection library"
 kind: task
-state: draft
+state: done
 unit_id: docs-cleanup
 name: okra
 created_at: "2026-12-31T15:43:23+08:00"
 epic_id: anfs-n69b3
 blocked_by_ids: [anfs-cfjg3]
 needs: person
+closed_at: "2027-01-01T00:28:57+08:00"
 generated: {by: claude, at: "2026-12-31T15:43:24+08:00"}
 ---
 
@@ -38,4 +39,5 @@ word `raw`; Rec: yes), in `anfs-blxeo.qa.yml`; push kernel, extensions and sdk; 
 
 ### 2027-01-01
 
+- state: draft → done (claude)
 - Merged: kernel 242ac0fb..2e74da39 (7 commits: Quire's document by reflection in dsm, its callers, the ui, migrate --to 3.2), extensions 1470ccf, sdk abcd9cd; dsm's bats, the touched tools' bats, the ui plugins' tests, ownership/layering/calls pass; the fix suite before the rebase: 5 new names, 3 fixed (wim quire.bats), 2 failing on main too; every store validates 0 fails. Q1, Q2 asked; push and anfs ui restart the person's.
