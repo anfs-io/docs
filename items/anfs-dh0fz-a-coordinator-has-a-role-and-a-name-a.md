@@ -30,10 +30,12 @@ The person (2026-12-31): a space's coordinator is an agent, and work is passed t
 
 ## Questions
 
-1. The coordinator as a seat in space.yml's `hrm.people`, held by an agent (rather than a new `agm.coordinator` block). Rec: yes.
+1. (decided, see below)
 2. (decided, see below)
 3. Messages addressed by role (`--to "Head of Engineering"`, another org's `rws:head-of-engineering`), the space's id still accepted. Rec: yes.
 4. The first roles: anfs/technical Head of Engineering, anfs/marketing Head of Marketing, rws/technical and cnfs/technical and roteoh/technical each Head of Engineering, rjayroach/technical Chief of Staff. Rec: yes, the person corrects any.
 
 **Decided:** (the person, 2026-12-31) Q2, as the person settled it (their earlier "blank means coordinator" withdrawn the same afternoon): three distinct things. The agent role, *coordinator*, is agm's, agent to agent. The organisation role (Head of Engineering, Head of Marketing) is the person's, asked in the ui's Add a space and Launch agent. The name is the person's if given there; left blank, the agent picks one. Glossary round owed: agent role, organisation role, name.
+
+**Decided:** (the person, 2026-12-31) Q1: the organisation role and the name come from hrm's seats (space.yml's `hrm.people`), the coordinator's seat held by an agent. The three terms go to the consumers' glossary (agent role, the seat's role, name).
 
