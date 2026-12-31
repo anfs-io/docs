@@ -1,0 +1,18 @@
+# The questions of anfs-y3nnh and their answers (FORMAT.md 2.10). Written by dsm ask and
+# dsm answer (the ui's answer panel is dsm answer): not by hand.
+type: qa
+record_id: anfs-y3nnh
+rounds:
+  - round: 1
+    asked_by: claude
+    session_id: bb8e0cfc
+    asked_at: "2027-01-01T03:42:20+08:00"
+    questions:
+      - id: Q1
+        prompt: 'Q1. The SDK model''s ''field the view lacks'' path: with every Quire field now in a list''s rows, the model never reads the front matter back for them, and the tests built on that path fail (report_test, global_id_test, orm_test, relation_test, rails_parity). Remove that path for items and reports, rewrite those tests in the SDK, then regenerate and vendor into the ui. Rec: yes.'
+        kind: bool
+        state: open
+      - id: Q2
+        prompt: 'Q2. Keys that rename Quire''s fields in today''s lists (wim unit''s `unit` is id; feature''s `item`, `unit`, `feature` are item_id, unit_id, title; decision''s `unit` is unit_id; cxm''s `record` is id, `summary` is summary_by; dsm''s superseded_by and generated have other shapes): use Quire''s names and update their readers (the dsm and wim ui plugins, the model gateway''s id: unit), so those lists move to Quire too. Rec: yes.'
+        kind: bool
+        state: open
