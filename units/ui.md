@@ -16,6 +16,7 @@ reached on localhost and the tailnet only; never outside-facing. Its conventions
 - [anfs-0ha10](../items/anfs-0ha10-one-ui-anfs-ui-a-common-package-with.md) plan, ready: One ui: anfs/ui a common package with core's pages; anfs, fleet, pcm and pmm add plugins
 - [anfs-k8nhl](../items/anfs-k8nhl-evaluate-anfs-s-ui-as-a-desktop-app.md) idea, ready: Evaluate: anfs's ui as a desktop app (Electron, Tauri, a native shell, a PWA, Herdr mods)
 - [anfs-m8uj0](../items/anfs-m8uj0-ui-lifts-from-backlog-md-on-wim-s.md) plan, ready: ui lifts from Backlog.md on wim's commands: graph, peek, stats, board, search, waiting, overlap
+- [anfs-6kdf7](../items/anfs-6kdf7-a-searched-list-of-a-kind-with-no-action.md) bug, ready: A searched list of a kind with no action is a 500 (Admin's Stacks, status:partial)
 - [anfs-hcn1g](../items/anfs-hcn1g-ui-dev-reload-an-edit-to-views-events-rb.md) bug, draft: ui dev reload: an edit to views/events.rb breaks pages until a restart (no Views::FilterSidebar)
 - [anfs-mt33x](../items/anfs-mt33x-ui-questions-from-anfs-kygen-the-pager.md) task, draft: UI questions from anfs-kygen: the pager, the header's counts, Commands' place, the old 'Activity'
 - [anfs-3u87v](../items/anfs-3u87v-ui-auth-tailscale-identity-passkeys.md) idea, draft: ui auth (Tailscale identity, passkeys later) and a browser CLI for agents (chrome-devtools-axi)
