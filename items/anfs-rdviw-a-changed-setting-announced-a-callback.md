@@ -7,6 +7,7 @@ state: draft
 unit_id: config
 name: donkey
 created_at: "2026-12-31T09:10:54+08:00"
+tags: [deferred]
 generated: {by: claude, at: "2026-12-31T09:10:55+08:00"}
 ---
 
