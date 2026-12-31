@@ -1,0 +1,26 @@
+# The questions of anfs-5a2ey and their answers (FORMAT.md 2.10). Written by dsm ask and
+# dsm answer (the ui's answer panel is dsm answer): not by hand.
+type: qa
+record_id: anfs-5a2ey
+rounds:
+  - round: 1
+    asked_by: claude
+    session_id: bb8e0cfc
+    asked_at: "2026-12-31T12:45:28+08:00"
+    questions:
+      - id: Q1
+        prompt: 'Q1. Who says what may be published: the release (built: notes.items, public or all, in release.yml) and the item (its tag public), with no marking on the store itself (no public: key in .anfs/store.yml, which is dsm''s). Rec: yes.'
+        kind: bool
+        state: open
+      - id: Q2
+        prompt: 'Q2. The default is notes.items: public: notes published in a repo hold only items tagged public, else the gate stops. anfs''s own release.yml now says items: all, so its notes publish as they always have. Rec: yes.'
+        kind: bool
+        state: open
+      - id: Q3
+        prompt: 'Q3. An item not tagged public stops the gate (built), rather than being left out of the published page while the store keeps the whole notes: a narrative''s prose cannot be filtered after it is written. Rec: yes.'
+        kind: bool
+        state: open
+      - id: Q4
+        prompt: 'Q4. An item done with no commit and no repo_names is no release''s: a release''s reconcile no longer reports its claim finding (the space''s weekly report still does). Rec: yes.'
+        kind: bool
+        state: open
