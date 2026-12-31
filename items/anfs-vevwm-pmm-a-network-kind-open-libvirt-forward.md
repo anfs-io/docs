@@ -3,10 +3,11 @@ type: item
 id: anfs-vevwm
 title: "pmm: a network kind open (libvirt forward mode open), and changing an installed network's kind"
 kind: task
-state: draft
+state: done
 unit_id: machines
 name: pastel
 created_at: "2026-12-31T12:51:09+08:00"
+closed_at: "2026-12-31T13:45:35+08:00"
 generated: {by: claude, at: "2026-12-31T12:51:09+08:00"}
 ---
 
@@ -26,6 +27,7 @@ rws/technical (report 82718986, 2026-12-31): pmm has no network kind for libvirt
 
 ### 2026-12-31
 
+- state: draft → done (claude): landed in kernel 2c470f6a; reaches hosts with 0.53.0
 - Landed in kernel 2c470f6a (rws report 82718986): kind open, and pmm network install -y changes an installed network's kind
   - `kind: open` (libvirt `<forward mode='open'/>`): declared with nat, isolated and bridged, validated as nat is, in help, completion, `network create --kind`, the pmm README's kinds table and AGENTS.md.
   - A change of kind between nat, open and isolated: `pmm network install <network> -y` (a project's own network too, by its installed name, as `pve_mgmt`). The machines on it that run are stopped, it is defined again (uuid, bridge MAC and reservations kept) and restarted, and they are started again. `-n` plans it (stop, define, restart, start). Without `-y` you get the plan and a refusal naming what would stop. An up refuses and names the command, and validate warns. To or from bridged is still remove, then install.

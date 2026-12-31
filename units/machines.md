@@ -106,7 +106,6 @@ project networks); cloud-init; agents driving machines; `space.yml` `containers:
 - [anfs-xau0](../items/anfs-xau0-catalog-vocabulary-d-the-roles-kind-pmm.md) plan, draft: Catalog vocabulary (d): the roles/ kind, pmm's .yml Ansible provisioner, cim's roles moved
 - [anfs-6zwvq](../items/anfs-6zwvq-pmm-network-install-refuses-a-project-s.md) bug, draft: pmm network install refuses a project's own network: a dns change needs a machine started
 - [anfs-1n1n1](../items/anfs-1n1n1-pmm-s-hypervisor-seam-a-driver-per.md) task, draft: pmm's hypervisor seam: a driver per engine (QEMU, tart) inside pmm, at its next engine change
-- [anfs-vevwm](../items/anfs-vevwm-pmm-a-network-kind-open-libvirt-forward.md) task, draft: pmm: a network kind open (libvirt forward mode open), and changing an installed network's kind
 - [anfs-kwfi](../items/anfs-kwfi-machine-files.md) plan, done: machine files
 - [anfs-sx8k](../items/anfs-sx8k-cli-parity.md) plan, done: pcm and pmm: the commands they share
 - [anfs-zbtf](../items/anfs-zbtf-push.md) plan, done: Push: exploration
@@ -137,6 +136,7 @@ project networks); cloud-init; agents driving machines; `space.yml` `containers:
 - [anfs-e1qgw](../items/anfs-e1qgw-the-fleet-in-the-organisation-s-sources.md) plan, done: The fleet in the organisation's sources: .anfs by default, nodes a kind, private sources
 - [anfs-8hfoj](../items/anfs-8hfoj-pmm-s-staged-check-of-a-machine-names-it.md) bug, done: pmm's staged check of a machine names it by its temp copy (.dir4-<name>): every commit of it fails
 - [anfs-zmv5e](../items/anfs-zmv5e-pmm-volumes-a-host-path-from-any-paths.md) bug, done: pmm volumes: a host path from any paths-register variable; an unknown one refused, named
+- [anfs-vevwm](../items/anfs-vevwm-pmm-a-network-kind-open-libvirt-forward.md) task, done: pmm: a network kind open (libvirt forward mode open), and changing an installed network's kind
 - [anfs-dk9y](../items/anfs-dk9y-cli-open.md) plan, dropped: The open commands
 - [anfs-hps9](../items/anfs-hps9-retire-ppm-vm.md) plan, dropped: Retire ppm vm and ppm container
 <!-- /dsm:items -->
