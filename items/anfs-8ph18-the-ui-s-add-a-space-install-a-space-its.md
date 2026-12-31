@@ -3,10 +3,11 @@ type: item
 id: anfs-8ph18
 title: "The ui's Add a space: install a space its organisation offers, with no terminal"
 kind: task
-state: draft
+state: done
 unit_id: ui
 name: hamster
 created_at: "2026-12-31T08:54:58+08:00"
+closed_at: "2026-12-31T09:58:23+08:00"
 generated: {by: claude, at: "2026-12-31T08:54:59+08:00"}
 ---
 
@@ -24,6 +25,7 @@ The ui's "Add a space": from the organisations' Home (and an organisation's page
 
 ### 2026-12-31
 
+- state: draft → done (claude): merged in kernel b4d71ae5 and sdk e6db833, live; not pushed
 - Built: wsm's description and R13 install, the SDK regenerated, the ui's Add a space; merged, live
   - wsm (kernel 3d75eaf5): space.yml's `description:` (top, after id; wsm ls --json's and wsm show's
     `description`); `wsm install` installs the spaces above a space that are not installed, the root
