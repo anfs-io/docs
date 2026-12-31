@@ -3,10 +3,11 @@ type: item
 id: anfs-kuvxx
 title: "vrm on one repo: rsm facts crash, gate passes on none, dsm unbound under ANFS_SPACE"
 kind: bug
-state: draft
+state: done
 unit_id: workflow
 name: forest
 created_at: "2026-12-31T14:17:43+08:00"
+closed_at: "2026-12-31T15:13:17+08:00"
 generated: {by: claude, at: "2026-12-31T14:17:44+08:00"}
 ---
 
@@ -27,6 +28,7 @@ Each with a test failing before: rsm's narrowed branch uses the rows' fields and
 
 ### 2026-12-31
 
+- state: draft → done (claude)
 - Fixed the three reports from rws/technical; merged to kernel main (dbf0bc47), not pushed
   - 5c0c3bb6 (kernel e0e48276): rsm's narrowed facts carry kind on open_items and count the scope's open items of every kind from the units; a jq that fails putting the facts together warns and fact list exits 1. Test: rsm facts.bats, an open plan in scope, and an injected jq failure.
   - 7502a24b (kernel 9d6807f8): vrm gate's reconcile row fails, and the release stops (-n too), when rsm gives no facts, no JSON object, no findings list or a count missing (_vr_facts_ok). Test: vrm.bats, five bad facts.
