@@ -108,6 +108,10 @@ items: the record and its lint (FORMAT.md), the commands, the migration, then sh
 
 ## Log
 
+### 2026-12-31
+
+- Epics are in (yardstick step 1, kernel 25cd0b5c): kind epic, epic_id on plan/bug/idea/task (wim update <id> epic_id=<epic>, wim list --epic_id <epic>, wim show), parent_id for child epics and subtasks (never a cycle, never across kinds). Requiring an epic is a store's quire.yml: item: {validates: {epic_id: {presence: true, if: open}}}.
+
 ### 2026-12-30
 
 - Q11 (unit renamed component, with display labels) deferred by the person (2026-12-30): its own item anfs-ootps, tagged deferred; the value now is reflection (Q10).
