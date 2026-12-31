@@ -41,6 +41,7 @@ See `docs/adr/001-ppm-as-configurable-engine.md` for the full architectural deci
 - [anfs-3jn85](../items/anfs-3jn85-a-second-machine-joins-an-existing-fleet.md) task, draft: A second machine joins an existing fleet: at setup or fleet join, its entry, its bus link to the hub
 - [anfs-qu6ti](../items/anfs-qu6ti-install-sh-dev-brew-only-for.md) task, draft: install.sh --dev: brew only for prerequisites, the kernel at main, tools linked from the clone
 - [anfs-2sdwe](../items/anfs-2sdwe-secrets-in-age-in-git-host-keys-the-org.md) task, draft: Secrets in age-in-git: host keys, the org's secrets.toml, anfs secret, agents' wraps
+- [anfs-ly8tf](../items/anfs-ly8tf-the-installer-writes-its-shell-line.md) bug, draft: The installer writes its shell line itself (marked, reversible) and the prompt takes effect
 - [anfs-wr5y](../items/anfs-wr5y-extract-installer.md) plan, done: Extract Installer and Stow Backend
 - [anfs-xddf](../items/anfs-xddf-psm-package.md) plan, done: PSM Package and Shell Function
 - [anfs-zd9m](../items/anfs-zd9m-env-var-bootstrap.md) plan, done: Environment Variable Bootstrap
