@@ -34,7 +34,7 @@ Steps 1-3 and 5: kernel `lib/anfs/secrets.sh` (`anfs secret get|exec|set`, `anfs
 
 ### 2026-12-31
 
-- Merged: kernel 5481df1c, extensions 1ffef4f (not pushed). Suites: core secret.bats 11/11, vsm 114/114 (store.bats 17), age 3/3, anfs tool validate vsm clean; the kernel fix suite's fails all fail on main too (fnox wraps.bats 1-7, 11 fail on main's own checkout: not this job's). Left open: step 4 (Needs the person).
+- Merged: kernel 5481df1c, extensions 1ffef4f (not pushed). Suites: core secret.bats 11/11, vsm 114/114 (store.bats 17), age 3/3, anfs tool validate vsm clean; the kernel fix suite's fails all fail on main too; fnox and store.bats on merged main 75/75. Left open: step 4 (Needs the person).
 - Built steps 1-3 and 5 (job market-age: kernel anfs secret, extensions anfs/age and vsm's store); security review below; step 4 left as the item's Step 4 note (newt landed; fnox.sh is every shell's wrapper: the person's go)
   Security review (sharp-edges, security-audit; kernel bb03c3c6's secrets.sh, extensions' vsm store.sh,
   the adapter, anfs/age). Probed and held, each with its test (core secret.bats, vsm store.bats):
