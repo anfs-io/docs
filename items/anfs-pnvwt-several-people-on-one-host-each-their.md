@@ -7,6 +7,7 @@ state: draft
 unit_id: agents
 name: samba
 created_at: "2026-12-31T08:59:28+08:00"
+needs: person
 generated: {by: claude, at: "2026-12-31T08:59:29+08:00"}
 ---
 
