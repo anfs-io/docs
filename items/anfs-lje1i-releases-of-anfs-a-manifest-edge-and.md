@@ -94,6 +94,10 @@ only the decisions (which findings block; go or no-go).
 
 ## Log
 
+### 2026-12-31
+
+- The person (2026-12-31, given in rws/technical, note e9c8a54f), for later, the release manager's: (1) on each MAJOR release, a security audit by at least two of the installed audit skills (ponytail-audit and another, e.g. security-audit or sharp-edges), each independent of the other; (2) they produce a report with remediations; any remediation HOLDS the release until fixed (open: whether triage's "next" and "accepted with a reason" stay for a major release's security findings: the person's); (3) new: a report for marketing, kept from release to release: why this platform is secure, and where it is not, said plainly; its reader anfs/marketing, then users. rws's note: ponytail-audit leans to over-engineering, so the security weight is on the other skill or two. Near: anfs-ho7k0, anfs-n5phd (merlin).
+
 ### 2026-12-29
 
 - extensions joins the release from 0.52.0, built (kernel 6660d0a7, 5fa31404): vrm's part field versions: own (tagged in order, even unchanged, its packages' own versions; no versions step); anfs/anfs's parts events, runtime, extensions, core (extensions before core so core's notes and the tap's formulas come last); the updater, development false, holds every other source of the core's organisation at its newest v* tag and moves it to a newer one, never pulls main (one with no tag yet, anfs/anfs, is held where it is); other organisations' sources pull main. vrm cut -n anfs/anfs --version 0.52.0: extensions window, would check ci, would tag v0.52.0, would push. Tests: vrm own.bats 2/2, vrm/freeze/formula/ci 30/30, core upgrade.bats 27/27.
