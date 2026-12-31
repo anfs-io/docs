@@ -3,12 +3,13 @@ type: item
 id: anfs-ax51s
 title: "yardstick: rsm wired into the reflection library"
 kind: task
-state: draft
+state: done
 unit_id: docs-cleanup
 name: treasure
 created_at: "2026-12-31T15:43:14+08:00"
 epic_id: anfs-n69b3
 blocked_by_ids: [anfs-cfjg3]
+closed_at: "2027-01-01T01:44:19+08:00"
 generated: {by: claude, at: "2026-12-31T15:43:15+08:00"}
 ---
 
@@ -22,6 +23,7 @@ rsm reads and writes its records through the core reflection library (and the ui
 
 ### 2027-01-01
 
+- state: draft → done (claude)
 - Landed: rsm on Quire's document kind report through core's reflection library; rsm migrate; report-type gone
   Kernel main 6c6a4bc0..e2adb5be, sdk main abcd9cd..ee4dfc2 (agm job merge; not pushed).
 
