@@ -7,6 +7,7 @@ state: draft
 unit_id: docs-cleanup
 name: croquet
 created_at: "2026-12-31T19:21:30+08:00"
+tags: [move/marketing]
 generated: {by: claude, at: "2026-12-31T19:21:31+08:00"}
 ---
 
