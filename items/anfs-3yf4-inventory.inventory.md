@@ -1,7 +1,7 @@
 ---
 type: findings
 created_at: "2026-12-13T06:07:39+08:00"
-generated: agent
+generated: {by: agent, at: "2026-12-13T06:07:39+08:00"}
 ---
 
 # Inventory: where every tool's definitions come from
