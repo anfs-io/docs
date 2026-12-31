@@ -7,6 +7,8 @@ state: draft
 unit_id: docs-cleanup
 name: trinket
 created_at: "2027-01-01T00:15:17+08:00"
+epic_id: anfs-n69b3
+blocked_by_ids: [anfs-ax51s, anfs-blxeo, anfs-7p6x3]
 generated: {by: claude, at: "2027-01-01T00:15:18+08:00"}
 ---
 
