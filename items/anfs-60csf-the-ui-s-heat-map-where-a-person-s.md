@@ -3,10 +3,12 @@ type: item
 id: anfs-60csf
 title: "The ui's heat map: where a person's attention goes in a demo, kept local, with consent"
 kind: idea
-state: draft
+state: done
 unit_id: ui
 name: stencil
 created_at: "2026-12-31T07:48:21+08:00"
+closed_at: "2026-12-31T09:20:32+08:00"
+needs: person
 generated: {by: claude, at: "2026-12-31T07:48:22+08:00"}
 ---
 
@@ -36,6 +38,7 @@ The person (2026-12-31): in our first demos (confetti anfs-11wbv, the first inte
 
 ### 2026-12-31
 
+- state: draft → done (claude): built and live; questions 3-6 built as their Rec
 - Built and live (kernel 07437a34..8765623c, merged ff, `anfs ui restart`): the ui's Recordings. Turn it on in the browser to record: the ask over every page ("Record this session to improve anfs: your mouse, clicks and scrolls stay on this computer", **Record** / **Not now**), or Admin › Observe › Recordings (`/admin/recordings`) › Record this browser; a red **Recording** in the top bar while on, which stops it. rrweb 2.3.1 (MIT) vendored in `containers/ui/public/vendor/rrweb` (sha512-pinned, its licence beside it, `bin/vendor-rrweb`), loaded only while on; every input's text masked, `[data-sensitive]`, the CSRF token and hidden inputs blocked; batches to `POST /admin/recordings/<id>/events` (guarded as a write, only while the consent cookie is on), a file per tab under the ui's state (`~/.local/state/anfs/tools/anfs-ui/recordings/<id>.ndjson`, 0600). The page lists recordings (when, how long, pages, Delete) and the pages recorded; a recording's replay (play, scrub, speed, its pages as jumps); a page's heat map per width (phone under 640, tablet to 1023, desktop) of clicks or where the pointer rested, over the latest visit's snapshot. `ANFS_UI_RECORDING=0` (`anfs ui config set`) turns it all off. Questions 3-6 above are built as their Rec.
 - Checked: `test/recordings_test.rb` (20 tests) and the ui's suite (458 runs; the 4 failing are main's own: AppActions, AppRunningJob, HelpContents, StatusMeaning), RuboCop clean, `bats packages/ui/tests` 12/12, `anfs tool validate`, ownership, layering, calls. Headless (a job preview, port 9308, off the bus) at 1440 light and 390 dark: asked, recorded a short session (moves, clicks, a scroll, a Turbo visit), replayed it, drew both heat maps, deleted one, stopped from the indicator; screenshots in [the screens](anfs-60csf-the-ui-s-heat-map-where-a-person-s.screens/). Live after the restart, recording off: the ask shows, nothing of rrweb or the recorder loads, Recordings opens empty.
 - Measured (1440, median of 7 loads, three pages): off loads no recorder bytes (only the import map names the files); on, the load event +5 ms at most, the main thread's whole time with the first snapshot +21 to +41 ms (Events, the largest page).

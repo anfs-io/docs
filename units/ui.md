@@ -71,7 +71,6 @@ reached on localhost and the tailnet only; never outside-facing. Its conventions
 - [anfs-4wuv7](../items/anfs-4wuv7-two-word-names-in-the-ui-s-items-name.md) task, draft: Two-word names in the ui's /items/<name> route and the sdk's item schema (walnut's grammar)
 - [anfs-6deiy](../items/anfs-6deiy-a-cold-organisation-home-takes-21-s-the.md) task, draft: A cold organisation Home takes 21 s: the tools' serial calls behind it, made fast at their source
 - [anfs-0pksx](../items/anfs-0pksx-the-ui-s-launch-agent-start-an-agent-in.md) task, draft: The ui's Launch agent: start an agent in a space and talk to it, no terminal
-- [anfs-60csf](../items/anfs-60csf-the-ui-s-heat-map-where-a-person-s.md) idea, draft: The ui's heat map: where a person's attention goes in a demo, kept local, with consent
 - [anfs-yjepj](../items/anfs-yjepj-a-user-experience-study-watch-a-person.md) plan, draft: A user experience study: watch a person adopt anfs, find the friction, remove it (marketing's)
 - [anfs-8ph18](../items/anfs-8ph18-the-ui-s-add-a-space-install-a-space-its.md) task, draft: The ui's Add a space: install a space its organisation offers, with no terminal
 - [anfs-1nui0](../items/anfs-1nui0-chorus-ui-item-pages-404-for-5-character.md) bug, done: chorus UI: item pages 404 for 5-character ids (the id route allows 4 only)
@@ -116,4 +115,5 @@ reached on localhost and the tailnet only; never outside-facing. Its conventions
 - [anfs-a58qo](../items/anfs-a58qo-the-first-ui-page-after-a-store-commit-3.md) task, done: The first ui page after a store commit: 3.7 s, keel's budget 1 s
 - [anfs-q78qb](../items/anfs-q78qb-the-organisation-s-root-pages-ask-dsm.md) bug, done: The organisation's root pages ask dsm.store.show for a space with no store: 2.7-7.7 s each
 - [anfs-dg1wh](../items/anfs-dg1wh-sdk-no-model-for-a-two-argument-show.md) bug, done: sdk: no model for a two-argument show; create's params left out; errors.message on a non-attribute
+- [anfs-60csf](../items/anfs-60csf-the-ui-s-heat-map-where-a-person-s.md) idea, done: The ui's heat map: where a person's attention goes in a demo, kept local, with consent
 - [anfs-7gf9c](../items/anfs-7gf9c-cim-and-ctm-as-anfs-ui-plugins-the.md) plan, dropped: cim and ctm as anfs UI plugins: the single operator's console (infrastructure, one tenant)
