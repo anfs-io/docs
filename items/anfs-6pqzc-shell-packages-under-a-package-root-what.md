@@ -7,6 +7,7 @@ state: draft
 unit_id: platform
 name: cedar
 created_at: "2026-12-31T17:13:43+08:00"
+needs: person
 generated: {by: claude, at: "2026-12-31T17:13:44+08:00"}
 ---
 
@@ -34,6 +35,8 @@ What an rc file did that every layout needs moves into a band snippet (a 90-loca
 30-ui step for compinit), so the package-root and home layouts load the same; OSH_CUSTOM the
 root's directory, the person's own customisations kept where they are. Tests in each package's
 suite with the root layout.
+
+**Needs the person:** the go to merge cedar-fix (kernel b165160d, extensions 3734374). The merge changes this Mac's shell at once (its rc files and lib/anfs are links into the sources), and every machine then runs `ppm upgrade` to place the new snippets (until then plain zsh has no compinit, bash no bash-completion). Rec: go: `agm job merge cedar-fix`, then `ppm upgrade` and a new shell here and on Sapphire.
 
 ## Log
 
