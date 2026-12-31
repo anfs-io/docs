@@ -3,10 +3,11 @@ type: item
 id: anfs-5np6d
 title: "The space page says no agents are running while its coordinator is live"
 kind: bug
-state: draft
+state: done
 unit_id: ui
 name: firefly
 created_at: "2026-12-31T13:09:46+08:00"
+closed_at: "2026-12-31T14:15:51+08:00"
 generated: {by: claude, at: "2026-12-31T13:09:47+08:00"}
 ---
 
@@ -24,6 +25,7 @@ The Agents list shows every live agent of the space: herdr sessions, and the age
 
 ### 2026-12-31
 
+- state: draft → done (claude)
 - Fixed: agm session list and the ui's Agents show the live sessions agm did not start (start hook's record, coordinator lease)
   Cause: the Agents list read only agm session list, which listed the session host's sessions and the headless ones; a harness run in a terminal (its own hook holding the coordinator) was in neither.
 
