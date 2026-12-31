@@ -1,0 +1,37 @@
+# The questions of anfs-cfjg3 and their answers (FORMAT.md 2.10). Written by dsm ask and
+# dsm answer (the ui's answer panel is dsm answer): not by hand.
+type: qa
+record_id: anfs-cfjg3
+rounds:
+  - round: 1
+    asked_by: claude
+    session_id: bb8e0cfc
+    asked_at: "2026-12-31T18:16:51+08:00"
+    questions:
+      - id: Q1
+        prompt: 'Q1. Units, features and decisions are wim''s, kinds of `wim list` (`--kind unit|feature|decision`); the other document kinds (report, release, context, glossary, adr, note...) stay their own tools'' (rsm, vrm, cxm, dsm) until each one''s yardstick item (treasure, garden, daybreak, okra) wires it to the library. Rec: yes.'
+        kind: bool
+        state: open
+      - id: Q2
+        prompt: 'Q2. A feature (a unit''s catalog row) and a decision (a unit''s D<n>) are part kinds of the document type (capability part: rows of a unit''s file, never records of their own); a unit is a document of kind unit (type: document, kind: unit; wim migrate moves a store''s once). Rec: yes.'
+        kind: bool
+        state: open
+      - id: Q3
+        prompt: 'Q3. A unit''s lifecycle field stays state (active, done...) for now; renaming it status, as the other documents'' lifecycles, waits for its own item. Rec: later.'
+        kind: bool
+        state: open
+      - id: Q4
+        prompt: 'Q4. Where Quire''s data lives: core''s library (lib/anfs/quire.sh) reads the schema through the quire tool (anfs/quire, core''s package), a known calls debt (.calls-allow, under anfs-1jel4). (a) keep it so: the schema is quire''s, the library its one reader; (b) move the schema files into core''s lib, data no tool owns. Rec: a.'
+        kind: select
+        options:
+          - a
+          - b
+        state: open
+      - id: Q5
+        prompt: 'Q5. The new words, settled as named (the domain-modeling skill writes them to the developers'' glossary): the capabilities index, part, sections, workflow, log, generated, attached, frozen; a kind''s lifecycle; x-quire-writer, x-quire-required (Quire''s keys); x-anfs-kinds and --table-kind (a list of several kinds'' rows). Rec: yes.'
+        kind: bool
+        state: open
+      - id: Q6
+        prompt: 'Q6. The library is the data (a kind''s fields, values, required, references, capabilities, checks, read at run time); the verbs stay each tool''s cli_cmd declarations calling it, with no generic verb dispatcher in core until a second tool needs one (okra, dsm, is the likely first). Rec: yes.'
+        kind: bool
+        state: open
