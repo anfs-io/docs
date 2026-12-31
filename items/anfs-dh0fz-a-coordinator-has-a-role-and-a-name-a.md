@@ -24,13 +24,16 @@ The person (2026-12-31): a space's coordinator is an agent, and work is passed t
 ## Proposal
 
 1. **The coordinator is a seat**, in the same `hrm.people` list as the people's, held by an agent: `{role: head-of-engineering, title: "Head of Engineering", agent: true, name: Fred}`. One place for "who does what here", for people and agents alike; `hrm seat list` shows both.
-2. **The role is the person's** (set when the space is made or by `hrm seat`); **the name is the agent's**: it picks one on first taking the seat (`agm coordinator name <name>`, written to the seat, a commit in the org's `.anfs`), and keeps it across sessions; whichever session holds the coordinator answers to it.
+2. **The role and the name are both the person's**: asked when they add the space or launch its agent (the ui's Add a space and Launch agent: "What role does this agent play?" and "A name for it, if you like"), or set by `hrm seat`; a blank name is `coordinator`. The agent never picks its own. Kept in the seat; whichever session holds the coordinator answers to it. So a person personalises their agent (Melissa: her marketing agent's role and name).
 3. **Addressing by role**: `agm message send --to "Head of Engineering"` resolves within the sender's organisation; another org's as `rws:head-of-engineering` (roles repeat across orgs); a space's id still works. The ui and messages show "Fred, Head of Engineering (anfs/technical)".
 4. The SessionStart hook tells the coordinator its role and name; the space page shows them beside Coordinator.
 
 ## Questions
 
 1. The coordinator as a seat in space.yml's `hrm.people`, held by an agent (rather than a new `agm.coordinator` block). Rec: yes.
-2. The role set by the person, the name picked by the agent and kept in the seat. Rec: yes.
+2. (decided, see below)
 3. Messages addressed by role (`--to "Head of Engineering"`, another org's `rws:head-of-engineering`), the space's id still accepted. Rec: yes.
 4. The first roles: anfs/technical Head of Engineering, anfs/marketing Head of Marketing, rws/technical and cnfs/technical and roteoh/technical each Head of Engineering, rjayroach/technical Chief of Staff. Rec: yes, the person corrects any.
+
+**Decided:** (the person, 2026-12-31) Q2, reworded: the role and the name are the person's, asked in the ui when they add a space or launch its agent (Add a space, Launch agent), a friendly name optional; a blank name defaults to `coordinator`; the agent never picks its own name.
+
