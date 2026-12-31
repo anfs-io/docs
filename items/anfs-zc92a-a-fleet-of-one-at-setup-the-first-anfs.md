@@ -8,6 +8,7 @@ unit_id: platform
 name: sled
 created_at: "2026-12-31T14:36:45+08:00"
 epic_id: anfs-az85u
+blocked_by_ids: [anfs-qu6ti]
 generated: {by: claude, at: "2026-12-31T14:36:46+08:00"}
 ---
 
