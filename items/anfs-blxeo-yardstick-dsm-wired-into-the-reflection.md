@@ -33,3 +33,9 @@ restart`).
 
 **Needs the person:** Q1 (run `dsm migrate --to 3.2 --commit` in this store; Rec: yes) and Q2 (the
 word `raw`; Rec: yes), in `anfs-blxeo.qa.yml`; push kernel, extensions and sdk; `anfs ui restart`.
+
+## Log
+
+### 2027-01-01
+
+- Merged: kernel 242ac0fb..2e74da39 (7 commits: Quire's document by reflection in dsm, its callers, the ui, migrate --to 3.2), extensions 1470ccf, sdk abcd9cd; dsm's bats, the touched tools' bats, the ui plugins' tests, ownership/layering/calls pass; the fix suite before the rebase: 5 new names, 3 fixed (wim quire.bats), 2 failing on main too; every store validates 0 fails. Q1, Q2 asked; push and anfs ui restart the person's.
