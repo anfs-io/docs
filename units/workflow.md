@@ -35,6 +35,7 @@ now agm's); **the workflow package** is a way of working a scope installs. Until
 - [anfs-s0vys](../items/anfs-s0vys-named-releases-work-staged-toward-a.md) idea, draft: Named releases: work staged toward a release by name, beside epics
 - [anfs-hqw4w](../items/anfs-hqw4w-epic-opening-night-anfs-s-first-public.md) plan, draft: Epic: Opening night, anfs's first public release: its gate, its checklist, the items it holds
 - [anfs-5a2ey](../items/anfs-5a2ey-vrm-for-one-repo-of-a-store-its-own.md) bug, draft: vrm for one repo of a store: its own checks, its own items in the notes, version outside the repo
+- [anfs-c0e8d](../items/anfs-c0e8d-upstreaming-a-consumer-builds-for-anfs.md) plan, draft: Upstreaming: a consumer builds for anfs and hands over code, docs and items in one move
 - [anfs-zr85](../items/anfs-zr85-chorus-promote-and-chorus-state-an-item.md) idea, done: chorus promote and chorus state: an item's lifecycle in one command
 - [anfs-ay5g](../items/anfs-ay5g-chorus-list-json-is-invalid-json-and-a.md) bug, done: chorus list --json is invalid JSON, and a docs commit counts as merged progress
 - [anfs-8xxb](../items/anfs-8xxb-report.md) plan, done: the report (was chorus/09-report)
