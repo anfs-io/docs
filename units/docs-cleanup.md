@@ -77,6 +77,7 @@ To write after shell-frameworks. The last plan is always "what anfs is" (decisio
 - [anfs-ithec](../items/anfs-ithec-yardstick-vrm-wired-into-the-reflection.md) task, draft: yardstick: vrm wired into the reflection library
 - [anfs-7p6x3](../items/anfs-7p6x3-yardstick-cxm-wired-into-the-reflection.md) task, draft: yardstick: cxm wired into the reflection library
 - [anfs-lj34p](../items/anfs-lj34p-the-website-s-faq-first-how-anfs-differs.md) task, draft: The website's FAQ: first, how anfs differs from making agents in ChatGPT, Claude or Gemini
+- [anfs-c340b](../items/anfs-c340b-wim-migrate-stops-on-a-busy-index.md) bug, draft: wim migrate stops on a busy index, leaving moved files uncommitted
 - [anfs-2l8z9](../items/anfs-2l8z9-how-the-parts-talk-one-word-per-channel.md) plan, done: How the parts talk: one word per channel, noun-then-verb code names, a page in core/docs
 - [anfs-jtecu](../items/anfs-jtecu-rename-the-builders-audience-to.md) task, done: Rename the builders audience to developers
 - [anfs-yf77n](../items/anfs-yf77n-retire-chorus-from-the-live-documents.md) task, done: Retire chorus from the live documents
