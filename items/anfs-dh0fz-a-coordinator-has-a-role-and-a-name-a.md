@@ -39,3 +39,5 @@ The person (2026-12-31): a space's coordinator is an agent, and work is passed t
 
 **Decided:** (the person, 2026-12-31) Q1: the organisation role and the name come from hrm's seats (space.yml's `hrm.people`), the coordinator's seat held by an agent. The three terms go to the consumers' glossary (agent role, the seat's role, name).
 
+**Decided:** (the person, 2026-12-31) Q5: the consumers' glossary keeps **coordinator** (an agent's role among agents) and adds **seat**, **role** (avoid: organisation role, space role, title) and **agent name** (avoid: friendly name, nickname); written in kernel 8a5cdb9e.
+
