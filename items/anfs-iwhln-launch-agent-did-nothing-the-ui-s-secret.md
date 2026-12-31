@@ -3,10 +3,11 @@ type: item
 id: anfs-iwhln
 title: "Launch agent did nothing: the ui's secret changes on every restart and its dialogs hide a 403"
 kind: bug
-state: draft
+state: done
 unit_id: ui
 name: spinach
 created_at: "2026-12-31T14:40:04+08:00"
+closed_at: "2026-12-31T15:19:04+08:00"
 generated: {by: claude, at: "2026-12-31T14:40:05+08:00"}
 ---
 
@@ -27,6 +28,7 @@ Tests: a restart between page load and write keeps the write working; a 403 show
 
 ### 2026-12-31
 
+- state: draft → done (claude)
 - Fixed: the ui's session secret is a file of its state, a failed write says so beside its form, Launch agent shows its Start (kernel 0bdcc8c9, sdk 2f8bb2d)
   Cause, as the report said: the ui-kit's Roda plugin gave Roda's sessions `SecureRandom.random_bytes(64)` per process, so every `anfs ui restart` made each open page's session cookie and CSRF token invalid, its next write an empty 403 ("Not decoding session: HMAC invalid"), which Launch agent's dialog drew as nothing.
 
