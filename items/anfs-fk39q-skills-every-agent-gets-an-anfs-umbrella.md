@@ -296,6 +296,7 @@ rjayroach's three are the person's. Rec: yes.
 
 ### 2026-12-31
 
+- rws/technical's skills (the person's go, 2026-12-31): rws asked to add psm.skills [anfs/, rws/] to its space.yml and run wsm install rws/technical (note to rws/technical).
 - landed (kernel 0c9c2afb, extensions 2768279) on the selector: every space has the anfs umbrella (wsm through psm __space); psm.skills takes selectors (anfs/ --audience user); requires met from the user scope; skill.yml audience; a package names its skill (meta.skill, meta.no_skill) for anfs tool validate's skill row, never installs it; agm's start reads psm pointer show first. Dropped: ppm depends skills/<name> and its kind_depends tracker key (no fix of its own once the feature went). Open: the stacks still put anfs's skills at the user scope (the person's go: dropping them changes every organisation's agents at the next stm run); the kinds row (meta.kinds[].skill); Q12's message to rws; Q7; anfs/technical's psm.skills
 
 ### 2026-12-30
