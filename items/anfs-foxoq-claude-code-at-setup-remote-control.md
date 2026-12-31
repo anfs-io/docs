@@ -24,3 +24,9 @@ The person (2026-12-31), for confetti (anfs-11wbv, Melissa's install on Friday):
 2. `anfs setup`: the Remote Control question (and its answer in `--answers`); the adapter turns it on per session as rugby-remote builds.
 3. New organisations and spaces (wsm install, create) get trusted as they appear.
 4. Tests in a temp HOME only; on this Mac the person applies it (their live config).
+
+## Log
+
+### 2026-12-31
+
+- Q1 (a changed setting announced) moved to its own item anfs-rdviw, deferred by the person (2026-12-31): callback locally, event fleet-wide, thought through later. treetop itself unchanged: setup asks, harness packages apply at install and agm apply.
