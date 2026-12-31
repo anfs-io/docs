@@ -3,10 +3,11 @@ type: item
 id: anfs-01kgg
 title: "install.sh's packages reach anfs setup as steps: none is installed"
 kind: bug
-state: draft
+state: done
 unit_id: platform
 name: teak
 created_at: "2026-12-31T15:31:04+08:00"
+closed_at: "2026-12-31T19:00:12+08:00"
 generated: {by: claude, at: "2026-12-31T15:31:06+08:00"}
 ---
 
@@ -22,5 +23,6 @@ Fix: setup declares `--install` itself (not only through onboard_options), insta
 
 ### 2026-12-31
 
+- state: draft → done (claude)
 - Done: setup declares --install itself; install.sh passes the packages as --install a,b on both paths
   - `anfs setup` declares `--install PACKAGE...` (a,b or repeated: cmd_setup reads both) and skips the onboard question's copy, so a fresh machine (no core package.yml yet) takes it; install.sh's formula path passes the packages as `--install a,b` like --dev's. Kernel f5525c93 (with cactus); tests: setup.bats ("--install is setup's own": accepted before core is there, declared once after, the packages reach the toolkit step), install-brew.bats (main: `anfs setup --install acme/extra,acme/more`, _ANFS_INSTALL_PACKAGES too), onboard.bats help.
