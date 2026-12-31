@@ -149,7 +149,6 @@ The install is now a base (`core/system`, no background process) and, for scalin
 - [anfs-0mi2s](../items/anfs-0mi2s-bp1-pulls-rws-anfs-unattended-watch-the.md) task, draft: BP1 pulls rws/anfs unattended: watch the updater with it unpullable, then the GitHub App
 - [anfs-pmb5y](../items/anfs-pmb5y-the-public-tap-formulas-install-from.md) task, draft: The public tap: formulas install from released, signed tarballs only, no private source named
 - [anfs-11wbv](../items/anfs-11wbv-first-onboarding-our-first-internal.md) plan, draft: First onboarding: our first internal person on her own laptop, Friday 2027-01-01
-- [anfs-foxoq](../items/anfs-foxoq-claude-code-at-setup-remote-control.md) task, draft: Claude Code at setup: Remote Control asked once, anfs's folders trusted by default
 - [anfs-dkhj](../items/anfs-dkhj-interactive.md) plan, done: `-i, --interactive` on every command
 - [anfs-1ha4](../items/anfs-1ha4-git-account.md) plan, done: `git account` and `ssh-key`: the first onboarding step as commands
 - [anfs-eysi](../items/anfs-eysi-revisit.md) plan, done: onboarding, revisited
@@ -159,5 +158,6 @@ The install is now a base (`core/system`, no background process) and, for scalin
 - [anfs-d29d](../items/anfs-d29d-no-sudo-anfs-install-system-exit-69.md) bug, done: no-sudo anfs install system: exit 69, misleading; exit 77 and the sudo ask must reach install.sh
 - [anfs-gnla6](../items/anfs-gnla6-anfs-setup-runs-stm-but-the-formula-does.md) bug, done: anfs setup runs stm, but the formula does not install stm: a fresh brew install's setup fails
 - [anfs-u2r9o](../items/anfs-u2r9o-fresh-0-52-host-shell-init-leaves-xdg.md) bug, done: Fresh 0.52 host: shell init leaves XDG unset, so zsh writes /zsh; the rc line is never named
+- [anfs-foxoq](../items/anfs-foxoq-claude-code-at-setup-remote-control.md) task, done: Claude Code at setup: Remote Control asked once, anfs's folders trusted by default
 - [anfs-c1d9b](../items/anfs-c1d9b-machine-care-in-core-an-upgrade-policy.md) plan, dropped: Machine care in core: an upgrade policy in machine.yml, a timer, hooks for the layers
 <!-- /dsm:items -->

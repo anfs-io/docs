@@ -3,10 +3,11 @@ type: item
 id: anfs-foxoq
 title: "Claude Code at setup: Remote Control asked once, anfs's folders trusted by default"
 kind: task
-state: draft
+state: done
 unit_id: setup
 name: treetop
 created_at: "2026-12-31T09:03:16+08:00"
+closed_at: "2026-12-31T09:53:36+08:00"
 generated: {by: claude, at: "2026-12-31T09:03:17+08:00"}
 ---
 
@@ -29,6 +30,7 @@ The person (2026-12-31), for confetti (anfs-11wbv, Melissa's install on Friday):
 
 ### 2026-12-31
 
+- state: draft → done (claude): built, tested and merged (kernel 605660ed, extensions 83fac60); not pushed
 - treetop built and merged: setup's phone question, Remote Control at start, anfs's folders trusted
   **Decided:** the person, 2026-12-31 (through the coordinator): `anfs setup` asks only "Do you want to use your agents from your phone?", naming no harness. Setup only collects the answer, into agm's `ANFS_AGM_REMOTE` (on, off); it configures nothing itself. Each harness's package reads it at its install (`ppm install anfs/claude`) and at `agm apply`, and does what its harness needs; a harness with no such feature ignores it. Changing it later and running `agm apply` applies it. Folder trust: by default, no question.
 
