@@ -8,6 +8,7 @@ unit_id: platform
 name: nightjar
 created_at: "2026-12-31T14:36:55+08:00"
 epic_id: anfs-az85u
+blocked_by_ids: [anfs-zc92a]
 generated: {by: claude, at: "2026-12-31T14:36:55+08:00"}
 ---
 
