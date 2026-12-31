@@ -77,11 +77,11 @@ To write after shell-frameworks. The last plan is always "what anfs is" (decisio
 - [anfs-ithec](../items/anfs-ithec-yardstick-vrm-wired-into-the-reflection.md) task, draft: yardstick: vrm wired into the reflection library
 - [anfs-7p6x3](../items/anfs-7p6x3-yardstick-cxm-wired-into-the-reflection.md) task, draft: yardstick: cxm wired into the reflection library
 - [anfs-lj34p](../items/anfs-lj34p-the-website-s-faq-first-how-anfs-differs.md) task, draft: The website's FAQ: first, how anfs differs from making agents in ChatGPT, Claude or Gemini
-- [anfs-c340b](../items/anfs-c340b-wim-migrate-stops-on-a-busy-index.md) bug, draft: wim migrate stops on a busy index, leaving moved files uncommitted
 - [anfs-2l8z9](../items/anfs-2l8z9-how-the-parts-talk-one-word-per-channel.md) plan, done: How the parts talk: one word per channel, noun-then-verb code names, a page in core/docs
 - [anfs-jtecu](../items/anfs-jtecu-rename-the-builders-audience-to.md) task, done: Rename the builders audience to developers
 - [anfs-yf77n](../items/anfs-yf77n-retire-chorus-from-the-live-documents.md) task, done: Retire chorus from the live documents
 - [anfs-mky5c](../items/anfs-mky5c-doc-drift-four-docs-name-commands-or.md) bug, done: Doc drift: four docs name commands or keys that don't exist (quire, dsm, wsm, pmm)
 - [anfs-nwl8r](../items/anfs-nwl8r-dsm-s-stores-cache-stays-stale-when-a.md) bug, done: dsm's stores cache stays stale when a space.yml is a link or a store is added
 - [anfs-cfjg3](../items/anfs-cfjg3-yardstick-foundation-quire-s-full-schema.md) task, done: yardstick foundation: Quire's full schema, one core reflection library, its SDK twin, wim on it
+- [anfs-c340b](../items/anfs-c340b-wim-migrate-stops-on-a-busy-index.md) bug, done: wim migrate stops on a busy index, leaving moved files uncommitted
 <!-- /dsm:items -->

@@ -3,10 +3,11 @@ type: item
 id: anfs-c340b
 title: "wim migrate stops on a busy index, leaving moved files uncommitted"
 kind: bug
-state: draft
+state: done
 unit_id: docs-cleanup
 name: flannel
 created_at: "2026-12-31T20:00:32+08:00"
+closed_at: "2026-12-31T22:07:11+08:00"
 generated: {by: claude, at: "2026-12-31T20:00:33+08:00"}
 ---
 
@@ -27,6 +28,7 @@ Before cove's Q7 (`wim migrate` on anfs/technical's store).
 
 ### 2026-12-31
 
+- state: draft → done (claude)
 - Fixed in kernel efc082ea (merged, not pushed): migrate a batch, a rerun commits what was left, the index in WAL with one refresher at a time
   Cause: not a reader's lock. Each `dsm record update` of the migration brought the index current
   first, and dsmd ran `dsm index` on every file event at the same time; the refreshers raced the
