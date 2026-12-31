@@ -177,7 +177,6 @@ Plans: `../items/anfs-tz42-rpc.md`, `02-socket`; then anfs-ui's client (plan 04,
 - [anfs-2ie2u](../items/anfs-2ie2u-anfs-model-associations-from-quire-s.md) plan, draft: anfs-model associations from Quire's schema, across stores; then an ORM-over-git gem
 - [anfs-lhj86](../items/anfs-lhj86-how-a-tool-calls-other-tools-and.md) plan, draft: How a tool calls other tools and containers: the best practice, from cnfs-2r0u
 - [anfs-2080u](../items/anfs-2080u-wsm-cxm-rsm-and-the-ui-s-missing-not.md) task, draft: wsm, cxm, rsm and the ui's missing?: not found as 66, core's code (after jackdaw)
-- [anfs-ed871](../items/anfs-ed871-anfsd-s-rpc-quotes-a-sensitive-value-in.md) bug, draft: anfsd's RPC quotes a --sensitive value in a failed call's error data, unmasked
 - [anfs-l9ep](../items/anfs-l9ep-ui-in-core.md) plan, done: ui-in-core — log
 - [anfs-smnb](../items/anfs-smnb-socket.md) plan, done: The socket: `anfs rpc` reachable from containers, and pcm's grant
 - [anfs-tz42](../items/anfs-tz42-rpc.md) plan, done: `anfs rpc`: the toolkit's API as a filter
@@ -195,5 +194,6 @@ Plans: `../items/anfs-tz42-rpc.md`, `02-socket`; then anfs-ui's client (plan 04,
 - [anfs-fzo46](../items/anfs-fzo46-retire-anfs-dev-builder-commands-to-the.md) plan, done: Retire anfs/dev: builder commands to the kernel, bench to vrm, boxes deleted, e2e to tests/
 - [anfs-etut4](../items/anfs-etut4-the-skills-cli-from-homebrew-called.md) task, done: The skills CLI from Homebrew, called directly: no npx, no registry lookup per call
 - [anfs-sbfx0](../items/anfs-sbfx0-anfs-model-generated-activemodel-models.md) plan, done: anfs-model: generated ActiveModel models over the SDK, apps keep only routes and permissions
+- [anfs-ed871](../items/anfs-ed871-anfsd-s-rpc-quotes-a-sensitive-value-in.md) bug, done: anfsd's RPC quotes a --sensitive value in a failed call's error data, unmasked
 - [anfs-772j](../items/anfs-772j-extract-anfs-web-the-shared-roda-base.md) plan, dropped: Extract anfs-web: the shared Roda base gem and base image target in core (anfs-ui unchanged)
 <!-- /dsm:items -->
