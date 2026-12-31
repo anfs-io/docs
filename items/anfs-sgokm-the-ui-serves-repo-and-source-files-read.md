@@ -3,10 +3,11 @@ type: item
 id: anfs-sgokm
 title: "The ui serves repo and source files read-only on the tailnet, and a URL for any local path"
 kind: task
-state: draft
+state: done
 unit_id: ui
 name: piston
 created_at: "2026-12-31T11:58:53+08:00"
+closed_at: "2026-12-31T13:02:58+08:00"
 generated: {by: claude, at: "2026-12-31T11:58:54+08:00"}
 ---
 
@@ -29,6 +30,7 @@ The ui serves a repo's files, read-only, on the tailnet as the rest of it:
 
 ### 2026-12-31
 
+- state: draft → done (claude): merged to kernel main (ddaa504f, de040412), the live ui restarted and checked
 - Built: anfs file show and anfs url in core, the ui's sources/ and repos/ pages; security review and checks below
   Built (kernel ddaa504f, de040412): `anfs file show [path] --source <org>/<label> | --repo <space>/<repo>` (lib/anfs/tracked.sh; `anfs.file.show`, a read) and `anfs url <path>`; the ui's `/<org>/sources/<label>/<path>` (root space only) and `/<org>/<space>/repos/<repo>/<path>` (views/tracked_file.rb) read it over the toolkit API and only render. `sources` and `repos` are `resource core` lines of reserved-names; kinds `tracked-files` and `ui-urls` (state).
 
