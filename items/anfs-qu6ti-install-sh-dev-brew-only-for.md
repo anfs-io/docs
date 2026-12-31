@@ -26,6 +26,10 @@ Tests with fakes (brew, git, the network): `--dev` installs no formula, clones a
 
 ## Log
 
+### 2027-01-01
+
+- fixed: job cushion-fix, kernel 349a9c1e (report 9b14d9a3): anfs setup puts its own distro/bin on PATH for its run, so install.sh --dev finishes on a new host; install-dev.bats 7/7 (fix suite skipped for load)
+
 ### 2026-12-31
 
 - state: draft → done (claude): install.sh --dev built and merged (kernel 7f6c1310)
