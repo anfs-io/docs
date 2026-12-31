@@ -119,6 +119,7 @@ and 04. 01 only writes the log and reads it, in the format 02 ships as is.
 - [anfs-pnvwt](../items/anfs-pnvwt-several-people-on-one-host-each-their.md) plan, draft: Several people on one host: each their own Claude subscription, agent and Remote Control
 - [anfs-dh0fz](../items/anfs-dh0fz-a-coordinator-has-a-role-and-a-name-a.md) plan, draft: A coordinator has a role and a name: a seat held by an agent, messages addressed by role
 - [anfs-ecylx](../items/anfs-ecylx-a-launched-opencode-hangs-fnox-s-wrap.md) bug, draft: A launched OpenCode hangs: fnox's wrap blocks on the secrets backend, unseen by a remote person
+- [anfs-pdky2](../items/anfs-pdky2-agm-guard-s-cache-can-miss-a-change-made.md) bug, draft: agm guard's cache can miss a change made while it is rebuilt (nurse's race)
 - [anfs-fg1v](../items/anfs-fg1v-events.md) plan, done: events: space ids, the log, `events ls`, and the report's events
 - [anfs-6gjf](../items/anfs-6gjf-daemon.md) plan, done: the daemon: NATS, the shipper, dispatch, supervision (index)
 - [anfs-ahq1](../items/anfs-ahq1-dispatch.md) plan, done: dispatch, supervision, `access:`, and the report as a view
