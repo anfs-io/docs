@@ -7,6 +7,7 @@ state: draft
 unit_id: setup
 name: confetti
 created_at: "2026-12-30T18:59:11+08:00"
+tags: [deferred]
 generated: {by: claude, at: "2026-12-30T18:59:13+08:00"}
 ---
 
