@@ -71,6 +71,7 @@ To write after shell-frameworks. The last plan is always "what anfs is" (decisio
 - [anfs-6j6jt](../items/anfs-6j6jt-core-docs-a-skill-for-consumer-docs-then.md) plan, draft: core/docs: a skill for consumer docs, then an audit that documents organisations, spaces, policy
 - [anfs-9s6kb](../items/anfs-9s6kb-eval-starlight-astro-for-core-docs.md) idea, draft: Eval: Starlight (Astro) for core/docs, published at docs.anfs.io and served in the ui under /help
 - [anfs-326d5](../items/anfs-326d5-a-skill-that-reviews-a-repo-s-human.md) task, draft: A skill that reviews a repo's human-facing Markdown before a release: reader, sense, truth, changes
+- [anfs-nwl8r](../items/anfs-nwl8r-dsm-s-stores-cache-stays-stale-when-a.md) bug, draft: dsm's stores cache stays stale when a space.yml is a link or a store is added
 - [anfs-2l8z9](../items/anfs-2l8z9-how-the-parts-talk-one-word-per-channel.md) plan, done: How the parts talk: one word per channel, noun-then-verb code names, a page in core/docs
 - [anfs-jtecu](../items/anfs-jtecu-rename-the-builders-audience-to.md) task, done: Rename the builders audience to developers
 - [anfs-yf77n](../items/anfs-yf77n-retire-chorus-from-the-live-documents.md) task, done: Retire chorus from the live documents
