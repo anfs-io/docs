@@ -30,6 +30,8 @@ Steps 1-3 and 5: kernel `lib/anfs/secrets.sh` (`anfs secret get|exec|set`, `anfs
 
 **Needs the person:** step 4 changes fnox.sh, every interactive shell's wrapper (opencode, pi, gh), so it is the person's go before it merges; and it needs one decision. Rec: the wrapper asks the session's organisation (`ANFS_SPACE`'s first segment) first, through the contract, for each declared variable (`<CMD>__<VAR>`, then `<VAR>` unless `--own`), its value winning over the person's files (the organisation's scope is nearer, as a project's `fnox.toml` is); not found falls through to the person's fnox as now; 69 or 77 says so once and falls through. One call per command, never one per variable (a contract `secret list <org>` of names, then `get` only those the store holds: twenty variables at ~0.4 s each would be eight seconds); newt's bound stays. claude declares no `meta.fnox.wrap` today: its `ANTHROPIC_API_KEY` would be declared with it (`--own`, `CLAUDE__ANTHROPIC_API_KEY`).
 
+- Decided (the person, 2026-12-31): Q1 step 4, yes, as the Rec: the organisation's value first through the contract, one lookup per command, fall through to the person's fnox on 1/69/77, claude declares `CLAUDE__ANTHROPIC_API_KEY` (`--own`); the go to merge it.
+
 ## Log
 
 ### 2026-12-31
