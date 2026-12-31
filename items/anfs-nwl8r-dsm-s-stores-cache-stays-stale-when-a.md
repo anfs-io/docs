@@ -19,3 +19,9 @@ rjayroach/technical (8bc08eea, 2026-12-31): adding `dsm.stores.docs` to rjayroac
 ## Fix
 
 The cache's freshness follows links (the target's mtime, `stat -L`) and counts a store's own `.anfs/id` and `store.yml`; a test that changes a linked space.yml and a new store's files, then lists.
+
+## Log
+
+### 2026-12-31
+
+- Fixed in kernel 2d586724 (8bc08eea): bash's -nt already follows links; the cache was stamped when written, so a space.yml or store changed while dsm found the stores stayed hidden: now stamped when finding began (touch -r). A register's .anfs/id is watched too. Tests: dsm stores.bats (3 new); dsm's 22 files ok; fix suite fails match main.
