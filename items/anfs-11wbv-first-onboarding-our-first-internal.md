@@ -170,6 +170,7 @@ against `git ls-remote` (origin/main was current for every repository).
 
 ### 2026-12-31
 
+- The person (2026-12-31): the first person is Melissa, in marketing; the UX study and heat map items (anfs-yjepj, anfs-60csf) came from her; after the demo she gets a marketing agent in anfs/marketing. Claude Code: if she isn't signed in on her laptop, the sign-in must be as seamless as can be (rugby anfs-0pksx's Sign in; the setup may do it at install). She needs a people record (hrm).
 - Q1 (prepare release 0.53.0) held by the person (2026-12-31 morning): about 12 hours of work first, then the release is cut.
 
 ### 2026-12-30
