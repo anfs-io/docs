@@ -39,6 +39,7 @@ See `docs/adr/001-ppm-as-configurable-engine.md` for the full architectural deci
 - [anfs-az85u](../items/anfs-az85u-fleet-on-sapphire-install-from-main-a.md) epic, draft: Fleet on Sapphire: install from main, a fleet of one at setup, a second machine joins
 - [anfs-zc92a](../items/anfs-zc92a-a-fleet-of-one-at-setup-the-first-anfs.md) task, draft: A fleet of one at setup: the first anfs setup makes the organisation's fleet with this machine in it
 - [anfs-3jn85](../items/anfs-3jn85-a-second-machine-joins-an-existing-fleet.md) task, draft: A second machine joins an existing fleet: at setup or fleet join, its entry, its bus link to the hub
+- [anfs-qu6ti](../items/anfs-qu6ti-install-sh-dev-brew-only-for.md) task, draft: install.sh --dev: brew only for prerequisites, the kernel at main, tools linked from the clone
 - [anfs-wr5y](../items/anfs-wr5y-extract-installer.md) plan, done: Extract Installer and Stow Backend
 - [anfs-xddf](../items/anfs-xddf-psm-package.md) plan, done: PSM Package and Shell Function
 - [anfs-zd9m](../items/anfs-zd9m-env-var-bootstrap.md) plan, done: Environment Variable Bootstrap
