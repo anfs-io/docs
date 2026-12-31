@@ -24,6 +24,17 @@ The tools' own speed, not the ui's cache: time each call in the chain, make the 
 
 ### 2026-12-31
 
+- The table's load 7.2-7.9 s to 2.4 s cold, 0.8 s warm (kernel 9cbd35f9); cold Home still 8-11 s
+  `anfs __rpctable` (the table's load), byte-identical to before (cmp), this Mac, load ~12-14 (other agents' suites):
+
+  | Run | Before (main) | After |
+  |---|---|---|
+  | cold (cache emptied) | 7.15, 7.41, 7.86 s (every run is cold) | 2.35, 2.39, 2.45 s |
+  | warm | (no cache) | 0.78, 0.85, 0.88 s |
+
+  kernel 9cbd35f9 (merged, not pushed): `_rpc_discover` asks each tool side by side (at most `getconf _NPROCESSORS_ONLN` at once) for its `__schema` and makes its methods of it; both are kept in anfs's tool cache (`anfs path show` tool cache: `~/.cache/anfs/tools/anfs/schemas/<tool>` and `<tool>.entry`) by a key of stamps (mtime, ctime, size, inode, links followed): the executable, its package.yml and `.local/lib` files, its `<tool>.d` extensions, every file of core's `distro/lib`, the kinds register's cache, ppm's tracker, ANFS_LIB and ANFS_PACKAGE_ROOT; an entry's key adds anfs's own script and the tool's package, source and served methods. anfs's own methods (cli_methods) are kept the same way. Under ANFS_JOB nothing is kept. `_rpc_versions` (each tool's `--version`) runs side by side too. Tests (rpc.bats): a fake tool counting its `__schema` calls (1 for two tables and an rpc.discover; a changed tool 2; a changed library 3; the cache emptied 4, the same document), and two tools that each wait for the other to have been asked: both fail on main, pass here. rpc, rpc-declared, rpc-space, schema, detail-schema, cd, shell-lib, verbs and anfsd's rpcd bats pass; ownership, layering, calls clean. Fix suite: 57 fails in 22 files, the same 57 by name on main's code.
+
+  Cold Home after `anfs ui restart` (the live ui; anfsd untouched, still 0.53.0's): 11.0 s at load ~15, 8.3 s at load ~10; warm 0.08-0.14 s. Not under 3 s: the table's load is no longer what holds it (2.4 s cold, 0.8 s warm); what is left is Home's own chain (wsm space show, agm hook list, dsm store show, wim stats show) under load. anfsd serving rpc.discover from its table (runtime acabd34) is live only once anfsd is rebuilt and restarted, which needs the release: a cold Home with it can only be measured then.
 - rpc.discover served from anfsd's table: warm 8 s to 0.015 s, cold 15.6 to 8 s; not live until anfsd is rebuilt
   rpc.discover through `anfsd rpc serve --stdio`, built binaries in a temp state dir (ANFS_ANFSD_STATE_HOME; the running anfsd untouched), the real anfs, load ~8 on this Mac:
 
