@@ -28,6 +28,8 @@ Before cove's Q7 (`wim migrate` on anfs/technical's store).
 
 ### 2026-12-31
 
+- Correction: WAL reverted (dsmd's read-only open cannot read a WAL index); the lock stays
+  The WAL part is gone (kernel 5d8e8d11, merged, not pushed): live, dsmd's read-only (modernc) open could not read a WAL index ("unable to open database file", anfs/technical's store 22:06-22:10), so the index stays in rollback journal mode and one left in WAL is put back at its next refresh (anfs/technical's and cnfs/technical's were, dsmd loads again). A reader's read now delays a refresh's commit under the 10 s busy wait, never fails it (index.bats 9, rewritten). The report's cause, refreshers racing, is fixed by the lock. WAL waits on dsmd reading one: the item made for it.
 - state: draft → done (claude)
 - Fixed in kernel efc082ea (merged, not pushed): migrate a batch, a rerun commits what was left, the index in WAL with one refresher at a time
   Cause: not a reader's lock. Each `dsm record update` of the migration brought the index current
