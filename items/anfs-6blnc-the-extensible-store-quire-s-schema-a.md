@@ -28,6 +28,8 @@ Steps 2-5 after Friday. The rename unit to component is anfs-ootps (deferred).
 
 **Decided:** (the person, 2026-12-31) Q1, required for every tool, "so everybody does it exactly the same way": every tool that keeps records in a store (wim, rsm, dsm, vrm, cxm) declares its kinds in Quire's schema and the store's model applies to all; records are read and written through one reflection library (core for the CLI, the SDK for the ui); wim's generic verbs serve `type: item`, dsm's serve `type: document`; the specialist tools keep only their behaviour's verbs (rsm generates, vrm cuts, cxm gathers); a kind its tool writes carries the `generated` capability (the generic update refuses it, naming the tool). Reverses dsm's package.yml kinds as the definition.
 
+**Decided:** (the person, 2026-12-31) Q2: steps 2-5 built now for 0.53.0, as an epic: the schema; one reflection library (core for the CLI, the SDK for the ui) that every tool is wired into for its data, never its own copy (the person: "the tool just needs to be wired into that; its actions are different, but that's not the schema"); wim; rsm, dsm, vrm and cxm in parallel once the library lands; the ui; the glossary round back to the person.
+
 ## Log
 
 ### 2026-12-31
