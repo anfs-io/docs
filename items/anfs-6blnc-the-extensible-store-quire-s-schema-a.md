@@ -28,3 +28,8 @@ Steps 2-5 after Friday. The rename unit to component is anfs-ootps (deferred).
 
 **Decided:** (the person, 2026-12-31) Q1, required for every tool, "so everybody does it exactly the same way": every tool that keeps records in a store (wim, rsm, dsm, vrm, cxm) declares its kinds in Quire's schema and the store's model applies to all; records are read and written through one reflection library (core for the CLI, the SDK for the ui); wim's generic verbs serve `type: item`, dsm's serve `type: document`; the specialist tools keep only their behaviour's verbs (rsm generates, vrm cuts, cxm gathers); a kind its tool writes carries the `generated` capability (the generic update refuses it, naming the tool). Reverses dsm's package.yml kinds as the definition.
 
+## Log
+
+### 2026-12-31
+
+- Step 1 done (job yardstick-slice, kernel 25cd0b5c 3d11df08, sdk 2f2bbc0; merged, not pushed): Quire's item gains kind epic, epic_id (x-quire-association kind: epic; x-quire-kinds) and parent_id (same_kind, cycles refused); a store's quire.yml item.validates (presence, inclusion, format, length; if/unless a category; only Quire's fields, else refused naming it), applied by wim create/update (1, naming the field) and wim validate (validates rows), and by Anfs::Model as Rails validations; wim list --epic_id, show's items/children and Epic; FORMAT.md and QUIRE.md; SDK regenerated, ui re-vendored and restarted. Not built: a subtask taking its parent's epic, an epic's progress derived from its items.
