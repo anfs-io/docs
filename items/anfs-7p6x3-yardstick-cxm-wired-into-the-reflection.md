@@ -3,12 +3,13 @@ type: item
 id: anfs-7p6x3
 title: "yardstick: cxm wired into the reflection library"
 kind: task
-state: draft
+state: done
 unit_id: docs-cleanup
 name: daybreak
 created_at: "2026-12-31T15:43:44+08:00"
 epic_id: anfs-n69b3
 blocked_by_ids: [anfs-cfjg3]
+closed_at: "2026-12-31T23:51:20+08:00"
 generated: {by: claude, at: "2026-12-31T15:43:45+08:00"}
 ---
 
@@ -22,6 +23,7 @@ cxm reads and writes its records through the core reflection library (and the ui
 
 ### 2026-12-31
 
+- state: draft → done (claude)
 - Landed: cxm's records are Quire's kind context, read and checked through lib/anfs/quire.sh; cxm record validate
   Landed (kernel main 242ac0fb; dsm's part 6873a3ad, taken onto main with vrm's; not pushed):
 

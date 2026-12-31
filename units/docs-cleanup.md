@@ -74,7 +74,6 @@ To write after shell-frameworks. The last plan is always "what anfs is" (decisio
 - [anfs-n69b3](../items/anfs-n69b3-quire-s-schema-for-every-tool-one.md) epic, draft: Quire's schema for every tool: one reflection library, wim, rsm, dsm, vrm, cxm, the ui
 - [anfs-ax51s](../items/anfs-ax51s-yardstick-rsm-wired-into-the-reflection.md) task, draft: yardstick: rsm wired into the reflection library
 - [anfs-blxeo](../items/anfs-blxeo-yardstick-dsm-wired-into-the-reflection.md) task, draft: yardstick: dsm wired into the reflection library
-- [anfs-7p6x3](../items/anfs-7p6x3-yardstick-cxm-wired-into-the-reflection.md) task, draft: yardstick: cxm wired into the reflection library
 - [anfs-lj34p](../items/anfs-lj34p-the-website-s-faq-first-how-anfs-differs.md) task, draft: The website's FAQ: first, how anfs differs from making agents in ChatGPT, Claude or Gemini
 - [anfs-48dbt](../items/anfs-48dbt-dsmd-reads-a-wal-index-then-dsm-s-index.md) task, draft: dsmd reads a WAL index, then dsm's index in WAL (readers never delay a refresh)
 - [anfs-2l8z9](../items/anfs-2l8z9-how-the-parts-talk-one-word-per-channel.md) plan, done: How the parts talk: one word per channel, noun-then-verb code names, a page in core/docs
@@ -84,5 +83,6 @@ To write after shell-frameworks. The last plan is always "what anfs is" (decisio
 - [anfs-nwl8r](../items/anfs-nwl8r-dsm-s-stores-cache-stays-stale-when-a.md) bug, done: dsm's stores cache stays stale when a space.yml is a link or a store is added
 - [anfs-cfjg3](../items/anfs-cfjg3-yardstick-foundation-quire-s-full-schema.md) task, done: yardstick foundation: Quire's full schema, one core reflection library, its SDK twin, wim on it
 - [anfs-ithec](../items/anfs-ithec-yardstick-vrm-wired-into-the-reflection.md) task, done: yardstick: vrm wired into the reflection library
+- [anfs-7p6x3](../items/anfs-7p6x3-yardstick-cxm-wired-into-the-reflection.md) task, done: yardstick: cxm wired into the reflection library
 - [anfs-c340b](../items/anfs-c340b-wim-migrate-stops-on-a-busy-index.md) bug, done: wim migrate stops on a busy index, leaving moved files uncommitted
 <!-- /dsm:items -->
