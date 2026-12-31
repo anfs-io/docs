@@ -35,3 +35,12 @@ rounds:
         prompt: 'Q6. The library is the data (a kind''s fields, values, required, references, capabilities, checks, read at run time); the verbs stay each tool''s cli_cmd declarations calling it, with no generic verb dispatcher in core until a second tool needs one (okra, dsm, is the likely first). Rec: yes.'
         kind: bool
         state: open
+  - round: 2
+    asked_by: claude
+    session_id: bb8e0cfc
+    asked_at: "2026-12-31T19:56:04+08:00"
+    questions:
+      - id: Q7
+        prompt: 'Q7. Move this store''s 47 units to Quire 3 now: `wim migrate` (type: unit to type: document, kind: unit; one commit, undone by reverting it). Until then `wim validate` warns on each. Rec: yes.'
+        kind: bool
+        state: open
