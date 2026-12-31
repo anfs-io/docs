@@ -23,3 +23,14 @@ The person (2026-12-31): Launch agent (OpenCode) in rjayroach/technical; attache
 3. The start hook's and cxm's output do not fill the pane before the harness (mise's deprecation warning, the context JSON): they go to the hook's log.
 4. The ui's session page shows "starting" until the harness runs, and the reason when it does not.
 Tests with fakes (a fnox that never answers; agents never run real fnox or op).
+
+## Log
+
+### 2026-12-31
+
+- Fixed: a launched session never waits on the secrets store; its start stays off its screen; the ui says Starting
+  - 1, fnox (extensions 625df05): in a session agm started (ANFS_AGM_SESSION_NAME) the wrapper's fnox calls are bounded (ANFS_FNOX_WRAP_TIMEOUT, default 10s; `--non-interactive`, `get --timeout`, a watcher that ends a fnox 2s past it); a store that does not answer is one line in the pane ("did not answer within 10s; opencode starts without ..."), the rest not asked, and the harness starts. wrap.bats: a fnox that never answers (get, list), one that fails fast.
+  - 2, `meta.fnox.own: [<command>]` (fnox's install.sh, `fnox_wrap <cmd> --own`): only `<CMD>__<VAR>` is fetched for it; anfs/opencode declares it. Claude Code declares no wrap: it asks for no key already.
+  - 3, agm (kernel 4b254096): `session create --shell` sends the login shell's start-up stderr to the session's start log (`~/.local/state/anfs/tools/agm/starts/<name>.log`); the start hook's text goes there and into the session's outbox, its first input at its first idle (agm session watch), never typed into a shell still starting the harness. mise's deprecation warning: no package sets a default_packages_file (anfs/ruby's went 2026-12-16; nothing in any source, no ~/.default-* file) and it does not reproduce here; whatever an rc prints on stderr is now in the start log, not the pane.
+  - 4, `agm session show`: status `starting`, `harness_running` and `why` (the screen's last line) while the harness's process is not in the session; the ui's session page says Starting and its screen below. `why` reaches the ui's hint with the SDK's next build and vendoring (its typed show drops fields it was not built with).
+  - Tests: fnox wrap.bats and wraps.bats 30/30 (wraps.bats' trackers moved to ppm's current state path: it failed on main); opencode service and migrate ok, guard.bats 2 fail on main too (node); agm.bats, hooks, message ok; agm ui plugin-test 38/38, RuboCop clean; kernel fix suite: no new fails by name against main (registry 7, isolation 2, path 2, job 1, system 1, rpc-declared 13, settings 16 fail on main too; repo-move 5 fails under agm job run on main as well). fnox's real-fnox suites (scope, precedence, profiles, values, cache) not run: no real fnox for agents.
