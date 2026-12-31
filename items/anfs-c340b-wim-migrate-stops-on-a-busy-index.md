@@ -22,3 +22,40 @@ cnfs/technical (a5dc3147, 2026-12-31): `wim migrate` (cove, anfs-cfjg3) stopped 
 2. A rerun commits what an earlier run wrote and left uncommitted (the migrated files found by what they are, not by this run's list).
 3. Find why the index could not be brought current while readers held it (the lock, its timeout, a reader holding a write lock): fix it so readers never block an update, with a test of a concurrent reader.
 Before cove's Q7 (`wim migrate` on anfs/technical's store).
+
+## Log
+
+### 2026-12-31
+
+- Fixed in kernel efc082ea (merged, not pushed): migrate a batch, a rerun commits what was left, the index in WAL with one refresher at a time
+  Cause: not a reader's lock. Each `dsm record update` of the migration brought the index current
+  first, and dsmd ran `dsm index` on every file event at the same time; the refreshers raced the
+  optimistic guard, which retried once, so two lost races in a row failed the read ("could not be
+  brought current"), and wim's `_wim_dsm` ended the run there with the files written. The log of
+  2026-12-31 19:58 shows migrate's dsm and dsmd's `dsm index` failing in the same second. Readers
+  still blocked writers in the index's DELETE journal mode (a read held a SHARED lock through a
+  commit). Reproduced in a temp HOME (21 units, two `dsm index` loops, a reader loop): stopped after
+  3 to 10 units.
+
+  Fix (kernel efc082ea, merged, not pushed):
+  1. `wim migrate` is a batch: each unit written `dsm record update --no-refresh` (the index as it
+     is; brought current only when the record is not in it), a unit that fails said and the rest
+     moved; the index brought current once, after the commit (`dsm index`, again, then
+     `--rebuild`); its failure a warning, the move kept (exit 0).
+  2. A rerun commits the units an earlier run moved and left uncommitted (written `type: document,
+     kind: unit`, `type: unit` at HEAD), with this run's.
+  3. dsm's index in WAL mode (a reader never blocks a refresh, nor a refresh a reader; persist_wal on
+     every dsm connection keeps -wal and -shm for dsmd's read-only open); one refresher at a time
+     under `<store id>.sqlite3.lock` (anfs_lock; `ANFS_DSM_INDEX_WAIT`, 120 s), its state read again
+     once taken; a full build copied in with SQLite's backup API (`.restore`), never moved over a
+     file a reader holds. `dsm record update|commit --no-refresh`. dsmd unchanged (its connections
+     are read-only with a 10 s busy timeout).
+
+  Tests, each failing before: dsm index.bats 8 (refreshers at once while the store changes) and 9 (a
+  reader holding a read through a refresh and a rebuild); wim write.bats 17-19 (an index that cannot
+  be written in place: rebuilt once after; one held past the wait: said, the move kept; a rerun
+  after --no-commit commits them). dsm's, wim's and quire's bats: every file passes. Ratchets
+  (ownership, layering, calls, store-side) pass. Kernel fix suite (--changed main, 61 files, load
+  60-130): 7 files flaky by timeout passed alone; 6 fail as on main by name (registry 40-42, 51, 75,
+  77, 78; isolation 9-10; wsm list 18-20; rpc-declared 13; system 6; settings 1, names
+  ANFS_QUIRE_*), none in dsm or wim.
