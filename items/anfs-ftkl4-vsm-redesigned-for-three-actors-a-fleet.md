@@ -88,6 +88,8 @@ The first slice's first.
    break-glass recipient yet (a lost key is regenerated in GitHub). Rec: yes.
 9. The rest of sardine (the review's "Kept for the fleet epic") waits for the fleet epic. Rec: yes.
 
+**Decided:** (the person, 2026-12-31) Q10, short and sweet: age-in-git is the backend (one `secrets/secrets.toml` per organisation in its `.anfs`, a fnox config with the age provider, values inline as ciphertext; found through anfs's contract, never a path in a space; a bare name the person's own). OpenBao deferred completely, till much later. A recovery reader deferred too (Q8 stands: no break-glass reader yet).
+
 ## Log
 
 ### 2026-12-31
