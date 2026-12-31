@@ -303,6 +303,7 @@ None left: the draft's seven were answered on 2026-10-21 (decisions 8–14).
 - [anfs-384f5](../items/anfs-384f5-the-host-s-data-by-noun-every-resource-a.md) plan, draft: The host's data by noun: every resource a person names a root of its own, tools/ for internals
 - [anfs-3bcqh](../items/anfs-3bcqh-tools-libraries-under-local-lib-anfs.md) task, draft: Tools' libraries under ~/.local/lib/anfs/tools/<tool>: ANFS_LIB_HOME, lib.tools, adapters' new path
 - [anfs-xgpo4](../items/anfs-xgpo4-pug-s-leftovers-pcm-s-bind-outputs-the.md) task, draft: pug's leftovers: pcm's bind outputs, the plugin variable, agm's sandbox record
+- [anfs-rdviw](../items/anfs-rdviw-a-changed-setting-announced-a-callback.md) idea, draft: A changed setting announced: a callback for this machine, an event for the fleet (deferred)
 - [anfs-51ww](../items/anfs-51ww-xdg-rule.md) plan, done: The XDG rule, and every write into a config directory held to it
 - [anfs-9tgz](../items/anfs-9tgz-config-command.md) plan, done: `<tool> config`: one command group from `lib/anfs/config.sh`, in every tool with settings
 - [anfs-ca1h](../items/anfs-ca1h-work-switch.md) plan, done: `ANFS_WORK=<job>`: a job's code on live data
