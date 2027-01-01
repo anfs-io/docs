@@ -128,4 +128,7 @@ rounds:
       - id: Q15
         prompt: 'Where a seat''s publishes and subscribes are written: a) on the seat, in the space''s hrm block (space.yml, beside role and person: {role: Head of Marketing, person: maria, subscribes: [...]}); b) on the role, once for the organisation (every Head of Marketing subscribes to the weekly technical summary), the seat taking its role''s; c) both, the seat adding to its role''s. Rec: c. Answer true for c, false for another (say which in the note).'
         kind: bool
-        state: open
+        state: withdrawn
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T07:56:00+08:00"
+        note: 'replaced by Q16-Q17: a seat needs a person (hrm''s seat requires person:), and anfs does not require a person in every space; the coordinator, an agent, is the one position every space has (the person, 2027-01-02)'
