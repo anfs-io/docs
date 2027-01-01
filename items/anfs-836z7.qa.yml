@@ -66,3 +66,12 @@ rounds:
         answered_at: "2027-01-02T04:14:50+08:00"
         value: true
         note: 'with changes: the remote is docs-<id> (docs first, so a GitHub list sorts every docs repository together), the store''s id; the default and the only form for now: no repo_name setting, its override deferred as rgmx1le3xe (kiv); the clone''s directory is the <repo> argument, default docs'
+  - round: 6
+    asked_by: claude
+    session_id: bb8e0cfc
+    asked_at: "2027-01-02T04:37:14+08:00"
+    questions:
+      - id: Q8
+        prompt: 'A new document store''s default directory is store and its remote store-<id> (reversing Q7''s docs and docs-<id>): it holds items as well as documents, and store is the tools'' word already (dsm store, dsm.stores). The consumers'' glossary keeps avoiding the bare ''store'' in prose (say ''document store'': anfs has secret stores and the iso store too); the rule gains the note that a store''s directory and remote are named store. Publish''s GitHub description says ''anfs/marketing: document store''. Existing docs directories stay; moving them is a separate item. Yes?'
+        kind: bool
+        state: open
