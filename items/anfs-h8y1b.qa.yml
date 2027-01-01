@@ -40,3 +40,12 @@ rounds:
         answered_by: human:rjayroach
         answered_at: "2027-01-01T16:11:27+08:00"
         value: true
+  - round: 4
+    asked_by: claude
+    session_id: bb8e0cfc
+    asked_at: "2027-01-01T18:08:51+08:00"
+    questions:
+      - id: Q4
+        prompt: 'On a fresh install the packages live under the package root, so anfs/zsh''s .zshenv and .zshrc land there, not in your home: --shell today brings the prompt, aliases, completion and tools through snippets, while your own ~/.zshrc stays the one zsh reads. Should opting in take over the shell fully there too: ~/.zshenv sets ZDOTDIR to the package''s zsh files, your files kept as .pre-anfs and put back on remove (and anfs/bash the same)?'
+        kind: bool
+        state: open
