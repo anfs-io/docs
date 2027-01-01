@@ -53,3 +53,12 @@ rounds:
         answered_by: human:rjayroach
         answered_at: "2027-01-02T04:04:52+08:00"
         note: 'replaced by Q7: the remote named by the repository''s own id, not the space''s'
+  - round: 5
+    asked_by: claude
+    session_id: bb8e0cfc
+    asked_at: "2027-01-02T04:04:53+08:00"
+    questions:
+      - id: Q7
+        prompt: 'Step one''s shape: dsm store create <space> [<repo>] clones to <repo> (default docs) in the space; the remote on GitHub is named by the repository''s own id (.anfs/id, made by wsm repo create: anfs-io/<10 base36>), which carries no meaning and never goes stale, whether the space moves or the store does. wsm''s setting repo_name (cascade: machine, organisation, space) is id by default or path (<space path joined with ->-<repo>: anfs-io/marketing-docs); --url overrides. It declares the repository through wsm repo create, writes .anfs/store.yml and GLOSSARY.md and commits them, adds the store to the dsm block; a repository the space has that is not yet a store is made one in place; nothing is sent to GitHub. Publishing later sets the GitHub description to the space''s path and name (anfs/marketing: docs), and the fix keeps it current after a move. Is this the shape?'
+        kind: bool
+        state: open
