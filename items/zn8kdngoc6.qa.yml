@@ -113,3 +113,16 @@ rounds:
         prompt: 'Amending Q11: a kind''s schema ships on its own, in a schema set, not necessarily with the skill that writes it. Quire''s standard sets (the two types and the item kinds; the plain documents; adr; report; ...) ship in the quire package; a new kind''s set ships with the skill or package that brings it (a skill may ship one, needn''t). A skill names the sets it writes in skill.yml''s requires:, as it already names the skills it needs, and installing the skill installs them (adopted wayfinder requires quire''s item set, writing no new kind). A space''s kinds are the sets its skills and tools require (Q10), so the ADR set arrives with the skill that writes ADRs and marketing, without it, has none. Yes?'
         kind: bool
         state: open
+  - round: 6
+    asked_by: claude
+    session_id: bb8e0cfc
+    asked_at: "2027-01-02T07:51:14+08:00"
+    questions:
+      - id: Q14
+        prompt: 'Delivery across spaces is publish and subscribe, declared on seats (a seat: a position in a space, held by a person or an agent, with a role; hrm''s). A seat publishes some of what it writes (a kind, and which records of it: an rsm entry''s name, a tag), and a seat subscribes to what it wants (a kind and a publisher: another space and its role). When a published record is written, each subscribed seat gets a notice in the register addressed to its space and role, with the record as its document, and the seat''s holder is woken (an agm route for an agent; Home for a person). Only what a seat publishes can be subscribed to: the publisher keeps the gate, as the register''s grants do now. No new channel: the register and agm routes carry it. Yes?'
+        kind: bool
+        state: open
+      - id: Q15
+        prompt: 'Where a seat''s publishes and subscribes are written: a) on the seat, in the space''s hrm block (space.yml, beside role and person: {role: Head of Marketing, person: maria, subscribes: [...]}); b) on the role, once for the organisation (every Head of Marketing subscribes to the weekly technical summary), the seat taking its role''s; c) both, the seat adding to its role''s. Rec: c. Answer true for c, false for another (say which in the note).'
+        kind: bool
+        state: open
