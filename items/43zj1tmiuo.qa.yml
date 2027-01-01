@@ -23,3 +23,16 @@ rounds:
         prompt: 'wsm repo create stops writing .anfs/id into every repository it makes: only the stores and rjayroach''s infra have one, and only dsm reads it. A store''s id is its store.yml''s; a repository''s identity is its entry in space.yml. Yes?'
         kind: bool
         state: open
+  - round: 2
+    asked_by: claude
+    session_id: bb8e0cfc
+    asked_at: "2027-01-02T04:39:47+08:00"
+    questions:
+      - id: Q4
+        prompt: 'A store''s layout follows Quire''s two types: items/ holds every item and documents/ every document (units, reports, releases, ADRs, standards, notes, guides, research...), each <id>-<slug>.md with its attachments beside it; the kind is in the front matter only. At the store''s root: store.yml, index.md (OKF''s) and README.md. Kinds'' own directories (units/, reports/, releases/, adr/, standards/, notes/...) go: a file with a type: outside its type''s directory fails dsm validate. A child store is any other directory with its own store.yml, so the only reserved names are items and documents. Yes?'
+        kind: bool
+        state: open
+      - id: Q5
+        prompt: 'One migration, one go, instead of two: hold thistle''s live migration to 3.3 (ids for every record, files <id>-<slug>), and move the stores once to the next format, which does the ids, the two directories and store.yml together, its references and links rewritten, tested on copies of every real store on this host first. Yes?'
+        kind: bool
+        state: open
