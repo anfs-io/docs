@@ -81,7 +81,7 @@ To write after shell-frameworks. The last plan is always "what anfs is" (decisio
 - [anfs-walj8](../items/anfs-walj8-migrate-a-package-s-run-path-is-looked.md) bug, draft: migrate: a package's ~/ run path is looked up under the package root too
 - [anfs-hgazx](../items/anfs-hgazx-agm-bats-session-create-s-test-hangs-on.md) bug, draft: agm.bats: session create's test hangs (on main too), no timeout of its own
 - [anfs-0dbpx](../items/anfs-0dbpx-anfs-model-a-found-stm-stack-has-no-key.md) bug, draft: anfs-model: a found stm stack has no key (its show answers rows): destroy sends nil
-- [anfs-836z7](../items/anfs-836z7-wsm-doctor-a-space-brought-into-line.md) plan, draft: wsm doctor: a space brought into line across its tools, each tool diagnosing its own part
+- [anfs-836z7](../items/anfs-836z7-wsm-validate-fix-a-space-brought-into.md) plan, draft: wsm validate --fix: a space brought into line across its tools, each its own part
 - [anfs-4js21](../items/anfs-4js21-wim-show-prints-an-empty-tags-line-for.md) bug, draft: wim show prints an empty Tags: line for an item that has tags
 - [anfs-2l8z9](../items/anfs-2l8z9-how-the-parts-talk-one-word-per-channel.md) plan, done: How the parts talk: one word per channel, noun-then-verb code names, a page in core/docs
 - [anfs-jtecu](../items/anfs-jtecu-rename-the-builders-audience-to.md) task, done: Rename the builders audience to developers

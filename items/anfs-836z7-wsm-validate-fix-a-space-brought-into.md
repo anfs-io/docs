@@ -1,7 +1,7 @@
 ---
 type: item
 id: anfs-836z7
-title: "wsm doctor: a space brought into line across its tools, each tool diagnosing its own part"
+title: "wsm validate --fix: a space brought into line across its tools, each its own part"
 kind: plan
 state: draft
 unit_id: docs-cleanup
@@ -11,7 +11,7 @@ created_at: "2027-01-01T16:19:58+08:00"
 generated: {by: claude, at: "2027-01-01T16:19:59+08:00"}
 ---
 
-# wsm doctor: a space brought into line across its tools, each tool diagnosing its own part
+# wsm validate --fix: a space brought into line across its tools, each its own part
 
 The person, 2027-01-01, looking at partitia's console for cnfs/marketing (no docs repository: "This space has no docs store anfs can read", while `wsm list` says the space is `ok`): a space doctor that brings a space into line across all the tools, each tool looking after its own part (docs, agm, ...). It could create the docs repository by a naming convention; whether it asks or acts is a policy, maybe a setting at the user, machine or organisation level. Deferred for now.
 
