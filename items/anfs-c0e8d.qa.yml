@@ -11,7 +11,10 @@ rounds:
       - id: Q1
         prompt: 'The home gate: nothing is set up in a home layer (its child space, the component and epic in its store, branches in its repositories) until the early design review names the home; until then the work stays in the consumer''s own space, store and source, as Roteoh''s gam is now (roteoh/gam, its items in roteoh/technical''s store). Rec: yes.'
         kind: bool
-        state: open
+        state: withdrawn
+        answered_by: claude
+        answered_at: "2027-01-01T09:19:15+08:00"
+        note: 'renumbered Q7: the body''s Q1-Q6 are rubber''s earlier questions'
       - id: Q2
         prompt: 'The home is named by the layering rule, the artifact''s layer, not who builds it: a tool any host uses is anfs''s; what serves Rails apps on Partitia is cnfs''s; only the consumer''s own use stays with the consumer. A capability that spans layers splits, each part its own component in its own home (e.g. a CLI package in anfs, its Rails adapter in cnfs). Rec: yes.'
         kind: bool
