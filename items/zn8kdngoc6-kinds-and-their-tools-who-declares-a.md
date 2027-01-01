@@ -47,3 +47,10 @@ weekly technical summary to marketing). Commands and placement come after spigot
 - Routing: the register's notices (FORMAT.md 2.12) are the one built-in channel across spaces,
   pull and a badge; rsm's `audience` is a seat in the report's own space and rsm delivers nothing;
   agm messages reach a coordinator. Nothing sends a report's entry to another space.
+
+## Log
+
+### 2027-01-02
+
+- the person's direction: skills as a source of kinds, a registry of what is installed (2027-01-02)
+  The person: a skill's manifest (psm's skill.yml, beside SKILL.md; upstream: names a third party's repo for an adopted or derived skill) says which kinds the skill produces; our tools are skills too. A registry of the kinds installed (machine-wide, or per space from what is installed for it) says what is available; the space declares the kinds it uses, and its store the kinds it takes. Notes: skill.yml's `kind:` already means original/derived/adopted, so the produced kinds need another key (produces:); a third party's skill installed by npx has no skill.yml of ours, so its kinds come through an adopted or derived skill of ours; psm's record (~/.local/state/anfs/tools/psm/skills.yml) and ppm's declarations cache are where such a registry would be computed from. Waiting on the research on Pocock's skills' outputs before the questions are revised.
