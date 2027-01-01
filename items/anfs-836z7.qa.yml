@@ -33,7 +33,10 @@ rounds:
       - id: Q4
         prompt: 'The shape of step one: dsm store create <space> [<repo>]. <repo> is the directory, default docs; --url the remote, default the space''s source host and owner with <space>-docs (anfs/marketing: git@github.com:anfs-io/marketing-docs; a nested space''s path joined with -). It declares the repository through wsm repo create, writes .anfs/id, .anfs/store.yml and GLOSSARY.md in the clone and commits them, and adds the store to the space''s dsm block. A repository the space already has (not yet a store) is made one in place. Nothing is sent to GitHub: publishing is a later step. Is this the shape?'
         kind: bool
-        state: open
+        state: withdrawn
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T04:04:26+08:00"
+        note: 'replaced by Q6: the remote''s name a setting (id or path), the person''s point that a path goes stale when a space moves'
       - id: Q5
         prompt: 'Who writes the dsm: block of space.yml? a) dsm says what goes in it, wsm writes the file: a new generic wsm section set <space> <block> --value JSON [--commit] (checked against the block''s schema, comments kept, committed in the space''s source), which dsm store create calls; this follows the sections contract (anfs-01amm, anfs-98gdy), where each tool owns its block''s content and wsm alone writes space.yml. b) dsm edits space.yml itself.'
         kind: bool
