@@ -50,7 +50,10 @@ rounds:
       - id: Q6
         prompt: A store is a directory with .anfs/store.yml, its id in that file (.anfs/id folded in); .anfs/ is the one reserved name and can hold anfs's other files for the store. Every record, item or document, is in one directory, <id>-<slug>.md with its attachments beside it, its type and kind in the front matter only; the kinds' directories (units/, reports/, adr/, ...) go. A child store is any directory below with its own .anfs/ (backend/.anfs/store.yml). Yes?
         kind: bool
-        state: open
+        state: withdrawn
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T04:54:51+08:00"
+        note: 'replaced by Q8-Q10: the person''s layout of 2027-01-02, store.yml at the root and one directory of records, no .anfs/'
       - id: Q7
         prompt: 'Where the records'' one directory is: a) visible, records/ beside .anfs/ (backend/records/ in a child store), so people, editors, Obsidian and search tools (rg, fd skip dot directories by default) see them; reserved names .anfs and records. b) inside .anfs/ (.anfs/records/), hidden, so a store sits in any repository (a code repository''s own) without a visible directory, and .anfs is the only reserved name. Rec: a. Answer true for a, false for b.'
         kind: bool
