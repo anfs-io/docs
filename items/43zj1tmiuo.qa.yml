@@ -86,7 +86,10 @@ rounds:
       - id: Q10
         prompt: 'A child space''s store is a child store in its parent''s repository at the same relative path as the space (anfs/technical/backend: the parent''s clone''s backend/), and the child space gets a link to it made by wsm. Its dsm block names it as the parent''s repository and that path, so the link is declared, never guessed; moving the child space moves that directory in one commit, its ids unchanged. Yes?'
         kind: bool
-        state: open
+        state: answered
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T05:48:12+08:00"
+        value: true
   - round: 5
     asked_by: claude
     session_id: bb8e0cfc
