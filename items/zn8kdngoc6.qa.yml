@@ -99,4 +99,8 @@ rounds:
       - id: Q12
         prompt: 'Behaviour is declared per kind as capabilities, each implemented once in the store''s engine for items and documents alike: workflow (states in categories, the moves allowed, closed_at and a log line on a move: today wim''s, read from Quire and quire.yml), log, sections, rollup (an epic done when its items are), progress (commits naming it; done refused while they are unmerged). A document''s lifecycle (an ADR proposed to accepted, today separate code in dsm) becomes its workflow. A kind''s schema names the capabilities it has; a new kind needs no code. Whether wim stays as the items'' commands or folds into dsm is decided after spigot (it reverses the wim split, anfs-rp3dk). Yes?'
         kind: bool
-        state: open
+        state: answered
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T07:12:37+08:00"
+        value: true
+        note: 'the person said ''spigot Q10 through 12'': only caddy has Q10-Q12 open (spigot''s Q11-Q12 were withdrawn), so read as caddy''s'
