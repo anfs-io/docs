@@ -63,3 +63,16 @@ rounds:
         answered_by: human:rjayroach
         answered_at: "2027-01-02T06:39:08+08:00"
         note: 'moot: a kind comes with the skill that writes it (the person, 2027-01-02)'
+  - round: 3
+    asked_by: claude
+    session_id: bb8e0cfc
+    asked_at: "2027-01-02T06:39:10+08:00"
+    questions:
+      - id: Q9
+        prompt: 'Skills are the only thing that declares a kind. Every skill ships one way, ours or a third party''s (adopted or derived in a source of ours), with a skill.yml whose produces: lists each kind it writes, its type (item or document) and its Quire schema file beside it (skill.yml''s kind: keeps meaning original/derived/adopted). A package declares its tool and installs the tool''s skill, so wim''s skill declares plan, bug, task, idea and epic, dsm''s the plain documents, rsm''s the report. Installing a skill puts its schemas where dsm reads them; one kind belongs to one skill (two are a conflict, refused); Quire keeps only the two types and their shared fields. Yes?'
+        kind: bool
+        state: open
+      - id: Q10
+        prompt: 'A store''s kinds are computed and cached, never written in store.yml: the kinds of the skills its space declares (space.yml''s psm.skills, with its parent''s and its organisation''s) and of the skills its installed tools bring, cached as the list of stores is; never what one person installs for themselves, so every host agrees. dsm builds the index''s tables from them and refuses a kind not in them; a record whose kind is no longer declared stays, indexed without its kind''s table, and dsm validate warns. Technical installs an ADR skill and marketing does not, so marketing''s store takes no ADR. Yes?'
+        kind: bool
+        state: open
