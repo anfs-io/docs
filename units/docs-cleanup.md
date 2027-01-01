@@ -80,6 +80,7 @@ To write after shell-frameworks. The last plan is always "what anfs is" (decisio
 - [anfs-h8y1b](../items/anfs-h8y1b-a-fresh-install-s-shell-the-agents-door.md) plan, draft: A fresh install's shell: the agents door brings anfs/zsh (or anfs/bash) for the login shell
 - [anfs-walj8](../items/anfs-walj8-migrate-a-package-s-run-path-is-looked.md) bug, draft: migrate: a package's ~/ run path is looked up under the package root too
 - [anfs-dxjx7](../items/anfs-dxjx7-anfs-model-anfs-item-s-key-is-ref-which.md) bug, draft: anfs-model: Anfs::Item's key is :ref, which no answer fills: updates send no id
+- [anfs-922ps](../items/anfs-922ps-agm-mirror-fails-every-minute-on-a-host.md) bug, draft: agm __mirror fails every minute on a host without the bus, and looks only in ~/.local/lib
 - [anfs-2l8z9](../items/anfs-2l8z9-how-the-parts-talk-one-word-per-channel.md) plan, done: How the parts talk: one word per channel, noun-then-verb code names, a page in core/docs
 - [anfs-jtecu](../items/anfs-jtecu-rename-the-builders-audience-to.md) task, done: Rename the builders audience to developers
 - [anfs-yf77n](../items/anfs-yf77n-retire-chorus-from-the-live-documents.md) task, done: Retire chorus from the live documents
