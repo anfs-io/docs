@@ -65,4 +65,7 @@ rounds:
       - id: Q8
         prompt: 'Q10. A home found wrong later moves once with the commands that exist (wsm move for the child space, ppm move for the packages: new addresses, no alias; the old items dropped with a pointer, trailers still resolving), and two items are filed for what is missing: a store-to-store move of items and documents (the body''s Q4: new ids, the old kept as moved_to:), and ppm move of a package that so far exists only on an unmerged job branch. No changeable destination field: a change of home is a move, never an edit. Rec: yes, file both items.'
         kind: bool
-        state: open
+        state: withdrawn
+        answered_by: claude
+        answered_at: "2027-01-01T09:19:32+08:00"
+        note: asked again as Q9-Q12 (dsm ask numbers from the qa file; the body's Q1-Q6 are rubber's earlier questions)
