@@ -20,6 +20,10 @@ A second machine joins its organisation's existing fleet (Sapphire): at setup (o
 
 ## Log
 
+### 2027-01-01
+
+- Built (job sled-fleet, kernel cf2c2abf, with anfs-zc92a's): setup's fleet step joins when the organisation has a fleet (or its space, installed at create, brings one: 73, joined instead); fleet join then makes this host's key and adds it as a reader of the organisation's secrets (anfs secret setup, reader add; --commit commits them in its .anfs, the person pushes; a host the secrets cannot take fails the join's last step with the reader's command); the bus to the fleet's hub (fleet.yml's hub:, holly's role): the hub's steps said (dvm invite <node> --owner <org> --spaces <org>, the root space: the whole organisation, dresser's scoping), fleet join <org> --invite <code> runs dvm join --no-push, the hub's dvm approve after; a joined machine's join does only these. Not built: zero-touch hub discovery (cotton), events across a real bus (the person's run). Tests (fakes: two temp HOMEs, a bare repo for GitHub, a fake secrets manager, a fake dvm for the hub): a second machine joins (entry committed, reader, the hub's steps, --invite, node list on both), setup's step on a second machine, the reader refusal.
+
 ### 2026-12-31
 
 - Wires sardine's secrets slice (anfs-2sdwe): setup makes the host key and the organisation's empty secrets.toml; a join adds the host as a reader.
