@@ -1,0 +1,14 @@
+# The questions of anfs-mdzl4 and their answers (FORMAT.md 2.10). Written by dsm ask and
+# dsm answer (the ui's answer panel is dsm answer): not by hand.
+type: qa
+record_id: anfs-mdzl4
+rounds:
+  - round: 1
+    asked_by: claude
+    session_id: bb8e0cfc
+    asked_at: "2027-01-01T17:46:52+08:00"
+    questions:
+      - id: Q1
+        prompt: Should the id generator draw again until an id has at least one digit and one letter, so every new id is found when written bare in prose? About 3.8% of ids today have no digit and are missed bare (qualified or linked they still resolve); it narrows '10 random base36' slightly.
+        kind: bool
+        state: open
