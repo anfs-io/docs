@@ -24,3 +24,12 @@ rounds:
         prompt: 'Q2. No shell package by default. install.sh adds a second marked block, PATH only (anfs''s bin directories, no shell start), to ~/.zshenv for zsh, so non-interactive and SSH shells find the tools; implode takes it out as it does the rc''s block; --no-modify-rc skips it. bash already has its block in ~/.bashrc. A user without compinit keeps no completion: their shell''s choice. Rec: yes.'
         kind: bool
         state: open
+  - round: 3
+    asked_by: claude
+    session_id: bb8e0cfc
+    asked_at: "2027-01-01T14:59:18+08:00"
+    questions:
+      - id: Q3
+        prompt: 'Q3. anfs/zsh (and anfs/bash) stay as they are, the opt-in for anyone who wants anfs''s whole shell. Opting in is one choice: install.sh --shell, and setup''s step list (anfs setup --steps) offers it unchecked, naming what it takes over (ZDOTDIR, .zshrc, prompt, aliases, anfs/cli''s tools); ppm install anfs/zsh any time after. An existing ~/.zshenv or ~/.zshrc is kept aside (a .pre-anfs copy), never lost, and ppm remove puts it back. Rec: yes.'
+        kind: bool
+        state: open
