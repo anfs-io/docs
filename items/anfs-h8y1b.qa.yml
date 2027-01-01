@@ -36,4 +36,7 @@ rounds:
       - id: Q3
         prompt: 'Q3. anfs/zsh (and anfs/bash) stay as they are, the opt-in for anyone who wants anfs''s whole shell. Opting in is one choice: install.sh --shell, and setup''s step list (anfs setup --steps) offers it unchecked, naming what it takes over (ZDOTDIR, .zshrc, prompt, aliases, anfs/cli''s tools); ppm install anfs/zsh any time after. An existing ~/.zshenv or ~/.zshrc is kept aside (a .pre-anfs copy), never lost, and ppm remove puts it back. Rec: yes.'
         kind: bool
-        state: open
+        state: answered
+        answered_by: human:rjayroach
+        answered_at: "2027-01-01T16:11:27+08:00"
+        value: true
