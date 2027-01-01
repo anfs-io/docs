@@ -38,7 +38,10 @@ rounds:
       - id: Q5
         prompt: 'A kind is declared by exactly one package or skill of ours: a tool''s in its package.yml (with the tool that writes it, concert Q9), a skill''s in its skill.yml under produces: (each kind, its type, a schema file for its fields beside the skill; skill.yml''s kind: keeps meaning original/derived/adopted). A third party''s skill brings a kind only through an adopted or derived skill of ours carrying that skill.yml. Quire keeps the two types, their shared fields and the plain kinds (adr, guide, note...), and composes the declared schema files into each type''s schema; Quire''s generated.by bindings move to the declarations. Yes?'
         kind: bool
-        state: open
+        state: withdrawn
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T06:39:06+08:00"
+        note: 'replaced by Q9: skills the only declarers of kinds (the person, 2027-01-02)'
       - id: Q6
         prompt: 'The kinds available are computed from what is installed, as ppm''s section declarations are: on the machine, those declared by its installed packages and skills; in a space, those plus the skills installed for it (psm.skills). A command lists them (dsm kind list [--space]), the store''s list (Q2) is chosen from its space''s, and dsm refuses a kind that is not available or that the store does not take. Yes?'
         kind: bool
