@@ -122,7 +122,10 @@ rounds:
       - id: Q13
         prompt: 'The index is built from Quire''s schemas, with no front matter stored as JSON: a records table of every record (id, path, type, kind, name, title, created_at, updated_at, blob and commit sha); a table per type (items, documents) with every field the type declares as a column; a table per kind for the fields Quire gives that kind alone; list and map fields in child tables, all keyed by the same id. Every field must be declared (Quire''s additionalProperties becomes false; a store declares its own in its quire.yml), except OKF''s extension keys: x- keys are allowed (patternProperties ^x-), kept by dsm''s writers and stored in an x_keys child table, as OKF requires a producer to keep keys it does not know. updated_at is the last commit that changed the file, created_at the front matter''s, else its first commit. A new kind or field is a table or column, never code: the index''s version is the schemas'' hash. Yes?'
         kind: bool
-        state: open
+        state: answered
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T05:48:13+08:00"
+        value: true
       - id: Q14
         prompt: 'Stay the OKF bundle we are, no store.md: store.yml stays the settings file (an asset to OKF), the root index.md stays OKF''s bundle marker and gains license; a child store''s description is in its store.yml, never an index.md with front matter (which would make the parent bundle non-conformant, OKF 8 and 11.1.2). Yes?'
         kind: bool
