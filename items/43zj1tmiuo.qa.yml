@@ -78,3 +78,12 @@ rounds:
         prompt: 'A child space''s store is a child store in its parent''s repository at the same relative path as the space (anfs/technical/backend: the parent''s clone''s backend/), and the child space gets a link to it made by wsm. Its dsm block names it as the parent''s repository and that path, so the link is declared, never guessed; moving the child space moves that directory in one commit, its ids unchanged. Yes?'
         kind: bool
         state: open
+  - round: 5
+    asked_by: claude
+    session_id: bb8e0cfc
+    asked_at: "2027-01-02T05:03:00+08:00"
+    questions:
+      - id: Q11
+        prompt: 'The index follows Quire''s shape, built from its schemas: a records table of every record (id, path, type, kind, name, title, created_at, updated_at, blob and commit sha, the front matter kept whole as JSON for a store''s own fields); a table per type (items, documents) with that type''s scalar fields as indexed columns (an item''s state, priority, unit_id, closed_at...), keyed to records; a table per kind only for fields Quire gives that kind alone (x-quire-kinds); lists (tags, blocked_by_ids, refs) in join tables. updated_at is the last commit that changed the file (created_at the front matter''s, else its first commit), never the file''s mtime, which every clone resets. A new kind or field is a new table or column, never code: the index''s version is the schemas'' hash, and a change rebuilds it. Yes?'
+        kind: bool
+        state: open
