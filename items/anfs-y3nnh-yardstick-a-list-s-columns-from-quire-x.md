@@ -28,4 +28,5 @@ One definition of a record's fields: Quire's. Today a tool's list repeats them b
 
 ### 2027-01-01
 
+- Q1, Q2 done and merged (kernel 88372f4a, sdk c09096d): the SDK model reads every field from the view's row; wim unit/feature/decision and cxm record list on Quire by Quire's names (id, item_id, unit_id, title, summary_by); dsm decision list's unit is unit_id; SDK regenerated and vendored. dsm doc list and decision list not moved to Quire: superseded_by, generated, verified differ in shape (asked).
 - trinket-ledger (kernel, not merged): Quire's x-quire-summary; cli_cmd --quire takes a list's columns from Quire (wim list, rsm list); anfs tool validate's quire row. wim and rsm lists' tables unchanged, --json gains Quire's fields. Stopped at the SDK: regenerated, the model's 'field the view lacks' tests fail (12); the unit/feature/decision, dsm and cxm lists' keys alias Quire's (unit, item, record): both handed back as questions.
