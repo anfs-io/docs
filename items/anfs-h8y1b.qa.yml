@@ -11,4 +11,7 @@ rounds:
       - id: Q1
         prompt: 'Q1. The agents door installs the login shell''s package (anfs/zsh for zsh, anfs/bash for bash): completion and a login shell''s PATH on every fresh install, as on this Mac. Rec: yes.'
         kind: bool
-        state: open
+        state: withdrawn
+        answered_by: claude
+        answered_at: "2027-01-01T14:55:11+08:00"
+        note: 'anfs/zsh takes over the user''s shell (ZDOTDIR, its own .zshrc, prompt, aliases, anfs/cli''s tools): wrong as a default; the person asked that nothing else of the shell be touched'
