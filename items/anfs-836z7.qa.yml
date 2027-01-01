@@ -47,7 +47,10 @@ rounds:
       - id: Q5
         prompt: 'Who writes the dsm: block of space.yml? a) dsm says what goes in it, wsm writes the file: a new generic wsm section set <space> <block> --value JSON [--commit] (checked against the block''s schema, comments kept, committed in the space''s source), which dsm store create calls; this follows the sections contract (anfs-01amm, anfs-98gdy), where each tool owns its block''s content and wsm alone writes space.yml. b) dsm edits space.yml itself.'
         kind: bool
-        state: open
+        state: answered
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T05:48:01+08:00"
+        value: true
   - round: 4
     asked_by: claude
     session_id: bb8e0cfc
