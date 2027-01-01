@@ -5,7 +5,6 @@ title: "wsm validate --fix: a space brought into line across its tools, each its
 kind: plan
 state: draft
 unit_id: docs-cleanup
-tags: [kiv]
 name: judge
 created_at: "2027-01-01T16:19:58+08:00"
 generated: {by: claude, at: "2027-01-01T16:19:59+08:00"}
