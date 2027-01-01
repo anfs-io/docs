@@ -246,6 +246,15 @@ record create`), whose files dsm keeps and whose fields the tool that declares i
 
 - Decided: anfs-x11ls, anfs-rp3dk
 
+### id (a record's)
+
+A record's primary key: ten random characters of `0-9a-z` the store engine gives it, unique across
+every store, never changed and meaning nothing; ids given before (`<prefix>-<hash>`) stay valid as
+opaque strings. References hold it alone; its store is found through the stores' indexes, never read
+out of it.
+
+- Decided: anfs-mdzl4
+
 ### record kind
 
 A kind of the kinds register's class `record`: a type of record a tool declares and dsm keeps in
