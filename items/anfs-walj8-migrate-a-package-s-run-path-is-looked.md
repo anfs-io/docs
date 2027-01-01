@@ -3,10 +3,11 @@ type: item
 id: anfs-walj8
 title: "migrate: a package's ~/ run path is looked up under the package root too"
 kind: bug
-state: draft
+state: done
 unit_id: docs-cleanup
 name: moss
 created_at: "2027-01-01T14:49:47+08:00"
+closed_at: "2027-01-01T19:10:53+08:00"
 generated: {by: claude, at: "2027-01-01T14:49:48+08:00"}
 ---
 
@@ -20,6 +21,7 @@ Also: extensions packages/claude agm.d/claude/hook falls back to $HOME/.local/bi
 
 ### 2027-01-01
 
+- state: draft → done (claude): fixed: kernel 9df30242, extensions deffca7 and a50545b
 - landed: job moss-bin, extensions a50545b
   The coordinator hook messages line and listen both resolve agm through one _hook_agm (home bin, else the package root bin, else PATH); anfs/claude 0.14.3; new hook.bats test fails before, passes after. Coordinator reran hook.bats 23/24 (the one failure, "the space wsm.anfs beats ANFS_WSM_ANFS both ways", fails on main too) and failsafe.bats 12/12. Pushed extensions a50545b. coordinator, 2027-01-01.
 - landed: job moss-fix, kernel 9df30242, extensions deffca7

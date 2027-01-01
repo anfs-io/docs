@@ -78,7 +78,6 @@ To write after shell-frameworks. The last plan is always "what anfs is" (decisio
 - [anfs-mdzl4](../items/anfs-mdzl4-opaque-ids-for-every-record-a-name.md) plan, draft: Opaque ids for every record, a name unique in its store, found by id or by address
 - [anfs-hir7r](../items/anfs-hir7r-linger-only-on-linux-a-stack-s-member.md) plan, draft: linger only on Linux: a stack's member this platform does not support is skipped, not fatal
 - [anfs-h8y1b](../items/anfs-h8y1b-a-fresh-install-s-shell-the-agents-door.md) plan, draft: A fresh install's shell: the agents door brings anfs/zsh (or anfs/bash) for the login shell
-- [anfs-walj8](../items/anfs-walj8-migrate-a-package-s-run-path-is-looked.md) bug, draft: migrate: a package's ~/ run path is looked up under the package root too
 - [anfs-hgazx](../items/anfs-hgazx-agm-bats-session-create-s-test-hangs-on.md) bug, draft: agm.bats: session create's test hangs (on main too), no timeout of its own
 - [anfs-0dbpx](../items/anfs-0dbpx-anfs-model-a-found-stm-stack-has-no-key.md) bug, draft: anfs-model: a found stm stack has no key (its show answers rows): destroy sends nil
 - [anfs-836z7](../items/anfs-836z7-wsm-validate-fix-a-space-brought-into.md) plan, draft: wsm validate --fix: a space brought into line across its tools, each its own part
@@ -98,6 +97,7 @@ To write after shell-frameworks. The last plan is always "what anfs is" (decisio
 - [anfs-9hqnm](../items/anfs-9hqnm-install-sh-opens-the-ui-in-the-browser.md) task, done: install.sh opens the ui in the browser at the end, unless headless or --no-ui
 - [anfs-5y0ck](../items/anfs-5y0ck-herdr-its-zsh-completion-calls-compdef.md) bug, done: herdr: its zsh completion calls compdef before compinit (a fresh user: command not found)
 - [anfs-20z3d](../items/anfs-20z3d-anfs-claude-the-hooks-in-settings-json.md) bug, done: anfs/claude: the hooks in settings.json name ~/.local/lib, not the package root
+- [anfs-walj8](../items/anfs-walj8-migrate-a-package-s-run-path-is-looked.md) bug, done: migrate: a package's ~/ run path is looked up under the package root too
 - [anfs-dxjx7](../items/anfs-dxjx7-anfs-model-anfs-item-s-key-is-ref-which.md) bug, done: anfs-model: Anfs::Item's key is :ref, which no answer fills: updates send no id
 - [anfs-922ps](../items/anfs-922ps-agm-mirror-fails-every-minute-on-a-host.md) bug, done: agm __mirror fails every minute on a host without the bus, and looks only in ~/.local/lib
 <!-- /dsm:items -->
