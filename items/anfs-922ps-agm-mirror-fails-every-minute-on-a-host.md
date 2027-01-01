@@ -3,10 +3,11 @@ type: item
 id: anfs-922ps
 title: "agm __mirror fails every minute on a host without the bus, and looks only in ~/.local/lib"
 kind: bug
-state: draft
+state: done
 unit_id: docs-cleanup
 name: gingham
 created_at: "2027-01-01T14:58:00+08:00"
+closed_at: "2027-01-01T15:47:58+08:00"
 generated: {by: claude, at: "2027-01-01T14:58:01+08:00"}
 ---
 
@@ -20,4 +21,5 @@ Seen on Cherry (clean macOS, new user, `install.sh --dev`, 2027-01-01): anfs.log
 
 ### 2027-01-01
 
+- state: draft → done (claude): fixed, gingham-fix merged
 - fixed: job gingham-fix, kernel (agm's watch waits for the bus, says it once; by hand still 69); the kv.sh lookup already finds the package root's (32c83e3c); agm.bats anfs-922ps and __watch 3/3, the fix suite 0 new names
