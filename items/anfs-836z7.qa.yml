@@ -49,4 +49,7 @@ rounds:
       - id: Q6
         prompt: 'Step one''s shape, with the remote''s name a setting: dsm store create <space> [<repo>] (directory default docs) declares the repository through wsm repo create, writes .anfs/id, .anfs/store.yml and GLOSSARY.md and commits them, and adds the store to the dsm block; a repository the space has that is not yet a store is made one in place; nothing is sent to GitHub. The default remote is the space source''s host and owner with a name from wsm''s setting repo_name: id (the default), <space id>-<repo> (anfs/marketing: anfs-io/hw276xomqt-docs), unchanged when the space moves; or path, <space path joined with ->-<repo> (anfs-io/marketing-docs). Set in the cascade (machine, organisation, space); --url overrides. Publishing later sets the GitHub description to the space''s path, and the fix brings it up to date after a move. Is this the shape?'
         kind: bool
-        state: open
+        state: withdrawn
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T04:04:52+08:00"
+        note: 'replaced by Q7: the remote named by the repository''s own id, not the space''s'
