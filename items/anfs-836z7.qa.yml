@@ -15,7 +15,10 @@ rounds:
       - id: Q2
         prompt: 'Q2. A missing docs store is fixed in two steps. Fix (local, one click): wsm repo create <space> docs (the entry in space.yml, committed in the organisation''s source; the clone labelled docs; dsm''s store made in it). Publish (beyond this host, only when the person clicks): a private GitHub repository <owner>/<space>-docs (cnfs-io/marketing-docs; a nested space joins its path with -), then the push. The existing <owner>/docs repositories stay as they are. Rec: yes.'
         kind: bool
-        state: open
+        state: withdrawn
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T05:41:47+08:00"
+        note: its remote name (<owner>/<space>-docs) superseded by Q7 and Q8 (store-<id>); Publish stays a later, separate step, asked when it is built
   - round: 2
     asked_by: claude
     session_id: bb8e0cfc
