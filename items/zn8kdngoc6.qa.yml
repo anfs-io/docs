@@ -1,0 +1,26 @@
+# The questions of zn8kdngoc6 and their answers (FORMAT.md 2.10). Written by dsm ask and
+# dsm answer (the ui's answer panel is dsm answer): not by hand.
+type: qa
+record_id: zn8kdngoc6
+rounds:
+  - round: 1
+    asked_by: claude
+    session_id: bb8e0cfc
+    asked_at: "2027-01-02T06:01:04+08:00"
+    questions:
+      - id: Q1
+        prompt: 'A kind belongs to one package, as a space.yml block does (the sections contract): the package that writes a kind declares it in its package.yml (its tool, concert Q9) and ships its fields'' schema fragment; Quire keeps the two types, their shared fields and the plain kinds (adr, guide, note, ...: dsm''s), and composes the installed packages'' fragments into each type''s schema, which the index and validate read. A new producer (hrm, fleet) adds a kind without touching quire or dsm; Quire''s generated.by tool bindings move to the packages. Yes?'
+        kind: bool
+        state: open
+      - id: Q2
+        prompt: 'Which kinds a store takes is the store''s: store.yml''s kinds (per type, an allow-list), a child store taking its parent''s unless it sets its own, every kind when none is set; dsm validate fails a record of a kind its store does not take, and dsm doc create, wim and rsm refuse to write one. anfs/technical''s store takes adr; marketing''s does not. Yes?'
+        kind: bool
+        state: open
+      - id: Q3
+        prompt: 'Delivery across spaces goes through the register: a producing tool''s entry names where its record goes (rsm: deliver_to: <space>/<role>, a seat of that space, hrm''s), and writing the record posts a notice to that space with the record as its document. The receiving space sees it in its Home and register, and its coordinator wakes on notice.posted (an agm route), so marketing''s person or agent gets technical''s weekly summary with no new channel. Yes?'
+        kind: bool
+        state: open
+      - id: Q4
+        prompt: hrm and fleet produce records only for what people read (a review, a node's report), as document kinds of their own (Q1); their state stays instances (people, seats, nodes), never records. Yes?
+        kind: bool
+        state: open
