@@ -56,4 +56,7 @@ rounds:
       - id: Q8
         prompt: 'A kind''s declaration may name its handler, and dsm doc <kind> ... dispatches to it, as anfs <noun> passes through to the tool the kinds register names: a new kind gets its own subcommands without a tool of its own. After spigot. Yes?'
         kind: bool
-        state: open
+        state: withdrawn
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T06:39:08+08:00"
+        note: 'moot: a kind comes with the skill that writes it (the person, 2027-01-02)'
