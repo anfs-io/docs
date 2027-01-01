@@ -3,11 +3,12 @@ type: item
 id: anfs-9hqnm
 title: "install.sh opens the ui in the browser at the end, unless headless or --no-ui"
 kind: task
-state: draft
+state: done
 unit_id: docs-cleanup
 name: goblin
 created_at: "2027-01-01T08:35:54+08:00"
 epic_id: anfs-az85u
+closed_at: "2027-01-01T10:25:39+08:00"
 generated: {by: claude, at: "2027-01-01T08:35:55+08:00"}
 ---
 
@@ -25,4 +26,5 @@ After `install.sh` finishes, the ui opens in the person's browser at its first p
 
 ### 2027-01-01
 
+- state: draft → done (claude)
 - goblin (kernel 1346c4e4, job goblin-open): install.sh's last step ui_open: URL from anfs ui status --json, said always; on a desktop (macOS launchctl managername Aqua; Linux DISPLAY/WAYLAND_DISPLAY), not SSH/CI/--no-ui/_ANFS_INSTALL_NO_UI=1, waits up to 60 s (_ANFS_INSTALL_UI_WAIT) for anfs ui status, then open/xdg-open; never answering: says so and 'anfs ui up'. Found: the agents door's setup never installed anfs/ui, so a new host had no ui: agents.yml now ends with anfs/ui, and setup restarts the ui after the toolkit (its menu read at start). README: a Developers section with the --dev line and --no-ui. Tests: install-ui.bats (new), setup.bats; setup-repo-layer.bats kept off Homebrew's Ruby.
