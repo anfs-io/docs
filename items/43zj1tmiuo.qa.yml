@@ -75,7 +75,10 @@ rounds:
       - id: Q8
         prompt: 'A store is a directory with store.yml (its id and every setting; no .anfs/): the repository''s root for the root store, backend/store.yml for a child store. Beside it one directory holds every record, item or document, <id>-<slug>.md with its attachments, the type and kind in the front matter; the kinds'' directories go. The only reserved names are store.yml and that directory''s. Yes?'
         kind: bool
-        state: open
+        state: answered
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T05:48:09+08:00"
+        value: true
       - id: Q9
         prompt: 'The records'' directory and the clone''s name together, since the clone named store (judge Q8) holding a directory named store reads marketing/store/store/: a) the clone store, the records records/ (marketing/store/records/, marketing/store/backend/records/); b) the clone docs, the records store/ (marketing/docs/store/, marketing/docs/backend/store/); c) both store, accepting store/store/. Rec: a. Answer true for a, false for another (say which in the note).'
         kind: bool
