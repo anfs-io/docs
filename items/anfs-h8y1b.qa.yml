@@ -15,3 +15,12 @@ rounds:
         answered_by: claude
         answered_at: "2027-01-01T14:55:11+08:00"
         note: 'anfs/zsh takes over the user''s shell (ZDOTDIR, its own .zshrc, prompt, aliases, anfs/cli''s tools): wrong as a default; the person asked that nothing else of the shell be touched'
+  - round: 2
+    asked_by: claude
+    session_id: bb8e0cfc
+    asked_at: "2027-01-01T14:55:12+08:00"
+    questions:
+      - id: Q2
+        prompt: 'Q2. No shell package by default. install.sh adds a second marked block, PATH only (anfs''s bin directories, no shell start), to ~/.zshenv for zsh, so non-interactive and SSH shells find the tools; implode takes it out as it does the rc''s block; --no-modify-rc skips it. bash already has its block in ~/.bashrc. A user without compinit keeps no completion: their shell''s choice. Rec: yes.'
+        kind: bool
+        state: open
