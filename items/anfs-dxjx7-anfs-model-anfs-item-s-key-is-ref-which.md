@@ -16,3 +16,9 @@ generated: {by: claude, at: "2027-01-01T14:52:09+08:00"}
 
 
 Report c763fa51 from cnfs/technical (claude:5d0f0601).
+
+## Log
+
+### 2027-01-01
+
+- fixed: job hayloft-fix, sdk 4bdbda1, kernel 1bcdf07a (vendored): the generator's key is a field the show's record fills; model rake 164 runs 0 failures; ui suite 4 fail on main too. Left: stm stack's show answers rows (a destroy after find sends nil)
