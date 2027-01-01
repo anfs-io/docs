@@ -16,3 +16,12 @@ rounds:
         prompt: 'Q2. A missing docs store is fixed in two steps. Fix (local, one click): wsm repo create <space> docs (the entry in space.yml, committed in the organisation''s source; the clone labelled docs; dsm''s store made in it). Publish (beyond this host, only when the person clicks): a private GitHub repository <owner>/<space>-docs (cnfs-io/marketing-docs; a nested space joins its path with -), then the push. The existing <owner>/docs repositories stay as they are. Rec: yes.'
         kind: bool
         state: open
+  - round: 2
+    asked_by: claude
+    session_id: bb8e0cfc
+    asked_at: "2027-01-01T16:39:08+08:00"
+    questions:
+      - id: Q3
+        prompt: 'Q3. A store gets its own command: dsm store create <space> [<repo>] (default docs) writes what makes a repository a store, which is done by hand today: .anfs/id, .anfs/store.yml, GLOSSARY.md, the space''s stores: entry, one commit. wsm repo create <space> docs makes the repository; the fix runs the two in turn, and wsm create can offer both for a new space. Rec: yes.'
+        kind: bool
+        state: open
