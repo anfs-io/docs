@@ -20,3 +20,9 @@ After `install.sh` finishes, the ui opens in the person's browser at its first p
 - Default on where there is a desktop: macOS in a GUI session, Linux with DISPLAY or WAYLAND_DISPLAY. Never on a headless install: over SSH (SSH_CONNECTION, SSH_TTY), no display, CI, or with `--no-ui` (and `_ANFS_INSTALL_NO_UI=1`). The URL is always printed, opened or not.
 - The ui must be running and answering before the browser opens (a bounded wait on `anfs ui status`); if it is not, the install says so and how to start it, and does not open a dead page.
 - The kernel README calls the developer's line out, with what it does (installs, sets up, opens the ui) and the headless variant.
+
+## Log
+
+### 2027-01-01
+
+- goblin (kernel 1346c4e4, job goblin-open): install.sh's last step ui_open: URL from anfs ui status --json, said always; on a desktop (macOS launchctl managername Aqua; Linux DISPLAY/WAYLAND_DISPLAY), not SSH/CI/--no-ui/_ANFS_INSTALL_NO_UI=1, waits up to 60 s (_ANFS_INSTALL_UI_WAIT) for anfs ui status, then open/xdg-open; never answering: says so and 'anfs ui up'. Found: the agents door's setup never installed anfs/ui, so a new host had no ui: agents.yml now ends with anfs/ui, and setup restarts the ui after the toolkit (its menu read at start). README: a Developers section with the --dev line and --no-ui. Tests: install-ui.bats (new), setup.bats; setup-repo-layer.bats kept off Homebrew's Ruby.
