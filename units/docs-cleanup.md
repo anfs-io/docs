@@ -75,7 +75,6 @@ To write after shell-frameworks. The last plan is always "what anfs is" (decisio
 - [anfs-lj34p](../items/anfs-lj34p-the-website-s-faq-first-how-anfs-differs.md) task, draft: The website's FAQ: first, how anfs differs from making agents in ChatGPT, Claude or Gemini
 - [anfs-48dbt](../items/anfs-48dbt-dsmd-reads-a-wal-index-then-dsm-s-index.md) task, draft: dsmd reads a WAL index, then dsm's index in WAL (readers never delay a refresh)
 - [anfs-y3nnh](../items/anfs-y3nnh-yardstick-a-list-s-columns-from-quire-x.md) task, draft: yardstick: a list's columns from Quire (x-quire-summary), one definition of a field
-- [anfs-8fwow](../items/anfs-8fwow-anfs-setup-exits-0-after-psm-apply.md) bug, draft: anfs setup exits 0 after psm apply reports failures; install.sh then says complete
 - [anfs-9hqnm](../items/anfs-9hqnm-install-sh-opens-the-ui-in-the-browser.md) task, draft: install.sh opens the ui in the browser at the end, unless headless or --no-ui
 - [anfs-2l8z9](../items/anfs-2l8z9-how-the-parts-talk-one-word-per-channel.md) plan, done: How the parts talk: one word per channel, noun-then-verb code names, a page in core/docs
 - [anfs-jtecu](../items/anfs-jtecu-rename-the-builders-audience-to.md) task, done: Rename the builders audience to developers
@@ -88,4 +87,5 @@ To write after shell-frameworks. The last plan is always "what anfs is" (decisio
 - [anfs-ithec](../items/anfs-ithec-yardstick-vrm-wired-into-the-reflection.md) task, done: yardstick: vrm wired into the reflection library
 - [anfs-7p6x3](../items/anfs-7p6x3-yardstick-cxm-wired-into-the-reflection.md) task, done: yardstick: cxm wired into the reflection library
 - [anfs-c340b](../items/anfs-c340b-wim-migrate-stops-on-a-busy-index.md) bug, done: wim migrate stops on a busy index, leaving moved files uncommitted
+- [anfs-8fwow](../items/anfs-8fwow-anfs-setup-exits-0-after-psm-apply.md) bug, done: anfs setup exits 0 after psm apply reports failures; install.sh then says complete
 <!-- /dsm:items -->
