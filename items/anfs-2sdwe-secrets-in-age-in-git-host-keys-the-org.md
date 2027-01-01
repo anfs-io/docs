@@ -36,6 +36,7 @@ Steps 1-3 and 5: kernel `lib/anfs/secrets.sh` (`anfs secret get|exec|set`, `anfs
 
 ### 2027-01-01
 
+- step 4 merged (the person's go, 2027-01-01): kernel a37f436a, extensions 24057cd; after the rebase core secret.bats, fnox, vsm pass; claude's one fail (hook.bats, wsm.anfs beats ANFS_WSM_ANFS) fails on main too
 - Built step 4 (job market-wraps, not merged): kernel ca1fcba7 anfs secret export (several names in one call, NAME=value NUL; 1 when none here); extensions 6dcaf5a fnox 0.5.0 (the session's organisation first through it, its value winning; 1 quiet, 69/77 said once; no-value answers remembered ANFS_FNOX_ORG_TTL=60s, names only), vsm 0.10.0 secret export, claude 0.14.0 wraps claude --own ANTHROPIC_API_KEY. anfs secret list not added: export covers it. Suites: core secret.bats 17/17, vsm 117/117, fnox 67/67 (org.bats 9), claude 133/134 (hook.bats 22 fails on main too); kernel fix suite 57 fails in 21 files, the same 57 without the change.
 
 ### 2026-12-31
