@@ -36,7 +36,7 @@ See `docs/adr/001-ppm-as-configurable-engine.md` for the full architectural deci
 - [anfs-30gku](../items/anfs-30gku-security-a-fleet-s-nodes-in-the-owner-s.md) plan, draft: Security: a fleet's nodes in the owner's .anfs, the case against reviewed
 - [anfs-31oex](../items/anfs-31oex-fleet-s-json-key-source-becomes.md) task, draft: fleet's --json key source becomes repository, with the SDK's next rebuild and the plugin
 - [anfs-xf24b](../items/anfs-xf24b-runtime-cmd-anfsd-testrunpostmerge-fails.md) bug, draft: runtime: cmd/anfsd TestRunPostMerge fails on main (rules: [])
-- [anfs-az85u](../items/anfs-az85u-fleet-on-sapphire-install-from-main-a.md) epic, draft: Fleet on Sapphire: install from main, a fleet of one at setup, a second machine joins
+- [anfs-az85u](../items/anfs-az85u-fleet-on-cherry-install-from-main-a.md) epic, draft: Fleet on Cherry: install from main, a fleet of one at setup, a second machine joins
 - [anfs-zc92a](../items/anfs-zc92a-a-fleet-of-one-at-setup-the-first-anfs.md) task, draft: A fleet of one at setup: the first anfs setup makes the organisation's fleet with this machine in it
 - [anfs-3jn85](../items/anfs-3jn85-a-second-machine-joins-an-existing-fleet.md) task, draft: A second machine joins an existing fleet: at setup or fleet join, its entry, its bus link to the hub
 - [anfs-2sdwe](../items/anfs-2sdwe-secrets-in-age-in-git-host-keys-the-org.md) task, draft: Secrets in age-in-git: host keys, the org's secrets.toml, anfs secret, agents' wraps

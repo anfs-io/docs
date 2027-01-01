@@ -1,7 +1,7 @@
 ---
 type: item
 id: anfs-az85u
-title: "Fleet on Sapphire: install from main, a fleet of one at setup, a second machine joins"
+title: "Fleet on Cherry: install from main, a fleet of one at setup, a second machine joins"
 kind: epic
 state: draft
 unit_id: platform
@@ -10,7 +10,7 @@ created_at: "2026-12-31T14:36:20+08:00"
 generated: {by: claude, at: "2026-12-31T14:36:21+08:00"}
 ---
 
-# Fleet on Sapphire: install from main, a fleet of one at setup, a second machine joins
+# Fleet on Cherry: install from main, a fleet of one at setup, a second machine joins
 
 ## Why
 
