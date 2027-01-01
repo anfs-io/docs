@@ -1,0 +1,18 @@
+# The questions of anfs-zc92a and their answers (FORMAT.md 2.10). Written by dsm ask and
+# dsm answer (the ui's answer panel is dsm answer): not by hand.
+type: qa
+record_id: anfs-zc92a
+rounds:
+  - round: 1
+    asked_by: claude
+    session_id: bb8e0cfc
+    asked_at: "2027-01-01T13:58:40+08:00"
+    questions:
+      - id: Q1
+        prompt: 'Q1. The organisation Cherry''s fleet is: roteoh, its fleet repo roteoh/operations/roteoh-operations (a private GitHub repo maxcole/roteoh-operations you create first). Rec: yes.'
+        kind: bool
+        state: open
+      - id: Q2
+        prompt: 'Q2. The hub is this Mac (mbp2, already the bus hub): hub: mbp2 in fleet.yml after the join, Cherry the leaf, the bus link last as its own go. Rec: yes.'
+        kind: bool
+        state: open
