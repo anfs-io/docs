@@ -77,7 +77,6 @@ To write after shell-frameworks. The last plan is always "what anfs is" (decisio
 - [anfs-y3nnh](../items/anfs-y3nnh-yardstick-a-list-s-columns-from-quire-x.md) task, draft: yardstick: a list's columns from Quire (x-quire-summary), one definition of a field
 - [anfs-mdzl4](../items/anfs-mdzl4-opaque-ids-for-every-record-a-name.md) plan, draft: Opaque ids for every record, a name unique in its store, found by id or by address
 - [anfs-hir7r](../items/anfs-hir7r-linger-only-on-linux-a-stack-s-member.md) plan, draft: linger only on Linux: a stack's member this platform does not support is skipped, not fatal
-- [anfs-20z3d](../items/anfs-20z3d-anfs-claude-the-hooks-in-settings-json.md) bug, draft: anfs/claude: the hooks in settings.json name ~/.local/lib, not the package root
 - [anfs-h8y1b](../items/anfs-h8y1b-a-fresh-install-s-shell-the-agents-door.md) plan, draft: A fresh install's shell: the agents door brings anfs/zsh (or anfs/bash) for the login shell
 - [anfs-2l8z9](../items/anfs-2l8z9-how-the-parts-talk-one-word-per-channel.md) plan, done: How the parts talk: one word per channel, noun-then-verb code names, a page in core/docs
 - [anfs-jtecu](../items/anfs-jtecu-rename-the-builders-audience-to.md) task, done: Rename the builders audience to developers
@@ -93,4 +92,5 @@ To write after shell-frameworks. The last plan is always "what anfs is" (decisio
 - [anfs-8fwow](../items/anfs-8fwow-anfs-setup-exits-0-after-psm-apply.md) bug, done: anfs setup exits 0 after psm apply reports failures; install.sh then says complete
 - [anfs-9hqnm](../items/anfs-9hqnm-install-sh-opens-the-ui-in-the-browser.md) task, done: install.sh opens the ui in the browser at the end, unless headless or --no-ui
 - [anfs-5y0ck](../items/anfs-5y0ck-herdr-its-zsh-completion-calls-compdef.md) bug, done: herdr: its zsh completion calls compdef before compinit (a fresh user: command not found)
+- [anfs-20z3d](../items/anfs-20z3d-anfs-claude-the-hooks-in-settings-json.md) bug, done: anfs/claude: the hooks in settings.json name ~/.local/lib, not the package root
 <!-- /dsm:items -->

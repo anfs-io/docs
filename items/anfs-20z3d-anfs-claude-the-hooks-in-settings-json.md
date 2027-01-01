@@ -3,10 +3,11 @@ type: item
 id: anfs-20z3d
 title: "anfs/claude: the hooks in settings.json name ~/.local/lib, not the package root"
 kind: bug
-state: draft
+state: done
 unit_id: docs-cleanup
 name: horseshoe
 created_at: "2027-01-01T14:37:11+08:00"
+closed_at: "2027-01-01T14:48:42+08:00"
 generated: {by: claude, at: "2027-01-01T14:37:12+08:00"}
 ---
 
@@ -20,4 +21,5 @@ Cause: anfs/claude's settings writer (extensions packages/claude/home/.local/lib
 
 ### 2027-01-01
 
+- state: draft → done (claude): fixed in extensions, horseshoe-fix merged
 - fixed: job horseshoe-fix, extensions 14f481d (claude 0.14.1): hooks, statusLine and wsm's callback from anfs_lib_dir; settings.bats 12/12, claude tests 134/135 (hook.bats 58 fails on HEAD too); migrate's ~/ run path is kernel's, a follow-up
