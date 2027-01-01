@@ -83,6 +83,7 @@ To write after shell-frameworks. The last plan is always "what anfs is" (decisio
 - [anfs-836z7](../items/anfs-836z7-wsm-validate-fix-a-space-brought-into.md) plan, draft: wsm validate --fix: a space brought into line across its tools, each its own part
 - [anfs-4js21](../items/anfs-4js21-wim-show-prints-an-empty-tags-line-for.md) bug, draft: wim show prints an empty Tags: line for an item that has tags
 - [rgmx1le3xe](../items/rgmx1le3xe-a-setting-for-a-new-repository-remote-s.md) task, draft: A setting for a new repository remote's name, overriding docs-<id>
+- [43zj1tmiuo](../items/43zj1tmiuo-a-store-s-id-and-settings-in-store-yml.md) plan, draft: A store's id and settings in store.yml at its root; child stores inside one repository
 - [anfs-2l8z9](../items/anfs-2l8z9-how-the-parts-talk-one-word-per-channel.md) plan, done: How the parts talk: one word per channel, noun-then-verb code names, a page in core/docs
 - [anfs-jtecu](../items/anfs-jtecu-rename-the-builders-audience-to.md) task, done: Rename the builders audience to developers
 - [anfs-yf77n](../items/anfs-yf77n-retire-chorus-from-the-live-documents.md) task, done: Retire chorus from the live documents
