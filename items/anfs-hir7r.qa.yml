@@ -1,0 +1,14 @@
+# The questions of anfs-hir7r and their answers (FORMAT.md 2.10). Written by dsm ask and
+# dsm answer (the ui's answer panel is dsm answer): not by hand.
+type: qa
+record_id: anfs-hir7r
+rounds:
+  - round: 1
+    asked_by: claude
+    session_id: bb8e0cfc
+    asked_at: "2027-01-01T14:34:27+08:00"
+    questions:
+      - id: Q1
+        prompt: 'Q1. anfs/linger becomes Linux only (platforms: [linux]); a stack''s member, setup''s base or a dependency this platform does not support is skipped and shown as skipped in the plan; a package asked for by name on the wrong platform still fails. Reverses anfs-fdl9a''s every-platform choice. Rec: yes.'
+        kind: bool
+        state: open
