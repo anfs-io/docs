@@ -3,10 +3,11 @@ type: item
 id: anfs-dxjx7
 title: "anfs-model: Anfs::Item's key is :ref, which no answer fills: updates send no id"
 kind: bug
-state: draft
+state: done
 unit_id: docs-cleanup
 name: hayloft
 created_at: "2027-01-01T14:52:08+08:00"
+closed_at: "2027-01-01T15:07:04+08:00"
 generated: {by: claude, at: "2027-01-01T14:52:09+08:00"}
 ---
 
@@ -21,4 +22,5 @@ Report c763fa51 from cnfs/technical (claude:5d0f0601).
 
 ### 2027-01-01
 
+- state: draft → done (claude): fixed in sdk 4bdbda1, kernel 1bcdf07a
 - fixed: job hayloft-fix, sdk 4bdbda1, kernel 1bcdf07a (vendored): the generator's key is a field the show's record fills; model rake 164 runs 0 failures; ui suite 4 fail on main too. Left: stm stack's show answers rows (a destroy after find sends nil)
