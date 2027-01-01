@@ -51,7 +51,10 @@ rounds:
       - id: Q6
         prompt: 'Q8. The home is named by the layering rule, the artifact''s layer, not who builds it: a tool any host uses is anfs''s; what serves Rails apps on Partitia is cnfs''s; only the consumer''s own use stays with the consumer. A capability that spans layers splits, each part its own component in its own home (e.g. a CLI package in anfs, its Rails adapter in cnfs). Rec: yes.'
         kind: bool
-        state: open
+        state: withdrawn
+        answered_by: claude
+        answered_at: "2027-01-01T09:19:30+08:00"
+        note: asked again as Q9-Q12 (dsm ask numbers from the qa file; the body's Q1-Q6 are rubber's earlier questions)
       - id: Q7
         prompt: 'Q9. Q6 applies with cnfs as the home as it does with anfs: incubated in a child space of cnfs/technical on cnfs''s store, reviewed by cnfs''s coordinator against its own checklist. It is cnfs''s process, so it is raised with cnfs/technical as an interaction (agm interaction create) for its coordinator to agree. Rec: yes.'
         kind: bool
