@@ -4,6 +4,7 @@ id: anfs-c0e8d
 title: "Upstreaming: a consumer builds for anfs and hands over code, docs and items in one move"
 kind: plan
 state: draft
+needs: person
 unit_id: workflow
 name: rubber
 created_at: "2026-12-31T12:10:49+08:00"
@@ -39,3 +40,33 @@ Two tracks, as open source has (a pull request for a change; incubation for a do
 
 **Decided:** (the person, 2026-12-31) Q6, reversing Q1-Q4's "build downstream, then move": a capability meant for anfs is incubated upstream from the start. Its component (today a unit; `owner:` naming its maintainer, e.g. rws, as CODEOWNERS) is the lasting record of what it is; its epic is the building of it; both in anfs's store. The consumer works from a child space of anfs/technical (kebab, anfs-wyuw9: e.g. anfs/technical/cloud for rws's ctm, cim and the provider; anfs/technical/google for Roteoh's) on the parent's store, its coordinator the consumer's agent, seated by hrm, filing within its component. Their code goes on job branches in anfs's repos, merged to main only after anfs's review against the checklist (the pull request), under the space's approvals; they consume it live from the linked sources at once. What stays downstream is only their use of it (deployments, values, credentials, product glue). What is already built downstream (ctm, cim, the provider, Roteoh's Google Cloud work) moves once (`ppm move` with history; items and documents by a store-to-store move, old ids kept as `moved_to:`). Q1-Q4 are superseded; Q5 (the first incubations) stays open, reframed by Q6.
 
+
+## When the home changes
+
+Checked 2027-01-01 against the person's case: Roteoh's gam work (Google Workspace), whose home may
+be cnfs (Roteoh's HR app Roster is built on it) rather than anfs. Q6 assumes the home is known when
+incubation starts. When it is not, or changes, what Q6 set up moves, each part at its own cost:
+
+- **The child space**: `wsm move` takes it (and those under it) to another source with its history;
+  its address follows the organisation (anfs/technical/google to cnfs/technical/google), its id with it. Cheap.
+- **The packages**: `ppm move` replays the history, but the address changes with no alias (anfs/gam
+  was split out to roteoh/gam this way, talc anfs-xd0jk), and it is refused while anything in anfs
+  depends on it (anfs never depends downward). It replays the source's main only: code still on an
+  unmerged job branch does not move.
+- **Items and documents**: no store-to-store move exists (the body's Q4, never built); talc's
+  hand-overs to rws/technical and roteoh/technical re-created them by hand, ours dropped with "moved to".
+- **Trailers**: cheap. A `Dsm-Item: anfs-...` in moved history resolves by its prefix from any store
+  on the host (`dsm resolve anfs-k61py` from cnfs/technical and roteoh/technical: found), while
+  anfs's item stays, dropped, with its pointer.
+- **Jobs**: an agm job belongs to its organisation and repositories; none moves: remove it, start anew.
+
+Weighed: a changeable `destination` field (cheap to write, each move still costs the above, and it
+invites a late decision); a neutral sandbox organisation (every capability pays a move: the hand-over
+Q6 reversed); cheap moves first-class (worth building for the rare case, not as the plan); a home
+gate, nothing set up upstream until the design review names the home by the layering rule. The gate
+wins: the common case pays nothing, the rare one a single move. gam today is roteoh/gam in
+roteoh/extensions, its items in roteoh/technical's store: nothing sits under anfs, so it waits at the gate.
+
+**Needs the person:** the answer panel's Q1-Q4 (the gate; the home by the layering rule; cnfs as a
+home; a wrong home's move and two items for the missing moves). They are numbered from 1 there:
+the body's Q1-Q6 above were never in the panel.
