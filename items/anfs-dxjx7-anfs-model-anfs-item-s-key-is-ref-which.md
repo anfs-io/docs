@@ -1,0 +1,18 @@
+---
+type: item
+id: anfs-dxjx7
+title: "anfs-model: Anfs::Item's key is :ref, which no answer fills: updates send no id"
+kind: bug
+state: draft
+unit_id: docs-cleanup
+name: hayloft
+created_at: "2027-01-01T14:52:08+08:00"
+generated: {by: claude, at: "2027-01-01T14:52:09+08:00"}
+---
+
+# anfs-model: Anfs::Item's key is :ref, which no answer fills: updates send no id
+
+  anfs-model: an item cannot be changed. Anfs::Item's key is :ref since f70e276 (generated/wim.rb, key: :ref), and no answer of wim.item.show or wim.item.list fills ref: key and to_param are nil, so save sends wim.item.update without an id (seen: {space, assignment: [state=ready], if}), and destroy and the run verbs take the same nil. Read only, cnfs-dak1: id 'cnfs-dak1', ref nil, by find and by where. Wanted: key :id (show's param ref may stay), and a test that an update sends the id; ours caught it in partitia-anfs's system tests (writes_test.rb:28). We do not work around it.
+
+
+Report c763fa51 from cnfs/technical (claude:5d0f0601).
