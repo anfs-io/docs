@@ -42,3 +42,16 @@ rounds:
         prompt: 'One migration, one go, instead of two: hold thistle''s live migration to 3.3 (ids for every record, files <id>-<slug>), and move the stores once to the next format, which does the ids, the two directories and store.yml together, its references and links rewritten, tested on copies of every real store on this host first. Yes?'
         kind: bool
         state: open
+  - round: 3
+    asked_by: claude
+    session_id: bb8e0cfc
+    asked_at: "2027-01-02T04:46:24+08:00"
+    questions:
+      - id: Q6
+        prompt: A store is a directory with .anfs/store.yml, its id in that file (.anfs/id folded in); .anfs/ is the one reserved name and can hold anfs's other files for the store. Every record, item or document, is in one directory, <id>-<slug>.md with its attachments beside it, its type and kind in the front matter only; the kinds' directories (units/, reports/, adr/, ...) go. A child store is any directory below with its own .anfs/ (backend/.anfs/store.yml). Yes?
+        kind: bool
+        state: open
+      - id: Q7
+        prompt: 'Where the records'' one directory is: a) visible, records/ beside .anfs/ (backend/records/ in a child store), so people, editors, Obsidian and search tools (rg, fd skip dot directories by default) see them; reserved names .anfs and records. b) inside .anfs/ (.anfs/records/), hidden, so a store sits in any repository (a code repository''s own) without a visible directory, and .anfs is the only reserved name. Rec: a. Answer true for a, false for b.'
+        kind: bool
+        state: open
