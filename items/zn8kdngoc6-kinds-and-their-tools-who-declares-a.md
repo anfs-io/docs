@@ -1,0 +1,49 @@
+---
+type: item
+id: zn8kdngoc6
+title: "Kinds and their tools: who declares a kind, which kinds a store takes, delivery across spaces"
+kind: plan
+state: draft
+unit_id: docs-cleanup
+name: caddy
+created_at: "2027-01-02T06:00:47+08:00"
+generated: {by: claude, at: "2027-01-02T06:00:48+08:00"}
+---
+
+# Kinds and their tools: who declares a kind, which kinds a store takes, delivery across spaces
+
+## What
+
+The person, 2027-01-02: which tool supports which Quire type and kind, where a kind's schema
+lives, how a new producer (hrm, fleet) adds its kinds, which kinds each space's store takes (ADRs
+belong to technical, not marketing), and how a document made in one space reaches another (a
+weekly technical summary to marketing). Commands and placement come after spigot's build
+(43zj1tmiuo), which keeps Quire's schemas in the quire package for now.
+
+## Today (read-only research, 2027-01-02)
+
+| Type / kind | Declared by | Writer |
+|---|---|---|
+| item: plan, bug, idea, task, epic | wim's record kind `items` | wim (through dsm record) |
+| document: unit, its feature and decision parts | wim `units` | wim |
+| document: report | rsm `reports` | rsm |
+| document: release | dsm's docs glob; Quire's `generated.by: vrm` | vrm (`dsm doc create`) |
+| document: context | dsm's docs glob; Quire's `generated.by: cxm` | cxm |
+| document: adr, standard, guide, note, roadmap, deliverable, glossary | dsm `docs` | `dsm doc` |
+| document: research, review, findings, log, transcript | none (attachments) | `dsm doc create --attach`, by hand |
+| notice, question (not Quire's) | dsm `register`, `questions` | `dsm notice`, `dsm ask` |
+
+- Every schema is the quire package's; no tool ships its kinds' schema. The tool of a kind is in
+  Quire's `generated.by` for report, release and context, not in the tool's package.yml (concert,
+  anfs-860hm Q9, decided package.yml). dsm hard-codes six kinds' directories (`docs.sh:68-80`,
+  moot after spigot) and keeps ADR and glossary logic (cream, anfs-d9ylx, kiv).
+- A new producer today edits quire (its kind and fields) and registers a record kind in its
+  package.yml, as rsm does. hrm and fleet write no records: hrm keeps people and seats, fleet its
+  nodes as instances.
+- Scoping: a store can add document kinds (`docs.types`), never restrict them: an ADR in
+  marketing's store passes dsm validate. venture Q28 decided an organisation's valid values (its
+  kinds, its states) are the store's; pasture Q6 a put them in `quire.yml`, built for states and
+  tags only.
+- Routing: the register's notices (FORMAT.md 2.12) are the one built-in channel across spaces,
+  pull and a badge; rsm's `audience` is a seat in the report's own space and rsm delivers nothing;
+  agm messages reach a coordinator. Nothing sends a report's entry to another space.
