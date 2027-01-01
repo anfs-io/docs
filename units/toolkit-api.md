@@ -177,6 +177,7 @@ Plans: `../items/anfs-tz42-rpc.md`, `02-socket`; then anfs-ui's client (plan 04,
 - [anfs-2ie2u](../items/anfs-2ie2u-anfs-model-associations-from-quire-s.md) plan, draft: anfs-model associations from Quire's schema, across stores; then an ORM-over-git gem
 - [anfs-lhj86](../items/anfs-lhj86-how-a-tool-calls-other-tools-and.md) plan, draft: How a tool calls other tools and containers: the best practice, from cnfs-2r0u
 - [anfs-2080u](../items/anfs-2080u-wsm-cxm-rsm-and-the-ui-s-missing-not.md) task, draft: wsm, cxm, rsm and the ui's missing?: not found as 66, core's code (after jackdaw)
+- [anfs-rn44y](../items/anfs-rn44y-anfs-model-a-client-per-relation-kept-by.md) plan, draft: anfs-model: a client per relation, kept by its records, associations and writes
 - [anfs-l9ep](../items/anfs-l9ep-ui-in-core.md) plan, done: ui-in-core — log
 - [anfs-smnb](../items/anfs-smnb-socket.md) plan, done: The socket: `anfs rpc` reachable from containers, and pcm's grant
 - [anfs-tz42](../items/anfs-tz42-rpc.md) plan, done: `anfs rpc`: the toolkit's API as a filter
