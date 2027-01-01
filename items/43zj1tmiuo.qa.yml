@@ -11,7 +11,10 @@ rounds:
       - id: Q1
         prompt: 'store.yml at the store''s root replaces .anfs/: it holds the store''s id (the current .anfs/id value, moved in, so indexes and cross-store references do not change) beside prefix, format and the glossary settings; commits-map.tsv moves beside it. A format step (dsm migrate) moves the five stores on this host, tested on copies of each first. Yes?'
         kind: bool
-        state: open
+        state: withdrawn
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T04:46:22+08:00"
+        note: 'replaced by Q6: the person''s idea (2027-01-02) keeps .anfs/ as the store''s marker, the id folded into .anfs/store.yml'
       - id: Q2
         prompt: A child document store is any directory below a store's root with its own store.yml (backend/, frontend/); the parent's records and documents stop at it. Its name may not be a directory a kind declares (items, units, reports, releases, notices, adr, standards today), read from the kinds register rather than a fixed list, so a new kind's directory is reserved too. Yes?
         kind: bool
