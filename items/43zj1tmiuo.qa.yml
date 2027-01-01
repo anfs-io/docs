@@ -98,4 +98,7 @@ rounds:
       - id: Q12
         prompt: 'The index is built from Quire''s schemas, with no front matter stored as JSON: a records table of every record (id, path, type, kind, name, title, created_at, updated_at, blob and commit sha); a table per type (items, documents) with every field the type declares as a column, indexed where it is filtered on; a table per kind for the fields Quire gives that kind alone (x-quire-kinds); list and map fields (tags, blocked_by_ids, refs, external_blocked_by) in child tables. Every field must then be declared: Quire''s schemas go from additionalProperties: true to false, so an undeclared field fails dsm validate, and a store''s own fields are declared in its quire.yml and become columns of its tables (the four real stores'' items have no undeclared field today). updated_at is the last commit that changed the file, created_at the front matter''s, else its first commit, never a file''s mtime. A new kind or field is a table or column, never code: the index''s version is the schemas'' hash, and a change rebuilds it. Yes?'
         kind: bool
-        state: open
+        state: withdrawn
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T05:36:40+08:00"
+        note: 'replaced by Q13: x- keys allowed, as OKF''s producers need (the OKF evaluation, 2027-01-02)'
