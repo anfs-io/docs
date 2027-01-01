@@ -18,7 +18,10 @@ rounds:
       - id: Q2
         prompt: 'Which kinds a store takes is the store''s: store.yml''s kinds (per type, an allow-list), a child store taking its parent''s unless it sets its own, every kind when none is set; dsm validate fails a record of a kind its store does not take, and dsm doc create, wim and rsm refuse to write one. anfs/technical''s store takes adr; marketing''s does not. Yes?'
         kind: bool
-        state: open
+        state: withdrawn
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T06:39:05+08:00"
+        note: 'replaced by Q10: a store''s kinds computed from its space''s skills, never stored (the person, 2027-01-02)'
       - id: Q3
         prompt: 'Delivery across spaces goes through the register: a producing tool''s entry names where its record goes (rsm: deliver_to: <space>/<role>, a seat of that space, hrm''s), and writing the record posts a notice to that space with the record as its document. The receiving space sees it in its Home and register, and its coordinator wakes on notice.posted (an agm route), so marketing''s person or agent gets technical''s weekly summary with no new channel. Yes?'
         kind: bool
