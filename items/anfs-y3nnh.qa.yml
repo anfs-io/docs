@@ -22,3 +22,12 @@ rounds:
         answered_by: human:rjayroach
         answered_at: "2027-01-01T08:35:02+08:00"
         value: true
+  - round: 2
+    asked_by: claude
+    session_id: bb8e0cfc
+    asked_at: "2027-01-01T09:28:05+08:00"
+    questions:
+      - id: Q3
+        prompt: 'Q3. dsm''s doc list and decision list to Quire too: superseded_by becomes Quire''s string (dsm has a list), generated and verified Quire''s maps (dsm has words), their readers updated (dsm''s ui plugin, the SDK). Rec: yes.'
+        kind: bool
+        state: open
