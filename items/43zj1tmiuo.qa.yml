@@ -82,7 +82,11 @@ rounds:
       - id: Q9
         prompt: 'The records'' directory and the clone''s name together, since the clone named store (judge Q8) holding a directory named store reads marketing/store/store/: a) the clone store, the records records/ (marketing/store/records/, marketing/store/backend/records/); b) the clone docs, the records store/ (marketing/docs/store/, marketing/docs/backend/store/); c) both store, accepting store/store/. Rec: a. Answer true for a, false for another (say which in the note).'
         kind: bool
-        state: open
+        state: answered
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T05:48:32+08:00"
+        value: true
+        note: 'a: the clone store, the records records/'
       - id: Q10
         prompt: 'A child space''s store is a child store in its parent''s repository at the same relative path as the space (anfs/technical/backend: the parent''s clone''s backend/), and the child space gets a link to it made by wsm. Its dsm block names it as the parent''s repository and that path, so the link is declared, never guessed; moving the child space moves that directory in one commit, its ids unchanged. Yes?'
         kind: bool
