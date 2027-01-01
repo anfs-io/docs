@@ -3,10 +3,11 @@ type: item
 id: anfs-5y0ck
 title: "herdr: its zsh completion calls compdef before compinit (a fresh user: command not found)"
 kind: bug
-state: draft
+state: done
 unit_id: docs-cleanup
 name: vole
 created_at: "2027-01-01T14:33:12+08:00"
+closed_at: "2027-01-01T14:39:11+08:00"
 generated: {by: claude, at: "2027-01-01T14:33:13+08:00"}
 ---
 
@@ -20,5 +21,6 @@ The snippet calls compdef whenever ANFS_CLI_SHELL is zsh, but compdef exists onl
 
 ### 2027-01-01
 
+- state: draft → done (claude): fixed in extensions 5c741a0
 - fixed: job vole-fix, extensions 5c741a0 (herdr 0.7.1)
   shell.bats 11/11 (the new real-zsh test among them); packages/herdr/tests 46/47, session-host.bats 35 fails on main too. by claude, 2027-01-01
