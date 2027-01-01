@@ -121,7 +121,10 @@ rounds:
       - id: Q14
         prompt: 'Delivery across spaces is publish and subscribe, declared on seats (a seat: a position in a space, held by a person or an agent, with a role; hrm''s). A seat publishes some of what it writes (a kind, and which records of it: an rsm entry''s name, a tag), and a seat subscribes to what it wants (a kind and a publisher: another space and its role). When a published record is written, each subscribed seat gets a notice in the register addressed to its space and role, with the record as its document, and the seat''s holder is woken (an agm route for an agent; Home for a person). Only what a seat publishes can be subscribed to: the publisher keeps the gate, as the register''s grants do now. No new channel: the register and agm routes carry it. Yes?'
         kind: bool
-        state: open
+        state: withdrawn
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T07:55:59+08:00"
+        note: 'replaced by Q16-Q17: a seat needs a person (hrm''s seat requires person:), and anfs does not require a person in every space; the coordinator, an agent, is the one position every space has (the person, 2027-01-02)'
       - id: Q15
         prompt: 'Where a seat''s publishes and subscribes are written: a) on the seat, in the space''s hrm block (space.yml, beside role and person: {role: Head of Marketing, person: maria, subscribes: [...]}); b) on the role, once for the organisation (every Head of Marketing subscribes to the weekly technical summary), the seat taking its role''s; c) both, the seat adding to its role''s. Rec: c. Answer true for c, false for another (say which in the note).'
         kind: bool
