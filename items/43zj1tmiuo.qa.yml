@@ -57,4 +57,7 @@ rounds:
       - id: Q7
         prompt: 'Where the records'' one directory is: a) visible, records/ beside .anfs/ (backend/records/ in a child store), so people, editors, Obsidian and search tools (rg, fd skip dot directories by default) see them; reserved names .anfs and records. b) inside .anfs/ (.anfs/records/), hidden, so a store sits in any repository (a code repository''s own) without a visible directory, and .anfs is the only reserved name. Rec: a. Answer true for a, false for b.'
         kind: bool
-        state: open
+        state: withdrawn
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T04:54:52+08:00"
+        note: 'replaced by Q8-Q10: the person''s layout of 2027-01-02, store.yml at the root and one directory of records, no .anfs/'
