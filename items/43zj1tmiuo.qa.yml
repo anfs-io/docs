@@ -15,7 +15,10 @@ rounds:
       - id: Q2
         prompt: A child document store is any directory below a store's root with its own store.yml (backend/, frontend/); the parent's records and documents stop at it. Its name may not be a directory a kind declares (items, units, reports, releases, notices, adr, standards today), read from the kinds register rather than a fixed list, so a new kind's directory is reserved too. Yes?
         kind: bool
-        state: open
+        state: withdrawn
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T04:39:45+08:00"
+        note: 'replaced by Q4: with two directories, the reserved names are items and documents, not every kind''s directory'
       - id: Q3
         prompt: 'wsm repo create stops writing .anfs/id into every repository it makes: only the stores and rjayroach''s infra have one, and only dsm reads it. A store''s id is its store.yml''s; a repository''s identity is its entry in space.yml. Yes?'
         kind: bool
