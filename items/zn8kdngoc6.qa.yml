@@ -27,3 +27,24 @@ rounds:
         prompt: hrm and fleet produce records only for what people read (a review, a node's report), as document kinds of their own (Q1); their state stays instances (people, seats, nodes), never records. Yes?
         kind: bool
         state: open
+  - round: 2
+    asked_by: claude
+    session_id: bb8e0cfc
+    asked_at: "2027-01-02T06:23:53+08:00"
+    questions:
+      - id: Q5
+        prompt: 'A kind is declared by exactly one package or skill of ours: a tool''s in its package.yml (with the tool that writes it, concert Q9), a skill''s in its skill.yml under produces: (each kind, its type, a schema file for its fields beside the skill; skill.yml''s kind: keeps meaning original/derived/adopted). A third party''s skill brings a kind only through an adopted or derived skill of ours carrying that skill.yml. Quire keeps the two types, their shared fields and the plain kinds (adr, guide, note...), and composes the declared schema files into each type''s schema; Quire''s generated.by bindings move to the declarations. Yes?'
+        kind: bool
+        state: open
+      - id: Q6
+        prompt: 'The kinds available are computed from what is installed, as ppm''s section declarations are: on the machine, those declared by its installed packages and skills; in a space, those plus the skills installed for it (psm.skills). A command lists them (dsm kind list [--space]), the store''s list (Q2) is chosen from its space''s, and dsm refuses a kind that is not available or that the store does not take. Yes?'
+        kind: bool
+        state: open
+      - id: Q7
+        prompt: Pocock's tracker-routed skills (wayfinder, to-spec, to-tickets, triage) write through a tracker doc we ship against wim, with a frontier list (kk68 option c, decided 2026-12-16, never built), so their output lands as items and units with no new kinds; built after spigot. Yes?
+        kind: bool
+        state: open
+      - id: Q8
+        prompt: 'A kind''s declaration may name its handler, and dsm doc <kind> ... dispatches to it, as anfs <noun> passes through to the tool the kinds register names: a new kind gets its own subcommands without a tool of its own. After spigot. Yes?'
+        kind: bool
+        state: open
