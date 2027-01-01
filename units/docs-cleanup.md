@@ -85,6 +85,7 @@ To write after shell-frameworks. The last plan is always "what anfs is" (decisio
 - [rgmx1le3xe](../items/rgmx1le3xe-a-setting-for-a-new-repository-remote-s.md) task, draft: A setting for a new repository remote's name, overriding docs-<id>
 - [43zj1tmiuo](../items/43zj1tmiuo-a-store-s-id-and-settings-in-store-yml.md) plan, draft: A store's id and settings in store.yml at its root; child stores inside one repository
 - [zn8kdngoc6](../items/zn8kdngoc6-kinds-and-their-tools-who-declares-a.md) plan, draft: Kinds and their tools: who declares a kind, which kinds a store takes, delivery across spaces
+- [0ric1quwe8](../items/0ric1quwe8-kernel-tests-under-agm-job-run-fail-at.md) bug, draft: Kernel tests under agm job run fail at main: seed_kinds sees /private/tmp against /tmp
 - [anfs-2l8z9](../items/anfs-2l8z9-how-the-parts-talk-one-word-per-channel.md) plan, done: How the parts talk: one word per channel, noun-then-verb code names, a page in core/docs
 - [anfs-jtecu](../items/anfs-jtecu-rename-the-builders-audience-to.md) task, done: Rename the builders audience to developers
 - [anfs-yf77n](../items/anfs-yf77n-retire-chorus-from-the-live-documents.md) task, done: Retire chorus from the live documents
