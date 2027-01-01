@@ -31,6 +31,8 @@ Supersedes document.schema.yml's "a unit's id is its name" and "a standalone doc
 
 ### 2027-01-01
 
+- landed: job thistle-ids, kernel 082e0df1..c9adffa3, sdk 4ba41e4
+  Fix round (kernel c9adffa3): references read under LC_ALL=C (the towc break), warnings never written into the index SQL in JSON mode, a bare word a link only if id-shaped with a digit and a letter or an old prefix the host uses, moved-directory links followed. Verified on copies of all four real stores, then live after the merge: wim list 0-2 s warm (anfs first list 18 s, the one-time schema 18->19 rebuild); ui items page 200 in 4 s. refs, scale, migrate33, ids bats rerun: all ok. Pushed kernel c9adffa3, sdk 4ba41e4. The live migration to 3.3 waits on the go. coordinator, 2027-01-01.
 - thistle (job thistle-ids): built, tests as on main; the merge waits on the person (the live ui)
   Built on the job thistle-ids (kernel 7436591c..7b4ce216 on 1bcdf07a, sdk 4ba41e4 on 4bdbda1), not merged (`agm job merge -n thistle-ids` would ff kernel 6 and sdk 1):
 
