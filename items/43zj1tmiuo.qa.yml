@@ -34,7 +34,10 @@ rounds:
       - id: Q4
         prompt: 'A store''s layout follows Quire''s two types: items/ holds every item and documents/ every document (units, reports, releases, ADRs, standards, notes, guides, research...), each <id>-<slug>.md with its attachments beside it; the kind is in the front matter only. At the store''s root: store.yml, index.md (OKF''s) and README.md. Kinds'' own directories (units/, reports/, releases/, adr/, standards/, notes/...) go: a file with a type: outside its type''s directory fails dsm validate. A child store is any other directory with its own store.yml, so the only reserved names are items and documents. Yes?'
         kind: bool
-        state: open
+        state: withdrawn
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T04:46:23+08:00"
+        note: 'replaced by Q6 and Q7: items and documents in one directory'
       - id: Q5
         prompt: 'One migration, one go, instead of two: hold thistle''s live migration to 3.3 (ids for every record, files <id>-<slug>), and move the stores once to the next format, which does the ids, the two directories and store.yml together, its references and links rewritten, tested on copies of every real store on this host first. Yes?'
         kind: bool
