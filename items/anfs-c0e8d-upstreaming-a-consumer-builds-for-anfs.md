@@ -67,6 +67,6 @@ gate, nothing set up upstream until the design review names the home by the laye
 wins: the common case pays nothing, the rare one a single move. gam today is roteoh/gam in
 roteoh/extensions, its items in roteoh/technical's store: nothing sits under anfs, so it waits at the gate.
 
-**Needs the person:** the answer panel's Q1-Q4 (the gate; the home by the layering rule; cnfs as a
-home; a wrong home's move and two items for the missing moves). They are numbered from 1 there:
-the body's Q1-Q6 above were never in the panel.
+**Needs the person:** Q9-Q12 (the gate; the home by the layering rule; cnfs as a
+home; a wrong home's move and two items for the missing moves). Q1-Q6 are the body's earlier
+questions; the panel's Q1-Q8 are withdrawn asks of these same four.
