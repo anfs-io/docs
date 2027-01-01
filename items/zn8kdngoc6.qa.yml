@@ -25,7 +25,10 @@ rounds:
       - id: Q3
         prompt: 'Delivery across spaces goes through the register: a producing tool''s entry names where its record goes (rsm: deliver_to: <space>/<role>, a seat of that space, hrm''s), and writing the record posts a notice to that space with the record as its document. The receiving space sees it in its Home and register, and its coordinator wakes on notice.posted (an agm route), so marketing''s person or agent gets technical''s weekly summary with no new channel. Yes?'
         kind: bool
-        state: open
+        state: withdrawn
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T06:39:09+08:00"
+        note: 'the person, 2027-01-02: producing and consuming reports across spaces is a separate concern, rsm''s, later'
       - id: Q4
         prompt: hrm and fleet produce records only for what people read (a review, a node's report), as document kinds of their own (Q1); their state stays instances (people, seats, nodes), never records. Yes?
         kind: bool
