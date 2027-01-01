@@ -91,7 +91,11 @@ rounds:
       - id: Q11
         prompt: 'Skills are the only thing that declares a kind. Every skill ships one way, ours or a third party''s (adopted or derived in a source of ours), with a skill.yml whose quire: block lists each kind it writes, its type (item or document) and its Quire schema file, shipped in the skill''s directory and linked into the place dsm reads schemas from when the skill is installed. A package declares its tool and installs the tool''s skill (wim''s skill: plan, bug, task, idea, epic; dsm''s: the plain documents; rsm''s: report). One kind belongs to one skill; Quire keeps only the two types and their shared fields; the schema is what the index''s tables and the front matter are built from. Yes?'
         kind: bool
-        state: open
+        state: answered
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T07:12:36+08:00"
+        value: true
+        note: 'the person said ''spigot Q10 through 12'': only caddy has Q10-Q12 open (spigot''s Q11-Q12 were withdrawn), so read as caddy''s'
       - id: Q12
         prompt: 'Behaviour is declared per kind as capabilities, each implemented once in the store''s engine for items and documents alike: workflow (states in categories, the moves allowed, closed_at and a log line on a move: today wim''s, read from Quire and quire.yml), log, sections, rollup (an epic done when its items are), progress (commits naming it; done refused while they are unmerged). A document''s lifecycle (an ADR proposed to accepted, today separate code in dsm) becomes its workflow. A kind''s schema names the capabilities it has; a new kind needs no code. Whether wim stays as the items'' commands or folds into dsm is decided after spigot (it reverses the wim split, anfs-rp3dk). Yes?'
         kind: bool
