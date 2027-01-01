@@ -435,7 +435,10 @@ field's history), kept in SQLite only and never written to a file.
 
 ### prefix
 
-A store's items' id prefix, which is also its name.
+A store's name, its label in `dsm store list` and `--store`. Ids given before format 3.3 start with
+it; it names no id now and a store is never found from one.
+
+- Decided: anfs-mdzl4
 
 ### tree
 
