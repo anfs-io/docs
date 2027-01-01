@@ -11,4 +11,7 @@ rounds:
       - id: Q1
         prompt: Should the id generator draw again until an id has at least one digit and one letter, so every new id is found when written bare in prose? About 3.8% of ids today have no digit and are missed bare (qualified or linked they still resolve); it narrows '10 random base36' slightly.
         kind: bool
-        state: open
+        state: answered
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T05:48:16+08:00"
+        value: true
