@@ -35,3 +35,10 @@ is not a standard place. A repository can then hold more than one store: a direc
 ## Questions
 
 See anfs-836z7 Q7 for the remote's name (`docs-<id>`, the store's id), which this keeps.
+
+## Log
+
+### 2027-01-02
+
+- the index reviewed for the layout change (coordinator, 2027-01-02)
+  One SQLite database per store in dsm's cache (~/.cache/anfs/tools/dsm/<store id>.sqlite3; anfs's 44 MB), never in the repo, rebuilt from git. Tables: records (items 1217, units 47, reports 7: front matter whole as JSON, body in FTS5), docs (293 other .md, type from front matter), attachments 406, questions 151, notices, commits 7454 with trailers and commit_items (progress), links 12984 and record_links (references), events 29989, record_changes 12720 (field history). Every read checks freshness with one git status, one for-each-ref per repo and one stat of the event cursor, and re-reads only changed paths. Counts are SQL count(*): kind by state over anfs's items in 37 ms; no file listing or grep. What the layout change touches: the index tells a file's role by its path (index.sh _idx_kind, format/records.sh: the items' and units' declared directories, notices/), and records.type holds the directory's kind name (items, units, reports), which wim's items.sh and views.sql and 29 queries filter on. With one directory the role comes from the front matter's type and kind, read already; records gains type (item, document) and kind columns. Optional: kind and state as indexed columns generated from front_matter (json_extract has no index; 37 ms today). A flat directory costs nothing per read (only changed paths are read); attachments are still told by <id>-<slug>.<part>.
