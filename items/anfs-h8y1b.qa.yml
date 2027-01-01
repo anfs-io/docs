@@ -23,7 +23,11 @@ rounds:
       - id: Q2
         prompt: 'Q2. No shell package by default. install.sh adds a second marked block, PATH only (anfs''s bin directories, no shell start), to ~/.zshenv for zsh, so non-interactive and SSH shells find the tools; implode takes it out as it does the rc''s block; --no-modify-rc skips it. bash already has its block in ~/.bashrc. A user without compinit keeps no completion: their shell''s choice. Rec: yes.'
         kind: bool
-        state: open
+        state: answered
+        answered_by: human:rjayroach
+        answered_at: "2027-01-01T16:11:26+08:00"
+        value: true
+        note: 'bash too, not just zsh (the person): bash''s PATH-only block goes at the top of ~/.bashrc, before a distro''s interactive-only guard (Debian''s returns early for non-interactive shells, so an SSH command never reaches a block at the end), and in ~/.profile for login shells'
   - round: 3
     asked_by: claude
     session_id: bb8e0cfc
