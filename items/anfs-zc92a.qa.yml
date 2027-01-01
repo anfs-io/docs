@@ -11,7 +11,11 @@ rounds:
       - id: Q1
         prompt: 'Q1. The organisation Cherry''s fleet is: roteoh, its fleet repo roteoh/operations/roteoh-operations (a private GitHub repo maxcole/roteoh-operations you create first). Rec: yes.'
         kind: bool
-        state: open
+        state: answered
+        answered_by: human:rjayroach
+        answered_at: "2027-01-01T14:29:58+08:00"
+        value: false
+        note: 'The organisation is roteoh, but not that repo: maxcole/roteoh-operations is deleted (it predates the document changes). The fleet repo goes in Roteoh''s own GitHub organisation, set up step by step as its own go, after the install path is straightened out on Cherry.'
       - id: Q2
         prompt: 'Q2. The hub is this Mac (mbp2, already the bus hub): hub: mbp2 in fleet.yml after the join, Cherry the leaf, the bus link last as its own go. Rec: yes.'
         kind: bool
