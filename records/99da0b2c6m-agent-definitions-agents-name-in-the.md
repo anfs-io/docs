@@ -505,7 +505,7 @@ glossary commits merged in order.
 - [x] T005 claude's, opencode's and pi's blocks; the argv function; `harness.bats`
 
 ### Stage 3
-- [ ] T006 `agm model list|show` over `anfs feed row list models-dev`; the lookup; `models.bats`
+- [x] T006 `agm model list|show` over `anfs feed row list models-dev`; the lookup; `models.bats`
 
 ### Stage 4
 - [ ] T007 `roles.schema.yml` at `properties.roles`; `wsm section set <space> roles`
@@ -542,6 +542,9 @@ glossary commits merged in order.
 
 ### 2027-01-02
 
+- stage 3 built: agm model list|show over the models-dev feed, the lookup
+  Job basin-models, kernel 6dabe77f (not merged): agm's lib/anfs/tools/agm/model.sh over `anfs feed row list models-dev --json` alone (--search to narrow, the exact provider and id matched in agm). agm model list [<provider>] [--reasoning] [--harness <h>] [--max-in <usd>] [--all] (MODEL CONTEXT OUTPUT IN_USD OUT_USD CACHE_USD EFFORTS RELEASED HARNESSES; HARNESSES the installed harnesses whose model.providers take it; --harness any harness's, installed or not; deprecated only with --all; no rows: one warning, empty, 0); agm model show <provider>/<id> [--effort] (every field, the feed's loaded_at, each installed harness's argv; not in the feed 1, an effort not the model's 64, a harness lacking the level left out with a warning). _agm_model_find and _agm_model_check for stages 4 and 6 (alias unchecked and silent; no rows or an unreadable feed unchecked with AGM_WARN). packages/agm/tests/models.bats 8/8 (the real anfs, the checkout linked as anfs/kernel, fixtures/models-dev.json loaded by anfs feed refresh); harness.bats 5/5, agents.bats 8/8, agm.bats 39/39.
+  Beside the spec: the headers IN $/M, OUT $/M, CACHE $/M are IN_USD, OUT_USD, CACHE_USD (columns.yml's words are upper case joined by _; registry.bats holds it); the models kind (state, noun model) joins agm's meta.kinds for the grammar row; Q17's size-tiered price mark is not built (anfs/model has no tiers); the ui's SDK picks up agm.model.list and agm.model.show at the next regen.
 - stage 2 built: harness blocks, the argv function, agm harness show
   Job basin-harness, kernel 8a4cc03f, extensions fceea51 (not merged): meta.harness model, effort, dirs, options (agm's lib/anfs/tools/agm/harness.sh: _agm_pass_check, and _agm_harness_argv for stages 3, 4 and 6); agm harness show prints the block and, with --model, --effort, --dir, --option, the argv or the refusal (64, naming the provider, level, option or value); agm installation validate's RULE block; agm help harnesses and the README. The three packages' blocks, each with a harness.bats running core's agm beside it; kernel packages/agm/tests/harness.bats 5/5, agm.bats 39/39 (its validate test expects the block row).
   Beside the spec: pi's rename is kimi-for-coding: kimi-coding (pi 1.12's own ids; moonshotai is models.dev's and pi's alike, so the spec's moonshotai: moonshot was wrong); opencode's effort is {levels: any}, passed in model.argv's {effort:#}; options claude permissions: skip, auto, accept-edits, plan, opencode permissions: auto (--auto); a dir for a harness with no dirs: is left out with a warning, not refused. Unverified: opencode 2.6.7's top-level --help lists no -m (only opencode run -m); agm session create --model still passes --model itself, not through the block.
