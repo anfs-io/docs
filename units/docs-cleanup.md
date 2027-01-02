@@ -90,6 +90,7 @@ To write after shell-frameworks. The last plan is always "what anfs is" (decisio
 - [vjrs9p6vf0](../items/vjrs9p6vf0-the-kinds-register-s-cache-emptied-by-a.md) bug, draft: The kinds register's cache, emptied by a half-run test helper, stays fresh and empties every index
 - [ndtesnoyxz](../items/ndtesnoyxz-installables-runnables-and-the-rest.md) plan, draft: Installables, runnables and the rest: categories, one dependency word, scope, shared code
 - [23efxyxdk3](../items/23efxyxdk3-drop-the-term-quire-schemas-are-dsm-s.md) task, draft: Drop the term Quire: schemas are dsm's (package, library, keys, format, docs, glossaries)
+- [1z8u88k7lm](../items/1z8u88k7lm-schemas-in-dsm-wim-folded-in-the-old.md) plan, draft: Schemas in dsm, wim folded in, the old name dropped: the build after spigot
 - [anfs-2l8z9](../items/anfs-2l8z9-how-the-parts-talk-one-word-per-channel.md) plan, done: How the parts talk: one word per channel, noun-then-verb code names, a page in core/docs
 - [anfs-jtecu](../items/anfs-jtecu-rename-the-builders-audience-to.md) task, done: Rename the builders audience to developers
 - [anfs-yf77n](../items/anfs-yf77n-retire-chorus-from-the-live-documents.md) task, done: Retire chorus from the live documents
