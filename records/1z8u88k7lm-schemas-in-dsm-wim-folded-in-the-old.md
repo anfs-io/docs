@@ -772,6 +772,8 @@ blocks (stage 4); resuming dispatch for the live demo (stage 3).
 
 ### 2027-01-02
 
+- stage 8 landed: models and generic pages
+  - stage 8 landed 2027-01-02: kernel 4cff93c0, c6771e2f, a8e72698, 9b39ac7e, cc4e0886 (the ui: hints, committed after 4cff93c0 reached main); sdk 1e69cec, bc899b9, 1281ae1; pushed; the ui restarted: items, reports, docs, records pages 200; the console's Anfs::Item and Anfs::Report.in(store) answer (1235, 7). T048's move of dsm's report pages onto record_view waits on track A. Follow-up: the adr list's 16 s (filed).
 - stage 1 landed: schemas in dsm, format 5
   - stage 1 landed 2027-01-02 (the person's explicit go): kernel 4d9b6427..6fbf098e (5 commits, on e8944303) merged and pushed; the five live stores at format 5 (anfs 46 s: adr, release, unit; rws 8 s; cnfs 13 s; roteoh 6 s; rjayroach 3 s, schemas {}), each dsm validate with no new fails (anfs ok 2101 warn 2); anfs/report added by dsm schema add to anfs and rws afterwards (the migration skipped report, a kind rsm's package declares: fix in the migration's kind scan); dsm list, wim list, questions read in each; the ui's items, reports, docs 200; pushed. Rollback heads: /private/tmp/claude-501/s/890545998482/scratchpad/landing5/heads.tsv.
 - the person's explicit go on landing stage 1
