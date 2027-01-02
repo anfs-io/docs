@@ -324,4 +324,7 @@ rounds:
       - id: Q33
         prompt: 'An agent definition is a catalog resource kind (the person, 2027-01-02: reusable outside a space, so not defined in one): agents/<name>/agent.yml (the shared head: name, version, description, depends, tags; skills: {tags: [frontend, design], names: [ux-design]}, a filtered select over the catalog''s skills, any tag matching, plus names; harness settings: model, effort, tools) and AGENT.md (its instructions, the body), as a schema is a manifest plus content (sage Q7). A space names the ones it uses in space.yml agents: [anfs/frontend-designer]; its coordinator is one too (anfs/coordinator: the working skills), so only its skills are at the space''s root. Starting a specialist makes .anfs/agents/<name>/ in the space, installs the selected skills there (resolved when the space names it and recorded, so a newly tagged skill joins only at the next install, shown in the plan), writes the harness''s files (Claude Code: .claude/skills, CLAUDE.md from AGENT.md) and starts the agent session there. Glossary (consumers''): agent definition (the resource), specialist (an agent started from one, working for the coordinator in a directory of its own); agent stays the AI model in a harness. A routine''s step may name one (agent: frontend-designer). Which name for the resource kind: a) agent (files agent.yml, the resource an agent definition), b) specialist (specialist.yml)? Rec: a.'
         kind: text
-        state: open
+        state: withdrawn
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T13:32:15+08:00"
+        note: 'replaced by Q34: the person, 2027-01-02: where it runs (a directory, a worktree, a sandbox such as OpenShell through pcm), and models and tools harness-neutral'
