@@ -29,3 +29,20 @@ rounds:
         answered_at: "2027-01-02T18:56:55+08:00"
         value: true
         note: 'the person: ''Pewter Q2, yes.'''
+  - round: 3
+    asked_by: claude
+    session_id: bb8e0cfc
+    asked_at: "2027-01-02T19:07:11+08:00"
+    questions:
+      - id: Q3
+        prompt: 'The writer: Q1 said dsmd the one writer. Today every dsm process writes the index (a read refreshes it first, under the index''s lock) and dsmd has none. Measured, two processes writing one WAL file wait p99 3.4 ms. Keep dsm''s processes as the writers, one lock per file under SQLite''s write lock, dsmd read-only and optional as now; dsmd the writer later, with its writes (after zinc). Reverses Q1''s ''dsmd the one writer''. Rec: yes. Yes?'
+        kind: bool
+        state: open
+      - id: Q4
+        prompt: 'A job''s worktree of a store (the same store id from another source) cannot share the organisation''s file. Give it its own file in the job''s cache, ~/.cache/anfs/organizations/<org>/jobs/<job>/stores.sqlite3, removed with the job; its references to the organisation''s other stores unresolved there. A source no store has stays in tools/dsm/. Rec: yes. Yes?'
+        kind: bool
+        state: open
+      - id: Q5
+        prompt: 'Two columns are already named store_id: dsm''s links.store_id (the store a reference names) and anfs/report''s field (the store it is written in). Rename dsm''s to target_store_id beside target_id; the report''s field is the key itself; a schema field named store_id means the record''s own store, and dsm schema validate refuses another meaning. Rec: yes. Yes?'
+        kind: bool
+        state: open
