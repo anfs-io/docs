@@ -1,7 +1,7 @@
 ---
 type: item
 id: 0ny367akjt
-title: "dsm index check: the index against the files and schemas, run nightly as a routine - EDIT"
+title: "dsm index check: the index against the files and schemas, run nightly as a routine"
 kind: idea
 state: draft
 unit_id: 6ee2b9sfi6
@@ -10,7 +10,7 @@ created_at: "2027-01-02T16:05:49+08:00"
 generated: {by: claude, at: "2027-01-02T16:05:50+08:00"}
 ---
 
-# dsm index check: the index against the files and schemas, run nightly as a routine - EDIT
+# dsm index check: the index against the files and schemas, run nightly as a routine
 
 ## What
 

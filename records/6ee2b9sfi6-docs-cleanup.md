@@ -100,7 +100,7 @@ To write after shell-frameworks. The last plan is always "what anfs is" (decisio
 - [99da0b2c6m](99da0b2c6m-agent-definitions-agents-name-in-the.md) plan, draft: Agent definitions: agents/<name>/ in the catalog, specialists started in a place of their own
 - [74gp2bj4v7](74gp2bj4v7-publish-and-subscribe-between-spaces-dsm.md) plan, draft: Publish and subscribe between spaces: dsm's publishes: and subscribes:, the notice that wakes
 - [1o6wghg85q](1o6wghg85q-the-index-holds-no-documents-but-units.md) bug, draft: The index holds no documents but units and reports; the rest are read from files
-- [0ny367akjt](0ny367akjt-dsm-index-check-the-index-against-the.md) idea, draft: dsm index check: the index against the files and schemas, run nightly as a routine - EDIT
+- [0ny367akjt](0ny367akjt-dsm-index-check-the-index-against-the.md) idea, draft: dsm index check: the index against the files and schemas, run nightly as a routine
 - [hkjq6thhli](hkjq6thhli-anfs-experts-an-expert-review-any.md) plan, draft: anfs/experts: an expert review any organisation can run, from cnfs's kit
 - [d2amfc9ca7](d2amfc9ca7-identity-and-access-for-roles-agent.md) idea, draft: Identity and access for roles: agent principals and their operational capabilities
 - [nz6w7f3k91](nz6w7f3k91-feeds-public-json-lists-fetched-on-a.md) plan, draft: Feeds: public JSON lists fetched on a schedule into one machine SQLite database
