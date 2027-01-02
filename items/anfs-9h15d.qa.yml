@@ -48,4 +48,7 @@ rounds:
       - id: Q7
         prompt: 'vrm''s orchestration becomes a release routine (manual): steps cut (run), gate (run: the validate family and the window''s reconcile), notes (skill: release-notes), approval (the person''s go), freeze (run: version, tag and push each part in order), record (run: the release record through dsm). Its commands stay as the steps'' commands, the release definitions (releases/<name>/release.yml, its parts) stay a catalog definition; vrm as a tool with its own stage machine (status, the run under way) goes, agm''s run record taking its place; where its remaining commands live (dsm, since a release is a record, or a small package) is for the build''s spec. Yes?'
         kind: bool
-        state: open
+        state: withdrawn
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T11:25:12+08:00"
+        note: 'replaced by Q8: vrm stays the tool that manages releases; its record kind gets a schema (the person, 2027-01-02)'
