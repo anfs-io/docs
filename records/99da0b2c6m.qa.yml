@@ -93,7 +93,11 @@ rounds:
       - id: Q11
         prompt: 'Q11: an agent definition names no harness and no model (the model: {class} key and the fast/balanced/capable classes go). The space picks the combination in its agents: entry, one line each: {agent: anfs/coordinator, harness: opencode, model: anfs/claude-opus, effort: high, runs_in: ...}, every key optional; unset, it is the parent space''s entry, then the harness''s own default (no model passed: the harness uses its configured one). A model the harness has no id for, or an effort the model lacks, is refused at start, naming it. Rec: yes. Yes?'
         kind: bool
-        state: open
+        state: answered
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T19:25:37+08:00"
+        value: true
+        note: 'the person: ''basin yes to all as amended with Q10 withdrawn''. As restated 2027-01-02: an agent definition names no harness and no model; the fast/balanced/capable classes go; the role picks all three; unset keys fall to the parent space''s same role (maps merged), then the harness''s default (no model passed); a model the harness cannot take or an effort the model lacks is refused at start, naming it.'
       - id: Q12
         prompt: 'Q12: efforts belong to the model (which efforts it supports, in its model.yml); the harness package says only how it passes one (a flag or setting) and which it can pass; agm checks the space''s effort against both. Rec: yes. Yes?'
         kind: bool
