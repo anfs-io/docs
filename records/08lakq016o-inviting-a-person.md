@@ -65,8 +65,8 @@ sequenceDiagram
     Her->>Host: accepts the invitation (browser)
     Her->>Page: opens the link
     Page-->>Her: the one-line install, invite filled in
-    Her->>Join: runs the install; anfs join starts with the invite
-    Join->>Host: sign in (browser); reads her login
+    Her->>Join: runs the install, then anfs join starts with the invite
+    Join->>Host: sign in (browser), reads her login
     Join->>Her: asks timezone and commit email
     Join->>Src: pull request: identities, timezone, device
     alt approve: person
@@ -75,7 +75,7 @@ sequenceDiagram
     else approve: auto
         Join->>Src: merges itself (the invite matches, the login accepted)
     end
-    Src-->>hrm: state: active; seats take effect
+    Src-->>hrm: state active, seats take effect
     Src-->>Join: the seats' spaces cloned on her laptop
 ```
 
