@@ -174,3 +174,16 @@ rounds:
         prompt: 'The example, rsm''s reports, shipped that way: (1) the schema: kernel''s schemas/report/report.schema.yml, $id anfs/report, $ref anfs/document, its fields (the window, the entry, generated: by rsm) and its capability (generated, frozen once written); it leaves Quire''s document.yml, which keeps only what every document has. (2) the tool: the rsm package (depends dsm), which writes reports and owns report definitions (report-definitions/<name>/report.md, the roll-ups a space asks for). (3) the skill: rsm-reports, whose skill.yml says quire: [anfs/report], the schema it writes; installing it (with the space''s psm.skills) resolves anfs/report, then anfs/document, then anfs/record, and the space''s store gets the report table. A space that never installs rsm-reports has no report kind. Every other generated or special kind (release: vrm, context: cxm, adr) moves out of document.yml the same way. Yes?'
         kind: bool
         state: open
+  - round: 10
+    asked_by: claude
+    session_id: bb8e0cfc
+    asked_at: "2027-01-02T09:29:07+08:00"
+    questions:
+      - id: Q22
+        prompt: 'Quire is dropped as a term (the person, 2027-01-02): the word is schema, as package and skill are. A schema (a catalog resource, Q20) says what a kind''s records hold: their fields, their types and the behaviours they have (workflow, log, rollup...). A schema manager tool manages schemas, as ppm manages packages and psm skills: list, show, create (a scaffold), validate, resolve (the $ref closure, Q18), install (link the resolved set where stores read it); the schemas resource kind and the core schemas (record, item, document) are its, in the kernel''s schemas/. dsm manages stores and deploys the schemas a store uses (builds its tables from the resolved set), no more; dsm depends on the schema manager. This amends Q18 (core ''ships with dsm'') and Q20 (the kind ''dsm''s''). The glossary: schema a consumers'' term; Quire into Avoid and Old names. The rename (the quire package, lib/anfs/quire.sh, x-quire-* keys, ''Quire 3'' in the format, 3,155 mentions in 693 files) is its own item after spigot lands, spigot building with today''s names meanwhile. Yes?'
+        kind: bool
+        state: open
+      - id: Q23
+        prompt: 'The schema manager''s name, three letters as the tools'' are (ppm, psm, pcm, dsm): a) sdm, the schema definition manager (Rec: says what it is, free, no clash); b) scm, the schema manager (plainest, but SCM reads as source control to most developers); c) skm, the schema and kind manager. Answer true for a, false for another (say which in the note).'
+        kind: bool
+        state: open
