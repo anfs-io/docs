@@ -1,0 +1,70 @@
+# The questions of ztg5mmiqo0 and their answers (FORMAT.md 2.10). Written by dsm ask and
+# dsm answer (the ui's answer panel is dsm answer): not by hand.
+type: qa
+record_id: ztg5mmiqo0
+rounds:
+  - round: 1
+    asked_by: claude
+    session_id: bb8e0cfc
+    asked_at: "2027-01-02T22:58:26+08:00"
+    questions:
+      - id: Q1
+        prompt: 'Rewrite (pageant ztg5mmiqo0): port core''s libraries and the kernel''s tools out of bash, tool by tool, over about two months. Bash''s cost is structural: 150-180 ms a tool''s start, 27-40 processes a command, item update 1.5 s, routine dispatch 4-6 s every 5 minutes; the same query in a compiled process is 14 ms. Yes?'
+        kind: bool
+        state: open
+      - id: Q2
+        prompt: 'Go as the language of the toolkit and its services, not Rust, Ruby, Crystal, TypeScript or Zig: static binaries for darwin-arm64 and linux-amd64/arm64 from one Mac (CGO off), an 8 ms start, NATS/SQLite/YAML/JSON Schema already proven in runtime, the fastest compile-and-test loop for agents, Go 1''s compatibility. Yes?'
+        kind: bool
+        state: open
+      - id: Q3
+        prompt: 'One engine: one multi-call Go binary whose tools are links (dsm, agm, wsm...), with dsmd and anfsd its serve modes, so the CLI and the service run the same code and cannot drift (the stale dsmd behind the 1.3 s page was that drift). Yes?'
+        kind: bool
+        state: open
+      - id: Q4
+        prompt: 'Ruby stays above the toolkit''s API: the ui, the sdk, the models and cnfs stay Ruby, unchanged (the sdk is regenerated from the same OpenRPC schema). Yes?'
+        kind: bool
+        state: open
+      - id: Q5
+        prompt: 'The bats suites are the contract: a Go tool replaces its bash only when its own suite passes unchanged against it, its __schema is equal and anfs tool validate passes; the 77 white-box bats files (that source a library) are rewritten as black-box or Go tests. Yes?'
+        kind: bool
+        state: open
+      - id: Q6
+        prompt: 'A gate spike first: one week for the Go command grammar (cli.sh''s) plus dsm''s reads and item update, measured on copies of every real store against targets (item update under 150 ms with its commit, record list under 30 ms); the full port only if they are met. Yes?'
+        kind: bool
+        state: open
+      - id: Q7
+        prompt: 'The order: grammar and foundation, then dsm with dsmd folded in, then agm and anfs/core (anfsd folded in), then wsm/psm/ppm/stm, then the other kernel tools, extensions last. Yes?'
+        kind: bool
+        state: open
+      - id: Q8
+        prompt: 'The freeze: from the go, no new features in a tool''s bash once its port starts (fixes with their test only); new tools and subsystems (fleet''s node commands, pewter, hrm''s invite) are written in Go. Yes?'
+        kind: bool
+        state: open
+      - id: Q9
+        prompt: 'beret: pause after stage 8; dsm is ported at today''s behaviour, then stages 7 (format 6), 9 and 10 (tags, resolver, depends) are done in Go, not in bash first; stage 11 (docs) goes on. Yes?'
+        kind: bool
+        state: open
+      - id: Q10
+        prompt: 'basin: stages 1-4 land in bash now (small agm changes, their tests join agm''s contract); stage 5 on, after agm''s port, in Go. Yes?'
+        kind: bool
+        state: open
+      - id: Q11
+        prompt: 'Extensions'' contract: a tool stays any executable; the __ commands become a documented, versioned JSON contract (__mapping as JSON, not bash''s declare -p); cli.sh is kept, frozen, as the bash kit for organisations'' tools, with a Go kit published beside it. Yes?'
+        kind: bool
+        state: open
+      - id: Q12
+        prompt: The sourced extension points (the 41 files in ~/.local/lib/<tool>.d/) become executables taking JSON, one contract for any language. Yes?
+        kind: bool
+        state: open
+      - id: Q13
+        prompt: 'Bash''s remaining place in the kernel: install.sh''s bootstrap and the shell init''s cd functions only. Yes?'
+        kind: bool
+        state: open
+      - id: Q14
+        prompt: 'Distribution: the tap ships prebuilt static binaries for darwin-arm64, linux-amd64 and linux-arm64 (CGO off), and core stops depending on Homebrew''s bash, jq and yq (cork''s target question decided with it). Yes?'
+        kind: bool
+        state: open
+      - id: Q15
+        prompt: 'Pace: 3-4 jobs at once, one tool family each (about 8-10 weeks), with a side-by-side diff of bash and Go output on copies of every real store before each cutover. Yes?'
+        kind: bool
+        state: open
