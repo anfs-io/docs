@@ -300,4 +300,7 @@ rounds:
       - id: Q31
         prompt: 'The coordinator stays generic and pays little for a space''s domain skills (Claude Code''s docs, 2027-01-02: every listed skill''s name and description is in context every turn; the listing''s budget is 1% of the context window, past it the least-used skills keep only their names; a subagent''s skills: preloads skills whole, but only from the set the session can invoke). A skill''s skill.yml says who it is for: use: working (anfs''s day-to-day: dsm, wim, agm, bug-fix, orient, grilling...) or use: domain (the space''s craft: ruby-ui, ux-design, security-audit...). psm installs both into the space; a domain skill is listed name-only for the coordinator (the space''s .claude/settings.json skillOverrides, written by psm), and a specialist is a subagent (.claude/agents/<name>.md) whose skills: preloads the domain skills it needs whole. A job''s or run''s agent works in the job''s worktree and lists them in full. Yes?'
         kind: bool
-        state: open
+        state: withdrawn
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T13:19:26+08:00"
+        note: 'replaced by Q32: the person''s shape, 2027-01-02'
