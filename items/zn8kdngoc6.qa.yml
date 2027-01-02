@@ -156,7 +156,11 @@ rounds:
       - id: Q18
         prompt: 'Schemas resolve their own dependencies, and the core ships with dsm. dsm ships the core schemas (the person: with no dsm there is nothing to store, so they are the kernel of it): a record schema (the fields every record has) and the two types, item and document, each built on it, with their workflow data (states, categories, capabilities); the quire package goes, its files moved into dsm''s, and Quire stays the standard''s name. Every other schema names what it is built on with JSON Schema''s own $ref to that schema''s $id (an adr on document, a Pocock questionnaire on document), so the hierarchy is in the schemas, standard JSON Schema, no dependency field of our own, and the core is depended on like any other. A skill depends on no package for its kinds: its skill.yml quire: block names the schemas it writes by id (wayfinder: quire/item; a skill with a new kind: its own, shipped in its directory). dsm''s resolver (dsm schema resolve) takes those ids, follows every $ref, finds each schema in the installed sources (or says which is missing and which source has it), links the closure where dsm reads schemas, and builds the index''s tables from it. A space''s kinds are what its skills'' and tools'' schemas resolve to (Q10). Reverses: ''dsm never reads Quire'' (anfs-akuyt), already reversed by spigot Q13. Yes?'
         kind: bool
-        state: open
+        state: answered
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T10:05:22+08:00"
+        value: true
+        note: 'the person: ''yes to the entire concept here, schemas as a resource and DSM managing it all and the shape'''
       - id: Q19
         prompt: 'Coordinators stay generic, the same in every space: they know how to coordinate and work anfs (the anfs, dsm, wim and agm skills), and a name and title are identity, not capability. A space''s domain comes from the space: its space.yml psm.skills, which every session in it gets, so the marketing coordinator knows marketing because the marketing space does, and any session taking over the coordinator behaves the same. Deep or rarely needed expertise (a consultant in XYZ, with its own skills, tools and MCP servers, and their credentials) is an agent definition (as extensions'' context-keeper is), invoked by the coordinator as a subagent or dispatched as a run, in its own context. Yes?'
         kind: bool
