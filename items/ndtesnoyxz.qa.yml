@@ -39,4 +39,7 @@ rounds:
       - id: Q6
         prompt: 'JSON Schema stays, for the fields only and a subset only (the person asked what it buys when only our tools read it; no third party is expected to read our stores): a schema''s schema: key is JSON Schema restricted to what lib/anfs/schema.sh reads (type, enum, pattern, minLength, minItems, properties, required, items, additionalProperties, propertyNames, deprecated; $defs within the file), everything ours (the head, kinds, states, categories, capabilities) in anfs''s own keys above it. Kept because what reads it is not third parties but: the agents who write records (they know JSON Schema already; a format of our own would need teaching in every skill), editors (yaml-language-server, which wsm already points space.yml at), an RPC or MCP tool for dsm item create (its input schema is JSON Schema, used as is), and other languages (anfsd''s Go, the ui''s and cnfs''s Ruby) validating with a library, not our bash. A key outside the subset is a dsm validate finding. Yes?'
         kind: bool
-        state: open
+        state: withdrawn
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T10:22:41+08:00"
+        note: 'replaced by Q7-Q8: a schema is two files, the manifest schema.yml and the content schema.json, so any tool reads the content without knowing our YAML (the person, 2027-01-02)'
