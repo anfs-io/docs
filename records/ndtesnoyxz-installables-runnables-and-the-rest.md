@@ -58,5 +58,7 @@ Follows caddy (zn8kdngoc6): schemas a catalog resource, dsm's, installed into a 
 
 ### 2027-01-02
 
+- landed: x-pcm in container.yml, the kinds register's marker
+  - landed 2027-01-02: sage Q15, Q16 (and Q14's tags for containers): kernel 753f6da1, e8944303; extensions e26966c (15 containers); anfs/anfs 582144a (4); merged and pushed. pcm validate 23/23, optional 5/5, packages 14/15 (5 fails on main too); ui, traefik, postgres validate with the installed pcm. rws (console, powerdns) and cnfs (ruby-ci) told to move theirs.
 - Q7's answer covers the subset and the $ref/depends agreement
   - The person's 'Y all' (2027-01-02) was on the synopsis of Q1-Q3, Q5, Q7 that said of Q7: schema.json is plain JSON Schema in our validator's subset (lib/anfs/schema.sh's), names its parent with $ref, the manifest's depends: lists the same, and validate checks they agree. So the subset rule and the $ref/depends agreement are decided with Q7 (not only in the withdrawn Q6, Q8, Q9). By: claude (coordinator); recorded for beret 1z8u88k7lm's spec.
