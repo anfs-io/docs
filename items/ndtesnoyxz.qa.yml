@@ -116,3 +116,12 @@ rounds:
         answered_at: "2027-01-02T10:33:16+08:00"
         value: true
         note: 'the person: ''exactly how it should be'': different machines would have different links; store.yml describes the store and names its schemas, and dsm knows each schema''s name and where to find it in the sources'
+  - round: 7
+    asked_by: claude
+    session_id: bb8e0cfc
+    asked_at: "2027-01-02T11:18:00+08:00"
+    questions:
+      - id: Q12
+        prompt: 'categories: joins the shared manifest head (Q7), the word package.yml already uses (categories: [ai]): every skill, package, schema and routine says its categories (report, research, release, context, engineering ...), so psm list --category report, the catalog and the ui''s pickers filter by it (show me the reports). audience (user, developer) stays skill.yml''s own. Yes?'
+        kind: bool
+        state: open
