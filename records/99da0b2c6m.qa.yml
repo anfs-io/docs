@@ -103,3 +103,12 @@ rounds:
         prompt: 'Q17: agm provider list|show|refresh, and agm model list [<provider>] [--reasoning] [--harness <h>] [--max-in <usd>] [--all] with columns MODEL (provider/id), CONTEXT, OUTPUT, IN $/M, OUT $/M, CACHE $/M, EFFORTS, RELEASED, HARNESSES (deprecated ones only with --all; a size-tiered price marked), and agm model show <provider>/<model> with every field, its source and fetch time, and the id each harness is given; the ui page follows on them through RPC. Rec: yes. Yes?'
         kind: bool
         state: open
+  - round: 5
+    asked_by: claude
+    session_id: bb8e0cfc
+    asked_at: "2027-01-02T17:58:21+08:00"
+    questions:
+      - id: Q18
+        prompt: 'Q18, the space''s shape (the person''s, 2027-01-02; simple now, seats and people later): space.yml `roles:` keyed by the role (coordinator, security-reviewer), each with title (Head of Engineering), name (the agent name, Fred), agent: {name: anfs/coordinator, skills, runs_in, sandbox}, harness: {name, its options}, model: {name, effort, its options}, a bare string allowed for a map''s name alone; unset keys fall to the parent space''s same role; the role coordinator holds the space. The consumers'' glossary follows: role becomes ''the part an agent plays in a space, such as coordinator or security reviewer''; title becomes its own term (''a role''s title in your organisation, such as Head of Engineering'', taken from role''s old definition and out of role''s Avoid); hrm''s seats and people are untouched for now, to be joined with roles later. Rec: yes. Yes?'
+        kind: bool
+        state: open
