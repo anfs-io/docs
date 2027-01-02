@@ -3,10 +3,11 @@ type: item
 id: rdhmn0j5j2
 title: "anfs console: an IRB session with the ui's models, a space or store opened on the command line"
 kind: task
-state: draft
+state: done
 unit_id: 6ee2b9sfi6
 name: banner
 created_at: "2027-01-02T12:56:17+08:00"
+closed_at: "2027-01-02T13:18:36+08:00"
 generated: {by: claude, at: "2027-01-02T12:56:18+08:00"}
 ---
 
@@ -27,5 +28,6 @@ The person (2027-01-02): the ui ships a console, an IRB session with what the ui
 
 ### 2027-01-02
 
+- state: draft → done (claude): anfs ui shell, kernel eecf7a44
 - landed: anfs ui shell
   - landed 2027-01-02: kernel 15019f69..eecf7a44 (4 commits) merged and pushed; the ui restarted (irb in its bundle); anfs ui shell anfs/technical answered store.items.count 1232 read only. Named shell, not console: the grammar's verb for an interactive shell.
