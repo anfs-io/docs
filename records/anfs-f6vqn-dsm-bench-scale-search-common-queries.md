@@ -3,10 +3,11 @@ type: item
 id: anfs-f6vqn
 title: "dsm bench/scale: search.common queries items_fts, renamed records_fts by mambo; the bench fails"
 kind: bug
-state: ready
+state: done
 unit_id: 1y234rcrkc
 name: chipmunk
 created_at: "2026-12-29T07:15:43+08:00"
+closed_at: "2027-01-02T21:26:17+08:00"
 generated: {by: claude, at: "2026-12-29T07:15:35+08:00"}
 ---
 
@@ -29,5 +30,6 @@ Found by hearth (anfs-vpwr0) taking its baseline; its dsm set was run without se
 
 ### 2027-01-02
 
+- state: ready → done (claude)
 - fixed in kernel b0dea606 (bench/scale's search.common asks records_fts; the error said when no word matches); bench-scale.bats 2/2
   - fixed in kernel b0dea606 (bench/scale's search.common asks records_fts; the error said when no word matches); bench-scale.bats 2/2
