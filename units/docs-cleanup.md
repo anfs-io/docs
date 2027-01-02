@@ -85,7 +85,6 @@ To write after shell-frameworks. The last plan is always "what anfs is" (decisio
 - [rgmx1le3xe](../items/rgmx1le3xe-a-setting-for-a-new-repository-remote-s.md) task, draft: A setting for a new repository remote's name, overriding docs-<id>
 - [43zj1tmiuo](../items/43zj1tmiuo-a-store-s-id-and-settings-in-store-yml.md) plan, draft: A store's id and settings in store.yml at its root; child stores inside one repository
 - [zn8kdngoc6](../items/zn8kdngoc6-kinds-and-their-tools-who-declares-a.md) plan, draft: Kinds and their tools: who declares a kind, which kinds a store takes, delivery across spaces
-- [0ric1quwe8](../items/0ric1quwe8-kernel-tests-under-agm-job-run-fail-at.md) bug, draft: Kernel tests under agm job run fail at main: seed_kinds sees /private/tmp against /tmp
 - [5r651wl1y8](../items/5r651wl1y8-after-a-boot-podman-restarts-only.md) bug, draft: After a boot, podman restarts only restart: always containers; ours say unless-stopped
 - [vjrs9p6vf0](../items/vjrs9p6vf0-the-kinds-register-s-cache-emptied-by-a.md) bug, draft: The kinds register's cache, emptied by a half-run test helper, stays fresh and empties every index
 - [ndtesnoyxz](../items/ndtesnoyxz-installables-runnables-and-the-rest.md) plan, draft: Installables, runnables and the rest: categories, one dependency word, scope, shared code
@@ -109,4 +108,5 @@ To write after shell-frameworks. The last plan is always "what anfs is" (decisio
 - [anfs-walj8](../items/anfs-walj8-migrate-a-package-s-run-path-is-looked.md) bug, done: migrate: a package's ~/ run path is looked up under the package root too
 - [anfs-dxjx7](../items/anfs-dxjx7-anfs-model-anfs-item-s-key-is-ref-which.md) bug, done: anfs-model: Anfs::Item's key is :ref, which no answer fills: updates send no id
 - [anfs-922ps](../items/anfs-922ps-agm-mirror-fails-every-minute-on-a-host.md) bug, done: agm __mirror fails every minute on a host without the bus, and looks only in ~/.local/lib
+- [0ric1quwe8](../items/0ric1quwe8-kernel-tests-under-agm-job-run-fail-at.md) bug, done: Kernel tests under agm job run fail at main: seed_kinds sees /private/tmp against /tmp
 <!-- /dsm:items -->

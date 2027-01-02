@@ -3,10 +3,11 @@ type: item
 id: 0ric1quwe8
 title: "Kernel tests under agm job run fail at main: seed_kinds sees /private/tmp against /tmp"
 kind: bug
-state: draft
+state: done
 unit_id: docs-cleanup
 name: kettle
 created_at: "2027-01-02T06:54:40+08:00"
+closed_at: "2027-01-02T11:04:59+08:00"
 generated: {by: claude, at: "2027-01-02T06:54:40+08:00"}
 ---
 
@@ -24,5 +25,6 @@ The check compares canonical paths (or the job sets TMPDIR canonical), with a te
 
 ### 2027-01-02
 
+- state: draft → done (claude): kernel 583e3ea2
 - fixed in kernel 583e3ea2
   - fixed: job kettle-fix, kernel 583e3ea2: seed_kinds compares canonical paths (packages/core/tests/kinds.bash); new kinds-seed.bats 5/5 (2 s), wsm reserved.bats 4/4 (5 s), rerun by the coordinator after rebase. Also affected outside jobs (macOS /var/folders is a link). By: claude (coordinator), 2027-01-02.
