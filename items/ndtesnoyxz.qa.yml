@@ -79,4 +79,7 @@ rounds:
       - id: Q10
         prompt: 'A schema is never linked or copied anywhere: dsm reads it where its source has it, found through the catalog by its address (anfs/report is the anfs organisation''s source''s schemas/report/; roteoh/<name> Roteoh''s source''s schemas/<name>/), as rsm reads a report definition. So a schema is a definition (data its tool reads in place), not an installable: nothing is placed, recorded or claimed, and Q1 moves schemas from installable to definition (installables stay packages and skills, placed because a shell or a harness needs their files where it looks). Using a schema in a store is naming it (a skill''s schemas:, a tool''s meta.schemas:); dsm resolves the space''s names and their depends at index time, says which is missing and which source has it, and keeps in the index each schema''s path and content hash (a changed schema rebuilds what it shapes). The manifest head (Q7) is every catalog resource''s that has a manifest, installable or definition. Yes?'
         kind: bool
-        state: open
+        state: withdrawn
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T10:32:36+08:00"
+        note: 'replaced by Q11: the store names its schemas in store.yml (the person, 2027-01-02)'
