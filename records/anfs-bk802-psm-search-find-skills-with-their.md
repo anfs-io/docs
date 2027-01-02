@@ -53,6 +53,8 @@ for the ui with a search box, to start with.
 
 ### 2027-01-02
 
+- psm search landed
+  - psm search landed 2027-01-02: kernel a57b7bf1 (anfs_feed_upsert, schema skill-listing), a5805423 (psm search <words> [--owner] [--audit] [--cached] [--json]; RPC psm.skill.search read), pushed. search.bats 7/7, feed.bats 15/15; live: 100 rows in 1.7 s into feeds.sqlite3 skills_sh. Not built: point 9 (a SKILL.md description for a skill not installed). anfs feed list does not show skills-sh (Q2).
 - skills.sh as a feed: the whole catalog is not fetchable anonymously; no feed built
   Researched 2027-01-02 (anonymous GETs only), from the skills npm package 1.12.2 (MIT, github.com/vercel-labs/skills; dist/_chunks/search.mjs, audit.mjs) and skills.sh's pages.
   - `npx skills find` calls `https://skills.sh/api/search?q=<words>[&owner=<owner>]` (SKILLS_API_URL overrides the base): anonymous JSON, up to 200 rows a query (100 by default), fields id (source/skill), source, skillId, name, installs, isDuplicate when true; no description, no ETag, `cache-control: max-age=0`. Audits: `https://skills.sh/api/v1/skills/audit/<source>/<skill>`, anonymous (per provider: status, summary, riskLevel, auditedAt, categories).
