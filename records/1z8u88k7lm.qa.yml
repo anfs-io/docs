@@ -134,4 +134,8 @@ rounds:
       - id: Q13
         prompt: 'One class per schema, shared by every store that has it (the person, 2027-01-02): namespaced by the schema''s source, Anfs::Records::Anfs::Item, ::Anfs::Report, ::Cnfs::Proposal, ::Roteoh::DailyReport (an app aliases what it uses: Proposal = Anfs::Records::Cnfs::Proposal). A store''s additions are values, never fields (store.yml''s schemas: map: states, moves, tags, defaults); the model reads them at run time from the record''s store (its validations'' in: a lambda over record.store''s workflow), so roteoh''s items take A, C, D and anfs''s A, B, C, D, one class. A store that wants a field the schema lacks makes a schema of its own that depends on it (roteoh/daily-report on anfs/daily-report). The classes follow the index''s tables as delegated types (Record by type to Item and Document, Document by kind to Report, Adr, Unit, Proposal; a shared id; the parent''s fields delegated; a kind with no fields of its own has no class); a record is found through its store (store.items, Item.in(store)). Built at load: the classes once per schema version, a store''s values once per store, each cached under its hash. Yes?'
         kind: bool
-        state: open
+        state: answered
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T12:49:48+08:00"
+        value: true
+        note: 'the person, 2027-01-02: yes, amended: the namespace is the schema''s source, the class its name, no Records module: anfs ships schemas/xyz and schemas/lmnop, cnfs schemas/abc: Anfs::Xyz, Anfs::Lmnop, Cnfs::Abc. The rule is crag Q15''s: the schema is the migration (db/schema.rb), a store changes only the model''s declarations (validates, states, moves), never the tables; a new field is a new schema. To be written into the dsm skill, not only memory.'
