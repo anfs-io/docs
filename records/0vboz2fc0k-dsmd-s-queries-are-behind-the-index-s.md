@@ -19,3 +19,10 @@ Found by chowder (anfs-48dbt), 2027-01-02: with dsmd's test sandbox fixed (runti
 ## Done when
 
 dsmd's queries follow the index's current schema (records, documents, the dsm views after wim's removal), its store suite passes, a check fails when the index's schema moves ahead of dsmd's (so this cannot recur silently), and the ui's items page warm is back under 100 ms with dsmd answering (the log shows no fallback).
+
+## Log
+
+### 2027-01-02
+
+- fixed: dsmd on schema 21
+  - fixed in runtime 79bf7da, afb9e70 (dsmd reads record_fields and dsm's views; IndexSchema 21 pinned by schema_test.go; an unknown schema refused at load, logged): store suite 28/29 (TestBudgetOutsideChangeVisible 1.00-1.03 s against 1 s: dsm's one-record refresh, filed apart). On a copy: items view 1.8 ms warm, 72 ms after a change. Landed, pushed; dsmd reinstalled and restarted; the live ui's items page is still 1.3 s warm (profiled apart).
