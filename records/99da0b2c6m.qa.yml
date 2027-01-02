@@ -86,7 +86,11 @@ rounds:
       - id: Q13
         prompt: 'Q13 (replaces Q10): a provider is a catalog kind, providers/<name>/provider.yml (agm''s, a definition read in place, address <org>/<name>), holding by hand only what no dataset knows: its title, auth as variable names (auth.env, auth.subscription: the harnesses that sign in by account), base_url as a setting with a default, list: where its models come from (from: models.dev|endpoint|ollama, its id there, filters), and harnesses: the provider id each harness uses (a harness not named cannot run it). Its models are fetched data, never written by hand; models/<name>/model.yml goes. anfs ships anfs/anthropic, anfs/openrouter, anfs/ollama. Rec: yes. Yes?'
         kind: bool
-        state: open
+        state: answered
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T18:16:02+08:00"
+        value: false
+        note: 'the person: ''scratch providers and just go with models.dev for now'': no providers kind, not even optional.'
       - id: Q14
         prompt: 'Q14: the default list is models.dev''s api.json (MIT, no key, a bot syncs it daily, the catalog OpenCode itself ships; prices in USD per million tokens, context and output limits, modalities, dates, status, and each model''s efforts in reasoning_options). anfs fetches no other public list (OpenRouter''s and pi.dev''s carry no data licence; LiteLLM''s is kept in view as a second price source); a provider''s own endpoint (Anthropic''s, OpenAI''s, Gemini''s) needs the person''s key and is a later check, not the list. Rec: yes. Yes?'
         kind: bool
