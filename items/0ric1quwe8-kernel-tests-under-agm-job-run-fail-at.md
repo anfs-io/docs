@@ -19,3 +19,10 @@ Under `agm job run`, many kernel test files fail at main as well: `seed_kinds` r
 ## Wanted
 
 The check compares canonical paths (or the job sets TMPDIR canonical), with a test run under a linked TMPDIR.
+
+## Log
+
+### 2027-01-02
+
+- fixed in kernel 583e3ea2
+  - fixed: job kettle-fix, kernel 583e3ea2: seed_kinds compares canonical paths (packages/core/tests/kinds.bash); new kinds-seed.bats 5/5 (2 s), wsm reserved.bats 4/4 (5 s), rerun by the coordinator after rebase. Also affected outside jobs (macOS /var/folders is a link). By: claude (coordinator), 2027-01-02.
