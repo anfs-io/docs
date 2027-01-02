@@ -22,3 +22,10 @@ The person (2027-01-02): the ui ships a console, an IRB session with what the ui
 - Helpers: `space "anfs/technical"` (the space), `store "anfs/technical"` (its store: `store.items.where(state: "ready")`, `item.unit`, `item.blocked_by`, `store.reports`), `reload!`, `help`.
 - Read only by default: a write through the models is refused unless the console was started with `--write` (writes go through dsm, commits to the real store).
 - Built on today's sdk; its class names follow beret Q13 (`Anfs::Item`, `Cnfs::Proposal`) when that lands.
+
+## Log
+
+### 2027-01-02
+
+- landed: anfs ui shell
+  - landed 2027-01-02: kernel 15019f69..eecf7a44 (4 commits) merged and pushed; the ui restarted (irb in its bundle); anfs ui shell anfs/technical answered store.items.count 1232 read only. Named shell, not console: the grammar's verb for an interactive shell.
