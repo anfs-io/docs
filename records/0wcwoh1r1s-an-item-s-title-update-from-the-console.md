@@ -41,5 +41,7 @@ The models' writes go through dsm's item engine (dsm.item.update, beret stage 5)
 
 ### 2027-01-02
 
+- fixed: 7.6 s to 1.8 s
+  - fixed in kernel 04d67518 (the models write through dsm.item.update; the item and unit read once from the index, no whole-store list; item-update-calls.bats): 7.6 s -> 1.8 s on a store copy; further speed (record-layer calls) stays open.
 - folded into beret stage 6
   - The person, 2027-01-02: no special item for this; it is the rest of beret stage 6 (wim gone: the models' writes on dsm.item, wim's ui plugin into dsm's, packages/wim deleted), done as normal. The fix agent's job prairie-fix was redirected to that scope.
