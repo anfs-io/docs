@@ -24,4 +24,8 @@ rounds:
       - id: Q2
         prompt: 'Q2 (asked by the coordinator; the agent''s own questions follow): the index''s scope is a setting, ANFS_DSM_INDEX_SCOPE, set per organisation (its config, ~/.config/anfs/organizations/<org>/): organization (the default: ~/.cache/anfs/organizations/<org>/stores.sqlite3) or store (isolation: each store its own file, ~/.cache/anfs/organizations/<org>/stores/<store-id>.sqlite3). The same tables and (store_id, id) keys either way; only which file a store''s rows go to differs; a reference to a store in another file is unresolved, as across organisations. No machine scope (it would intermingle organisations). The tests run both values. Rec: yes. Yes?'
         kind: bool
-        state: open
+        state: answered
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T18:56:55+08:00"
+        value: true
+        note: 'the person: ''Pewter Q2, yes.'''
