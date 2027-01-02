@@ -111,4 +111,8 @@ rounds:
       - id: Q18
         prompt: 'Q18, the space''s shape (the person''s, 2027-01-02; simple now, seats and people later): space.yml `roles:` keyed by the role (coordinator, security-reviewer), each with title (Head of Engineering), name (the agent name, Fred), agent: {name: anfs/coordinator, skills, runs_in, sandbox}, harness: {name, its options}, model: {name, effort, its options}, a bare string allowed for a map''s name alone; unset keys fall to the parent space''s same role; the role coordinator holds the space. The consumers'' glossary follows: role becomes ''the part an agent plays in a space, such as coordinator or security reviewer''; title becomes its own term (''a role''s title in your organisation, such as Head of Engineering'', taken from role''s old definition and out of role''s Avoid); hrm''s seats and people are untouched for now, to be joined with roles later. Rec: yes. Yes?'
         kind: bool
-        state: open
+        state: answered
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T18:09:28+08:00"
+        value: true
+        note: 'the person: ''yes, agreed to this shape. Excellent.'' As amended in talk: runs_in is the role''s (a bare string or a map with options such as container), out of the agent definition, the definition''s list of supported places deferred; access: reserved for later (city d2amfc9ca7).'
