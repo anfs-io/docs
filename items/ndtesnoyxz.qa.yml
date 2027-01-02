@@ -38,7 +38,11 @@ rounds:
       - id: Q5
         prompt: 'The shared code: every installable resolves through lib/anfs/resolve.sh''s anfs_resolve (psm''s _req_walk onto it with a leaf callback for npx; dsm''s schema install on it; pcm''s depends walk onto it, keeping its bind hooks), installs and records through resource.sh and record.sh (ppm''s tracker onto resource.sh''s record), with one claim label, dep:<kind>:<address> (ppm''s dep:<pkg> and psm''s skill:<addr> today). Its own work after spigot, with the Quire rename and the wim fold. Yes?'
         kind: bool
-        state: open
+        state: answered
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T10:41:07+08:00"
+        value: true
+        note: 'the person: ''Y all'''
   - round: 2
     asked_by: claude
     session_id: bb8e0cfc
