@@ -300,7 +300,7 @@ beside beret stage 11, with the two glossary commits merged in order.
 
 - Read first: bonfire anfs-g5i69 (the Spike section), extensions' `containers/openshell` (branch
   `openshell-spike`, aaa5d02: a spike, not merged), pcm's `container.yml`, anfs-i7wc.
-- **Waiting on:** the person's verdict on bonfire and `containers/openshell` made a resource
+- Waits: stage 5; the person's verdict on bonfire and `containers/openshell` made a resource
   (its own item); the harness credential as a provider of the box (the person's, tier 3).
 - Moves: `container.yml` `sandbox:` (the box's commands); agm's sandbox place (pcm up with a
   claim, the box per session, bundles in and out, the box deleted at stop).
