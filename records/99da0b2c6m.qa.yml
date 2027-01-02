@@ -1,0 +1,38 @@
+# The questions of 99da0b2c6m and their answers (FORMAT.md 2.10). Written by dsm ask and
+# dsm answer (the ui's answer panel is dsm answer): not by hand.
+type: qa
+record_id: 99da0b2c6m
+rounds:
+  - round: 1
+    asked_by: claude
+    session_id: bb8e0cfc
+    asked_at: "2027-01-02T13:58:32+08:00"
+    questions:
+      - id: Q1
+        prompt: 'Open 1, the term agent definition (consumers'' glossary): ''A catalog resource, agents/<name>/, saying what an agent is told, the skills it selects, the model class and tools it asks for, and where it can run.'' Avoid: agent (for the resource), profile, persona. Rec: yes. Yes?'
+        kind: bool
+        state: open
+      - id: Q2
+        prompt: 'Open 2, the term specialist (consumers'' glossary): ''An agent started from an agent definition to work for the coordinator, in an agent session and a place of its own.'' Avoid: subagent (a harness''s in-session helper, another thing), helper, worker. Rec: yes. Yes?'
+        kind: bool
+        state: open
+      - id: Q3
+        prompt: 'Open 3, where an organisation maps a model class for a harness with no defaults (OpenCode, pi): in agm''s block of its root space, agm.harnesses.<harness>.models: {fast, balanced, capable}, inherited down the tree as the hooks are, a space''s agents: entry''s model: over it. Rec: yes. Yes?'
+        kind: bool
+        state: open
+      - id: Q4
+        prompt: 'Open 4, the word sandbox (the consumers'' glossary avoids it alone: job sandbox, a harness''s sandbox): sandbox stays the runs_in: value and the sandbox: key (your shape); in prose the term is agent sandbox (''a box a pcm container makes for one agent session, no network but what its policy allows''), added to the consumers'' glossary beside job sandbox. Rec: yes. Yes?'
+        kind: bool
+        state: open
+      - id: Q5
+        prompt: 'Open 5, what psm.skills means once agents: exist: it stays the extra skills at the space''s root, installed with anfs/coordinator''s; a skill only specialists use moves into an agent definition (a space keeping domain skills in psm.skills pays for them at the root, as today). Rec: yes. Yes?'
+        kind: bool
+        state: open
+      - id: Q6
+        prompt: 'Open 6, where an agent''s resolved skill select is recorded: psm''s record on the machine (as every skill install is), keyed by space and agent, claimed dep:agent:<space>/<name>; each host resolves at its own install, nothing committed beside space.yml. Rec: yes. Yes?'
+        kind: bool
+        state: open
+      - id: Q7
+        prompt: 'Open 7, the harness-neutral capability set for tools: read, edit, shell, web, mcp, each harness package mapping the ones it has; a definition asking for one its harness lacks is refused at start, naming it. Rec: yes. Yes?'
+        kind: bool
+        state: open
