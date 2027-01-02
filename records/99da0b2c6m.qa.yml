@@ -68,7 +68,11 @@ rounds:
       - id: Q9
         prompt: 'Q9 (replaces Q2), the term specialist (consumers'' glossary): ''An agent started from an agent definition, in an agent session and a place of its own. The coordinator is the specialist that holds a space; the others work for it.'' Avoid: subagent (a harness''s in-session helper), helper, worker. Rec: yes. Yes?'
         kind: bool
-        state: open
+        state: answered
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T19:18:10+08:00"
+        value: true
+        note: 'the person: yes, as restated: ''An agent started in a role of a space, in an agent session and a place of its own. The role coordinator holds the space; the others work for it.'' Avoid: subagent, helper, worker.'
   - round: 3
     asked_by: claude
     session_id: bb8e0cfc
