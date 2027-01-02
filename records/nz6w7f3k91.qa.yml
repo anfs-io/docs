@@ -27,3 +27,12 @@ rounds:
         answered_by: claude
         answered_at: "2027-01-02T18:30:43+08:00"
         note: 'the person: if kind is the schema, say schema: and use the schemas resource kind and its JSON Schema, as the document store does. Replaced by Q3.'
+  - round: 3
+    asked_by: claude
+    session_id: bb8e0cfc
+    asked_at: "2027-01-02T18:30:44+08:00"
+    questions:
+      - id: Q3
+        prompt: 'Q3 (replaces Q2): as Q2, but feed.yml names `schema: <source>/<name>`, a resource of the schemas kind (schemas/<name>/schema.yml and schema.json, the JSON Schema dsm''s stores use): each row fetch prints is validated against its schema.json, the feed''s table in ~/.cache/anfs/feeds.sqlite3 is generated from the schema''s fields by the same generator as the stores'' index tables, and the sdk builds its class the same way (<Source>::<Schema>, Anfs::Model for anfs/model). A feed row is not a record: its schema depends on nothing (no anfs/record). anfs ships the schema anfs/model (models.dev''s fields: provider, id, name, family, context, output, prices, efforts, release date) and the feeds models-dev and huggingface-mlx; huggingface-mlx''s rows are anfs/model with its own optional fields (downloads, likes, quantization) or a schema of its own that depends on anfs/model. Rec: yes. Yes?'
+        kind: bool
+        state: open
