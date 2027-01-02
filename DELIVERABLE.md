@@ -7,7 +7,7 @@ title: "ANFS 1.0: the deliverable"
 # ANFS 1.0: the deliverable
 
 **Status: agreed with the person (2026-12-15).** What "done" means for ANFS, in
-milestones with checkable criteria, so a direction report (the workflow package's report, `items/anfs-8xxb-report.md`) can say
+milestones with checkable criteria, so a direction report (the workflow package's report, `records/anfs-8xxb-report.md`) can say
 how far along we are. Drawn from README.md, ROADMAP.md, AGENT-NATIVE*.md and the decisions of
 2026-12-15. Status as of 2026-12-15.
 
@@ -35,7 +35,7 @@ spaces of their own.
 | M8 | **Several machines and remote** | machines on one tailnet; agents seen and driven from a phone (herdr); one bus across machines; pushing without prompts; the rule against diverged checkouts | **Started.** Tailscale proven by hand (the demo); tsm, herdr mobile and push credentials open |
 
 **ANFS 1.1** (the person, 2026-12-15): cim and ctm, the cloud and its tenants (RWS builds on
-them); `notes/cim-eval.md`, ROADMAP step 8.
+them); `records/kwby7lxkjb-cim-eval.md`, ROADMAP step 8.
 
 **Later, not planned**: deploy, metal, orchestrators (Firstmate, beads), other work sources
 (GitHub issues, Jira).

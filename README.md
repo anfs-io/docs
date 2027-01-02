@@ -29,25 +29,25 @@ This repository is for **developers**, the people who build or extend [anfs](htt
 
 ### Start here
 
-- [COMMANDS.md](COMMANDS.md): every command, by what you want to do: set up a machine, install packages, work in a space, run agents, report a bug, approve in the inbox, watch events, coordinate with Claude Code, troubleshoot; then a reference per tool.
-- [AGENT-NATIVE-OVERVIEW.md](AGENT-NATIVE-OVERVIEW.md): a one-page map of the agent-native work: the bus, how an event flows, who takes part.
+- [COMMANDS.md](records/ah87250a21-commands.md): every command, by what you want to do: set up a machine, install packages, work in a space, run agents, report a bug, approve in the inbox, watch events, coordinate with Claude Code, troubleshoot; then a reference per tool.
+- [AGENT-NATIVE-OVERVIEW.md](records/hnvnmb4si4-agent-native-overview.md): a one-page map of the agent-native work: the bus, how an event flows, who takes part.
 
 ### Direction and plans
 
-- [AGENT-NATIVE.md](AGENT-NATIVE.md): what the A in ANFS means: the primitives agents get (work items, events, identity and inbox, dispatch, grants, supervision), principles and decisions.
-- [AGENT-NATIVE-REVIEW.md](AGENT-NATIVE-REVIEW.md): a review of that plan and its first implementation, with recommendations.
+- [AGENT-NATIVE.md](records/k4jk7bpdln-agent-native.md): what the A in ANFS means: the primitives agents get (work items, events, identity and inbox, dispatch, grants, supervision), principles and decisions.
+- [AGENT-NATIVE-REVIEW.md](records/t1aezijdxn-agent-native-review.md): a review of that plan and its first implementation, with recommendations.
 - [ROADMAP.md](ROADMAP.md): the master checklist for the toolkit: images, one API, deployment, in order.
 - [ROADMAP-apps.md](ROADMAP-apps.md): the second roadmap: apps, infrastructure, components.
-- [items/](items/): every piece of work, one file each: plans, bugs, ideas and tasks (`wim list`, `wim list --unit <unit>`, `wim show <id>`). What was BACKLOG.md is here; [MIGRATION.md](MIGRATION.md) maps the old paths and entries to their ids.
+- [items/](records/): every piece of work, one file each: plans, bugs, ideas and tasks (`wim list`, `wim list --unit <unit>`, `wim show <id>`). What was BACKLOG.md is here; [MIGRATION.md](MIGRATION.md) maps the old paths and entries to their ids.
 
 ### Directories
 
-- [units/](units/): one file per unit of work (`units/<unit>.md`: objective, state, decisions, and a generated list of its items). Good entry points: [agents](units/agents.md) (the bus, dispatch, inbox, coordinator), [stacks](units/stacks.md), [wsm-spaces](units/wsm-spaces.md), [report](units/report.md), [tutorial](units/tutorial.md).
-- [notes/](notes/): evaluations and one-off investigations: [orchestrators](notes/orchestrators-eval.md), [ONCE and ingress](notes/once-eval.md), [shell snippet order](notes/shell-sort.md), [package debug mode](notes/dev-debug.md), [herdr and the bus](notes/herdr-eval.md), [old names](notes/old-names.md), [what will make development go faster](notes/dev-speed.md). For developers: [a document store's internals](notes/document-store-internals-for-developers.md), [dsmd, the store engine kept resident](notes/dsmd-for-developers.md), [a job's sandbox](notes/job-sandbox-for-developers.md), [notifications](notes/notifications-for-developers.md).
-- [standards/](standards/): the rules developers follow, each owned by a unit: [Roda apps: conventions](standards/roda-apps.md).
-- [adr/](adr/): architecture decision records, named `<package>-NNN-<title>.md`: [op-001 remote credential forwarding](adr/op-001-remote-credential-forwarding.md).
-- [dev-process/](dev-process/README.md): how anfs itself is developed: the tracking format, the dev loop, the handoff between sessions.
-- [reviews/](reviews/): reviews of the environment the toolkit runs in: [Claude Code settings](reviews/claude-settings.md).
+- [units/](records/): one file per unit of work (`units/<unit>.md`: objective, state, decisions, and a generated list of its items). Good entry points: [agents](records/4oxn1ouk65-agents.md) (the bus, dispatch, inbox, coordinator), [stacks](records/g3hz3eprph-stacks.md), [wsm-spaces](records/5lzols7sd3-wsm-spaces.md), [report](records/rrj1q1u17g-report.md), [tutorial](records/14srfntttz-tutorial.md).
+- [notes/](records/): evaluations and one-off investigations: [orchestrators](records/op6dkcqdek-orchestrators-eval.md), [ONCE and ingress](records/vm3qa4rnww-once-eval.md), [shell snippet order](records/b0oglj82jg-shell-sort.md), [package debug mode](records/xw2cq1oji8-dev-debug.md), [herdr and the bus](records/sn52t8b51p-herdr-eval.md), [old names](records/ux1njp9s30-old-names.md), [what will make development go faster](records/roi3zadogj-dev-speed.md). For developers: [a document store's internals](records/36bqb2xr9p-document-store-internals-for-developers.md), [dsmd, the store engine kept resident](records/shjd31brgi-dsmd-for-developers.md), [a job's sandbox](records/b9jp836k47-job-sandbox-for-developers.md), [notifications](records/k1qq3pzrel-notifications-for-developers.md).
+- [standards/](records/): the rules developers follow, each owned by a unit: [Roda apps: conventions](records/026wmf03oc-roda-apps.md).
+- [adr/](records/): architecture decision records, named `<package>-NNN-<title>.md`: [op-001 remote credential forwarding](records/fnes4st9ev-op-001-remote-credential-forwarding.md).
+- [dev-process/](records/faf5g68iqu-readme.md): how anfs itself is developed: the tracking format, the dev loop, the handoff between sessions.
+- [reviews/](records/): reviews of the environment the toolkit runs in: [Claude Code settings](records/lxl1qgjydf-claude-settings.md).
 
 ## Repository layout
 
@@ -75,4 +75,4 @@ an item is active or merged comes from git: every commit for it carries the trai
 `wim new --kind <kind> --unit <unit> <title>`; commit only your paths
 (`git commit --only -- <paths>`).
 
-Docs written before the repos merged use old names: see [notes/old-names.md](notes/old-names.md).
+Docs written before the repos merged use old names: see [records/ux1njp9s30-old-names.md](records/ux1njp9s30-old-names.md).

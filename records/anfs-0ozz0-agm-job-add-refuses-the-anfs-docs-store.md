@@ -1,0 +1,19 @@
+---
+type: item
+id: anfs-0ozz0
+title: "agm job add refuses the anfs docs store by its wsm repo id (anfs/docs) and by its path"
+kind: bug
+state: ready
+unit_id: 65cb1y2n5d
+name: squire
+created_at: "2026-12-25T15:51:13+08:00"
+generated: {by: claude-code, at: "2026-12-25T15:51:07+08:00"}
+---
+
+# agm job add refuses the anfs document store by its wsm repo id (anfs/docs) and by its path
+
+## What
+
+`agm job new <job> extensions docs` says `docs` is the name of several spaces' repositories (lgat/next, lgat/spikes, rws, anfs), and `agm job add <job> anfs/docs` (the id `wsm repo ls` gives the anfs space's document store) and the store's path are refused: "neither a source (anfs source list) nor a repository an installed space clones (wsm repo ls)". So a job cannot take the document store by any name; anfs-4ekph's agent made the worktree with `git worktree add`.
+
+Seen 2026-12-25, in the anfs space. Fix: accept the id `wsm repo ls` prints (and the path), or say which name to use.

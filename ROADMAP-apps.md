@@ -31,7 +31,7 @@ infrastructure resources, stacks: kinds in its catalog); the dashboard lists the
 
 ## Before this roadmap starts
 
-From `ROADMAP.md`: `items/anfs-9mr4-boxes.md`, `05-roundtrips`, the linker, wsm without levels (an app
+From `ROADMAP.md`: `records/anfs-9mr4-boxes.md`, `05-roundtrips`, the linker, wsm without levels (an app
 lives in a space). The `deploy` unit moves here as section 2.
 
 Cross-cutting, settled in the first section that needs them:
@@ -67,11 +67,11 @@ Cross-cutting, settled in the first section that needs them:
 
 ### 2. Infrastructure: `pim` (the `deploy` unit, renamed)
 
-`units/deploy.md` already holds this design under the placeholder `pdm`: targets, providers as
+`records/mgjj62c0y0-deploy.md` already holds this design under the placeholder `pdm`: targets, providers as
 executables on a verb contract, deployments over OpenTofu, publishing. Rework it rather than
 start again.
 
-- [ ] Rename `pdm` → `pim` in `units/deploy.md` and its plans; the old pim (the image manager)
+- [ ] Rename `pdm` → `pim` in `records/mgjj62c0y0-deploy.md` and its plans; the old pim (the image manager)
       is gone, its name appears only in history
 - [ ] The first providers: Proxmox was first; DigitalOcean droplets, Cloudflare Workers and
       AWS EC2 now come first. Decide the order
@@ -102,5 +102,5 @@ start again.
 | Template contract: manifest keys, how a generator is run, what it may touch | units/apps.md | section 1 |
 | Where pxm's registry of apps lives, and an app whose repository moved or was deleted | units/apps.md | section 1 |
 | The agent runner: tool or `anfs` command; which agents; grant | its own unit | an agent is in a wizard |
-| Approval: the exit status and API answer; who may approve | `units/toolkit-api.md` | section 2 |
-| pim's first providers and their order | `units/deploy.md` | section 2 |
+| Approval: the exit status and API answer; who may approve | `records/cwhv6gnfe2-toolkit-api.md` | section 2 |
+| pim's first providers and their order | `records/mgjj62c0y0-deploy.md` | section 2 |

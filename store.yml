@@ -1,0 +1,9 @@
+# The document store's id and its own settings (dsm, FORMAT.md 2.6): its prefix, its planned
+# repos, what each priority means, its glossaries, its format.
+id: vl3fvukzbv
+prefix: anfs
+format: "4"
+# The glossaries (FORMAT.md 2.13): an avoided word in open work is info here until the open
+# items that name the old words are done (dsm validate -a lists them, ok rows)
+glossary:
+  vocabulary: info

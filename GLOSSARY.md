@@ -47,7 +47,7 @@ The layer anfs/kernel holds: the tools, their libraries and the contracts the la
 to. Core never names the stack layer, a harness or a stack tool.
 
 - Old names: the anfs source, the core source (anfs-io/system)
-- See: [old names](notes/old-names.md), kernel's docs/architecture/overview.md ("On one machine")
+- See: [old names](records/ux1njp9s30-old-names.md), kernel's docs/architecture/overview.md ("On one machine")
 
 ### stack (the layer)
 
@@ -55,7 +55,7 @@ The layer anfs/extensions holds: the harnesses, their adapters and the tools abo
 cim and ovm; it may use core.
 
 - Old names: the ai, pde, pdt and utils sources, the stack source (anfs-io/stack, now anfs-io/anfs-extensions)
-- See: [old names](notes/old-names.md)
+- See: [old names](records/ux1njp9s30-old-names.md)
 
 ### core's package
 
@@ -364,7 +364,7 @@ the person skips it.
 - Avoid: chorus
 - Old names: chorus (the guard, the skips and a session's brief, until anfs-1cmao)
 - Decided: anfs-1cmao, anfs-ov2uo, anfs-yf77n
-- See: [A job's sandbox, for developers](notes/job-sandbox-for-developers.md)
+- See: [A job's sandbox, for developers](records/b9jp836k47-job-sandbox-for-developers.md)
 
 ## The document store's format
 
@@ -372,7 +372,7 @@ Item, unit, epic and child epic are the consumers' words (kernel's `docs/concept
 "Where you work"): a unit a part of the project, an epic an outcome across units, two axes and
 never a hierarchy (anfs-pfjaa Q30). So are document store, document type, item kind, workflow
 state, resource kind and child space (anfs-pfjaa Q33, Q35, Q39, Q40; their old names in
-[old names](notes/old-names.md)), and setting, widened to the person's level (Q38). An epic was a milestone of DELIVERABLE.md (`M<n>`); its
+[old names](records/ux1njp9s30-old-names.md)), and setting, widened to the person's level (Q38). An epic was a milestone of DELIVERABLE.md (`M<n>`); its
 record is anfs-e1zqi.
 
 ### dsm
@@ -432,7 +432,7 @@ the store's truth, Quire's types and wim's and dsm's fields, named by the naming
 
 - Avoid: header, frontmatter
 - Decided: anfs-gzh5w Q16
-- See: [Naming](standards/naming.md), [a document store's internals](notes/document-store-internals-for-developers.md)
+- See: [Naming](records/zrh8r64lhz-naming.md), [a document store's internals](records/36bqb2xr9p-document-store-internals-for-developers.md)
 
 ### metadata
 
@@ -441,7 +441,7 @@ field's history), kept in SQLite only and never written to a file.
 
 - Avoid: derived data, the index's data
 - Decided: anfs-gzh5w Q16
-- See: [a document store's internals](notes/document-store-internals-for-developers.md)
+- See: [a document store's internals](records/36bqb2xr9p-document-store-internals-for-developers.md)
 
 ### prefix
 
