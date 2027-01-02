@@ -2,8 +2,12 @@
 # repos, what each priority means, its glossaries, its format.
 id: vl3fvukzbv
 prefix: anfs
-format: "4"
+format: "5"
 # The glossaries (FORMAT.md 2.13): an avoided word in open work is info here until the open
 # items that name the old words are done (dsm validate -a lists them, ok rows)
 glossary:
   vocabulary: info
+schemas:
+  anfs/adr: {}
+  anfs/release: {}
+  anfs/unit: {}
