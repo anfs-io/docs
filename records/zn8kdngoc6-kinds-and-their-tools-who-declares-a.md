@@ -52,6 +52,8 @@ weekly technical summary to marketing). Commands and placement come after spigot
 
 ### 2027-01-02
 
+- Q29 kept in view until the builds land
+  - Q29 kept in view (the person, 2027-01-02: 'let everything here land and then come back to it later'). The sketch must be redone then: depends: not requires: (sage Q2 a), dsm item commands not wim's (caddy Q25, beret stage 6).
 - Pocock's skills' outputs researched, for kinds from third parties (2027-01-02)
   Upstream mattpocock/skills at 558baad (v1.3.2, 17 commits since kk68's read). None of his outputs has front matter (teach's learning records' optional Status aside); what an output is comes from its path or a label. Tracker-routed skills (wayfinder, to-spec, to-tickets, triage, implement-spec, code-review) write through docs/agents/issue-tracker.md: kk68 decided (2026-12-16, option c) to give them dsm as their tracker (a tracker doc, a frontier list); not built, and now wim's. Fixed-path skills that match our kinds: domain-modeling (glossary, adr: our derived skill), research. New kinds: to-questionnaire (questionnaire), teach (learning record, lesson), loop-me (workflow), triage's .out-of-scope notes. Ephemeral or conversation only: grilling, handoff, prototype, improve-codebase-architecture's HTML (kept out of the repo). skill.yml (psm) has no kinds today (additionalProperties false); our domain-modeling's upstream names no path or commit, so drift (e.g. upstream #1642) is not seen. Recommended routes: tracker doc on wim for the tracker skills; derived wrappers for the fixed-path ones; a declared kind (and its handler) for new kinds; no generic foreign kind.
 - the person's direction: skills as a source of kinds, a registry of what is installed (2027-01-02)
