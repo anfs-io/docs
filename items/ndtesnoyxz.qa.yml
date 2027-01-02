@@ -19,7 +19,11 @@ rounds:
       - id: Q2
         prompt: 'One dependency word: depends:, for every installable (package.yml has it; skill.yml''s requires: becomes depends:, about 33 files; a schema manifest''s depends:). Reasons: most ecosystems (apt, Homebrew, npm, Cargo, Helm), the most files already, ppm''s dep: claim, and no clash with JSON Schema''s required. Runnables: a) keep x-pcm.depends_on, mirroring Compose''s own depends_on in the same compose.yml (it means start order and bind, not install) (Rec); b) x-pcm.depends, the same word everywhere. Answer true for a, false for b.'
         kind: bool
-        state: open
+        state: answered
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T10:41:10+08:00"
+        value: true
+        note: 'the person: ''Y all'': a, runnables keep x-pcm.depends_on'
       - id: Q3
         prompt: 'Scope is where an installable goes, one word and one set of values: scope: user (the person''s home: packages, user skills), space (a space''s skills, with the psm.inherit cascade up the tree), store (schemas), organisation reserved (the root space plays it today). A manifest says the scopes it allows and its default; the installer chooses. Machine-wide software a package asks for (brew, apt) stays described as outside software, not a scope. Runnables have a host, not a scope. lib/anfs/scope.sh''s ANFS_SCOPE list filter is renamed (ANFS_LIST_SCOPE) so scope means one thing. Yes?'
         kind: bool
