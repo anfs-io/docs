@@ -63,7 +63,10 @@ rounds:
       - id: Q7
         prompt: 'Files a store holds outside records/ with no front matter (cnfs''s experts/: the kit''s templates, each engagement''s brief and register, 18 files; a store''s README, ROADMAP) are plain files, assets of the store, not records: they need no schema and validate says nothing of them (a file outside records/ with a type: in front matter still fails, as format 4 has it). anfs''s ADRs with no front matter are records: they get front matter (kind adr, the adr schema''s fields) in the next format migration, tested on copies. Yes?'
         kind: bool
-        state: open
+        state: withdrawn
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T12:27:10+08:00"
+        note: 'replaced by Q9: the person leans to every document having a schema (2027-01-02)'
   - round: 4
     asked_by: claude
     session_id: bb8e0cfc
