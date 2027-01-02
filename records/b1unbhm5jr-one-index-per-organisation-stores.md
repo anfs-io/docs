@@ -119,6 +119,8 @@ Spec now; build after beret track B (beret-engine: gadget 1o6wghg85q, bobbin 0ny
 
 ### 2027-01-02
 
+- build waits for pageant
+  - The person, 2027-01-02: the build waits for pageant (ztg5mmiqo0)'s research on rewriting the toolkit; pewter reshapes the index a rewrite would port.
 - Q3 waits on pageant
   - The person, 2027-01-02, on Q3: asked for both the tools and dsmd reading and writing with a setting, then for dsm in Go with dsmd as dsm serve, then widened it: a rewrite of the whole toolkit, whether and in which language, researched in pageant (ztg5mmiqo0). Q3 stays open until pageant settles; pewter builds with today's writers (dsm's processes) meanwhile.
 - the cache's paths show the scope
