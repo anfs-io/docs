@@ -501,8 +501,8 @@ glossary commits merged in order.
 - [x] T003 `agm agent list|show|validate`; `depends:` through `anfs_resolve`; `agents.bats`
 
 ### Stage 2
-- [ ] T004 `model:`, `effort:`, `dirs:`, `options:` in the harness block; agm's check; `agm harness show`
-- [ ] T005 claude's, opencode's and pi's blocks; the argv function; `harness.bats`
+- [x] T004 `model:`, `effort:`, `dirs:`, `options:` in the harness block; agm's check; `agm harness show`
+- [x] T005 claude's, opencode's and pi's blocks; the argv function; `harness.bats`
 
 ### Stage 3
 - [ ] T006 `agm model list|show` over `anfs feed row list models-dev`; the lookup; `models.bats`
@@ -542,6 +542,9 @@ glossary commits merged in order.
 
 ### 2027-01-02
 
+- stage 2 built: harness blocks, the argv function, agm harness show
+  Job basin-harness, kernel 8a4cc03f, extensions fceea51 (not merged): meta.harness model, effort, dirs, options (agm's lib/anfs/tools/agm/harness.sh: _agm_pass_check, and _agm_harness_argv for stages 3, 4 and 6); agm harness show prints the block and, with --model, --effort, --dir, --option, the argv or the refusal (64, naming the provider, level, option or value); agm installation validate's RULE block; agm help harnesses and the README. The three packages' blocks, each with a harness.bats running core's agm beside it; kernel packages/agm/tests/harness.bats 5/5, agm.bats 39/39 (its validate test expects the block row).
+  Beside the spec: pi's rename is kimi-for-coding: kimi-coding (pi 1.12's own ids; moonshotai is models.dev's and pi's alike, so the spec's moonshotai: moonshot was wrong); opencode's effort is {levels: any}, passed in model.argv's {effort:#}; options claude permissions: skip, auto, accept-edits, plan, opencode permissions: auto (--auto); a dir for a harness with no dirs: is left out with a warning, not refused. Unverified: opencode 2.6.7's top-level --help lists no -m (only opencode run -m); agm session create --model still passes --model itself, not through the block.
 - stage 1 built: the agents kind, agent.schema.yml, agm agent list|show|validate
   Job basin-agents, kernel ab0e3d96 (not merged): the agents kind in agm's meta.kinds (anfs catalog list agents, the plural as the catalog takes kinds), agent.schema.yml (the head and skills:; model:, harness:, tools:, runs_in:, sandbox: refused naming the role), agm agent list [--tag] (AGENT SOURCE VERSION TAGS), show (depends in order, each AGENT.md, the select by names) and validate; packages/agm/tests/agents.bats 8/8. Left for later stages: the ROLES column and show --space (stages 4, 5: no roles or record yet), tags in the select (beret stage 10). Shared: TAGS added to core's columns.yml.
 - the role's shape settled: identity, agent, harness, model, container
