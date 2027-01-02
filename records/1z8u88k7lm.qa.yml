@@ -19,7 +19,11 @@ rounds:
       - id: Q2
         prompt: 'The renamed keys: the x-<old name>-* keys in schema content become x-anfs-* (the naming standard''s key another tool shares); the kinds register''s <old name>: key becomes schema:; and a store''s own additions to a schema (extra states, allowed moves, tags: today its <old name>.yml) are written under that schema in store.yml''s list: a) schemas: {anfs/item: {moves: {...}, states: [...]}, anfs/report: {}} (Rec: one key, each schema with what the store adds to it); b) a separate model: key beside schemas: (the spec''s draft). Answer true for a, false for b.'
         kind: bool
-        state: open
+        state: answered
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T12:01:51+08:00"
+        value: true
+        note: 'the person: ''Y all'': a, a store''s additions under each schema in store.yml''s list'
       - id: Q3
         prompt: 'Records no schema declares today: anfs''s ADRs with no front matter get it in stage 1''s migration (kind adr, the fields the adr schema needs), tested on copies; cnfs''s experts/ files get a schema in cnfs''s own source (cnfs''s coordinator''s to write, asked by a message: no write to a cnfs repo from here); until then a record whose kind has no schema in its store stays and validate warns (caddy Q10''s rule). Yes?'
         kind: bool
