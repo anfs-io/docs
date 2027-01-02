@@ -94,6 +94,7 @@ To write after shell-frameworks. The last plan is always "what anfs is" (decisio
 - [eetm9ez9lm](../items/eetm9ez9lm-dsm-lint-an-item-named-like-a-unit-is.md) task, draft: dsm lint: an item named like a unit is flagged (spigot follow-up)
 - [q8fyf0t62i](../items/q8fyf0t62i-cache-the-document-schema-under-the.md) task, draft: Cache the document schema under the schemas' hash, not loaded on every read
 - [fddvgh5cfe](../items/fddvgh5cfe-a-unit-s-features-catalog-shows-as-a.md) task, draft: A unit's features catalog shows as a note document after the format-4 migration
+- [al30jlpleu](../items/al30jlpleu-a-child-space-s-store-the-finder-dsm.md) task, draft: A child space's store: the finder, dsm store create, and a wsm command for the link
 - [anfs-2l8z9](../items/anfs-2l8z9-how-the-parts-talk-one-word-per-channel.md) plan, done: How the parts talk: one word per channel, noun-then-verb code names, a page in core/docs
 - [anfs-jtecu](../items/anfs-jtecu-rename-the-builders-audience-to.md) task, done: Rename the builders audience to developers
 - [anfs-yf77n](../items/anfs-yf77n-retire-chorus-from-the-live-documents.md) task, done: Retire chorus from the live documents
