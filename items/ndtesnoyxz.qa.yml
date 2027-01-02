@@ -124,4 +124,7 @@ rounds:
       - id: Q12
         prompt: 'categories: joins the shared manifest head (Q7), the word package.yml already uses (categories: [ai]): every skill, package, schema and routine says its categories (report, research, release, context, engineering ...), so psm list --category report, the catalog and the ui''s pickers filter by it (show me the reports). audience (user, developer) stays skill.yml''s own. Yes?'
         kind: bool
-        state: open
+        state: withdrawn
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T11:23:43+08:00"
+        note: 'replaced by Q13: tags, not categories (the person, 2027-01-02)'
