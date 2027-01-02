@@ -146,7 +146,11 @@ rounds:
       - id: Q17
         prompt: 'Q17: agm provider list|show|refresh, and agm model list [<provider>] [--reasoning] [--harness <h>] [--max-in <usd>] [--all] with columns MODEL (provider/id), CONTEXT, OUTPUT, IN $/M, OUT $/M, CACHE $/M, EFFORTS, RELEASED, HARNESSES (deprecated ones only with --all; a size-tiered price marked), and agm model show <provider>/<model> with every field, its source and fetch time, and the id each harness is given; the ui page follows on them through RPC. Rec: yes. Yes?'
         kind: bool
-        state: open
+        state: answered
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T19:25:42+08:00"
+        value: true
+        note: 'the person: ''basin yes to all as amended with Q10 withdrawn''. As restated 2027-01-02: agm model list [<provider>] [--reasoning] [--harness] [--max-in] [--all] over the models-dev feed (MODEL, CONTEXT, OUTPUT, IN/OUT/CACHE $/M, EFFORTS, RELEASED, HARNESSES), agm model show <provider>/<model>; no agm provider (refresh is anfs feed refresh); the ui after, through RPC.'
   - round: 5
     asked_by: claude
     session_id: bb8e0cfc
