@@ -27,3 +27,10 @@ The person, 2027-01-02 (basin 99da0b2c6m Q15): a reusable library function that 
 - Core does the rest: fetch with If-None-Match, follow pages, map, load into its table in one transaction (the old rows stay until the new load commits), record the ETag and time; offline, the last load stands.
 - One database on the machine, a cache (derived, rebuildable), its path from the paths register; a table per feed, named for it.
 - Commands (names for the person): `anfs feed list|show|refresh [<feed>]`; readers query the table (agm model list, the ui's pickers).
+
+## Log
+
+### 2027-01-02
+
+- feeds a resource kind with create and remove
+  - The person, 2027-01-02: feeds are a resource kind: `anfs feed create|remove` writes a feed's record (its URL and what kind of thing it is: models for agents, MLX models), anfs ships a couple; `anfs feed refresh` goes through each, creates and updates its table; agm only references a feed by name and knows nothing of fetching. An organisation has feeds of its own too: the news idea almond (anfs-pu32), curated to its interests (healthcare...), works the same way: the feed is the wrapper giving one interface, today only getting one URL.
