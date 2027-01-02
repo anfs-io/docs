@@ -52,3 +52,12 @@ rounds:
         prompt: 'The Ruby models (the sdk''s anfs-model) stay built at load from the store''s schemas, never generated into gem files (seaside Q2 kept): Anfs::Model.load(store: <store>) asks dsm (through the gateway: anfsd''s, or dsm''s RPC) for the store''s resolved schemas, those its store.yml names and their depends, and builds a class per kind, so each store gets exactly its own kinds and a changed schema needs no regeneration; one process using several stores keeps a registry per store (today''s @stores). A generated copy exists only to read (bin/models-dump, never loaded). A schema may ship optional model extensions, ruby/<kind>.rb in its directory (domain methods, never storage), which load_extensions loads when the schema is in the store, beside an app''s own app/models. The sdk''s schema.json reading replaces wim type show. Yes?'
         kind: bool
         state: open
+  - round: 3
+    asked_by: claude
+    session_id: bb8e0cfc
+    asked_at: "2027-01-02T12:18:06+08:00"
+    questions:
+      - id: Q7
+        prompt: 'Files a store holds outside records/ with no front matter (cnfs''s experts/: the kit''s templates, each engagement''s brief and register, 18 files; a store''s README, ROADMAP) are plain files, assets of the store, not records: they need no schema and validate says nothing of them (a file outside records/ with a type: in front matter still fails, as format 4 has it). anfs''s ADRs with no front matter are records: they get front matter (kind adr, the adr schema''s fields) in the next format migration, tested on copies. Yes?'
+        kind: bool
+        state: open
