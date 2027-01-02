@@ -7,6 +7,7 @@ state: draft
 unit_id: 6ee2b9sfi6
 name: giant
 created_at: "2027-01-02T20:00:51+08:00"
+blocked_by_ids: [nz6w7f3k91, anfs-bk802]
 generated: {by: claude, at: "2027-01-02T20:00:51+08:00"}
 ---
 
