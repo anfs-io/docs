@@ -3,11 +3,11 @@ type: document
 kind: release
 id: lhk2mal9p6
 title: anfs 0.51.0
-description: 'anfs 0.51.0: 3 parts tagged v0.51.0; the gate passed, 4 blocking, 9 minor'
 created_at: "2026-12-23T23:28:31+08:00"
 generated:
   by: vrm
   at: "2026-12-23T23:28:31+08:00"
+description: 'anfs 0.51.0: 3 parts tagged v0.51.0; the gate passed, 4 blocking, 9 minor'
 item_ids:
   - anfs-0bw53
   - anfs-0hny
@@ -60,21 +60,21 @@ window:
       runtime: 3ff39f6e9228853d11b0ae41bd12d45277fea856
       core: 8fb44a72dc7174ce19423000b6ee87bdaca471e3
 parts:
-  - name: events
+  - part: events
     repo: anfs-io/events
     branch: main
     from: 05742eee4f748740fb9369b2ea3ea164a8a96003
     cut: 2522e7154c22efa5294eea11493e8e8e089d62c4
     tag: v0.51.0
     commit: 2522e7154c22efa5294eea11493e8e8e089d62c4
-  - name: runtime
+  - part: runtime
     repo: anfs-io/runtime
     branch: main
     from: dd45a96678c5ef33321b5c2450ec91827e91d670
     cut: 2c2da14ceb0b4030a7ab9d0ea9f56dc610099e9d
     tag: v0.51.0
     commit: 3ff39f6e9228853d11b0ae41bd12d45277fea856
-  - name: core
+  - part: core
     repo: anfs-io/system
     branch: main
     from: 2cfcc502e391e7d4972f0e566b91b209e18636ff
@@ -82,6 +82,7 @@ parts:
     tag: v0.51.0
     commit: 8fb44a72dc7174ce19423000b6ee87bdaca471e3
 gate:
+  passed: true
   waits: none
   outcome: passed
   blocking: 4
@@ -238,7 +239,8 @@ steps:
     outcome: ok
     detail: 'anfs-io/homebrew-tap Formula/anfs-core.rb, Formula/anfs.rb, Formula/fleet.rb: https://github.com/anfs-io/system/archive/refs/tags/v0.51.0.tar.gz, sha256 88b2e9dccdfa, pushed to origin main'
     at: "2026-12-23T23:27:16+08:00"
-frozen: "2026-12-23T23:27:16+08:00"
+frozen_at: "2026-12-23T23:27:16+08:00"
+recorded_at: "2026-12-23T23:28:31+08:00"
 ---
 
 # anfs 0.51.0

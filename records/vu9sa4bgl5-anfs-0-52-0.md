@@ -3,11 +3,11 @@ type: document
 kind: release
 id: vu9sa4bgl5
 title: anfs 0.52.0
-description: 'anfs 0.52.0: 4 parts tagged v0.52.0; the gate passed, 0 blocking, 37 minor'
 created_at: "2026-12-29T17:15:42+08:00"
 generated:
   by: vrm
   at: "2026-12-29T17:15:42+08:00"
+description: 'anfs 0.52.0: 4 parts tagged v0.52.0; the gate passed, 0 blocking, 37 minor'
 item_ids:
   - anfs-0326r
   - anfs-05orl
@@ -205,28 +205,28 @@ window:
       extensions: 8d6ede51040b5b8e345bb6cac68fb9f33daebc04
       core: ca3d0aee568844a7cd3a759ba49124b3e6b42d41
 parts:
-  - name: events
+  - part: events
     repo: anfs-io/events
     branch: main
     from: 2522e7154c22efa5294eea11493e8e8e089d62c4
     cut: 294af8f7ec90a574cc688c4adfbcc9d4a6fd3bc5
     tag: v0.52.0
     commit: 294af8f7ec90a574cc688c4adfbcc9d4a6fd3bc5
-  - name: runtime
+  - part: runtime
     repo: anfs-io/runtime
     branch: main
     from: 3ff39f6e9228853d11b0ae41bd12d45277fea856
     cut: f5c2a824cc6f12f6ab52e394f4469e059533c2ed
     tag: v0.52.0
     commit: f5c2a824cc6f12f6ab52e394f4469e059533c2ed
-  - name: extensions
+  - part: extensions
     repo: anfs-io/stack
     branch: main
     from: ""
     cut: 8d6ede51040b5b8e345bb6cac68fb9f33daebc04
     tag: v0.52.0
     commit: 8d6ede51040b5b8e345bb6cac68fb9f33daebc04
-  - name: core
+  - part: core
     repo: anfs-io/system
     branch: main
     from: 8fb44a72dc7174ce19423000b6ee87bdaca471e3
@@ -234,6 +234,7 @@ parts:
     tag: v0.52.0
     commit: ca3d0aee568844a7cd3a759ba49124b3e6b42d41
 gate:
+  passed: true
   waits: blocking
   outcome: passed
   blocking: 0
@@ -570,7 +571,8 @@ steps:
     outcome: ok
     detail: 'anfs-io/homebrew-tap Formula/anfs-core.rb, Formula/anfs-agents.rb, Formula/anfs-fleet.rb: https://github.com/anfs-io/system/archive/refs/tags/v0.52.0.tar.gz, sha256 be060ec1b06d, pushed to origin main'
     at: "2026-12-29T17:15:32+08:00"
-frozen: "2026-12-29T17:15:32+08:00"
+frozen_at: "2026-12-29T17:15:32+08:00"
+recorded_at: "2026-12-29T17:15:42+08:00"
 ---
 
 # anfs 0.52.0
