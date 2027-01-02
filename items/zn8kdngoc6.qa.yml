@@ -230,4 +230,8 @@ rounds:
       - id: Q26
         prompt: 'anfs is documented as two families of tools over two cores, one pattern (the person, 2027-01-02: dsm a collection of smaller tools over a concept, as anfs is). The resource family over the catalog and ppm: ppm installs packages, and pcm, pmm, psm, iso, pim each manage one catalog resource kind, finding it through the catalog and installing through ppm. The record family over dsm: dsm is the store engine (stores, schemas, records, the index, the capabilities), its code split into libraries by concern (store, schema, index, record, each capability), and rsm, vrm, cxm, hrm and fleet each keep one domain, reading and writing records only through dsm''s commands, never its files, its index or its library (the rule wim keeps today). A concepts page in the kernel''s docs (the architecture: the two cores, the families, the one rule each) and the builders'' glossary say so; a new tool says which family it is in. Yes?'
         kind: bool
-        state: open
+        state: answered
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T10:05:24+08:00"
+        value: true
+        note: 'the person: ''yes to the entire concept here, schemas as a resource and DSM managing it all and the shape'''
