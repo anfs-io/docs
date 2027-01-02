@@ -22,7 +22,10 @@ rounds:
       - id: Q3
         prompt: 'Open 3, where an organisation maps a model class for a harness with no defaults (OpenCode, pi): in agm''s block of its root space, agm.harnesses.<harness>.models: {fast, balanced, capable}, inherited down the tree as the hooks are, a space''s agents: entry''s model: over it. Rec: yes. Yes?'
         kind: bool
-        state: open
+        state: withdrawn
+        answered_by: claude
+        answered_at: "2027-01-02T17:37:35+08:00"
+        note: 'the person: an organisation''s per-harness class maps in the root space grow with every harness (20 harnesses over 50 spaces); agent, harness and model are separate things the space combines. Replaced by Q10-Q12.'
       - id: Q4
         prompt: 'Open 4, the word sandbox (the consumers'' glossary avoids it alone: job sandbox, a harness''s sandbox): sandbox stays the runs_in: value and the sandbox: key (your shape); in prose the term is agent sandbox (''a box a pcm container makes for one agent session, no network but what its policy allows''), added to the consumers'' glossary beside job sandbox. Rec: yes. Yes?'
         kind: bool
