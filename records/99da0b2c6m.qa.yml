@@ -27,7 +27,10 @@ rounds:
       - id: Q5
         prompt: 'Open 5, what psm.skills means once agents: exist: it stays the extra skills at the space''s root, installed with anfs/coordinator''s; a skill only specialists use moves into an agent definition (a space keeping domain skills in psm.skills pays for them at the root, as today). Rec: yes. Yes?'
         kind: bool
-        state: open
+        state: withdrawn
+        answered_by: claude
+        answered_at: "2027-01-02T17:05:13+08:00"
+        note: 'the person: the coordinator is a specialist like any other, the one that holds the space; all its skills in its definition, psm.skills no longer a second place. Replaced by Q8 and Q9.'
       - id: Q6
         prompt: 'Open 6, where an agent''s resolved skill select is recorded: psm''s record on the machine (as every skill install is), keyed by space and agent, claimed dep:agent:<space>/<name>; each host resolves at its own install, nothing committed beside space.yml. Rec: yes. Yes?'
         kind: bool
