@@ -138,7 +138,11 @@ rounds:
       - id: Q16
         prompt: 'Q16: a space''s agents: entry''s model: is a map, {name: <provider>/<model id>, effort: <level>, ...}, the name split at the first slash (a model id may have slashes, as OpenRouter''s do), the provider a definition''s short name resolved as catalog names are. agm gives each harness its form (claude --model claude-opus-5-6 --effort high; opencode -m anthropic/claude-opus-5-6#high; pi --model anthropic/claude-opus-5-6 --thinking high), the harness package saying only how it passes a model and an effort and which levels. Harness aliases (opus) stay the harness''s. Rec: yes. Yes?'
         kind: bool
-        state: open
+        state: answered
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T19:25:41+08:00"
+        value: true
+        note: 'the person: ''basin yes to all as amended with Q10 withdrawn''. As restated 2027-01-02: the role''s model is {name: <provider>/<model>, effort, ...} in models.dev''s key, split at the first slash; agm gives each harness its form (claude --model X --effort E; opencode -m p/X#E; pi --model p/X --thinking E); harness aliases stay the harness''s.'
       - id: Q17
         prompt: 'Q17: agm provider list|show|refresh, and agm model list [<provider>] [--reasoning] [--harness <h>] [--max-in <usd>] [--all] with columns MODEL (provider/id), CONTEXT, OUTPUT, IN $/M, OUT $/M, CACHE $/M, EFFORTS, RELEASED, HARNESSES (deprecated ones only with --all; a size-tiered price marked), and agm model show <provider>/<model> with every field, its source and fetch time, and the id each harness is given; the ui page follows on them through RPC. Rec: yes. Yes?'
         kind: bool
