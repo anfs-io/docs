@@ -35,7 +35,11 @@ rounds:
       - id: Q4
         prompt: 'Routines are agm''s: running a skill is an agent run, and agm already owns runs, agent definitions and routes. agm routine list|show|validate|run <name> [--space]; anfsd''s clock (one per host) checks what is due across every space''s routines: and emits routine.due, and agm''s dispatch starts the run in the space with the skill and the routine''s inputs, the run''s output written through dsm and published (caddy Q16) to its audience. A routine may name deterministic commands to run before the skill (gathering facts) and after it (checks on what it wrote). No new tool. Dispatch is paused today, so routines start no agent until you resume it. Yes?'
         kind: bool
-        state: open
+        state: answered
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T12:57:53+08:00"
+        value: true
+        note: 'the person: ''Swallow Q3 through Q6, yes to all'''
       - id: Q5
         prompt: 'rsm and cxm are retired as tools: their writing becomes skills (weekly-summary, digest, rollup, release-notes; the context keeper''s), run by routines; their deterministic parts (rsm''s facts and reconcile, its trace and internals checks; cxm''s gather) become commands those routines name before and after the skill, kept with their tests, in dsm where they are record queries and in a small library where they are checks. The report-definitions resource kind and space.yml''s rsm: block go; anfsd''s package meta.schedule (anfs-qn379) stays for plain commands with no agent. Yes?'
         kind: bool
