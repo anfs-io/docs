@@ -15,7 +15,10 @@ rounds:
       - id: Q2
         prompt: 'Open 2, the term specialist (consumers'' glossary): ''An agent started from an agent definition to work for the coordinator, in an agent session and a place of its own.'' Avoid: subagent (a harness''s in-session helper, another thing), helper, worker. Rec: yes. Yes?'
         kind: bool
-        state: open
+        state: withdrawn
+        answered_by: claude
+        answered_at: "2027-01-02T17:05:14+08:00"
+        note: 'its definition (''to work for the coordinator'') no longer fits: the coordinator is a specialist too (the person, on Q5). Replaced by Q9.'
       - id: Q3
         prompt: 'Open 3, where an organisation maps a model class for a harness with no defaults (OpenCode, pi): in agm''s block of its root space, agm.harnesses.<harness>.models: {fast, balanced, capable}, inherited down the tree as the hooks are, a space''s agents: entry''s model: over it. Rec: yes. Yes?'
         kind: bool
