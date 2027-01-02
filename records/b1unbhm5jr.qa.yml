@@ -45,4 +45,8 @@ rounds:
       - id: Q5
         prompt: 'Two columns are already named store_id: dsm''s links.store_id (the store a reference names) and anfs/report''s field (the store it is written in). Rename dsm''s to target_store_id beside target_id; the report''s field is the key itself; a schema field named store_id means the record''s own store, and dsm schema validate refuses another meaning. Rec: yes. Yes?'
         kind: bool
-        state: open
+        state: answered
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T21:41:18+08:00"
+        value: true
+        note: yes
