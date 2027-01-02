@@ -48,7 +48,11 @@ rounds:
       - id: Q6
         prompt: 'Open 6, where an agent''s resolved skill select is recorded: psm''s record on the machine (as every skill install is), keyed by space and agent, claimed dep:agent:<space>/<name>; each host resolves at its own install, nothing committed beside space.yml. Rec: yes. Yes?'
         kind: bool
-        state: open
+        state: answered
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T19:25:35+08:00"
+        value: true
+        note: 'the person: ''basin yes to all as amended with Q10 withdrawn''. As restated 2027-01-02: a role''s resolved skill list in psm''s install record on each machine, keyed by space and role, resolved at each host''s install into the role''s home; nothing committed beside space.yml.'
       - id: Q7
         prompt: 'Open 7, the harness-neutral capability set for tools: read, edit, shell, web, mcp, each harness package mapping the ones it has; a definition asking for one its harness lacks is refused at start, naming it. Rec: yes. Yes?'
         kind: bool
