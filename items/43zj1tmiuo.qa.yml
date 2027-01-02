@@ -137,3 +137,16 @@ rounds:
         answered_by: human:rjayroach
         answered_at: "2027-01-02T05:48:15+08:00"
         value: true
+  - round: 8
+    asked_by: claude
+    session_id: bb8e0cfc
+    asked_at: "2027-01-02T11:41:00+08:00"
+    questions:
+      - id: Q15
+        prompt: 'The build''s departures and choices, as its builder recommends, accepted together: (1) without the schema package installed every dsm and wim read exits 69 with a message (dsm depends on it); (2) records.type stays dsm''s record type (item, document) and kind holds the schema''s kind; (3) in list --json, map fields and lists of maps are JSON objects (strings before), needs: person becomes ["person"]; (4) fields.id is always the record''s id (a missing id: still caught by dsm validate''s file rule, wim''s pre-commit id check no longer fires); (5) dsm migrate --to 3.3 is folded into --to 4, docs.<kind>.dir is dropped, readers refuse a store below format 4 (so every store is migrated when this lands); (6) dsm store create''s license defaults to proprietary. Yes?'
+        kind: bool
+        state: open
+      - id: Q16
+        prompt: 'The glossary note for the document store entry (builders''), as drafted: "A store''s directory and its remote are named store and store-<its id>; those are names, not prose: in prose, say which document store." Written when the build lands. Yes?'
+        kind: bool
+        state: open
