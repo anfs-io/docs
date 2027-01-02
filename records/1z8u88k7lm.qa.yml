@@ -88,7 +88,11 @@ rounds:
       - id: Q9
         prompt: 'Every file in a store is one of four things, and dsm validate fails on anything else: (1) a record, with front matter and a schema (README and GLOSSARY included: anfs/readme and anfs/glossary, each kept current by a skill; a store''s README is its record, at the root by the schema''s place rule); (2) an attachment, a file beside its record in records/ that the record''s schema allows (cnfs''s experts: a cnfs/expert-kit record with the templates as its attachments, a cnfs/engagement record per engagement with its brief, register and received documents as attachments, cnfs''s schemas in cnfs''s source); (3) generated, written by a tool from records, with a generated: header naming the tool, and validate checks it is current (index.md, BACKLOG.md, ROADMAP.md: the roadmap a view of epics and milestones, never written by hand); (4) the store''s own files, a fixed list dsm owns (store.yml, commits-map.tsv, AGENTS.md''s pointer). Today''s loose files are sorted into these in the next format migration, tested on copies (DELIVERABLE.md, MIGRATION.md, ROADMAP-apps.md become records or go). Yes?'
         kind: bool
-        state: open
+        state: answered
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T12:44:28+08:00"
+        value: true
+        note: 'the person: ''Beret Q8, yes. Q9, yes.'''
   - round: 6
     asked_by: claude
     session_id: bb8e0cfc
