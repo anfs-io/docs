@@ -68,7 +68,11 @@ rounds:
       - id: Q8
         prompt: 'Q8 (replaces Q5): the coordinator is a specialist like any other, the one that holds the space: every skill it has comes from its definition (anfs/coordinator by default, agm.coordinator.agent:), and psm.skills retires. A space that wants more at its root says so in its coordinator''s agents: entry (skills: {names, tags} added to the definition''s), or names a definition of its own (acme/coordinator, depending on anfs/coordinator). Each space''s psm.skills moves into its coordinator''s entry through the person''s wsm section runs. Rec: yes. Yes?'
         kind: bool
-        state: open
+        state: answered
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T19:25:36+08:00"
+        value: true
+        note: 'the person: ''basin yes to all as amended with Q10 withdrawn''. As restated 2027-01-02: the coordinator is a role like any other: every skill from its agent definition (anfs/coordinator by default), psm.skills retires; a space adds skills in its coordinator role''s agent map (agent: {name, skills: {names, tags}}) or names a definition of its own; each space''s psm.skills moves there through the person''s wsm section runs.'
       - id: Q9
         prompt: 'Q9 (replaces Q2), the term specialist (consumers'' glossary): ''An agent started from an agent definition, in an agent session and a place of its own. The coordinator is the specialist that holds a space; the others work for it.'' Avoid: subagent (a harness''s in-session helper), helper, worker. Rec: yes. Yes?'
         kind: bool
