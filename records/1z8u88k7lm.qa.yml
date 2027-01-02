@@ -34,7 +34,10 @@ rounds:
       - id: Q4
         prompt: 'A tool installed for the user (a package: rsm, vrm, cxm) names schemas in meta.schemas:, but a store is a space''s: its schemas join a space''s store when the space turns the tool on, that is, when the tool''s block is written to space.yml (wsm section set <space> rsm ... runs dsm schema add for the space''s store); a space without the tool''s block has none of its kinds. Yes?'
         kind: bool
-        state: open
+        state: withdrawn
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T12:24:06+08:00"
+        note: 'replaced by Q8: the skill that writes a record names its schema, not the tool that runs it (the person, 2027-01-02)'
       - id: Q5
         prompt: 'unit (with its parts feature and decision) leaves the core: the core is record, item and document only; anfs/unit is a schema of its own in the kernel''s schemas/, built on document, which dsm store create adds to a new store''s schemas: by default (as anfs/report is added when a space turns rsm on). Yes?'
         kind: bool
