@@ -41,7 +41,11 @@ rounds:
       - id: Q4
         prompt: 'A job''s worktree of a store (the same store id from another source) cannot share the organisation''s file. Give it its own file in the job''s cache, ~/.cache/anfs/organizations/<org>/jobs/<job>/stores.sqlite3, removed with the job; its references to the organisation''s other stores unresolved there. A source no store has stays in tools/dsm/. Rec: yes. Yes?'
         kind: bool
-        state: open
+        state: answered
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T22:39:16+08:00"
+        value: true
+        note: 'yes: a job''s worktree keeps its own index file (as today), under ~/.cache/anfs/organizations/<org>/jobs/<job>/, removed with the job'
       - id: Q5
         prompt: 'Two columns are already named store_id: dsm''s links.store_id (the store a reference names) and anfs/report''s field (the store it is written in). Rename dsm''s to target_store_id beside target_id; the report''s field is the key itself; a schema field named store_id means the record''s own store, and dsm schema validate refuses another meaning. Rec: yes. Yes?'
         kind: bool
