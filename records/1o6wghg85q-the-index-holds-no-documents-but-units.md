@@ -19,3 +19,10 @@ Found 2027-01-02 after beret stages 1 and 8 landed: the live anfs index (vl3fvuk
 ## Done when
 
 Every record of every kind the store's schemas declare is in the index (`records`, its type's table, its kind's table and child tables), loaded on rebuild and on change like items; `dsm doc list` (and `dsm document list`) reads the index; `dsm list --kind adr` answers from it; the ui's records pages for adr, research, note and the rest are as fast as items'. Tested on copies of the five stores, rows equal to the files.
+
+## Log
+
+### 2027-01-02
+
+- the person's requirements: schema-driven loading, doc list from the index only
+  - The person, 2027-01-02: the loader is driven by the store's schemas: a schema store.yml declares means every record of its kinds is loaded into the index, whichever tool (or none) writes them; dsm doc list reads only from the index. Sent to track B (beret-engine) with tests: a kind with no tool fully indexed, doc list with the files unreadable, dsm schema add then rebuild shows existing records.
