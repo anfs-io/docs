@@ -1,5 +1,6 @@
 ---
-type: research
+type: document
+kind: research
 created_at: "2026-12-24T11:02:18+08:00"
 description: "34 tools, 806 methods: 172 renames make one grammar of nouns, five REST methods and registered actions, alike in four layers"
 generated: {by: claude-code, at: "2026-12-24T10:52:36+08:00"}

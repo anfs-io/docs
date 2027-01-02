@@ -1,5 +1,6 @@
 ---
-type: research
+type: document
+kind: research
 created_at: "2026-12-24T04:17:28+08:00"
 description: "dsm (11,386 lines of bash) audited: 5 bugs to fix, about 2,300 lines to delete or merge, format 1 migration dead now, the rest of migrate.sh only until partitia moves"
 generated: {by: claude-code, at: "2026-12-24T04:14:45+08:00"}

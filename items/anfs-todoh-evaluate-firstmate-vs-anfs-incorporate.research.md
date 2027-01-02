@@ -1,5 +1,6 @@
 ---
-type: research
+type: document
+kind: research
 created_at: "2026-12-24T13:15:22+08:00"
 description: "FirstMate fills the layer agm, dsm and the coordinator now fill: run it beside anfs as a package, lift two ideas, adopt none of it"
 generated: {by: claude-code, at: "2026-12-24T13:13:19+08:00"}

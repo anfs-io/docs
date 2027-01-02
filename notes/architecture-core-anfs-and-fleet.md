@@ -1,5 +1,6 @@
 ---
-type: note
+type: document
+kind: note
 tags: [proposal]
 title: "Architecture: core, anfs and fleet"
 description: "The proposed layout: a small core that installs things, everything else a package, anfs and fleet two ways in over it"

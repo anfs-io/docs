@@ -1,5 +1,6 @@
 ---
-type: research
+type: document
+kind: research
 created_at: "2026-12-24T01:15:36+08:00"
 description: "For operating an organisation's own machines (A) the dev-only line no longer holds: anfsd is already planned and built as that runtime, and 13 items make it production-ready (first: a hub at default limits takes one device); for the products' tenants (B) the decision holds."
 generated: {by: claude-code, at: "2026-12-24T01:12:35+08:00"}

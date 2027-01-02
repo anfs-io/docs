@@ -1,5 +1,6 @@
 ---
-type: research
+type: document
+kind: research
 created_at: "2026-12-24T12:11:57+08:00"
 description: "Twenty-two agents' words read: coordinator carries five meanings and two inheritances; agent, role, capability and message three or more each"
 generated: {by: claude-code, at: "2026-12-24T12:09:09+08:00"}

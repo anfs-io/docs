@@ -1,5 +1,6 @@
 ---
-type: research
+type: document
+kind: research
 created_at: "2026-12-18T12:23:12+08:00"
 description: "Every source here already writes documents beside its work; practice types them by front matter, keeps per-type directories only for the normative kinds (ADRs), and derives the inverse relations."
 generated: {by: claude-code, at: "2026-12-18T12:40:00+08:00"}

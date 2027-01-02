@@ -1,5 +1,6 @@
 ---
-type: review
+type: document
+kind: review
 description: "Phase 2a is built on the branch dill-phase-2a (sdk 7 commits, kernel 6), not merged: the item graph's map (Anfs::GraphLayout, Backlog.md's layoutFlow ported; Views::GraphMap), the peek, the DTCG tokens, Segmented and Empty; every suite as on main, the headless check all ok at both sizes and themes, the pages within 25% of main; colour added after (an accent of its own, A the logo's indigo set, B teal and C blue shown; the states' roles, AA in both themes); the review, the merge and the accent's choice wait on the person. Phase 2b so far (job dill-phase-2b, port 9303, not merged): the faces, the board's card and lanes, the peek's state buttons, Search or jump to (⌘K), the Stats tab drawn; the first load's fix merged on main."
 created_at: "2026-12-30T10:08:13+08:00"
 ---

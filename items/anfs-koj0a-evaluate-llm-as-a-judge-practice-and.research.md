@@ -1,5 +1,6 @@
 ---
-type: research
+type: document
+kind: research
 created_at: "2026-12-20T17:41:29+08:00"
 description: "Judge reports with atomic binary criteria and claim checks, calibrated by kappa against the person's grades, a pinned judge of another family behind a core contract"
 generated: {by: claude-code, at: "2026-12-20T17:39:11+08:00"}

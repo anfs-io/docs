@@ -1,5 +1,6 @@
 ---
-type: note
+type: document
+kind: note
 title: "Package development and debug mode — ideas"
 tags: [proposal]
 ---

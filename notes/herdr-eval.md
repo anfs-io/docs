@@ -1,5 +1,6 @@
 ---
-type: research
+type: document
+kind: research
 title: "herdr: what it offers, and what it means for the anfs bus and chorus"
 created_at: "2026-12-11T20:42:46+08:00"
 ---

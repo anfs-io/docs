@@ -1,5 +1,6 @@
 ---
-type: research
+type: document
+kind: research
 created_at: "2026-12-21T11:28:56+08:00"
 description: "goreleaser (OSS) replaces runtime's hand-written release; a source-built tap formula avoids Apple signing; attestations verified at vrm's pin step; vrm stays"
 generated: {by: claude-code, at: "2026-12-21T11:25:58+08:00"}

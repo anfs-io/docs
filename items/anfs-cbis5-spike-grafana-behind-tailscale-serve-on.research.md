@@ -1,5 +1,6 @@
 ---
-type: research
+type: document
+kind: research
 created_at: "2026-12-19T15:37:45+08:00"
 description: "serve's unix: target is in tailscale from v1.94.1 (safe from v1.104.4); Grafana on a 0600 socket in a 0700 :U dir under rootless podman is reachable by root and the account's own containers that mount it, by nobody else, still reaches its datasources, and needs no shared network namespace; serve strips the path, so sub-path serving goes off"
 generated: {by: claude-code, at: "2026-12-19T15:36:31+08:00"}

@@ -1,5 +1,6 @@
 ---
-type: deliverable
+type: document
+kind: deliverable
 title: "ANFS 1.0: the deliverable"
 ---
 

@@ -1,5 +1,6 @@
 ---
-type: findings
+type: document
+kind: findings
 created_at: "2026-12-24T00:05:45+08:00"
 description: "The generic config packages, line by line: framework or opinion, and the drop-in folder each gets"
 generated: {by: claude-code, at: "2026-12-24T00:03:05+08:00"}

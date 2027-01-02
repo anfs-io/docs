@@ -1,5 +1,6 @@
 ---
-type: review
+type: document
+kind: review
 created_at: "2026-12-30T06:02:16+08:00"
 description: "Whose a secret is decides where it lives: an organisation's in SOPS/age in its operations repository (OpenBao where tools write or mint, minted credentials where offered), the person's in vsm's backends; tools name <org>/<name>"
 generated: {by: claude, at: "2026-12-30T06:02:16+08:00"}

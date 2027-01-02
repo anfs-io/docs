@@ -1,5 +1,6 @@
 ---
-type: research
+type: document
+kind: research
 title: "anfs implode: evaluation, and a proposed `ppm doctor`"
 created_at: "2026-12-11T15:25:31+08:00"
 ---

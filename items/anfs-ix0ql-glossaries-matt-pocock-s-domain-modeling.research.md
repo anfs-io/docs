@@ -1,5 +1,6 @@
 ---
-type: research
+type: document
+kind: research
 created_at: "2026-12-23T04:57:23+08:00"
 description: "domain-modeling is a 74-line MIT skill: an inline-updated GLOSSARY.md with Avoid lists, plus ADRs; anfs has decided vocabulary in ten places by audience, no glossary file"
 generated: {by: claude-code, at: "2026-12-23T04:55:01+08:00"}

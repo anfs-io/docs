@@ -1,5 +1,6 @@
 ---
-type: note
+type: document
+kind: note
 title: "Decision dialogues between layers: a proposal"
 tags: [proposal]
 ---

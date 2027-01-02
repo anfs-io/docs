@@ -1,5 +1,6 @@
 ---
-type: findings
+type: document
+kind: findings
 description: Proposes the security tag for 81 open items and opening-night for 64 (25 of them both), and ten items still to file, from a sweep of the 557 open items (2026-12-30)
 created_at: "2026-12-30T03:53:10+08:00"
 ---

@@ -1,5 +1,6 @@
 ---
-type: note
+type: document
+kind: note
 title: "Several machines, several agents, the same projects (2026-12-15)"
 ---
 

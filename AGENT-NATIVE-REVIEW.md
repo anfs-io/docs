@@ -1,5 +1,6 @@
 ---
-type: review
+type: document
+kind: review
 title: "Agent native: review and recommendations"
 created_at: "2026-10-24T02:37:31-04:00"
 ---

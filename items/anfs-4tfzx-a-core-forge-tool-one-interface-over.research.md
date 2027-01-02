@@ -1,5 +1,6 @@
 ---
-type: research
+type: document
+kind: research
 created_at: "2026-12-22T03:25:36+08:00"
 description: "Make the forge tool core, vsm-shaped: a plugin per forge type, configuration per org; GitHub first"
 generated: {by: claude-code, at: "2026-12-22T03:23:29+08:00"}

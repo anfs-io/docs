@@ -1,5 +1,6 @@
 ---
-type: standard
+type: document
+kind: standard
 title: "Naming: front matter and metadata, Rails conventions"
 description: "One naming standard for a document store's front matter and dsm's index: Rails' conventions, OKF's fields as OKF names them, and the named exceptions"
 status: stable

@@ -1,5 +1,6 @@
 ---
-type: research
+type: document
+kind: research
 title: "Making new anfs tools cheaper to build"
 created_at: "2026-12-11T15:25:31+08:00"
 ---

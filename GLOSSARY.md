@@ -1,5 +1,6 @@
 ---
-type: glossary
+type: document
+kind: glossary
 title: Glossary
 description: "The developers' words for anfs, one per concept, with where each was settled and its old names; the consumers' words are kernel's docs/concepts/glossary.md"
 ---

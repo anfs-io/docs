@@ -1,5 +1,6 @@
 ---
-type: roadmap
+type: document
+kind: roadmap
 title: "Roadmap: apps, infrastructure, components"
 ---
 

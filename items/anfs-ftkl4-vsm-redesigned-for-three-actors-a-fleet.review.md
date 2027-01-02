@@ -1,5 +1,6 @@
 ---
-type: review
+type: document
+kind: review
 description: "For the GitHub Apps first: an organisation's store is a fnox age file in its .anfs (secrets/secrets.toml), read by each host's own age key through core's secrets contract (get, exec, four exit codes); the App's key made by the manifest flow straight into it; rws's App on this Mac is the first slice, the rest of sardine kept for the fleet epic"
 created_at: "2026-12-31T08:33:30+08:00"
 ---

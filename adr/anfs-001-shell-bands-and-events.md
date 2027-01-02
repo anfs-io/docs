@@ -1,5 +1,6 @@
 ---
-type: adr
+type: document
+kind: adr
 title: "ADR anfs-001: Shell load-order bands and in-shell events"
 created_at: "2026-12-11T13:35:43+08:00"
 status: accepted

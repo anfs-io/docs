@@ -1,5 +1,6 @@
 ---
-type: research
+type: document
+kind: research
 created_at: "2026-12-21T18:11:06+08:00"
 description: "APM is a mature Apache-2.0 git-based installer of agent primitives across 15 harnesses; anfs keeps its own installer, lifts APM's lockfile, hashes and per-harness matrix, and lets the two coexist"
 generated: {by: claude-code, at: "2026-12-21T18:09:34+08:00"}

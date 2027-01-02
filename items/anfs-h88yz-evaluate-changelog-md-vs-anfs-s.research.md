@@ -1,5 +1,6 @@
 ---
-type: research
+type: document
+kind: research
 created_at: "2026-12-28T11:30:12+08:00"
 description: "changelog.md is a small opaque feedback-and-changelog SaaS with no stated API or export: ignore it; own the changelog (rsm, vrm), follow Keep a Changelog, publish feeds, plug publishers later"
 generated: {by: claude-code, at: "2026-12-28T11:28:25+08:00"}

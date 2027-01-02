@@ -1,5 +1,6 @@
 ---
-type: note
+type: document
+kind: note
 title: "Project: bring every anfs tool up to the conventions"
 tags: [proposal]
 ---

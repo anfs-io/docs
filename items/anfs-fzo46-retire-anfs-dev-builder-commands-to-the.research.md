@@ -1,5 +1,6 @@
 ---
-type: research
+type: document
+kind: research
 created_at: "2026-12-24T08:52:44+08:00"
 description: "anfs/dev is six unrelated jobs in one package from the anfs-dev era: split it by what each serves and retire the package"
 generated: {by: claude-code, at: "2026-12-24T08:51:08+08:00"}

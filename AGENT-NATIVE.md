@@ -1,5 +1,6 @@
 ---
-type: note
+type: document
+kind: note
 title: "Agent native: what the A in ANFS means"
 tags: [proposal]
 ---

@@ -1,5 +1,6 @@
 ---
-type: guide
+type: document
+kind: guide
 title: "A document store's internals, for developers"
 description: "What a document store is inside: front matter against metadata and who owns each, the files, dsm's index (its tables, how it is built and rebuilt, read by dsm only), the naming standard, changing a field, and the code to read first."
 status: stable

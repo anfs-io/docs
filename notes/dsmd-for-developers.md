@@ -1,5 +1,6 @@
 ---
-type: note
+type: document
+kind: note
 title: "dsmd, for developers"
 description: "What dsmd is and is not, where it sits, how a read and a write flow, how its index in memory stays true, anfsd's forward and version cache, the gateway, the budgets and the numbers, and what is left out."
 unit_id: dsm

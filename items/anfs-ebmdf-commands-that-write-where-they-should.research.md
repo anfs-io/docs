@@ -1,5 +1,6 @@
 ---
-type: research
+type: document
+kind: research
 created_at: "2026-12-24T08:53:04+08:00"
 description: "One command writes its product to a file (dsm's bench/profile); the real faults are reads that write (cim plan records applies, cim list re-renders run dirs unlocked), writes into another tool's place, a few fixed paths, and eight commands that print messages on stdout beside their data"
 generated: {by: claude-code, at: "2026-12-24T08:52:00+08:00"}

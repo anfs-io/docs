@@ -1,5 +1,6 @@
 ---
-type: review
+type: document
+kind: review
 created_at: "2026-12-27T12:59:11+08:00"
 description: "Before the sweep: cowbell's decisions Q1-Q32 against main; Q25 and the notify routes, Q28 against new two-noun methods, the grammar branches to rebuild"
 generated: {by: claude-code, at: "2026-12-27T13:30:00+08:00"}

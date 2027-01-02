@@ -1,5 +1,6 @@
 ---
-type: note
+type: document
+kind: note
 title: "Shell Snippet Load Order & Namespacing"
 status: deprecated
 description: Shell snippet load order is declared and enforced, and provenance is queryable

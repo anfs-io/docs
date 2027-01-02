@@ -1,5 +1,6 @@
 ---
-type: research
+type: document
+kind: research
 created_at: "2026-12-23T12:51:25+08:00"
 description: "The fleet tool's first version is six commands (join, leave, show, path, node list, node show) over a clone of the owner's .fleet repo, a node's entry a folder holding node.yml and the adopted machine.yml, linked back; no kind, no core change, everything else later"
 generated: {by: claude-code, at: "2026-12-23T12:40:00+08:00"}

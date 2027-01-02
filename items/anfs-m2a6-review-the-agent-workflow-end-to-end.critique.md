@@ -1,5 +1,6 @@
 ---
-type: review
+type: document
+kind: review
 created_at: "2026-12-16T13:08:16+08:00"
 ---
 

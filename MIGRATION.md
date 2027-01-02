@@ -1,5 +1,6 @@
 ---
-type: note
+type: document
+kind: note
 title: "Chorus format 2: the migration"
 ---
 

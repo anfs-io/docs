@@ -1,5 +1,6 @@
 ---
-type: research
+type: document
+kind: research
 created_at: "2026-12-28T15:59:55+08:00"
 description: "Quire against Backlog.md 2.1.1 and Jira Cloud, field by field: Backlog.md keeps a front-matter key it does not own through every task write (frontmatter.ts:84-128), but its regression test was deleted on 2026-12-10, its JSON never shows the key, and its ids are counters it may reuse; Jira holds the extension in an issue property JQL cannot search, so every searchable flag needs a label. dsm's and wim's id grammar is hard-coded to ours."
 generated: {by: claude-code, at: "2026-12-28T13:30:00+08:00"}

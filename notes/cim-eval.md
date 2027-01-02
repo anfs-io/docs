@@ -1,5 +1,6 @@
 ---
-type: research
+type: document
+kind: research
 title: "cim and ctm: an evaluation (2026-12-15)"
 created_at: "2026-12-15T10:12:56+08:00"
 ---

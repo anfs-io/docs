@@ -1,5 +1,6 @@
 ---
-type: note
+type: document
+kind: note
 title: "A job's sandbox, for developers"
 description: "What agm's job sandbox moves into the job (the XDG and ANFS homes) and what stays the host's (HOME, launchd, the bus), how to use it, the guards, and its limits today."
 unit_id: agm

@@ -1,5 +1,6 @@
 ---
-type: note
+type: document
+kind: note
 title: "What will make development go faster"
 ---
 

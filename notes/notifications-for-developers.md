@@ -1,5 +1,6 @@
 ---
-type: note
+type: document
+kind: note
 title: "Notifications, for developers"
 description: "Notifications are core's: anfs notify delivers, anfsd's notify: person rules choose, the hub tells of every host's; how to change and test them."
 unit_id: agents

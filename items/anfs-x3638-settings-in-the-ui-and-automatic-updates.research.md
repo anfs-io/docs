@@ -1,5 +1,6 @@
 ---
-type: research
+type: document
+kind: research
 created_at: "2026-12-20T10:29:09+08:00"
 description: "What anfs has today for settings and updates, and what macOS, Homebrew, unattended-upgrades, Tailscale and Docker Desktop do that is worth copying"
 generated: {by: claude-code, at: "2026-12-20T10:27:15+08:00"}

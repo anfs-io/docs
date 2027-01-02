@@ -1,5 +1,6 @@
 ---
-type: research
+type: document
+kind: research
 created_at: "2026-12-21T11:44:48+08:00"
 description: "Of anfs's 72 packages, 15 containers and 10 images, about 20 are the product; ppm installs all of the product into HOME today, so packaging it means making core relocatable and free of ppm and of stack's shells first"
 generated: {by: claude-code, at: "2026-12-21T11:42:38+08:00"}

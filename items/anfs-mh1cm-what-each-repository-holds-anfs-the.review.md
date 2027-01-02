@@ -1,5 +1,6 @@
 ---
-type: review
+type: document
+kind: review
 created_at: "2026-12-30T04:40:00+08:00"
 description: "Every organisation's .anfs against oboe's rule: 26 rows stay, 27 are definitions for a second source, 3 instances for a space's repository, 3 unclear; moving them waits on setup's own layer, ppm file claim's default and a move for pcm, pmm, psm and stm"
 generated: {by: claude-code, at: "2026-12-30T04:40:00+08:00"}

@@ -1,5 +1,6 @@
 ---
-type: research
+type: document
+kind: research
 title: "Pushing without approving 1Password every time: options (2026-12-15)"
 created_at: "2026-12-15T11:32:27+08:00"
 ---

@@ -1,5 +1,6 @@
 ---
-type: research
+type: document
+kind: research
 created_at: "2026-12-25T09:52:06+08:00"
 description: "Chat is a client of the toolkit API: one core contract, a stack package per platform, our dashboard first, Slack over Socket Mode the first vendor, Teams last"
 generated: {by: claude-code, at: "2026-12-25T09:51:35+08:00"}

@@ -1,5 +1,6 @@
 ---
-type: research
+type: document
+kind: research
 created_at: "2026-12-28T16:14:02+08:00"
 description: "fleet's ssh surface is bootstrap, recovery and configuration: Ansible for configuration, a two-verb exec of our own for bootstrap and recovery, one contract lifted from pmm's step runners"
 generated: {by: claude-code, at: "2026-12-28T16:10:46+08:00"}

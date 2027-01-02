@@ -1,5 +1,6 @@
 ---
-type: review
+type: document
+kind: review
 created_at: "2026-12-30T05:57:29+08:00"
 description: "tsm is almost all the host's Tailscale client, which no provider can replace: shrink it to that client, its control parts to pim and its inputs (config.yml, serve.yml) rendered by fleet per node"
 generated: {by: claude, at: "2026-12-30T05:57:29+08:00"}

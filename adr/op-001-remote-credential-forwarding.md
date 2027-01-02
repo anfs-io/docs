@@ -1,5 +1,6 @@
 ---
-type: adr
+type: document
+kind: adr
 title: "ADR-001: Remote Credential Forwarding via 1Password Service Accounts"
 created_at: "2026-02-09T14:00:00+08:00"
 status: accepted

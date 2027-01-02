@@ -1,5 +1,6 @@
 ---
-type: findings
+type: document
+kind: findings
 created_at: "2026-12-17T17:44:42+08:00"
 ---
 

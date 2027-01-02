@@ -1,5 +1,6 @@
 ---
-type: research
+type: document
+kind: research
 created_at: "2026-12-28T17:02:05+08:00"
 description: "Backlog.md 2.1.1's web ui is worth lifting as design, not code: Flow first (its maths is wim's depth and unblocks already, the page is missing), then the item peek, a Stats page on a new wim stats, and the board; the ui-kit lacks a Flow map, SVG charts, a peek, an Empty state and a paper/surface token level; ids, files, branches and its stats' lead time are not lifted."
 generated: {by: claude-code, at: "2026-12-28T17:30:00+08:00"}

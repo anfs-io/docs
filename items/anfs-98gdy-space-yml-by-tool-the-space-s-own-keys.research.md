@@ -1,5 +1,6 @@
 ---
-type: research
+type: document
+kind: research
 created_at: "2026-12-24T12:01:39+08:00"
 description: "Of space.yml's 21 live keys 6 name a catalog kind; by tool, with the space's own on top, every key has one owner and a reader sees it"
 generated: {by: claude-code, at: "2026-12-24T11:58:42+08:00"}

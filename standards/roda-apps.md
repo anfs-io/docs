@@ -1,5 +1,6 @@
 ---
-type: standard
+type: document
+kind: standard
 title: "Roda apps: conventions"
 unit_id: ui
 status: stable

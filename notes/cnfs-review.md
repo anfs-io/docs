@@ -1,5 +1,6 @@
 ---
-type: review
+type: document
+kind: review
 title: "cnfs: a review against anfs today (2026-12-15)"
 created_at: "2026-12-15T10:32:02+08:00"
 ---

@@ -1,5 +1,6 @@
 ---
-type: research
+type: document
+kind: research
 created_at: "2026-12-19T13:08:46+08:00"
 description: "A ui chat on ruby_llm 2.2 is a good fit as a plain-Ruby, toolkit-scoped assistant (no Rails parts needed, streamed over the ui's existing SSE and Turbo Streams), but parity with a terminal harness should come from driving Claude Code itself (claude -p stream-json through anfsd's harness layer, on the host), not from growing ruby_llm into one"
 generated: {by: claude-code, at: "2026-12-19T13:07:18+08:00"}

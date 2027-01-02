@@ -1,5 +1,6 @@
 ---
-type: review
+type: document
+kind: review
 created_at: "2026-12-27T14:21:32+08:00"
 description: "Before the rest: concert's decisions and plan against main since 2026-12-25; nearly all done, step 7 and the path hand-outs left, venture's store.yml raises Q9-Q10"
 generated: {by: claude-code, at: "2026-12-27T16:00:00+08:00"}

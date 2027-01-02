@@ -1,5 +1,6 @@
 ---
-type: research
+type: document
+kind: research
 created_at: "2026-12-21T10:04:09+08:00"
 description: "JumpCloud survey: a device record, agent, posture-gated SSO and MDM; dvm lifts the record, owner binding, posture-as-gate and the event log, never the agent's control of the device"
 generated: {by: claude-code, at: "2026-12-21T10:01:52+08:00"}

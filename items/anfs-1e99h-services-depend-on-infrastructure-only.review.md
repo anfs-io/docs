@@ -1,5 +1,6 @@
 ---
-type: review
+type: document
+kind: review
 created_at: "2026-12-27T14:21:32+08:00"
 description: "Before the build: haven's decisions and spec against main since 2026-12-25; the library and anfsd's tool calls remain, Q33's agm.routes and pocket's notify routes raise Q5-Q11"
 generated: {by: claude-code, at: "2026-12-27T16:00:00+08:00"}

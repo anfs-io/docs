@@ -1,5 +1,6 @@
 ---
-type: findings
+type: document
+kind: findings
 created_at: "2026-12-14T18:22:44+08:00"
 description: How every tool's detail views print today, who reads them, whether a standard (and --json) is worth it, and what it would cost (surveyed 2026-12-14)
 ---

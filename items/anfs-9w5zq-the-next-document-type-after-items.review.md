@@ -1,5 +1,6 @@
 ---
-type: review
+type: document
+kind: review
 title: "Review: the next document type after items"
 description: "Reports (rsm) are the next document type: one record written by one tool, a settled shape and plain references; the space's report first, a person's once hrm's people and seats are typed and filled, with mail through a command and the person's own page"
 created_at: "2026-12-30T06:07:27+08:00"

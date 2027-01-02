@@ -1,5 +1,6 @@
 ---
-type: findings
+type: document
+kind: findings
 created_at: "2026-12-13T06:07:39+08:00"
 generated: {by: agent, at: "2026-12-13T06:07:39+08:00"}
 ---

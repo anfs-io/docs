@@ -1,5 +1,6 @@
 ---
-type: guide
+type: document
+kind: guide
 title: "Images: a first walk"
 ---
 

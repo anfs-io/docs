@@ -1,5 +1,6 @@
 ---
-type: research
+type: document
+kind: research
 description: "It can work: Claude Code keeps a login per config directory and Remote Control needs only a claude.ai login per process, so two people's agents can run on one host; the boundary that keeps each person's credentials theirs is an OS user per person, which anfs already supports as one install per user (two nodes on one host), once ports, the ui's loopback trust and seats are made per person."
 created_at: "2026-12-31T09:10:54+08:00"
 ---

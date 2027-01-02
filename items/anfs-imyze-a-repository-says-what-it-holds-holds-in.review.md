@@ -1,5 +1,6 @@
 ---
-type: review
+type: document
+kind: review
 description: "The wombat spike against Q1-Q11: built as decided on job wombat-spike, nothing merged; Q7's .anfs top, the root as write default and the follow-ups raise R1-R12"
 generated: {by: claude-code, at: "2026-12-30T16:00:00+08:00"}
 created_at: "2026-12-30T10:39:59+08:00"
