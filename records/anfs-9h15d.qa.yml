@@ -88,4 +88,8 @@ rounds:
       - id: Q9
         prompt: 'One word, two things: the catalog resource releases/<name>/release.yml (which parts a product releases, its notes and gate settings) and the record of one release (anfs 0.52.0, what shipped). a) the record is a release, the resource a release definition (as report definitions were; vrm release definition list); b) the resource is a product (what is released), the record a release; c) leave both release. Rec: a. Answer true for a, false for another (say which in the note).'
         kind: bool
-        state: open
+        state: answered
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T13:01:29+08:00"
+        value: true
+        note: 'the person: ''Swallow Q2, 8 and 9, yes, all'' (a: the record a release, the resource a release definition)'
