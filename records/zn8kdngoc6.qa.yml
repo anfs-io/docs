@@ -179,7 +179,10 @@ rounds:
       - id: Q19
         prompt: 'Coordinators stay generic, the same in every space: they know how to coordinate and work anfs (the anfs, dsm, wim and agm skills), and a name and title are identity, not capability. A space''s domain comes from the space: its space.yml psm.skills, which every session in it gets, so the marketing coordinator knows marketing because the marketing space does, and any session taking over the coordinator behaves the same. Deep or rarely needed expertise (a consultant in XYZ, with its own skills, tools and MCP servers, and their credentials) is an agent definition (as extensions'' context-keeper is), invoked by the coordinator as a subagent or dispatched as a run, in its own context. Yes?'
         kind: bool
-        state: open
+        state: withdrawn
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T13:10:47+08:00"
+        note: replaced by Q31 after the person asked for Claude Code's docs on skills' cost (2027-01-02)
   - round: 9
     asked_by: claude
     session_id: bb8e0cfc
