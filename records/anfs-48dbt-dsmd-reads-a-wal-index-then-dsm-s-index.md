@@ -21,6 +21,8 @@ Follow-up of flannel (anfs-c340b). dsm's index in WAL mode would let a reader ne
 
 ### 2027-01-02
 
+- landed
+  - landed 2027-01-02: runtime 55c8d72 (dsmd loads a WAL index: the image marked rollback), 9637750 (dsmd's test sandbox without wim), kernel c3a09b1f (dsm's index in WAL, TRUNCATE checkpoint after a full build); pushed; dsmd reinstalled and restarted (launchd io.anfs.dsmd), then dsm; the live index is WAL (vl3fvukzbv.sqlite3-wal). Measured on a copy: refresh under three readers p50 1703 -> 1235 ms, dsmd load p99 377 -> 38 ms.
 - Built: dsmd reads a WAL index (its snapshot's header), dsm's index in WAL; measured
   Cause: not dsmd's read-only open of the file. LoadFile's backup into memory copies the header's
   file format versions (bytes 18, 19) as 2 for a WAL index, so every connection on the serialized
