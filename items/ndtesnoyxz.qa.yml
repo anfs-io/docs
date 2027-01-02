@@ -11,7 +11,11 @@ rounds:
       - id: Q1
         prompt: 'The categories, each a consumers'' glossary term: installable (placed from a source into a scope, linked, recorded with claims, removed when none claims it: packages, skills, schemas), runnable (has run state beyond its links, started and stopped: containers, machines), artifact (built or fetched, used by a runnable: images, isos), deployable (applied to another host: a blueprint on a target), definition (data its tool reads, never placed: report definitions, releases, people), bundle (installs other kinds: stacks). Spaces are installables whose manifest is also a definition. Yes?'
         kind: bool
-        state: open
+        state: answered
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T10:41:05+08:00"
+        value: true
+        note: 'the person: ''Y all''; schemas under definition (Q11)'
       - id: Q2
         prompt: 'One dependency word: depends:, for every installable (package.yml has it; skill.yml''s requires: becomes depends:, about 33 files; a schema manifest''s depends:). Reasons: most ecosystems (apt, Homebrew, npm, Cargo, Helm), the most files already, ppm''s dep: claim, and no clash with JSON Schema''s required. Runnables: a) keep x-pcm.depends_on, mirroring Compose''s own depends_on in the same compose.yml (it means start order and bind, not install) (Rec); b) x-pcm.depends, the same word everywhere. Answer true for a, false for b.'
         kind: bool
