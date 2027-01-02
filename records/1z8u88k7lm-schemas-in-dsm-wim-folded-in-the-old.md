@@ -767,3 +767,10 @@ blocks (stage 4); resuming dispatch for the live demo (stage 3).
 - [ ] T060 the consumers' glossary: schema, routine, release definition, tag, the six categories, the old names
 - [ ] T061 the developers' glossary: the old name in Avoid and Old names; dependency, scope, claim, routine, run, home host
 - [ ] T062 `dsm validate` and `old-name.bats` green on the kernel and this store
+
+## Log
+
+### 2027-01-02
+
+- cnfs's store left unstructured: the onboarding example
+  - The person, 2027-01-02: cnfs's store is not to be structured by any agent (its experts/, README, ROADMAP and other loose files stay as they are): it is the example for onboarding an organisation whose documents predate anfs, reviewed with the person tonight; a cnfs skill and schema may or may not come of it. Stage 7's format-6 rule and migration exclude cnfs's store until then, and no message goes to cnfs's coordinator about its schemas. LGAT's documents are the next such onboarding, in the next few days.
