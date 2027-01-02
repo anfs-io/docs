@@ -101,6 +101,7 @@ To write after shell-frameworks. The last plan is always "what anfs is" (decisio
 - [74gp2bj4v7](74gp2bj4v7-publish-and-subscribe-between-spaces-dsm.md) plan, draft: Publish and subscribe between spaces: dsm's publishes: and subscribes:, the notice that wakes
 - [1o6wghg85q](1o6wghg85q-the-index-holds-no-documents-but-units.md) bug, draft: The index holds no documents but units and reports; the rest are read from files
 - [0ny367akjt](0ny367akjt-dsm-index-check-the-index-against-the.md) idea, draft: dsm index check: the index against the files and schemas, run nightly as a routine
+- [hkjq6thhli](hkjq6thhli-anfs-experts-an-expert-review-any.md) plan, draft: anfs/experts: an expert review any organisation can run, from cnfs's kit
 - [anfs-2l8z9](anfs-2l8z9-how-the-parts-talk-one-word-per-channel.md) plan, done: How the parts talk: one word per channel, noun-then-verb code names, a page in core/docs
 - [anfs-jtecu](anfs-jtecu-rename-the-builders-audience-to.md) task, done: Rename the builders audience to developers
 - [anfs-yf77n](anfs-yf77n-retire-chorus-from-the-live-documents.md) task, done: Retire chorus from the live documents
