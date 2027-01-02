@@ -772,6 +772,8 @@ blocks (stage 4); resuming dispatch for the live demo (stage 3).
 
 ### 2027-01-02
 
+- stages 2-4 landed: reports as skills, routines, rsm and cxm retired
+  - stages 2-4 landed 2027-01-02: kernel to 98057a6f (22 commits: report skills, dsm fact, anfs report check, agm routine, dsm context, rsm and cxm deleted, the migrate-5 kind-scan fix, the routines symlinked-TMPDIR fix) and 46ade226 (the sdk re-vendored); extensions 03cf18a; sdk fa2d3ae (regenerated: 528 to 514 methods, rsm and cxm gone). Pushed. On this Mac: anfs/rsm (forced: its record still named vrm) and anfs/cxm removed; core, agm, dsm, fleet, ppm, psm, quire, vrm, wim, wsm, claude, opencode, pi reinstalled; anfsd and nats to 0.52.0 (the person's go); dispatch still paused; the ui restarted, its pages 200. No live migration needed. Open: the fleet ui's suite (dev image) not run; model_schemas.rb and gateway.rb still read rsm's view; the glossary's 'report definition' to redefine.
 - stage 8 landed: models and generic pages
   - stage 8 landed 2027-01-02: kernel 4cff93c0, c6771e2f, a8e72698, 9b39ac7e, cc4e0886 (the ui: hints, committed after 4cff93c0 reached main); sdk 1e69cec, bc899b9, 1281ae1; pushed; the ui restarted: items, reports, docs, records pages 200; the console's Anfs::Item and Anfs::Report.in(store) answer (1235, 7). T048's move of dsm's report pages onto record_view waits on track A. Follow-up: the adr list's 16 s (filed).
 - stage 1 landed: schemas in dsm, format 5
