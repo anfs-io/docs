@@ -16,3 +16,12 @@ rounds:
         answered_at: "2027-01-02T20:02:32+08:00"
         value: true
         note: 'yes: psm search calls skills.sh''s /api/search directly, caches each search''s rows in feeds.sqlite3, audits and SKILL.md descriptions added; sitemap feed only if browsing is wanted; no token listing'
+  - round: 2
+    asked_by: claude
+    session_id: bb8e0cfc
+    asked_at: "2027-01-02T20:20:29+08:00"
+    questions:
+      - id: Q2
+        prompt: 'Extend rhino''s feeds so skills-sh is a search-filled feed: feed.yml''s `fill: search` with no fetch script, `anfs feed refresh` skipping it, and anfs_feed_upsert writing the _feeds row so `anfs feed list` shows its rows and when it was last filled (about 30 lines); giant''s Feeds page then gets its skills tab from the same list. Rec: yes. Yes?'
+        kind: bool
+        state: open
