@@ -270,3 +270,10 @@ Settings (`skill.yml settings:`, which the routine passes again): `questions_per
      document;
    - the templates and body checks generated from the schema (a sections capability and a
      lint), which is a kernel change and cnfs-020l's intent.
+
+## Log
+
+### 2027-01-02
+
+- deferred until hrm and fleet devices
+  - The person, 2027-01-02: thimble deferred until hrm and the fleet's devices are settled; Q2-Q9 kept in view.
