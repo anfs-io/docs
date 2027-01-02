@@ -101,7 +101,11 @@ rounds:
       - id: Q12
         prompt: 'Q12: efforts belong to the model (which efforts it supports, in its model.yml); the harness package says only how it passes one (a flag or setting) and which it can pass; agm checks the space''s effort against both. Rec: yes. Yes?'
         kind: bool
-        state: open
+        state: answered
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T19:25:40+08:00"
+        value: true
+        note: 'the person: ''basin yes to all as amended with Q10 withdrawn''. As restated 2027-01-02: efforts belong to the model, their levels from the models-dev feed (reasoning_options); the harness package says only how it passes one; agm checks the role''s effort against both.'
   - round: 4
     asked_by: claude
     session_id: bb8e0cfc
