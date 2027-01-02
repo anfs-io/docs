@@ -148,7 +148,11 @@ rounds:
       - id: Q14
         prompt: 'Every resource kind takes tags:, one generic way to filter anything (the person, 2027-01-02): packages, skills, schemas, routines, stacks, containers, machines, images, isos, release definitions, blueprints and targets, people, spaces, and records already. tags: is in the shared manifest head (Q7), so each kind''s manifest has it where its own keys are (package.yml, skill.yml, schema.yml, routine.yml, machine.yml, image.yml, stack.yml, release.yml, space.yml, person.yml; a container''s in compose.yml''s x-pcm: block, Compose''s own extension key). One grammar for every tag, the records'' (lowercase words, a / for a namespace: report, area/billing), read by one function; every tool''s list takes --tag (any of, a comma list), and anfs catalog list --tag report lists every kind''s. package.yml''s categories: is renamed tags: (59 files and about 16 of ppm''s and the library''s), leaving categories meaning a workflow state''s only. audience (user, developer) stays skill.yml''s own. Yes?'
         kind: bool
-        state: open
+        state: answered
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T13:03:48+08:00"
+        value: true
+        note: 'the person: ''Sage Q14, yes'' (containers'' tags in container.yml, as Q15 amends)'
   - round: 10
     asked_by: claude
     session_id: bb8e0cfc
