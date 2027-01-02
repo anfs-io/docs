@@ -85,7 +85,6 @@ To write after shell-frameworks. The last plan is always "what anfs is" (decisio
 - [anfs-836z7](anfs-836z7-wsm-validate-fix-a-space-brought-into.md) plan, draft: wsm validate --fix: a space brought into line across its tools, each its own part
 - [anfs-4js21](anfs-4js21-wim-show-prints-an-empty-tags-line-for.md) bug, draft: wim show prints an empty Tags: line for an item that has tags
 - [rgmx1le3xe](rgmx1le3xe-a-setting-for-a-new-repository-remote-s.md) task, draft: A setting for a new repository remote's name, overriding docs-<id>
-- [43zj1tmiuo](43zj1tmiuo-a-store-s-id-and-settings-in-store-yml.md) plan, draft: A store's id and settings in store.yml at its root; child stores inside one repository
 - [zn8kdngoc6](zn8kdngoc6-kinds-and-their-tools-who-declares-a.md) plan, draft: Kinds and their tools: who declares a kind, which kinds a store takes, delivery across spaces
 - [5r651wl1y8](5r651wl1y8-after-a-boot-podman-restarts-only.md) bug, draft: After a boot, podman restarts only restart: always containers; ours say unless-stopped
 - [ndtesnoyxz](ndtesnoyxz-installables-runnables-and-the-rest.md) plan, draft: Installables, runnables and the rest: categories, one dependency word, scope, shared code
@@ -116,6 +115,7 @@ To write after shell-frameworks. The last plan is always "what anfs is" (decisio
 - [anfs-walj8](anfs-walj8-migrate-a-package-s-run-path-is-looked.md) bug, done: migrate: a package's ~/ run path is looked up under the package root too
 - [anfs-dxjx7](anfs-dxjx7-anfs-model-anfs-item-s-key-is-ref-which.md) bug, done: anfs-model: Anfs::Item's key is :ref, which no answer fills: updates send no id
 - [anfs-922ps](anfs-922ps-agm-mirror-fails-every-minute-on-a-host.md) bug, done: agm __mirror fails every minute on a host without the bus, and looks only in ~/.local/lib
+- [43zj1tmiuo](43zj1tmiuo-a-store-s-id-and-settings-in-store-yml.md) plan, done: A store's id and settings in store.yml at its root; child stores inside one repository
 - [0ric1quwe8](0ric1quwe8-kernel-tests-under-agm-job-run-fail-at.md) bug, done: Kernel tests under agm job run fail at main: seed_kinds sees /private/tmp against /tmp
 - [vjrs9p6vf0](vjrs9p6vf0-the-kinds-register-s-cache-emptied-by-a.md) bug, done: The kinds register's cache, emptied by a half-run test helper, stays fresh and empties every index
 <!-- /dsm:items -->

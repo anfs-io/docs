@@ -3,10 +3,11 @@ type: item
 id: 43zj1tmiuo
 title: "A store's id and settings in store.yml at its root; child stores inside one repository"
 kind: plan
-state: draft
+state: done
 unit_id: 6ee2b9sfi6
 name: spigot
 created_at: "2027-01-02T04:15:08+08:00"
+closed_at: "2027-01-02T12:06:22+08:00"
 generated: {by: claude, at: "2027-01-02T04:15:09+08:00"}
 ---
 
@@ -40,6 +41,7 @@ See anfs-836z7 Q7 for the remote's name (`docs-<id>`, the store's id), which thi
 
 ### 2027-01-02
 
+- state: draft → done (claude): landed: kernel 0ee1ad74, sdk 3d8197d, five stores at format 4
 - landed: merged, the five stores migrated, pushed
   - landed 2027-01-02: kernel 0ee1ad74 (8 commits, rebased on 55f191cb) and sdk 3d8197d merged and pushed; the five live stores migrated (anfs 3.1->3.2->4, 105 s, 1591 moved, 175 ids, 3163 references; cnfs 25 s; rws 19 s; roteoh 11 s; rjayroach 10 s), each validate with no fails (anfs dsm ok 2099 warn 2, wim warn 86), wim list and dsm question list read in each, the ui's items page 200; pushed. The other spaces' coordinators told before and after. Rollback heads: /private/tmp/claude-501/s/890545998482/scratchpad/landing/heads.tsv.
 - the person's go on landing
