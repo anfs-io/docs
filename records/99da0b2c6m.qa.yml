@@ -29,7 +29,11 @@ rounds:
       - id: Q4
         prompt: 'Open 4, the word sandbox (the consumers'' glossary avoids it alone: job sandbox, a harness''s sandbox): sandbox stays the runs_in: value and the sandbox: key (your shape); in prose the term is agent sandbox (''a box a pcm container makes for one agent session, no network but what its policy allows''), added to the consumers'' glossary beside job sandbox. Rec: yes. Yes?'
         kind: bool
-        state: open
+        state: answered
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T18:59:25+08:00"
+        value: false
+        note: 'the person: ''sandbox'' paints us into a corner and adds nothing: what matters is the container. So no sandbox value, key or glossary term (no ''agent sandbox''): a role''s runs_in is directory, worktree or container, and a container names its pcm container: runs_in: {name: container, container: anfs/openshell}. Even with many kinds of box, it is just the container.'
       - id: Q5
         prompt: 'Open 5, what psm.skills means once agents: exist: it stays the extra skills at the space''s root, installed with anfs/coordinator''s; a skill only specialists use moves into an agent definition (a space keeping domain skills in psm.skills pays for them at the root, as today). Rec: yes. Yes?'
         kind: bool
