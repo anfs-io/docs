@@ -35,4 +35,8 @@ rounds:
       - id: Q3
         prompt: 'Q3 (replaces Q2): as Q2, but feed.yml names `schema: <source>/<name>`, a resource of the schemas kind (schemas/<name>/schema.yml and schema.json, the JSON Schema dsm''s stores use): each row fetch prints is validated against its schema.json, the feed''s table in ~/.cache/anfs/feeds.sqlite3 is generated from the schema''s fields by the same generator as the stores'' index tables, and the sdk builds its class the same way (<Source>::<Schema>, Anfs::Model for anfs/model). A feed row is not a record: its schema depends on nothing (no anfs/record). anfs ships the schema anfs/model (models.dev''s fields: provider, id, name, family, context, output, prices, efforts, release date) and the feeds models-dev and huggingface-mlx; huggingface-mlx''s rows are anfs/model with its own optional fields (downloads, likes, quantization) or a schema of its own that depends on anfs/model. Rec: yes. Yes?'
         kind: bool
-        state: open
+        state: answered
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T18:38:39+08:00"
+        value: true
+        note: 'the person: a feed is a script that gets something plus a schema that makes the table, in one system database (feeds), apart from the stores'' databases; each feed''s schema in our schema format, so the sdk and ui build its models and it just works; a feed row is not a record: feed.yml is only the mapping of the schema and the script. ''I think we build this out.'' Built without dsm (not its commands or index code) but in the schemas'' format (schema.yml, schema.json), so it merges in easily once proven; dsm may be refactored then.'
