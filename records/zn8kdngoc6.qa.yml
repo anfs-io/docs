@@ -158,7 +158,11 @@ rounds:
       - id: Q17
         prompt: 'Where a space''s publishes and subscribes are written: a) its dsm: block in space.yml (publishes: [...], subscribes: [...]), since the register and its grants are dsm''s; b) a block of the tool that writes the kind (rsm: publishes its reports), subscribes in agm''s block; c) an organisation-wide default (every marketing space subscribes to technical''s weekly summary) with a space adding to it. Rec: a, with c later if several spaces want the same. Answer true for a, false for another (say which in the note).'
         kind: bool
-        state: open
+        state: answered
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T13:08:28+08:00"
+        value: true
+        note: 'the person: ''Caddy Q4, Q16 and Q17 agree'' (a: the dsm: block)'
   - round: 8
     asked_by: claude
     session_id: bb8e0cfc
