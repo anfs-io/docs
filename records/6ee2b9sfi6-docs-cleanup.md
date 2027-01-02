@@ -106,6 +106,7 @@ To write after shell-frameworks. The last plan is always "what anfs is" (decisio
 - [nz6w7f3k91](nz6w7f3k91-feeds-public-json-lists-fetched-on-a.md) plan, draft: Feeds: public JSON lists fetched on a schedule into one machine SQLite database
 - [b1unbhm5jr](b1unbhm5jr-one-index-per-organisation-stores.md) plan, draft: One index per organisation: stores.sqlite3, a table per schema, records keyed by store and id
 - [0wcwoh1r1s](0wcwoh1r1s-an-item-s-title-update-from-the-console.md) bug, draft: An item's title update from the console takes 16 s: the models write through wim update
+- [iqeh24g5mk](iqeh24g5mk-a-feeds-page-in-the-ui-a-tab-per-feed.md) plan, draft: A Feeds page in the ui: a tab per feed, search across fields, the usual table
 - [anfs-2l8z9](anfs-2l8z9-how-the-parts-talk-one-word-per-channel.md) plan, done: How the parts talk: one word per channel, noun-then-verb code names, a page in core/docs
 - [anfs-jtecu](anfs-jtecu-rename-the-builders-audience-to.md) task, done: Rename the builders audience to developers
 - [anfs-yf77n](anfs-yf77n-retire-chorus-from-the-live-documents.md) task, done: Retire chorus from the live documents
