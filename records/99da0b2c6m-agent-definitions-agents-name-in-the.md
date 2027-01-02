@@ -415,5 +415,7 @@ Each one is asked on this item with `dsm ask`, and each blocks only the statemen
 
 ### 2027-01-02
 
+- models: providers, their lists downloaded and cached
+  - The person, 2027-01-02: the space's shape discussed: specialists: keyed by local name, each with agent:, harness:, model: maps (name plus options); asked, not yet answered. Models: not models/<name>/model.yml (hundreds of directories); the resource is the provider (Anthropic, OpenRouter, Moonshot's Kimi...), its model list and options, ideally downloaded from the provider or a public dataset, cached (YAML if converted), with pricing and other metadata for an informed choice. A research agent looks into the sources and the shape first.
 - tools deferred; models for open harnesses
   - The person, 2027-01-02: tools deferred (Q7 withdrawn, kiv): a definition has no tools: and the harness blocks no tools: map for now; a specialist gets its harness's tools as today. Models: the person doubts a per-harness models map for open harnesses (OpenCode, pi: hundreds of models); the spec already leaves their models: out and has the organisation map the three classes (Q3).
