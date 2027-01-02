@@ -59,3 +59,12 @@ rounds:
         answered_by: human:rjayroach
         answered_at: "2027-01-02T10:27:39+08:00"
         note: 'replaced by Q9: no copies of schemas in a store''s repository (the person: copies go stale); installed means linked, as skills are'
+  - round: 4
+    asked_by: claude
+    session_id: bb8e0cfc
+    asked_at: "2027-01-02T10:27:40+08:00"
+    questions:
+      - id: Q9
+        prompt: 'No schema is ever copied into a store''s repository (copies go stale, one per store). Installing a schema for a store is what psm does for a skill: a live link to the schema''s directory in its source, in dsm''s state (~/.local/state/anfs/tools/dsm/schemas/<org>/<name>), and a record of which stores use it, claimed by the skills and tools that named it; one copy on the machine, the source''s, whatever the number of stores. The store''s repository holds records only; which schemas it uses is computed from its space (caddy Q10), and a machine missing one is told which source has it. A bundled form (every $ref inlined) is never stored: dsm schema show <name> --bundled prints it for a tool that cannot resolve references. The content''s rules stay: schema.json in the subset lib/anfs/schema.sh reads (a key outside it a dsm validate finding), its $id its address (https://anfs.io/schemas/<org>/<name>/<version>), its parent named with allOf and $ref, the manifest''s depends: listing the same, validate checking they agree. A schema version that changes what a record may hold ships with how its records move (a migration, as the store format''s), planned when the first one comes. Yes?'
+        kind: bool
+        state: open
