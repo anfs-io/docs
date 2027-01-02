@@ -3,10 +3,11 @@ type: item
 id: vjrs9p6vf0
 title: "The kinds register's cache, emptied by a half-run test helper, stays fresh and empties every index"
 kind: bug
-state: draft
+state: done
 unit_id: docs-cleanup
 name: canal
 created_at: "2027-01-02T09:17:56+08:00"
+closed_at: "2027-01-02T11:10:59+08:00"
 generated: {by: claude, at: "2027-01-02T09:17:57+08:00"}
 ---
 
@@ -35,5 +36,6 @@ Each with a test.
 
 ### 2027-01-02
 
+- state: draft → done (claude): kernel ce5147a8, 55f191cb
 - fixed in kernel ce5147a8, 55f191cb
   - fixed: job canal-fix, kernel ce5147a8 (test helpers: guard before HOME, callers stop; dsm, wim, rsm, cxm, hrm, the schema package's, dvm) and 55f191cb (kinds.sh: an empty or malformed register cache is rebuilt). Coordinator's rerun after rebase: dsm helper-guard 3/3, wim helper-guard 1/1, hrm identity 4/4, core kinds-cache 12/15 (9-11 fail at main too, in manifest_declaring: filed on sz90dzelby). The real register unchanged (14597 bytes). 2027-01-02.
