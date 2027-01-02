@@ -150,7 +150,11 @@ rounds:
       - id: Q16
         prompt: 'Delivery across spaces is publish and subscribe, declared by the space, never by a seat: a space needs no person (a seat is hrm''s and needs one), only its coordinator, the one position every space has. A space publishes some of what its store writes (a kind, and which records of it: an rsm entry''s name, a tag) and subscribes to what it wants (a kind from another space). A published record''s write posts a notice in the register to each subscribed space, the record its document; the subscriber''s coordinator is woken by it (a notice for the space joins agm.coordinator.wake''s default set) and acts on it as its instructions say, a person told only where the space has one and its instructions say so. Only what a space publishes can be subscribed to (the publisher''s gate, as the register''s grants are now). No new channel: the register and agm''s wake. Yes?'
         kind: bool
-        state: open
+        state: answered
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T13:08:26+08:00"
+        value: true
+        note: 'the person: ''Caddy Q4, Q16 and Q17 agree'''
       - id: Q17
         prompt: 'Where a space''s publishes and subscribes are written: a) its dsm: block in space.yml (publishes: [...], subscribes: [...]), since the register and its grants are dsm''s; b) a block of the tool that writes the kind (rsm: publishes its reports), subscribes in agm''s block; c) an organisation-wide default (every marketing space subscribes to technical''s weekly summary) with a space adding to it. Rec: a, with c later if several spaces want the same. Answer true for a, false for another (say which in the note).'
         kind: bool
