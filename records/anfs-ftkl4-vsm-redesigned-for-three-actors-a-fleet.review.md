@@ -147,7 +147,7 @@ sequenceDiagram
   F->>S: set rws/github-app-client-id, rws/github-app-private-key (stdin, encrypted to readers)
   F->>P: opens the install page
   P->>G: Install on all repositories
-  F->>G: mint a contents read token (proves it; the token never shown)
+  F->>G: mint a contents read token (proves it, the token never shown)
 ```
 
 **Rec: a**, b its fallback (Q5).
