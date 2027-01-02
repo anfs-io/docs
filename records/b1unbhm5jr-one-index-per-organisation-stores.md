@@ -119,5 +119,7 @@ Spec now; build after beret track B (beret-engine: gadget 1o6wghg85q, bobbin 0ny
 
 ### 2027-01-02
 
+- Q3 waits on pageant
+  - The person, 2027-01-02, on Q3: asked for both the tools and dsmd reading and writing with a setting, then for dsm in Go with dsmd as dsm serve, then widened it: a rewrite of the whole toolkit, whether and in which language, researched in pageant (ztg5mmiqo0). Q3 stays open until pageant settles; pewter builds with today's writers (dsm's processes) meanwhile.
 - the cache's paths show the scope
   - The person, 2027-01-02: the cache's paths show each database's scope, as config/, share/ and state/ do: the root of ~/.cache/anfs is the machine (feeds.sqlite3, beside images/ and isos/), organizations/<org>/ an organisation (stores.sqlite3), tools/<tool>/ a tool's own. One name at every scope: an organisation's own feeds later are organizations/<org>/feeds.sqlite3. Both go in the paths register.
