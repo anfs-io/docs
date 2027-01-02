@@ -23,7 +23,10 @@ rounds:
       - id: Q4
         prompt: 'Every installable''s manifest starts with the same head: name (optional, the directory''s, checked), version (semver; Quire''s integer 1 becomes 1.0.0), description (a skill''s stays in SKILL.md), depends, scope, then its kind''s own keys; one reader in lib/anfs/manifest.sh (anfs_manifest_head) and one head schema, built on by each kind''s. A schema is one file, <name>.schema.yml: the head, the behaviours (kinds, states, categories, capabilities) and schema:, the JSON Schema; Quire''s pair (item.yml with item.schema.yml) merges into one. dsm writes out the plain JSON Schema ($id from name and version, depends as $ref/allOf); a hand-written $ref to another file in schema: is a dsm validate finding. Yes?'
         kind: bool
-        state: open
+        state: withdrawn
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T10:22:40+08:00"
+        note: 'replaced by Q7-Q8: a schema is two files, the manifest schema.yml and the content schema.json, so any tool reads the content without knowing our YAML (the person, 2027-01-02)'
       - id: Q5
         prompt: 'The shared code: every installable resolves through lib/anfs/resolve.sh''s anfs_resolve (psm''s _req_walk onto it with a leaf callback for npx; dsm''s schema install on it; pcm''s depends walk onto it, keeping its bind hooks), installs and records through resource.sh and record.sh (ppm''s tracker onto resource.sh''s record), with one claim label, dep:<kind>:<address> (ppm''s dep:<pkg> and psm''s skill:<addr> today). Its own work after spigot, with the Quire rename and the wim fold. Yes?'
         kind: bool
