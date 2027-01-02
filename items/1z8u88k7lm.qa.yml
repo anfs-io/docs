@@ -1,0 +1,30 @@
+# The questions of 1z8u88k7lm and their answers (FORMAT.md 2.10). Written by dsm ask and
+# dsm answer (the ui's answer panel is dsm answer): not by hand.
+type: qa
+record_id: 1z8u88k7lm
+rounds:
+  - round: 1
+    asked_by: claude
+    session_id: bb8e0cfc
+    asked_at: "2027-01-02T10:58:57+08:00"
+    questions:
+      - id: Q1
+        prompt: 'A kind''s store declaration (where a new record goes, its id rule, its alias fields, the fields that hold links: today wim''s package.yml meta.kinds) moves into the kind''s schema manifest, schema.yml, beside its behaviours; after the fold no package declares a record kind. Yes?'
+        kind: bool
+        state: open
+      - id: Q2
+        prompt: 'The renamed keys: the x-<old name>-* keys in schema content become x-anfs-* (the naming standard''s key another tool shares); the kinds register''s <old name>: key becomes schema:; and a store''s own additions to a schema (extra states, allowed moves, tags: today its <old name>.yml) are written under that schema in store.yml''s list: a) schemas: {anfs/item: {moves: {...}, states: [...]}, anfs/report: {}} (Rec: one key, each schema with what the store adds to it); b) a separate model: key beside schemas: (the spec''s draft). Answer true for a, false for b.'
+        kind: bool
+        state: open
+      - id: Q3
+        prompt: 'Records no schema declares today: anfs''s ADRs with no front matter get it in stage 1''s migration (kind adr, the fields the adr schema needs), tested on copies; cnfs''s experts/ files get a schema in cnfs''s own source (cnfs''s coordinator''s to write, asked by a message: no write to a cnfs repo from here); until then a record whose kind has no schema in its store stays and validate warns (caddy Q10''s rule). Yes?'
+        kind: bool
+        state: open
+      - id: Q4
+        prompt: 'A tool installed for the user (a package: rsm, vrm, cxm) names schemas in meta.schemas:, but a store is a space''s: its schemas join a space''s store when the space turns the tool on, that is, when the tool''s block is written to space.yml (wsm section set <space> rsm ... runs dsm schema add for the space''s store); a space without the tool''s block has none of its kinds. Yes?'
+        kind: bool
+        state: open
+      - id: Q5
+        prompt: 'unit (with its parts feature and decision) leaves the core: the core is record, item and document only; anfs/unit is a schema of its own in the kernel''s schemas/, built on document, which dsm store create adds to a new store''s schemas: by default (as anfs/report is added when a space turns rsm on). Yes?'
+        kind: bool
+        state: open
