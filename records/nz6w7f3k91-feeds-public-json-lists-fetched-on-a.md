@@ -32,6 +32,11 @@ The person, 2027-01-02 (basin 99da0b2c6m Q15): a reusable library function that 
 
 ### 2027-01-02
 
+- rhino-refresh (kernel 05682847, a9bd1532, b681250d; not merged): the mlx feed's URL, the row check in jq, feed validate by directory
+  - huggingface-mlx: library=mlx is ignored by the Hub's API (the whole Hub, >100 pages; the cursor did not loop); filter=mlx is the tag, 35,787 models in 36 pages, and expand[] brings author, lastModified, gated. Live in a temp HOME: 35,787 rows in 35 s.
+  - the row check in one jq pass (lib/anfs/schema.sh anfs_schema_check_json: anfs_schema_check's subset, words and order, for JSON): models-dev 60 s to 4.3 s wall, 10,980 rows, the check 2.1 s.
+  - feed validate takes a feed's directory: the pre-commit hook passes one, and every commit touching feeds/ failed.
+  - feed.bats 21/21, schema.bats 11/11.
 - feeds landed
   - landed 2027-01-02: kernel cec24ed8 (the feeds paths-register entry, machine scope; roots.sh takes a file as a root), dfd0e1ee (anfs feed list|show|refresh|create|remove|path|cd|validate, feed-fetch.sh's helpers, schemas anfs/model and anfs/huggingface-model, feeds models-dev and huggingface-mlx, routines/feeds every 1d), 6a5827a6 (rpc.bats: anfs.feed.validate among the validate methods); pushed. feed.bats 14/14; a live models-dev refresh in a temp HOME: 10,982 rows from 330 providers in 62.5 s (the row check ~4 ms a row). Open for the person: the row check's speed (accept for a daily routine, or a jq pass), the schemas kind moving into core when dsm merges, anfs feed row list <feed> --json as the sdk/ui stage's reader.
 - built on kernel branch rhino-build (cec24ed8, dfd0e1ee; not merged): anfs feed list|show|refresh|create|remove|path|cd|validate, ~/.cache/anfs/feeds.sqlite3 (paths register feeds), schemas anfs/model and anfs/huggingface-model, feeds models-dev and huggingface-mlx, routines/feeds; feed.bats 14/14; live models-dev: 10,982 rows, 330 providers, 62 s (row checks by lib/anfs/schema.sh are nearly all of it)
