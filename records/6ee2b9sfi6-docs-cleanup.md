@@ -97,6 +97,7 @@ To write after shell-frameworks. The last plan is always "what anfs is" (decisio
 - [fddvgh5cfe](fddvgh5cfe-a-unit-s-features-catalog-shows-as-a.md) task, draft: A unit's features catalog shows as a note document after the format-4 migration
 - [al30jlpleu](al30jlpleu-a-child-space-s-store-the-finder-dsm.md) task, draft: A child space's store: the finder, dsm store create, and a wsm command for the link
 - [cqcuw4gr0t](cqcuw4gr0t-after-spigot-the-ui-plugins-on-format-4.md) task, draft: After spigot: the ui plugins on format 4, the sdk's openrpc re-exported, repo show --new
+- [rdhmn0j5j2](rdhmn0j5j2-anfs-console-an-irb-session-with-the-ui.md) task, draft: anfs console: an IRB session with the ui's models, a space or store opened on the command line
 - [anfs-2l8z9](anfs-2l8z9-how-the-parts-talk-one-word-per-channel.md) plan, done: How the parts talk: one word per channel, noun-then-verb code names, a page in core/docs
 - [anfs-jtecu](anfs-jtecu-rename-the-builders-audience-to.md) task, done: Rename the builders audience to developers
 - [anfs-yf77n](anfs-yf77n-retire-chorus-from-the-live-documents.md) task, done: Retire chorus from the live documents
