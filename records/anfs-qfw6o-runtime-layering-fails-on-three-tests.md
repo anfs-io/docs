@@ -3,10 +3,11 @@ type: item
 id: anfs-qfw6o
 title: "runtime: layering fails on three tests naming claude (vrm gate, 0.52.0)"
 kind: bug
-state: ready
+state: done
 unit_id: m27p3ccolk
 name: privet
 created_at: "2026-12-29T15:22:15+08:00"
+closed_at: "2027-01-02T21:26:37+08:00"
 generated: {by: claude, at: "2026-12-29T15:22:15+08:00"}
 ---
 
@@ -18,5 +19,6 @@ vrm gate for 0.52.0: runtime go/ layering fails, 7 rows naming claude in pause_t
 
 ### 2027-01-02
 
+- state: ready → done (claude)
 - already fixed
   - already fixed: runtime 6087a96 on main; kernel/tests/layering.sh runtime go passes
