@@ -106,6 +106,7 @@ To write after shell-frameworks. The last plan is always "what anfs is" (decisio
 - [nz6w7f3k91](nz6w7f3k91-feeds-public-json-lists-fetched-on-a.md) plan, draft: Feeds: public JSON lists fetched on a schedule into one machine SQLite database
 - [b1unbhm5jr](b1unbhm5jr-one-index-per-organisation-stores.md) plan, draft: One index per organisation: stores.sqlite3, a table per schema, records keyed by store and id
 - [ztg5mmiqo0](ztg5mmiqo0-rewrite-anfs-s-tools-and-library-from.md) idea, draft: Rewrite anfs's tools and library from bash: whether, and in which language
+- [2ivfbdlsk1](2ivfbdlsk1-a-dev-daemon-binary-is-never-rebuilt.md) bug, draft: A dev daemon binary is never rebuilt: runtime fixes land while the old dsmd and anfsd run
 - [anfs-2l8z9](anfs-2l8z9-how-the-parts-talk-one-word-per-channel.md) plan, done: How the parts talk: one word per channel, noun-then-verb code names, a page in core/docs
 - [anfs-jtecu](anfs-jtecu-rename-the-builders-audience-to.md) task, done: Rename the builders audience to developers
 - [anfs-yf77n](anfs-yf77n-retire-chorus-from-the-live-documents.md) task, done: Retire chorus from the live documents
