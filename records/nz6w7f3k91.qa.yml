@@ -11,4 +11,7 @@ rounds:
       - id: Q1
         prompt: 'Feeds are a catalog resource kind: feeds/<name>/feed.yml in a source (anfs ships models-dev and huggingface-mlx in the kernel; an organisation adds its own, such as almond''s news feeds), holding url, format (json now; rss and atom for news later), pages (none or the Link header''s cursor), schedule (default the updater''s daily), kind (what its rows are: a schema, so two feeds of one kind give rows of one shape: models, articles) and rows (a jq program mapping the response to the kind''s fields). `anfs feed create <name> --url --kind [--rows] [--source]` writes one, `anfs feed remove` takes it away, `anfs feed list|show|refresh [<name>]` reads and loads; every feed is a table in one machine SQLite cache (its path from the paths register), loaded in one transaction with If-None-Match, the last load standing offline. Consumers name a feed and read its table: agm''s models are the feed models-dev. Public URLs only for now (no credentials). Rec: yes. Yes?'
         kind: bool
-        state: open
+        state: withdrawn
+        answered_by: claude
+        answered_at: "2027-01-02T18:28:49+08:00"
+        note: 'the person refined it: feed.yml says little (its name; the kind), a script beside it does the fetch (knows the URL, the format), routines do the schedule, the store is ~/.cache/anfs/feeds.sqlite3. Replaced by Q2.'
