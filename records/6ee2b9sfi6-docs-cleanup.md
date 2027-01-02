@@ -105,7 +105,6 @@ To write after shell-frameworks. The last plan is always "what anfs is" (decisio
 - [d2amfc9ca7](d2amfc9ca7-identity-and-access-for-roles-agent.md) idea, draft: Identity and access for roles: agent principals and their operational capabilities
 - [nz6w7f3k91](nz6w7f3k91-feeds-public-json-lists-fetched-on-a.md) plan, draft: Feeds: public JSON lists fetched on a schedule into one machine SQLite database
 - [b1unbhm5jr](b1unbhm5jr-one-index-per-organisation-stores.md) plan, draft: One index per organisation: stores.sqlite3, a table per schema, records keyed by store and id
-- [tspkdu43yn](tspkdu43yn-the-ui-s-items-page-takes-1-3-s-warm.md) bug, draft: The ui's items page takes 1.3 s warm with dsmd answering; dsm's one-record refresh 0.75 s
 - [ztg5mmiqo0](ztg5mmiqo0-rewrite-anfs-s-tools-and-library-from.md) idea, draft: Rewrite anfs's tools and library from bash: whether, and in which language
 - [anfs-2l8z9](anfs-2l8z9-how-the-parts-talk-one-word-per-channel.md) plan, done: How the parts talk: one word per channel, noun-then-verb code names, a page in core/docs
 - [anfs-jtecu](anfs-jtecu-rename-the-builders-audience-to.md) task, done: Rename the builders audience to developers
@@ -134,4 +133,5 @@ To write after shell-frameworks. The last plan is always "what anfs is" (decisio
 - [0wcwoh1r1s](0wcwoh1r1s-an-item-s-title-update-from-the-console.md) bug, done: An item's title update from the console takes 16 s: the models write through wim update
 - [nzcppj0ro0](nzcppj0ro0-a-diagram-that-fails-to-draw-in-the-ui.md) task, done: A diagram that fails to draw in the ui is reported to GlitchTip, and dsm validate catches it
 - [0vboz2fc0k](0vboz2fc0k-dsmd-s-queries-are-behind-the-index-s.md) bug, done: dsmd's queries are behind the index's schema: its reads fail over to the dsm command
+- [tspkdu43yn](tspkdu43yn-the-ui-s-items-page-takes-1-3-s-warm.md) bug, done: The ui's items page takes 1.3 s warm with dsmd answering; dsm's one-record refresh 0.75 s
 <!-- /dsm:items -->

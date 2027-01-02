@@ -3,10 +3,11 @@ type: item
 id: tspkdu43yn
 title: "The ui's items page takes 1.3 s warm with dsmd answering; dsm's one-record refresh 0.75 s"
 kind: bug
-state: draft
+state: done
 unit_id: 6ee2b9sfi6
 name: bundle
 created_at: "2027-01-02T22:21:09+08:00"
+closed_at: "2027-01-02T22:55:37+08:00"
 generated: {by: claude, at: "2027-01-02T22:21:10+08:00"}
 ---
 
@@ -24,6 +25,7 @@ The page's time is accounted for (a trace or timing per call: which reads go to 
 
 ### 2027-01-02
 
+- state: draft → done (claude)
 - fixed: the daemons rebuilt
   - fixed 2027-01-02: the live dsmd and anfsd were dev builds from 2026-12-30 (~/.local/share/anfs/tools/{dsmd,anfsd}/dev/, ANFS_*_BIN), which ppm install -r only restarts; rebuilt from runtime 1538509 (the umask fix in it) and installed (old kept as *.pre-lagoon), restarted. dsmd loads all five stores (vl3fvukzbv 1295 records, 832 ms first ask). The items page warm: 1.3 s -> 54-90 ms. kernel 6d207fee: the refresh skips git log's created_at when front matter has it (850 -> 690 ms on a copy); the rest (~40 processes a refresh) is structural (pageant).
 - profiled: the live dsmd is a stale build; page 62-104 ms on main's dsmd; refresh cut ~200 ms
