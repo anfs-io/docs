@@ -1,0 +1,14 @@
+# The questions of anfs-orvi2 and their answers (FORMAT.md 2.10). Written by dsm ask and
+# dsm answer (the ui's answer panel is dsm answer): not by hand.
+type: qa
+record_id: anfs-orvi2
+rounds:
+  - round: 1
+    asked_by: claude
+    session_id: bb8e0cfc
+    asked_at: "2027-01-02T21:26:39+08:00"
+    questions:
+      - id: Q1
+        prompt: 'glitchtip''s INTERNAL_DSN names its web container (underscores, not a valid host). (a) rename glitchtip''s compose service web to glitchtip, in the resource''s own files (bind and unbind filter on it; INTERNAL_DSN becomes http://...@glitchtip:8000), as postgres and valkey are named; a running glitchtip_web_1 is taken down before the upgrade (test data); or (b) pcm names every single-service attached resource by its resource name on the shared network (a kernel pcm change). Rec: a.'
+        kind: text
+        state: open
