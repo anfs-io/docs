@@ -7,6 +7,7 @@ state: draft
 unit_id: 6ee2b9sfi6
 name: pewter
 created_at: "2027-01-02T18:47:41+08:00"
+blocked_by_ids: [ztg5mmiqo0]
 generated: {by: claude, at: "2027-01-02T18:47:42+08:00"}
 ---
 
