@@ -94,7 +94,11 @@ rounds:
       - id: Q14
         prompt: 'Q14: the default list is models.dev''s api.json (MIT, no key, a bot syncs it daily, the catalog OpenCode itself ships; prices in USD per million tokens, context and output limits, modalities, dates, status, and each model''s efforts in reasoning_options). anfs fetches no other public list (OpenRouter''s and pi.dev''s carry no data licence; LiteLLM''s is kept in view as a second price source); a provider''s own endpoint (Anthropic''s, OpenAI''s, Gemini''s) needs the person''s key and is a later check, not the list. Rec: yes. Yes?'
         kind: bool
-        state: open
+        state: answered
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T18:16:03+08:00"
+        value: true
+        note: 'the person: yes'
       - id: Q15
         prompt: 'Q15: the fetched list lives in agm''s tool cache (anfs path show tool agm --cache: ~/.cache/anfs/tools/agm), the raw download under sources/models.dev/ and each provider''s models converted to anfs''s own YAML in providers/<org>/<name>.yml; refreshed by agm provider refresh, and before any read when older than ANFS_AGM_MODELS_CACHE_DURATION (default ANFS_UPDATE_CACHE_DURATION, 24h). Offline the cache is used at any age, its age shown; with no cache, a model name passes to the harness unchecked, with a warning; no snapshot is shipped. Rec: yes. Yes?'
         kind: bool
