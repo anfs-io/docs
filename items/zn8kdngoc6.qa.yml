@@ -189,4 +189,7 @@ rounds:
       - id: Q23
         prompt: 'The schema manager''s name, three letters as the tools'' are (ppm, psm, pcm, dsm): a) sdm, the schema definition manager (Rec: says what it is, free, no clash); b) scm, the schema manager (plainest, but SCM reads as source control to most developers); c) skm, the schema and kind manager. Answer true for a, false for another (say which in the note).'
         kind: bool
-        state: open
+        state: withdrawn
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T09:53:58+08:00"
+        note: 'replaced by Q24: dsm manages stores and schemas; no schema manager tool (the person, 2027-01-02)'
