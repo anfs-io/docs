@@ -165,4 +165,8 @@ rounds:
       - id: Q16
         prompt: The kinds register's manifest column means the anfs manifest for every kind (package.yml, skill.yml, container.yml, schema.yml, machine.yml, image.yml, routine.yml, ...), the file the shared head is read from; the file that marks a resource's directory in a source (SKILL.md for a skill, compose.yml for a container, where it differs) is a column of its own. Yes?
         kind: bool
-        state: open
+        state: answered
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T11:49:18+08:00"
+        value: true
+        note: 'the person: ''Sage Q15 and Q16 are a yes'''
