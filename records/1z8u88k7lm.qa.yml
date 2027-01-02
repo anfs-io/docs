@@ -35,7 +35,11 @@ rounds:
       - id: Q5
         prompt: 'unit (with its parts feature and decision) leaves the core: the core is record, item and document only; anfs/unit is a schema of its own in the kernel''s schemas/, built on document, which dsm store create adds to a new store''s schemas: by default (as anfs/report is added when a space turns rsm on). Yes?'
         kind: bool
-        state: open
+        state: answered
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T12:01:52+08:00"
+        value: true
+        note: 'the person: ''Y all'''
   - round: 2
     asked_by: claude
     session_id: bb8e0cfc
