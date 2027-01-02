@@ -3,7 +3,7 @@ type: item
 id: iqeh24g5mk
 title: "A Feeds page in the ui: a tab per feed, search across fields, the usual table"
 kind: plan
-state: draft
+state: ready
 unit_id: 6ee2b9sfi6
 name: giant
 created_at: "2027-01-02T20:00:51+08:00"
@@ -22,3 +22,9 @@ CLI first, then the ui (the space's rule): `anfs feed row list <feed>` (rhino's 
 ## Done when
 
 `anfs feed row list` with search, sort and paging, tested on fixture feeds; the Feeds page with one tab per installed feed, search across fields, sortable columns and pages, checked in a headless browser on a preview ui; the person tests it end to end in the ui.
+
+## Log
+
+### 2027-01-02
+
+- state: draft → ready (human:robertroach)
