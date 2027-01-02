@@ -112,7 +112,10 @@ rounds:
       - id: Q13
         prompt: 'Amending Q11: a kind''s schema ships on its own, in a schema set, not necessarily with the skill that writes it. Quire''s standard sets (the two types and the item kinds; the plain documents; adr; report; ...) ship in the quire package; a new kind''s set ships with the skill or package that brings it (a skill may ship one, needn''t). A skill names the sets it writes in skill.yml''s requires:, as it already names the skills it needs, and installing the skill installs them (adopted wayfinder requires quire''s item set, writing no new kind). A space''s kinds are the sets its skills and tools require (Q10), so the ADR set arrives with the skill that writes ADRs and marketing, without it, has none. Yes?'
         kind: bool
-        state: open
+        state: withdrawn
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T09:18:03+08:00"
+        note: 'replaced by Q18: the dependencies are between schemas, not skills; a skill only names what it needs and a resolver finds the rest; the core schemas ship with dsm (the person, 2027-01-02)'
   - round: 6
     asked_by: claude
     session_id: bb8e0cfc
