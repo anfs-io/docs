@@ -772,6 +772,8 @@ blocks (stage 4); resuming dispatch for the live demo (stage 3).
 
 ### 2027-01-02
 
+- stages 5-6 landed (6 partial)
+  - stages 5-6 landed 2027-01-02 (stage 6 partial): kernel 0811feb7 (17 commits: the item engine, dsm item, dsm document, wim's commands/tests/skill folded into dsm, gadget 1o6wghg85q and bobbin 0ny367akjt), 87b129d1 (where.not), 2430f1f8 (the sdk re-vendored); sdk 18be869 (514 -> 534 methods; dsm.doc.* gone). Pushed. Rollback heads in scratchpad/landingB/heads.tsv. anfs/core, agm, dsm, quire, vrm, wim reinstalled; vrm migrate: anfs 2/2 and rws 4/4 release records to anfs/release 1.1.0 (anfs 04606cb8, rws 5a56e2a, pushed); dsm index validate ok on both; the ui restarted, its pages 200. Left of stage 6: T036 (wim's ui plugin into dsm's), T038, T039 (delete packages/wim), extensions' bug-fix skill.yml requiring wim, ~90 prose mentions.
 - stages 2-4 landed: reports as skills, routines, rsm and cxm retired
   - stages 2-4 landed 2027-01-02: kernel to 98057a6f (22 commits: report skills, dsm fact, anfs report check, agm routine, dsm context, rsm and cxm deleted, the migrate-5 kind-scan fix, the routines symlinked-TMPDIR fix) and 46ade226 (the sdk re-vendored); extensions 03cf18a; sdk fa2d3ae (regenerated: 528 to 514 methods, rsm and cxm gone). Pushed. On this Mac: anfs/rsm (forced: its record still named vrm) and anfs/cxm removed; core, agm, dsm, fleet, ppm, psm, quire, vrm, wim, wsm, claude, opencode, pi reinstalled; anfsd and nats to 0.52.0 (the person's go); dispatch still paused; the ui restarted, its pages 200. No live migration needed. Open: the fleet ui's suite (dev image) not run; model_schemas.rb and gateway.rb still read rsm's view; the glossary's 'report definition' to redefine.
 - stage 8 landed: models and generic pages
