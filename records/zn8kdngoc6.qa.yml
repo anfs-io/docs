@@ -32,7 +32,11 @@ rounds:
       - id: Q4
         prompt: hrm and fleet produce records only for what people read (a review, a node's report), as document kinds of their own (Q1); their state stays instances (people, seats, nodes), never records. Yes?
         kind: bool
-        state: open
+        state: answered
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T13:08:25+08:00"
+        value: true
+        note: 'the person: ''Caddy Q4, Q16 and Q17 agree'''
   - round: 2
     asked_by: claude
     session_id: bb8e0cfc
