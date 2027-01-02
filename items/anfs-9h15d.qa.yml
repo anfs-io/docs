@@ -11,7 +11,10 @@ rounds:
       - id: Q1
         prompt: 'Timed work across many agents and spaces: time is only ever an event, and from there it is the same path as everything asynchronous. One clock per host, anfsd''s schedule runner (built, anfs-qn379); never a cron, a launchd job or a session loop per agent. A schedule runs a command, never an agent: a package''s meta.schedule runs its tool over every space (rsm run --due -a, cxm gather --due -a), each space''s own times in its space.yml (an rsm entry''s schedule:), and the command does the cheap deterministic part (is anything due, changed) and writes what it makes (a report, a notice: caddy Q16). An agent is woken only by what the command emits (report.written, context.gathered with changed: true, a published record''s notice), through the space''s agm routes, so a thousand spaces cost a thousand cheap checks and only the ones with work start an agent. A purely agent routine (every Monday the coordinator reviews the open items) is a space''s schedule with no command: space.yml''s agm.schedules ({name, schedule, wake: coordinator or an agent definition, prompt or skill}) and anfsd emits schedule.due for the space, routed like any event. Yes?'
         kind: bool
-        state: open
+        state: withdrawn
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T11:12:23+08:00"
+        note: 'replaced by Q3-Q5: timed agent work is a routine, a catalog resource a space names, not agm.schedules in space.yml (the person, 2027-01-02)'
       - id: Q2
         prompt: 'On more than one host (fleet), a schedule runs on one host only: the space''s home host (where its coordinator is), claimed through the bus''s KV so a host away hands it over; until fleet, the one host runs all. Yes?'
         kind: bool
