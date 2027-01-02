@@ -32,5 +32,7 @@ The person, 2027-01-02 (basin 99da0b2c6m Q15): a reusable library function that 
 
 ### 2027-01-02
 
+- the cache's paths show the scope
+  - The person, 2027-01-02: the cache's paths show each database's scope, as config/, share/ and state/ do: the root of ~/.cache/anfs is the machine (feeds.sqlite3, beside images/ and isos/), organizations/<org>/ an organisation (stores.sqlite3), tools/<tool>/ a tool's own. One name at every scope: an organisation's own feeds later are organizations/<org>/feeds.sqlite3. Both go in the paths register.
 - feeds a resource kind with create and remove
   - The person, 2027-01-02: feeds are a resource kind: `anfs feed create|remove` writes a feed's record (its URL and what kind of thing it is: models for agents, MLX models), anfs ships a couple; `anfs feed refresh` goes through each, creates and updates its table; agm only references a feed by name and knows nothing of fetching. An organisation has feeds of its own too: the news idea almond (anfs-pu32), curated to its interests (healthcare...), works the same way: the feed is the wrapper giving one interface, today only getting one URL.
