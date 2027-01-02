@@ -415,6 +415,8 @@ Each one is asked on this item with `dsm ask`, and each blocks only the statemen
 
 ### 2027-01-02
 
+- the role's shape settled: identity, agent, harness, model, container
+  - The person, 2027-01-02, the role's shape settled ('that is the way to go. Settled.'): space.yml roles: keyed by role; each role has identity: {title, name} (an hrm id later), agent, harness, model (each a name, or a map {name, ...its options}; not [name, {options}] arrays: they would lose inheritance, the person withdrew that), and an optional container (a pcm container: the role runs in it). No runs_in: the coordinator's home is the space; every other role's home is computed, ~/.cache/anfs/organizations/<org>/spaces/<space>/roles/<role>/ (a paths-register entry, filled by agm from the definition). Worktrees are a job's, used by any session from its home. Unset keys fall to the parent space's same role, maps merged over. Q4 (sandbox) answered no: no sandbox value, key or term; the container is what matters.
 - models: providers, their lists downloaded and cached
   - The person, 2027-01-02: the space's shape discussed: specialists: keyed by local name, each with agent:, harness:, model: maps (name plus options); asked, not yet answered. Models: not models/<name>/model.yml (hundreds of directories); the resource is the provider (Anthropic, OpenRouter, Moonshot's Kimi...), its model list and options, ideally downloaded from the provider or a public dataset, cached (YAML if converted), with pricing and other metadata for an informed choice. A research agent looks into the sources and the shape first.
 - tools deferred; models for open harnesses
