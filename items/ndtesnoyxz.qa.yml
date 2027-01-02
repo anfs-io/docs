@@ -55,4 +55,7 @@ rounds:
       - id: Q8
         prompt: 'The content''s rules: schema.json is JSON Schema restricted to the subset lib/anfs/schema.sh reads (type, enum, pattern, minLength, minItems, properties, required, items, additionalProperties, propertyNames, deprecated, $defs within the file), kept because agents, editors, RPC or MCP input schemas and other languages (Go, Ruby) read it as it is; a key outside it is a dsm validate finding. Its $id is its address (https://anfs.io/schemas/<org>/<name>/<version>); what it builds on it names the standard way, allOf with $ref to that schema''s $id, and the manifest''s depends: lists the same schemas (what to install): dsm validate checks the two agree. dsm installs into a store the content as it is and a bundled copy (every $ref inlined under $defs) for a tool that cannot resolve references. Yes?'
         kind: bool
-        state: open
+        state: withdrawn
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T10:27:39+08:00"
+        note: 'replaced by Q9: no copies of schemas in a store''s repository (the person: copies go stale); installed means linked, as skills are'
