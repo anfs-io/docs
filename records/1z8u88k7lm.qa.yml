@@ -64,3 +64,12 @@ rounds:
         prompt: 'Files a store holds outside records/ with no front matter (cnfs''s experts/: the kit''s templates, each engagement''s brief and register, 18 files; a store''s README, ROADMAP) are plain files, assets of the store, not records: they need no schema and validate says nothing of them (a file outside records/ with a type: in front matter still fails, as format 4 has it). anfs''s ADRs with no front matter are records: they get front matter (kind adr, the adr schema''s fields) in the next format migration, tested on copies. Yes?'
         kind: bool
         state: open
+  - round: 4
+    asked_by: claude
+    session_id: bb8e0cfc
+    asked_at: "2027-01-02T12:24:08+08:00"
+    questions:
+      - id: Q8
+        prompt: 'What writes a record names its schema, and that is almost always a skill, not the tool that runs it (the person, 2027-01-02): each report is a skill whose skill.yml schemas: names the schema of what it writes (the weekly summary anfs/report; a sales digest its own, roteoh/sales-digest, built on anfs/report with its extra fields), and the tool or routine that runs it names none. A space gets schemas through what it installs: a skill in its psm.skills (or named by a routine in its routines:) has dsm schema add its schemas to the space''s store; removing the skill removes nothing (sage Q11). A tool''s package.yml meta.schemas: is kept only for a tool whose own code writes records of a fixed kind (vrm''s release records), joined when the space turns the tool on. Yes?'
+        kind: bool
+        state: open
