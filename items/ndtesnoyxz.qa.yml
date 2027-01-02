@@ -23,7 +23,11 @@ rounds:
       - id: Q3
         prompt: 'Scope is where an installable goes, one word and one set of values: scope: user (the person''s home: packages, user skills), space (a space''s skills, with the psm.inherit cascade up the tree), store (schemas), organisation reserved (the root space plays it today). A manifest says the scopes it allows and its default; the installer chooses. Machine-wide software a package asks for (brew, apt) stays described as outside software, not a scope. Runnables have a host, not a scope. lib/anfs/scope.sh''s ANFS_SCOPE list filter is renamed (ANFS_LIST_SCOPE) so scope means one thing. Yes?'
         kind: bool
-        state: open
+        state: answered
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T10:41:06+08:00"
+        value: true
+        note: 'the person: ''Y all''; scope values user and space (organisation reserved): store dropped, a schema''s place being its store''s schemas: list (Q11)'
       - id: Q4
         prompt: 'Every installable''s manifest starts with the same head: name (optional, the directory''s, checked), version (semver; Quire''s integer 1 becomes 1.0.0), description (a skill''s stays in SKILL.md), depends, scope, then its kind''s own keys; one reader in lib/anfs/manifest.sh (anfs_manifest_head) and one head schema, built on by each kind''s. A schema is one file, <name>.schema.yml: the head, the behaviours (kinds, states, categories, capabilities) and schema:, the JSON Schema; Quire''s pair (item.yml with item.schema.yml) merges into one. dsm writes out the plain JSON Schema ($id from name and version, depends as $ref/allOf); a hand-written $ref to another file in schema: is a dsm validate finding. Yes?'
         kind: bool
