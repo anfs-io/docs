@@ -149,3 +149,16 @@ rounds:
         prompt: 'Every resource kind takes tags:, one generic way to filter anything (the person, 2027-01-02): packages, skills, schemas, routines, stacks, containers, machines, images, isos, release definitions, blueprints and targets, people, spaces, and records already. tags: is in the shared manifest head (Q7), so each kind''s manifest has it where its own keys are (package.yml, skill.yml, schema.yml, routine.yml, machine.yml, image.yml, stack.yml, release.yml, space.yml, person.yml; a container''s in compose.yml''s x-pcm: block, Compose''s own extension key). One grammar for every tag, the records'' (lowercase words, a / for a namespace: report, area/billing), read by one function; every tool''s list takes --tag (any of, a comma list), and anfs catalog list --tag report lists every kind''s. package.yml''s categories: is renamed tags: (59 files and about 16 of ppm''s and the library''s), leaving categories meaning a workflow state''s only. audience (user, developer) stays skill.yml''s own. Yes?'
         kind: bool
         state: open
+  - round: 10
+    asked_by: claude
+    session_id: bb8e0cfc
+    asked_at: "2027-01-02T11:35:57+08:00"
+    questions:
+      - id: Q15
+        prompt: 'Containers keep all of anfs''s data in container.yml, which every one of the 25 already has (version, description, upstream, depends, requires, bind, ...): the seven top-level x-pcm keys move into it under the same names (depends_on with its bind settings, provides, ingress, overrides, allow_mounts, privileges, mounts), and the one per-service key goes under services: {<svc>: {optional: true}}, keyed by the compose service as ingress and mounts already name it; compose.yml is plain Compose (its own x-*-env anchors stay). container.yml gets the shared head and tags (amending Q14, which put a container''s tags in x-pcm), and becomes the kind''s required manifest. The requires:/depends_on split and the bind split go, each container''s data in one place. A pcm project (any directory with a Compose file) may have a container.yml beside it, as devcontainer.json sits beside a compose file; x-pcm is not kept as a fallback (nothing in production). Sage Q2 a''s word stays (depends_on), only its place changes. Yes?'
+        kind: bool
+        state: open
+      - id: Q16
+        prompt: The kinds register's manifest column means the anfs manifest for every kind (package.yml, skill.yml, container.yml, schema.yml, machine.yml, image.yml, routine.yml, ...), the file the shared head is read from; the file that marks a resource's directory in a source (SKILL.md for a skill, compose.yml for a container, where it differs) is a column of its own. Yes?
+        kind: bool
+        state: open
