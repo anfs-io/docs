@@ -54,7 +54,11 @@ rounds:
       - id: Q6
         prompt: 'The Ruby models (the sdk''s anfs-model) stay built at load from the store''s schemas, never generated into gem files (seaside Q2 kept): Anfs::Model.load(store: <store>) asks dsm (through the gateway: anfsd''s, or dsm''s RPC) for the store''s resolved schemas, those its store.yml names and their depends, and builds a class per kind, so each store gets exactly its own kinds and a changed schema needs no regeneration; one process using several stores keeps a registry per store (today''s @stores). A generated copy exists only to read (bin/models-dump, never loaded). A schema may ship optional model extensions, ruby/<kind>.rb in its directory (domain methods, never storage), which load_extensions loads when the schema is in the store, beside an app''s own app/models. The sdk''s schema.json reading replaces wim type show. Yes?'
         kind: bool
-        state: open
+        state: answered
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T12:53:00+08:00"
+        value: true
+        note: 'the person: ''beret Q6 yes'''
   - round: 3
     asked_by: claude
     session_id: bb8e0cfc
