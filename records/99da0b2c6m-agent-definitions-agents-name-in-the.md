@@ -7,6 +7,7 @@ state: draft
 unit_id: 6ee2b9sfi6
 name: basin
 created_at: "2027-01-02T13:56:54+08:00"
+blocked_by_ids: [1z8u88k7lm]
 generated: {by: claude, at: "2027-01-02T13:56:54+08:00"}
 ---
 
