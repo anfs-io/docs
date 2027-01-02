@@ -106,7 +106,6 @@ To write after shell-frameworks. The last plan is always "what anfs is" (decisio
 - [d2amfc9ca7](d2amfc9ca7-identity-and-access-for-roles-agent.md) idea, draft: Identity and access for roles: agent principals and their operational capabilities
 - [nz6w7f3k91](nz6w7f3k91-feeds-public-json-lists-fetched-on-a.md) plan, draft: Feeds: public JSON lists fetched on a schedule into one machine SQLite database
 - [b1unbhm5jr](b1unbhm5jr-one-index-per-organisation-stores.md) plan, draft: One index per organisation: stores.sqlite3, a table per schema, records keyed by store and id
-- [nzcppj0ro0](nzcppj0ro0-a-diagram-that-fails-to-draw-in-the-ui.md) task, draft: A diagram that fails to draw in the ui is reported to GlitchTip, and dsm validate catches it
 - [anfs-2l8z9](anfs-2l8z9-how-the-parts-talk-one-word-per-channel.md) plan, done: How the parts talk: one word per channel, noun-then-verb code names, a page in core/docs
 - [anfs-jtecu](anfs-jtecu-rename-the-builders-audience-to.md) task, done: Rename the builders audience to developers
 - [anfs-yf77n](anfs-yf77n-retire-chorus-from-the-live-documents.md) task, done: Retire chorus from the live documents
@@ -131,4 +130,5 @@ To write after shell-frameworks. The last plan is always "what anfs is" (decisio
 - [rdhmn0j5j2](rdhmn0j5j2-anfs-console-an-irb-session-with-the-ui.md) task, done: anfs console: an IRB session with the ui's models, a space or store opened on the command line
 - [5vye2sapoc](5vye2sapoc-the-generic-records-list-for-adr-takes.md) bug, done: The generic records list for adr takes 16 s warm; the console's classes exist only after store
 - [0wcwoh1r1s](0wcwoh1r1s-an-item-s-title-update-from-the-console.md) bug, done: An item's title update from the console takes 16 s: the models write through wim update
+- [nzcppj0ro0](nzcppj0ro0-a-diagram-that-fails-to-draw-in-the-ui.md) task, done: A diagram that fails to draw in the ui is reported to GlitchTip, and dsm validate catches it
 <!-- /dsm:items -->

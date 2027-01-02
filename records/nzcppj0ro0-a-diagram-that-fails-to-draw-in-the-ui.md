@@ -3,10 +3,11 @@ type: item
 id: nzcppj0ro0
 title: "A diagram that fails to draw in the ui is reported to GlitchTip, and dsm validate catches it"
 kind: task
-state: draft
+state: done
 unit_id: 6ee2b9sfi6
 name: bonnet
 created_at: "2027-01-02T20:45:50+08:00"
+closed_at: "2027-01-02T21:10:43+08:00"
 generated: {by: claude, at: "2027-01-02T20:45:51+08:00"}
 ---
 
@@ -28,5 +29,6 @@ A diagram with a parse error, opened on a preview ui with a test DSN, yields one
 
 ### 2027-01-02
 
+- state: draft → done (claude)
 - landed
   - landed 2027-01-02: sdk cf1fb50 (the ui kit's error_reports.js, Anfs::ErrorReports.browser, bin/diagram-check), kernel 3cfea02c (the ui re-vendored, POST /telemetry/errors), 4a992152 (dsm validate [lint: diagram]); pushed; dsm reinstalled, the ui restarted. Tests: node 100/100, error_reports 9/9, organizations 52/52, diagrams.bats 3/3; end to end on a preview ui one event at a fake receiver. Live stores clean after ftkl4's line 150 (docs 3ad8e9e3). Left for the person: ANFS_UI_SENTRY_DSN for the live ui (a secret), then anfs ui restart; until then the browser sends nothing.
