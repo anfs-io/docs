@@ -52,3 +52,16 @@ rounds:
         answered_by: human:rjayroach
         answered_at: "2027-01-02T11:25:12+08:00"
         note: 'replaced by Q8: vrm stays the tool that manages releases; its record kind gets a schema (the person, 2027-01-02)'
+  - round: 4
+    asked_by: claude
+    session_id: bb8e0cfc
+    asked_at: "2027-01-02T11:25:13+08:00"
+    questions:
+      - id: Q8
+        prompt: 'vrm stays the tool that manages releases (cut, gate, freeze, record: its own lifecycle, not a routine), and the release record gets a schema: anfs/release, built on anfs/document, in the kernel''s schemas/, named in vrm''s package.yml meta.schemas:. Its fields are the index''s columns, to sort and filter on: the release''s name (anfs), its version (0.52.0), its window (from, to), its parts (each part, repo, tag, commit), the gate''s outcome (passed, blocking and minor counts), the items it holds (item_ids, a child table), frozen_at and recorded_at, tags. A store has it when its space turns vrm on (beret Q4: vrm''s block in space.yml): technical''s does, marketing''s does not. A routine may still call vrm''s commands (a release train on a schedule), but a release needs no routine. Yes?'
+        kind: bool
+        state: open
+      - id: Q9
+        prompt: 'One word, two things: the catalog resource releases/<name>/release.yml (which parts a product releases, its notes and gate settings) and the record of one release (anfs 0.52.0, what shipped). a) the record is a release, the resource a release definition (as report definitions were; vrm release definition list); b) the resource is a product (what is released), the record a release; c) leave both release. Rec: a. Answer true for a, false for another (say which in the note).'
+        kind: bool
+        state: open
