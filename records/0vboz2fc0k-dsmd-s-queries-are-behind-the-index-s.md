@@ -3,10 +3,11 @@ type: item
 id: 0vboz2fc0k
 title: "dsmd's queries are behind the index's schema: its reads fail over to the dsm command"
 kind: bug
-state: draft
+state: done
 unit_id: 6ee2b9sfi6
 name: lagoon
 created_at: "2027-01-02T21:58:02+08:00"
+closed_at: "2027-01-02T22:21:04+08:00"
 generated: {by: claude, at: "2027-01-02T21:58:02+08:00"}
 ---
 
@@ -24,5 +25,6 @@ dsmd's queries follow the index's current schema (records, documents, the dsm vi
 
 ### 2027-01-02
 
+- state: draft → done (claude)
 - fixed: dsmd on schema 21
   - fixed in runtime 79bf7da, afb9e70 (dsmd reads record_fields and dsm's views; IndexSchema 21 pinned by schema_test.go; an unknown schema refused at load, logged): store suite 28/29 (TestBudgetOutsideChangeVisible 1.00-1.03 s against 1 s: dsm's one-record refresh, filed apart). On a copy: items view 1.8 ms warm, 72 ms after a change. Landed, pushed; dsmd reinstalled and restarted; the live ui's items page is still 1.3 s warm (profiled apart).
