@@ -41,7 +41,10 @@ rounds:
       - id: Q7
         prompt: 'Open 7, the harness-neutral capability set for tools: read, edit, shell, web, mcp, each harness package mapping the ones it has; a definition asking for one its harness lacks is refused at start, naming it. Rec: yes. Yes?'
         kind: bool
-        state: open
+        state: withdrawn
+        answered_by: claude
+        answered_at: "2027-01-02T17:22:08+08:00"
+        note: 'deferred by the person (kiv): no tools: key in a definition for now, no tool maps in the harness blocks; the person starts Claude with --dangerously-skip-permissions and it has caused no problem; the harness keeps all its tools. The sandbox (runs_in: sandbox) is the boundary meanwhile. Revisit when a specialist must be restricted.'
   - round: 2
     asked_by: claude
     session_id: bb8e0cfc
