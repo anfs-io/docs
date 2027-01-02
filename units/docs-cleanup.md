@@ -92,6 +92,7 @@ To write after shell-frameworks. The last plan is always "what anfs is" (decisio
 - [sz90dzelby](../items/sz90dzelby-kernel-test-files-failing-at-main-config.md) bug, draft: Kernel test files failing at main: config, system, resolve, registry, stacks, sources
 - [9v6toorspk](../items/9v6toorspk-ownership-sh-cannot-see-a-field-read-as.md) task, draft: ownership.sh cannot see a field read as a column of another kind's table (spigot follow-up)
 - [eetm9ez9lm](../items/eetm9ez9lm-dsm-lint-an-item-named-like-a-unit-is.md) task, draft: dsm lint: an item named like a unit is flagged (spigot follow-up)
+- [q8fyf0t62i](../items/q8fyf0t62i-cache-the-document-schema-under-the.md) task, draft: Cache the document schema under the schemas' hash, not loaded on every read
 - [anfs-2l8z9](../items/anfs-2l8z9-how-the-parts-talk-one-word-per-channel.md) plan, done: How the parts talk: one word per channel, noun-then-verb code names, a page in core/docs
 - [anfs-jtecu](../items/anfs-jtecu-rename-the-builders-audience-to.md) task, done: Rename the builders audience to developers
 - [anfs-yf77n](../items/anfs-yf77n-retire-chorus-from-the-live-documents.md) task, done: Retire chorus from the live documents
