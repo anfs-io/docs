@@ -53,6 +53,8 @@ for the ui with a search box, to start with.
 
 ### 2027-01-02
 
+- point 9 built: psm show for a skill a search found (its SKILL.md's description)
+  psm show <owner/repo:skill> (or its id) for a row of skills_sh nobody installed: Status not installed, name, description, source, installs, audit, url, listed, described. Description from the SKILL.md front matter by anonymous GETs of raw.githubusercontent.com (the row's skill_path, else skills/<skill>/SKILL.md, <skill>/SKILL.md, SKILL.md), else one api.github.com tree GET and at most 3 SKILL.md; the one whose name is the skill's. Kept in the row (anfs/skill-listing 1.1.0: description, skill_path, described_at) a week. RPC: psm.skill.show (read, unchanged method; its help text changed). Not built: the SKILL.md body and file list (point 9's rest). Job herring-desc, kernel 89799e48, not merged. search.bats 11/11; skills.bats 47/48 (37 fails on main too).
 - psm search landed
   - psm search landed 2027-01-02: kernel a57b7bf1 (anfs_feed_upsert, schema skill-listing), a5805423 (psm search <words> [--owner] [--audit] [--cached] [--json]; RPC psm.skill.search read), pushed. search.bats 7/7, feed.bats 15/15; live: 100 rows in 1.7 s into feeds.sqlite3 skills_sh. Not built: point 9 (a SKILL.md description for a skill not installed). anfs feed list does not show skills-sh (Q2).
 - skills.sh as a feed: the whole catalog is not fetchable anonymously; no feed built
