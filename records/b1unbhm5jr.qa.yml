@@ -11,4 +11,8 @@ rounds:
       - id: Q1
         prompt: 'Build one index per organisation as the body says: ~/.cache/anfs/organizations/<org>/stores.sqlite3 replacing the per-store files; a table per schema version with store_id, records keyed (store_id, id), composite references within the organisation, unresolved across organisations as today; a store rebuilt by deleting its rows and reloading in one transaction; dsmd the one writer per organisation, contention measured against today''s files first; the sdk and ui one connection per organisation. After beret track B lands. Rec: yes. Yes?'
         kind: bool
-        state: open
+        state: answered
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T18:51:00+08:00"
+        value: true
+        note: 'the person: ''this feels much better than those separate, and being able to reference across stores or across spaces, I think is definitely the right move. Okay, so what do we need to do to get this into action?'' Also: the ui builds the models when the person selects an organisation, not when switching spaces within it.'
