@@ -53,3 +53,10 @@ Follows caddy (zn8kdngoc6): schemas a catalog resource, dsm's, installed into a 
 - Words taken: scope also names lib/anfs/scope.sh's ANFS_SCOPE (a list filter by directory);
   target is pim's kind and stm's -t; layer is ppm's org layering.
 - A rename requires: -> depends: touches about 33 files; the reverse about 95.
+
+## Log
+
+### 2027-01-02
+
+- Q7's answer covers the subset and the $ref/depends agreement
+  - The person's 'Y all' (2027-01-02) was on the synopsis of Q1-Q3, Q5, Q7 that said of Q7: schema.json is plain JSON Schema in our validator's subset (lib/anfs/schema.sh's), names its parent with $ref, the manifest's depends: lists the same, and validate checks they agree. So the subset rule and the $ref/depends agreement are decided with Q7 (not only in the withdrawn Q6, Q8, Q9). By: claude (coordinator); recorded for beret 1z8u88k7lm's spec.
