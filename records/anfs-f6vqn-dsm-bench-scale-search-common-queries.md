@@ -24,3 +24,10 @@ When the bench runs, search.common shall time `dsm search --limit 20 <word>` as 
 names `records_fts` (or asks the index's own command for the word), and a failing query says why.
 
 Found by hearth (anfs-vpwr0) taking its baseline; its dsm set was run without search.common.
+
+## Log
+
+### 2027-01-02
+
+- fixed in kernel b0dea606 (bench/scale's search.common asks records_fts; the error said when no word matches); bench-scale.bats 2/2
+  - fixed in kernel b0dea606 (bench/scale's search.common asks records_fts; the error said when no word matches); bench-scale.bats 2/2
