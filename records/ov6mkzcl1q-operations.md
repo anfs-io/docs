@@ -71,6 +71,7 @@ allow-list, the telemetry stack.
 - [anfs-0v0i6](anfs-0v0i6-a-person-s-own-skills-packages-and.md) idea, draft: A person's own skills, packages and AGENTS.md travel with them: in their person entry
 - [anfs-mpxvm](anfs-mpxvm-who-may-publish-on-my-bus-a-publishers.md) plan, draft: Who may publish on my bus: a publishers list, declared event types, consent by default deny
 - [anfs-ujbia](anfs-ujbia-after-cnfs-s-move-to-rpc-telemetry-s.md) task, draft: After cnfs's move to RPC: telemetry's unbind, dashboard uid clashes, a read token, pcm run's limit
+- [6lnwvk4q61](6lnwvk4q61-glitchtip-and-telemetry-in-rws-rochester.md) plan, draft: GlitchTip and telemetry in RWS Rochester; the new user's Mac reports to them
 - [anfs-9rxb](anfs-9rxb-telemetry-for-an-rws-site-proxmox.md) plan, done: Telemetry for an RWS site: Proxmox, TrueNAS, router into pcm's telemetry (metrics, logs, alerts)
 - [anfs-9m4r](anfs-9m4r-telemetry-dashboards-the-site-provider.md) task, done: telemetry dashboards: the site provider, vendored and pinned dashboards
 - [anfs-ae0v](anfs-ae0v-telemetry-0-4-0-victorialogs-syslog-on.md) plan, done: telemetry 0.4.0: VictoriaLogs, syslog on 1514, the journald endpoint
