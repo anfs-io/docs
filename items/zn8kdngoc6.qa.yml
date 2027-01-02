@@ -273,4 +273,7 @@ rounds:
       - id: Q30
         prompt: 'A report is a skill. How a report is written (its reader, its sections, its voice) is a skill''s SKILL.md; what rsm gathers and checks for it is the skill''s skill.yml rsm: block (reads, checks, since, appendix, today a definition''s front matter), and its schemas: [anfs/report]. anfs ships the general ones as skills (weekly-summary, digest, rollup, release-notes); an organisation writes its own in its source (a product summary, a sales digest, a CEO brief), able to depend on a house-style skill. A space runs one by naming it in space.yml''s rsm.reports: the skill, its schedule (rsm run --due, anfsd''s clock), its narrowing, and its audience (a space, never a seat). The report-definitions resource kind is retired (its four definitions become skills). The roll-up is where each runs: technical''s in technical, the product manager''s in the product space reading technical''s (reads: subspaces, or what it subscribes to), sales'' reading the product one, the CEO''s at the organisation''s root. Yes?'
         kind: bool
-        state: open
+        state: withdrawn
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T11:12:22+08:00"
+        note: 'replaced by swallow (anfs-9h15d) Q3-Q5: a report is a skill, run by a routine (the person, 2027-01-02)'
