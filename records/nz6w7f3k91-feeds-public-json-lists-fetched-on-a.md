@@ -1,0 +1,29 @@
+---
+type: item
+id: nz6w7f3k91
+title: "Feeds: public JSON lists fetched on a schedule into one machine SQLite database"
+kind: plan
+state: draft
+unit_id: 6ee2b9sfi6
+name: rhino
+created_at: "2027-01-02T18:16:23+08:00"
+generated: {by: claude, at: "2027-01-02T18:16:23+08:00"}
+---
+
+# Feeds: public JSON lists fetched on a schedule into one machine SQLite database
+
+## What
+
+The person, 2027-01-02 (basin 99da0b2c6m Q15): a reusable library function that fetches a public JSON list on a schedule (conditional on its ETag) and loads it into SQLite in the same step; one database per machine, a table per thing cached, not a database each. First users: models.dev (the model catalog for roles' `model:`), then Hugging Face's models (for local MLX models, searched in our own app, not oMLX's interface, once oMLX runs on Sapphire), then oMLX's own list.
+
+## Measured 2027-01-02 (anonymous GETs, no key)
+
+- models.dev `https://models.dev/api.json`: 7.6 MB (0.8 MB gzipped), 330 providers, ~11,000 models; one document; strong ETag, `cache-control: max-age=0, must-revalidate`; a jq lookup 0.1 s.
+- Hugging Face `https://huggingface.co/api/models?author=mlx-community&limit=1000`: JSON array, 1.1 MB a page of 1000, cursor pagination in the `Link` header (rel next), weak ETag per page; mlx-community has 6,053 models (7 pages, ~7 s); `library=mlx` also filters. Fields: id, author, downloads, likes, trendingScore, tags (mlx, quantization, base_model:..., pipeline), pipeline_tag, library_name, createdAt, lastModified, gated, private, sha, siblings. Sizes need `expand[]` or a per-model call.
+
+## Shape (proposed, not decided)
+
+- A feed is declared by the package that uses it (agm: models.dev; a future mlx package: Hugging Face): URL, pagination (none, or Link-header cursor), schedule (default the updater's ANFS_UPDATE_CACHE_DURATION), and the mapping of JSON to rows (a jq program giving one object per row) with the table's columns.
+- Core does the rest: fetch with If-None-Match, follow pages, map, load into its table in one transaction (the old rows stay until the new load commits), record the ETag and time; offline, the last load stands.
+- One database on the machine, a cache (derived, rebuildable), its path from the paths register; a table per feed, named for it.
+- Commands (names for the person): `anfs feed list|show|refresh [<feed>]`; readers query the table (agm model list, the ui's pickers).
