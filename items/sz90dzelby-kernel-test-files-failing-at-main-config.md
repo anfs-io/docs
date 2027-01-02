@@ -28,3 +28,10 @@ strings: with a canonical HOME and a linked TMPDIR it skips the list cache quiet
 
 Each test brought in line with what main does (or main fixed where the test is right), so a fix's
 suite has no failures it did not cause.
+
+## Log
+
+### 2027-01-02
+
+- more tests failing at main
+  - Also failing at main: core kinds-cache.bats 9, 10, 11 (ppm answers [] or nothing while a manifest declares kinds; manifest_declaring line 133), found by canal-fix, 2027-01-02; dvm.bats 12 ('anfs device is dvm': unknown command device).
