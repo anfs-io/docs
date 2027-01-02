@@ -181,7 +181,11 @@ rounds:
       - id: Q21
         prompt: 'The example, rsm''s reports, shipped that way: (1) the schema: kernel''s schemas/report/report.schema.yml, $id anfs/report, $ref anfs/document, its fields (the window, the entry, generated: by rsm) and its capability (generated, frozen once written); it leaves Quire''s document.yml, which keeps only what every document has. (2) the tool: the rsm package (depends dsm), which writes reports and owns report definitions (report-definitions/<name>/report.md, the roll-ups a space asks for). (3) the skill: rsm-reports, whose skill.yml says quire: [anfs/report], the schema it writes; installing it (with the space''s psm.skills) resolves anfs/report, then anfs/document, then anfs/record, and the space''s store gets the report table. A space that never installs rsm-reports has no report kind. Every other generated or special kind (release: vrm, context: cxm, adr) moves out of document.yml the same way. Yes?'
         kind: bool
-        state: open
+        state: answered
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T10:05:25+08:00"
+        value: true
+        note: 'the person: ''yes to the entire concept here, schemas as a resource and DSM managing it all and the shape''; not quire: as the key: the key''s name is Q27''s'
   - round: 10
     asked_by: claude
     session_id: bb8e0cfc
