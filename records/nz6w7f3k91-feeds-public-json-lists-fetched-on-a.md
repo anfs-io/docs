@@ -32,6 +32,8 @@ The person, 2027-01-02 (basin 99da0b2c6m Q15): a reusable library function that 
 
 ### 2027-01-02
 
+- feeds landed
+  - landed 2027-01-02: kernel cec24ed8 (the feeds paths-register entry, machine scope; roots.sh takes a file as a root), dfd0e1ee (anfs feed list|show|refresh|create|remove|path|cd|validate, feed-fetch.sh's helpers, schemas anfs/model and anfs/huggingface-model, feeds models-dev and huggingface-mlx, routines/feeds every 1d), 6a5827a6 (rpc.bats: anfs.feed.validate among the validate methods); pushed. feed.bats 14/14; a live models-dev refresh in a temp HOME: 10,982 rows from 330 providers in 62.5 s (the row check ~4 ms a row). Open for the person: the row check's speed (accept for a daily routine, or a jq pass), the schemas kind moving into core when dsm merges, anfs feed row list <feed> --json as the sdk/ui stage's reader.
 - built on kernel branch rhino-build (cec24ed8, dfd0e1ee; not merged): anfs feed list|show|refresh|create|remove|path|cd|validate, ~/.cache/anfs/feeds.sqlite3 (paths register feeds), schemas anfs/model and anfs/huggingface-model, feeds models-dev and huggingface-mlx, routines/feeds; feed.bats 14/14; live models-dev: 10,982 rows, 330 providers, 62 s (row checks by lib/anfs/schema.sh are nearly all of it)
 - the cache's paths show the scope
   - The person, 2027-01-02: the cache's paths show each database's scope, as config/, share/ and state/ do: the root of ~/.cache/anfs is the machine (feeds.sqlite3, beside images/ and isos/), organizations/<org>/ an organisation (stores.sqlite3), tools/<tool>/ a tool's own. One name at every scope: an organisation's own feeds later are organizations/<org>/feeds.sqlite3. Both go in the paths register.
