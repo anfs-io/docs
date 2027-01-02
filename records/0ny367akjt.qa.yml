@@ -11,4 +11,8 @@ rounds:
       - id: Q1
         prompt: 'Build dsm index check (the files and schemas against the index, walked independently of the loader; --fix rebuilds), run three ways: in the tests on copies of the five stores (catches a loader bug before it lands, as today''s would have been), by hand, and nightly as a routine once routines land (beret stage 3), its interval a user setting (ANFS_DSM_CHECK_INTERVAL, default daily), a finding a notice to the space''s coordinator (later an event an agent acts on, stagecoach anfs-rlvxb). Yes?'
         kind: bool
-        state: open
+        state: answered
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T16:09:10+08:00"
+        value: true
+        note: 'the person: ''yes, build it''; named validate, not check (the grammar: validate is ''is it right: rows of THING RULE STATUS DETAIL'', check a hook''s verdict): dsm index validate, read only, its findings naming dsm index --rebuild'
