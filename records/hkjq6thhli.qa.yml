@@ -16,3 +16,40 @@ rounds:
         answered_at: "2027-01-02T16:54:37+08:00"
         value: true
         note: 'the person: ''Yeah, start a review agent on that, and let''s see what he comes back with.'' The read-only review and spec first; cnfs''s store untouched.'
+  - round: 2
+    asked_by: claude
+    session_id: bb8e0cfc
+    asked_at: "2027-01-02T17:04:58+08:00"
+    questions:
+      - id: Q2
+        prompt: 'The words: an expert (a person, hrm, in the seat `expert`) works in an engagement (one expert, one brief, her documents, the rounds, the feedback), and the skill is `expert-intake`. "Expert review" is not used, because review is already our word for an assessment of ours (anfs-v19zc). expert, engagement and intake go into the developers'' glossary through domain-modeling. Yes?'
+        kind: bool
+        state: open
+      - id: Q3
+        prompt: 'One schema, anfs/expert (on anfs/document), with ten kinds: engagement, brief, her six under her own words without a prefix, questions and feedback. Her front matter keys stay as the templates write them (`updated` and `author` too, against the naming standard). The store adds only type, id, created_at, engagement_id, item_ids, received_via and result, so her keys and body import byte for byte. Yes?'
+        kind: bool
+        state: open
+      - id: Q4
+        prompt: 'Home: extensions. schemas/expert, skills/expert-intake (its kit/: the templates, examples and Project instructions, byte-identical to cnfs''s), packages/experts (the register as a dsm view over the index) and routines/expert-feedback. Extensions gains schemas/ and routines/ directories. Yes?'
+        kind: bool
+        state: open
+      - id: Q5
+        prompt: 'The skill is opt-in: its skill.yml has no `audience: user`, so `anfs/ --audience user` never installs it, or adds anfs/expert to a store (cnfs''s included) without asking. A space names anfs/expert-intake in its psm.skills. Yes?'
+        kind: bool
+        state: open
+      - id: Q6
+        prompt: Questions to the expert stay a questions document she answers in Markdown (at most 10, our guess on each) until she has the ui and dsm can address a question to a seat. Differences her input raises for you (D3) are dsm ask on the batch's intake item. Yes?
+        kind: bool
+        state: open
+      - id: Q7
+        prompt: 'D1-D6: D3 and D6 are fixed rules of the skill. D1, D2, D4 and D5 are values on each engagement record (how she writes; credit name or handle, default handle; areas in order; ownership). PD6-PD8 are skill settings (an item per batch, 10 questions a round, feedback every 21 days), still open until e1''s first batch tries them. PD1 gives way to records/ and PD2 to the schema. Yes?'
+        kind: bool
+        state: open
+      - id: Q8
+        prompt: 'cnfs at the onboarding, nothing before (tier 3, your go then): Melissa a person (consultant) in cnfs''s private root source with the seat expert in cnfs/technical; cnfs names anfs/expert-intake (schema added) and declares its domains. brief.internal.md becomes e1''s engagement record and brief.md its brief record (sent). register.md, templates/ and README go. The unit keeps D1-D6. gbrg, 020l, 3tsh and h38q are dropped for thimble; oryu and ngy4 are done once you confirm. Yes?'
+        kind: bool
+        state: open
+      - id: Q9
+        prompt: Build stages 1-4 (schema, view, skill, routine) now in one job, against fixture stores only. Stage 5 is cnfs's onboarding. Stage 6 (a specialist agent definition, dsm ask to a seat, templates generated from the schema) waits for basin and a second engagement. Yes?
+        kind: bool
+        state: open
