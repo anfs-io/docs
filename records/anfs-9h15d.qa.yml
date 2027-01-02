@@ -27,7 +27,11 @@ rounds:
       - id: Q3
         prompt: 'Most work an agent does on its own is a skill (a report, competitive research, gathering context), so what anfs needs is not a tool per kind of work but one thing that says: run this skill, in this space, at this time, with these inputs, for this audience. Its word is routine (the person''s word earlier; task is taken: an item kind and wayfinder''s ticket type; job and run are agm''s). A routine is a catalog resource, a definition: routines/<name>/routine.yml in a source, one authoritative copy, never linked or copied: the skill it runs, what it reads (the space, its subspaces, what the space subscribes to), what it writes (its schemas, anfs/report for a report), where the result goes (an audience: a space; a person or an agent named through that space), a default schedule, its limits (timeout, budget). A space runs one by naming it in space.yml''s routines: with what it changes (its schedule, its audience, its narrowing), as it names skills and schemas; a roll-up is one routine named by several spaces. Yes?'
         kind: bool
-        state: open
+        state: answered
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T12:57:52+08:00"
+        value: true
+        note: 'the person: ''Swallow Q3 through Q6, yes to all'''
       - id: Q4
         prompt: 'Routines are agm''s: running a skill is an agent run, and agm already owns runs, agent definitions and routes. agm routine list|show|validate|run <name> [--space]; anfsd''s clock (one per host) checks what is due across every space''s routines: and emits routine.due, and agm''s dispatch starts the run in the space with the skill and the routine''s inputs, the run''s output written through dsm and published (caddy Q16) to its audience. A routine may name deterministic commands to run before the skill (gathering facts) and after it (checks on what it wrote). No new tool. Dispatch is paused today, so routines start no agent until you resume it. Yes?'
         kind: bool
