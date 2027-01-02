@@ -312,4 +312,7 @@ rounds:
       - id: Q32
         prompt: The space's manifest (space.yml) names every skill the space uses, but only the coordinator's working skills are installed at the space's root (the person, 2027-01-02). A specialist is an agent started in a directory of its own under the space (.anfs/agents/<name>/), where psm installs the skills the manifest gives that agent; it starts there and has them all, and the coordinator needs to know none of them. Such an agent is its own session (an agm run or job started in that directory), since an in-session subagent shares its parent's skills. Yes?
         kind: bool
-        state: open
+        state: withdrawn
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T13:25:21+08:00"
+        note: 'replaced by Q33: the person, 2027-01-02: ''sounding better'', extended to a reusable agent definition selecting skills by tags'
