@@ -772,6 +772,8 @@ blocks (stage 4); resuming dispatch for the live demo (stage 3).
 
 ### 2027-01-02
 
+- the person's explicit go on landing stage 1
+  - The person's explicit go (tier 3), 2027-01-02: 'I'm giving you now my explicit go on the landing and migrating the 5 live stores. Go.' Landing stage 1 once its rebase reports ready.
 - the person's go on the migrations
   - The person's standing go, 2027-01-02 ~14:00 (tier 3): 'the migrations you just handle them. Don't come back to me. Just do it.' Covers landing stage 1 (the five live stores to format 5) and the later stages' live migrations, with the same procedure as spigot's (rollback heads, coordinators told before and after, validate and reads checked, the ui checked, then push). cnfs's store content is still left as it is (only what a format migration must write).
 - cnfs's store left unstructured: the onboarding example
