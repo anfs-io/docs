@@ -75,7 +75,11 @@ rounds:
       - id: Q8
         prompt: 'What writes a record names its schema, and that is almost always a skill, not the tool that runs it (the person, 2027-01-02): each report is a skill whose skill.yml schemas: names the schema of what it writes (the weekly summary anfs/report; a sales digest its own, roteoh/sales-digest, built on anfs/report with its extra fields), and the tool or routine that runs it names none. A space gets schemas through what it installs: a skill in its psm.skills (or named by a routine in its routines:) has dsm schema add its schemas to the space''s store; removing the skill removes nothing (sage Q11). A tool''s package.yml meta.schemas: is kept only for a tool whose own code writes records of a fixed kind (vrm''s release records), joined when the space turns the tool on. Yes?'
         kind: bool
-        state: open
+        state: answered
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T12:44:27+08:00"
+        value: true
+        note: 'the person: ''Beret Q8, yes. Q9, yes.'''
   - round: 5
     asked_by: claude
     session_id: bb8e0cfc
