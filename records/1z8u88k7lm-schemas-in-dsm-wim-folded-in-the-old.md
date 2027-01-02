@@ -772,5 +772,7 @@ blocks (stage 4); resuming dispatch for the live demo (stage 3).
 
 ### 2027-01-02
 
+- the person's go on the migrations
+  - The person's standing go, 2027-01-02 ~14:00 (tier 3): 'the migrations you just handle them. Don't come back to me. Just do it.' Covers landing stage 1 (the five live stores to format 5) and the later stages' live migrations, with the same procedure as spigot's (rollback heads, coordinators told before and after, validate and reads checked, the ui checked, then push). cnfs's store content is still left as it is (only what a format migration must write).
 - cnfs's store left unstructured: the onboarding example
   - The person, 2027-01-02: cnfs's store is not to be structured by any agent (its experts/, README, ROADMAP and other loose files stay as they are): it is the example for onboarding an organisation whose documents predate anfs, reviewed with the person tonight; a cnfs skill and schema may or may not come of it. Stage 7's format-6 rule and migration exclude cnfs's store until then, and no message goes to cnfs's coordinator about its schemas. LGAT's documents are the next such onboarding, in the next few days.
