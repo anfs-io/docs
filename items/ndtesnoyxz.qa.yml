@@ -136,4 +136,7 @@ rounds:
       - id: Q13
         prompt: 'tags: joins the shared manifest head (Q7), the one generic word for grouping anything (the person, 2027-01-02): every skill, package, schema and routine says its tags (report, research, release, context, engineering ...), so psm list --tag report, the catalog and the ui''s pickers filter by it (show me the reports); records already have tags:, the same word. package.yml''s categories: is renamed tags: (59 package.yml, about 16 files of ppm and lib code), which also leaves categories meaning one thing only, a workflow state''s category (open, active, done, dropped). audience (user, developer) stays skill.yml''s own. Yes?'
         kind: bool
-        state: open
+        state: withdrawn
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T11:27:02+08:00"
+        note: 'replaced by Q14: tags on every resource kind, not only installables (the person, 2027-01-02)'
