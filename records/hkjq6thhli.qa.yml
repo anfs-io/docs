@@ -11,4 +11,8 @@ rounds:
       - id: Q1
         prompt: 'Take cnfs''s experts kit over into an anfs package, anfs/experts (extensions): schemas for the six document types and the engagement, keeping today''s template fields so Melissa''s documents import unchanged; an expert-review skill (brief, receive, check, convert, questions and feedback); the expert a person in an expert seat. An agent first reviews the kit read-only and writes the spec; cnfs''s store stays untouched until the onboarding. Yes?'
         kind: bool
-        state: open
+        state: answered
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T16:54:37+08:00"
+        value: true
+        note: 'the person: ''Yeah, start a review agent on that, and let''s see what he comes back with.'' The read-only review and spec first; cnfs''s store untouched.'
