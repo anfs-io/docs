@@ -772,6 +772,8 @@ blocks (stage 4); resuming dispatch for the live demo (stage 3).
 
 ### 2027-01-02
 
+- stage 6 landed: wim gone
+  - stage 6 landed 2027-01-02: kernel 2892f04a (21 commits: the update path 04d67518, T036 wim's ui plugin into dsm's, T038 0c16c76a, the facts on dsm, prose and skills, no-wim.bats, T039 packages/wim deleted), sdk 9e01b71 (4), extensions 5ebebd1; pushed. Rollback heads in scratchpad/landing6/heads.tsv. ppm remove -f anfs/wim, psm's wim skill dropped; dsm, core, psm, agm, quire, vrm, rjayroach/core reinstalled; stm install anfs/system; the ui restarted, its pages 200; dsm validate 2128 ok, 89 warn. Update on a store copy: title 7.6 s -> 1.8 s (target ~1 s not met: record-layer calls 0.15-0.25 s each).
 - stages 5-6 landed (6 partial)
   - stages 5-6 landed 2027-01-02 (stage 6 partial): kernel 0811feb7 (17 commits: the item engine, dsm item, dsm document, wim's commands/tests/skill folded into dsm, gadget 1o6wghg85q and bobbin 0ny367akjt), 87b129d1 (where.not), 2430f1f8 (the sdk re-vendored); sdk 18be869 (514 -> 534 methods; dsm.doc.* gone). Pushed. Rollback heads in scratchpad/landingB/heads.tsv. anfs/core, agm, dsm, quire, vrm, wim reinstalled; vrm migrate: anfs 2/2 and rws 4/4 release records to anfs/release 1.1.0 (anfs 04606cb8, rws 5a56e2a, pushed); dsm index validate ok on both; the ui restarted, its pages 200. Left of stage 6: T036 (wim's ui plugin into dsm's), T038, T039 (delete packages/wim), extensions' bug-fix skill.yml requiring wim, ~90 prose mentions.
 - stages 2-4 landed: reports as skills, routines, rsm and cxm retired
