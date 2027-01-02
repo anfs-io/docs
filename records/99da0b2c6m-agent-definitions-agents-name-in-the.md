@@ -410,3 +410,10 @@ Each one is asked on this item with `dsm ask`, and each blocks only the statemen
 
 ### Stage 10
 - [ ] T021 the glossaries (Open 1, 2, 4); the concepts page and agm's README; `dsm validate` green
+
+## Log
+
+### 2027-01-02
+
+- tools deferred; models for open harnesses
+  - The person, 2027-01-02: tools deferred (Q7 withdrawn, kiv): a definition has no tools: and the harness blocks no tools: map for now; a specialist gets its harness's tools as today. Models: the person doubts a per-harness models map for open harnesses (OpenCode, pi: hundreds of models); the spec already leaves their models: out and has the organisation map the three classes (Q3).
