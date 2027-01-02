@@ -28,3 +28,12 @@ rounds:
         prompt: 'The shared code: every installable resolves through lib/anfs/resolve.sh''s anfs_resolve (psm''s _req_walk onto it with a leaf callback for npx; dsm''s schema install on it; pcm''s depends walk onto it, keeping its bind hooks), installs and records through resource.sh and record.sh (ppm''s tracker onto resource.sh''s record), with one claim label, dep:<kind>:<address> (ppm''s dep:<pkg> and psm''s skill:<addr> today). Its own work after spigot, with the Quire rename and the wim fold. Yes?'
         kind: bool
         state: open
+  - round: 2
+    asked_by: claude
+    session_id: bb8e0cfc
+    asked_at: "2027-01-02T10:18:27+08:00"
+    questions:
+      - id: Q6
+        prompt: 'JSON Schema stays, for the fields only and a subset only (the person asked what it buys when only our tools read it; no third party is expected to read our stores): a schema''s schema: key is JSON Schema restricted to what lib/anfs/schema.sh reads (type, enum, pattern, minLength, minItems, properties, required, items, additionalProperties, propertyNames, deprecated; $defs within the file), everything ours (the head, kinds, states, categories, capabilities) in anfs''s own keys above it. Kept because what reads it is not third parties but: the agents who write records (they know JSON Schema already; a format of our own would need teaching in every skill), editors (yaml-language-server, which wsm already points space.yml at), an RPC or MCP tool for dsm item create (its input schema is JSON Schema, used as is), and other languages (anfsd''s Go, the ui''s and cnfs''s Ruby) validating with a library, not our bash. A key outside the subset is a dsm validate finding. Yes?'
+        kind: bool
+        state: open
