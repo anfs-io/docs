@@ -42,3 +42,16 @@ rounds:
         prompt: 'Open 7, the harness-neutral capability set for tools: read, edit, shell, web, mcp, each harness package mapping the ones it has; a definition asking for one its harness lacks is refused at start, naming it. Rec: yes. Yes?'
         kind: bool
         state: open
+  - round: 2
+    asked_by: claude
+    session_id: bb8e0cfc
+    asked_at: "2027-01-02T17:05:16+08:00"
+    questions:
+      - id: Q8
+        prompt: 'Q8 (replaces Q5): the coordinator is a specialist like any other, the one that holds the space: every skill it has comes from its definition (anfs/coordinator by default, agm.coordinator.agent:), and psm.skills retires. A space that wants more at its root says so in its coordinator''s agents: entry (skills: {names, tags} added to the definition''s), or names a definition of its own (acme/coordinator, depending on anfs/coordinator). Each space''s psm.skills moves into its coordinator''s entry through the person''s wsm section runs. Rec: yes. Yes?'
+        kind: bool
+        state: open
+      - id: Q9
+        prompt: 'Q9 (replaces Q2), the term specialist (consumers'' glossary): ''An agent started from an agent definition, in an agent session and a place of its own. The coordinator is the specialist that holds a space; the others work for it.'' Avoid: subagent (a harness''s in-session helper), helper, worker. Rec: yes. Yes?'
+        kind: bool
+        state: open
