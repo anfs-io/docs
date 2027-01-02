@@ -40,6 +40,8 @@ See anfs-836z7 Q7 for the remote's name (`docs-<id>`, the store's id), which thi
 
 ### 2027-01-02
 
+- landed: merged, the five stores migrated, pushed
+  - landed 2027-01-02: kernel 0ee1ad74 (8 commits, rebased on 55f191cb) and sdk 3d8197d merged and pushed; the five live stores migrated (anfs 3.1->3.2->4, 105 s, 1591 moved, 175 ids, 3163 references; cnfs 25 s; rws 19 s; roteoh 11 s; rjayroach 10 s), each validate with no fails (anfs dsm ok 2099 warn 2, wim warn 86), wim list and dsm question list read in each, the ui's items page 200; pushed. The other spaces' coordinators told before and after. Rollback heads: /private/tmp/claude-501/s/890545998482/scratchpad/landing/heads.tsv.
 - the person's go on landing
   - The person's go (tier 3), 2027-01-02: 'Yes to landing Spigot once the rebase reports clean, definitely': merge spigot-build into kernel and sdk main, migrate the five live stores to format 4, push. By: human:rjayroach, recorded by the coordinator.
 - OKF re-evaluated for the bundle concept: keep store.yml (coordinator, 2027-01-02)
