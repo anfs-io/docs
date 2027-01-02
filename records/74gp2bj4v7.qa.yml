@@ -1,0 +1,34 @@
+# The questions of 74gp2bj4v7 and their answers (FORMAT.md 2.10). Written by dsm ask and
+# dsm answer (the ui's answer panel is dsm answer): not by hand.
+type: qa
+record_id: 74gp2bj4v7
+rounds:
+  - round: 1
+    asked_by: claude
+    session_id: bb8e0cfc
+    asked_at: "2027-01-02T13:58:33+08:00"
+    questions:
+      - id: Q1
+        prompt: 'Open 1, when a record is published: a direct write publishes on creation; a routine''s record when its run ends with every step passed (after its checks); an update never publishes again. Rec: yes. Yes?'
+        kind: bool
+        state: open
+      - id: Q2
+        prompt: 'Open 2, a routine''s audience and the subscriptions: both go into one notice; the audience names spaces it informs (no grant, no subscription needed), and the matching subscribers are added. Rec: yes. Yes?'
+        kind: bool
+        state: open
+      - id: Q3
+        prompt: 'Open 3, notices for all: notice.delivered goes only to a space named in the audience list or the RACI; an audience of all shows in Home and the register and wakes no coordinator. Rec: yes. Yes?'
+        kind: bool
+        state: open
+      - id: Q4
+        prompt: 'Open 4, across organisations: refused in this build, recipients and from: within the organisation whose register they share; crossing comes later as its own item, through the organisations'' bus link (the publisher''s organisation exports the subject, the subscriber''s imports it), with fleet and the scoped link between the two Macs. Rec: yes. Yes?'
+        kind: bool
+        state: open
+      - id: Q5
+        prompt: 'Open 5, the publisher''s to: gate: optional; left out, every space of the organisation may subscribe, as a notice''s audience of all. Rec: yes. Yes?'
+        kind: bool
+        state: open
+      - id: Q6
+        prompt: 'Open 6, the term subscription (consumers'' glossary): ''A space''s standing request, in its space.yml, for the records another space publishes of a schema; each one reaches it as a notice.'' Avoid: feed, topic, follow. Rec: yes. Yes?'
+        kind: bool
+        state: open
