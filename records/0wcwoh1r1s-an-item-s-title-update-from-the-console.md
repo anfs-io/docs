@@ -36,3 +36,10 @@ Also agm's routine dispatch ran at 18-25 beside it.
 ## Done when
 
 The models' writes go through dsm's item engine (dsm.item.update, beret stage 5), never wim; a title change to an item takes about a second end to end on anfs/technical (measured on a copy with its own store id, not the live store), with a test that counts the dsm calls one update makes (the store read once at most; no whole-store record list; the unit re-rendered only when what it lists changed, and then from the index, not a store walk); the console's update and the ui's item edits both take that path.
+
+## Log
+
+### 2027-01-02
+
+- folded into beret stage 6
+  - The person, 2027-01-02: no special item for this; it is the rest of beret stage 6 (wim gone: the models' writes on dsm.item, wim's ui plugin into dsm's, packages/wim deleted), done as normal. The fix agent's job prairie-fix was redirected to that scope.
