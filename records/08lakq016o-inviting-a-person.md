@@ -58,14 +58,14 @@ sequenceDiagram
 
     You->>hrm: hrm invite melissa --name --email --level --seat
     hrm->>Src: people/melissa/person.yml (state: invited) + the invite
-    hrm->>Host: invite <email> to the level's team
+    hrm->>Host: invite her email address to the level's team
     Host-->>Her: the code host's invitation email
     hrm->>Send: send the welcome (template, link with the invite)
     Send-->>Her: "Welcome on board" email
     Her->>Host: accepts the invitation (browser)
     Her->>Page: opens the link
     Page-->>Her: the one-line install, invite filled in
-    Her->>Join: runs the install; anfs join <invite> starts
+    Her->>Join: runs the install; anfs join starts with the invite
     Join->>Host: sign in (browser); reads her login
     Join->>Her: asks timezone and commit email
     Join->>Src: pull request: identities, timezone, device
