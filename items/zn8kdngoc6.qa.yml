@@ -257,4 +257,7 @@ rounds:
       - id: Q28
         prompt: 'Reports, as rsm has them, with one change: (1) how a report is written is a report definition, a catalog resource already (report-definitions/<name>/report.md: what it reads and narrows to, its checks, the narrative''s prompt); anfs ships the general ones (digest, weekly-summary, rollup, release-notes), and an organisation that wants its own (a product summary, a sales digest, a CEO brief) writes them in its source, a definition naming the skills its writing leans on in skills: (a house style), which install with it; (2) which a space runs and when is the space''s: space.yml''s rsm.reports entries, each a definition, its schedule (rsm run --due, anfsd''s clock), its narrowing; (3) the roll-up is where each report runs: technical''s weekly summary in technical; the product manager''s in the product space, reading technical''s (reads: subspaces today, or what it subscribes to, Q16, when it is not below); sales'' reading the product one; the CEO''s at the organisation''s root, reading every department''s; an entry may run when its input is published instead of on a schedule. The change: an entry''s audience names a space, never a seat (a space needs no person: Q16). Yes?'
         kind: bool
-        state: open
+        state: withdrawn
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T11:02:37+08:00"
+        note: 'replaced by Q30: a report is a skill (the person, 2027-01-02)'
