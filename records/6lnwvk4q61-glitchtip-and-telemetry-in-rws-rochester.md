@@ -7,6 +7,8 @@ state: draft
 unit_id: ov6mkzcl1q
 name: brisket
 created_at: "2027-01-02T14:11:20+08:00"
+needs: person
+tags: [demo]
 generated: {by: claude, at: "2027-01-02T14:11:21+08:00"}
 ---
 
