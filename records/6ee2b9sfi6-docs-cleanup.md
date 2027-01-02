@@ -99,6 +99,7 @@ To write after shell-frameworks. The last plan is always "what anfs is" (decisio
 - [cqcuw4gr0t](cqcuw4gr0t-after-spigot-the-ui-plugins-on-format-4.md) task, draft: After spigot: the ui plugins on format 4, the sdk's openrpc re-exported, repo show --new
 - [99da0b2c6m](99da0b2c6m-agent-definitions-agents-name-in-the.md) plan, draft: Agent definitions: agents/<name>/ in the catalog, specialists started in a place of their own
 - [74gp2bj4v7](74gp2bj4v7-publish-and-subscribe-between-spaces-dsm.md) plan, draft: Publish and subscribe between spaces: dsm's publishes: and subscribes:, the notice that wakes
+- [5vye2sapoc](5vye2sapoc-the-generic-records-list-for-adr-takes.md) bug, draft: The generic records list for adr takes 16 s warm; the console's classes exist only after store
 - [anfs-2l8z9](anfs-2l8z9-how-the-parts-talk-one-word-per-channel.md) plan, done: How the parts talk: one word per channel, noun-then-verb code names, a page in core/docs
 - [anfs-jtecu](anfs-jtecu-rename-the-builders-audience-to.md) task, done: Rename the builders audience to developers
 - [anfs-yf77n](anfs-yf77n-retire-chorus-from-the-live-documents.md) task, done: Retire chorus from the live documents
