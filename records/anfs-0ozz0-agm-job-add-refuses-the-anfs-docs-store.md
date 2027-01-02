@@ -3,10 +3,11 @@ type: item
 id: anfs-0ozz0
 title: "agm job add refuses the anfs docs store by its wsm repo id (anfs/docs) and by its path"
 kind: bug
-state: ready
+state: done
 unit_id: 65cb1y2n5d
 name: squire
 created_at: "2026-12-25T15:51:13+08:00"
+closed_at: "2027-01-02T21:26:27+08:00"
 generated: {by: claude-code, at: "2026-12-25T15:51:07+08:00"}
 ---
 
@@ -22,5 +23,6 @@ Seen 2026-12-25, in the anfs space. Fix: accept the id `wsm repo ls` prints (and
 
 ### 2027-01-02
 
+- state: ready → done (claude)
 - fixed in kernel 806762db (rebased 200c202b)
   - fixed in kernel 806762db (rebased 200c202b): the wsm id worked since f4fced95; a path to a clone now works for agm job create and worktree create (agm job add is now agm worktree create); job.bats 50/50
