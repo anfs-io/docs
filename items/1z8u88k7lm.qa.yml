@@ -28,3 +28,12 @@ rounds:
         prompt: 'unit (with its parts feature and decision) leaves the core: the core is record, item and document only; anfs/unit is a schema of its own in the kernel''s schemas/, built on document, which dsm store create adds to a new store''s schemas: by default (as anfs/report is added when a space turns rsm on). Yes?'
         kind: bool
         state: open
+  - round: 2
+    asked_by: claude
+    session_id: bb8e0cfc
+    asked_at: "2027-01-02T11:14:52+08:00"
+    questions:
+      - id: Q6
+        prompt: 'The Ruby models (the sdk''s anfs-model) stay built at load from the store''s schemas, never generated into gem files (seaside Q2 kept): Anfs::Model.load(store: <store>) asks dsm (through the gateway: anfsd''s, or dsm''s RPC) for the store''s resolved schemas, those its store.yml names and their depends, and builds a class per kind, so each store gets exactly its own kinds and a changed schema needs no regeneration; one process using several stores keeps a registry per store (today''s @stores). A generated copy exists only to read (bin/models-dump, never loaded). A schema may ship optional model extensions, ruby/<kind>.rb in its directory (domain methods, never storage), which load_extensions loads when the schema is in the store, beside an app''s own app/models. The sdk''s schema.json reading replaces wim type show. Yes?'
+        kind: bool
+        state: open
