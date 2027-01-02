@@ -3,11 +3,12 @@ type: item
 id: anfs-48dbt
 title: "dsmd reads a WAL index, then dsm's index in WAL (readers never delay a refresh)"
 kind: task
-state: draft
+state: done
 unit_id: 6ee2b9sfi6
 needs: person
 name: chowder
 created_at: "2026-12-31T22:11:16+08:00"
+closed_at: "2027-01-02T21:57:56+08:00"
 generated: {by: claude, at: "2026-12-31T22:11:16+08:00"}
 ---
 
@@ -21,6 +22,7 @@ Follow-up of flannel (anfs-c340b). dsm's index in WAL mode would let a reader ne
 
 ### 2027-01-02
 
+- state: draft → done (claude)
 - landed
   - landed 2027-01-02: runtime 55c8d72 (dsmd loads a WAL index: the image marked rollback), 9637750 (dsmd's test sandbox without wim), kernel c3a09b1f (dsm's index in WAL, TRUNCATE checkpoint after a full build); pushed; dsmd reinstalled and restarted (launchd io.anfs.dsmd), then dsm; the live index is WAL (vl3fvukzbv.sqlite3-wal). Measured on a copy: refresh under three readers p50 1703 -> 1235 ms, dsmd load p99 377 -> 38 ms.
 - Built: dsmd reads a WAL index (its snapshot's header), dsm's index in WAL; measured
