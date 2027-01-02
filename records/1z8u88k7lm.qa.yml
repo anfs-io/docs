@@ -27,7 +27,10 @@ rounds:
       - id: Q3
         prompt: 'Records no schema declares today: anfs''s ADRs with no front matter get it in stage 1''s migration (kind adr, the fields the adr schema needs), tested on copies; cnfs''s experts/ files get a schema in cnfs''s own source (cnfs''s coordinator''s to write, asked by a message: no write to a cnfs repo from here); until then a record whose kind has no schema in its store stays and validate warns (caddy Q10''s rule). Yes?'
         kind: bool
-        state: open
+        state: withdrawn
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T12:18:05+08:00"
+        note: 'replaced by Q7: cnfs''s experts/ are plain files (templates, briefs, registers, no front matter), assets of the store, not records; they need no schema'
       - id: Q4
         prompt: 'A tool installed for the user (a package: rsm, vrm, cxm) names schemas in meta.schemas:, but a store is a space''s: its schemas join a space''s store when the space turns the tool on, that is, when the tool''s block is written to space.yml (wsm section set <space> rsm ... runs dsm schema add for the space''s store); a space without the tool''s block has none of its kinds. Yes?'
         kind: bool
