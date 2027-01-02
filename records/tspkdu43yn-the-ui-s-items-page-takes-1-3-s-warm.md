@@ -19,3 +19,14 @@ generated: {by: claude, at: "2027-01-02T22:21:10+08:00"}
 ## Done when
 
 The page's time is accounted for (a trace or timing per call: which reads go to dsmd, which to a tool, what else the page computes), the slow part fixed so the warm items page is under 200 ms with the log showing dsmd answering; dsm's one-record refresh measured and cut, or its cost named for the Go engine plan if it is structural.
+
+## Log
+
+### 2027-01-02
+
+- profiled: the live dsmd is a stale build; page 62-104 ms on main's dsmd; refresh cut ~200 ms
+  - Cause of the 1.3 s: the live dsmd is not runtime main's. `~/.local/share/anfs/tools/dsmd/dev/dsmd` (ANFS_DSMD_BIN) was built 2026-12-30 from runtime 7d1ce0d; lagoon's fix (79bf7da) was never built into it, so `ppm install -r anfs/dsmd` restarted the old binary. Its log since 22:18: `vl3fvukzbv: not loaded: sqlite: unable to open database file` (and ivdxrlls6k: the two WAL indexes, fixed by 55c8d72). The items page makes two reads on its request thread, `dsm.record.list {view: dsm}` and `{view: dsm.units, where: id=...}`: both fell back to the dsm command (550-1500 ms each).
+  - Measured on a preview ui (port 9362) through a scratch `anfsd rpc serve` and a scratch dsmd, both built from runtime main: /anfs/technical/items warm 62-104 ms (the two reads 7-35 ms; the rest the models and the render); ui budget_test.rb: list warm 56 ms, /anfs/items 64 ms, docs 10 ms, questions 12 ms, an item 23 ms. The same check against the live stack: list warm 1400 ms, /anfs/items 1214 ms (fails).
+  - To close: rebuild the dev dsmd from runtime main (`go build -o ~/.local/share/anfs/tools/dsmd/dev/dsmd ./cmd/dsmd` in runtime/go), `ppm install -r anfs/dsmd`, then dsmd.log says both stores loaded and the budget check passes.
+  - Found on the way: anfsd's rpc listener set umask 0177 around a unix socket's listen, process-wide; the method table's `anfs __rpctable`, started at the same moment, inherited it and loaded 0 methods (no dsmd forward). Fixed in runtime 1538509 (job bundle-umask; chmod 0600 after listen; TestUnixListenKeepsUmask).
+  - dsm's one-record refresh: ~850 ms changed against ~310 ms unchanged (a copy of this store, 4,500 commits). ~200 ms was a whole-history `git log --diff-filter=A` for the edited file's first commit, used only for a created_at the front matter lacks: skipped when it has one (kernel cf67345c, job bundle-fix; index.bats test; incremental equals rebuild on copies of the five stores): ~690 ms. The remaining ~380 ms is structural: about 40 processes (git, sqlite3, awk, jq, perl, rm) each 5-25 ms, none dominant. For the Go engine: a refresh in one process with SQLite in it removes that cost; the reads are already ~2 ms in Go.
