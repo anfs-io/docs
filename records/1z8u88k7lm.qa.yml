@@ -106,3 +106,12 @@ rounds:
         prompt: 'A kind''s pages in the ui. Every kind a store has gets dsm''s generic pages with no Ruby: its list (columns and facets from its fields, enums as facets, dates sortable) and its show (the front matter as a panel, the body, links as associations), from the schema alone, under the rail''s records; schema.yml may carry display hints as data (ui: {title: client, columns: [client, amount, due_on, status], facets: [status], icon: ...}). A custom layout is Ruby: a ui plugin in a package, (a) as every ui plugin is today (cnfs''s source, packages/<name>/ui/plugin.rb with views/, meta.ui.plugin; pcm mounts it into the ui when installed), claiming the kind with a new Plugin DSL call (record_view ''cnfs/proposal'' { ... } for its show, record_list for its list), shown only in a space whose store has the schema; or (b) a ui/ directory inside the schema''s directory, loaded by the ui for the stores that have the schema. Rec: a.'
         kind: text
         state: open
+  - round: 8
+    asked_by: claude
+    session_id: bb8e0cfc
+    asked_at: "2027-01-02T12:41:12+08:00"
+    questions:
+      - id: Q12
+        prompt: 'The sdk''s models follow the index''s tables (spigot''s schema 20: records; items and documents; a table per kind, reports, adrs, units, releases, proposals, each keyed by the record''s id), Rails 6.1''s delegated types, not inheritance: one class per schema on its own table, depends: the delegation chain. Record (records: id, type, kind, title, name, created_at, body) delegated_type by type to Item and Document; Document delegated_type by kind to Report, Adr, Unit, Proposal (kinds with no fields of their own, note and research, have no class, the document is enough); each delegate belongs to its parent by the shared id and delegates the parent''s fields (proposal.title, proposal.status). Document.where(kind: ''proposal'') gives documents, document.proposal (or .documentable) the delegate, Proposal.where(client: ''x'') the delegate''s table joined up. Namespaced by the store (Anfs::Model.load(store:, into: CnfsDocs): CnfsDocs::Record, ::Item, ::Document, ::Report, ::Proposal; into: defaults to an anonymous module), each class''s schema its .schema (''cnfs/proposal''); a store''s schemas have unique names (a second proposal needs as: in store.yml). Built at load, cached per store under its resolved schemas'' hash. Yes?'
+        kind: bool
+        state: open
