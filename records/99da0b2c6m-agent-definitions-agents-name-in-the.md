@@ -496,9 +496,9 @@ glossary commits merged in order.
 ## Tasks
 
 ### Stage 1
-- [ ] T001 the `agents` kind in agm's `meta.kinds`; `anfs catalog list agent`; the comment removed
-- [ ] T002 `packages/agm/agent.schema.yml`: the head and `skills:`
-- [ ] T003 `agm agent list|show|validate`; `depends:` through `anfs_resolve`; `agents.bats`
+- [x] T001 the `agents` kind in agm's `meta.kinds`; `anfs catalog list agents`; the comment removed
+- [x] T002 `packages/agm/agent.schema.yml`: the head and `skills:`
+- [x] T003 `agm agent list|show|validate`; `depends:` through `anfs_resolve`; `agents.bats`
 
 ### Stage 2
 - [ ] T004 `model:`, `effort:`, `dirs:`, `options:` in the harness block; agm's check; `agm harness show`
@@ -542,6 +542,8 @@ glossary commits merged in order.
 
 ### 2027-01-02
 
+- stage 1 built: the agents kind, agent.schema.yml, agm agent list|show|validate
+  Job basin-agents, kernel ab0e3d96 (not merged): the agents kind in agm's meta.kinds (anfs catalog list agents, the plural as the catalog takes kinds), agent.schema.yml (the head and skills:; model:, harness:, tools:, runs_in:, sandbox: refused naming the role), agm agent list [--tag] (AGENT SOURCE VERSION TAGS), show (depends in order, each AGENT.md, the select by names) and validate; packages/agm/tests/agents.bats 8/8. Left for later stages: the ROLES column and show --space (stages 4, 5: no roles or record yet), tags in the select (beret stage 10). Shared: TAGS added to core's columns.yml.
 - the role's shape settled: identity, agent, harness, model, container
   - The person, 2027-01-02, the role's shape settled ('that is the way to go. Settled.'): space.yml roles: keyed by role; each role has identity: {title, name} (an hrm id later), agent, harness, model (each a name, or a map {name, ...its options}; not [name, {options}] arrays: they would lose inheritance, the person withdrew that), and an optional container (a pcm container: the role runs in it). No runs_in: the coordinator's home is the space; every other role's home is computed, ~/.cache/anfs/organizations/<org>/spaces/<space>/roles/<role>/ (a paths-register entry, filled by agm from the definition). Worktrees are a job's, used by any session from its home. Unset keys fall to the parent space's same role, maps merged over. Q4 (sandbox) answered no: no sandbox value, key or term; the container is what matters.
 - models: providers, their lists downloaded and cached
