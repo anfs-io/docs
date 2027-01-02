@@ -93,7 +93,10 @@ rounds:
       - id: Q10
         prompt: 'The sdk''s model classes are namespaced by the store, not by the schema''s source, because a kind''s class depends on the store (its additions: extra states, moves): Anfs::Model.load(store: ''cnfs/technical'', into: CnfsDocs) builds CnfsDocs::Record, ::Item, ::Document, ::Unit (core), ::Report (anfs/report, named by rsm''s report skills), ::Proposal (cnfs/proposal); into: defaults to an anonymous module. The class is the schema''s name camelized; its superclass follows depends: (Proposal < Document < Record), and its schema''s address is Proposal.schema (''cnfs/proposal''); registry.model(''cnfs/proposal'') finds it too. A store''s schemas have unique names: dsm schema add refuses a second proposal (roteoh/proposal beside cnfs/proposal) unless store.yml gives it as: (roteoh/proposal: {as: roteoh_proposal}, class RoteohProposal). Two stores in one app are two modules (CnfsDocs::Item and AnfsDocs::Item apart). The cache is per store, keyed by its resolved schemas'' hash. Yes?'
         kind: bool
-        state: open
+        state: withdrawn
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T12:41:11+08:00"
+        note: 'replaced by Q12: the person, 2027-01-02: the models follow the index''s tables, Rails'' delegated types, not subclasses'
   - round: 7
     asked_by: claude
     session_id: bb8e0cfc
