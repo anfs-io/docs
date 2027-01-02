@@ -772,6 +772,8 @@ blocks (stage 4); resuming dispatch for the live demo (stage 3).
 
 ### 2027-01-02
 
+- stage 1 landed: schemas in dsm, format 5
+  - stage 1 landed 2027-01-02 (the person's explicit go): kernel 4d9b6427..6fbf098e (5 commits, on e8944303) merged and pushed; the five live stores at format 5 (anfs 46 s: adr, release, unit; rws 8 s; cnfs 13 s; roteoh 6 s; rjayroach 3 s, schemas {}), each dsm validate with no new fails (anfs ok 2101 warn 2); anfs/report added by dsm schema add to anfs and rws afterwards (the migration skipped report, a kind rsm's package declares: fix in the migration's kind scan); dsm list, wim list, questions read in each; the ui's items, reports, docs 200; pushed. Rollback heads: /private/tmp/claude-501/s/890545998482/scratchpad/landing5/heads.tsv.
 - the person's explicit go on landing stage 1
   - The person's explicit go (tier 3), 2027-01-02: 'I'm giving you now my explicit go on the landing and migrating the 5 live stores. Go.' Landing stage 1 once its rebase reports ready.
 - the person's go on the migrations
