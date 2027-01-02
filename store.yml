@@ -10,4 +10,5 @@ glossary:
 schemas:
   anfs/adr: {}
   anfs/release: {}
+  anfs/report: {}
   anfs/unit: {}
