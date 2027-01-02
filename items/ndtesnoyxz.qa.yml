@@ -91,4 +91,8 @@ rounds:
       - id: Q11
         prompt: 'A store names its schemas in its store.yml: schemas: [anfs/report, roteoh/proposal] (the core, record, item and document, always there, never listed). Nothing is linked, copied or recorded outside the store: dsm finds each named schema in the catalog by its address, where its source has it, follows its depends, says which is missing and which source has it, and keeps each one''s path and content hash in the index (a changed schema rebuilds what it shapes). The list is written by command, never by hand: dsm schema add|remove <store> <name> (committed, as wsm section set is); installing a skill or tool that names a schema in a space (its schemas:, meta.schemas:) runs dsm schema add for the space''s store, and removing it removes nothing (the store''s records of that kind stay valid; dsm schema remove refuses while records of the kind remain, naming them). dsm refuses a record whose kind is not in the store''s schemas. So a store describes itself wherever it is cloned. A schema is a definition (read in place), not an installable. Reverses caddy (zn8kdngoc6) Q10, ''a store''s kinds are computed and cached, never written in store.yml''. Yes?'
         kind: bool
-        state: open
+        state: answered
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T10:33:16+08:00"
+        value: true
+        note: 'the person: ''exactly how it should be'': different machines would have different links; store.yml describes the store and names its schemas, and dsm knows each schema''s name and where to find it in the sources'
