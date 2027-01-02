@@ -48,3 +48,15 @@ for the ui with a search box, to start with.
 - Later: installed skills per space, their state, updates, remove.
 
 **Decided:** (the person, 2026-12-22) installing from the ui is in this item: into a space of the current organisation, the person choosing which.
+
+## Log
+
+### 2027-01-02
+
+- skills.sh as a feed: the whole catalog is not fetchable anonymously; no feed built
+  Researched 2027-01-02 (anonymous GETs only), from the skills npm package 1.12.2 (MIT, github.com/vercel-labs/skills; dist/_chunks/search.mjs, audit.mjs) and skills.sh's pages.
+  - `npx skills find` calls `https://skills.sh/api/search?q=<words>[&owner=<owner>]` (SKILLS_API_URL overrides the base): anonymous JSON, up to 200 rows a query (100 by default), fields id (source/skill), source, skillId, name, installs, isDuplicate when true; no description, no ETag, `cache-control: max-age=0`. Audits: `https://skills.sh/api/v1/skills/audit/<source>/<skill>`, anonymous (per provider: status, summary, riskLevel, auditedAt, categories).
+  - The whole catalog (`GET /api/v1/skills`, paginated, per_page up to 500, a 100,000-row window, `source=owner/repo` for one repo) answers 401 without a Vercel OIDC token: https://skills.sh/docs/api (a Vercel project's token; each request logged with its team and project; 600/min). That is a key and sends who we are, so not used.
+  - https://skills.sh/terms: "Use of the public API is rate-limited per IP ... Reasonable use, including caching results on your own infrastructure, is encouraged and not restricted"; scraping that bypasses the rate limit is abuse. https://skills.sh/robots.txt disallows /api/ and /search for crawlers, so enumerating the catalog through /api/search is out.
+  - Anonymous and allowed: https://www.skills.sh/sitemap.xml: sitemap-skills-1.xml and -2.xml list 20,000 skill pages (ids only, about 0.9 MB each, no ETag), sitemap-owners.xml 15,213 owners.
+  Options for the person: (a) a feed of the sitemaps' 20,000 ids, each row's name, installs and audits filled from the searches psm runs and its description from the repo's SKILL.md; (b) the full v1 listing with a Vercel OIDC token (a Vercel project, a 12-hour token, the person's credentials); (c) no catalog feed: psm search calls /api/search directly (no npx) and caches each search's rows in feeds.sqlite3 (the terms encourage it). Rec: (c), with (a) later if a local browse without a query is wanted.
