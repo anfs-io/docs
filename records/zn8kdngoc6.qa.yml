@@ -328,3 +328,12 @@ rounds:
         answered_by: human:rjayroach
         answered_at: "2027-01-02T13:32:15+08:00"
         note: 'replaced by Q34: the person, 2027-01-02: where it runs (a directory, a worktree, a sandbox such as OpenShell through pcm), and models and tools harness-neutral'
+  - round: 18
+    asked_by: claude
+    session_id: bb8e0cfc
+    asked_at: "2027-01-02T13:32:16+08:00"
+    questions:
+      - id: Q34
+        prompt: 'An agent definition, a catalog resource kind: agents/<name>/agent.yml (the shared head: name, version, description, depends, tags; skills: {tags: [...], names: [...]}, a filtered select over the catalog''s skills, resolved when a space names it and recorded) and AGENT.md (its instructions). Harness-neutral (the person, 2027-01-02): it asks for a model class and capabilities, never a model id or a harness''s tool names: model: {class: balanced, effort: medium} (classes fast, balanced, capable), tools: [read, edit, shell, web]. Each harness package maps them (its package.yml harness: block: models: {fast: ..., balanced: ..., capable: ...}, tools: {read: [Read, Grep], shell: [Bash], ...}; Claude Code''s balanced claude-sonnet-5-6, OpenCode''s what its organisation configures from its providers). Where it runs: runs_in: [directory, worktree, sandbox], its first the default: directory is .anfs/agents/<name>/ in the space; worktree an agm job''s (as today); sandbox a pcm container (sandbox: anfs/openshell, the container the OpenShell evaluation anfs-g5i69 spiked), brought up for the session and down after. A space names the ones it uses and may choose for each: space.yml agents: {anfs/frontend-designer: {harness: opencode, model: <provider/id>, runs_in: sandbox}}; a start may choose again (agm agent start frontend-designer --in sandbox); the rest is the definition''s, then the harness''s default. Its coordinator is one too (anfs/coordinator, the working skills at the space''s root). Glossary (consumers''): agent definition (the resource), specialist (an agent started from one, working for the coordinator). The kind''s name: a) agent (agent.yml), b) specialist (specialist.yml)? Rec: a.'
+        kind: text
+        state: open
