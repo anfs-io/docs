@@ -161,3 +161,16 @@ rounds:
         prompt: 'Coordinators stay generic, the same in every space: they know how to coordinate and work anfs (the anfs, dsm, wim and agm skills), and a name and title are identity, not capability. A space''s domain comes from the space: its space.yml psm.skills, which every session in it gets, so the marketing coordinator knows marketing because the marketing space does, and any session taking over the coordinator behaves the same. Deep or rarely needed expertise (a consultant in XYZ, with its own skills, tools and MCP servers, and their credentials) is an agent definition (as extensions'' context-keeper is), invoked by the coordinator as a subagent or dispatched as a run, in its own context. Yes?'
         kind: bool
         state: open
+  - round: 9
+    asked_by: claude
+    session_id: bb8e0cfc
+    asked_at: "2027-01-02T09:19:24+08:00"
+    questions:
+      - id: Q20
+        prompt: 'A schema is a catalog resource kind, as containers, machines and report definitions are: schemas/<name>/<name>.schema.yml in any source (the person, 2027-01-02). Its kind is in the kinds register (schemas, resource, noun schema, tool dsm, manifest <name>.schema.yml, owner anfs/dsm), so anfs catalog list schema lists every schema of every source, and its $id is its catalog address (<org>/<name>, anfs/item). dsm''s resolver (Q18) finds a schema by that address in the catalog, as psm finds a skill, and says which source has a missing one. The core (record, item, document) is in the kernel source''s schemas/, dsm''s; a skill or tool with a kind of its own ships the schema beside itself in its source, never inside the skill''s directory. Yes?'
+        kind: bool
+        state: open
+      - id: Q21
+        prompt: 'The example, rsm''s reports, shipped that way: (1) the schema: kernel''s schemas/report/report.schema.yml, $id anfs/report, $ref anfs/document, its fields (the window, the entry, generated: by rsm) and its capability (generated, frozen once written); it leaves Quire''s document.yml, which keeps only what every document has. (2) the tool: the rsm package (depends dsm), which writes reports and owns report definitions (report-definitions/<name>/report.md, the roll-ups a space asks for). (3) the skill: rsm-reports, whose skill.yml says quire: [anfs/report], the schema it writes; installing it (with the space''s psm.skills) resolves anfs/report, then anfs/document, then anfs/record, and the space''s store gets the report table. A space that never installs rsm-reports has no report kind. Every other generated or special kind (release: vrm, context: cxm, adr) moves out of document.yml the same way. Yes?'
+        kind: bool
+        state: open
