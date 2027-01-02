@@ -209,4 +209,8 @@ rounds:
       - id: Q25
         prompt: 'wim folds back into dsm, after spigot (the person, 2027-01-02): wim was split from dsm (anfs-rp3dk) because dsm was turning item-specific; with every kind''s meaning in its schema and its behaviour in capabilities (Q12), nothing in wim is item-specific code. dsm''s commands are generic by type and kind: dsm item create|list|show|update|close, dsm document create|list|show|update, with --kind, the fields the schema declares and the moves its workflow allows; the ready queue and the blocked-by graph (wim list --unblocked), rollup, progress from commits, a unit''s parts, lint and stats become capabilities dsm runs for any kind whose schema names them. wim''s ui plugin and skill become dsm''s; the wim command goes (no alias: nothing in production). The domain tools stay for their domain only and write and read through dsm''s commands: rsm (what a report scans for, when it is due; it asks dsm for the records, filters built in), vrm (releases), cxm (context), hrm, fleet. Reverses anfs-rp3dk and ''One tool keeps each kind'' (core AGENTS.md: dsm keeps every record kind; a domain tool names the kinds it writes). Its own item, planned after spigot lands, spigot unchanged. Yes?'
         kind: bool
-        state: open
+        state: answered
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T09:59:07+08:00"
+        value: true
+        note: 'the person: ''agreed, yes'', a large body of code, split into libraries; dsm is a significant piece of anfs, a requirement: without the document store anfs is rudderless'
