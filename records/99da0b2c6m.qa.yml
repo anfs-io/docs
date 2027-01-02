@@ -78,3 +78,28 @@ rounds:
         prompt: 'Q12: efforts belong to the model (which efforts it supports, in its model.yml); the harness package says only how it passes one (a flag or setting) and which it can pass; agm checks the space''s effort against both. Rec: yes. Yes?'
         kind: bool
         state: open
+  - round: 4
+    asked_by: claude
+    session_id: bb8e0cfc
+    asked_at: "2027-01-02T17:56:49+08:00"
+    questions:
+      - id: Q13
+        prompt: 'Q13 (replaces Q10): a provider is a catalog kind, providers/<name>/provider.yml (agm''s, a definition read in place, address <org>/<name>), holding by hand only what no dataset knows: its title, auth as variable names (auth.env, auth.subscription: the harnesses that sign in by account), base_url as a setting with a default, list: where its models come from (from: models.dev|endpoint|ollama, its id there, filters), and harnesses: the provider id each harness uses (a harness not named cannot run it). Its models are fetched data, never written by hand; models/<name>/model.yml goes. anfs ships anfs/anthropic, anfs/openrouter, anfs/ollama. Rec: yes. Yes?'
+        kind: bool
+        state: open
+      - id: Q14
+        prompt: 'Q14: the default list is models.dev''s api.json (MIT, no key, a bot syncs it daily, the catalog OpenCode itself ships; prices in USD per million tokens, context and output limits, modalities, dates, status, and each model''s efforts in reasoning_options). anfs fetches no other public list (OpenRouter''s and pi.dev''s carry no data licence; LiteLLM''s is kept in view as a second price source); a provider''s own endpoint (Anthropic''s, OpenAI''s, Gemini''s) needs the person''s key and is a later check, not the list. Rec: yes. Yes?'
+        kind: bool
+        state: open
+      - id: Q15
+        prompt: 'Q15: the fetched list lives in agm''s tool cache (anfs path show tool agm --cache: ~/.cache/anfs/tools/agm), the raw download under sources/models.dev/ and each provider''s models converted to anfs''s own YAML in providers/<org>/<name>.yml; refreshed by agm provider refresh, and before any read when older than ANFS_AGM_MODELS_CACHE_DURATION (default ANFS_UPDATE_CACHE_DURATION, 24h). Offline the cache is used at any age, its age shown; with no cache, a model name passes to the harness unchecked, with a warning; no snapshot is shipped. Rec: yes. Yes?'
+        kind: bool
+        state: open
+      - id: Q16
+        prompt: 'Q16: a space''s agents: entry''s model: is a map, {name: <provider>/<model id>, effort: <level>, ...}, the name split at the first slash (a model id may have slashes, as OpenRouter''s do), the provider a definition''s short name resolved as catalog names are. agm gives each harness its form (claude --model claude-opus-5-6 --effort high; opencode -m anthropic/claude-opus-5-6#high; pi --model anthropic/claude-opus-5-6 --thinking high), the harness package saying only how it passes a model and an effort and which levels. Harness aliases (opus) stay the harness''s. Rec: yes. Yes?'
+        kind: bool
+        state: open
+      - id: Q17
+        prompt: 'Q17: agm provider list|show|refresh, and agm model list [<provider>] [--reasoning] [--harness <h>] [--max-in <usd>] [--all] with columns MODEL (provider/id), CONTEXT, OUTPUT, IN $/M, OUT $/M, CACHE $/M, EFFORTS, RELEASED, HARNESSES (deprecated ones only with --all; a size-tiered price marked), and agm model show <provider>/<model> with every field, its source and fetch time, and the id each harness is given; the ui page follows on them through RPC. Rec: yes. Yes?'
+        kind: bool
+        state: open
