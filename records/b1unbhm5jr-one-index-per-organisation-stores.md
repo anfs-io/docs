@@ -27,3 +27,10 @@ The person, 2027-01-02, after feeds (rhino nz6w7f3k91): instead of one SQLite in
 ## When
 
 Spec now; build after beret track B (beret-engine: gadget 1o6wghg85q, bobbin 0ny367akjt) lands, since it rewrites the loader.
+
+## Log
+
+### 2027-01-02
+
+- the cache's paths show the scope
+  - The person, 2027-01-02: the cache's paths show each database's scope, as config/, share/ and state/ do: the root of ~/.cache/anfs is the machine (feeds.sqlite3, beside images/ and isos/), organizations/<org>/ an organisation (stores.sqlite3), tools/<tool>/ a tool's own. One name at every scope: an organisation's own feeds later are organizations/<org>/feeds.sqlite3. Both go in the paths register.
