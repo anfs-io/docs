@@ -16,3 +16,12 @@ rounds:
         answered_at: "2027-01-02T18:51:00+08:00"
         value: true
         note: 'the person: ''this feels much better than those separate, and being able to reference across stores or across spaces, I think is definitely the right move. Okay, so what do we need to do to get this into action?'' Also: the ui builds the models when the person selects an organisation, not when switching spaces within it.'
+  - round: 2
+    asked_by: claude
+    session_id: bb8e0cfc
+    asked_at: "2027-01-02T18:55:00+08:00"
+    questions:
+      - id: Q2
+        prompt: 'Q2 (asked by the coordinator; the agent''s own questions follow): the index''s scope is a setting, ANFS_DSM_INDEX_SCOPE, set per organisation (its config, ~/.config/anfs/organizations/<org>/): organization (the default: ~/.cache/anfs/organizations/<org>/stores.sqlite3) or store (isolation: each store its own file, ~/.cache/anfs/organizations/<org>/stores/<store-id>.sqlite3). The same tables and (store_id, id) keys either way; only which file a store''s rows go to differs; a reference to a store in another file is unresolved, as across organisations. No machine scope (it would intermingle organisations). The tests run both values. Rec: yes. Yes?'
+        kind: bool
+        state: open
