@@ -32,6 +32,7 @@ The person, 2027-01-02 (basin 99da0b2c6m Q15): a reusable library function that 
 
 ### 2027-01-02
 
+- built on kernel branch rhino-build (cec24ed8, dfd0e1ee; not merged): anfs feed list|show|refresh|create|remove|path|cd|validate, ~/.cache/anfs/feeds.sqlite3 (paths register feeds), schemas anfs/model and anfs/huggingface-model, feeds models-dev and huggingface-mlx, routines/feeds; feed.bats 14/14; live models-dev: 10,982 rows, 330 providers, 62 s (row checks by lib/anfs/schema.sh are nearly all of it)
 - the cache's paths show the scope
   - The person, 2027-01-02: the cache's paths show each database's scope, as config/, share/ and state/ do: the root of ~/.cache/anfs is the machine (feeds.sqlite3, beside images/ and isos/), organizations/<org>/ an organisation (stores.sqlite3), tools/<tool>/ a tool's own. One name at every scope: an organisation's own feeds later are organizations/<org>/feeds.sqlite3. Both go in the paths register.
 - feeds a resource kind with create and remove
