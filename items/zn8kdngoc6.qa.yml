@@ -193,3 +193,16 @@ rounds:
         answered_by: human:rjayroach
         answered_at: "2027-01-02T09:53:58+08:00"
         note: 'replaced by Q24: dsm manages stores and schemas; no schema manager tool (the person, 2027-01-02)'
+  - round: 11
+    asked_by: claude
+    session_id: bb8e0cfc
+    asked_at: "2027-01-02T09:53:59+08:00"
+    questions:
+      - id: Q24
+        prompt: 'dsm manages stores and their schemas, no schema manager tool: dsm schema list, show, new (a scaffold), validate, resolve (the $ref closure) and install (a schema into a store, or a space''s resolved set); the schemas catalog kind is dsm''s and holds record schemas only (a package''s configuration schemas, such as section.schema.yml, stay its own files, never catalog resources); the core schemas (record, item, document) are in the kernel''s schemas/, dsm''s. Quire is dropped as a term: the word is schema (the glossary: schema a consumers'' term, Quire into Avoid and Old names); the rename of the quire package, lib/anfs/quire.sh, the x-quire-* keys and ''Quire 3'' (3,155 mentions in 693 files) is its own item after spigot lands. Yes?'
+        kind: bool
+        state: open
+      - id: Q25
+        prompt: 'wim folds back into dsm, after spigot (the person, 2027-01-02): wim was split from dsm (anfs-rp3dk) because dsm was turning item-specific; with every kind''s meaning in its schema and its behaviour in capabilities (Q12), nothing in wim is item-specific code. dsm''s commands are generic by type and kind: dsm item create|list|show|update|close, dsm document create|list|show|update, with --kind, the fields the schema declares and the moves its workflow allows; the ready queue and the blocked-by graph (wim list --unblocked), rollup, progress from commits, a unit''s parts, lint and stats become capabilities dsm runs for any kind whose schema names them. wim''s ui plugin and skill become dsm''s; the wim command goes (no alias: nothing in production). The domain tools stay for their domain only and write and read through dsm''s commands: rsm (what a report scans for, when it is due; it asks dsm for the records, filters built in), vrm (releases), cxm (context), hrm, fleet. Reverses anfs-rp3dk and ''One tool keeps each kind'' (core AGENTS.md: dsm keeps every record kind; a domain tool names the kinds it writes). Its own item, planned after spigot lands, spigot unchanged. Yes?'
+        kind: bool
+        state: open
