@@ -15,3 +15,12 @@ rounds:
         answered_by: claude
         answered_at: "2027-01-02T18:28:49+08:00"
         note: 'the person refined it: feed.yml says little (its name; the kind), a script beside it does the fetch (knows the URL, the format), routines do the schedule, the store is ~/.cache/anfs/feeds.sqlite3. Replaced by Q2.'
+  - round: 2
+    asked_by: claude
+    session_id: bb8e0cfc
+    asked_at: "2027-01-02T18:28:51+08:00"
+    questions:
+      - id: Q2
+        prompt: 'Q2 (replaces Q1): a feed is feeds/<name>/ in a source: feed.yml (its description and kind: the schema its rows follow, e.g. models, articles; no url, no schedule) and an executable `fetch` beside it that knows its URL and format and prints one JSON object per row on stdout (exit 0), or exits 3 for ''unchanged''; core gives it helpers to source (a GET with If-None-Match kept per feed, following a Link header''s pages). `anfs feed refresh [<name>]` runs each fetch and loads its rows into the feed''s table in one transaction (checked against its kind, the old rows standing on any failure); the store is one file, ~/.cache/anfs/feeds.sqlite3 (a paths-register entry). The schedule is a routine (routines/feeds: on every 1d, `anfs feed refresh`), not the feed''s. `anfs feed create <name> --kind [--source]` writes the directory with a fetch to fill in, `anfs feed remove`, `anfs feed list|show`. anfs ships models-dev and huggingface-mlx; consumers name a feed (agm: models-dev). Rec: yes. Yes?'
+        kind: bool
+        state: open
