@@ -11,7 +11,11 @@ rounds:
       - id: Q1
         prompt: 'A kind''s store declaration (where a new record goes, its id rule, its alias fields, the fields that hold links: today wim''s package.yml meta.kinds) moves into the kind''s schema manifest, schema.yml, beside its behaviours; after the fold no package declares a record kind. Yes?'
         kind: bool
-        state: open
+        state: answered
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T12:01:50+08:00"
+        value: true
+        note: 'the person: ''Y all'''
       - id: Q2
         prompt: 'The renamed keys: the x-<old name>-* keys in schema content become x-anfs-* (the naming standard''s key another tool shares); the kinds register''s <old name>: key becomes schema:; and a store''s own additions to a schema (extra states, allowed moves, tags: today its <old name>.yml) are written under that schema in store.yml''s list: a) schemas: {anfs/item: {moves: {...}, states: [...]}, anfs/report: {}} (Rec: one key, each schema with what the store adds to it); b) a separate model: key beside schemas: (the spec''s draft). Answer true for a, false for b.'
         kind: bool
