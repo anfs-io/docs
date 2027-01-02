@@ -11,7 +11,11 @@ rounds:
       - id: Q1
         prompt: 'Open 1, the term agent definition (consumers'' glossary): ''A catalog resource, agents/<name>/, saying what an agent is told, the skills it selects, the model class and tools it asks for, and where it can run.'' Avoid: agent (for the resource), profile, persona. Rec: yes. Yes?'
         kind: bool
-        state: open
+        state: answered
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T19:18:09+08:00"
+        value: true
+        note: 'the person: yes, as restated 2027-01-02: ''A catalog resource, agents/<name>/, saying what an agent is told and the skills it selects.'' (no model class, tools or where it runs: those are the role''s or deferred). Avoid: agent (for the resource), profile, persona.'
       - id: Q2
         prompt: 'Open 2, the term specialist (consumers'' glossary): ''An agent started from an agent definition to work for the coordinator, in an agent session and a place of its own.'' Avoid: subagent (a harness''s in-session helper, another thing), helper, worker. Rec: yes. Yes?'
         kind: bool
