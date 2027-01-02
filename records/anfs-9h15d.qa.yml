@@ -18,7 +18,11 @@ rounds:
       - id: Q2
         prompt: 'On more than one host (fleet), a schedule runs on one host only: the space''s home host (where its coordinator is), claimed through the bus''s KV so a host away hands it over; until fleet, the one host runs all. Yes?'
         kind: bool
-        state: open
+        state: answered
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T13:01:26+08:00"
+        value: true
+        note: 'the person: ''Swallow Q2, 8 and 9, yes, all'''
   - round: 2
     asked_by: claude
     session_id: bb8e0cfc
