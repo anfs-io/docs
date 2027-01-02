@@ -3,10 +3,11 @@ type: item
 id: 0wcwoh1r1s
 title: "An item's title update from the console takes 16 s: the models write through wim update"
 kind: bug
-state: draft
+state: done
 unit_id: 6ee2b9sfi6
 name: prairie
 created_at: "2027-01-02T19:41:03+08:00"
+closed_at: "2027-01-02T21:02:31+08:00"
 generated: {by: claude, at: "2027-01-02T19:41:04+08:00"}
 ---
 
@@ -41,6 +42,7 @@ The models' writes go through dsm's item engine (dsm.item.update, beret stage 5)
 
 ### 2027-01-02
 
+- state: draft → done (claude)
 - fixed: 7.6 s to 1.8 s
   - fixed in kernel 04d67518 (the models write through dsm.item.update; the item and unit read once from the index, no whole-store list; item-update-calls.bats): 7.6 s -> 1.8 s on a store copy; further speed (record-layer calls) stays open.
 - folded into beret stage 6
