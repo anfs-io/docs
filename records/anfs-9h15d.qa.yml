@@ -56,7 +56,11 @@ rounds:
       - id: Q6
         prompt: 'A routine is triggers and steps, as a GitHub Actions workflow is, whatever it does: on: (any of: schedule: weekly fri 17:00; event: a type the bus carries, routed like agm''s routes, e.g. a published record arriving; manual: true, run by agm routine run or the ui''s button) and steps: in order, each one of: run: a command (deterministic: gather facts, a gate, a tag); skill: the agent step (headless, in the space, the routine''s inputs); approval: the person''s go (anfsd''s approvals, agm message), the run waiting on it; a step''s output is what later steps read. A run is one execution, recorded by agm with its steps'' outcomes; a repeating routine is one with a schedule, a one-off one run manually. Yes?'
         kind: bool
-        state: open
+        state: answered
+        answered_by: human:rjayroach
+        answered_at: "2027-01-02T12:57:55+08:00"
+        value: true
+        note: 'the person: ''Swallow Q3 through Q6, yes to all'''
       - id: Q7
         prompt: 'vrm''s orchestration becomes a release routine (manual): steps cut (run), gate (run: the validate family and the window''s reconcile), notes (skill: release-notes), approval (the person''s go), freeze (run: version, tag and push each part in order), record (run: the release record through dsm). Its commands stay as the steps'' commands, the release definitions (releases/<name>/release.yml, its parts) stay a catalog definition; vrm as a tool with its own stage machine (status, the run under way) goes, agm''s run record taking its place; where its remaining commands live (dsm, since a release is a record, or a small package) is for the build''s spec. Yes?'
         kind: bool
